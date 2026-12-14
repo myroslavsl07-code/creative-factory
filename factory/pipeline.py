@@ -121,7 +121,6 @@ def _frames(timeline: dict, fps: int, hold: float) -> list[int]:
 
 def _render_redo(v, product, vdir, run_dir, cfg, rules, mode, old_run: Path, redo: list[int], max_chars: int, picture_only: bool = False) -> dict:
     """The same video as `old_run` with only the scenes in `redo` voiced and drawn again."""
-    import numpy as np
     fps = cfg["video"]["fps"]
     old_v = read_json(old_run / "plan.json")["variants"][0]
     old_dir = old_run / old_v["id"]

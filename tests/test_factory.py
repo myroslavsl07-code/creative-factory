@@ -93,6 +93,7 @@ def test_budget_guard_stops_before_overspend(tmp_path):
         costs.guard(tmp_path, cfg, 0.2, "too much")
 
 
+@pytest.mark.models
 def test_preview_run_end_to_end(tmp_path, product):
     run_dir = pipeline.plan(str(PRODUCT), 1, "template", run_dir=tmp_path / "run")
     results = pipeline.render_run(run_dir)
@@ -159,6 +160,7 @@ def test_judder_check_fails_pixel_snapping_zoom_and_passes_ours(tmp_path, produc
     assert good <= rules["max_motion_jitter"], good
 
 
+@pytest.mark.browser
 def test_scene_frames_are_a_pure_function_of_time():
     """Rendering the same moment twice (in fresh pages) must give identical pixels: that is what
     makes scene motion judder-free and runs reproducible."""
@@ -184,6 +186,8 @@ def test_storyboard_lint_blocks_numbers_not_in_facts():
     assert "500" in issues and "10" in issues and " 7 " not in issues
 
 
+@pytest.mark.models
+@pytest.mark.browser
 def test_storyboard_end_to_end(tmp_path):
     from factory import storyboard
     run_dir = storyboard.plan(ROOT / "examples" / "ai-dev-course" / "storyboards" / "ai-dev-course.yaml")
@@ -250,6 +254,7 @@ def test_project_scene_overrides_the_shared_one(tmp_path):
     assert "PROJECT TITLE" not in build_html("title", {"lines": ["x"]}, 1.0, {})
 
 
+@pytest.mark.browser
 def test_new_prod_toolchain_end_to_end(tmp_path):
     """The steps /new_prod drives, in order: project → palette from an image → own copy of a scene
     → a style still in the project's theme → approval."""
@@ -270,6 +275,7 @@ def test_new_prod_toolchain_end_to_end(tmp_path):
     assert project.approve(pdir) == day and (pdir / "theme.yaml").read_text(encoding="utf-8").count("approved:") == 1
 
 
+@pytest.mark.browser
 def test_storyboard_sheet_and_cli_lint(tmp_path):
     from factory import sheets
     from factory.__main__ import main

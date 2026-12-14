@@ -1,0 +1,41 @@
+# Fast checks on every push and pull request: real-mistake lint and the tests that need no local AI models.
+# Never runs paid APIs (no secrets are passed) and never renders a full video (that is the QA agent's job).
+# The `models` tests (Piper voice + Whisper, minutes of CPU, weights from VC_MODELS_DIR) run locally:
+#   .venv\Scripts\python -m pytest            (everything)
+#   .venv\Scripts\python -m pytest -m "not models"   (what CI runs)
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt ruff
+
+      - name: Lint (ruff, real mistakes only)
+        run: ruff check factory tests
+
+      - name: Headless Chromium for scene rendering
+        run: python -m playwright install --with-deps chromium
+
+      - name: Tests without local AI models
+        run: python -m pytest -m "not models" -q

@@ -13,7 +13,6 @@ the script says whether the voice is intelligible (QA check `voice_intelligible`
 """
 from __future__ import annotations
 
-import difflib
 import io
 import os
 import re
@@ -26,7 +25,7 @@ from dotenv import load_dotenv
 from num2words import num2words
 
 from .common import ROOT
-from .voice import _timeline, _voice_spans, retime_to_captions, spoken_of
+from .voice import _timeline, _voice_spans, retime_to_captions
 
 LATIN = {"a": "а", "b": "б", "c": "к", "d": "д", "e": "е", "f": "ф", "g": "г", "h": "х", "i": "і",
          "j": "дж", "k": "к", "l": "л", "m": "м", "n": "н", "o": "о", "p": "п", "q": "к", "r": "р",
@@ -110,7 +109,7 @@ def synthesize(beats: list[dict], out_dir: Path, cfg: dict) -> dict:
     text, spans = _voice_spans(beats)          # the spoken spelling; captions are re-timed below
     starts, ends = [0.0] * len(text), [0.0] * len(text)
     chunks, t, sr = [], 0.0, 22050
-    for k, ((s, e), beat) in enumerate(zip(spans, beats)):
+    for k, (s, e) in enumerate(spans):
         words = list(re.finditer(r"\S+", text[s:e]))
         spoken = [speakable(m.group()) for m in words]
         pcm, sr = _synth(" ".join(spoken), lc)
@@ -170,9 +169,6 @@ def _load_16k(path: Path) -> np.ndarray:
     return np.concatenate(parts).astype(np.float32) / 32768.0
 
 
-def _letters(s: str) -> str:
-    from .translit import norm_letters       # Latin and Cyrillic compared in one alphabet
-    return norm_letters(s)
 
 
 def listen(audio_path: Path, expected: str, cfg: dict, language: str = "uk") -> dict:

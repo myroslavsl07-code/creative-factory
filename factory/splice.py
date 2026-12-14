@@ -128,7 +128,7 @@ def splice_timeline(old: dict, i: int, new_words: list[dict], ns: float, shift_f
     inside = [w for w in words_old if ob["start"] <= w["start"] < ob["end"]]
     if not inside:
         raise ValueError(f"scene {i + 1} has no words in the old timeline")
-    s_old, e_old = inside[0]["start"], inside[-1]["end"]
+    s_old = inside[0]["start"]
     off = s_old - ns
     redone = [{**w, "start": round(w["start"] + off, 3), "end": round(w["end"] + off, 3)} for w in new_words]
     speech_end = redone[-1]["end"]

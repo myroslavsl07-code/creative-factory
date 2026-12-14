@@ -5,7 +5,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from espeech_tts import MODELS  # noqa: E402  (also puts ffmpeg on PATH)
 os.environ.setdefault("TORCH_HOME", str(MODELS / "torch"))
-import numpy as np, soundfile as sf, torch, noisereduce as nr
+import soundfile as sf, torch, noisereduce as nr
 from demucs.pretrained import get_model
 from demucs.apply import apply_model
 src, out = sys.argv[1], sys.argv[2]

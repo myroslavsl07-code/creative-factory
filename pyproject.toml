@@ -1,0 +1,18 @@
+# Tool settings only (the factory is run as `python -m factory`, not installed as a package).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "models: needs local AI models (Piper voice, Whisper) from VC_MODELS_DIR and minutes of CPU; skipped in CI",
+    "browser: renders scenes in headless Chromium (Playwright)",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["projects", "runs", ".venv", ".venv-tts", ".cache"]
+
+[tool.ruff.lint]
+# Real mistakes only: syntax errors, undefined or unused names, likely bugs. Style is not enforced.
+select = ["E9", "F", "B"]
+ignore = ["B905"]   # zip(strict=) is a style choice here, pairs of unequal lists are intended

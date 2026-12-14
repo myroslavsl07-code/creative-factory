@@ -93,7 +93,7 @@ def test_redo_picture_reuses_voice_and_timeline_without_spending(tmp_path, monke
     monkeypatch.setattr(render, "assemble", lambda v, tl, p, vd, cfg, r, av, seg, reuse: called.update(reuse=reuse) or {"shots": []})
     monkeypatch.setattr(qa, "check", lambda *a: {"ok": False})
     cfg = {"video": {"fps": 30}, "prices": {"elevenlabs_per_1k_chars": 0.3}}
-    res = pipeline._render_redo({"id": "v01", "beats": new}, {}, vdir, run, cfg, {}, "local", old, [1], 250, True)
+    pipeline._render_redo({"id": "v01", "beats": new}, {}, vdir, run, cfg, {}, "local", old, [1], 250, True)
     assert list(called["reuse"]) == [0]                      # scene 1 reused, scene 2 drawn again
     assert (vdir / "voice.wav").read_bytes() == b"AUDIO"
     assert json.loads((vdir / "timeline.json").read_text())["beats"] == tl["beats"]
