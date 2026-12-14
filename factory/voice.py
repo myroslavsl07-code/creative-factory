@@ -173,6 +173,52 @@ def voice_key(text: str, cfg: dict, vcfg: dict | None = None) -> str:
     return hashlib.sha256(json.dumps(k, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:24]
 
 
+def tighten_gaps(tl: dict, out_dir: Path, max_gap: float) -> dict:
+    """Free shortening of a bought take: every pause between two words longer than `max_gap` is cut down
+    to `max_gap` (the middle of the pause is removed, 15 ms fades), the audio is rewritten as voice_tight.wav
+    and every time in the timeline moves with it. No new voice is bought."""
+    import numpy as np
+    from . import splice
+    words = tl["words"]
+    cuts = []                                           # (from, to) in old seconds, to be removed
+    for a, b in zip(words, words[1:]):
+        gap = b["start"] - a["end"]
+        if gap > max_gap + 0.02:
+            keep = max_gap / 2
+            cuts.append((a["end"] + keep, b["start"] - keep))
+    if not cuts:
+        return tl
+    x = splice.decode(Path(out_dir) / tl["audio"])
+    sr, f = splice.SR, int(0.015 * splice.SR)
+    parts, pos = [], 0
+    for c0, c1 in cuts:
+        i0, i1 = int(c0 * sr), int(c1 * sr)
+        seg = x[pos:i0].copy()
+        if len(seg) > f:
+            seg[-f:] *= np.linspace(1.0, 0.0, f, dtype=np.float32)
+        parts.append(seg)
+        pos = i1
+    tail = x[pos:].copy()
+    if len(tail) > f:
+        tail[:f] *= np.linspace(0.0, 1.0, f, dtype=np.float32)
+    parts.append(tail)
+    y = np.concatenate(parts)
+    def mv(t: float) -> float:                         # old time -> new time
+        gone = 0.0
+        for c0, c1 in cuts:
+            if t >= c1:
+                gone += c1 - c0
+            elif t > c0:
+                gone += t - c0
+        return round(t - gone, 3)
+    splice.write_wav(Path(out_dir) / "voice_tight.wav", y)
+    out = {**tl, "audio": "voice_tight.wav", "duration": round(len(y) / sr, 3), "tightened_from": tl["duration"]}
+    out["words"] = [{**w, "start": mv(w["start"]), "end": mv(w["end"])} for w in words]
+    out["beats"] = [{k: (mv(v) if k in ("start", "end", "speech_end") else v) for k, v in b.items()} for b in tl["beats"]]
+    out["beats"][-1]["end"] = out["duration"]
+    return out
+
+
 def elevenlabs(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict | str | None = None) -> dict:
     """Paid voice. A take already bought for the same text and voice settings is reused from
     .cache/voice/<key>/ ($0): a picture-only re-render never pays twice."""
@@ -184,7 +230,10 @@ def elevenlabs(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict | str | N
     if (cdir / "timeline.json").exists() and (cdir / "voice.mp3").exists():
         shutil.copyfile(cdir / "voice.mp3", audio)
         tl = json.loads((cdir / "timeline.json").read_text(encoding="utf-8"))
-        return {**tl, "audio": audio.name, "cached": True}
+        tl = {**tl, "audio": audio.name}
+        if vcfg.get("max_gap"):
+            tl = tighten_gaps(tl, out_dir, float(vcfg["max_gap"]))
+        return {**tl, "cached": True}
     data = el_request(text, cfg, vcfg)
     audio.write_bytes(base64.b64decode(data["audio_base64"]))
     al = data["alignment"]

@@ -93,7 +93,7 @@ def plan(path: Path | str) -> Path:
         sb["_scene_dirs"] = [str(d) for d in project.scene_dirs(pdir)[:-1]]
         voice_cfg = project.load(pdir).get("voice") or {}
         if voice_cfg.get("engine") in ("espeech", "elevenlabs"):   # the project's own voice
-            sb["_voice"] = {**voice_cfg, "_project_dir": str(pdir),
+            sb["_voice"] = {**voice_cfg, **({"max_gap": sb["voice_max_gap"]} if sb.get("voice_max_gap") else {}), "_project_dir": str(pdir),
                             "language": project.load(pdir).get("language", "uk")}
     variant = to_variant(sb)
     variant["lint"] = lint(variant, sb)

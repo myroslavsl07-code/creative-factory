@@ -69,3 +69,9 @@ Commands the agents use:
 - **Light is a smooth gradient, never a dither grid** — also in pixel style. A lamp cone, a phone
   glow, a window beam, haze and the green wave fade with alpha gradients (`glowDisc`, `glowPoly`,
   `haze` in a project's `_px.js`); ordered dither / checker dots are only for 1-bit "printer" art.
+- **Objects obey continuity and physics; the camera is steady.** Nothing appears, vanishes or jumps
+  between places by magic: if a hologram goes from the board to a hand, it visibly floats from the
+  board into the hand; a vehicle arrives with its rider already on it. No camera shake, jitter or
+  glitch jerks; cuts are clean, and smooth transitions into device visualisations are fine. Keep
+  the opening calm and in one place, with few cuts. QA marks a magic jump as `важливо` and
+  jitter as `важливо`.
