@@ -2,6 +2,7 @@
 then 1:1 and 4:5 exports made from the master on a blurred background."""
 from __future__ import annotations
 
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -18,7 +19,8 @@ EXPORTS = {"1x1": (1080, 1080), "4x5": (1080, 1350)}
 DEFAULT_CAPTIONS = {"text": "#ffffff", "highlight": "#ffe500", "outline": "#000000",
                     "hook_box": "#ffe500", "hook_text": "#000000",
                     # a theme may bring its own font: font_file (path from the repo root) + font (its family name)
-                    "font": "Arial", "size": 86, "hook_size": 64, "outline_px": 7, "bold": True}
+                    "font": "Arial", "size": 86, "hook_size": 64, "outline_px": 7, "bold": True,
+                    "margin_v": 0.27}   # margin_v: caption baseline height as a fraction of the frame height
 
 
 def ass_color(hex_rgb: str) -> str:
@@ -41,7 +43,7 @@ def _esc(text: str) -> str:
 def _dangling(word: str) -> bool:
     """A short word that belongs with the next one: в, з, і, на, до, из, и, a, to…"""
     bare = word.strip(".,!?…—-").lower()
-    return (word[-1:].isalpha() and len(word) <= 2) or bare in {"как", "что", "без", "для", "над", "под", "при", "про", "или"}
+    return (word[-1:].isalpha() and len(word) <= 2) or bare in {"как", "что", "без", "для", "над", "под", "при", "про", "или", "меня", "тебя", "нас", "вас", "два", "две", "три", "четыре"}
 
 
 def chunk_words(words: list[dict], max_words: int = 3, max_chars: int = 18) -> list[list[dict]]:
@@ -65,7 +67,9 @@ def chunk_words(words: list[dict], max_words: int = 3, max_chars: int = 18) -> l
                     cur = []
                 continue
             # never leave a short preposition/conjunction hanging at the end ("проснулась в")
-            carry = [cur.pop()] if len(cur) > 1 and _dangling(cur[-1]["text"]) else []
+            carry: list[dict] = []
+            while len(cur) > 1 and _dangling(cur[-1]["text"]):
+                carry.insert(0, cur.pop())
             chunks.append(cur)
             cur = carry
         cur.append(w)
@@ -91,8 +95,8 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{c["font"]},{c["size"]},{txt},{txt},{out},{out},{b},0,0,0,100,100,0,0,1,{c["outline_px"]},0,2,60,60,{int(h * 0.27)},1
-Style: Hook,{c["font"]},{c["hook_size"]},{htxt},{htxt},{box},{box},{b},0,0,0,100,100,0,0,3,22,0,8,90,90,{int(h * 0.12)},1
+Style: Cap,{c["font"]},{c["size"]},{txt},{txt},{out},{out},{b},0,0,0,100,100,0,0,1,{c["outline_px"]},0,2,60,60,{int(h * float(c["margin_v"]))},1
+Style: Hook,{c["font"]},{c["hook_size"]},{htxt},{htxt},{box},{box},{b},0,0,0,100,100,0,0,4,22,0,8,90,90,{int(h * 0.12)},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -172,11 +176,14 @@ def segment_still(still: Path, out: Path, dur: float, w: int, h: int, fps: int) 
 
 
 def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict, rules: dict,
-             avatar_video: Path | None, avatar_segments: list[dict]) -> dict:
+             avatar_video: Path | None, avatar_segments: list[dict],
+             reuse: dict[int, tuple[Path, str]] | None = None) -> dict:
     """Beat kinds: `avatar` (presenter: HeyGen render or placeholder), `product` (photo with a slow
     zoom, or a clip from clips/), `screen` (animated HTML scene, see factory/scenes.py).
     The video ends either with the product end card (product flow) or by holding the last scene
-    for `hold_sec` (storyboards, where the last scene usually IS the call to action)."""
+    for `hold_sec` (storyboards, where the last scene usually IS the call to action).
+    `reuse` {beat index: (segment file, shot kind)}: segments of an earlier run copied as they are
+    (see factory/splice.py); their frame count must match the new timeline."""
     w, h, fps = cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"]
     work = vdir / "_work"
     work.mkdir(exist_ok=True)
@@ -202,7 +209,10 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
                 dur += round(tail * fps) / fps
             out = work / f"seg_{i:02d}.mp4"
             kind = beat["kind"]
-            if kind == "avatar":
+            if reuse and i in reuse:
+                src, kind = reuse[i]
+                shutil.copyfile(src, out)
+            elif kind == "avatar":
                 if avatar_video is not None:
                     segment_from_video(avatar_video, out, by_beat[i]["offset"], dur, w, h, fps)
                 elif pixel_host:
@@ -299,6 +309,25 @@ def loudness(audio: Path, start: float, dur: float, fps: int) -> list[float]:
         seg = pcm[a:a + int(hop)]
         out.append(round(min(float(np.sqrt((seg ** 2).mean())) / peak, 1.0), 3) if len(seg) else 0.0)
     return out
+
+
+def pixelate_image(img, theme: dict):
+    """The same pixel look as `pixelate`, for one still (style checks and storyboard sheets show
+    what the video will look like). Returns the image unchanged when the theme is not pixel."""
+    style = theme.get("style") or {}
+    if not style.get("pixel"):
+        return img
+    from PIL import Image
+    scale = int(style.get("pixel_scale", 2))
+    w, h = img.size
+    small = img.convert("RGB").resize((w // scale, h // scale), Image.BOX)
+    if style.get("palette_snap"):
+        cols = [tuple(int(c.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) for c in theme["palette"]]
+        pal = Image.new("P", (1, 1))
+        flat = [v for c in cols for v in c]
+        pal.putpalette(flat + flat[:3] * (256 - len(cols)))
+        small = small.quantize(palette=pal, dither=Image.Dither.NONE).convert("RGB")
+    return small.resize((w, h), Image.NEAREST)
 
 
 def pixelate(src: Path, out: Path, palette: list[str] | None, scale: int, w: int, h: int) -> None:

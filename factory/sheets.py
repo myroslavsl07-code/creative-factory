@@ -89,6 +89,8 @@ def storyboard_sheet(path: Path | str, out: Path | None = None, at: float = 0.7)
             if kind == "screen":
                 vis = sc["visual"]
                 img = Image.open(io.BytesIO(r.still(vis["template"], vis.get("params", {}), t, dur)))
+                from .render import pixelate_image
+                img = pixelate_image(img, theme)          # the sheet shows the pixel look the video gets
                 what = vis["template"]
             elif kind in ("host", "avatar") and pixel_host:
                 img = Image.open(io.BytesIO(r.still("host_pixel", {"loud": [0.6] * int(dur * fps + 1), "seed": i}, t, dur)))

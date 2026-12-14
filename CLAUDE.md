@@ -21,6 +21,9 @@ Commands the agents use:
 | `sheet EP/storyboard.yaml` | one still per scene → `EP/storyboard_sheet.png` (a scene may set `sheet_t`) |
 | `still PROJECT TEMPLATE --params ... --t ...` | one frame of a scene in the project's style |
 | `copy-scene PROJECT NAME` | copy a shared scene into the project to change it there |
+| `bible-check EP/storyboard.yaml --episode N` | a series project (`bible.md`): voice verbatim, on-screen texts in params, speaker tags |
+| `promo-check EP/promo.md EP/storyboard.yaml` | posting package (/promo): first line, hashtag count, cover, numbers vs `facts` |
+| `voice-test PROJECT --text ... --takes @f.json` | short PAID ElevenLabs takes with different settings, measured by Whisper (pick settings) |
 | `make EP/storyboard.yaml` | render; prints the run folder; exit 1 if mechanical QA failed |
 | `frames RUN_DIR` | frames of the finished video per scene with its line → `RUN_DIR/v01/qa_frames.png` |
 
@@ -38,9 +41,31 @@ Commands the agents use:
 
 ## Hard rules
 
-- **Local only, $0.** No paid APIs, no `--spend`. Downloads only of free models/assets, and only
-  after the user said yes (say what, from where, how big). Models go to `VC_MODELS_DIR` (`.env`).
+- **Local first, $0 by default.** The only paid call allowed is ElevenLabs voice-over (`make --spend`,
+  user's Starter plan, 30k credits/month, allowed 13.12.2026). Use it only for the final render of an
+  episode whose timing already passed with the free local voice. Say the character count before
+  each `--spend` run. No other paid APIs (no HeyGen, no claude-api writer). Downloads only of free
+  models/assets, and only after the user said yes (say what, from where, how big). Models go to
+  `VC_MODELS_DIR` (`.env`).
 - **Numbers in the voice or on screen come only from `facts`** of the storyboard.
 - Commit only when the user asks. Never touch `.env`.
 - Scenes are drawn in code: `window.renderAt(t)` is a pure function of `t` (no timers, no CSS
   transitions). Objects belong to the world (light, contact shadow, haze), not pasted on top. Few zooms.
+- **A character is one whole body.** Every part grows from its joint and moves with it: head on the
+  neck, arms from the shoulders, legs from the hips, hands at the ends of the arms. Exactly one head,
+  two arms, two legs: a part may only be hidden behind something in the world, never added, doubled
+  or left floating. A new pose (lying, sitting, pointing, phone over the face) is drawn as a pose of
+  the rig, never by rotating the standing figure and adding a limb. A close-up hand (the thumb on the
+  chat screen) is that character's own hand and enters from the frame edge on its arm's side. No
+  geometry distortion: no stretched or sheared limbs, legs out of the side of the torso, a head off
+  its neck, shapes poking through each other. Check every new or changed pose at full size with
+  `still` and count the parts before using it. QA marks any break as `блокер`.
+- **Faces read, arms stay simple.** Every face shows its eyes, brows and mouth: nothing covers them
+  (hair, a name tag, a hand), eyes are dark shapes with a highlight, never framed white boxes (they
+  read as glasses or screens). Arms never cross each other, never knot over the head or the face, and
+  never twist: a pose is one clear silhouette (hands down, on the hips, one arm pointing, holding a
+  phone). Standing legs are straight under the hips, not bowed out. QA marks a broken face or a
+  knotted arm as `блокер`.
+- **Light is a smooth gradient, never a dither grid** — also in pixel style. A lamp cone, a phone
+  glow, a window beam, haze and the green wave fade with alpha gradients (`glowDisc`, `glowPoly`,
+  `haze` in a project's `_px.js`); ordered dither / checker dots are only for 1-bit "printer" art.

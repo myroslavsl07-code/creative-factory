@@ -191,7 +191,7 @@ def count_words(text: str) -> int:
 
 
 def lint(variant: dict, product: dict) -> dict:
-    rules = library("rules")
+    rules = {**library("rules"), **(variant.get("rules") or {})}
     texts = [b["text"] for b in variant["beats"]]
     full = " ".join(texts)
     words = count_words(full)

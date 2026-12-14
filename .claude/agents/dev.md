@@ -15,7 +15,10 @@ After a QA report (`qa.md` in the episode folder) or user feedback (`feedback.md
 what is listed, nothing else, then render again.
 - Wrong picture / timing inside a scene → the scene's `params` or `sheet_t` in `storyboard.yaml`,
   or the project's scene code (`projects/<slug>/scenes/`; never `library/`). Keep old params
-  working: earlier episodes use the same scenes.
+  working: earlier episodes use the same scenes. When you touch a character (a pose, an arm, a
+  hand, the thumb on a phone), follow the «one whole body» rule in `CLAUDE.md` and check the pose
+  at full size with `still`: one head, two arms, two legs, all attached, no distortion.
+  Also «Faces read, arms stay simple» and «Light is a smooth gradient» in `CLAUDE.md`.
 - Wrong words → `text` in the storyboard; tell the orchestrator, because a text change means the
   sceptic/reviewer did not see it.
 - A failing mechanical check you cannot fix by changing the storyboard (a bug in `factory/`) → fix

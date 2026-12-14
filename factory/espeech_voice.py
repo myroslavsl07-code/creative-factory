@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .common import ROOT
 from .local_voice import models_dir
-from .voice import _beat_spans, _timeline
+from .voice import _timeline, _voice_spans, retime_to_captions, spoken_of
 
 VENV_PY = ROOT / ".venv-tts" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
 
@@ -29,7 +29,7 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     pdir = Path(voice["_project_dir"])
     job = {"ref": str((pdir / voice["ref"]).resolve()), "speed": voice.get("speed", 1.0),
            "gap": voice.get("beat_gap_sec", 0.45), "takes": voice.get("takes", 3), "nfe": voice.get("nfe", 64),
-           "beats": [{"text": b["text"], "speed": b.get("voice_speed", 1.0), "pause_after": b.get("pause_after", 0.0),
+           "beats": [{"text": spoken_of(b), "speed": b.get("voice_speed", 1.0), "pause_after": b.get("pause_after", 0.0),
                      "group": b.get("voice_group"), "trim": b.get("voice_trim"), "pause_before": b.get("voice_pause_before")}
                      for b in beats],
            "out_wav": str((out_dir / "voice.wav").resolve()), "out_json": str((out_dir / "voice_words.json").resolve())}
@@ -44,7 +44,7 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     res = json.loads((out_dir / "voice_words.json").read_text(encoding="utf-8"))
 
     # per-character times from the per-word ones (the timeline format captions and cuts read)
-    text, spans = _beat_spans(beats)
+    text, spans = _voice_spans(beats)          # the spoken spelling; captions are re-timed below
     starts, ends = [0.0] * len(text), [0.0] * len(text)
     pos, k = 0, 0
     words = res["words"]
@@ -58,6 +58,7 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     for i, ch in enumerate(text):                  # spaces take the gap between their neighbours
         if ch == " " and 0 < i < len(text) - 1:
             starts[i], ends[i] = ends[i - 1], starts[i + 1] if starts[i + 1] else ends[i - 1]
+    text, spans, starts, ends = retime_to_captions(beats, text, spans, starts, ends)
     tl = _timeline(text, spans, starts, ends, res["duration"])
     # cut on the real beat edges (the pause between takes), not on Whisper's word guesses
     for k, b in enumerate(res["beats"]):

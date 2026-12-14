@@ -7,7 +7,7 @@ import shutil
 import time
 from pathlib import Path
 
-from . import avatar, costs, espeech_voice, local_voice, matrix, qa, render, report, script, voice
+from . import avatar, costs, espeech_voice, local_voice, matrix, qa, render, report, script, splice, voice
 from .common import RUNS, library, load_config, load_product, read_json, write_json
 
 
@@ -33,7 +33,9 @@ def free_mode(cfg: dict) -> str:
     return "local" if local_voice.available(cfg) else "preview"
 
 
-def render_run(run_dir: Path, spend: bool = False, only: list[str] | None = None) -> dict:
+def render_run(run_dir: Path, spend: bool = False, only: list[str] | None = None,
+               reuse: Path | None = None, redo: list[int] | None = None,
+               max_chars: int = splice.MAX_PAID_CHARS, picture_only: bool = False) -> dict:
     cfg = load_config()
     mode = "paid" if spend else free_mode(cfg)
     rules = library("rules")
@@ -51,7 +53,11 @@ def render_run(run_dir: Path, spend: bool = False, only: list[str] | None = None
         vdir = run_dir / v["id"]
         vdir.mkdir(exist_ok=True)
         try:
-            results[v["id"]] = _render_variant(v, product, vdir, run_dir, cfg, rules, vmode)
+            r = {**rules, **(v.get("rules") or {})}
+            if reuse:
+                results[v["id"]] = _render_redo(v, product, vdir, run_dir, cfg, r, vmode, Path(reuse), redo or [], max_chars, picture_only)
+            else:
+                results[v["id"]] = _render_variant(v, product, vdir, run_dir, cfg, r, vmode)
         except costs.BudgetStop as e:
             results[v["id"]] = {"error": str(e), "mode": vmode}
             write_json(run_dir / "results.json", results)
@@ -69,9 +75,11 @@ def _render_variant(v, product, vdir, run_dir, cfg, rules, mode) -> dict:
     est = read_json(run_dir / "plan.json")["estimate"]["per_variant"][v["id"]]
     if spend:
         costs.guard(run_dir, cfg, est["voice"], f"{v['id']} voice")
-        timeline = voice.elevenlabs(v["beats"], vdir, cfg)
+        timeline = voice.elevenlabs(v["beats"], vdir, cfg, v.get("voice"))
+        cached = timeline.pop("cached", False)   # a take bought before for the same text: $0
         costs.record(run_dir, "elevenlabs", v["id"],
-                     timeline["chars"] / 1000 * cfg["prices"]["elevenlabs_per_1k_chars"], f"{timeline['chars']} chars")
+                     0.0 if cached else timeline["chars"] / 1000 * cfg["prices"]["elevenlabs_per_1k_chars"],
+                     f"{timeline['chars']} chars" + (" (cached take, $0)" if cached else ""))
     elif mode == "espeech":
         timeline = espeech_voice.synthesize(v["beats"], vdir, v["voice"])
     elif mode == "local":
@@ -96,4 +104,93 @@ def _render_variant(v, product, vdir, run_dir, cfg, rules, mode) -> dict:
     result["qa"] = qa.check(v, timeline, result, vdir, cfg, rules)
     if result["qa"]["ok"]:
         shutil.rmtree(vdir / "_work", ignore_errors=True)
+    return result
+
+
+def _frames(timeline: dict, fps: int, hold: float) -> list[int]:
+    """Frame count of every scene's segment, exactly as render.assemble computes it."""
+    n = len(timeline["beats"])
+    out = []
+    for i, t in enumerate(timeline["beats"]):
+        dur = (round(t["end"] * fps) - round(t["start"] * fps)) / fps
+        if i == n - 1:
+            dur += round(hold * fps) / fps
+        out.append(int(round(dur * fps)))
+    return out
+
+
+def _render_redo(v, product, vdir, run_dir, cfg, rules, mode, old_run: Path, redo: list[int], max_chars: int, picture_only: bool = False) -> dict:
+    """The same video as `old_run` with only the scenes in `redo` voiced and drawn again."""
+    import numpy as np
+    fps = cfg["video"]["fps"]
+    old_v = read_json(old_run / "plan.json")["variants"][0]
+    old_dir = old_run / old_v["id"]
+    old_tl, old_res = read_json(old_dir / "timeline.json"), read_json(old_run / "results.json")[old_v["id"]]
+    problems = splice.reuse_problems(old_v["beats"], v["beats"], redo)
+    segs = {i: old_dir / "_work" / f"seg_{i:02d}.mp4" for i in range(len(v["beats"])) if i not in redo}
+    problems += [f"{p.name} of the old run is gone (it is deleted after a passed render)" for p in segs.values() if not p.exists()]
+    if old_tl.get("mode") != "elevenlabs" or not redo:
+        problems.append("--reuse needs an ElevenLabs run and at least one scene in --redo")
+    if problems:
+        raise RuntimeError("cannot reuse the run: " + "; ".join(problems))
+    if picture_only:   # --redo-picture: the run's voice and timeline as they are, no paid call, only the picture
+        for i in redo:
+            for key in ("text", "voice_text"):
+                if (old_v["beats"][i].get(key) or "") != (v["beats"][i].get(key) or ""):
+                    raise RuntimeError(f"scene {i + 1}: «{key}» changed; --redo-picture keeps the voice, use --redo --spend")
+        tl = dict(old_tl)
+        shutil.copyfile(old_dir / old_tl["audio"], vdir / old_tl["audio"])
+        tl["paid_chars"], tl["reused_from"] = 0, str(old_run)
+        write_json(vdir / "timeline.json", tl)
+        print(f"redo picture of scenes {[i + 1 for i in redo]}: voice and timeline reused, $0", flush=True)
+    else:
+        chars = sum(len(voice.spoken_of(v["beats"][i])) for i in redo)
+        print(f"redo scenes {[i + 1 for i in redo]}: {chars} characters for the paid voice "
+              f"(~${chars / 1000 * cfg['prices']['elevenlabs_per_1k_chars']:.3f}); limit {max_chars}", flush=True)
+        if chars > max_chars:
+            raise costs.BudgetStop(f"{chars} characters to voice > limit {max_chars}: nothing was spent")
+        if mode != "paid":
+            raise RuntimeError(f"nothing was spent: --redo needs --spend (new voice for {chars} characters)")
+        costs.guard(run_dir, cfg, chars / 1000 * cfg["prices"]["elevenlabs_per_1k_chars"], "redo voice")
+
+        audio, tl = splice.decode(old_dir / old_tl["audio"]), old_tl
+        old_beats = list(old_v["beats"])
+        paid = 0
+        for i in redo:                                   # one paid call per scene, neighbours as context
+            beat = v["beats"][i]
+            prev_t = voice.spoken_of(v["beats"][i - 1]) if i > 0 else ""
+            next_t = voice.spoken_of(v["beats"][i + 1]) if i + 1 < len(v["beats"]) else ""
+            take = voice.elevenlabs_line(beat, prev_t, next_t, vdir, cfg, v.get("voice"), f"redo_{i + 1:02d}")
+            usd = 0.0 if take["cached"] else take["chars"] / 1000 * cfg["prices"]["elevenlabs_per_1k_chars"]
+            costs.record(run_dir, "elevenlabs", v["id"], usd,
+                         f"scene {i + 1}: {take['chars']} chars" + (" (cached take, $0)" if take["cached"] else ""))
+            paid += 0 if take["cached"] else take["chars"]
+            inside = [w for w in tl["words"] if tl["beats"][i]["start"] <= w["start"] < tl["beats"][i]["end"]]
+            new_audio = splice.decode(vdir / take["audio"])
+            audio, shift = splice.splice_audio(audio, inside[0]["start"], inside[-1]["end"], new_audio,
+                                               take["words"][0]["start"], take["words"][-1]["end"], fps)
+            tl = splice.splice_timeline(tl, i, take["words"], take["words"][0]["start"], shift, fps,
+                                        len(old_beats[i]["text"].strip()), len(beat["text"].strip()), "voice.wav")
+            old_beats[i] = beat
+            print(f"scene {i + 1}: new voice {take['duration']:.2f}s, the video is {shift / fps:+.2f}s longer", flush=True)
+        splice.write_wav(vdir / "voice.wav", audio)
+        tl["mode"] = "elevenlabs"
+        tl["chars"] = sum(len(voice.spoken_of(b)) for b in v["beats"])
+        tl["paid_chars"], tl["reused_from"] = paid, str(old_run)
+        write_json(vdir / "timeline.json", tl)
+
+
+    hold = float(v.get("hold_sec", 0.0))
+    now, was = _frames(tl, fps, hold), [s["frames"][1] - s["frames"][0] for s in old_res["shots"]]
+    bad = [i + 1 for i in range(len(now)) if i not in redo and now[i] != was[i]]
+    if bad:
+        raise RuntimeError(f"scenes {bad} would change length: their old segments cannot be reused")
+    reuse = {i: (p, old_res["shots"][i]["kind"]) for i, p in segs.items()}
+    result = render.assemble(v, tl, product, vdir, cfg, rules, None, avatar.plan_segments(v, tl), reuse)
+    result["mode"], result["reused_from"] = mode, str(old_run)
+    result["qa"] = qa.check(v, tl, result, vdir, cfg, rules)
+    if result["qa"]["ok"]:           # keep the segments: the next redo reuses them again
+        for f in (vdir / "_work").iterdir():
+            if not (f.name.startswith("seg_") and f.suffix == ".mp4"):
+                shutil.rmtree(f, ignore_errors=True) if f.is_dir() else f.unlink()
     return result

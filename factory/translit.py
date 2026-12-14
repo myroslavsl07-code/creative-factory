@@ -1,0 +1,90 @@
+"""Fair text comparison for «what was said» vs «what Whisper heard»: Latin is transliterated to
+Cyrillic and Ukrainian/Russian letter variants are folded, so «ITER» matches «итер».
+No dependencies: espeech_tts.py (own venv) imports this file too."""
+from __future__ import annotations
+
+import re
+
+_DIGRAPHS = {"sh": "ш", "ch": "ч", "zh": "ж", "kh": "х", "ck": "к", "ph": "ф", "th": "т", "oo": "у", "ee": "и"}
+_LATIN = {"a": "а", "b": "б", "c": "к", "d": "д", "e": "е", "f": "ф", "g": "г", "h": "х", "i": "и",
+          "j": "дж", "k": "к", "l": "л", "m": "м", "n": "н", "o": "о", "p": "п", "q": "к", "r": "р",
+          "s": "с", "t": "т", "u": "у", "v": "в", "w": "в", "x": "кс", "y": "и", "z": "з"}
+_FOLD = str.maketrans({"і": "и", "ї": "и", "є": "е", "ґ": "г", "ё": "е", "э": "е", "ъ": "", "ь": "", "ʼ": "", "'": ""})
+
+# numeral gender variants fold to one form: «двадцать две» == «22» (= «двадцать два»)
+_GENDER = {"две": "два", "одна": "один", "одно": "один", "обе": "оба"}
+
+_ONES = "ноль один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать".split()
+_TENS = "_ _ двадцать тридцать сорок пятьдесят шестьдесят семьдесят восемьдесят девяносто".split()
+_HUND = "_ сто двести триста четыреста пятьсот шестьсот семьсот восемьсот девятьсот".split()
+
+
+def number_words(n: int) -> str:
+    """Russian cardinal (nominative) for 0..999999: enough to compare «1957» with its spelling."""
+    if n >= 1000:
+        th, rest = divmod(n, 1000)
+        last = th % 10 if th % 100 not in range(11, 20) else 0
+        head = number_words(th).replace("один", "одна").replace("два", "две") if th % 100 not in (11, 12) else number_words(th)
+        word = "тысяча" if last == 1 else "тысячи" if last in (2, 3, 4) else "тысяч"
+        head = "" if th == 1 else head
+        return f"{head} {word} {number_words(rest) if rest else ''}".replace("  ", " ").strip()
+    h, r = divmod(n, 100)
+    out = [_HUND[h]] if h else []
+    if r >= 20:
+        out.append(_TENS[r // 10])
+        r %= 10
+    if r or not out:
+        out.append(_ONES[r])
+    return " ".join(out)
+
+
+def to_cyrillic(s: str) -> str:
+    w = s.lower()
+    for k, v in _DIGRAPHS.items():
+        w = w.replace(k, v)
+    return "".join(_LATIN.get(ch, ch) for ch in w)
+
+
+def norm_words(s: str) -> list[str]:
+    """Words in one alphabet, letters/digits only, variant letters folded."""
+    s = re.sub(r"\d{1,6}", lambda m: " " + number_words(int(m.group())) + " ", s)
+    s = to_cyrillic(s).translate(_FOLD)
+    return [_GENDER.get(w, w) for w in re.sub(r"[^а-я0-9 ]", " ", s).split()]
+
+
+def norm_letters(s: str) -> str:
+    return "".join(norm_words(s))
+
+
+def _lev1(a: str, b: str) -> bool:
+    """True when a and b differ by at most one inserted, deleted or replaced letter."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    i = 0
+    while i < min(len(a), len(b)) and a[i] == b[i]:
+        i += 1
+    if len(a) == len(b):
+        return a[i + 1:] == b[i + 1:]
+    s, l = (a, b) if len(a) < len(b) else (b, a)
+    return s[i:] == l[i + 1:]
+
+
+def same_word(a: str, b: str) -> bool:
+    """Strict: equal after normalisation; words of 6+ letters may differ by one letter."""
+    return a == b or (min(len(a), len(b)) >= 6 and _lev1(a, b))
+
+
+def word_score(expected: str, heard: str) -> float:
+    """Word-level intelligibility 0..1: matched words in order (LCS) / the longer word list."""
+    e, h = norm_words(expected), norm_words(heard)
+    if not e or not h:
+        return 0.0
+    prev = [0] * (len(h) + 1)
+    for x in e:
+        cur = [0]
+        for j, y in enumerate(h):
+            cur.append(prev[j] + 1 if same_word(x, y) else max(prev[j + 1], cur[j]))
+        prev = cur
+    return prev[-1] / max(len(e), len(h))

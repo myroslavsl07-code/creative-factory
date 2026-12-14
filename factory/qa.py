@@ -88,6 +88,13 @@ def check(variant: dict, timeline: dict, result: dict, vdir: Path, cfg: dict, ru
         result["heard"] = heard
         add("voice_intelligible", heard["similarity"] >= rules["min_voice_similarity"],
             f"{heard['similarity']:.0%} of the script heard back by Whisper")
+    if timeline.get("mode") == "elevenlabs":    # the paid voice is heard back too, in its language
+        from . import local_voice
+        lang = (variant.get("voice") or {}).get("language", "uk")
+        heard = local_voice.listen(vdir / timeline["audio"], " ".join(b.get("voice_text") or b["text"] for b in variant["beats"]), cfg, lang)
+        result["heard"] = heard
+        add("voice_intelligible", heard["similarity"] >= rules["min_voice_similarity"],
+            f"{heard['similarity']:.0%} of the script heard back by Whisper ({lang})")
     if timeline.get("mode") == "espeech":     # every take was heard back by Whisper while voicing
         worst = min(timeline["matches"]) if timeline.get("matches") else 0
         add("voice_intelligible", worst >= rules["min_voice_similarity"],

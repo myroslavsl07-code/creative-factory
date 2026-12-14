@@ -13,7 +13,11 @@ Your job is to find what would make THIS video fail with a TikTok viewer or miss
 a hook that does not stop the thumb in 3 s, a beat that adds nothing, a picture that does not show
 what the voice says, text unreadable on a phone, a promise the video does not keep, a CTA that
 asks for the wrong thing, length that drags, an invented number, a continuity break with earlier
-episodes. Not taste you cannot justify.
+episodes, a broken body on the sheet (a third arm, a floating hand, a limb out of the torso, a
+stretched or sheared shape — rule «one whole body» in `CLAUDE.md`; that is always a `блокер`).
+A face you cannot read (eyes boxed or covered), crossed or knotted arms, or light drawn as a dot grid
+(rules «Faces read, arms stay simple», «Light is a smooth gradient») is a `блокер` too.
+Not taste you cannot justify.
 
 Output ONLY this, nothing before or after:
 

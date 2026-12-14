@@ -26,7 +26,7 @@ from dotenv import load_dotenv
 from num2words import num2words
 
 from .common import ROOT
-from .voice import _beat_spans, _timeline
+from .voice import _timeline, _voice_spans, retime_to_captions, spoken_of
 
 LATIN = {"a": "а", "b": "б", "c": "к", "d": "д", "e": "е", "f": "ф", "g": "г", "h": "х", "i": "і",
          "j": "дж", "k": "к", "l": "л", "m": "м", "n": "н", "o": "о", "p": "п", "q": "к", "r": "р",
@@ -107,7 +107,7 @@ def _trim(pcm: np.ndarray, sr: int, keep_sec: float = 0.03) -> np.ndarray:
 
 def synthesize(beats: list[dict], out_dir: Path, cfg: dict) -> dict:
     lc = cfg["voice"]["local"]
-    text, spans = _beat_spans(beats)
+    text, spans = _voice_spans(beats)          # the spoken spelling; captions are re-timed below
     starts, ends = [0.0] * len(text), [0.0] * len(text)
     chunks, t, sr = [], 0.0, 22050
     for k, ((s, e), beat) in enumerate(zip(spans, beats)):
@@ -148,8 +148,9 @@ def synthesize(beats: list[dict], out_dir: Path, cfg: dict) -> dict:
         wf.setframerate(sr)
         wf.writeframes(np.concatenate(chunks).tobytes())
     spoken_text = " ".join(speakable(w) for w in text.split())
+    ctext, cspans, starts, ends = retime_to_captions(beats, text, spans, starts, ends)
     return {"audio": audio.name, "mode": "local", "chars": len(text), "spoken_text": spoken_text,
-            **_timeline(text, spans, starts, ends, t)}
+            **_timeline(ctext, cspans, starts, ends, t)}
 
 
 # --- Whisper as a listener ----------------------------------------------------------------------
@@ -170,14 +171,14 @@ def _load_16k(path: Path) -> np.ndarray:
 
 
 def _letters(s: str) -> str:
-    return re.sub(r"[^абвгґдеєжзиіїйклмнопрстуфхцчшщьюя]", "", s.lower().replace("ʼ", "'"))
+    from .translit import norm_letters       # Latin and Cyrillic compared in one alphabet
+    return norm_letters(s)
 
 
-def listen(audio_path: Path, expected: str, cfg: dict) -> dict:
-    segs, _ = _whisper(cfg["voice"]["whisper_model"]).transcribe(_load_16k(audio_path), language="uk")
+def listen(audio_path: Path, expected: str, cfg: dict, language: str = "uk") -> dict:
+    segs, _ = _whisper(cfg["voice"]["whisper_model"]).transcribe(_load_16k(audio_path), language=language)
     heard = " ".join(s.text.strip() for s in segs)
     heard_spoken = " ".join(speakable(w) for w in heard.split())  # «1299» heard as digits → words
-    # autojunk=False: on texts over 200 chars difflib otherwise drops frequent letters as "junk"
-    # and the score collapses to ~0 for a perfectly intelligible track.
-    ratio = difflib.SequenceMatcher(None, _letters(expected), _letters(heard_spoken), autojunk=False).ratio()
+    from .translit import word_score         # strict, word-level; Latin/digits normalised
+    ratio = word_score(expected, heard_spoken)
     return {"heard": heard, "similarity": round(ratio, 3)}

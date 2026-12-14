@@ -11,6 +11,7 @@ Without --spend everything runs in $0 preview mode: silent voice track, placehol
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -77,6 +78,10 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("make", help="render one video from a storyboard YAML")
     p.add_argument("storyboard")
     p.add_argument("--spend", action="store_true")
+    p.add_argument("--reuse", help="RUN_DIR of a finished ElevenLabs run: keep its voice and pictures, redo only --redo scenes")
+    p.add_argument("--redo", help="with --reuse: scene numbers (as on the sheet) to voice and draw again, e.g. 9 or 9,10")
+    p.add_argument("--redo-picture", help="with --reuse: scene numbers whose PICTURE is drawn again; voice and timeline of the run stay as they are ($0, no ElevenLabs)")
+    p.add_argument("--max-chars", type=int, default=250, help="with --reuse: stop before spending if the redone lines are longer")
     p = sub.add_parser("new-project", help="create projects/<slug>/ with project.yaml and a theme to tune")
     p.add_argument("slug")
     p.add_argument("--name")
@@ -104,6 +109,16 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("frames", help="frames of a finished video per scene with its line (QA)")
     p.add_argument("run_dir")
     p.add_argument("--variant", default="v01")
+    p = sub.add_parser("bible-check", help="storyboard vs the project's bible.md: scenes, voice, on-screen texts, tags")
+    p.add_argument("storyboard")
+    p.add_argument("--episode", type=int, required=True)
+    p = sub.add_parser("promo-check", help="an episode's promo.md (captions, hashtags, cover) vs platform limits and facts")
+    p.add_argument("promo")
+    p.add_argument("storyboard")
+    p = sub.add_parser("voice-test", help="short PAID ElevenLabs takes with different settings, measured")
+    p.add_argument("project")
+    p.add_argument("--text", required=True)
+    p.add_argument("--takes", required=True, help="JSON list of takes or @file.json: [{name, model_id, settings}]")
     p = sub.add_parser("approve", help="mark a project's style as approved")
     p.add_argument("project")
     p = sub.add_parser("brief")
@@ -138,6 +153,32 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "copy-scene":
         print(f"copied: {project.copy_scene(project.find(a.project), a.name)}")
         return 0
+    if a.cmd == "bible-check":
+        from . import bible_check
+        res = bible_check.check(a.storyboard, a.episode)
+        print(f"scenes: {res['scenes']} (bible: {res['bible_scenes']})")
+        for issue in res["issues"]:
+            print(f"  ✗ {issue}")
+        print("В кадре по библии (сверить по листу):")
+        for f in res["frames"]:
+            print(f"  {f}")
+        print("bible-check: ok" if res["ok"] else "bible-check: FAILED")
+        return 0 if res["ok"] else 1
+    if a.cmd == "promo-check":
+        from . import promo_check
+        res = promo_check.check(a.promo, a.storyboard)
+        print(f"platforms: {', '.join(res['platforms']) or '-'}")
+        for issue in res["issues"]:
+            print(f"  ✗ {issue}")
+        print("promo-check: ok" if res["ok"] else "promo-check: FAILED")
+        return 0 if res["ok"] else 1
+    if a.cmd == "voice-test":
+        from . import voice_tune
+        raw = Path(a.takes[1:]).read_text(encoding="utf-8") if a.takes.startswith("@") else a.takes
+        out = voice_tune.run(a.project, a.text, json.loads(raw))
+        print(voice_tune.table(out))
+        print(f"files: {out}")
+        return 0
     if a.cmd == "approve":
         print(f"style approved: {project.approve(project.find(a.project))}")
         return 0
@@ -167,14 +208,29 @@ def main(argv: list[str] | None = None) -> int:
         out = Path(a.out) if a.out else pdir / "assets" / f"still_{a.template}_{a.t:.1f}s.png"
         cfg = load_config()
         w, h, fps = cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"]
-        with SceneRenderer(w, h, fps, load_theme(str(pdir / "theme.yaml")), project.scene_dirs(pdir)[:-1]) as r:
-            out.write_bytes(r.still(a.template, params, a.t, a.dur))
+        theme = load_theme(str(pdir / "theme.yaml"))
+        with SceneRenderer(w, h, fps, theme, project.scene_dirs(pdir)[:-1]) as r:
+            png = r.still(a.template, params, a.t, a.dur)
+        from .render import pixelate_image
+        if (theme.get("style") or {}).get("pixel"):          # show the pixel look the video gets
+            import io as _io
+            from PIL import Image
+            pixelate_image(Image.open(_io.BytesIO(png)), theme).save(out)
+        else:
+            out.write_bytes(png)
         print(f"still: {out}")
         return 0
     if a.cmd == "make":
         run_dir = storyboard.plan(a.storyboard)
         _print_plan(run_dir)
-        results = pipeline.render_run(run_dir, spend=a.spend)
+        kw = {}
+        if a.reuse:
+            from . import splice
+            if bool(a.redo) == bool(a.redo_picture):
+                ap.error("--reuse needs exactly one of --redo (new voice, --spend) or --redo-picture (picture only)")
+            kw = {"reuse": Path(a.reuse), "redo": splice.parse_redo(a.redo or a.redo_picture, storyboard.load(a.storyboard)["scenes"]),
+                  "max_chars": a.max_chars, "picture_only": bool(a.redo_picture)}
+        results = pipeline.render_run(run_dir, spend=a.spend, **kw)
         _print_results(run_dir, results)
         return 0 if all(r.get("qa", {}).get("ok") for r in results.values()) else 1
     if a.cmd in ("plan", "run"):

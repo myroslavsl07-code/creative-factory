@@ -34,6 +34,8 @@ def load(path: Path | str) -> dict:
             tpl = (sc.get("visual") or {}).get("template")
             if tpl not in known:
                 raise ValueError(f"scene {i + 1}: visual.template {tpl!r} not in {sorted(known)}")
+    if pdir and (project.load(pdir).get("rules") or {}):
+        sb["_rules"] = project.load(pdir)["rules"]   # the project's own limits over library/rules.yaml
     return sb
 
 
@@ -51,14 +53,15 @@ def to_variant(sb: dict) -> dict:
     beats = [{"role": f"scene{i + 1}", "kind": KINDS[sc["kind"]], "text": sc["text"].strip(),
               **({"visual": sc["visual"]} if sc.get("visual") else {}),
               # a cloned voice can slow a line down (a weighty hook) or hold a pause after it
-              **{k: sc[k] for k in ("voice_speed", "pause_after", "voice_group", "voice_pause_before", "voice_trim") if k in sc}}
+              **{k: sc[k] for k in ("voice_speed", "pause_after", "voice_group", "voice_pause_before", "voice_trim", "voice_text") if k in sc}}
              for i, sc in enumerate(sb["scenes"])]
     return {"id": "v01", "hook_id": "storyboard", "hook_type": sb.get("hook_type", "storyboard"),
             "format": sb.get("format", "storyboard"), "beats": beats, "avatar": sb.get("hero", "default"),
             "cta_id": "storyboard", "cta_card": "", "endcard": False, "hold_sec": sb.get("hold_sec", 1.5),
             "hook_title": sb.get("hook_title", True), "theme": sb.get("theme"),
             "scene_dirs": sb.get("_scene_dirs", []),
-            **({"voice": sb["_voice"]} if sb.get("_voice") else {})}
+            **({"voice": sb["_voice"]} if sb.get("_voice") else {}),
+            **({"rules": sb["_rules"]} if sb.get("_rules") else {})}
 
 
 def lint(variant: dict, sb: dict) -> dict:
@@ -71,6 +74,10 @@ def lint(variant: dict, sb: dict) -> dict:
             for num in re.findall(r"\d+(?:[.,]\d+)?", s):
                 if num not in known:
                     result["issues"].append(f"{beat['role']}: число {num} на екрані відсутнє у facts")
+    for beat in variant["beats"]:        # digits in the TTS spelling are numbers too (spelled-out words are fine)
+        for num in re.findall(r"\d+(?:[.,]\d+)?", beat.get("voice_text") or ""):
+            if num not in known:
+                result["issues"].append(f"{beat['role']}: число {num} у voice_text відсутнє у facts")
     result["ok"] = not result["issues"]
     return result
 
@@ -85,8 +92,9 @@ def plan(path: Path | str) -> Path:
             sb["theme"] = str(project.theme_path(pdir))
         sb["_scene_dirs"] = [str(d) for d in project.scene_dirs(pdir)[:-1]]
         voice_cfg = project.load(pdir).get("voice") or {}
-        if voice_cfg.get("engine") == "espeech":      # the project's own cloned voice
-            sb["_voice"] = {**voice_cfg, "_project_dir": str(pdir)}
+        if voice_cfg.get("engine") in ("espeech", "elevenlabs"):   # the project's own voice
+            sb["_voice"] = {**voice_cfg, "_project_dir": str(pdir),
+                            "language": project.load(pdir).get("language", "uk")}
     variant = to_variant(sb)
     variant["lint"] = lint(variant, sb)
     run_dir = project.runs_dir(pdir) / f"{dt.datetime.now():%Y-%m-%d_%H%M%S}_{sb['id']}"

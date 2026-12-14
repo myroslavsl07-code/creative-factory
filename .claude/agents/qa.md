@@ -7,6 +7,8 @@ model: sonnet
 
 You check one rendered episode. You get the episode folder and the run folder.
 
+0. A series project (`bible.md` in the project): run `bible-check <episode>/storyboard.yaml --episode <n>`;
+   a failure is a `блокер`.
 1. Read `<run>/results.json` → `v01.qa.checks`: every mechanical check (resolution, fps, hook by
    3 s, speech pace, motion smoothness, voice heard back by Whisper, exports). Any `ok: false` is a
    failure; quote its `detail`.
@@ -18,7 +20,15 @@ You check one rendered episode. You get the episode folder and the run folder.
      no typos vs `text`;
    - artifacts: black/frozen/empty frames, objects cut by the frame edge, text overflow, broken
      glyphs, a scene that looks pasted on instead of part of the world;
-   - the end: CTA visible and held long enough to read.
+   - the end: CTA visible and held long enough to read;
+   - bodies (rule «one whole body» in `CLAUDE.md`): for every character in every scene count the
+     head, arms, legs and hands and check each grows from its joint: no third arm, no floating or
+     doubled hand, no limb out of the side of the torso, no head off its neck, no stretched or
+     sheared shape. Zoom in (extract a full-size frame) whenever a tile is too small to count. Any
+     break is a `блокер`.
+   - faces and arms (rule «Faces read, arms stay simple»): eyes, brows and mouth visible on every
+     face, no boxed eyes, no hair/tag over the face, no crossed or knotted arms, no bowed legs → `блокер`;
+   - light (rule «Light is a smooth gradient»): a lamp cone, glow or wave drawn as a dot/checker grid → `блокер`.
 3. If something needs motion to judge (a jump, a flicker), extract a few frames around it with the
    factory's ffmpeg (`python -c "from factory.common import ffmpeg_exe; print(ffmpeg_exe())"`).
 

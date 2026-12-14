@@ -71,11 +71,12 @@ def transcript(ref: Path, device: str) -> str:
 
 
 def score(text: str, heard: str) -> float:
-    """1.0 = Whisper heard exactly the text (word-level similarity)."""
-    import difflib
-    import re
-    w = lambda t: re.sub(r"[^а-яa-z0-9 ]", " ", t.lower().replace("ё", "е")).split()
-    return difflib.SequenceMatcher(None, w(text), w(heard)).ratio()
+    """1.0 = Whisper heard exactly the text: strict word-level score (translit.word_score)."""
+    try:
+        from translit import word_score          # run as a script: factory/ is on sys.path
+    except ImportError:
+        from factory.translit import word_score
+    return word_score(text, heard)
 
 
 def accentizer():
@@ -156,7 +157,9 @@ def run_job(job_path: Path) -> None:
         best = None
         for k in range(job.get("takes", 3)):
             wav, sr = tts(u["text"], speed, job.get("seed", 7) + k)
-            sc = score(u["text"], asr(wav, sr))
+            heard = asr(wav, sr)
+            sc = score(u["text"], heard)
+            print(f"  take {k + 1}: {sc:.2f} heard: {heard}", flush=True)
             if best is None or sc > best[0]:
                 best = (sc, wav)
             if sc >= 0.999:            # a take Whisper hears word for word: no need for more
