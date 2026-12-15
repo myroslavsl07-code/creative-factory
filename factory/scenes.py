@@ -72,7 +72,14 @@ class SceneRenderer:
         os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(ROOT / "models" / "playwright"))
         from playwright.sync_api import sync_playwright
         self._pw = sync_playwright().start()
-        self._browser = self._pw.chromium.launch()
+        try:
+            self._browser = self._pw.chromium.launch()
+        except Exception:
+            # __exit__ is not called when __enter__ raises: stop Playwright here, or its event loop stays
+            # running and every later sync_playwright() fails with "Sync API inside the asyncio loop"
+            self._pw.stop()
+            self._pw = None
+            raise
         return self
 
     def __exit__(self, *exc):

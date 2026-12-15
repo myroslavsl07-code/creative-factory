@@ -18,6 +18,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # factory/scenes.py looks for Chromium in models/playwright (setdefault): install it there too
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/models/playwright
     steps:
       - uses: actions/checkout@v4
 
