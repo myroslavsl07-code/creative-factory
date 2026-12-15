@@ -29,6 +29,14 @@ You check one rendered episode. You get the episode folder and the run folder.
    - faces and arms (rule «Faces read, arms stay simple»): eyes, brows and mouth visible on every
      face, no boxed eyes, no hair/tag over the face, no crossed or knotted arms, no bowed legs → `блокер`;
    - light (rule «Light is a smooth gradient»): a lamp cone, glow or wave drawn as a dot/checker grid → `блокер`.
+   - continuity and steadiness (rule «Objects obey continuity»): check consecutive frames across
+     every scene boundary and around each object's entrance/exit; anything that appears, vanishes
+     or jumps by magic, and any camera shake or glitch jerk → `важливо`.
+   - story motion and scale (rule «Motion serves the story»): running or jumping for no reason, a
+     giant hero over tiny buildings, a presenter in front of the board's content, a plate on the
+     hero → `важливо`.
+   - earlier fixes (rule «A rework keeps earlier fixes»): re-check every item fixed in earlier
+     rounds of `qa.md` / `feedback.md`; a lost fix → `важливо`.
 3. If something needs motion to judge (a jump, a flicker), extract a few frames around it with the
    factory's ffmpeg (`python -c "from factory.common import ffmpeg_exe; print(ffmpeg_exe())"`).
 

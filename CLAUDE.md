@@ -24,7 +24,7 @@ Commands the agents use:
 | `bible-check EP/storyboard.yaml --episode N` | a series project (`bible.md`): voice verbatim, on-screen texts in params, speaker tags |
 | `promo-check EP/promo.md EP/storyboard.yaml` | posting package (/promo): first line, hashtag count, cover, numbers vs `facts` |
 | `voice-test PROJECT --text ... --takes @f.json` | short PAID ElevenLabs takes with different settings, measured by Whisper (pick settings) |
-| `make EP/storyboard.yaml` | render; prints the run folder; exit 1 if mechanical QA failed |
+| `make EP/storyboard.yaml [--draft]` | render; prints the run folder; exit 1 if mechanical QA failed. `--draft` voices with the project's `voice.draft` (free local voice) without touching `project.yaml` |
 | `frames RUN_DIR` | frames of the finished video per scene with its line → `RUN_DIR/v01/qa_frames.png` |
 
 ## Where things live
@@ -75,3 +75,15 @@ Commands the agents use:
   glitch jerks; cuts are clean, and smooth transitions into device visualisations are fine. Keep
   the opening calm and in one place, with few cuts. QA marks a magic jump as `важливо` and
   jitter as `важливо`.
+- **Motion serves the story; people are human-sized.** Dynamics come from meaningful action (the
+  hero explains, points, handles a hologram, walks to a machine) and cuts to device shots, never from
+  running or jumping for its own sake. The hero is human-sized in the world: doors, windows,
+  railings and tall buildings around him, never a giant over tiny houses. A presenter stands BESIDE
+  a board or screen, always on the same side, never in front of its content; the pointer arm is at
+  chest or shoulder height, and no plate lies on the hero. QA marks a break as `важливо`.
+- **A rework keeps earlier fixes.** When scenes are reworked, every fix from earlier `qa.md` /
+  `feedback.md` rounds still has to hold (a cut that was added, a walk cycle, a removed backing).
+  QA re-checks the earlier fixed items; a lost fix is `важливо`.
+- **Length margin for the paid voice.** The ElevenLabs final can run ~6% longer than the local
+  draft: keep the draft at most ~93% of `max_duration_sec`. A final that is still too long is
+  tightened for $0 first (`voice_max_gap` in the storyboard reuses the paid take), never re-voiced.

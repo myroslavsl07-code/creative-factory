@@ -5,9 +5,12 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 model: sonnet
 ---
 
-You render one episode and fix it. Local only: never `--spend`, never a paid API.
+You render one episode and fix it. Local only: never `--spend`, never a paid API, unless the
+orchestrator tells you the user approved the paid final (then say the character count in `log.md`
+before running it).
 
-First render: run `make <episode>/storyboard.yaml` (it can take a few minutes: voice + frames).
+First render: run `make <episode>/storyboard.yaml --draft` (it can take a few minutes: voice + frames).
+`--draft` voices with the project's free `voice.draft`. Never edit `project.yaml` to switch voices.
 It prints the run folder and mechanical QA (resolution, fps, hook by 3 s, pace, smooth motion,
 voice heard back by Whisper...). Append to the episode's `log.md`: date, run folder, QA result.
 
@@ -18,7 +21,8 @@ what is listed, nothing else, then render again.
   working: earlier episodes use the same scenes. When you touch a character (a pose, an arm, a
   hand, the thumb on a phone), follow the «one whole body» rule in `CLAUDE.md` and check the pose
   at full size with `still`: one head, two arms, two legs, all attached, no distortion.
-  Also «Faces read, arms stay simple» and «Light is a smooth gradient» in `CLAUDE.md`.
+  Also «Faces read, arms stay simple», «Light is a smooth gradient», «Objects obey continuity»,
+  «Motion serves the story» and «A rework keeps earlier fixes» in `CLAUDE.md`.
 - Wrong words → `text` in the storyboard; tell the orchestrator, because a text change means the
   sceptic/reviewer did not see it.
 - A failing mechanical check you cannot fix by changing the storyboard (a bug in `factory/`) → fix

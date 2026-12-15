@@ -82,6 +82,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--redo", help="with --reuse: scene numbers (as on the sheet) to voice and draw again, e.g. 9 or 9,10")
     p.add_argument("--redo-picture", help="with --reuse: scene numbers whose PICTURE is drawn again; voice and timeline of the run stay as they are ($0, no ElevenLabs)")
     p.add_argument("--max-chars", type=int, default=250, help="with --reuse: stop before spending if the redone lines are longer")
+    p.add_argument("--draft", action="store_true", help="voice with the project's voice.draft (free local voice), "
+                   "not its final voice; project.yaml stays as it is ($0)")
     p = sub.add_parser("new-project", help="create projects/<slug>/ with project.yaml and a theme to tune")
     p.add_argument("slug")
     p.add_argument("--name")
@@ -221,7 +223,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"still: {out}")
         return 0
     if a.cmd == "make":
-        run_dir = storyboard.plan(a.storyboard)
+        if a.draft and (a.spend or a.reuse):
+            ap.error("--draft is the free local voice: not with --spend or --reuse")
+        try:
+            run_dir = storyboard.plan(a.storyboard, draft=a.draft)
+        except ValueError as e:
+            ap.error(str(e))
         _print_plan(run_dir)
         kw = {}
         if a.reuse:

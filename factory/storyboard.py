@@ -82,7 +82,9 @@ def lint(variant: dict, sb: dict) -> dict:
     return result
 
 
-def plan(path: Path | str) -> Path:
+def plan(path: Path | str, draft: bool = False) -> Path:
+    """Plan a run of a storyboard. draft=True voices it with the project's `voice.draft` (the free local
+    voice, e.g. espeech) instead of its final voice, without touching project.yaml."""
     cfg = load_config()
     sb = load(path)
     pdir = project.for_path(path)
@@ -92,9 +94,15 @@ def plan(path: Path | str) -> Path:
             sb["theme"] = str(project.theme_path(pdir))
         sb["_scene_dirs"] = [str(d) for d in project.scene_dirs(pdir)[:-1]]
         voice_cfg = project.load(pdir).get("voice") or {}
+        if draft:
+            if not voice_cfg.get("draft"):
+                raise ValueError("--draft: project.yaml has no voice.draft (e.g. {engine: espeech, ref: ...})")
+            voice_cfg = {**{k: v for k, v in voice_cfg.items() if k != "draft"}, **voice_cfg["draft"]}
         if voice_cfg.get("engine") in ("espeech", "elevenlabs"):   # the project's own voice
             sb["_voice"] = {**voice_cfg, **({"max_gap": sb["voice_max_gap"]} if sb.get("voice_max_gap") else {}), "_project_dir": str(pdir),
                             "language": project.load(pdir).get("language", "uk")}
+    elif draft:
+        raise ValueError("--draft needs a storyboard inside a project (projects/<slug>/...) with voice.draft")
     variant = to_variant(sb)
     variant["lint"] = lint(variant, sb)
     run_dir = project.runs_dir(pdir) / f"{dt.datetime.now():%Y-%m-%d_%H%M%S}_{sb['id']}"

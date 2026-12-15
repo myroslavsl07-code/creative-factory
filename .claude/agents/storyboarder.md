@@ -26,7 +26,11 @@ Then:
    scene with a new param (keep old params working — earlier episodes use them), or
    `copy-scene` a shared one and change the copy. `renderAt(t)` must stay a pure function of `t`.
    Check a single frame with `still` while drawing.
-5. Characters: follow the «one whole body» rule in `CLAUDE.md`. Also «Faces read, arms stay simple» (no crossed or knotted arms, no covered or boxed eyes) and «Light is a smooth gradient, never a dither grid». For every pose you add or change
+5. Read the hard rules in `CLAUDE.md` before drawing: «Objects obey continuity» (nothing pops in
+   or out, no shake or glitch jerks, calm opening), «Motion serves the story» (no running for its
+   own sake, human scale, presenter beside the board), «A rework keeps earlier fixes» (when you
+   rework a scene, keep every fix from earlier `qa.md` / `feedback.md`).
+   Characters: follow the «one whole body» rule in `CLAUDE.md`. Also «Faces read, arms stay simple» (no crossed or knotted arms, no covered or boxed eyes) and «Light is a smooth gradient, never a dither grid». For every pose you add or change
    (lying, sitting, pointing, a close-up hand), render a `still` at full size and count: one head,
    two arms, two legs, every part attached at its joint, nothing stretched, sheared or poking
    through. Never make a pose by rotating another pose and adding a limb: draw it as its own pose of
