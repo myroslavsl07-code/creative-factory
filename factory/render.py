@@ -43,7 +43,11 @@ def _esc(text: str) -> str:
 def _dangling(word: str) -> bool:
     """A short word that belongs with the next one: в, з, і, на, до, из, и, a, to…"""
     bare = word.strip(".,!?…—-").lower()
-    return (word[-1:].isalpha() and len(word) <= 2) or bare in {"как", "что", "без", "для", "над", "под", "при", "про", "или", "это", "него", "меня", "тебя", "нас", "вас", "два", "две", "три", "четыре"}
+    return (word[-1:].isalpha() and len(word) <= 2) or bare in {"как", "что", "без", "для", "над", "под", "при", "про", "или", "это", "него", "меня", "тебя", "нас", "вас", "два", "две", "три", "четыре", "его", "так", "где", "нужна", "была", "были"}
+
+
+def _name_pair(a: str, b: str) -> bool:
+    return a[:1].isupper() and b[:1].isupper() and a[-1:].isalpha()
 
 
 def chunk_words(words: list[dict], max_words: int = 3, max_chars: int = 18) -> list[list[dict]]:
@@ -68,6 +72,9 @@ def chunk_words(words: list[dict], max_words: int = 3, max_chars: int = 18) -> l
                 continue
             # never leave a short preposition/conjunction hanging at the end ("проснулась в")
             carry: list[dict] = []
+            # never split a two-word name («Фриц / Штрассман»): a capitalised word followed by a capitalised one
+            if len(cur) > 1 and _name_pair(cur[-1]["text"], w["text"]):
+                carry.insert(0, cur.pop())
             while len(cur) > 1 and _dangling(cur[-1]["text"]):
                 carry.insert(0, cur.pop())
             chunks.append(cur)

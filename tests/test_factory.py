@@ -84,6 +84,14 @@ def test_caption_chunk_never_ends_on_a_hanging_preposition():
     assert " ".join(lines) == "Ночка проснулась в чужом лесу. И вдруг из дупла"
 
 
+def test_caption_chunk_never_splits_a_two_word_name():
+    text = "Декабрь 1938-го: Отто Хан и Фриц Штрассман расщепили ядро урана."
+    words = [{"text": t, "start": i, "end": i + 0.5} for i, t in enumerate(text.split())]
+    lines = [" ".join(w["text"] for w in c) for c in render.chunk_words(words)]
+    assert not any(line.endswith("Фриц") for line in lines), lines
+    assert " ".join(lines) == text
+
+
 def test_budget_guard_stops_before_overspend(tmp_path):
     cfg = load_config()
     cfg["budget"]["max_usd_per_run"] = 1.0
