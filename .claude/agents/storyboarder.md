@@ -40,3 +40,5 @@ Then:
 Return in at most 6 lines: the sheet path, scenes count, voice length estimate from `lint`, and
 anything you could not draw. If the project's style is not approved (`approved: false` in
 `theme.yaml`), say so: the orchestrator must show the sheet to the user before going on.
+
+Voices: a line a character says aloud gets that character's voice — `speaker:` on the scene, or `says: [{speaker, text}]` for a phrase inside it (names from `voice.speakers` in `project.yaml`, see `docs/storyboard.md`). The narrator's own words stay without a speaker. Every line is leveled to the same loudness; when the story says a character whispers or shouts, mark it (`voice_level: whisper` on the scene, `level: whisper` in `says`; also `quiet`, `loud`), otherwise the whisper is made as loud as the rest.

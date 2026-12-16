@@ -1,0 +1,88 @@
+# Пул голосов. Платная озвучка (ElevenLabs) идёт ТОЛЬКО голосами, у которых здесь стоит дата `approved`:
+# её ставит пользователь (или агент — после его явного «да» в чате, с датой этого «да»).
+# Голос без даты — кандидат: его можно прослушать (`factory voice-test`), но ролик им не озвучить.
+# Как добавить голос: проба → пользователь слушает → запись здесь с датой. Правило: CLAUDE.md.
+#
+# name — как голос называется в библиотеке ElevenLabs; archetype — роль, под которую он выбран:
+# персонажу серии берут голос его архетипа. Голоса звучат как есть: без эффектов, только ровная громкость.
+# Архетипы 1, 2, 4–12 выбраны пользователем 16.12.2026 из 33 проб (по три на архетип).
+
+elevenlabs:
+  0BcDz9UPwL3MpsnTeUlO:
+    name: "Denis — Pleasant, Engaging and Friendly"
+    gender: male
+    archetype: 1. рассказчик-герой, обычный парень 25–35, от первого лица
+    approved: "2026-12-16"
+  PPkwU5heaNpGBynlI7X7:
+    name: "Yana — Warm Storyteller"
+    gender: female
+    archetype: 2. рассказчица-героиня 25–35, от первого лица
+    approved: "2026-12-16"
+  3EuKHIEZbSzrHGNmdYsx:
+    name: "Nikolay — Confident, Clear and Engaging"
+    gender: male
+    archetype: 3. ведущий фактов, уверенный, с напором
+    approved: "2026-12-14"      # выбран пользователем для neon-facts
+  GCJjzoSdli4nhmBTHdxv:
+    name: "Maximus — Confident & Assertive"
+    gender: male
+    archetype: 4. начальник-самодур 45–60, давит
+    approved: "2026-12-16"
+  d60rsXo2p0OwikDR5bS7:
+    name: "Olga Orlova — Clear and Engaging"
+    gender: female
+    archetype: 5. начальница / HR, холодная и вежливая
+    approved: "2026-12-16"
+  VlCYpQzyafIQIhmvxR2w:
+    name: "Pavel — Warm Conversational Narrator"
+    gender: male
+    archetype: 6. спокойный взрослый, «голос разума» (наставник, юрист, новый менеджер)
+    approved: "2026-12-16"
+  kwajW3Xh5svCeKU5ky2S:
+    name: "Dmitry — Clear and Energetic"
+    gender: male
+    archetype: 7. коллега-приятель, молодой, быстрый
+    approved: "2026-12-16"
+  YjESejviApN7SHrbfnA2:
+    name: "Nastya"
+    gender: female
+    archetype: 8. коллега-подруга, молодая, эмоциональная
+    approved: "2026-12-16"
+  0vJ96DzHePfGJitmI6UX:
+    name: "Ivan — New Year Storyteller"
+    gender: male
+    archetype: 9. пожилой человек (сосед, ветеран, учёный)
+    approved: "2026-12-16"
+  Jy9A3l4WDp3IWeJMxJaW:
+    name: "Vishnevski — Deep"
+    gender: male
+    archetype: 10. официальный голос (письмо, объявление, «в сети ответили»)
+    approved: "2026-12-16"
+  drOVtcvHhJKNEXv5h1l5:
+    name: "Vladislav — Engaging and Clear"
+    gender: male
+    archetype: 11. скандалист / клиент, высокий, на взводе
+    approved: "2026-12-16"
+  8jZuc16g7EAxSX50j836:
+    name: "Artemiy — Warm & Expressive"
+    gender: male
+    archetype: 12. невозмутимый ироничный рассказчик
+    approved: "2026-12-16"
+
+  # --- не утверждены ---
+  tbqTwoONfxXcnE8FHMi3:
+    name: "Dreamer — Joyful & Dreamy"
+    gender: male
+    approved: false             # отклонён пользователем 16.12.2026 (сюжет и голоса admin не нравятся)
+  HcaxAsrhw4ByUo4CBCBN:
+    name: "Maxim — Calm & Neutral"
+    gender: male
+    approved: false             # стоит в admin-pixel; в пробах 16.12.2026 выбран другой (Pavel)
+  ouyTiWqmHA5WI5bbX7zj:
+    name: "Mikhail — Confident and Emotional"
+    gender: male
+    approved: false             # в пробах 16.12.2026 выбран другой (Maximus)
+  EDpEYNf6XIeKYRzYcx4I:
+    name: "Mariia — Measured, Calm and Engaging"
+    gender: female
+    approved: false             # проба в workplace-stories ep01, пользователем не выбрана

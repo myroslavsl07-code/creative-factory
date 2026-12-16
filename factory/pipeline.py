@@ -165,7 +165,10 @@ def _render_redo(v, product, vdir, run_dir, cfg, rules, mode, old_run: Path, red
                          f"scene {i + 1}: {take['chars']} chars" + (" (cached take, $0)" if take["cached"] else ""))
             paid += 0 if take["cached"] else take["chars"]
             inside = [w for w in tl["words"] if tl["beats"][i]["start"] <= w["start"] < tl["beats"][i]["end"]]
-            new_audio = splice.decode(vdir / take["audio"])
+            from . import loudness            # the new take as loud as the rest of the video
+            new_audio = loudness.leveled(splice.decode(vdir / take["audio"]), splice.SR,
+                                         (v.get("voice") or {}).get("level_db") or loudness.TARGET_DB,
+                                         loudness.offset_of(beat.get("voice_level")))
             audio, shift = splice.splice_audio(audio, inside[0]["start"], inside[-1]["end"], new_audio,
                                                take["words"][0]["start"], take["words"][-1]["end"], fps)
             tl = splice.splice_timeline(tl, i, take["words"], take["words"][0]["start"], shift, fps,
@@ -174,6 +177,7 @@ def _render_redo(v, product, vdir, run_dir, cfg, rules, mode, old_run: Path, red
             print(f"scene {i + 1}: new voice {take['duration']:.2f}s, the video is {shift / fps:+.2f}s longer", flush=True)
         splice.write_wav(vdir / "voice.wav", audio)
         tl["mode"] = "elevenlabs"
+        tl.pop("voice_spans", None)            # the splice moved the lines: QA measures scene by scene
         tl["chars"] = sum(len(voice.spoken_of(b)) for b in v["beats"])
         tl["paid_chars"], tl["reused_from"] = paid, str(old_run)
         write_json(vdir / "timeline.json", tl)

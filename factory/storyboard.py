@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-from . import costs, project, report, script
+from . import costs, loudness, project, report, script
 from .common import library, load_config, load_yaml, write_json
 from .scenes import templates
 
@@ -35,6 +35,8 @@ def load(path: Path | str) -> dict:
             if tpl not in known:
                 raise ValueError(f"scene {i + 1}: visual.template {tpl!r} not in {sorted(known)}")
     proj = project.load(pdir) if pdir else {}
+    if pdir:
+        sb["_speakers"] = sorted((proj.get("voice") or {}).get("speakers") or {})
     if proj.get("rules"):
         sb["_rules"] = dict(proj["rules"])           # the project's own limits over library/rules.yaml
     # What the linter needs to know about the project: language, how plates show numbers, the scene grid.
@@ -65,7 +67,7 @@ def to_variant(sb: dict) -> dict:
     beats = [{"role": f"scene{i + 1}", "kind": KINDS[sc["kind"]], "text": sc["text"].strip(),
               **({"visual": sc["visual"]} if sc.get("visual") else {}),
               # a cloned voice can slow a line down (a weighty hook) or hold a pause after it
-              **{k: sc[k] for k in ("voice_speed", "pause_after", "voice_group", "voice_pause_before", "voice_trim", "voice_text") if k in sc}}
+              **{k: sc[k] for k in ("voice_speed", "pause_after", "voice_group", "voice_pause_before", "voice_trim", "voice_text", "speaker", "says", "voice_level") if k in sc}}
              for i, sc in enumerate(sb["scenes"])]
     return {"id": "v01", "hook_id": "storyboard", "hook_type": sb.get("hook_type", "storyboard"),
             "format": sb.get("format", "storyboard"), "beats": beats, "avatar": sb.get("hero", "default"),
@@ -90,6 +92,18 @@ def lint(variant: dict, sb: dict) -> dict:
         for num in re.findall(r"\d+(?:[.,]\d+)?", beat.get("voice_text") or ""):
             if num not in known:
                 result["issues"].append(f"{beat['role']}: число {num} у voice_text відсутнє у facts")
+    for beat in variant["beats"]:        # who speaks: only the project's characters, only their own words
+        spoken = beat.get("voice_text") or beat["text"]
+        for who, phrase in [(beat.get("speaker"), None)] + [(s.get("speaker"), s.get("text", "")) for s in beat.get("says") or []]:
+            if who and who not in (sb.get("_speakers") or []):
+                result["issues"].append(f"{beat['role']}: голос «{who}» не описан в voice.speakers проекта")
+            if phrase is not None and phrase not in spoken:
+                result["issues"].append(f"{beat['role']}: says «{phrase}» — такой фразы нет в тексте голоса сцены")
+        for level in [beat.get("voice_level")] + [s.get("level") for s in beat.get("says") or []]:
+            try:
+                loudness.offset_of(level)
+            except ValueError as e:
+                result["issues"].append(f"{beat['role']}: {e}")
     result["warnings"] = _look_warnings(variant, sb, result)
     result["ok"] = not result["issues"]
     return result

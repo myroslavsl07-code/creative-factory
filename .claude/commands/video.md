@@ -66,7 +66,9 @@ show the sheet (path + one line per scene) and wait for OK before rendering.
 `dev` renders → `qa` checks → `НЕ ПРОЙШЛО` → `dev` fixes from `qa.md` → `qa` again. If the dev
 changed the voice text, the reviewer checks the storyboard again before the next render. After
 `qa_tries` failed tries: stop, show the user `qa.md`, ask (a failed QA is never decided alone).
-Render drafts with `make --draft` when the project has `voice.draft`.
+Render drafts with `make --draft` when the project has `voice.draft`. In a draft the characters
+(`voice.speakers`) speak with the project's one local voice at their own `pitch` and `speed`: no extra
+samples or downloads are needed for a test.
 
 ## 4. The user watches (if `draft` is in `ask_user`)
 
@@ -84,6 +86,14 @@ changed. Ask what to fix. Not in `ask_user` → the draft that passed QA counts 
   the final; do not offer paid APIs.
   1. In `storyboard.yaml`, `voice_text` spells Latin acronyms and numbers the way they are said
      («ARPA» → «АРПА»), so the paid take is right the first time.
+     Voices: only ones with an `approved` date in `library/voices.yaml` (the user's pool). A voice that is
+     not there stops `--spend` before any request: propose a candidate, let the user hear a short
+     `voice-test` take, and write the date only after their yes in chat. Never approve a voice yourself.
+     Give each character the voice of its archetype from the pool (`archetype` in `library/voices.yaml`).
+     Character voices (`speaker` / `says`): every character named in the storyboard needs a
+     `voice_id` in `voice.speakers`, or the narrator's paid voice reads that line. Each stretch of one
+     speaker is its own request; a stretch bought before is reused ($0). With characters the paid
+     final ran ~12% longer than the draft in the first test (59.7 s vs 53 s): keep that margin.
   2. Count the characters; above `automation.max_paid_chars` stop and ask. Say the count to the user and
      in `log.md`, then exactly ONE `make EP/storyboard.yaml --spend`.
   3. Re-time to the paid voice for $0: the dev tunes the params to the new `timeline.json`, then

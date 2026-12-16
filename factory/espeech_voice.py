@@ -28,9 +28,12 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     out_dir = Path(out_dir)
     pdir = Path(voice["_project_dir"])
     job = {"ref": str((pdir / voice["ref"]).resolve()), "speed": voice.get("speed", 1.0),
-           "gap": voice.get("beat_gap_sec", 0.45), "takes": voice.get("takes", 3), "nfe": voice.get("nfe", 64),
+           "gap": voice.get("beat_gap_sec", 0.45), "level_db": voice.get("level_db"), "takes": voice.get("takes", 3), "nfe": voice.get("nfe", 64),
+           "speakers": {name: {**s, **({"ref": str((pdir / s["ref"]).resolve())} if s.get("ref") else {})}
+                        for name, s in (voice.get("speakers") or {}).items()},
            "beats": [{"text": spoken_of(b), "speed": b.get("voice_speed", 1.0), "pause_after": b.get("pause_after", 0.0),
-                     "group": b.get("voice_group"), "trim": b.get("voice_trim"), "pause_before": b.get("voice_pause_before")}
+                     "group": b.get("voice_group"), "trim": b.get("voice_trim"), "pause_before": b.get("voice_pause_before"),
+                     "speaker": b.get("speaker"), "says": b.get("says"), "level": b.get("voice_level")}
                      for b in beats],
            "out_wav": str((out_dir / "voice.wav").resolve()), "out_json": str((out_dir / "voice_words.json").resolve())}
     (out_dir / "voice_job.json").write_text(json.dumps(job, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -67,4 +70,4 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
         mid = round((res["beats"][k]["end"] + res["beats"][k + 1]["start"]) / 2, 3)
         tl["beats"][k]["end"] = tl["beats"][k + 1]["start"] = mid
     return {"audio": "voice.wav", "mode": "espeech", "chars": len(text),
-            "matches": [b["match"] for b in res["beats"]], **tl}
+            "matches": [b["match"] for b in res["beats"]], "voice_spans": res.get("spans") or [], **tl}
