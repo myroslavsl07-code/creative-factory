@@ -30,6 +30,10 @@ You check one rendered episode. You get the episode folder and the run folder.
    - faces and arms (rule «Faces read, arms stay simple»): eyes, brows and mouth visible on every
      face, no boxed eyes, no hair/tag over the face, no crossed or knotted arms, no bowed legs → `блокер`;
    - light (rule «Light is a smooth gradient»): a lamp cone, glow or wave drawn as a dot/checker grid → `блокер`.
+   - text in its object (rule «Text stays inside what it belongs to»): every text drawn in a scene
+     (chat, phone or monitor screen, sign, plate, board, label, bubble) fits inside the screen or
+     object that carries it and inside the frame, with a margin; a text over the edge, cut by it or
+     hanging outside → `важливо`. Zoom in on small screens. Subtitles are not part of this check.
    - continuity and steadiness (rule «Objects obey continuity»): check consecutive frames across
      every scene boundary and around each object's entrance/exit; anything that appears, vanishes
      or jumps by magic, and any camera shake or glitch jerk → `важливо`.

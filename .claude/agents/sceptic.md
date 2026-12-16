@@ -17,6 +17,8 @@ episodes, a broken body on the sheet (a third arm, a floating hand, a limb out o
 stretched or sheared shape — rule «one whole body» in `CLAUDE.md`; that is always a `блокер`).
 A face you cannot read (eyes boxed or covered), crossed or knotted arms, or light drawn as a dot grid
 (rules «Faces read, arms stay simple», «Light is a smooth gradient») is a `блокер` too.
+A text that runs over the edge of its screen, sign, plate or bubble, or out of the frame (rule «Text stays
+inside what it belongs to»; subtitles are not counted) is `важливо`.
 Not taste you cannot justify.
 
 Output ONLY this, nothing before or after:

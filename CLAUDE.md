@@ -87,6 +87,13 @@ Commands the agents use:
   railings and tall buildings around him, never a giant over tiny houses. A presenter stands BESIDE
   a board or screen, always on the same side, never in front of its content; the pointer arm is at
   chest or shoulder height, and no plate lies on the hero. QA marks a break as `важливо`.
+- **Text stays inside what it belongs to.** Any text drawn in a scene (a chat message, a line on a
+  phone or monitor, a sign, a plate, a board, a label, a speech bubble, a name tag) fits inside the
+  screen or object that carries it, with a margin: it never runs over the edge, never gets cut by it
+  and never hangs outside it. A text that does not fit is shortened, wrapped or set smaller, or its
+  object is made bigger; and no text leaves the frame. This is not about the subtitles: captions are
+  laid over the video by the factory and follow their own rules. QA marks a text over the edge of its
+  object or of the frame as `важливо`.
 - **A rework keeps earlier fixes.** When scenes are reworked, every fix from earlier `qa.md` /
   `feedback.md` rounds still has to hold (a cut that was added, a walk cycle, a removed backing).
   QA re-checks the earlier fixed items; a lost fix is `важливо`.

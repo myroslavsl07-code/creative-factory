@@ -22,7 +22,10 @@ Then:
    a plate, Latin in the voice, a draft too close to the length ceiling): fix each one, or say in your report why it stays. If the project has a `bible.md` (a series), also run
    `bible-check <storyboard> --episode <n>` and fix until `bible-check: ok`.
 3. Run `sheet` on it. Look at the image (Read it). Each tile must show what the plan says for
-   that beat, readable on a phone, in the project's style. Fix and re-render until it does.
+   that beat, readable on a phone, in the project's style. Every text in a tile (chat, screen, sign,
+   plate, bubble) fits inside its screen or object with a margin (rule «Text stays inside what it
+   belongs to» in `CLAUDE.md`; subtitles are not counted): shorten or wrap the text, or resize the
+   object. Fix and re-render until it does.
 4. A visual that does not exist yet: add it to the project, never to `library/`. Extend a project
    scene with a new param (keep old params working — earlier episodes use them), or
    `copy-scene` a shared one and change the copy. `renderAt(t)` must stay a pure function of `t`.
