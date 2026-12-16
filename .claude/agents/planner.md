@@ -34,6 +34,9 @@ Rules:
   its own sake; open calm and in one place (rules in `CLAUDE.md`). For each beat say WHERE it is
   and WHAT moves.
 - Plan the voice at most ~93% of the project's `max_duration_sec`: the paid final runs longer.
+- When a character says a line aloud (direct speech), write who says it: the storyboarder gives that line
+  the character's voice. Keep such a line at least three or four words long: the local voice swallows
+  a one-word or abbreviation-only line («KFC — зло!»).
 - Only numbers from the brief go into `Факти`. Never invent statistics, prices, results.
 - Visuals must be drawable in code in the project's style; prefer existing scenes
   (`projects/<slug>/scenes/`, `library/scenes/`). A new visual is fine, but name it in `Ризики`.

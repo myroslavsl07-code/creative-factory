@@ -224,6 +224,8 @@ def elevenlabs(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict | str | N
     .cache/voice/<key>/ ($0): a picture-only re-render never pays twice."""
     if isinstance(vcfg, str):
         vcfg = {"voice_id": vcfg}
+    if any(b.get("speaker") or b.get("says") for b in beats) and (vcfg or {}).get("speakers"):
+        return elevenlabs_cast(beats, out_dir, cfg, vcfg)
     text, spans = _voice_spans(beats)
     cdir = VOICE_CACHE / voice_key(text, cfg, vcfg)
     audio = Path(out_dir) / "voice.mp3"
@@ -248,6 +250,79 @@ def elevenlabs(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict | str | N
     shutil.copyfile(audio, cdir / "voice.mp3")
     (cdir / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False), encoding="utf-8")
     return tl
+
+
+def cast_segments(beats: list[dict]) -> tuple[str, list[tuple[int, int, str | None]]]:
+    """The spoken text of a video and who says which stretch of it: [(start, end, speaker)] over the
+    text, None = the narrator. Neighbouring pieces of one speaker are one stretch (one request)."""
+    from .espeech_tts import beat_pieces
+    text, spans = _voice_spans(beats)
+    segs: list[tuple[int, int, str | None]] = []
+    for (s0, _), b in zip(spans, beats):
+        pos = s0
+        for p in beat_pieces({"text": spoken_of(b), "speaker": b.get("speaker"), "says": b.get("says")}):
+            k = text.index(p["text"], pos)
+            pos = k + len(p["text"])
+            if segs and segs[-1][2] == p["speaker"]:
+                segs[-1] = (segs[-1][0], pos, p["speaker"])
+            else:
+                segs.append((k, pos, p["speaker"]))
+    return text, segs
+
+
+def elevenlabs_cast(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict, turn_gap: float = 0.15) -> dict:
+    """Paid voice with characters: every stretch of one speaker is its own request with that speaker's
+    `voice_id` (voice.speakers.<name>.voice_id, plus its own `settings` if given; a speaker without a
+    voice_id is read by the narrator). The neighbouring text goes along as context, the clips are joined
+    with a short pause. A stretch bought before for the same text, context and voice is reused ($0)."""
+    import numpy as np
+    from . import splice
+    text, spans = _voice_spans(beats)
+    _, segs = cast_segments(beats)
+    starts, ends, known = [0.0] * len(text), [0.0] * len(text), [False] * len(text)
+    parts, t, all_cached, paid = [], 0.0, True, 0
+    for n, (a, z, who) in enumerate(segs):
+        spk = (vcfg.get("speakers") or {}).get(who) or {}
+        vc = {**vcfg, **{k: spk[k] for k in ("voice_id", "settings", "model_id", "seed") if spk.get(k) is not None}}
+        seg, prev, nxt = text[a:z], text[max(0, a - 300):a].strip(), text[z:z + 300].strip()
+        cdir = VOICE_CACHE / ("seg_" + voice_key(seg + "\x00" + prev + "\x00" + nxt, cfg, vc))
+        clip = Path(out_dir) / f"voice_{n + 1:02d}.mp3"
+        if (cdir / "align.json").exists() and (cdir / "voice.mp3").exists():
+            shutil.copyfile(cdir / "voice.mp3", clip)
+            al = json.loads((cdir / "align.json").read_text(encoding="utf-8"))
+        else:
+            data = el_request(seg, cfg, vc, previous_text=prev or None, next_text=nxt or None)
+            clip.write_bytes(base64.b64decode(data["audio_base64"]))
+            al = data["alignment"]
+            if "".join(al["characters"]) != seg:
+                raise RuntimeError("ElevenLabs alignment does not match the sent text; timings would be wrong")
+            cdir.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(clip, cdir / "voice.mp3")
+            (cdir / "align.json").write_text(json.dumps(al, ensure_ascii=False), encoding="utf-8")
+            all_cached, paid = False, paid + len(seg)
+        x = splice.decode(clip)
+        for j in range(z - a):
+            starts[a + j] = t + al["character_start_times_seconds"][j]
+            ends[a + j] = t + al["character_end_times_seconds"][j]
+            known[a + j] = True
+        parts.append(x)
+        t += len(x) / splice.SR
+        if n < len(segs) - 1:
+            parts.append(np.zeros(int(turn_gap * splice.SR), dtype=np.float32))
+            t += turn_gap
+    last = 0.0
+    for i in range(len(text)):                 # a space or a dash between two speakers: no time of its own
+        if known[i]:
+            last = ends[i]
+        else:
+            starts[i] = ends[i] = last
+    splice.write_wav(Path(out_dir) / "voice.wav", np.concatenate(parts))
+    ctext, cspans, starts, ends = retime_to_captions(beats, text, spans, starts, ends)
+    tl = {"audio": "voice.wav", "mode": "elevenlabs", "chars": paid if paid else len(text), "cast": len(segs),
+          **_timeline(ctext, cspans, starts, ends, round(t, 3))}
+    if vcfg.get("max_gap"):
+        tl = tighten_gaps(tl, out_dir, float(vcfg["max_gap"]))
+    return {**tl, "cached": True} if all_cached else tl
 
 
 def elevenlabs_line(beat: dict, prev_text: str, next_text: str, out_dir: Path, cfg: dict,

@@ -70,6 +70,7 @@
 |---|---|---|
 | `voice.draft.engine` | бесплатный локальный голос черновика: `espeech` (ru, клон по образцу) или `piper` (uk) | `espeech` для ru, `piper` для uk |
 | `voice.draft.ref` | образец голоса для espeech: 10–15 с чистой речи, `.wav` в `assets/`, рядом `.txt` с текстом | `assets/voice_ref.wav` |
+| `voice.speakers` | голоса персонажей для `speaker` / `says` в раскадровке: `{имя: {ref, speed, pitch, voice_id}}`; для черновика: `ref` — свой образец в `assets/`, `pitch` — полутоны (−4…+4), `speed` — множитель темпа; для платного финала: `voice_id` голоса ElevenLabs | нет: всё читает рассказчик |
 | `voice.draft.speaker` | голос Piper: `lada`, `mykyta`, `tetiana` | `mykyta` |
 | `voice.engine` | голос финала: `elevenlabs` или `none` (финал = черновик) | `none` |
 | `voice.voice_id` | голос ElevenLabs (выбрать через `voice-test`) | пусто |

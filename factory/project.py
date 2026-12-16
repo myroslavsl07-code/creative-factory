@@ -138,6 +138,7 @@ voice:
     engine: espeech  # espeech (ru, клон по образцу) | piper (uk)
     ref: assets/voice_ref.wav
     speaker: mykyta  # для piper: lada | mykyta | tetiana
+  speakers: {{}}       # голоса персонажей: {{boss: {{pitch: -3, speed: 0.9}}, anna: {{ref: assets/anna.wav, voice_id: ...}}}}
 budget_usd: 0        # потолок трат на один финал; 0 — платного нет
 automation:
   ask_user: [draft]  # где ждать пользователя: plot | sheet | draft | final; [] — нигде

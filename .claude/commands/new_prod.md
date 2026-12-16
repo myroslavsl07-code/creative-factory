@@ -59,6 +59,7 @@ from it: name, topic, hero, palette, tags. That way the form is already a propos
 20. Черновой голос (бесплатный) — [ru: espeech по образцу; uk: piper mykyta]
 21. Образец голоса для ru: 10–15 с чистой речи, .wav — [нужен от тебя, без него ru-голоса нет]
 22. Финальный голос: ElevenLabs (voice_id) или «как черновик» — [как черновик]
+22а. Голоса персонажей: кто говорит своим голосом — [нет: всё читает рассказчик; в черновике персонаж = тот же голос с другой высотой и темпом, в платном финале — свой voice_id]
 23. Бюджет на один финал, $ — [0]
 Автоматизация
 24. Где показывать тебе: сюжет / лист кадров / черновик / финал / нигде — [только черновик]
@@ -76,7 +77,9 @@ Rules for the form:
 - Only two items have no workable default:
   - 21, the ru voice sample. Without it there is no ru draft voice: say so, set it up when it arrives,
     or offer piper if the language is uk.
-  - 22/23, the paid final. It is only possible with a `voice_id`, a budget above 0 and a key the user
+  - 22а, character voices: write them into `voice.speakers` (`{name: {pitch, speed, voice_id}}`). For a draft
+  pick `pitch` (−4…+4 semitones) and `speed` yourself; a `voice_id` is needed only for the paid final.
+- 22/23, the paid final. It is only possible with a `voice_id`, a budget above 0 and a key the user
     puts into `.env` themselves.
 - If the user answers «всё по умолчанию», use the defaults and the idea from the arguments.
 
