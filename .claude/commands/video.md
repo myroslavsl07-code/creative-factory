@@ -66,6 +66,11 @@ show the sheet (path + one line per scene) and wait for OK before rendering.
 `dev` renders → `qa` checks → `НЕ ПРОЙШЛО` → `dev` fixes from `qa.md` → `qa` again. If the dev
 changed the voice text, the reviewer checks the storyboard again before the next render. After
 `qa_tries` failed tries: stop, show the user `qa.md`, ask (a failed QA is never decided alone).
+A story project (`series.topics` in `project.yaml`): when the user gave no topic, run `factory topics <slug>`,
+take the first topic of `topics.md` that is not in `topics_used.txt`, copy its text and link into the
+episode's `brief.md` and the facts into `series.md`, and add its id to `topics_used.txt`. The post is
+retold in the project's own words; the author and the link go into the posting package.
+
 Render drafts with `make --draft` when the project has `voice.draft`.
 
 ## 4. The user watches (if `draft` is in `ask_user`)

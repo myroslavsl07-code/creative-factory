@@ -145,6 +145,16 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("promo-check", help="an episode's promo.md (captions, hashtags, cover) vs platform limits and facts")
     p.add_argument("promo")
     p.add_argument("storyboard")
+    p = sub.add_parser("topics", help="story topics: top text posts that fit one video → PROJECT/topics.md (Stack Exchange without keys, Reddit with your own)")
+    p.add_argument("project")
+    p.add_argument("--source", choices=["stackexchange", "reddit"], help="default: series.topics.source of project.yaml, else stackexchange")
+    p.add_argument("--sites", help="Stack Exchange sites, comma-separated: workplace, interpersonal, parenting, law, travel")
+    p.add_argument("--subs", help="subreddits, comma-separated")
+    p.add_argument("--period", help="hour | day | week | month | year | all (default: all for stackexchange, week for reddit)")
+    p.add_argument("--top", type=int, default=10, help="how many topics to keep")
+    p.add_argument("--limit", type=int, default=100, help="posts to read per site or subreddit")
+    p.add_argument("--min-score", type=int)
+    p.add_argument("--from-json", help="a saved Reddit listing instead of the network")
     p = sub.add_parser("voice-test", help="short PAID ElevenLabs takes with different settings, measured")
     p.add_argument("project")
     p.add_argument("--text", required=True)
@@ -202,6 +212,20 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  ✗ {issue}")
         print("promo-check: ok" if res["ok"] else "promo-check: FAILED")
         return 0 if res["ok"] else 1
+    if a.cmd == "topics":
+        from . import topics
+        pdir = project.find(a.project)
+        try:
+            names = lambda s: [x.strip() for x in s.split(",") if x.strip()] if s else None   # noqa: E731
+            out, found = topics.run(pdir, project.load(pdir), top=a.top, limit=a.limit, from_json=a.from_json, source=a.source,
+                                    sites=names(a.sites), subreddits=names(a.subs), period=a.period, min_score=a.min_score)
+        except RuntimeError as e:           # no keys: say what to do, no traceback
+            print(f"topics: {e}")
+            return 1
+        for n, t in enumerate(found, 1):
+            print(f"  {n:2}. ▲{t['score']:<6} {t['words']:>4} слов  {t['subreddit']}: {t['title'][:70]}")
+        print(f"topics: {len(found)} → {out}")
+        return 0
     if a.cmd == "voice-test":
         from . import voice_tune
         raw = Path(a.takes[1:]).read_text(encoding="utf-8") if a.takes.startswith("@") else a.takes
