@@ -203,57 +203,58 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
     placeholder = None
     use_endcard = variant.get("endcard", True)
     tail = rules["endcard_sec"] if use_endcard else float(variant.get("hold_sec", 0.0))
-    renderer = None
-    if pixel_host or any(b["kind"] == "screen" for b in variant["beats"]):
-        from .scenes import SceneRenderer
-        renderer = SceneRenderer(w, h, fps, theme, [Path(d) for d in variant.get("scene_dirs", [])]).__enter__()
-    try:
-        last = len(variant["beats"]) - 1
-        for i, (beat, t) in enumerate(zip(variant["beats"], timeline["beats"])):
-            # Durations snap to whole frames cumulatively, so cuts never drift against the voice.
-            dur = (round(t["end"] * fps) - round(t["start"] * fps)) / fps
-            if i == last and not use_endcard:
-                dur += round(tail * fps) / fps
-            out = work / f"seg_{i:02d}.mp4"
-            kind = beat["kind"]
-            if reuse and i in reuse:
-                src, kind = reuse[i]
-                shutil.copyfile(src, out)
-            elif kind == "avatar":
-                if avatar_video is not None:
-                    segment_from_video(avatar_video, out, by_beat[i]["offset"], dur, w, h, fps)
-                elif pixel_host:
-                    # The pixel presenter "talks" with its eyes: glow follows the voice loudness.
-                    loud = loudness(vdir / timeline["audio"], t["start"], dur, fps)
-                    renderer.render("host_pixel", {"loud": loud, "seed": i}, out, dur)
-                    kind = "host_pixel"
-                else:
-                    placeholder = placeholder or graphics.avatar_placeholder(variant["avatar"], work / "avatar.png", w, h)
-                    segment_still(placeholder, out, dur, w, h, fps)
-            elif kind == "screen":
-                vis = beat["visual"]
-                renderer.render(vis["template"], vis.get("params", {}), out, dur)
-            elif kind == "product":
-                if clips:
-                    segment_from_video(Path(clips[product_n % len(clips)]), out, 0.0, dur, w, h, fps)
-                else:
-                    photo = photos[product_n % len(photos)] if photos else None
-                    still = graphics.product_still(photo, product, work / f"still_{i:02d}.png", w, h)
-                    if style.get("camera", False):
-                        segment_still_zoom(still, out, dur, w, h, fps, zoom_in=product_n % 2 == 0)
-                        kind = "product_zoom"
-                    else:
-                        segment_still(still, out, dur, w, h, fps)
-                product_n += 1
+    import time
+    t_start = time.monotonic()
+    scene_jobs = []              # drawn scenes are collected here and rendered together, on many cores
+    last = len(variant["beats"]) - 1
+    for i, (beat, t) in enumerate(zip(variant["beats"], timeline["beats"])):
+        # Durations snap to whole frames cumulatively, so cuts never drift against the voice.
+        dur = (round(t["end"] * fps) - round(t["start"] * fps)) / fps
+        if i == last and not use_endcard:
+            dur += round(tail * fps) / fps
+        out = work / f"seg_{i:02d}.mp4"
+        kind = beat["kind"]
+        if reuse and i in reuse:
+            src, kind = reuse[i]
+            shutil.copyfile(src, out)
+        elif kind == "avatar":
+            if avatar_video is not None:
+                segment_from_video(avatar_video, out, by_beat[i]["offset"], dur, w, h, fps)
+            elif pixel_host:
+                # The pixel presenter "talks" with its eyes: glow follows the voice loudness.
+                loud = loudness(vdir / timeline["audio"], t["start"], dur, fps)
+                scene_jobs.append({"template": "host_pixel", "params": {"loud": loud, "seed": i}, "out": out, "dur": dur})
+                kind = "host_pixel"
             else:
-                raise ValueError(f"beat {i}: unknown kind {kind!r} (avatar | product | screen)")
-            n = int(round(dur * fps))
-            shots.append({"kind": kind, "frames": [frame0, frame0 + n]})
-            frame0 += n
-            seg_files.append(out)
-    finally:
-        if renderer:
-            renderer.__exit__(None, None, None)
+                placeholder = placeholder or graphics.avatar_placeholder(variant["avatar"], work / "avatar.png", w, h)
+                segment_still(placeholder, out, dur, w, h, fps)
+        elif kind == "screen":
+            vis = beat["visual"]
+            scene_jobs.append({"template": vis["template"], "params": vis.get("params", {}), "out": out, "dur": dur})
+        elif kind == "product":
+            if clips:
+                segment_from_video(Path(clips[product_n % len(clips)]), out, 0.0, dur, w, h, fps)
+            else:
+                photo = photos[product_n % len(photos)] if photos else None
+                still = graphics.product_still(photo, product, work / f"still_{i:02d}.png", w, h)
+                if style.get("camera", False):
+                    segment_still_zoom(still, out, dur, w, h, fps, zoom_in=product_n % 2 == 0)
+                    kind = "product_zoom"
+                else:
+                    segment_still(still, out, dur, w, h, fps)
+            product_n += 1
+        else:
+            raise ValueError(f"beat {i}: unknown kind {kind!r} (avatar | product | screen)")
+        n = int(round(dur * fps))
+        shots.append({"kind": kind, "frames": [frame0, frame0 + n]})
+        frame0 += n
+        seg_files.append(out)
+    workers = 1
+    if scene_jobs:
+        from . import scenes
+        workers = scenes.render_workers(cfg)
+        scenes.render_many(scene_jobs, w, h, fps, theme, [Path(d) for d in variant.get("scene_dirs", [])], workers)
+    t_scenes = time.monotonic()
 
     if use_endcard:
         card = graphics.endcard(product, variant["cta_card"], photos[0] if photos else None, work / "endcard.png", w, h)
@@ -282,10 +283,13 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
         (work / "fonts").mkdir(exist_ok=True)
         (work / "fonts" / src.name).write_bytes(src.read_bytes())
         subs += ":fontsdir=fonts"
-    if style.get("pixel"):
-        pixelate(work / "video.mp4", work / "video_px.mp4", theme["palette"] if style.get("palette_snap") else None,
-                 int(style.get("pixel_scale", 2)), w, h)
+    if style.get("pixel") and style.get("palette_snap"):
+        pixelate(work / "video.mp4", work / "video_px.mp4", theme["palette"], int(style.get("pixel_scale", 2)), w, h)
         (work / "video_px.mp4").replace(work / "video.mp4")
+    elif style.get("pixel"):
+        # the pixel look without a palette snap is two scales: done in the final pass, one encode less
+        scale = int(style.get("pixel_scale", 2))
+        subs = f"scale={w // scale}:{h // scale}:flags=area,scale={w}:{h}:flags=neighbor," + subs
     total = timeline["duration"] + tail
     master = vdir / "final_9x16.mp4"
     # cwd=work so the subtitles filter gets a bare filename: no Windows drive-letter escaping.
@@ -294,10 +298,14 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
                 *X264, "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(master.resolve())], cwd=work)
 
     outputs = {"9x16": master.name}
-    for name in cfg["video"]["exports"]:
-        if name in EXPORTS:
-            outputs[name] = export(master, vdir / f"final_{name}.mp4", *EXPORTS[name]).name
-    return {"outputs": outputs, "duration": round(total, 3), "hook_end": round(hook_end, 3), "shots": shots}
+    from concurrent.futures import ThreadPoolExecutor
+    names = [n for n in cfg["video"]["exports"] if n in EXPORTS]
+    with ThreadPoolExecutor(max_workers=max(len(names), 1)) as pool:          # each export is its own ffmpeg
+        for name, out in zip(names, pool.map(lambda n: export(master, vdir / f"final_{n}.mp4", *EXPORTS[n]), names)):
+            outputs[name] = out.name
+    return {"outputs": outputs, "duration": round(total, 3), "hook_end": round(hook_end, 3), "shots": shots,
+            "timings": {"scenes": round(t_scenes - t_start, 1), "encode": round(time.monotonic() - t_scenes, 1),
+                        "render_workers": workers}}
 
 
 def loudness(audio: Path, start: float, dur: float, fps: int) -> list[float]:
@@ -362,8 +370,11 @@ def pixelate(src: Path, out: Path, palette: list[str] | None, scale: int, w: int
 
 
 def export(master: Path, out: Path, w: int, h: int) -> Path:
-    fc = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=40:4,"
-          f"eq=brightness=-0.08[bg];[0:v]scale=-2:{h}[fg];[bg][fg]overlay=(W-w)/2:0,setsar=1[v]")
+    # The blurred backdrop is made at a quarter of the size and blown back up: the same soft picture,
+    # several times faster than blurring full-size frames (measured 16.12.2026: 20 s -> a few seconds).
+    bw, bh = w // 4 // 2 * 2, h // 4 // 2 * 2
+    fc = (f"[0:v]scale={bw}:{bh}:force_original_aspect_ratio=increase,crop={bw}:{bh},boxblur=10:4,"
+          f"scale={w}:{h}:flags=bilinear,eq=brightness=-0.08[bg];[0:v]scale=-2:{h}[fg];[bg][fg]overlay=(W-w)/2:0,setsar=1[v]")
     run_ffmpeg(["-i", str(master), "-filter_complex", fc, "-map", "[v]", "-map", "0:a?",
                 *X264, "-c:a", "copy", "-movflags", "+faststart", str(out)])
     return out

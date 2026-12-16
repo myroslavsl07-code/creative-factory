@@ -39,6 +39,11 @@ Commands the agents use:
 - `examples/ai-dev-course/` — a finished reference project. `library/` — shared scenes and themes:
   never edit it for one project (copy-scene instead).
 - Formats: `docs/storyboard.md`. The flow: `docs/flow.md`.
+- Speed: scenes are drawn by several browsers at once (`video.cpu_share` of the CPU threads in
+  `config.yaml`, 0.8 by default; `VC_RENDER_WORKERS=N` to set the number). `make` prints where the time
+  went (voice, scenes, encode, checks) and writes it to `results.json` → `timings`: look there before
+  optimising anything. The local ru voice uses 32 diffusion steps (`voice.draft.nfe`; 64 is twice slower
+  and was not heard back better) and one Whisper pass per take.
 
 ## Hard rules
 

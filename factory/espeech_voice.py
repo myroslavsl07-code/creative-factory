@@ -28,7 +28,7 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     out_dir = Path(out_dir)
     pdir = Path(voice["_project_dir"])
     job = {"ref": str((pdir / voice["ref"]).resolve()), "speed": voice.get("speed", 1.0),
-           "gap": voice.get("beat_gap_sec", 0.45), "level_db": voice.get("level_db"), "takes": voice.get("takes", 3), "nfe": voice.get("nfe", 64),
+           "gap": voice.get("beat_gap_sec", 0.45), "level_db": voice.get("level_db"), "takes": voice.get("takes", 3), "nfe": voice.get("nfe", 32),
            "speakers": {name: {**s, **({"ref": str((pdir / s["ref"]).resolve())} if s.get("ref") else {})}
                         for name, s in (voice.get("speakers") or {}).items()},
            "beats": [{"text": spoken_of(b), "speed": b.get("voice_speed", 1.0), "pause_after": b.get("pause_after", 0.0),

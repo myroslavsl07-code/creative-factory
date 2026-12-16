@@ -5,6 +5,8 @@ video:
   height: 1920
   fps: 30
   exports: ["9x16", "1x1", "4x5"]   # 9x16 — майстер; інші робляться з нього з розмитим фоном
+  cpu_share: 0.8              # частка потоків процесора, на яких малюються кадри (стільки браузерів одночасно);
+                              # решта лишається системі. Точне число: render_workers тут або VC_RENDER_WORKERS
 
 writer:
   default: template        # template ($0, офлайн) | claude-api | claude-cli

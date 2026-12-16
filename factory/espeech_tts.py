@@ -184,7 +184,7 @@ def pitched(wav, sr: int, semitones: float):
 
 def run_job(job_path: Path) -> None:
     """Factory entry: voice every beat of a video, pick the clearest take, time its words.
-    job.json: {ref, speed, gap, takes, nfe, seed, beats: [{text, speed?, speaker?, says?}], out_wav, out_json,
+    job.json: {ref, speed, gap, takes, nfe (diffusion steps, 32), seed, beats: [{text, speed?, speaker?, says?}], out_wav, out_json,
     speakers?: {name: {ref?, speed?, pitch?}}}: a character's own sample, tempo and pitch (semitones)."""
     import json
     import numpy as np
@@ -193,9 +193,15 @@ def run_job(job_path: Path) -> None:
         from loudness import TARGET_DB, leveled, offset_of      # run as a script: factory/ is on sys.path
     except ImportError:
         from factory.loudness import TARGET_DB, leveled, offset_of
+    import time
     job = json.loads(job_path.read_text(encoding="utf-8"))
     spans = []
-    tts = Synth(Path(job["ref"]), job.get("nfe", 64))
+    clock = {"load": 0.0, "tts": 0.0, "asr": 0.0, "takes": 0}      # where the seconds go
+    t0 = time.monotonic()
+    tts = Synth(Path(job["ref"]), job.get("nfe", 32))
+    asr(np.zeros(8000, dtype="float32"), 16000)      # load Whisper now, so it is counted as loading (the two models
+                                                     # cannot be imported from two threads at once: tried 16.12.2026)
+    clock["load"] = time.monotonic() - t0
     parts, beats, words, t, sr = [], [None] * len(job["beats"]), [], 0.0, 24000
     units = plan_units(job)
     for u_i, u in enumerate(units):
@@ -205,22 +211,30 @@ def run_job(job_path: Path) -> None:
             speed *= SHORT_SPEED
         best = None
         for k in range(job.get("takes", 3)):
+            t1 = time.monotonic()
             wav, sr = tts(u["text"], speed, job.get("seed", 7) + k, who.get("ref"))
-            heard = asr(wav, sr)
+            t2 = time.monotonic()
+            # one Whisper pass gives both what was heard (to pick the take) and the word times
+            stamped = _ASR({"raw": wav, "sampling_rate": sr}, return_timestamps="word", generate_kwargs={"language": "russian"})
+            heard = stamped["text"].strip()
+            clock["tts"] += t2 - t1
+            clock["asr"] += time.monotonic() - t2
+            clock["takes"] += 1
             sc = score(u["text"], heard)
             print(f"  take {k + 1}: {sc:.2f} heard: {heard}", flush=True)
             if best is None or sc > best[0]:
-                best = (sc, wav)
+                best = (sc, wav, stamped)
             if sc >= 0.999:            # a take Whisper hears word for word: no need for more
                 break
-        wav = best[1].astype("float32")
+        wav, stamped = best[1].astype("float32"), best[2]
         if u["trim"]:                          # cut the silence the model puts before the first word (keep 0.1 s)
             loud = np.flatnonzero(np.abs(wav) > 0.01)
-            if len(loud):
-                wav = wav[max(0, int(loud[0]) - int(0.1 * sr)):]
+            cut = max(0, int(loud[0]) - int(0.1 * sr)) if len(loud) else 0
+            if cut:
+                wav = wav[cut:]
+                for c in stamped.get("chunks", []):          # the word times move with the cut
+                    c["timestamp"] = tuple(None if x is None else max(0.0, x - cut / sr) for x in c["timestamp"])
         dur = len(wav) / sr
-        stamped = _ASR({"raw": wav, "sampling_rate": sr}, return_timestamps="word",
-                       generate_kwargs={"language": "russian"})
         # the character's pitch goes on AFTER the take is chosen and timed: Whisper mishears a short
         # pitch-shifted line that a person hears fine; the length does not change
         wav = pitched(wav, sr, who.get("pitch", 0)).astype("float32")
@@ -250,14 +264,18 @@ def run_job(job_path: Path) -> None:
             t += u["gap"]
         print(f"unit {u_i + 1}{' [' + u['speaker'] + ']' if u['speaker'] else ''}: {dur:.2f}s match {best[0]:.2f}", flush=True)
     sf.write(job["out_wav"], np.concatenate(parts), sr)
-    Path(job["out_json"]).write_text(json.dumps({"duration": round(t, 3), "beats": beats, "words": words, "spans": spans},
+    clock = {k: round(v, 1) if isinstance(v, float) else v for k, v in clock.items()}
+    print(f"time: load {clock['load']} s, synthesis {clock['tts']} s, Whisper {clock['asr']} s; "
+          f"{clock['takes']} takes for {len(units)} lines", flush=True)
+    Path(job["out_json"]).write_text(json.dumps({"duration": round(t, 3), "beats": beats, "words": words, "spans": spans,
+                                                 "clock": clock},
                                                 ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 class Synth:
     """The cloned voice, loaded once."""
 
-    def __init__(self, ref: Path, nfe: int = 64):
+    def __init__(self, ref: Path, nfe: int = 32):
         import soundfile as sf
         import torch
         import torchaudio

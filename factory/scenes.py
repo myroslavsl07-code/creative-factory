@@ -88,8 +88,11 @@ class SceneRenderer:
         if self._pw:
             self._pw.stop()
 
-    def render(self, template: str, params: dict, out: Path, dur: float) -> Path:
+    def render(self, template: str, params: dict, out: Path, dur: float, first: int = 0, count: int | None = None) -> Path:
+        """The scene as a video file. `first` / `count` render only a run of its frames (a chunk for
+        `render_many`): the scene is still told its whole duration, so every frame is the same picture."""
         frames = max(int(round(dur * self.fps)), 1)
+        span = range(first, frames if count is None else min(first + count, frames))
         page = self._browser.new_page(viewport={"width": self.w, "height": self.h}, device_scale_factor=1)
         try:
             page.set_content(build_html(template, params, frames / self.fps, self.theme, self.dirs), wait_until="load")
@@ -99,12 +102,15 @@ class SceneRenderer:
                    *X264, "-an", str(out)]
             proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
             try:
-                for i in range(frames):
+                for i in span:
                     page.evaluate(f"window.renderAt({i / self.fps:.5f})")
                     proc.stdin.write(page.screenshot(type="jpeg", quality=92))
                 proc.stdin.close()
                 err = proc.stderr.read().decode("utf-8", "replace")
             finally:
+                if not proc.stdin.closed:     # a frame failed: without this ffmpeg waits for input forever
+                    proc.stdin.close()
+                    proc.kill()
                 proc.wait()
             if proc.returncode != 0:
                 raise RuntimeError(f"ffmpeg failed: {err.strip()[-800:]}")
@@ -122,3 +128,63 @@ class SceneRenderer:
             return page.screenshot(type="png")
         finally:
             page.close()
+
+
+def render_workers(cfg: dict | None = None) -> int:
+    """How many browsers draw frames at once: `VC_RENDER_WORKERS`, else `video.render_workers` of
+    config.yaml, else `video.cpu_share` (default 0.8) of the machine's logical processors."""
+    video = (cfg or {}).get("video") or {}
+    fixed = os.environ.get("VC_RENDER_WORKERS") or video.get("render_workers")
+    if fixed:
+        return max(1, int(fixed))
+    return max(1, int((os.cpu_count() or 1) * float(video.get("cpu_share", 0.8))))
+
+
+def render_many(jobs: list[dict], w: int, h: int, fps: int, theme: dict | None = None, dirs: list[Path] | None = None,
+                workers: int = 1, chunk_sec: float = 2.5) -> None:
+    """Draw several scenes at once. `jobs`: [{template, params, out, dur}]. A frame is a pure function of
+    its time, so a scene is cut into chunks of `chunk_sec`, the chunks of all scenes are drawn by
+    `workers` browsers (each in its own thread, with its own Playwright), and every scene's chunks
+    are joined without re-encoding. With one worker this is the old one-by-one render."""
+    import queue
+    import threading
+    per = max(int(round(chunk_sec * fps)), 1)
+    todo: queue.Queue = queue.Queue()
+    parts: dict[int, list[Path]] = {}
+    for n, job in enumerate(jobs):
+        frames = max(int(round(job["dur"] * fps)), 1)
+        out = Path(job["out"])
+        cuts = list(range(0, frames, per)) if workers > 1 and frames > per else [0]
+        parts[n] = [out] if len(cuts) == 1 else [out.with_name(f"{out.stem}_p{k:02d}{out.suffix}") for k in range(len(cuts))]
+        for k, first in enumerate(cuts):
+            todo.put((job, parts[n][k], first, None if len(cuts) == 1 else per))
+    errors: list[BaseException] = []
+
+    def work():
+        try:
+            with SceneRenderer(w, h, fps, theme, dirs) as r:      # Playwright's sync API lives in one thread
+                while not errors:
+                    try:
+                        job, out, first, count = todo.get_nowait()
+                    except queue.Empty:
+                        return
+                    r.render(job["template"], job.get("params", {}), out, job["dur"], first, count)
+        except BaseException as e:       # noqa: BLE001 — reported by the caller's thread
+            errors.append(e)
+
+    threads = [threading.Thread(target=work, daemon=True) for _ in range(max(1, min(workers, todo.qsize())))]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    if errors:
+        raise errors[0]
+    for n, job in enumerate(jobs):
+        if len(parts[n]) > 1:
+            out = Path(job["out"])
+            lst = out.with_name(f"{out.stem}_parts.txt")
+            lst.write_text("".join(f"file '{p.name}'\n" for p in parts[n]), encoding="utf-8")
+            subprocess.run([ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
+                            "-i", lst.name, "-c", "copy", out.name], cwd=out.parent, check=True)
+            for f in [*parts[n], lst]:
+                f.unlink()

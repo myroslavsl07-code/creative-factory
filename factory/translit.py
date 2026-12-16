@@ -97,13 +97,24 @@ def word_score(expected: str, heard: str) -> float:
 
 
 def _word_score(expected: str, heard: str) -> float:
+    """Words matched in order. A word written together or apart is the same speech: «на встречу» heard
+    as «навстречу», «спьяну» as «с пьяну» match (a join counts as its words of the script)."""
     e, h = norm_words(expected), norm_words(heard)
     if not e or not h:
         return 0.0
-    prev = [0] * (len(h) + 1)
-    for x in e:
-        cur = [0]
-        for j, y in enumerate(h):
-            cur.append(prev[j] + 1 if same_word(x, y) else max(prev[j + 1], cur[j]))
-        prev = cur
-    return prev[-1] / max(len(e), len(h))
+    n, m = len(e), len(h)
+    # best[i][j] = (script words matched in e[:i] against h[:j], heard words that were halves of a script word
+    #               minus script words that were halves of a heard word)
+    best = [[(0, 0)] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            c = max(best[i - 1][j], best[i][j - 1])
+            if same_word(e[i - 1], h[j - 1]):
+                c = max(c, (best[i - 1][j - 1][0] + 1, best[i - 1][j - 1][1]))
+            if i >= 2 and same_word(e[i - 2] + e[i - 1], h[j - 1]):          # two script words heard as one
+                c = max(c, (best[i - 2][j - 1][0] + 2, best[i - 2][j - 1][1] - 1))
+            if j >= 2 and same_word(e[i - 1], h[j - 2] + h[j - 1]):          # one script word heard as two
+                c = max(c, (best[i - 1][j - 2][0] + 1, best[i - 1][j - 2][1] + 1))
+            best[i][j] = c
+    matched, joins = best[n][m]
+    return matched / max(n, m - joins)

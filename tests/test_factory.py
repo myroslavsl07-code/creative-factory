@@ -376,3 +376,46 @@ def test_a_spelled_acronym_heard_in_latin_is_not_a_misheard_take():
     assert word_score("кей-эф-си — это чистое зло!", "KFC — это чистое зло.") == 1.0
     assert word_score("кей-эф-си — это чистое зло!", "Кей, все зло.") < 0.6, "a swallowed line still fails"
     assert word_score("Реактор ИТЭР строят во Франции.", "Реактор ITER строят во Франции.") >= 0.8, "an acronym read as a word is scored as before"
+
+
+def test_render_workers_come_from_the_cpu_share_or_a_fixed_number(monkeypatch):
+    from factory import scenes
+    monkeypatch.delenv("VC_RENDER_WORKERS", raising=False)
+    monkeypatch.setattr(scenes.os, "cpu_count", lambda: 16)
+    assert scenes.render_workers({}) == 12 and scenes.render_workers({"video": {"cpu_share": 0.5}}) == 8
+    assert scenes.render_workers({"video": {"render_workers": 3}}) == 3
+    monkeypatch.setattr(scenes.os, "cpu_count", lambda: 1)
+    assert scenes.render_workers({}) == 1
+    monkeypatch.setenv("VC_RENDER_WORKERS", "5")
+    assert scenes.render_workers({"video": {"render_workers": 3}}) == 5
+
+
+@pytest.mark.browser
+def test_scenes_drawn_in_parallel_chunks_are_the_same_video(tmp_path):
+    """A scene cut into chunks and drawn by several browsers has the same frames as one drawn in one go."""
+    from factory import qa, scenes
+    jobs = lambda d: [{"template": "code_ai", "params": {"prompt": "Зроби форму", "lines": ["def f():", "    return 1"], "badge": "ok", "file": "a.py"}, "out": d / f"s{k}.mp4", "dur": dur} for k, dur in enumerate((1.5, 0.5))]   # noqa: E731
+    one, many = tmp_path / "one", tmp_path / "many"
+    one.mkdir(), many.mkdir()
+    scenes.render_many(jobs(one), 270, 480, 30, workers=1)
+    scenes.render_many(jobs(many), 270, 480, 30, workers=3, chunk_sec=0.5)
+    assert sorted(p.name for p in many.iterdir()) == ["s0.mp4", "s1.mp4"], "chunk files are joined and removed"
+    for k, frames in enumerate((45, 15)):
+        a, b = qa.probe(one / f"s{k}.mp4"), qa.probe(many / f"s{k}.mp4")
+        assert a["frames"] == b["frames"] == frames
+    from PIL import Image, ImageChops
+    import subprocess
+    from factory.common import ffmpeg_exe
+    for d in (one, many):          # the frame just after a chunk border (frame 16 of 45)
+        subprocess.run([ffmpeg_exe(), "-loglevel", "error", "-y", "-i", str(d / "s0.mp4"), "-vf", "select=eq(n\\,16)", "-frames:v", "1", str(d / "f.png")], check=True)
+    diff = ImageChops.difference(Image.open(one / "f.png").convert("L"), Image.open(many / "f.png").convert("L"))
+    assert max(diff.getdata()) <= 24, "only encoder noise may differ"
+
+
+def test_a_word_written_together_or_apart_is_not_a_misheard_take():
+    from factory.translit import word_score
+    assert word_score("Новый менеджер зовёт меня на встречу.", "Новый менеджер зовет меня навстречу.") == 1.0
+    assert word_score("Увольнение спьяну, без бумаг, никто исполнять не станет.", "Увольнение с пьяну без бумаг никто исполнять не станет.") == 1.0
+    assert word_score("Утром я всё же пришёл.", "В утром я все же пришел.") < 1.0, "an extra word still counts"
+    assert word_score("Про увольнение — ни следа.", "Про увольнение не следа.") < 1.0, "a wrong word still counts"
+    assert word_score("Он пришёл на встречу.", "Он пришёл.") == 0.5

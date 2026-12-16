@@ -65,6 +65,10 @@ def render_run(run_dir: Path, spend: bool = False, only: list[str] | None = None
         except Exception as e:  # one broken variant must not sink the other nine
             results[v["id"]] = {"error": f"{type(e).__name__}: {e}", "mode": vmode}
         results[v["id"]]["seconds"] = round(time.monotonic() - t0, 1)
+        tm = results[v["id"]].get("timings")
+        if tm:      # where the time went, so a slow step is seen and not guessed
+            print(f"  {v['id']}: {results[v['id']]['seconds']} s: voice {tm['voice']}, scenes {tm['scenes']} "
+                  f"({tm['render_workers']} browsers), encode {tm['encode']}, checks {tm['qa']}", flush=True)
         write_json(run_dir / "results.json", results)
     report.write(run_dir, product, data, results, costs.spent(run_dir))
     return results
@@ -72,6 +76,7 @@ def render_run(run_dir: Path, spend: bool = False, only: list[str] | None = None
 
 def _render_variant(v, product, vdir, run_dir, cfg, rules, mode) -> dict:
     spend = mode == "paid"
+    t0 = time.monotonic()
     est = read_json(run_dir / "plan.json")["estimate"]["per_variant"][v["id"]]
     if spend:
         costs.guard(run_dir, cfg, est["voice"], f"{v['id']} voice")
@@ -87,6 +92,7 @@ def _render_variant(v, product, vdir, run_dir, cfg, rules, mode) -> dict:
     else:
         timeline = voice.preview(v["beats"], vdir, rules["words_per_sec"])
     write_json(vdir / "timeline.json", timeline)
+    t_voice = time.monotonic()
 
     segs = avatar.plan_segments(v, timeline)
     avatar_video = None
@@ -101,7 +107,10 @@ def _render_variant(v, product, vdir, run_dir, cfg, rules, mode) -> dict:
 
     result = render.assemble(v, timeline, product, vdir, cfg, rules, avatar_video, segs)
     result["mode"] = mode
+    t_qa = time.monotonic()
     result["qa"] = qa.check(v, timeline, result, vdir, cfg, rules)
+    # where the time went, in seconds: voice, drawing the scenes, encoding and exports, the checks
+    result["timings"] = {"voice": round(t_voice - t0, 1), **result.get("timings", {}), "qa": round(time.monotonic() - t_qa, 1)}
     if result["qa"]["ok"]:
         shutil.rmtree(vdir / "_work", ignore_errors=True)
     return result
