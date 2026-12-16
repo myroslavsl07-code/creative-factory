@@ -90,7 +90,9 @@ Commands the agents use:
   QA's `voice_loudness` fails a voice outside the allowed level and a line more than 3 dB off the
   others. Paid voice-over uses only the voices with an `approved` date in `library/voices.yaml`: the
   date is written by the user, or by an agent after the user's yes in chat. An agent proposes a
-  candidate and plays a short take, it never approves a voice itself.
+  candidate and plays a short take, it never approves a voice itself. The pool has one voice per
+  character archetype: a character gets the voice of its archetype. Voices sound as they are: no
+  reverb, filters or other effects, only the leveling.
 - **Length margin for the paid voice.** The ElevenLabs final can run ~6% longer than the local
   draft: keep the draft at most ~93% of `max_duration_sec`. A final that is still too long is
   tightened for $0 first (`voice_max_gap` in the storyboard reuses the paid take), never re-voiced.
