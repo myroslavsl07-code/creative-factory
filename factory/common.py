@@ -17,7 +17,7 @@ RUNS = ROOT / "runs"
 
 
 def load_yaml(path: Path | str) -> Any:
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:   # -sig: a BOM (PowerShell writes one) is not content
         return yaml.safe_load(f)
 
 

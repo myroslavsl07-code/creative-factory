@@ -204,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if res["ok"] else 1
     if a.cmd == "voice-test":
         from . import voice_tune
-        raw = Path(a.takes[1:]).read_text(encoding="utf-8") if a.takes.startswith("@") else a.takes
+        raw = Path(a.takes[1:]).read_text(encoding="utf-8-sig") if a.takes.startswith("@") else a.takes
         out = voice_tune.run(a.project, a.text, json.loads(raw))
         print(voice_tune.table(out))
         print(f"files: {out}")
@@ -215,8 +215,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "lint":
         sb = storyboard.load(a.storyboard)
         res = storyboard.lint(storyboard.to_variant(sb), sb)
-        words = sum(len(sc["text"].split()) for sc in sb["scenes"])
-        print(f"scenes: {len(sb['scenes'])}, words: {words} (~{words / 2:.0f}s of voice)")
+        pace = (sb.get("_lint") or {}).get("tempo_from_runs")
+        how = f"{pace} words/s measured in this project's runs" if pace else "the rules' tempo; no rendered run of this project yet"
+        print(f"scenes: {len(sb['scenes'])}, words: {res['words']} (~{res['est_duration_sec']:.0f}s of video at {how})")
+        for warning in res.get("warnings", []):
+            print(f"  ! {warning}")
         for issue in res["issues"]:
             print(f"  ✗ {issue}")
         print("lint: ok" if res["ok"] else "lint: FAILED")
@@ -234,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
         from .common import load_theme
         from .scenes import SceneRenderer
         pdir = project.find(a.project)
-        params = _json.loads(Path(a.params[1:]).read_text(encoding="utf-8") if a.params.startswith("@") else a.params)
+        params = _json.loads(Path(a.params[1:]).read_text(encoding="utf-8-sig") if a.params.startswith("@") else a.params)
         out = Path(a.out) if a.out else pdir / "assets" / f"still_{a.template}_{a.t:.1f}s.png"
         cfg = load_config()
         w, h, fps = cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"]

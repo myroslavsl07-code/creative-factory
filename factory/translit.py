@@ -76,8 +76,27 @@ def same_word(a: str, b: str) -> bool:
     return a == b or (min(len(a), len(b)) >= 6 and _lev1(a, b))
 
 
+LETTER_NAMES = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
+    "эй би си ди и эф джи эйч ай джей кей эл эм эн оу пи кью ар эс ти ю ви даблъю экс уай зет").split()))
+
+
+def spell_acronyms(s: str) -> str:
+    """«KFC» as it is said letter by letter: «кей эф си». Whisper writes a spelled-out acronym in
+    Latin capitals, while the voice was given «кей-эф-си»: without this a clean take scores as misheard."""
+    import re
+    return re.sub(r"\b[A-Z]{2,6}\b", lambda m: " ".join(LETTER_NAMES[c] for c in m.group()), s)
+
+
 def word_score(expected: str, heard: str) -> float:
-    """Word-level intelligibility 0..1: matched words in order (LCS) / the longer word list."""
+    """Word-level intelligibility 0..1: matched words in order (LCS) / the longer word list.
+    An acronym heard in Latin capitals is also tried as its letter names; the better reading counts."""
+    spelled = spell_acronyms(heard)
+    if spelled != heard:
+        return max(_word_score(expected, heard), _word_score(expected, spelled))
+    return _word_score(expected, heard)
+
+
+def _word_score(expected: str, heard: str) -> float:
     e, h = norm_words(expected), norm_words(heard)
     if not e or not h:
         return 0.0

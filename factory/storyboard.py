@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 from . import costs, project, report, script
-from .common import load_config, load_yaml, write_json
+from .common import library, load_config, load_yaml, write_json
 from .scenes import templates
 
 KINDS = {"host": "avatar", "avatar": "avatar", "screen": "screen", "product": "product"}
@@ -34,8 +34,20 @@ def load(path: Path | str) -> dict:
             tpl = (sc.get("visual") or {}).get("template")
             if tpl not in known:
                 raise ValueError(f"scene {i + 1}: visual.template {tpl!r} not in {sorted(known)}")
-    if pdir and (project.load(pdir).get("rules") or {}):
-        sb["_rules"] = project.load(pdir)["rules"]   # the project's own limits over library/rules.yaml
+    proj = project.load(pdir) if pdir else {}
+    if proj.get("rules"):
+        sb["_rules"] = dict(proj["rules"])           # the project's own limits over library/rules.yaml
+    # What the linter needs to know about the project: language, how plates show numbers, the scene grid.
+    theme = load_yaml(project.theme_path(pdir)) if pdir and project.theme_path(pdir) else {}
+    style = (theme or {}).get("style") or {}
+    height = load_config()["video"]["height"]
+    sb["_lint"] = {"language": proj.get("language"), "numbers_on_plates": (proj.get("look") or {}).get("numbers_on_plates"),
+                   "pixel": bool(style.get("pixel")), "frame_h": height,
+                   "grid_h": round(height / (style.get("pixel_scale") or 1)) if style.get("pixel") else height}
+    pace = project.tempo(pdir)
+    if pace and "words_per_sec" not in (proj.get("rules") or {}):
+        sb.setdefault("_rules", {})["words_per_sec"] = pace   # the tempo this project's voice really had
+        sb["_lint"]["tempo_from_runs"] = pace
     return sb
 
 
@@ -78,8 +90,73 @@ def lint(variant: dict, sb: dict) -> dict:
         for num in re.findall(r"\d+(?:[.,]\d+)?", beat.get("voice_text") or ""):
             if num not in known:
                 result["issues"].append(f"{beat['role']}: число {num} у voice_text відсутнє у facts")
+    result["warnings"] = _look_warnings(variant, sb, result)
     result["ok"] = not result["issues"]
     return result
+
+
+def _plates(params, grid_h: int, frame_h: int) -> list[dict]:
+    """Text plates of a scene by the params convention (docs/storyboard.md), each as
+    {"texts": [...], "top": 0..1 | None, "bottom": 0..1 | None} (fractions of the frame height):
+    - `plates: [{lines: [...], y: <top, scene-grid units>, lh: <line height, 16>}]`, drawn lh·lines + 8 tall;
+    - `plate: "text"` with `plate_top: <frame pixels>`; any other `plate*` key holding text has no known place."""
+    out: list[dict] = []
+    if isinstance(params, list):
+        return [p for v in params for p in _plates(v, grid_h, frame_h)]
+    if not isinstance(params, dict):
+        return out
+    for key, val in params.items():
+        if key == "plates" and isinstance(val, list):
+            for pl in val:
+                if not isinstance(pl, dict):
+                    continue
+                texts = _strings(pl.get("lines", pl.get("text", [])))
+                top = bottom = None
+                if isinstance(pl.get("y"), (int, float)) and texts:
+                    top = pl["y"] / grid_h
+                    bottom = (pl["y"] + (pl.get("lh") or 16) * len(texts) + 8) / grid_h
+                out.append({"texts": texts, "top": top, "bottom": bottom})
+        elif key.startswith("plate") and _strings(val):
+            top = params.get("plate_top") if key == "plate" else None
+            top = top / frame_h if isinstance(top, (int, float)) else None
+            # one line of plate text with its padding is about 8% of the frame height
+            out.append({"texts": _strings(val), "top": top, "bottom": None if top is None else top + 0.08})
+        else:
+            out += _plates(val, grid_h, frame_h)
+    return out
+
+
+def _look_warnings(variant: dict, sb: dict, result: dict) -> list[str]:
+    """What the sceptic and the reviewer used to catch by eye (docs/roadmap.md, п. 2). Digits on a plate
+    of a project that writes plate numbers as words are an ISSUE (appended to result["issues"]); the rest
+    are warnings: they do not fail the lint, the storyboarder fixes them or says why not."""
+    info = sb.get("_lint") or {}
+    rules = {**library("rules"), **(variant.get("rules") or {})}
+    band = rules.get("caption_band") or [0.66, 0.74]
+    grid_h, frame_h = info.get("grid_h") or 1920, info.get("frame_h") or 1920
+    warnings: list[str] = []
+    for beat in variant["beats"]:
+        role = beat["role"]
+        for pl in _plates((beat.get("visual") or {}).get("params", {}), grid_h, frame_h):
+            text = " ".join(pl["texts"])
+            if info.get("numbers_on_plates") == "words" and re.search(r"\d", text):
+                result["issues"].append(f"{role}: цифры на плашке «{text}» — в проекте числа на плашках пишутся словами "
+                                        f"(look.numbers_on_plates: words)")
+            elif info.get("pixel") and "9" in text:
+                warnings.append(f"{role}: цифра 9 на плашке «{text}» — в пиксельном шрифте читается как «З»; напиши словом")
+            if pl["top"] is not None and pl["top"] < band[1] and pl["bottom"] > band[0]:
+                warnings.append(f"{role}: плашка «{text}» ({pl['top']:.0%}–{pl['bottom']:.0%} высоты кадра) заходит в полосу "
+                                f"субтитров {band[0]:.0%}–{band[1]:.0%}")
+        if info.get("language") in ("ru", "uk"):
+            spoken = beat.get("voice_text") or beat["text"]
+            latin = sorted(set(re.findall(r"[A-Za-z][A-Za-z'’-]*", spoken)))
+            if latin:
+                warnings.append(f"{role}: латиница в голосе ({', '.join(latin)}) — запиши в voice_text так, как это произносится")
+    limit = rules.get("draft_max_share", 0.93) * rules["max_duration_sec"]
+    if result["est_duration_sec"] > limit and result["est_duration_sec"] <= rules["max_duration_sec"]:
+        warnings.append(f"оценка длины {result['est_duration_sec']:.0f} с > {limit:.0f} с (93% потолка {rules['max_duration_sec']} с): "
+                        f"платный голос длиннее черновика, финал может не влезть")
+    return warnings
 
 
 def plan(path: Path | str, draft: bool = False) -> Path:

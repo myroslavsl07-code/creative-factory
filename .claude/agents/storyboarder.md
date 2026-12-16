@@ -18,7 +18,8 @@ Then:
    numbers from the plan's `Факти`), `scenes`. One beat of the plan = one scene, unless a beat is
    too long to stay on one picture (> ~5 s): split it. `text` is exactly what the voice says.
    Use `sheet_t: <seconds>` on a scene whose key moment is not near its end.
-2. Run `lint` on it. Fix until `lint: ok`. If the project has a `bible.md` (a series), also run
+2. Run `lint` on it. Fix until `lint: ok`. Lines starting with `!` are warnings (a plate in the caption band, a 9 on
+   a plate, Latin in the voice, a draft too close to the length ceiling): fix each one, or say in your report why it stays. If the project has a `bible.md` (a series), also run
    `bible-check <storyboard> --episode <n>` and fix until `bible-check: ok`.
 3. Run `sheet` on it. Look at the image (Read it). Each tile must show what the plan says for
    that beat, readable on a phone, in the project's style. Fix and re-render until it does.

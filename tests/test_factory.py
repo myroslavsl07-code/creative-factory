@@ -306,3 +306,73 @@ def test_agents_are_cheap_and_the_sceptic_only_reads():
         assert not {"Write", "Edit", "Bash"} & {t.strip() for t in agents[read_only]["tools"].split(",")}
     video = (ROOT / ".claude" / "commands" / "video.md").read_text(encoding="utf-8")
     assert all(f"`{name}`" in video for name in agents), "the orchestrator knows every agent"
+
+
+def test_new_project_name_with_colon_and_a_bom_theme(tmp_path):
+    """A name like «Тест: космос» must stay valid YAML, and a theme saved with a BOM is approved in place."""
+    from factory import project
+    from factory.common import load_yaml
+    pdir = project.create("test-colon", name='Тест: "Космос" # за минуту', base_theme="rain-pixel", root=tmp_path)
+    data = load_yaml(pdir / "project.yaml")
+    assert data["name"] == 'Тест: "Космос" # за минуту'
+    assert data["promo"]["cover_pattern"] == 'Тест: "Космос" # за минуту · {title}'
+    theme = pdir / "theme.yaml"
+    theme.write_bytes(b"\xef\xbb\xbf" + theme.read_bytes())            # what PowerShell's `Set-Content -Encoding utf8` writes
+    day = project.approve(pdir)
+    assert theme.read_text(encoding="utf-8").count("approved:") == 1 and load_yaml(theme)["approved"] == day
+
+
+def _lint_sb(scenes, **info):
+    from factory import storyboard
+    sb = {"id": "x", "facts": ["243", "1946"], "scenes": scenes,
+          "_lint": {"language": "ru", "pixel": True, "grid_h": 384, "frame_h": 1920, **info}}
+    return storyboard.lint(storyboard.to_variant(sb), sb)
+
+
+def _scene(text, params=None, **extra):
+    return {"kind": "screen", "text": text, "visual": {"template": "title", "params": params or {}}, **extra}
+
+
+def test_lint_plates_digits_caption_band_and_latin_voice():
+    hook, tail = _scene("Короткий хук про космос."), _scene("И ещё немного слов, чтобы ролик был не короче двенадцати секунд, вот так, да, да, да, ещё, ещё, и ещё несколько слов про запас.")
+    # digits on a plate: an issue only when the project writes plate numbers as words
+    digits = _scene("Оборот длится очень долго.", {"plates": [{"lines": ["ОБОРОТ · 243"], "y": 30}]})
+    res = _lint_sb([hook, digits, tail], numbers_on_plates="words")
+    assert not res["ok"] and any("цифры на плашке" in i and "scene2" in i for i in res["issues"])
+    assert _lint_sb([hook, digits, tail])["ok"], "without the project setting a fact on a plate is fine"
+    # a 9 in a pixel font reads as «З»: a warning, not a failure
+    nine = _scene("Это было давно.", {"plates": [{"lines": ["УЛАМ · 1946"], "y": 30}]})
+    res = _lint_sb([hook, nine, tail])
+    assert res["ok"] and any("цифра 9" in w for w in res["warnings"])
+    # caption band 66–74%: y 232 on a 384 grid ends at 256 = 67%, inside; y 30 is far above
+    low = _scene("Плашка внизу.", {"plates": [{"lines": ["НИЗКО"], "y": 232}, {"lines": ["ВЫСОКО"], "y": 30}]})
+    warns = _lint_sb([hook, low, tail])["warnings"]
+    assert any("НИЗКО" in w and "полосу" in w for w in warns) and not any("ВЫСОКО" in w for w in warns)
+    px = _scene("Плашка в пикселях кадра.", {"plate": "НИЗ", "plate_top": 1300})
+    assert any("НИЗ" in w and "полосу" in w for w in _lint_sb([hook, px, tail])["warnings"])
+    assert not _lint_sb([hook, _scene("Плашка сверху.", {"plate": "ВЕРХ", "plate_top": 170}), tail])["warnings"]
+    # Latin in what the voice reads: flagged until voice_text spells it out
+    res = _lint_sb([hook, _scene("Агентство ARPA дало деньги."), tail])
+    assert res["ok"] and any("ARPA" in w and "scene2" in w for w in res["warnings"])
+    assert not _lint_sb([hook, _scene("Агентство ARPA дало деньги.", voice_text="Агентство АРПА дало деньги."), tail])["warnings"]
+    assert not _lint_sb([hook, _scene("Агентство ARPA дало деньги."), tail], language="en")["warnings"]
+
+
+def test_project_tempo_is_the_median_pace_of_its_latest_runs(tmp_path):
+    from factory import project
+    from factory.common import write_json
+    assert project.tempo(tmp_path) is None, "no runs yet"
+    for name, pace in [("2026-12-01_100000_a", 2.0), ("2026-12-02_100000_b", 2.5), ("2026-12-03_100000_c", 2.7)]:
+        write_json(tmp_path / "runs" / name / "results.json",
+                   {"v01": {"qa": {"checks": [{"check": "speech_pace", "ok": True, "detail": f"{pace:.2f} words/s"}]}}})
+    (tmp_path / "runs" / "2026-12-04_100000_broken").mkdir()            # a run that never finished
+    assert project.tempo(tmp_path) == 2.5
+    assert project.tempo(tmp_path, last=1) == 2.7, "the newest run first"
+
+
+def test_a_spelled_acronym_heard_in_latin_is_not_a_misheard_take():
+    from factory.translit import word_score
+    assert word_score("Пьяный начальник уволил меня за кей-эф-си.", "Пьяный начальник уволил меня за KFC.") == 1.0
+    assert word_score("кей-эф-си — это чистое зло!", "KFC — это чистое зло.") == 1.0
+    assert word_score("кей-эф-си — это чистое зло!", "Кей, все зло.") < 0.6, "a swallowed line still fails"
+    assert word_score("Реактор ИТЭР строят во Франции.", "Реактор ITER строят во Франции.") >= 0.8, "an acronym read as a word is scored as before"

@@ -17,7 +17,7 @@ Commands the agents use:
 | command | what |
 |---|---|
 | `projects` | list projects and whether their style is approved |
-| `lint EP/storyboard.yaml` | hook, numbers vs `facts`, forbidden phrases; word count ≈ seconds |
+| `lint EP/storyboard.yaml` | hook, numbers vs `facts`, forbidden phrases, digits on plates (`numbers_on_plates: words`); warns (`!`) on a plate in the caption band, a 9 on a plate, Latin in the voice; length from the project's measured tempo |
 | `sheet EP/storyboard.yaml` | one still per scene → `EP/storyboard_sheet.png` (a scene may set `sheet_t`) |
 | `still PROJECT TEMPLATE --params ... --t ...` | one frame of a scene in the project's style |
 | `copy-scene PROJECT NAME` | copy a shared scene into the project to change it there |

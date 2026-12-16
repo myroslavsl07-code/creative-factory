@@ -55,8 +55,8 @@ def _cyr_share(s: str) -> float:
 
 def check(promo_path: str | Path, storyboard_path: str | Path) -> dict:
     promo_path, sb_path = Path(promo_path), Path(storyboard_path)
-    data = parse(promo_path.read_text(encoding="utf-8"))
-    sb = yaml.safe_load(sb_path.read_text(encoding="utf-8"))
+    data = parse(promo_path.read_text(encoding="utf-8-sig"))
+    sb = yaml.safe_load(sb_path.read_text(encoding="utf-8-sig"))
     pdir = sb_path.resolve().parents[2]                       # projects/<slug>/episodes/<id>/storyboard.yaml
     proj = project.load(pdir) if (pdir / "project.yaml").exists() else {}
     lang = proj.get("language", "uk")
