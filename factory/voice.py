@@ -164,6 +164,35 @@ def el_request(text: str, cfg: dict, vcfg: dict | None = None, previous_text: st
 VOICE_CACHE = ROOT / ".cache" / "voice"
 
 
+def voice_pool() -> dict:
+    """library/voices.yaml: the ElevenLabs voices the user has approved (and the candidates)."""
+    from .common import library
+    return (library("voices") or {}).get("elevenlabs") or {}
+
+
+def require_approved(voice_ids) -> None:
+    """A video is voiced only with voices the user approved. Called before any paid request."""
+    pool = voice_pool()
+    bad = sorted({v for v in voice_ids if v and not (pool.get(v) or {}).get("approved")})
+    if bad:
+        names = ", ".join(f"{v} ({(pool.get(v) or {}).get('name', 'нет в пуле')})" for v in bad)
+        raise RuntimeError(f"голос не утверждён пользователем: {names}. Платная озвучка идёт только голосами с датой "
+                           "`approved` в library/voices.yaml; новый голос сначала слушают (factory voice-test)")
+
+
+def _level_take(tl: dict, out_dir: Path, beats: list[dict], vcfg: dict) -> dict:
+    """A voice bought as one clip, made even: every scene at the same level (its own `voice_level`
+    offset kept), written as voice_level.wav. Costs nothing and buys nothing."""
+    from . import loudness, splice
+    spans = [{"start": b["start"], "end": b["end"], "level": src.get("voice_level")} for b, src in zip(tl["beats"], beats)]
+    x = loudness.level_spans(splice.decode(Path(out_dir) / tl["audio"]), splice.SR, spans,
+                             vcfg.get("level_db") or loudness.TARGET_DB)
+    splice.write_wav(Path(out_dir) / "voice_level.wav", x)
+    return {**tl, "audio": "voice_level.wav",
+            "voice_spans": [{"start": b["start"], "end": b.get("speech_end", b["end"]), "speaker": src.get("speaker"),
+                             "level": src.get("voice_level")} for b, src in zip(tl["beats"], beats)]}
+
+
 def voice_key(text: str, cfg: dict, vcfg: dict | None = None) -> str:
     """What decides the paid audio: text, voice, model, settings, language, seed. Same key = same take."""
     vcfg = vcfg or {}
@@ -216,6 +245,8 @@ def tighten_gaps(tl: dict, out_dir: Path, max_gap: float) -> dict:
     out["words"] = [{**w, "start": mv(w["start"]), "end": mv(w["end"])} for w in words]
     out["beats"] = [{k: (mv(v) if k in ("start", "end", "speech_end") else v) for k, v in b.items()} for b in tl["beats"]]
     out["beats"][-1]["end"] = out["duration"]
+    if tl.get("voice_spans"):
+        out["voice_spans"] = [{**s, "start": mv(s["start"]), "end": mv(s["end"])} for s in tl["voice_spans"]]
     return out
 
 
@@ -227,12 +258,14 @@ def elevenlabs(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict | str | N
     if any(b.get("speaker") or b.get("says") for b in beats) and (vcfg or {}).get("speakers"):
         return elevenlabs_cast(beats, out_dir, cfg, vcfg)
     text, spans = _voice_spans(beats)
+    vcfg = vcfg or {}
+    require_approved([vcfg.get("voice_id") or cfg["voice"]["voice_id"]])
     cdir = VOICE_CACHE / voice_key(text, cfg, vcfg)
     audio = Path(out_dir) / "voice.mp3"
     if (cdir / "timeline.json").exists() and (cdir / "voice.mp3").exists():
         shutil.copyfile(cdir / "voice.mp3", audio)
         tl = json.loads((cdir / "timeline.json").read_text(encoding="utf-8"))
-        tl = {**tl, "audio": audio.name}
+        tl = _level_take({**tl, "audio": audio.name}, out_dir, beats, vcfg)
         if vcfg.get("max_gap"):
             tl = tighten_gaps(tl, out_dir, float(vcfg["max_gap"]))
         return {**tl, "cached": True}
@@ -249,24 +282,29 @@ def elevenlabs(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict | str | N
     cdir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(audio, cdir / "voice.mp3")
     (cdir / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False), encoding="utf-8")
+    tl = _level_take(tl, out_dir, beats, vcfg)
+    if vcfg.get("max_gap"):
+        tl = tighten_gaps(tl, out_dir, float(vcfg["max_gap"]))
     return tl
 
 
-def cast_segments(beats: list[dict]) -> tuple[str, list[tuple[int, int, str | None]]]:
-    """The spoken text of a video and who says which stretch of it: [(start, end, speaker)] over the
-    text, None = the narrator. Neighbouring pieces of one speaker are one stretch (one request)."""
+def cast_segments(beats: list[dict]) -> tuple[str, list[tuple]]:
+    """The spoken text of a video and who says which stretch of it: [(start, end, speaker, level)] over
+    the text; speaker None = the narrator, level None = a normal line. Neighbouring pieces of one
+    speaker at one level are one stretch (one request)."""
     from .espeech_tts import beat_pieces
     text, spans = _voice_spans(beats)
-    segs: list[tuple[int, int, str | None]] = []
+    segs: list[tuple] = []
     for (s0, _), b in zip(spans, beats):
         pos = s0
-        for p in beat_pieces({"text": spoken_of(b), "speaker": b.get("speaker"), "says": b.get("says")}):
+        for p in beat_pieces({"text": spoken_of(b), "speaker": b.get("speaker"), "says": b.get("says"),
+                              "level": b.get("voice_level")}):
             k = text.index(p["text"], pos)
             pos = k + len(p["text"])
-            if segs and segs[-1][2] == p["speaker"]:
-                segs[-1] = (segs[-1][0], pos, p["speaker"])
+            if segs and segs[-1][2:] == (p["speaker"], p["level"]):
+                segs[-1] = (segs[-1][0], pos, p["speaker"], p["level"])
             else:
-                segs.append((k, pos, p["speaker"]))
+                segs.append((k, pos, p["speaker"], p["level"]))
     return text, segs
 
 
@@ -276,14 +314,18 @@ def elevenlabs_cast(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict, tur
     voice_id is read by the narrator). The neighbouring text goes along as context, the clips are joined
     with a short pause. A stretch bought before for the same text, context and voice is reused ($0)."""
     import numpy as np
-    from . import splice
+    from . import loudness, splice
     text, spans = _voice_spans(beats)
     _, segs = cast_segments(beats)
     starts, ends, known = [0.0] * len(text), [0.0] * len(text), [False] * len(text)
-    parts, t, all_cached, paid = [], 0.0, True, 0
-    for n, (a, z, who) in enumerate(segs):
+    parts, t, all_cached, paid, vspans = [], 0.0, True, 0, []
+
+    def voice_of(who) -> dict:
         spk = (vcfg.get("speakers") or {}).get(who) or {}
-        vc = {**vcfg, **{k: spk[k] for k in ("voice_id", "settings", "model_id", "seed") if spk.get(k) is not None}}
+        return {**vcfg, **{k: spk[k] for k in ("voice_id", "settings", "model_id", "seed") if spk.get(k) is not None}}
+    require_approved([voice_of(who).get("voice_id") or cfg["voice"]["voice_id"] for _, _, who, _ in segs])   # before any request
+    for n, (a, z, who, level) in enumerate(segs):
+        vc = voice_of(who)
         seg, prev, nxt = text[a:z], text[max(0, a - 300):a].strip(), text[z:z + 300].strip()
         cdir = VOICE_CACHE / ("seg_" + voice_key(seg + "\x00" + prev + "\x00" + nxt, cfg, vc))
         clip = Path(out_dir) / f"voice_{n + 1:02d}.mp3"
@@ -300,7 +342,10 @@ def elevenlabs_cast(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict, tur
             shutil.copyfile(clip, cdir / "voice.mp3")
             (cdir / "align.json").write_text(json.dumps(al, ensure_ascii=False), encoding="utf-8")
             all_cached, paid = False, paid + len(seg)
-        x = splice.decode(clip)
+        # every stretch at the same level, whoever says it; a whisper is quieter by its own offset
+        x = loudness.leveled(splice.decode(clip), splice.SR, vcfg.get("level_db") or loudness.TARGET_DB,
+                             loudness.offset_of(level))
+        vspans.append({"start": round(t, 3), "end": round(t + len(x) / splice.SR, 3), "speaker": who, "level": level})
         for j in range(z - a):
             starts[a + j] = t + al["character_start_times_seconds"][j]
             ends[a + j] = t + al["character_end_times_seconds"][j]
@@ -319,6 +364,7 @@ def elevenlabs_cast(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict, tur
     splice.write_wav(Path(out_dir) / "voice.wav", np.concatenate(parts))
     ctext, cspans, starts, ends = retime_to_captions(beats, text, spans, starts, ends)
     tl = {"audio": "voice.wav", "mode": "elevenlabs", "chars": paid if paid else len(text), "cast": len(segs),
+          "voice_spans": vspans,
           **_timeline(ctext, cspans, starts, ends, round(t, 3))}
     if vcfg.get("max_gap"):
         tl = tighten_gaps(tl, out_dir, float(vcfg["max_gap"]))
@@ -331,6 +377,7 @@ def elevenlabs_line(beat: dict, prev_text: str, next_text: str, out_dir: Path, c
     {audio, duration, chars, words (caption words, times from the clip start), cached}. A take bought
     before for the same line, neighbours and settings is reused from the cache ($0)."""
     text = spoken_of(beat)
+    require_approved([(vcfg or {}).get("voice_id") or cfg["voice"]["voice_id"]])
     key = voice_key(text + "\x00" + (prev_text or "") + "\x00" + (next_text or ""), cfg, vcfg)
     cdir = VOICE_CACHE / ("line_" + key)
     audio = Path(out_dir) / f"{name}.mp3"

@@ -86,6 +86,9 @@ changed. Ask what to fix. Not in `ask_user` → the draft that passed QA counts 
   the final; do not offer paid APIs.
   1. In `storyboard.yaml`, `voice_text` spells Latin acronyms and numbers the way they are said
      («ARPA» → «АРПА»), so the paid take is right the first time.
+     Voices: only ones with an `approved` date in `library/voices.yaml` (the user's pool). A voice that is
+     not there stops `--spend` before any request: propose a candidate, let the user hear a short
+     `voice-test` take, and write the date only after their yes in chat. Never approve a voice yourself.
      Character voices (`speaker` / `says`): every character named in the storyboard needs a
      `voice_id` in `voice.speakers`, or the narrator's paid voice reads that line. Each stretch of one
      speaker is its own request; a stretch bought before is reused ($0). With characters the paid

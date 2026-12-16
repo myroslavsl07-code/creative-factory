@@ -10,7 +10,8 @@ You check one rendered episode. You get the episode folder and the run folder.
 0. A series project (`bible.md` in the project): run `bible-check <episode>/storyboard.yaml --episode <n>`;
    a failure is a `блокер`.
 1. Read `<run>/results.json` → `v01.qa.checks`: every mechanical check (resolution, fps, hook by
-   3 s, speech pace, motion smoothness, voice heard back by Whisper, exports). Any `ok: false` is a
+   3 s, speech pace, motion smoothness, voice heard back by Whisper, `voice_loudness`: the voice level and every line as loud as the
+   others, exports). Any `ok: false` is a
    failure; quote its `detail`.
 2. Run `frames <run>` and look at `<run>/v01/qa_frames.png`: three frames per scene, each tile
    titled with the scene and the line spoken there. Compare with `storyboard.yaml` and

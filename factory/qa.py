@@ -56,6 +56,21 @@ def motion_jitter(path: Path, only: list[list[int]] | None = None) -> dict:
     return {"worst": max((s["jitter"] for s in shots), default=0.0), "shots": shots}
 
 
+def voice_loudness(variant: dict, timeline: dict, vdir: Path, rules: dict) -> dict | None:
+    """Is the voice at a sane level, and is every line as loud as the others? Measured on the voice
+    track line by line (the stretches the voice code leveled, else scene by scene). A line meant
+    quieter (`voice_level: whisper`) is expected quieter by exactly that much."""
+    from . import loudness, splice
+    audio = vdir / str(timeline.get("audio") or "")
+    if not audio.is_file() or "voice_level_db" not in rules:
+        return None
+    spans = timeline.get("voice_spans") or [
+        {"start": b["start"], "end": b.get("speech_end", b["end"]), "speaker": src.get("speaker"), "level": src.get("voice_level")}
+        for b, src in zip(timeline.get("beats") or [], variant.get("beats") or [])]
+    lo, hi = rules["voice_level_db"]
+    return loudness.check(splice.decode(audio), splice.SR, spans, lo, hi, rules["voice_level_spread_db"])
+
+
 def check(variant: dict, timeline: dict, result: dict, vdir: Path, cfg: dict, rules: dict) -> dict:
     checks = []
 
@@ -99,6 +114,10 @@ def check(variant: dict, timeline: dict, result: dict, vdir: Path, cfg: dict, ru
         worst = min(timeline["matches"]) if timeline.get("matches") else 0
         add("voice_intelligible", worst >= rules["min_voice_similarity"],
             f"worst scene {worst:.0%} of the words heard back by Whisper")
+    loud = voice_loudness(variant, timeline, vdir, rules)
+    if loud:
+        result["voice_levels"] = loud["levels"]
+        add("voice_loudness", loud["ok"], loud["detail"])
     for name, file in result["outputs"].items():
         if name != "9x16":
             ok = (vdir / file).exists() and (vdir / file).stat().st_size > 0

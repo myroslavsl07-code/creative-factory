@@ -84,6 +84,13 @@ Commands the agents use:
 - **A rework keeps earlier fixes.** When scenes are reworked, every fix from earlier `qa.md` /
   `feedback.md` rounds still has to hold (a cut that was added, a walk cycle, a removed backing).
   QA re-checks the earlier fixed items; a lost fix is `важливо`.
+- **The voice is even; only approved voices are bought.** Every line of a video is leveled to the same
+  loudness, whoever says it (`factory/loudness.py`); a line the story needs quieter or louder is marked
+  in the storyboard (`voice_level: whisper | quiet | loud`, `level` in `says`), never left to chance.
+  QA's `voice_loudness` fails a voice outside the allowed level and a line more than 3 dB off the
+  others. Paid voice-over uses only the voices with an `approved` date in `library/voices.yaml`: the
+  date is written by the user, or by an agent after the user's yes in chat. An agent proposes a
+  candidate and plays a short take, it never approves a voice itself.
 - **Length margin for the paid voice.** The ElevenLabs final can run ~6% longer than the local
   draft: keep the draft at most ~93% of `max_duration_sec`. A final that is still too long is
   tightened for $0 first (`voice_max_gap` in the storyboard reuses the paid take), never re-voiced.

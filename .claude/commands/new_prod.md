@@ -78,7 +78,7 @@ Rules for the form:
   - 21, the ru voice sample. Without it there is no ru draft voice: say so, set it up when it arrives,
     or offer piper if the language is uk.
   - 22а, character voices: write them into `voice.speakers` (`{name: {pitch, speed, voice_id}}`). For a draft
-  pick `pitch` (−4…+4 semitones) and `speed` yourself; a `voice_id` is needed only for the paid final.
+  pick `pitch` (−4…+4 semitones) and `speed` yourself; a `voice_id` is needed only for the paid final and comes from the approved pool (`library/voices.yaml`).
 - 22/23, the paid final. It is only possible with a `voice_id`, a budget above 0 and a key the user
     puts into `.env` themselves.
 - If the user answers «всё по умолчанию», use the defaults and the idea from the arguments.

@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-from . import costs, project, report, script
+from . import costs, loudness, project, report, script
 from .common import load_config, load_yaml, write_json
 from .scenes import templates
 
@@ -55,7 +55,7 @@ def to_variant(sb: dict) -> dict:
     beats = [{"role": f"scene{i + 1}", "kind": KINDS[sc["kind"]], "text": sc["text"].strip(),
               **({"visual": sc["visual"]} if sc.get("visual") else {}),
               # a cloned voice can slow a line down (a weighty hook) or hold a pause after it
-              **{k: sc[k] for k in ("voice_speed", "pause_after", "voice_group", "voice_pause_before", "voice_trim", "voice_text", "speaker", "says") if k in sc}}
+              **{k: sc[k] for k in ("voice_speed", "pause_after", "voice_group", "voice_pause_before", "voice_trim", "voice_text", "speaker", "says", "voice_level") if k in sc}}
              for i, sc in enumerate(sb["scenes"])]
     return {"id": "v01", "hook_id": "storyboard", "hook_type": sb.get("hook_type", "storyboard"),
             "format": sb.get("format", "storyboard"), "beats": beats, "avatar": sb.get("hero", "default"),
@@ -87,6 +87,11 @@ def lint(variant: dict, sb: dict) -> dict:
                 result["issues"].append(f"{beat['role']}: голос «{who}» не описан в voice.speakers проекта")
             if phrase is not None and phrase not in spoken:
                 result["issues"].append(f"{beat['role']}: says «{phrase}» — такой фразы нет в тексте голоса сцены")
+        for level in [beat.get("voice_level")] + [s.get("level") for s in beat.get("says") or []]:
+            try:
+                loudness.offset_of(level)
+            except ValueError as e:
+                result["issues"].append(f"{beat['role']}: {e}")
     result["ok"] = not result["issues"]
     return result
 

@@ -1,0 +1,40 @@
+# Пул голосов. Платная озвучка (ElevenLabs) идёт ТОЛЬКО голосами, у которых здесь стоит дата `approved`:
+# её ставит пользователь (или агент — после его явного «да» в чате, с датой этого «да»).
+# Голос без даты — кандидат: его можно прослушать (`factory voice-test`), но ролик им не озвучить.
+# Как добавить голос: проба → пользователь слушает → запись здесь с датой. Правило: CLAUDE.md.
+#
+# name — как голос называется в библиотеке ElevenLabs; fits — для каких ролей он подходит.
+
+elevenlabs:
+  3EuKHIEZbSzrHGNmdYsx:
+    name: "Nikolay — Confident, Clear and Engaging"
+    gender: male
+    fits: уверенный рассказчик фактов
+    approved: "2026-12-14"      # выбран пользователем для neon-facts
+  tbqTwoONfxXcnE8FHMi3:
+    name: "Dreamer — Joyful & Dreamy"
+    gender: male
+    fits: мягкий, ироничный рассказчик
+    approved: "2026-12-13"      # выбран пользователем для admin
+
+  # --- кандидаты: ждут слова пользователя ---
+  HcaxAsrhw4ByUo4CBCBN:
+    name: "Maxim — Calm & Neutral"
+    gender: male
+    fits: ровный, невозмутимый рассказчик
+    approved: false             # стоит в admin-pixel; подтверждения пользователя в записях нет
+  0BcDz9UPwL3MpsnTeUlO:
+    name: "Denis — Pleasant, Engaging and Friendly"
+    gender: male
+    fits: обычный парень, рассказ от первого лица
+    approved: false             # проба в workplace-stories ep01 16.12.2026, выбрал агент
+  ouyTiWqmHA5WI5bbX7zj:
+    name: "Mikhail — Confident and Emotional"
+    gender: male
+    fits: эмоциональный персонаж постарше (начальник)
+    approved: false             # проба в workplace-stories ep01 16.12.2026, выбрал агент
+  EDpEYNf6XIeKYRzYcx4I:
+    name: "Mariia — Measured, Calm and Engaging"
+    gender: female
+    fits: спокойная женская роль (менеджер)
+    approved: false             # проба в workplace-stories ep01 16.12.2026, выбрал агент

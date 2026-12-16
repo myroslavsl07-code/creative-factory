@@ -124,10 +124,10 @@ def word_times(asr_out: dict, text: str, offset: float, dur: float) -> list[dict
 
 
 def beat_pieces(b: dict, split_gap: float = 0.8, turn_gap: float = 0.25) -> list[dict]:
-    """A beat as the pieces voiced one by one: [{text, speaker, lead}]. A new piece starts at
-    `pause_before` (after a long pause) and around every phrase of `says` ([{speaker, text}]: a phrase
-    of the beat another character says, after a short turn-taking pause). The rest is the beat's
-    own `speaker` (None = the narrator)."""
+    """A beat as the pieces voiced one by one: [{text, speaker, level, lead}]. A new piece starts at
+    `pause_before` (after a long pause) and around every phrase of `says` ([{speaker, text, level?}]: a
+    phrase of the beat another character says, after a short turn-taking pause). The rest is the beat's
+    own `speaker` (None = the narrator) at the beat's own `level` (None = normal, `whisper`, ...)."""
     import re
     text = b["text"]
     marks, ranges, pos = {0: 0.0}, [], 0
@@ -142,15 +142,15 @@ def beat_pieces(b: dict, split_gap: float = 0.8, turn_gap: float = 0.25) -> list
         marks.setdefault(k, turn_gap)
         if end < len(text):
             marks.setdefault(end, turn_gap)
-        ranges.append((k, end, s.get("speaker")))
+        ranges.append((k, end, s.get("speaker"), s.get("level", b.get("level"))))
     cuts = sorted(marks) + [len(text)]
     pieces = []
     for a, z in zip(cuts, cuts[1:]):
         piece = text[a:z].strip()
         if not re.search(r"\w", piece):          # a lone dash between two speakers
             continue
-        who = next((sp for k, e, sp in ranges if k <= a < e), b.get("speaker"))
-        pieces.append({"text": piece, "speaker": who, "lead": marks[a] if pieces else 0.0})
+        who, level = next(((sp, lv) for k, e, sp, lv in ranges if k <= a < e), (b.get("speaker"), b.get("level")))
+        pieces.append({"text": piece, "speaker": who, "level": level, "lead": marks[a] if pieces else 0.0})
     return pieces
 
 
@@ -163,13 +163,13 @@ def plan_units(job: dict) -> list[dict]:
         gap = job.get("gap", 0.45) + b.get("pause_after", 0.0)
         for j, p in enumerate(beat_pieces(b, job.get("split_gap", 0.8), job.get("turn_gap", 0.25))):
             if (j == 0 and b.get("group") and units and units[-1]["group"] == b["group"]
-                    and units[-1]["speaker"] == p["speaker"]):
+                    and units[-1]["speaker"] == p["speaker"] and units[-1]["level"] == p["level"]):
                 units[-1]["text"] += " " + p["text"]
                 units[-1]["parts"].append((i, p["text"]))
                 units[-1]["gap"] = gap
             else:
                 units.append({"trim": bool(b.get("trim")), "text": p["text"], "speed": b.get("speed", 1.0),
-                              "group": b.get("group") if j == 0 else None, "speaker": p["speaker"],
+                              "group": b.get("group") if j == 0 else None, "speaker": p["speaker"], "level": p["level"],
                               "parts": [(i, p["text"])], "lead": p["lead"], "gap": gap})
     return units
 
@@ -189,7 +189,12 @@ def run_job(job_path: Path) -> None:
     import json
     import numpy as np
     import soundfile as sf
+    try:
+        from loudness import TARGET_DB, leveled, offset_of      # run as a script: factory/ is on sys.path
+    except ImportError:
+        from factory.loudness import TARGET_DB, leveled, offset_of
     job = json.loads(job_path.read_text(encoding="utf-8"))
+    spans = []
     tts = Synth(Path(job["ref"]), job.get("nfe", 64))
     parts, beats, words, t, sr = [], [None] * len(job["beats"]), [], 0.0, 24000
     units = plan_units(job)
@@ -219,6 +224,8 @@ def run_job(job_path: Path) -> None:
         # the character's pitch goes on AFTER the take is chosen and timed: Whisper mishears a short
         # pitch-shifted line that a person hears fine; the length does not change
         wav = pitched(wav, sr, who.get("pitch", 0)).astype("float32")
+        # every line at the same level, whoever says it; a whisper is quieter by its own offset
+        wav = leveled(wav, sr, job.get("level_db") or TARGET_DB, offset_of(u["level"]))
         if u["lead"]:
             parts.append(np.zeros(int(sr * u["lead"]), dtype="float32"))
             t += u["lead"]
@@ -236,13 +243,14 @@ def run_job(job_path: Path) -> None:
         if len(u["parts"]) == 1 and u["parts"][0][1] == job["beats"][u["parts"][0][0]]["text"]:
             beats[u["parts"][0][0]].update(start=round(t, 3), end=round(t + dur, 3))   # whole-beat unit: as before
         parts.append(wav)
+        spans.append({"start": round(t, 3), "end": round(t + dur, 3), "speaker": u["speaker"], "level": u["level"]})
         t += dur
         if u_i < len(units) - 1:
             parts.append(np.zeros(int(sr * u["gap"]), dtype="float32"))
             t += u["gap"]
         print(f"unit {u_i + 1}{' [' + u['speaker'] + ']' if u['speaker'] else ''}: {dur:.2f}s match {best[0]:.2f}", flush=True)
     sf.write(job["out_wav"], np.concatenate(parts), sr)
-    Path(job["out_json"]).write_text(json.dumps({"duration": round(t, 3), "beats": beats, "words": words},
+    Path(job["out_json"]).write_text(json.dumps({"duration": round(t, 3), "beats": beats, "words": words, "spans": spans},
                                                 ensure_ascii=False, indent=1), encoding="utf-8")
 
 
