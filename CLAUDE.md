@@ -22,6 +22,7 @@ Commands the agents use:
 | `still PROJECT TEMPLATE --params ... --t ...` | one frame of a scene in the project's style |
 | `copy-scene PROJECT NAME` | copy a shared scene into the project to change it there |
 | `bible-check EP/storyboard.yaml --episode N` | a series project (`bible.md`): voice verbatim, on-screen texts in params, speaker tags |
+| `topics PROJECT [--source stackexchange --sites workplace]` | story topics: top text posts that fit one video → `PROJECT/topics.md` + `topics.json`. Stack Exchange needs no keys (CC BY-SA: name the author, link the post); `--source reddit` needs the user's own keys in `.env`. No LLM |
 | `promo-check EP/promo.md EP/storyboard.yaml` | posting package (/promo): first line, hashtag count, cover, numbers vs `facts` |
 | `voice-test PROJECT --text ... --takes @f.json` | short PAID ElevenLabs takes with different settings, measured by Whisper (pick settings) |
 | `make EP/storyboard.yaml [--draft]` | render; prints the run folder; exit 1 if mechanical QA failed. `--draft` voices with the project's `voice.draft` (free local voice) without touching `project.yaml` |
