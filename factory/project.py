@@ -89,25 +89,72 @@ def slugify(text: str) -> str:
     return s or "project"
 
 
-PROJECT_TEMPLATE = """# Проєкт: {name}
-# Один проєкт = один тип роликів і один стиль. Новий стиль — новий проєкт (команда /new_prod).
+PROJECT_TEMPLATE = """# Проект: {name}
+# Один проект = один тип роликов и один стиль. Все ключи и умолчания: docs/project_settings.md
 name: {name}
 slug: {slug}
 created: "{created}"
-format: короткі вертикальні ролики 9:16
-goal: ""            # що має зробити глядач після ролика
-audience: ""        # кому це
+format: пиксель-арт 9:16, ведущий у доски + анимированные сцены
+goal: подписаться, чтобы смотреть следующие серии
+audience: 16–30 лет, зрители TikTok
 platforms: [tiktok]
-language: uk
-cta: ""             # заклик у кінці ролика
-hero:               # ведучий
-  kind: pixel_character   # pixel_character | placeholder | (згодом) локальний аватар
+language: ru
+cta: Подпишись — дальше следующая серия
+hook: false          # false — без плашки-хука, история с первой секунды
+series:
+  topic: ""
+  file: series.md    # сюжеты и факты с источниками: «Факты к серии N», «НЕ использовать»
+  fact_sources: [Wikipedia]
+  fact_check: true
+  next_hook: true    # финал серии — вопрос-хук на следующую
+  episodes: []
+rules:
+  max_duration_sec: 110
+  min_duration_sec: 12
+  hook_max_sec: 4.0
+  forbidden_phrases: []
+look:
+  style: pixel       # pixel | flat
+  palette: invent    # invent | assets/<картинка> | список hex
+  host_share: 0.3    # доля времени ведущего в кадре
+  locations: []
+  numbers_on_plates: words
+hero:
+  kind: pixel_character   # pixel_character | none
   description: ""
+  side: left         # ведущий всегда с этой стороны доски/экрана
+style_refs: []       # файлы в assets/
 voice:
-  engine: piper     # лише локальні моделі; платні API вимкнені
-  speaker: mykyta
-budget_usd: 0       # платні виклики вимкнені, поки цифра 0
-style_refs: []      # файли в assets/: палітра, референси стилю
+  engine: none       # голос финала: elevenlabs | none (финал = черновик)
+  voice_id: ""
+  model_id: eleven_v4
+  language_code: ru
+  settings:
+    stability: 0.6
+    similarity_boost: 0.8
+    speed: 1.0
+  role: спокойно и уверенно, от лица ведущего
+  draft:
+    engine: espeech  # espeech (ru, клон по образцу) | piper (uk)
+    ref: assets/voice_ref.wav
+    speaker: mykyta  # для piper: lada | mykyta | tetiana
+budget_usd: 0        # потолок трат на один финал; 0 — платного нет
+automation:
+  ask_user: [draft]  # где ждать пользователя: plot | sheet | draft | final; [] — нигде
+  debate_rounds: 3
+  review_returns: 3
+  qa_tries: 3
+  on_limit: decide   # ask | decide — когда раунды кончились без согласия
+  paid_final: false  # true — финал ElevenLabs сам после принятого черновика
+  max_paid_chars: 2000
+  promo: true
+promo:
+  series_tag: ""
+  topic_tags: []
+  cover_pattern: "{name} · {{title}}"
+publish:             # пока не реализовано (docs/roadmap.md)
+  enabled: false
+  schedule: ""
 """
 
 

@@ -1,84 +1,160 @@
 ---
-description: Start a new video project (new style or new kind of video) — set up palette, style, goal, presenter, and get the style approved
+description: Start a new video project (a new series or style) — collect every setting the factory needs to make episodes on its own, fill defaults, build and approve the style
 argument-hint: "[project name or one-line idea]"
 ---
 
 You are the **orchestrator** of this video factory. The user ran `/new_prod`, which means: **this chat
-is now the chat of ONE new project** — a new kind of video or a new style. Everything you set up
-lives in `projects/<slug>/` (gitignored: the repo is the tool, the projects are the user's).
+is now the chat of ONE new project**, a new series or a new style. Everything you set up lives in
+`projects/<slug>/`, which is gitignored: the repo is the tool, the projects belong to the user.
 
-Talk to the user in their language (they usually write Russian; video content is Ukrainian unless
-they say otherwise). Keep messages short. How to run the CLI (Windows / Linux / WSL): `CLAUDE.md`.
+The goal of this command: after it, `/video` can make episode after episode **with as little of the
+user as the user wants**. So you collect every setting once, up front. Anything the user does not
+fill takes its default.
 
-Before starting, read: `docs/flow.md` (rule 0.1 — style approval), `docs/storyboard.md`, and the
-finished demo project `examples/ai-dev-course/` (`project.yaml`, `theme.yaml`) as the reference of
-what a set-up project looks like. Arguments from the user: `$ARGUMENTS`
+Talk to the user in their language (usually Russian). Keep messages short. How to run the CLI: `CLAUDE.md`.
+Arguments from the user: `$ARGUMENTS`
 
-## 1. Ask once, propose defaults
+Read first:
+- `docs/project_settings.md`: every setting, its default, who reads it. It is the source of truth for this command.
+- `docs/flow.md`: rule 0.1, style approval.
+- `docs/storyboard.md`.
+- The demo `examples/ai-dev-course/` (`project.yaml`, `theme.yaml`).
 
-In ONE message ask for what you cannot sensibly decide yourself, and offer a default for each:
-- name / topic of the project, and the **goal** (what the viewer should do) + **CTA**
-- **audience**, **platform** (TikTok by default), **language** (uk by default)
-- **palette** — an image (swatches or any reference picture), hex codes, or "invent one"
-- **style references** — images, links, or words (pixel art? flat? 3D look?)
-- **presenter** — pixel character like the demo, none, or a description of a new character
-- **voice** — Piper speaker `lada`, `mykyta` or `tetiana`
+If the machine is not set up (`factory doctor` shows `--` in `local ($0)`), stop. Say what is missing and
+ask the user to run `/setup` first.
 
-If the user gives only a one-line idea, invent the rest and present it as a proposal to confirm.
+## 1. One message: the full settings form
 
-## 2. Create the project
+Send ONE message: a numbered form grouped as in `docs/project_settings.md`. Each line is a setting, its
+short question, and `[по умолчанию: …]`. If the user gave an idea in `$ARGUMENTS`, fill the defaults
+from it: name, topic, hero, palette, tags. That way the form is already a proposal.
+
+```
+Заполни что хочешь — остальное возьму по умолчанию. Можно ответить «всё по умолчанию».
+
+Проект
+ 1. Название и тема серии — [из идеи: …]
+ 2. Что такое один ролик (формат) — [пиксель-арт 9:16, ведущий у доски + анимированные сцены]
+ 3. Цель для зрителя и призыв (CTA) — [подписка, «Подпишись — дальше следующая серия»]
+ 4. Аудитория — [16–30, TikTok]
+ 5. Площадки — [tiktok]
+ 6. Язык роликов — [ru]
+ 7. Хук-плашка в начале или сразу история — [сразу история]
+Серия
+ 8. Темы серий по порядку (можно пусто — предложу сам) — […]
+ 9. Откуда факты — [Wikipedia, сверять перед каждым планом]
+10. Хук на следующую серию в конце — [да]
+Длина
+11. Потолок длины, с — [110; сюжет не режем, поднимаем потолок]
+12. Запрещённые слова/темы — [нет]
+Внешний вид
+13. Стиль — [pixel]
+14. Палитра: картинка, hex или «придумай» — [придумаю]
+15. Референсы (картинки, ссылки) — [нет]
+16. Ведущий: кто, как выглядит; или «без ведущего» — [из идеи: …]
+17. Сторона ведущего у доски/экрана — [слева, всегда]
+18. Доля ведущего в кадре — [~30%, остальное анимации]
+19. Места действия — [придумает планер; каждое возвращение — другой ракурс]
+Голос
+20. Черновой голос (бесплатный) — [ru: espeech по образцу; uk: piper mykyta]
+21. Образец голоса для ru: 10–15 с чистой речи, .wav — [нужен от тебя, без него ru-голоса нет]
+22. Финальный голос: ElevenLabs (voice_id) или «как черновик» — [как черновик]
+23. Бюджет на один финал, $ — [0]
+Автоматизация
+24. Где показывать тебе: сюжет / лист кадров / черновик / финал / нигде — [только черновик]
+25. Если агенты не договорились за 3 раунда — [решаю сам и пишу почему]
+26. Финал ElevenLabs сам после принятого черновика — [нет]
+27. Пакет публикации (подпись, хэштеги, обложка) сразу после финала — [да]
+Публикация
+28. Хэштег серии (не меняется потом) и 1–2 хэштега ниши — [из названия и темы]
+29. Текст обложки — [«<Название> · {серия}»]
+30. Автопубликация — [пока нет, функция в планах]
+```
+
+Rules for the form:
+- Ask nothing outside it. If a reply is unclear, take the default and say so in the summary. Do not send a second round of questions.
+- Only two items have no workable default:
+  - 21, the ru voice sample. Without it there is no ru draft voice: say so, set it up when it arrives,
+    or offer piper if the language is uk.
+  - 22/23, the paid final. It is only possible with a `voice_id`, a budget above 0 and a key the user
+    puts into `.env` themselves.
+- If the user answers «всё по умолчанию», use the defaults and the idea from the arguments.
+
+## 2. Summary and create
+
+Answer with a short summary: only what differs from the defaults, plus the defaults you chose for this
+idea (name, hero, palette, tags). Do not wait for a second OK: the form was the question. Then:
 
 ```
 python -m factory new-project <slug> --name "<name>" --from-theme <closest base: default | rain-pixel | rain-earth>
 ```
-Fill `projects/<slug>/project.yaml` (goal, audience, cta, hero, voice; `budget_usd: 0`).
-Save every reference the user gives into `projects/<slug>/assets/` and list them in `style_refs`.
+
+`new-project` writes `project.yaml` with every key and its default. Edit the keys the user set, so the file
+matches the form. Save every file the user gives into `projects/<slug>/assets/`: references, the voice
+sample, the palette image. List the references in `style_refs`. For the voice sample, write its words into
+a `.txt` next to it. If the user did not give them, Whisper writes them once; tell the user to check them.
+
+Create `projects/<slug>/series.md` (`series.file`):
+- the topic;
+- the episode list, from the user or proposed by you (5–8 titles, the arc in one line each);
+- an empty `## Факты к серии N` section per episode, filled before each `/video`;
+- an empty `НЕ использовать` list.
 
 ## 3. Palette and theme
 
 - From an image: `python -m factory palette projects/<slug>/assets/<file>` gives exact hex colours.
-- Map the colours onto **roles** in `projects/<slug>/theme.yaml`: `roles:` (interface scenes),
-  `scene:` (the world and presenter — every role the scenes read must exist, the test
-  `test_theme_scene_roles_cover_what_the_world_uses` lists them), `captions:` (readable on the
-  darkest and lightest parts of the frame), `style:` (pixel on/off, `camera: false` by default —
-  the user dislikes zooms).
-- No palette given → invent a coherent one (12–20 colours) and say so.
+- Map the colours onto **roles** in `projects/<slug>/theme.yaml`:
+  - `roles:` for interface scenes;
+  - `scene:` for the world and the presenter. Every role the scenes read must exist; the test
+    `test_theme_scene_roles_cover_what_the_world_uses` lists them;
+  - `captions:`, readable on the darkest and lightest parts of the frame;
+  - `style:` for pixel on/off and `camera: false`.
+- `look.palette: invent`: invent a coherent palette of 12–20 colours and say so.
+- A pixel font must have Cyrillic for ru/uk. Write numbers on plates as words.
 
 ## 4. Style: world, presenter, interface
 
-Never edit `library/` for one project. To change how something looks, copy it into the project
-and edit the copy (the project's copy overrides the shared one):
+Never edit `library/` for one project. Copy what you change into the project; the copy overrides the shared one:
 ```
-python -m factory copy-scene <slug> _world.js      # the world behind everything
-python -m factory copy-scene <slug> host_pixel     # the presenter
-python -m factory copy-scene <slug> vscode         # an interface scene
+python -m factory copy-scene <slug> _world.js
+python -m factory copy-scene <slug> host_pixel
+python -m factory copy-scene <slug> vscode
 ```
-Draw in code. Objects must belong to the world (light, contact shadow, haze) — never look pasted on.
+Draw in code, following the hard rules in `CLAUDE.md`:
+- one whole body;
+- a readable face;
+- gradient light;
+- feet and shoes inside the frame;
+- the hero on the `hero.side` side.
 
-## 5. Style check loop (rule 0.1 in docs/flow.md)
+Check every pose at full size with `still`.
 
-The style is not approved yet, so check it with the user **while** building it:
-```
-python -m factory still <slug> host_pixel --params "{\"loud\": [0.9]}" --t 1.0
-python -m factory still <slug> vscode --params @projects/<slug>/assets/vscode_params.json --t 3.9 --dur 4
-```
-Send each still to the user, ask ONE question: "is this the right direction?". Fix what they say,
-show again. Log each round (what was shown, what the user said, what changed) in
-`projects/<slug>/style_log.md`. For motion, render a short clip instead of a still.
+## 5. Style check
+
+Show 2–3 stills: the hero in a location, one animated scene, a plate over the caption band. Ask ONE
+question: «в том направлении?». Fix what the user says and show again. Log each round in
+`projects/<slug>/style_log.md`: what was shown, what the user said, what changed.
+
+This is the one approval this command always asks for. Even with `automation.ask_user: []`, the
+user sees the style once. If the user said «не спрашивай» or «сам», show the stills and approve.
 
 ## 6. Approve and hand over
 
-Only when the user explicitly approves the style:
+When the user approves the style, or said not to ask:
 ```
 python -m factory approve <slug>
 ```
-Then summarise the project in 3–5 lines and tell the user the next step: in this same chat,
-`/video <brief>` makes a video of this project (planner → storyboarder → sceptic → reviewer → dev → QA).
+Then summarise in 3–5 lines:
+- the project;
+- where the user will be asked (`automation.ask_user`);
+- the voice;
+- the next step: `/video <slug> ep01 — <first title from series.md>`.
 
 ## Rules
 
-- **Local only.** Budget is 0, no paid APIs. Downloads only of free/open models or assets — tell the
-  user what, from where and how big, and wait for a yes before downloading.
-- **Everything of the project stays in `projects/<slug>/`.**
-- **Numbers on screen or in the voice-over come only from facts the user gave** (the linter checks).
-- If something needed is missing (a model, a font, a tool), say what and propose how to get it.
+- **Local first.** Downloads only of free/open models or assets, after a yes (what, where from, size).
+  `/setup` installs the standard set.
+- **Everything of the project stays in `projects/<slug>/`.** Never touch `.env`.
+- **Numbers on screen or in the voice come only from facts** (`series.md` → the storyboard's
+  `facts`; the linter checks).
+- If something is missing (a model, a font, a tool), say what and propose how to get it.

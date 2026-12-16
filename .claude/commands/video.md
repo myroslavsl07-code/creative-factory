@@ -22,9 +22,27 @@ how to run the CLI: `CLAUDE.md`. Arguments: `$ARGUMENTS`
 Log every step in `log.md` (one line: time, step, result). Pass every agent the episode folder
 path and the project folder path; nothing else is needed, they read the files.
 
+**Automation settings** come from the project's `project.yaml` `automation:` block (all keys and
+defaults: `docs/project_settings.md`; a project without the block uses those defaults):
+- `ask_user` — the only places you stop and wait for the user: `plot` (after step 1.1, show the plan
+  one line per beat), `sheet` (after step 2, show the sheet), `draft` (step 4), `final` (after step 5).
+  Anywhere else you go on and only narrate progress in one or two lines. `[]` → never wait; deliver the
+  result at the end.
+- `debate_rounds`, `review_returns`, `qa_tries` — the limits below (default 3 each).
+- `on_limit` — when a limit is reached: `ask` → stop and ask the user; `decide` → decide yourself
+  (keep what the latest round fixed, drop what is still disputed or take the planner's answer), write
+  the decision and why to `log.md`, go on, and mention it in the next message to the user.
+
+## 0.5 Facts
+
+If `series.fact_check` is true and the series file (`series.file`, e.g. `series.md` in the project)
+has no `Факты к серии N` section for this episode: check the facts against `series.fact_sources`
+before the planner (a `web-fetch` agent can read the pages), write only confirmed facts with their
+source, and list what is not confirmed under «НЕ использовать». Numbers in the video come only from there.
+
 ## 1. Plan → storyboard → debate (max 3 rounds)
 
-1. `planner`: write `plan.md`.
+1. `planner`: write `plan.md`. If `plot` is in `ask_user`: show the plot (one line per beat), wait.
 2. `storyboarder`: write `storyboard.yaml` + `storyboard_sheet.png`.
 3. **Style not approved** (`approved: false` in the project's `theme.yaml`): show the user the
    sheet (path + 1 line per scene) and ask "у тому напрямку?" before going on. Their fixes go to
@@ -33,33 +51,50 @@ path and the project folder path; nothing else is needed, they read the files.
 4. `sceptic` → append its output to `debate.md`.
    - `ЗГОДА` → go to 2.
    - objections → `planner` answers in `debate.md` and updates the plan → `storyboarder` updates
-     the storyboard → `sceptic` again. After round 3 without `ЗГОДА`: stop, show the user the
-     open objections and the planner's answers, ask who is right.
+     the storyboard → `sceptic` again. After `debate_rounds` without `ЗГОДА`: `on_limit` — `ask`:
+     show the user the open objections and the planner's answers, ask who is right; `decide`: decide.
 
-## 2. Review (max 3 returns)
+## 2. Review (max `review_returns`)
 
 `reviewer` → write its verdict to `review.md`. `ПРАВКИ` → `planner` + `storyboarder` fix
-exactly those → `reviewer` again (no new debate unless the story changed). After 3 returns: stop
-and ask the user.
+exactly those (the planner keeps `plan.md` in step with the storyboard) → `reviewer` again (no new
+debate unless the story changed). After `review_returns`: `on_limit`. If `sheet` is in `ask_user`:
+show the sheet (path + one line per scene) and wait for OK before rendering.
 
-## 3. Draft: dev ↔ QA (max 3 tries, $0)
+## 3. Draft: dev ↔ QA (max `qa_tries`, $0)
 
 `dev` renders → `qa` checks → `НЕ ПРОЙШЛО` → `dev` fixes from `qa.md` → `qa` again. If the dev
-changed the voice text, the reviewer checks the storyboard again before the next render. After 3
-failed tries: stop, show the user `qa.md`, ask.
+changed the voice text, the reviewer checks the storyboard again before the next render. After
+`qa_tries` failed tries: stop, show the user `qa.md`, ask (a failed QA is never decided alone).
+Render drafts with `make --draft` when the project has `voice.draft`.
 
-## 4. The user watches
+## 4. The user watches (if `draft` is in `ask_user`)
 
 Show: the 9:16 file path, length, the `дрібниця` items from QA, and one line on what the debate
-changed. Ask what to fix.
+changed. Ask what to fix. Not in `ask_user` → the draft that passed QA counts as accepted; go on.
 - Fixes → write them, word for word, to `feedback.md` (a new `## Раунд n` each time). Route:
   words/story/order → planner (then the whole chain); picture only → storyboarder → dev → QA;
   timing/captions → dev → QA.
-- OK → done: say where the files are. The paid stage (`docs/flow.md`, spend gate) is switched off:
-  budget is 0, everything stays local. Do not offer paid APIs.
+- OK → step 5.
+
+## 5. Final and promo
+
+- **Paid final** only if the user asked for it in chat, or `automation.paid_final: true` and
+  `voice.engine: elevenlabs`, `voice.voice_id` set, `budget_usd > 0`. Otherwise the accepted draft is
+  the final; do not offer paid APIs.
+  1. In `storyboard.yaml`, `voice_text` spells Latin acronyms and numbers the way they are said
+     («ARPA» → «АРПА»), so the paid take is right the first time.
+  2. Count the characters; above `automation.max_paid_chars` stop and ask. Say the count to the user and
+     in `log.md`, then exactly ONE `make EP/storyboard.yaml --spend`.
+  3. Re-time to the paid voice for $0: the dev tunes the params to the new `timeline.json`, then
+     `make EP/storyboard.yaml --reuse PAID_RUN --redo-picture 1,2,...,N` (all scenes). Never a second
+     `--spend`; a final still too long is tightened with `voice_max_gap`.
+  4. `qa` checks the final. If `final` is in `ask_user`: show it and wait.
+- **Promo**: if `automation.promo` is true, run `/promo` for the episode.
+- Done: say where the files are (final run folder, `promo.md`).
 
 ## Rules
 
 - Never skip the sceptic or QA to save time; do skip what the flow says to skip (approved style).
-- Never edit `library/` for one project, never commit, never `--spend`.
+- Never edit `library/` for one project, never commit. `--spend` only as step 5 allows.
 - Keep your messages to the user short: what happened, what you need from them.

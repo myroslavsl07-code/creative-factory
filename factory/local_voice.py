@@ -38,7 +38,7 @@ ALLOWED = set("абвгґдеєжзиіїйклмнопрстуфхцчшщью�
 
 def models_dir() -> Path:
     load_dotenv(ROOT / ".env", override=True)
-    return Path(os.environ.get("VC_MODELS_DIR", ROOT / "models"))
+    return Path(os.environ.get("VC_MODELS_DIR") or ROOT / "models")   # an empty VC_MODELS_DIR= means ./models
 
 
 def available(cfg: dict) -> bool:

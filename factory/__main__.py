@@ -55,7 +55,35 @@ def doctor() -> int:
             ("ANTHROPIC_API_KEY", "set" if os.environ.get("ANTHROPIC_API_KEY") else "not set (or use `ant auth login`)")]
     for k, v in rows:
         print(f"  {k:<20} {v}")
+    print("local ($0):")
+    missing = 0
+    for k, ok, hint in local_checks(cfg):
+        missing += not ok
+        print(f"  {'ok' if ok else '--'} {k:<28} {'' if ok else hint}")
+    print("all local parts in place" if not missing else f"{missing} local part(s) missing: run /setup in Claude Code")
     return 0
+
+
+def local_checks(cfg: dict) -> list[tuple[str, bool, str]]:
+    """What the free local pipeline needs, as (name, present, how to get it). Used by doctor and /setup."""
+    from .espeech_voice import VENV_PY
+    from .local_voice import models_dir
+    m = models_dir()
+    browsers = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or ROOT / "models" / "playwright")
+    piper = cfg["voice"]["local"]["model"]
+    hub = m / "hf" / "hub"
+    return [
+        ("models dir " + str(m), m.is_dir(), "create it or set VC_MODELS_DIR in .env"),
+        ("Chromium (scenes)", any(browsers.glob("chromium*")), f"PLAYWRIGHT_BROWSERS_PATH={browsers} playwright install chromium"),
+        (f"Piper {piper} (uk voice)", (m / "piper" / f"{piper}.onnx").exists(), "python -m piper.download_voices"),
+        ("faster-whisper " + cfg["voice"]["whisper_model"], any((m / "whisper").glob(f"models--*whisper-{cfg['voice']['whisper_model']}")),
+         "downloads on first local voice run, or /setup"),
+        (".venv-tts (ru voice)", VENV_PY.exists(), "Python 3.12 + torch + f5-tts, ruaccent: /setup"),
+        ("ESpeech model", (m / "espeech" / "espeech_tts_rlv2.pt").exists(), "/setup"),
+        ("Vocos vocoder", (m / "vocos" / "pytorch_model.bin").exists(), "/setup"),
+        ("Whisper large-v3-turbo (ru check)", (hub / "models--openai--whisper-large-v3-turbo").is_dir(), "downloads on first espeech run, or /setup"),
+        ("RUAccent", (m / "ruaccent").is_dir(), "downloads on first espeech run, or /setup"),
+    ]
 
 
 def main(argv: list[str] | None = None) -> int:
