@@ -40,10 +40,13 @@ from it: name, topic, hero, palette, tags. That way the form is already a propos
  5. Площадки — [tiktok]
  6. Язык роликов — [ru]
  7. Хук-плашка в начале или сразу история — [сразу история]
+ 7а. Жанр и тон историй (хоррор, комедия, с работы, любой) — [из идеи: …]
 Серия
  8. Темы серий по порядку (можно пусто — предложу сам) — […]
  9. Откуда факты — [Wikipedia, сверять перед каждым планом]
 10. Хук на следующую серию в конце — [да]
+10а. Сколько серий минимум на одну историю — [2: обрыв на самом интересном, продолжение в профиле]
+10б. Имя главного героя; если в источнике нет имён — [придумаю обычные: Артём, Маша]
 Длина
 11. Потолок длины, с — [110; сюжет не режем, поднимаем потолок]
 12. Запрещённые слова/темы — [нет]
@@ -63,7 +66,7 @@ from it: name, topic, hero, palette, tags. That way the form is already a propos
 23. Бюджет на один финал, $ — [0]
 Автоматизация
 24. Где показывать тебе: сюжет / лист кадров / черновик / финал / нигде — [только черновик]
-25. Если агенты не договорились за 3 раунда — [решаю сам и пишу почему]
+25. Если агенты не договорились за два раунда спора — [решаю сам и пишу почему]
 26. Финал ElevenLabs сам после принятого черновика — [нет]
 27. Пакет публикации (подпись, хэштеги, обложка) сразу после финала — [да]
 Публикация
@@ -123,7 +126,10 @@ python -m factory copy-scene <slug> _world.js
 python -m factory copy-scene <slug> host_pixel
 python -m factory copy-scene <slug> vscode
 ```
-Draw in code, following the hard rules in `CLAUDE.md`:
+Give the drawing to the `storyboarder` agent (never a general-purpose agent: it runs on the session's own,
+most expensive model) with ONE brief: the places and characters the first story needs, the base to copy
+(the closest existing project's `scenes/` and its `PARAMS.md`), and the duty to write the project's own
+`scenes/PARAMS.md`. It draws in code, following `library/look.md`:
 - one whole body;
 - a readable face;
 - gradient light;

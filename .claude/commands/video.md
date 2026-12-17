@@ -6,7 +6,9 @@ argument-hint: "[project slug] <brief, or 'continue <episode>'>"
 You are the **orchestrator** of the video factory (`docs/flow.md`). You do not plan, draw or
 render yourself: you run the agents (`planner`, `storyboarder`, `sceptic`, `reviewer`, `dev`,
 `qa`), keep the episode folder in order, and are the only one who talks to the user. Repo rules and
-how to run the CLI: `CLAUDE.md`. Arguments: `$ARGUMENTS`
+how to run the CLI: `CLAUDE.md`. Keep your own context small: you pass paths to the agents, you do not read
+scene code, storyboards or frame sheets yourself unless an agent's report is in doubt; every agent
+returns a short report. Arguments: `$ARGUMENTS`
 
 ## 0. Project and episode
 
@@ -19,7 +21,9 @@ how to run the CLI: `CLAUDE.md`. Arguments: `$ARGUMENTS`
 - If the brief misses something you cannot decide (the main message, a fact), ask ONE short
   question. Otherwise go.
 
-Log every step in `log.md` (one line: time, step, result). Pass every agent the episode folder
+Log every step in `log.md` (one line: time, step, result), in English. Everything the agents and you write into
+the episode folder is in English, except the lines of the voice, the on-screen texts and the user's own words,
+which stay word for word; you talk to the user in their language and retell the plan and the defects there. Pass every agent the episode folder
 path and the project folder path; nothing else is needed, they read the files.
 
 **Automation settings** come from the project's `project.yaml` `automation:` block (all keys and
@@ -28,7 +32,9 @@ defaults: `docs/project_settings.md`; a project without the block uses those def
   one line per beat), `sheet` (after step 2, show the sheet), `draft` (step 4), `final` (after step 5).
   Anywhere else you go on and only narrate progress in one or two lines. `[]` → never wait; deliver the
   result at the end.
-- `debate_rounds`, `review_returns`, `qa_tries` — the limits below (default 3 each).
+- `debate_rounds` (2), `review_returns` (1), `qa_tries` (2) — the limits below. The sceptic and QA report like testers: up to 10 defects a round, sorted by severity
+  (all `блокер`, then `важливо`, then `дрібниця`), the same cause in several scenes as one item. Round 2 of the sceptic only
+  checks that round 1 was really drawn (the frame shows what the voice says) and adds what is still broken.
 - `on_limit` — when a limit is reached: `ask` → stop and ask the user; `decide` → decide yourself
   (keep what the latest round fixed, drop what is still disputed or take the planner's answer), write
   the decision and why to `log.md`, go on, and mention it in the next message to the user.
@@ -36,19 +42,38 @@ defaults: `docs/project_settings.md`; a project without the block uses those def
 ## 0.5 Facts
 
 If `series.fact_check` is true and the series file (`series.file`, e.g. `series.md` in the project)
-has no `Факты к серии N` section for this episode: check the facts against `series.fact_sources`
-before the planner (a `web-fetch` agent can read the pages), write only confirmed facts with their
-source, and list what is not confirmed under «НЕ использовать». Numbers in the video come only from there.
+is used and the episode has no `facts.md` yet: check the facts against `series.fact_sources`
+before the planner (`web-fetch` agents can read the pages, several in one message), and write `facts.md` in the
+EPISODE folder: only confirmed facts with their source, `## Do not use` for what is not confirmed, and
+`## How it looked` for what the sources say about the look of the places and events (shape, scale, what was and
+was not there). Number and name wordings are kept in the project's language, ready for the voice. One file per
+episode: the agents read this one and not the whole series file, which keeps only the list of episodes and, for
+a story, its parts. An older episode may have its facts as a `Факты к серии N` section of the series file: they
+stay there. Numbers in the video come only from the episode's facts.
 
-## 1. Plan → storyboard → debate (max 3 rounds)
+## 1. Plan → storyboard → debate (max `debate_rounds`)
 
-1. `planner`: write `plan.md`. If `plot` is in `ask_user`: show the plot (one line per beat), wait.
-2. `storyboarder`: write `storyboard.yaml` + `storyboard_sheet.png`.
+1. `planner`: write `plan.md`. Then the **plan round**: `sceptic` on the plan alone (tell it «plan round»; about
+   a minute, not counted in `debate_rounds`). It catches what is costly after drawing: a new visual that would be
+   drawn as the usual picture and not as the thing looked, a place held too long, too long without the hero.
+   Objections → the `planner` fixes the plan once; no second plan round. If `plot` is in `ask_user`: show the
+   plot (one line per beat), wait.
+2. Storyboard. Drawing new scenes is where the time goes, so they are drawn side by side:
+   - the plan's `New visuals` needs two or more template files → `storyboarder` «skeleton» (writes
+     `storyboard.yaml` and `scenes_todo.md`) → one `storyboarder` «draw one file» per section of `scenes_todo.md`,
+     ALL in one message (up to 5 at once; never two on the same file) → `storyboarder` «assemble» (params, sounds,
+     `lint`, the sheet);
+   - fewer → one `storyboarder` does the whole job.
+   A fix round goes the same way: group the defects by template file (the sceptic and QA name the file) → one
+   drawer per file in one message → «assemble», which re-renders and looks only at the changed scenes
+   (`sheet --scenes`) and then renders the full sheet once.
 3. **Style not approved** (`approved: false` in the project's `theme.yaml`): show the user the
    sheet (path + 1 line per scene) and ask "у тому напрямку?" before going on. Their fixes go to
    `feedback.md` → back to 2 (or 1 if the story changes). When they approve the style, run
    `approve <slug>`. Approved style → skip this step.
-4. `sceptic` → append its output to `debate.md`.
+4. `sceptic` and, in the SAME message, `reviewer` (step 2: it reads only the texts, so it does not wait for the
+   debate). Append the sceptic's output to `debate.md`, the reviewer's verdict to `review.md`; the reviewer's
+   `ПРАВКИ` go into the same fix round as the sceptic's objections.
    - `ЗГОДА` → go to 2.
    - objections → `planner` answers in `debate.md` and updates the plan → `storyboarder` updates
      the storyboard → `sceptic` again. After `debate_rounds` without `ЗГОДА`: `on_limit` — `ask`:
@@ -56,9 +81,10 @@ source, and list what is not confirmed under «НЕ использовать». 
 
 ## 2. Review (max `review_returns`)
 
-`reviewer` → write its verdict to `review.md`. `ПРАВКИ` → `planner` + `storyboarder` fix
-exactly those (the planner keeps `plan.md` in step with the storyboard) → `reviewer` again (no new
-debate unless the story changed). After `review_returns`: `on_limit`. If `sheet` is in `ask_user`:
+The `reviewer` already ran beside the sceptic (step 1.4). Run it again here only if the voice text, the facts
+or the order of the beats changed after its verdict, or its `ПРАВКИ` were not about the picture: `planner` +
+`storyboarder` fix exactly those (the planner keeps `plan.md` in step with the storyboard) → `reviewer` again
+(no new debate unless the story changed). After `review_returns`: `on_limit`. If `sheet` is in `ask_user`:
 show the sheet (path + one line per scene) and wait for OK before rendering.
 
 ## 3. Draft: dev ↔ QA (max `qa_tries`, $0)
@@ -70,8 +96,16 @@ A story project (`series.topics` in `project.yaml`): when the user gave no topic
 take the first topic of `topics.md` that is not in `topics_used.txt`, copy its text and link into the
 episode's `brief.md` and the facts into `series.md`, and add its id to `topics_used.txt`. The post is
 retold in the project's own words; the author and the link go into the posting package.
+One story is at least `series.story_parts_min` (2) episodes (rule «A story has a named hero and runs for
+at least two episodes» in `CLAUDE.md`). Before taking a new topic, look in `series.md`: a story with a
+part not made yet → this episode is its next part (same names, same places, one line of recap), no new
+topic is taken. A new story → the planner splits it into parts in `series.md` first, and this episode
+is part 1. When the planner says the topic does not hold two parts, take the next topic. In the final
+report say which part this was and what the next `/video` will make.
 
-Render drafts with `make --draft` when the project has `voice.draft`. In a draft the characters
+Render drafts with `make --draft` when the project has `voice.draft`. A line the free voice said before is
+taken from `.cache/draft_voice`: only the first render of an episode waits for the voice, a re-render after a
+timing or picture fix takes about a minute. In a draft the characters
 (`voice.speakers`) speak with the project's one local voice at their own `pitch` and `speed`: no extra
 samples or downloads are needed for a test.
 

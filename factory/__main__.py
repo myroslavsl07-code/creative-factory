@@ -67,6 +67,7 @@ def doctor() -> int:
 def local_checks(cfg: dict) -> list[tuple[str, bool, str]]:
     """What the free local pipeline needs, as (name, present, how to get it). Used by doctor and /setup."""
     from .espeech_voice import VENV_PY
+    from . import sfx
     from .local_voice import models_dir
     m = models_dir()
     browsers = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or ROOT / "models" / "playwright")
@@ -83,6 +84,9 @@ def local_checks(cfg: dict) -> list[tuple[str, bool, str]]:
         ("Vocos vocoder", (m / "vocos" / "pytorch_model.bin").exists(), "/setup"),
         ("Whisper large-v3-turbo (ru check)", (hub / "models--openai--whisper-large-v3-turbo").is_dir(), "downloads on first espeech run, or /setup"),
         ("RUAccent", (m / "ruaccent").is_dir(), "downloads on first espeech run, or /setup"),
+        (".venv-sfx (earshot: scene sounds)", sfx.earshot_available(), "Python 3.12 + CPU torch + earshot[listen]: /setup"),
+        ("earshot listening models (hear)", (m / "earshot" / "hf").is_dir(), "earshot doctor --fetch with EARSHOT_HOME: /setup"),
+        ("ffprobe (hear a video or a track)", sfx.ffprobe_available(), f"ffprobe into {m / 'bin'}: /setup"),
     ]
 
 
@@ -135,10 +139,12 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("sheet", help="one still per storyboard scene in one image (storyboard review)")
     p.add_argument("storyboard")
     p.add_argument("--at", type=float, default=0.7, help="where in each scene, 0..1 (a scene's sheet_t wins)")
+    p.add_argument("--scenes", help="only these scenes: 1,7,17 or 3-5 (after a fix look at what changed)")
     p.add_argument("-o", "--out")
     p = sub.add_parser("frames", help="frames of a finished video per scene with its line (QA)")
     p.add_argument("run_dir")
     p.add_argument("--variant", default="v01")
+    p.add_argument("--scenes", help="only these scenes: 1,7,17 or 3-5 (after a fix look at what changed)")
     p = sub.add_parser("bible-check", help="storyboard vs the project's bible.md: scenes, voice, on-screen texts, tags")
     p.add_argument("storyboard")
     p.add_argument("--episode", type=int, required=True)
@@ -155,6 +161,23 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--limit", type=int, default=100, help="posts to read per site or subreddit")
     p.add_argument("--min-score", type=int)
     p.add_argument("--from-json", help="a saved Reddit listing instead of the network")
+    p = sub.add_parser("sfx", help="a scene sound for a project: made by earshot (local) or found on Openverse → PROJECT/assets/sfx")
+    p.add_argument("project")
+    p.add_argument("sound", help="what it sounds like, in English: \"rockfall, big boulders\"")
+    p.add_argument("--source", choices=["earshot", "openverse"], default="earshot")
+    p.add_argument("--dur", type=float, help="earshot: seconds (for a looping bed)")
+    p.add_argument("--search", action="store_true", help="openverse: only list what is found, download nothing")
+    p.add_argument("--pick", type=int, default=1, help="openverse: which result to download (1 = the first)")
+    p = sub.add_parser("sfx-credits", help="attribution lines of the project's Openverse sounds that need one (CC BY)")
+    p.add_argument("project")
+    p = sub.add_parser("hear", help="what a sound or video file sounds like, in words (earshot's listening models)")
+    p.add_argument("file", help="a sound, a video, or a run folder (with --sounds)")
+    p.add_argument("--what", help="a description to compare the file with")
+    p.add_argument("--start", type=float, help="listen from this second")
+    p.add_argument("--end", type=float, help="listen to this second")
+    p.add_argument("--timeline", action="store_true", help="the whole track second by second: events, sections, loudness")
+    p.add_argument("--sounds", action="store_true",
+                   help="FILE is a run folder: every sound of the storyboard, heard in the video and matched with its words")
     p = sub.add_parser("voice-test", help="short PAID ElevenLabs takes with different settings, measured")
     p.add_argument("project")
     p.add_argument("--text", required=True)
@@ -233,6 +256,35 @@ def main(argv: list[str] | None = None) -> int:
         print(voice_tune.table(out))
         print(f"files: {out}")
         return 0
+    if a.cmd == "sfx":
+        from . import sfx
+        pdir = project.find(a.project)
+        if a.source == "openverse" and a.search:
+            for i, item in enumerate(sfx.search_openverse(a.sound), 1):
+                print(f"{i}. {item['title']} · {item['sec']} s · {item['license']} · {item['creator']} · {item['page']}")
+            return 0
+        f = sfx.fetch_openverse(pdir, a.sound, a.pick) if a.source == "openverse" else sfx.make_earshot(pdir, a.sound, a.dur)
+        print(f"sfx: {f}")
+        print(f"heard: {sfx.fit_line(f, a.sound)}")
+        return 0
+    if a.cmd == "sfx-credits":
+        from . import sfx
+        print("\n".join(sfx.credits(project.find(a.project))) or "no sound needs a credit")
+        return 0
+    if a.cmd == "hear":
+        from . import sfx
+        if a.sounds:
+            run = Path(a.file)
+            rows = sfx.audit(run / "v01" if (run / "v01").is_dir() else run)
+            for r in rows:
+                z = "  n/a" if r["z"] is None else f"{r['z']:+5.1f}"
+                print(f"  scene {r['scene']:>2}  {r['window'][0]:6.2f}-{r['window'][1]:6.2f} s  z {z}  {r['verdict']:<14}  {r['sound']}")
+            bad = [r for r in rows if r["verdict"] not in ("ok", "weak")]
+            print(f"hear: {len(rows) - len(bad)}/{len(rows)} sounds are heard as what the storyboard names"
+                  + ("" if not bad else "; replace the others (other words, parts, or Openverse)"))
+            return 1 if bad else 0
+        print(sfx.hear_track(Path(a.file)) if a.timeline else sfx.hear(Path(a.file), a.what, a.start, a.end))
+        return 0
     if a.cmd == "approve":
         print(f"style approved: {project.approve(project.find(a.project))}")
         return 0
@@ -250,11 +302,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if res["ok"] else 1
     if a.cmd == "sheet":
         from . import sheets
-        print(f"sheet: {sheets.storyboard_sheet(a.storyboard, Path(a.out) if a.out else None, a.at)}")
+        for page in sheets.pages(sheets.storyboard_sheet(a.storyboard, Path(a.out) if a.out else None, a.at, sheets.scene_set(a.scenes))):
+            print(f"sheet: {page}")
         return 0
     if a.cmd == "frames":
         from . import sheets
-        print(f"frames: {sheets.run_frames(a.run_dir, a.variant)}")
+        for page in sheets.pages(sheets.run_frames(a.run_dir, a.variant, scenes=sheets.scene_set(a.scenes))):
+            print(f"frames: {page}")
         return 0
     if a.cmd == "still":
         import json as _json

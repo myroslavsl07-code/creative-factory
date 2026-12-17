@@ -108,7 +108,7 @@ def test_preview_run_end_to_end(tmp_path, product):
     r = results["v01"]
     assert "error" not in r, r.get("error")
     assert r["qa"]["ok"], [c for c in r["qa"]["checks"] if not c["ok"]]
-    assert set(r["outputs"]) == {"9x16", "1x1", "4x5"}
+    assert set(r["outputs"]) == {"9x16"}, "only the vertical master by default; 1x1 and 4x5 are opt-in (config.yaml)"
     assert (run_dir / "report.md").exists() and (run_dir / "gallery.html").exists()
     assert read_json(run_dir / "costs.json", []) == [], "preview must not record any spend"
     shutil.rmtree(run_dir)
@@ -334,7 +334,7 @@ def _scene(text, params=None, **extra):
 
 
 def test_lint_plates_digits_caption_band_and_latin_voice():
-    hook, tail = _scene("Короткий хук про космос."), _scene("И ещё немного слов, чтобы ролик был не короче двенадцати секунд, вот так, да, да, да, ещё, ещё, и ещё несколько слов про запас.")
+    hook, tail = _scene("Короткий хук про космос."), _scene("И ещё немного слов, чтобы ролик был не короче двенадцати секунд, вот так, да, да, да, ещё, ещё, и ещё несколько слов про запас.", cuts=2)
     # digits on a plate: an issue only when the project writes plate numbers as words
     digits = _scene("Оборот длится очень долго.", {"plates": [{"lines": ["ОБОРОТ · 243"], "y": 30}]})
     res = _lint_sb([hook, digits, tail], numbers_on_plates="words")
@@ -419,3 +419,41 @@ def test_a_word_written_together_or_apart_is_not_a_misheard_take():
     assert word_score("Утром я всё же пришёл.", "В утром я все же пришел.") < 1.0, "an extra word still counts"
     assert word_score("Про увольнение — ни следа.", "Про увольнение не следа.") < 1.0, "a wrong word still counts"
     assert word_score("Он пришёл на встречу.", "Он пришёл.") == 0.5
+
+
+def test_lint_warns_on_a_long_shot_few_places_and_a_hero_never_named():
+    from factory import storyboard
+    line = "Начальник вызвал его к себе и долго молчал, глядя в окно на парковку внизу."      # 14 words, ~7 s
+    sb = {"id": "t", "title": "t", "goal": "g", "facts": [], "_lint": {"hero_name": "Артём"},
+          "_rules": {"max_duration_sec": 110, "words_per_sec": 2.0},
+          "scenes": [{"kind": "host", "text": line, "place": "кабинет"} for _ in range(5)]}
+    warn = storyboard.lint(storyboard.to_variant(sb), sb)["warnings"]
+    assert sum("план держится" in w for w in warn) == 5
+    assert any("мест действия 1" in w for w in warn)
+    assert any("Артём" in w for w in warn)
+    for sc, place in zip(sb["scenes"], ["кабинет", "коридор", "дом", "кабинет", "улица"]):
+        sc.update(place=place, cuts=1, text="Артёму " + line)
+    assert storyboard.lint(storyboard.to_variant(sb), sb)["warnings"] == []
+    del sb["scenes"][2]["place"]
+    assert any("не указано место" in w for w in storyboard.lint(storyboard.to_variant(sb), sb)["warnings"])
+
+
+def test_a_long_sheet_is_cut_into_readable_pages(tmp_path):
+    from PIL import Image
+    from factory import sheets
+    tiles = [(Image.new("RGB", (108, 192), (40, 40, 60)), f"scene {i + 1}", "line") for i in range(26)]
+    first = sheets._grid(tiles, 4, tmp_path / "sheet.png")
+    got = sheets.pages(first)
+    assert [p.name for p in got] == ["sheet.png", "sheet_2.png", "sheet_3.png"], "12 tiles a page"
+    assert all(Image.open(p).size[1] <= 1800 for p in got)
+    sheets._grid(tiles[:5], 4, tmp_path / "sheet.png")
+    assert sheets.pages(first) == [first], "pages of the longer sheet are removed"
+    assert sheets.scene_set("1,7,17") == {1, 7, 17} and sheets.scene_set("3-5,9") == {3, 4, 5, 9} and sheets.scene_set(None) is None
+
+
+def test_a_sheet_of_some_scenes_does_not_replace_the_full_sheet(tmp_path):
+    from factory import sheets
+    sb = tmp_path / "storyboard.yaml"
+    assert sheets.sheet_path(sb).name == "storyboard_sheet.png"
+    assert sheets.sheet_path(sb, {2, 7}).name == "storyboard_sheet_fix.png"
+    assert sheets.pages(sheets.sheet_path(sb)) == [sheets.sheet_path(sb)], "the fix sheet is not a page of the full one"

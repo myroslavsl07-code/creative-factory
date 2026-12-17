@@ -1,27 +1,31 @@
-# Правила, які перевіряє лінтер сценарію (factory/script.py) і QA ролика (factory/qa.py).
-# Змінюєш тут — змінюються перевірки. Не підганяй поріг під результат: червона перевірка —
-# це або дефект ролика, або дефект перевірки, і треба розібратися, що саме.
+# Rules checked by the script linter (factory/script.py) and the video QA (factory/qa.py).
+# Change them here and the checks change. Do not fit a threshold to the result: a red check is
+# either a defect of the video or a defect of the check, and you must find out which.
 
-words_per_sec: 2.6          # оцінка темпу української озвучки для планування
-max_words_per_sec: 3.4      # швидше — глядач не встигає читати субтитри
-hook_max_words: 7           # 7 слів ≈ 2.7 с при 2.6 слова/с — узгоджено з hook_max_sec
-hook_max_sec: 3.0           # хук має закінчитися до 3-ї секунди
+words_per_sec: 2.6          # estimated tempo of the Ukrainian voice-over, for planning
+max_words_per_sec: 3.4      # faster: the viewer cannot keep up with the captions
+hook_max_words: 7           # 7 words ≈ 2.7 s at 2.6 words/s, matches hook_max_sec
+hook_max_sec: 3.0           # the hook must end before the 3rd second
 min_duration_sec: 12
 max_duration_sec: 45
 endcard_sec: 2.0
-max_motion_jitter: 0.08      # ривки в русі. Поріг між виміряним: зум, що «скаче» по цілих пікселях,
-                             # дав 0.14–0.39; плавний субпіксельний — 0.02–0.03 (11.12.2026)
-caption_band: [0.66, 0.74]  # смуга субтитрів, частки висоти кадру: плашка сцени не має в неї заходити (lint попереджає)
-draft_max_share: 0.93       # чернетка ≤ 93% від max_duration_sec: платний голос виходить до ~6% довшим (lint попереджає)
-voice_level_db: [-24, -16]  # рівень мовлення (RMS без пауз, dBFS): тихіше — не чути на телефоні, гучніше — кліпінг.
-                            # Голос вирівнюється до -20 (factory/loudness.py)
-voice_level_spread_db: 3    # репліка не може відрізнятися від решти більше ніж на 3 дБ (після поправки на
-                            # voice_level: whisper = -8, quiet = -4, loud = +2). Виміряно 16.12.2026: три голоси
-                            # ElevenLabs без вирівнювання розходилися на 4 дБ
-min_voice_similarity: 0.7   # Whisper має почути ≥70% букв сценарію (локальна озвучка)
+max_motion_jitter: 0.08      # jerks in motion. The threshold sits between what was measured: a zoom that jumps by whole pixels
+                             # gave 0.14–0.39; a smooth subpixel one, 0.02–0.03 (11.12.2026)
+max_shot_sec: 4.5           # a shot without a change (angle, shot size, place) is no longer than this; the hook is counted separately (lint warns)
+min_places: 3               # a video of 30 s or more has at least this many different places (`place` of a scene; lint warns)
+caption_band: [0.66, 0.74]  # the caption band, shares of the frame height: a scene plate must not enter it (lint warns)
+draft_max_share: 0.93       # the draft is ≤ 93% of max_duration_sec: the paid voice comes out up to ~6% longer (lint warns)
+voice_level_db: [-24, -16]  # speech level (RMS without pauses, dBFS): quieter is not heard on a phone, louder clips.
+                            # The voice is leveled to -20 (factory/loudness.py)
+voice_noise_db: 55          # pauses (not digital silence) must be at least 55 dB quieter than the speech: otherwise the background
+                            # is heard in headphones and switches on with every line (factory/loudness.py: cleaned)
+voice_level_spread_db: 3    # a line cannot differ from the others by more than 3 dB (after the correction for
+                            # voice_level: whisper = -8, quiet = -4, loud = +2). Measured 16.12.2026: three ElevenLabs
+                            # voices without leveling were 4 dB apart
+min_voice_similarity: 0.7   # Whisper must hear ≥70% of the script's letters (local voice-over)
 
-# Формулювання, через які реклама здоров'я / догляду відлітає на модерації Meta, TikTok
-# і маркетплейсів. Лінтер не пропустить сценарій з ними.
+# Wordings that get health / care ads rejected by the moderation of Meta, TikTok
+# and marketplaces. The linter will not pass a script with them.
 forbidden_phrases:
   - лікує
   - вилікує
@@ -31,3 +35,5 @@ forbidden_phrases:
   - замінює лікаря
   - без побічних
   - схвалено МОЗ
+sfx_under_voice_db: 12      # a scene sound (`sfx` in the storyboard) sits this many dB under the voice unless it sets `level`
+sfx_min_under_voice_db: 6   # QA `sfx_level`: no sound is closer to the voice than this anywhere (the voice is always heard)

@@ -185,7 +185,7 @@ def _level_take(tl: dict, out_dir: Path, beats: list[dict], vcfg: dict) -> dict:
     offset kept), written as voice_level.wav. Costs nothing and buys nothing."""
     from . import loudness, splice
     spans = [{"start": b["start"], "end": b["end"], "level": src.get("voice_level")} for b, src in zip(tl["beats"], beats)]
-    x = loudness.level_spans(splice.decode(Path(out_dir) / tl["audio"]), splice.SR, spans,
+    x = loudness.level_spans(loudness.cleaned(splice.decode(Path(out_dir) / tl["audio"]), splice.SR), splice.SR, spans,
                              vcfg.get("level_db") or loudness.TARGET_DB)
     splice.write_wav(Path(out_dir) / "voice_level.wav", x)
     return {**tl, "audio": "voice_level.wav",
@@ -343,7 +343,7 @@ def elevenlabs_cast(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict, tur
             (cdir / "align.json").write_text(json.dumps(al, ensure_ascii=False), encoding="utf-8")
             all_cached, paid = False, paid + len(seg)
         # every stretch at the same level, whoever says it; a whisper is quieter by its own offset
-        x = loudness.leveled(splice.decode(clip), splice.SR, vcfg.get("level_db") or loudness.TARGET_DB,
+        x = loudness.leveled(loudness.cleaned(splice.decode(clip), splice.SR), splice.SR, vcfg.get("level_db") or loudness.TARGET_DB,
                              loudness.offset_of(level))
         vspans.append({"start": round(t, 3), "end": round(t + len(x) / splice.SR, 3), "speaker": who, "level": level})
         for j in range(z - a):

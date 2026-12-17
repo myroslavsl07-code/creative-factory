@@ -18,6 +18,26 @@ from .common import load_config, load_theme
 
 WORDS_PER_SEC = 2.0      # local voice pace, see docs/storyboard.md
 TILE_W = 270             # 1080 / 4
+PAGE_ROWS = 3            # rows of one page: a page is about 1500 px tall and stays readable when an agent looks
+                         # at it (a taller image is shrunk for the model, and then every frame is opened again at full size)
+
+
+def pages(first: Path) -> list[Path]:
+    """Every page of a sheet: name.png, name_2.png, name_3.png ..."""
+    first = Path(first)
+    rest = sorted(first.parent.glob(f"{first.stem}_[0-9]*.png"), key=lambda p: int(p.stem.rsplit("_", 1)[1]))
+    return [first] + rest
+
+
+def scene_set(spec) -> set[int] | None:
+    """"1,7,17" or "3-5,9" → {1, 7, 17}: the scenes to show (1-based). Nothing = all of them."""
+    if not spec:
+        return None
+    out: set[int] = set()
+    for part in str(spec).replace(" ", "").split(","):
+        a, _, b = part.partition("-")
+        out |= set(range(int(a), int(b or a) + 1))
+    return out
 
 
 def _font(size: int):
@@ -41,23 +61,30 @@ def _wrap(draw, text: str, font, width: int) -> list[str]:
     return lines + ([cur] if cur else [])
 
 
-def _grid(tiles: list[tuple[Image.Image, str, str]], cols: int, out: Path) -> Path:
-    """tiles: (image, title, caption). Each image is scaled to TILE_W wide, captions under it."""
+def _grid(tiles: list[tuple[Image.Image, str, str]], cols: int, out: Path, tile_w: int = TILE_W,
+          page_rows: int = PAGE_ROWS) -> Path:
+    """tiles: (image, title, caption). Each image is scaled to tile_w wide, captions under it. More than
+    page_rows rows go to the next pages (name_2.png, ...). Returns the first page; `pages()` lists all."""
     font, bold = _font(15), _font(17)
-    th = int(TILE_W * 16 / 9)
-    cap_h = 110
-    rows = (len(tiles) + cols - 1) // cols
-    sheet = Image.new("RGB", (cols * (TILE_W + 12) + 12, rows * (th + cap_h + 12) + 12), (24, 24, 28))
-    d = ImageDraw.Draw(sheet)
-    for i, (img, title, cap) in enumerate(tiles):
-        x = 12 + (i % cols) * (TILE_W + 12)
-        y = 12 + (i // cols) * (th + cap_h + 12)
-        sheet.paste(img.convert("RGB").resize((TILE_W, th), Image.LANCZOS), (x, y))
-        d.text((x, y + th + 4), title, font=bold, fill=(255, 214, 90))
-        for j, line in enumerate(_wrap(d, cap, font, TILE_W)[:4]):
-            d.text((x, y + th + 26 + j * 19), line, font=font, fill=(225, 225, 230))
+    th = int(tile_w * 16 / 9)
+    cap_h = 92
     out.parent.mkdir(parents=True, exist_ok=True)
-    sheet.save(out)
+    for old in pages(out)[1:]:                     # pages of an earlier, longer sheet
+        old.unlink()
+    per = cols * page_rows
+    for n in range(0, max(len(tiles), 1), per):
+        part = tiles[n:n + per]
+        rows = max(1, (len(part) + cols - 1) // cols)
+        sheet = Image.new("RGB", (cols * (tile_w + 12) + 12, rows * (th + cap_h + 12) + 12), (24, 24, 28))
+        d = ImageDraw.Draw(sheet)
+        for i, (img, title, cap) in enumerate(part):
+            x = 12 + (i % cols) * (tile_w + 12)
+            y = 12 + (i // cols) * (th + cap_h + 12)
+            sheet.paste(img.convert("RGB").resize((tile_w, th), Image.LANCZOS), (x, y))
+            d.text((x, y + th + 4), title, font=bold, fill=(255, 214, 90))
+            for j, line in enumerate(_wrap(d, cap, font, tile_w)[:3]):
+                d.text((x, y + th + 26 + j * 19), line, font=font, fill=(225, 225, 230))
+        sheet.save(out if n == 0 else out.with_name(f"{out.stem}_{n // per + 1}.png"))
     return out
 
 
@@ -68,9 +95,14 @@ def _placeholder(text: str, w: int, h: int) -> Image.Image:
     return img
 
 
-def storyboard_sheet(path: Path | str, out: Path | None = None, at: float = 0.7) -> Path:
+def sheet_path(storyboard_path: Path, scenes: set[int] | None = None) -> Path:
+    return Path(storyboard_path).with_name(f"{Path(storyboard_path).stem}_sheet{'_fix' if scenes else ''}.png")
+
+
+def storyboard_sheet(path: Path | str, out: Path | None = None, at: float = 0.7, scenes: set[int] | None = None) -> Path:
     """One still per scene of a storyboard. `at` = where in the scene (0..1) the still is taken;
-    a scene may set `sheet_t: <seconds>` to pick its key moment itself."""
+    a scene may set `sheet_t: <seconds>` to pick its key moment itself. `scenes`: only these (1-based):
+    after a fix an agent looks at the changed scenes, not at the whole sheet again."""
     from .scenes import SceneRenderer
     path = Path(path)
     sb = storyboard.load(path)
@@ -82,6 +114,8 @@ def storyboard_sheet(path: Path | str, out: Path | None = None, at: float = 0.7)
     tiles = []
     with SceneRenderer(w, h, fps, theme, project.scene_dirs(pdir)[:-1] if pdir else []) as r:
         for i, sc in enumerate(sb["scenes"]):
+            if scenes and i + 1 not in scenes:
+                continue
             words = len(sc["text"].split())
             dur = max(words / WORDS_PER_SEC / float(sc.get("voice_speed", 1.0)), 1.0) + float(sc.get("pause_after", 0))
             t = float(sc.get("sheet_t", dur * at))
@@ -98,12 +132,14 @@ def storyboard_sheet(path: Path | str, out: Path | None = None, at: float = 0.7)
             else:
                 img, what = _placeholder(kind, w, h), kind
             tiles.append((img, f"{i + 1}. {what}  ~{dur:.1f}s @{t:.1f}s", sc["text"]))
-    out = out or path.with_name(f"{path.stem}_sheet.png")
+    # a partial sheet has its own file: the full sheet stays for whoever looks at the whole episode next
+    out = out or sheet_path(path, scenes)
     return _grid(tiles, min(len(tiles), 4), out)
 
 
-def run_frames(run_dir: Path | str, variant: str = "v01", points=(0.15, 0.5, 0.9)) -> Path:
-    """Frames of the finished 9:16 video: `points` of every scene, captioned with its spoken line."""
+def run_frames(run_dir: Path | str, variant: str = "v01", points=(0.15, 0.5, 0.9), scenes: set[int] | None = None) -> Path:
+    """Frames of the finished 9:16 video: `points` of every scene, captioned with its spoken line.
+    `scenes`: only these (1-based), written to qa_frames_fix.png. Six frames a row, three rows a page (qa_frames.png, qa_frames_2.png, ...)."""
     import av
     run_dir = Path(run_dir)
     results = json.loads((run_dir / "results.json").read_text(encoding="utf-8"))[variant]
@@ -112,6 +148,8 @@ def run_frames(run_dir: Path | str, variant: str = "v01", points=(0.15, 0.5, 0.9
     video = run_dir / variant / results["outputs"]["9x16"]
     wanted = {}
     for si, shot in enumerate(results["shots"]):
+        if scenes and si + 1 not in scenes:
+            continue
         a, b = shot["frames"]
         for p in points:
             wanted[min(int(a + (b - a) * p), b - 1)] = si
@@ -128,4 +166,4 @@ def run_frames(run_dir: Path | str, variant: str = "v01", points=(0.15, 0.5, 0.9
         si = wanted[n]
         text = beats[si]["text"] if si < len(beats) else "(кінцевий план)"
         tiles.append((frames[n], f"сцена {si + 1} · {n / fps:.1f}s", text))
-    return _grid(tiles, len(points) * 2 if len(tiles) > 6 else len(points), run_dir / variant / "qa_frames.png")
+    return _grid(tiles, len(points) * 2 if len(tiles) > 6 else len(points), run_dir / variant / ("qa_frames_fix.png" if scenes else "qa_frames.png"), tile_w=216)

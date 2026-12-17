@@ -116,7 +116,7 @@ def synthesize(beats: list[dict], out_dir: Path, cfg: dict) -> dict:
         pcm, sr = _synth(" ".join(spoken), lc)
         pcm = _trim(pcm, sr)
         # every scene at the same level; a scene marked `voice_level: whisper` stays quieter by its offset
-        even = loudness.leveled(pcm.astype(np.float32) / 32768, sr, lc.get("level_db") or loudness.TARGET_DB,
+        even = loudness.leveled(loudness.cleaned(pcm.astype(np.float32) / 32768, sr), sr, lc.get("level_db") or loudness.TARGET_DB,
                                 loudness.offset_of(beats[k].get("voice_level")))
         pcm = (np.clip(even, -1, 1) * 32767).astype(np.int16)
         dur = len(pcm) / sr

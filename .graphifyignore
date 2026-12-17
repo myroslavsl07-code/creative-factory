@@ -1,0 +1,14 @@
+﻿# what the code graph (graphify) skips: the user's projects, renders, environments, models
+projects/
+examples/*/runs/
+runs/
+models/
+.venv/
+.venv-tts/
+.worktrees/
+.cache/
+graphify-out/
+*.mp4
+*.mp3
+*.wav
+*.png

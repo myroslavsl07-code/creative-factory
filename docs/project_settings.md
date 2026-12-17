@@ -1,125 +1,131 @@
-# Настройки проекта (`projects/<slug>/project.yaml`)
+# Project settings (`projects/<slug>/project.yaml`)
 
-Здесь перечислены все настройки, нужные фабрике, чтобы делать серии сама. Этим списком пользуются
-`/new_prod`, когда спрашивает пользователя, и агенты, когда решают, что делать. Если пользователь что-то
-не указал, берётся **значение по умолчанию**. Умолчания взяты из проекта `neon-facts-1940s` (ep03–ep08):
-это текущая планка качества.
+This file lists every setting the factory needs to make episodes on its own. `/new_prod` uses the list
+when it asks the user, and the agents use it when they decide what to do. If the user did not set
+something, the **default** is used. The defaults come from the project `neon-facts-1940s` (ep03–ep08):
+that is the current quality bar.
 
-`factory new-project` создаёт `project.yaml` уже со всеми ключами и умолчаниями (`factory/project.py`).
-У каждой настройки указано, кто её читает: **код** (CLI проверяет или рендерит) или **агенты**
-(planner, storyboarder, sceptic, reviewer, dev, qa и оркестратор `/video`).
+`factory new-project` creates `project.yaml` with every key and default already in it (`factory/project.py`).
+Each setting says who reads it: **code** (the CLI checks or renders) or **agents**
+(planner, storyboarder, sceptic, reviewer, dev, qa and the `/video` orchestrator).
 
-## 1. Проект
+## 1. Project
 
-| ключ | что | по умолчанию | кто читает |
+| key | what | default | who reads |
 |---|---|---|---|
-| `name` | название | из идеи пользователя | все |
-| `format` | одна строка: что такое один ролик (стиль, длина, где происходит) | пиксель-арт 9:16, ведущий у доски + анимированные сцены | агенты |
-| `goal` | что зритель должен сделать после ролика | подписаться, чтобы смотреть следующие серии | агенты |
-| `audience` | кому | 16–30 лет, зрители TikTok | агенты |
-| `platforms` | где публикуем | `[tiktok]` | код (`promo-check`), агенты |
-| `language` | язык роликов | `ru` | код (Whisper, лимиты), агенты |
-| `cta` | призыв в конце | «Подпишись — дальше следующая серия» | агенты, `promo` |
-| `hook` | `false`: без плашки-хука, история с первой секунды; `true`: хук-плашка | `false` | агенты |
+| `name` | the name | from the user's idea | all |
+| `format` | one line: what one video is (style, length, where it happens) | пиксель-арт 9:16, ведущий у доски + анимированные сцены | agents |
+| `goal` | what the viewer should do after the video | подписаться, чтобы смотреть следующие серии | agents |
+| `audience` | for whom | 16–30 лет, зрители TikTok | agents |
+| `platforms` | where we publish | `[tiktok]` | code (`promo-check`), agents |
+| `language` | language of the videos | `ru` | code (Whisper, limits), agents |
+| `cta` | the call at the end | «Подпишись — дальше следующая серия» | agents, `promo` |
+| `genre` | genre of the stories: horror, comedy, workplace stories, any of your own. It decides the words, the pace of the voice, the palette, the places | empty (from the user's idea) | planner, storyboarder, sceptic |
+| `tone` | how to tell it: «жутко и тихо», «весело и быстро», «сухо, с иронией» | empty (from the idea) | planner, storyboarder |
+| `hook` | `false`: no hook plate, the story from the first second; `true`: a hook plate | `false` | agents |
 
-## 2. Серия
+## 2. Series
 
-| ключ | что | по умолчанию | кто читает |
+| key | what | default | who reads |
 |---|---|---|---|
-| `series.topic` | о чём серия целиком | из идеи пользователя | planner |
-| `series.file` | файл сюжетов и фактов (в папке проекта): идеи серий, «Факты к серии N» с источниками, «НЕ использовать» | `series.md` | оркестратор, planner, reviewer |
-| `series.fact_sources` | откуда брать факты | `[Wikipedia]` | оркестратор |
-| `series.fact_check` | перед планом свериться с источником и записать подтверждённое | `true` | оркестратор |
-| `series.next_hook` | финал серии — вопрос-хук на следующую | `true` | planner |
-| `series.topics` | откуда `factory topics` берёт истории: `source` (`stackexchange` / `reddit`), `sites` или `subreddits`, `period` (`week`/`month`/`year`/`all`), `min_score`, `min_words`, `max_words` | `stackexchange`, `[workplace]`, `all`, `100`, `80`, `900` (для `reddit`: `week`, `500`) | код (`topics`) |
-| `series.episodes` | список тем серий по порядку (можно пустой: темы предложит planner) | `[]` | оркестратор, planner |
+| `series.topic` | what the whole series is about | from the user's idea | planner |
+| `series.file` | the file of plots and facts (in the project folder): episode ideas, «Факты к серии N» with sources, «НЕ использовать» | `series.md` | orchestrator, planner, reviewer |
+| `series.fact_sources` | where facts come from | `[Wikipedia]` | orchestrator |
+| `series.fact_check` | before the plan, check against the source and write down what is confirmed | `true` | orchestrator |
+| `series.next_hook` | the episode ends with a question hook for the next one | `true` | planner |
+| `series.story_parts_min` | one story takes at least this many episodes: every part but the last stops at its most tense moment and sends the viewer to the profile for the next part; `1`: a story in one episode | `2` | orchestrator, planner, sceptic, reviewer |
+| `series.names` | `invent`: if the source has no names, the heroes get ordinary names of the project's language (Артём, Маша); `keep`: only names from the source | `invent` | planner |
+| `series.topics` | where `factory topics` takes stories from: `source` (`stackexchange` / `reddit`), `sites` or `subreddits`, `period` (`week`/`month`/`year`/`all`), `min_score`, `min_words`, `max_words` | `stackexchange`, `[workplace]`, `all`, `100`, `80`, `900` (for `reddit`: `week`, `500`) | code (`topics`) |
+| `series.episodes` | the list of episode topics in order (may be empty: the planner proposes topics) | `[]` | orchestrator, planner |
 
-## 3. Длина и правила текста (`rules`)
+## 3. Length and text rules (`rules`)
 
-Ключи `rules` перекрывают `library/rules.yaml`, и проверяет их код (`lint`, QA).
+The `rules` keys override `library/rules.yaml`, and code checks them (`lint`, QA).
 
-| ключ | что | по умолчанию |
+| key | what | default |
 |---|---|---|
-| `rules.max_duration_sec` | потолок длины (черновик не длиннее ~93% от него) | `110` |
-| `rules.min_duration_sec` | нижняя граница | `12` |
-| `rules.hook_max_sec` | к какой секунде кончается первая фраза | `4.0` |
-| `rules.forbidden_phrases` | слова, которых не должно быть (плюс общий список) | `[]` |
+| `rules.max_shot_sec` | a shot without a change (angle, shot size, place) is no longer than this (`lint` warns) | `4.5` |
+| `rules.min_places` | a video of 30 s or more has at least this many different places (`place` of the scenes) | `3` |
+| `rules.max_duration_sec` | the length ceiling (the draft is no longer than ~93% of it) | `110` |
+| `rules.min_duration_sec` | the lower limit | `12` |
+| `rules.hook_max_sec` | the second by which the first phrase ends | `4.0` |
+| `rules.forbidden_phrases` | words that must not appear (plus the shared list) | `[]` |
 
-Правило пользователя: сюжет не режут под длину. Если история цельная, поднимают `max_duration_sec`.
+The user's rule: the story is not cut to fit a length. If the story is whole, raise `max_duration_sec`.
 
-## 4. Внешний вид
+## 4. Look
 
-| ключ | что | по умолчанию | кто читает |
+| key | what | default | who reads |
 |---|---|---|---|
-| `look.style` | `pixel` или `flat` | `pixel` | storyboarder, тема |
-| `look.palette` | `invent` (придумать), путь к картинке или список hex | `invent` | `/new_prod` |
-| `style_refs` | картинки-референсы в `assets/` | `[]` | storyboarder |
-| `look.host_share` | доля времени, когда ведущий в кадре (остальное — анимированные сцены) | `0.3` | planner |
-| `look.locations` | места действия; каждое возвращение в локацию — другой ракурс | `[]` (придумает planner) | planner, storyboarder |
-| `look.numbers_on_plates` | `words`: числа на плашках словами (пиксельный шрифт путает 9 и «З») | `words` | storyboarder, reviewer |
-| `hero.kind` | `pixel_character` или `none` | `pixel_character` | storyboarder |
-| `hero.description` | как выглядит и где стоит | из идеи пользователя | storyboarder, qa |
-| `hero.side` | с какой стороны доски или экрана стоит ведущий, всегда одной | `left` | storyboarder, qa |
+| `look.style` | `pixel` or `flat` | `pixel` | storyboarder, theme |
+| `look.palette` | `invent` (make one up), a path to an image or a list of hex | `invent` | `/new_prod` |
+| `style_refs` | reference images in `assets/` | `[]` | storyboarder |
+| `look.host_share` | share of the time the presenter is in the frame (the rest is animated scenes) | `0.3` | planner |
+| `look.locations` | the places; every return to a location is another angle | `[]` (the planner invents them) | planner, storyboarder |
+| `look.numbers_on_plates` | `words`: numbers on plates as words (the pixel font confuses 9 and «З») | `words` | storyboarder, reviewer |
+| `hero.kind` | `pixel_character` or `none` | `pixel_character` | storyboarder |
+| `hero.description` | how the hero looks and where it stands | from the user's idea | storyboarder, qa |
+| `hero.name` | the main hero's name, said in every episode (`lint` warns if it was not said). Empty: the planner names the hero of each story and writes the name into `series.md` | empty | planner, storyboarder, code (`lint`) |
+| `hero.side` | which side of the board or screen the presenter stands on, always the same | `left` | storyboarder, qa |
 
-Камера по умолчанию стоит неподвижно, без зумов: `style.camera: false` в `theme.yaml`. Общие правила о
-том, как выглядят люди и предметы, лежат в `CLAUDE.md`, а позже переедут в `library/look.md`
-(см. `docs/roadmap.md`).
+By default the camera stands still, without zooms: `style.camera: false` in `theme.yaml`. The shared rules on
+how people and objects look are in `library/look.md`: storyboarder, dev, sceptic and QA read it.
 
-## 5. Голос
+## 5. Voice
 
-| ключ | что | по умолчанию |
+| key | what | default |
 |---|---|---|
-| `voice.draft.engine` | бесплатный локальный голос черновика: `espeech` (ru, клон по образцу) или `piper` (uk) | `espeech` для ru, `piper` для uk |
-| `voice.draft.ref` | образец голоса для espeech: 10–15 с чистой речи, `.wav` в `assets/`, рядом `.txt` с текстом | `assets/voice_ref.wav` |
-| `voice.speakers` | голоса персонажей для `speaker` / `says` в раскадровке: `{имя: {ref, speed, pitch, voice_id}}`; для черновика: `ref` — свой образец в `assets/`, `pitch` — полутоны (−4…+4), `speed` — множитель темпа; для платного финала: `voice_id` голоса ElevenLabs — только из утверждённых в `library/voices.yaml` | нет: всё читает рассказчик |
-| `voice.draft.speaker` | голос Piper: `lada`, `mykyta`, `tetiana` | `mykyta` |
-| `voice.engine` | голос финала: `elevenlabs` или `none` (финал = черновик) | `none` |
-| `voice.voice_id` | голос ElevenLabs (выбрать через `voice-test`) | пусто |
-| `voice.model_id` | модель ElevenLabs | `eleven_v4` |
-| `voice.language_code` | язык для ElevenLabs | как `language` |
+| `voice.draft.engine` | the free local draft voice: `espeech` (ru, a clone from a sample) or `piper` (uk) | `espeech` for ru, `piper` for uk |
+| `voice.draft.ref` | the voice sample for espeech: 10–15 s of clean speech, a `.wav` in `assets/`, with a `.txt` of its words next to it | `assets/voice_ref.wav` |
+| `voice.speakers` | character voices for `speaker` / `says` in the storyboard: `{name: {ref, speed, pitch, voice_id}}`; for a draft: `ref` is the character's own sample in `assets/`, `pitch` is semitones (−4…+4), `speed` is a tempo multiplier; for the paid final: `voice_id` of an ElevenLabs voice, only from those approved in `library/voices.yaml` | none: the narrator reads everything |
+| `voice.draft.speaker` | the Piper voice: `lada`, `mykyta`, `tetiana` | `mykyta` |
+| `voice.engine` | the voice of the final: `elevenlabs` or `none` (final = draft) | `none` |
+| `voice.voice_id` | the ElevenLabs voice (pick with `voice-test`) | empty |
+| `voice.model_id` | the ElevenLabs model | `eleven_v4` |
+| `voice.language_code` | the language for ElevenLabs | same as `language` |
 | `voice.settings` | `stability`, `similarity_boost`, `speed` | `0.6`, `0.8`, `1.0` |
-| `voice.role` | как читает | спокойно и уверенно, от лица ведущего |
-| `budget_usd` | потолок трат на один финал, в долларах; `0` — платного нет | `0` |
+| `voice.role` | how it reads | спокойно и уверенно, от лица ведущего |
+| `budget_usd` | the spending ceiling for one final, in dollars; `0`: nothing paid | `0` |
 
-Ключ ElevenLabs пользователь сам пишет в `.env`. Агенты `.env` не трогают.
+The user writes the ElevenLabs key into `.env` themselves. Agents do not touch `.env`.
 
-## 6. Автоматизация
+## 6. Automation
 
-| ключ | что | по умолчанию |
+| key | what | default |
 |---|---|---|
-| `automation.ask_user` | где `/video` останавливается и ждёт пользователя: `plot` (сюжет), `sheet` (лист кадров), `draft` (черновик), `final` (финал). `[]` — не спрашивать вообще | `[draft]` |
-| `automation.debate_rounds` | раунды скептика | `3` |
-| `automation.review_returns` | возвраты ревьюера | `3` |
-| `automation.qa_tries` | попытки dev ↔ QA | `3` |
-| `automation.on_limit` | что делать, если раунды кончились без согласия: `ask` (спросить) или `decide` (оркестратор решает сам и пишет почему в `log.md`) | `decide` |
-| `automation.paid_final` | после принятого черновика сам делает финал ElevenLabs (нужны `voice.engine: elevenlabs`, `voice_id`, `budget_usd > 0` и ключ в `.env`) | `false` |
-| `automation.max_paid_chars` | стоп, если текст финала длиннее (защита кредитов) | `2000` |
-| `automation.promo` | после финала сразу делает пакет публикации (`/promo`) | `true` |
+| `automation.ask_user` | where `/video` stops and waits for the user: `plot` (the plot), `sheet` (the frame sheet), `draft` (the draft), `final` (the final). `[]`: never ask | `[draft]` |
+| `automation.debate_rounds` | sceptic rounds; every round runs the planner, the storyboarder and the sceptic again; comparison of 17.12.2026: the second round finds real things, the third almost none | `2` |
+| `automation.review_returns` | reviewer returns | `1` |
+| `automation.qa_tries` | dev ↔ QA tries; a repeat check looks only at the fixed scenes (`frames RUN --scenes`) | `2` |
+| `automation.on_limit` | what to do when the rounds end without agreement: `ask` (ask the user) or `decide` (the orchestrator decides itself and writes why in `log.md`) | `decide` |
+| `automation.paid_final` | after an accepted draft, makes the ElevenLabs final itself (needs `voice.engine: elevenlabs`, `voice_id`, `budget_usd > 0` and a key in `.env`) | `false` |
+| `automation.max_paid_chars` | stop if the final's text is longer (protects the credits) | `2000` |
+| `automation.promo` | right after the final, makes the posting package (`/promo`) | `true` |
 
-Перед любым `--spend` число символов всегда пишется в `log.md` и в сообщение пользователю.
+Before any `--spend` the character count is always written into `log.md` and into the message to the user.
 
-## 7. Публикация
+## 7. Publishing
 
-| ключ | что | по умолчанию |
+| key | what | default |
 |---|---|---|
-| `promo.series_tag` | один хэштег серии, не меняется после первой публикации | из названия |
-| `promo.topic_tags` | 1–2 хэштега ниши | из темы |
-| `promo.cover_pattern` | текст обложки, `{title}` — название серии | `<Название> · {title}` |
-| `publish.enabled` | автопубликация (**пока не реализована**, см. `docs/roadmap.md`) | `false` |
-| `publish.schedule` | как часто, например «одна серия в 2 дня» | пусто |
+| `promo.series_tag` | one hashtag of the series, never changes after the first post | from the name |
+| `promo.topic_tags` | 1–2 niche hashtags | from the topic |
+| `promo.cover_pattern` | the cover text, `{title}` is the episode title | `<Название> · {title}` |
+| `publish.enabled` | auto-publishing (**not implemented yet**, see `docs/roadmap.md`) | `false` |
+| `publish.schedule` | how often, for example «одна серия в 2 дня» | empty |
 
-### Темы для историй (`factory topics PROJECT`)
+### Story topics (`factory topics PROJECT`)
 
-Команда читает лучшие текстовые посты источника через его официальный бесплатный API и оставляет те,
-из которых получится один ролик: без 18+, закреплённых, закрытых и удалённых, с оценкой не ниже `min_score`
-и длиной `min_words`–`max_words`. Результат — `topics.md` (читать человеку) и `topics.json` (планеру) в папке проекта.
-Выбор темы — счёт, без моделей.
+The command reads the source's top text posts through its official free API and keeps those
+that fit one video: no 18+, pinned, closed or deleted posts, with a score of at least `min_score`
+and a length of `min_words`–`max_words`. The result is `topics.md` (for a person to read) and `topics.json` (for the planner) in the project folder.
+Picking a topic is counting, no models.
 
-- `stackexchange` (по умолчанию): ключи не нужны, 300 запросов в сутки. Сайты: `workplace`, `interpersonal`,
-  `parenting`, `law`, `travel` и другие. Тексты под CC BY-SA: автор и ссылка на пост идут в описание ролика.
-- `reddit`: владелец создаёт приложение типа «script» на reddit.com/prefs/apps и сам вписывает в `.env`
-  `REDDIT_CLIENT_ID` и `REDDIT_CLIENT_SECRET`. Без ключей Reddit скриптам не отвечает, обходить это нельзя.
-  Сохранённую из браузера выдачу Reddit читает `--from-json файл`.
-- Пост — чужой текст. В ролике история пересказывается своими словами, ссылка на пост остаётся в `brief.md`.
-- Сделанную или отклонённую тему вписывают в `topics_used.txt` (id поста в начале строки): в список она
-  больше не попадёт.
+- `stackexchange` (default): no keys needed, 300 requests a day. Sites: `workplace`, `interpersonal`,
+  `parenting`, `law`, `travel` and others. The texts are under CC BY-SA: the author and a link to the post go into the video description.
+- `reddit`: the owner creates an app of type «script» at reddit.com/prefs/apps and writes
+  `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` into `.env` themselves. Without keys Reddit does not answer scripts, and this must not be worked around.
+  A Reddit listing saved from the browser is read with `--from-json file`.
+- A post is someone else's text. The video retells the story in its own words, the link to the post stays in `brief.md`.
+- A topic that was made or rejected is written into `topics_used.txt` (the post id at the start of the line): it will
+  not appear in the list again.

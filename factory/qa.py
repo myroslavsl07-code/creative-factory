@@ -118,6 +118,16 @@ def check(variant: dict, timeline: dict, result: dict, vdir: Path, cfg: dict, ru
     if loud:
         result["voice_levels"] = loud["levels"]
         add("voice_loudness", loud["ok"], loud["detail"])
+    audio = vdir / str(timeline.get("audio") or "")
+    if audio.is_file() and "voice_noise_db" in rules:
+        from . import loudness, splice
+        noise = loudness.noise_check(splice.decode(audio), splice.SR, rules["voice_noise_db"])
+        if noise:
+            add("voice_noise", noise["ok"], noise["detail"])
+    if result.get("sfx"):
+        from . import sfx
+        level = sfx.check(vdir, result["sfx"], rules)
+        add("sfx_level", level["ok"], level["detail"])
     for name, file in result["outputs"].items():
         if name != "9x16":
             ok = (vdir / file).exists() and (vdir / file).stat().st_size > 0

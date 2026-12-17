@@ -292,8 +292,11 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
         subs = f"scale={w // scale}:{h // scale}:flags=area,scale={w}:{h}:flags=neighbor," + subs
     total = timeline["duration"] + tail
     master = vdir / "final_9x16.mp4"
+    from . import sfx
+    sounds = sfx.mix_for(variant, timeline, vdir, total, rules)     # scene sounds under the voice, if any
+    track = sounds["audio"] if sounds else timeline["audio"]
     # cwd=work so the subtitles filter gets a bare filename: no Windows drive-letter escaping.
-    run_ffmpeg(["-i", "video.mp4", "-i", str((vdir / timeline["audio"]).resolve()),
+    run_ffmpeg(["-i", "video.mp4", "-i", str((vdir / track).resolve()),
                 "-vf", subs, "-af", "apad", "-t", f"{total:.3f}",
                 *X264, "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(master.resolve())], cwd=work)
 
@@ -304,6 +307,7 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
         for name, out in zip(names, pool.map(lambda n: export(master, vdir / f"final_{n}.mp4", *EXPORTS[n]), names)):
             outputs[name] = out.name
     return {"outputs": outputs, "duration": round(total, 3), "hook_end": round(hook_end, 3), "shots": shots,
+            **({"sfx": sounds} if sounds else {}),
             "timings": {"scenes": round(t_scenes - t_start, 1), "encode": round(time.monotonic() - t_scenes, 1),
                         "render_workers": workers}}
 

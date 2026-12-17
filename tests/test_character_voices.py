@@ -154,3 +154,27 @@ def test_voice_level_goes_to_the_pieces_and_lint_knows_the_levels():
     got = beat_pieces({"text": "Он шепнул: тихо! И ушёл.", "says": [{"speaker": "boss", "text": "тихо!", "level": "whisper"}]})
     assert [(p["text"], p["level"]) for p in got] == [("Он шепнул:", None), ("тихо!", "whisper"), ("И ушёл.", None)]
     assert [p["level"] for p in beat_pieces({"text": "Всё тихо.", "level": "quiet"})] == ["quiet"]
+
+
+def test_a_take_is_cleaned_of_rumble_and_pause_hiss_but_the_speech_stays():
+    import numpy as np
+    from factory import loudness
+    sr = 44100
+    t = np.arange(sr) / sr
+    word = (0.3 * np.sin(2 * np.pi * 220 * t[:sr // 2])).astype(np.float32)
+    rng = np.random.default_rng(1)
+
+    def hiss(n):
+        return (rng.standard_normal(n) * 0.0015).astype(np.float32)          # about -56 dBFS
+
+    x = np.concatenate([word + hiss(len(word)), hiss(sr // 2), word + hiss(len(word))])
+    x += (0.003 * np.sin(2 * np.pi * 30 * np.arange(len(x)) / sr)).astype(np.float32)   # a 30 Hz rumble
+    assert loudness.noise_check(x, sr, 55)["ok"] is False
+    y = loudness.cleaned(x, sr)
+    assert len(y) == len(x)
+    assert loudness.noise_check(y, sr, 55)["ok"] is True
+    assert abs(loudness.active_db(y, sr) - loudness.active_db(x, sr)) < 0.3, "the speech keeps its level"
+    mid = slice(len(word) + sr // 8, len(word) + 3 * sr // 8)
+    assert 20 * np.log10(np.sqrt((y[mid] ** 2).mean())) < -75
+    quiet = np.zeros(sr, dtype=np.float32)
+    assert np.array_equal(loudness.cleaned(quiet, sr), quiet)

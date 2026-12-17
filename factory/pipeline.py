@@ -67,8 +67,8 @@ def render_run(run_dir: Path, spend: bool = False, only: list[str] | None = None
         results[v["id"]]["seconds"] = round(time.monotonic() - t0, 1)
         tm = results[v["id"]].get("timings")
         if tm:      # where the time went, so a slow step is seen and not guessed
-            print(f"  {v['id']}: {results[v['id']]['seconds']} s: voice {tm['voice']}, scenes {tm['scenes']} "
-                  f"({tm['render_workers']} browsers), encode {tm['encode']}, checks {tm['qa']}", flush=True)
+            print(f"  {v['id']}: {results[v['id']]['seconds']} s: voice {tm.get('voice', 0)}, scenes {tm.get('scenes', 0)} "
+                  f"({tm.get('render_workers', 0)} browsers), encode {tm.get('encode', 0)}, checks {tm.get('qa', 0)}", flush=True)
         write_json(run_dir / "results.json", results)
     report.write(run_dir, product, data, results, costs.spent(run_dir))
     return results
@@ -175,7 +175,7 @@ def _render_redo(v, product, vdir, run_dir, cfg, rules, mode, old_run: Path, red
             paid += 0 if take["cached"] else take["chars"]
             inside = [w for w in tl["words"] if tl["beats"][i]["start"] <= w["start"] < tl["beats"][i]["end"]]
             from . import loudness            # the new take as loud as the rest of the video
-            new_audio = loudness.leveled(splice.decode(vdir / take["audio"]), splice.SR,
+            new_audio = loudness.leveled(loudness.cleaned(splice.decode(vdir / take["audio"]), splice.SR), splice.SR,
                                          (v.get("voice") or {}).get("level_db") or loudness.TARGET_DB,
                                          loudness.offset_of(beat.get("voice_level")))
             audio, shift = splice.splice_audio(audio, inside[0]["start"], inside[-1]["end"], new_audio,

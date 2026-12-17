@@ -1,8 +1,12 @@
 # video_conveyor — rules for Claude in this repo
 
-A short-video factory: a storyboard YAML in, a 9:16 video (+ 1:1, 4:5) out. Python CLI `factory`
+A short-video factory: a storyboard YAML in, a 9:16 video out (1:1 and 4:5 only when `video.exports` in `config.yaml` asks for them). Python CLI `factory`
 renders; Claude Code agents plan, argue, review and check. Talk to the user in their language
-(usually Russian); video content is in the project's `language`.
+(usually Russian); video content is in the project's `language`. Everything else is in English, because it
+costs fewer tokens and the user does not read it: instructions, docs, and the agents' working files in an
+episode folder (`plan.md`, `facts.md`, `debate.md`, `review.md`, `qa.md`, `log.md`, `scenes_todo.md`). Inside
+them the lines of the voice, the on-screen texts, names and the user's own words stay word for word in their
+language.
 
 ## Running the CLI
 
@@ -18,22 +22,26 @@ Commands the agents use:
 |---|---|
 | `projects` | list projects and whether their style is approved |
 | `lint EP/storyboard.yaml` | hook, numbers vs `facts`, forbidden phrases, digits on plates (`numbers_on_plates: words`); warns (`!`) on a plate in the caption band, a 9 on a plate, Latin in the voice; length from the project's measured tempo |
-| `sheet EP/storyboard.yaml` | one still per scene → `EP/storyboard_sheet.png` (a scene may set `sheet_t`) |
+| `sheet EP/storyboard.yaml [--scenes 3,7]` | one still per scene → `EP/storyboard_sheet.png`, 12 scenes a page (`_2.png`, ...); a scene may set `sheet_t`; `--scenes` after a fix → `storyboard_sheet_fix.png`, the full sheet stays |
 | `still PROJECT TEMPLATE --params ... --t ...` | one frame of a scene in the project's style |
 | `copy-scene PROJECT NAME` | copy a shared scene into the project to change it there |
 | `bible-check EP/storyboard.yaml --episode N` | a series project (`bible.md`): voice verbatim, on-screen texts in params, speaker tags |
 | `topics PROJECT [--source stackexchange --sites workplace]` | story topics: top text posts that fit one video → `PROJECT/topics.md` + `topics.json`. Stack Exchange needs no keys (CC BY-SA: name the author, link the post); `--source reddit` needs the user's own keys in `.env`. No LLM |
 | `promo-check EP/promo.md EP/storyboard.yaml` | posting package (/promo): first line, hashtag count, cover, numbers vs `facts` |
+| `sfx PROJECT "rockfall, big boulders" [--source openverse --search \| --pick N] [--dur 8]` | a scene sound into `PROJECT/assets/sfx`: made by earshot on this machine (default, nothing to credit), or found on Openverse (`--search` lists, `--pick` downloads) |
+| `sfx-credits PROJECT` | attribution lines of the project's Openverse sounds that need one (CC BY): they go into the posting package |
+| `hear FILE [--what "a rockfall"] [--start S --end S] [--timeline]`, `hear RUN --sounds` | the agents' ears (earshot's listening models): what a sound or a part of it sounds like and how well it fits a description; `--timeline`: a whole soundtrack second by second; `--sounds`: every sound of the storyboard heard inside the finished video, exit 1 when one is not what it names |
 | `voice-test PROJECT --text ... --takes @f.json` | short PAID ElevenLabs takes with different settings, measured by Whisper (pick settings) |
 | `make EP/storyboard.yaml [--draft]` | render; prints the run folder; exit 1 if mechanical QA failed. `--draft` voices with the project's `voice.draft` (free local voice) without touching `project.yaml` |
-| `frames RUN_DIR` | frames of the finished video per scene with its line → `RUN_DIR/v01/qa_frames.png` |
+| `frames RUN_DIR [--scenes 3,7]` | frames of the finished video per scene with its line → `RUN_DIR/v01/qa_frames.png`, 6 scenes a page (`_2.png`, ...) |
 
 ## Where things live
 
 - `projects/<slug>/` — one project = one kind of video, one style (gitignored). `project.yaml`
   (goal, audience, voice, budget), `theme.yaml` (palette, roles, `approved`), `scenes/` (the
   project's own scenes, override `library/scenes/`), `assets/`, `runs/`.
-- `projects/<slug>/episodes/<id>/` — one video: `brief.md`, `plan.md`, `storyboard.yaml`,
+- `projects/<slug>/episodes/<id>/` — one video: `brief.md`, `facts.md` (the checked facts of this episode
+  and how its places looked), `plan.md`, `storyboard.yaml`,
   `storyboard_sheet.png`, `debate.md`, `review.md`, `qa.md`, `log.md`. Every step writes its file,
   so a stopped video continues from where it stopped.
 - `examples/ai-dev-course/` — a finished reference project. `library/` — shared scenes and themes:
@@ -42,7 +50,10 @@ Commands the agents use:
 - Speed: scenes are drawn by several browsers at once (`video.cpu_share` of the CPU threads in
   `config.yaml`, 0.8 by default; `VC_RENDER_WORKERS=N` to set the number). `make` prints where the time
   went (voice, scenes, encode, checks) and writes it to `results.json` → `timings`: look there before
-  optimising anything. The local ru voice uses 32 diffusion steps (`voice.draft.nfe`; 64 is twice slower
+  optimising anything. The free voice keeps every chosen take in `.cache/draft_voice` (key: the line, tempo,
+  seed, steps, voice sample): only a new or changed line is voiced, a re-render of the same text loads no voice
+  model at all. New scenes of an episode are drawn by several storyboarders at once, one per template file
+  (`/video`, step 1.2). The local ru voice uses 32 diffusion steps (`voice.draft.nfe`; 64 is twice slower
   and was not heard back better) and one Whisper pass per take.
 
 ## Hard rules
@@ -57,43 +68,25 @@ Commands the agents use:
 - Commit only when the user asks. Never touch `.env`.
 - Scenes are drawn in code: `window.renderAt(t)` is a pure function of `t` (no timers, no CSS
   transitions). Objects belong to the world (light, contact shadow, haze), not pasted on top. Few zooms.
-- **A character is one whole body.** Every part grows from its joint and moves with it: head on the
-  neck, arms from the shoulders, legs from the hips, hands at the ends of the arms. Exactly one head,
-  two arms, two legs: a part may only be hidden behind something in the world, never added, doubled
-  or left floating. A new pose (lying, sitting, pointing, phone over the face) is drawn as a pose of
-  the rig, never by rotating the standing figure and adding a limb. A close-up hand (the thumb on the
-  chat screen) is that character's own hand and enters from the frame edge on its arm's side. No
-  geometry distortion: no stretched or sheared limbs, legs out of the side of the torso, a head off
-  its neck, shapes poking through each other. Check every new or changed pose at full size with
-  `still` and count the parts before using it. QA marks any break as `блокер`.
-- **Faces read, arms stay simple.** Every face shows its eyes, brows and mouth: nothing covers them
-  (hair, a name tag, a hand), eyes are dark shapes with a highlight, never framed white boxes (they
-  read as glasses or screens). Arms never cross each other, never knot over the head or the face, and
-  never twist: a pose is one clear silhouette (hands down, on the hips, one arm pointing, holding a
-  phone). Standing legs are straight under the hips, not bowed out. QA marks a broken face or a
-  knotted arm as `блокер`.
-- **Light is a smooth gradient, never a dither grid** — also in pixel style. A lamp cone, a phone
-  glow, a window beam, haze and the green wave fade with alpha gradients (`glowDisc`, `glowPoly`,
-  `haze` in a project's `_px.js`); ordered dither / checker dots are only for 1-bit "printer" art.
-- **Objects obey continuity and physics; the camera is steady.** Nothing appears, vanishes or jumps
-  between places by magic: if a hologram goes from the board to a hand, it visibly floats from the
-  board into the hand; a vehicle arrives with its rider already on it. No camera shake, jitter or
-  glitch jerks; cuts are clean, and smooth transitions into device visualisations are fine. Keep
-  the opening calm and in one place, with few cuts. QA marks a magic jump as `важливо` and
-  jitter as `важливо`.
-- **Motion serves the story; people are human-sized.** Dynamics come from meaningful action (the
-  hero explains, points, handles a hologram, walks to a machine) and cuts to device shots, never from
-  running or jumping for its own sake. The hero is human-sized in the world: doors, windows,
-  railings and tall buildings around him, never a giant over tiny houses. A presenter stands BESIDE
-  a board or screen, always on the same side, never in front of its content; the pointer arm is at
-  chest or shoulder height, and no plate lies on the hero. QA marks a break as `важливо`.
-- **Text stays inside what it belongs to.** Any text drawn in a scene (a chat message, a line on a
-  phone or monitor, a sign, a plate, a board, a label, a speech bubble, a name tag) fits inside the
-  screen or object that carries it, with a margin: it never runs over the edge, never gets cut by it
-  and never hangs outside it. A text that does not fit is shortened, wrapped or set smaller, or its
-  object is made bigger; and no text leaves the frame. This is not about the subtitles: captions are
-  laid over the video by the factory and follow their own rules. QA marks a text over the edge of its
-  object or of the frame as `важливо`.
+- **How things look is in `library/look.md`**: bodies (one whole body, a pose of the rig), faces and arms, real face
+  and head geometry for people, animals and creatures, reflections and roads that lead somewhere,
+  weight and contact (a seated person sits on the seat, hands touch what they use), gradient light, continuity and a steady camera, human scale, frequent shot and place changes, text
+  inside its object. Whoever draws, storyboards or checks a picture (storyboarder, dev, sceptic, QA)
+  reads it before the work; planner, reviewer and promo do not need it. A break of «one whole body»,
+  «faces read» or «light is a gradient» is a `блокер`, the rest is `важливо`.
+- **A story has a named hero and runs for at least two episodes.** In a project of stories the main
+  character has a name in every episode, however short («Артём», not «один парень»): `hero.name` of the
+  project, or the name the planner gives this story. A source without names gets ordinary names of the
+  project's language (ru/uk: Артём, Маша, Игорь Петрович), the same ones in every part; side
+  characters of a short story may stay «начальник», «соседка». One story takes at least
+  `series.story_parts_min` (2) episodes: every part but the last stops at its most tense moment with a
+  line that sends the viewer to the profile for the next part, the next part opens with one line of
+  what happened, the last part gives the ending. A source too thin for two parts is not stretched with
+  invented events: the planner says so and the orchestrator takes another topic. `lint` warns when the
+  hero's name is not said.
+- **Any genre.** The factory makes horror, funny, workplace, family, any stories: `genre` and `tone` of
+  the project decide the words, the pace of the voice, the palette, the places and the music of the
+  cuts. No rule, agent or scene assumes an office.
 - **A rework keeps earlier fixes.** When scenes are reworked, every fix from earlier `qa.md` /
   `feedback.md` rounds still has to hold (a cut that was added, a walk cycle, a removed backing).
   QA re-checks the earlier fixed items; a lost fix is `важливо`.
@@ -106,6 +99,25 @@ Commands the agents use:
   candidate and plays a short take, it never approves a voice itself. The pool has one voice per
   character archetype: a character gets the voice of its archetype. Voices sound as they are: no
   reverb, filters or other effects, only the leveling.
+- **Scene sounds stay under the voice.** A scene may name its sounds (`sfx` in the storyboard, described in
+  English): steps, a door, wind, a rockfall. They are made by earshot on this machine (`.venv-sfx`, $0, nothing
+  to credit) or taken from Openverse (CC0 / public domain / CC BY only; a CC BY sound is credited in the posting
+  package, `sfx-credits`). A sound belongs to what is seen in the frame at that second; it sits 12 dB under the
+  voice by default and never closer than 6 dB (QA `sfx_level`); no music under the voice unless the project asks
+  for it. Nobody has heard a sound until earshot's ears did: `sfx` prints how the new file is heard (`ok`, `weak`,
+  `NOT THIS SOUND`), and `hear RUN --sounds` checks every sound inside the finished video; one that is not what the
+  scene names is replaced. `make` never downloads: an Openverse sound is fetched with `sfx` first.
 - **Length margin for the paid voice.** The ElevenLabs final can run ~6% longer than the local
   draft: keep the draft at most ~93% of `max_duration_sec`. A final that is still too long is
   tightened for $0 first (`voice_max_gap` in the storyboard reuses the paid take), never re-voiced.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- When graphify-out/graph.json exists, use the graph before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. For a precise structural lookup, run a terse `file:line` command — `graphify def NAME`, `graphify callers NAME` / `graphify callees NAME` (add `--depth 3` for callers of callers), `graphify chain FROM TO`, `graphify importers FILE`, `graphify tests NAME`, or `graphify outline FILE`; `callers` already cross-checks with rg, so do not grep again to confirm. Use `graphify query "<question>"` for a broad question about how a feature spans files. Read raw files only for the lines these commands point to. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- The graph covers code only and is not in git (`.graphifyignore` lists what it skips: `projects/`, runs, models). No graphify on this machine → work as usual; `/setup` installs it.

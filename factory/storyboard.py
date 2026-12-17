@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-from . import costs, loudness, project, report, script
+from . import costs, loudness, project, report, script, sfx
 from .common import library, load_config, load_yaml, write_json
 from .scenes import templates
 
@@ -36,6 +36,7 @@ def load(path: Path | str) -> dict:
                 raise ValueError(f"scene {i + 1}: visual.template {tpl!r} not in {sorted(known)}")
     proj = project.load(pdir) if pdir else {}
     if pdir:
+        sb["_project"] = str(pdir)          # where the scene sounds (assets/sfx) live
         sb["_speakers"] = sorted((proj.get("voice") or {}).get("speakers") or {})
     if proj.get("rules"):
         sb["_rules"] = dict(proj["rules"])           # the project's own limits over library/rules.yaml
@@ -45,6 +46,7 @@ def load(path: Path | str) -> dict:
     height = load_config()["video"]["height"]
     sb["_lint"] = {"language": proj.get("language"), "numbers_on_plates": (proj.get("look") or {}).get("numbers_on_plates"),
                    "pixel": bool(style.get("pixel")), "frame_h": height,
+                   "hero_name": sb.get("hero_name") or (proj.get("hero") or {}).get("name"),
                    "grid_h": round(height / (style.get("pixel_scale") or 1)) if style.get("pixel") else height}
     pace = project.tempo(pdir)
     if pace and "words_per_sec" not in (proj.get("rules") or {}):
@@ -67,13 +69,14 @@ def to_variant(sb: dict) -> dict:
     beats = [{"role": f"scene{i + 1}", "kind": KINDS[sc["kind"]], "text": sc["text"].strip(),
               **({"visual": sc["visual"]} if sc.get("visual") else {}),
               # a cloned voice can slow a line down (a weighty hook) or hold a pause after it
-              **{k: sc[k] for k in ("voice_speed", "pause_after", "voice_group", "voice_pause_before", "voice_trim", "voice_text", "speaker", "says", "voice_level") if k in sc}}
+              **{k: sc[k] for k in ("voice_speed", "pause_after", "voice_group", "voice_pause_before", "voice_trim", "voice_text", "speaker", "says", "voice_level", "sfx") if k in sc}}
              for i, sc in enumerate(sb["scenes"])]
     return {"id": "v01", "hook_id": "storyboard", "hook_type": sb.get("hook_type", "storyboard"),
             "format": sb.get("format", "storyboard"), "beats": beats, "avatar": sb.get("hero", "default"),
             "cta_id": "storyboard", "cta_card": "", "endcard": False, "hold_sec": sb.get("hold_sec", 1.5),
             "hook_title": sb.get("hook_title", True), "theme": sb.get("theme"),
             "scene_dirs": sb.get("_scene_dirs", []),
+            **({"project_dir": sb["_project"]} if sb.get("_project") else {}),
             **({"voice": sb["_voice"]} if sb.get("_voice") else {}),
             **({"rules": sb["_rules"]} if sb.get("_rules") else {})}
 
@@ -104,6 +107,7 @@ def lint(variant: dict, sb: dict) -> dict:
                 loudness.offset_of(level)
             except ValueError as e:
                 result["issues"].append(f"{beat['role']}: {e}")
+    result["issues"] += [f"sfx: {p}" for p in sfx.problems(variant)]
     result["warnings"] = _look_warnings(variant, sb, result)
     result["ok"] = not result["issues"]
     return result
@@ -140,6 +144,35 @@ def _plates(params, grid_h: int, frame_h: int) -> list[dict]:
     return out
 
 
+def _pace_warnings(variant: dict, sb: dict, rules: dict, result: dict) -> list[str]:
+    """Rules «The shot changes often, and so does the place» and «A story has a named hero» (CLAUDE.md):
+    a shot held longer than max_shot_sec (a scene may say how many cuts it has inside: `cuts: 1`),
+    fewer than min_places places (`place` of a scene) in a video of 30 s or longer, the hero's name not said."""
+    out: list[str] = []
+    scenes, wps = sb.get("scenes") or [], rules.get("words_per_sec") or 2.0
+    longest = rules.get("max_shot_sec")
+    for beat, sc in zip(variant["beats"], scenes):
+        sec = len((beat.get("voice_text") or beat["text"]).split()) / wps
+        shot = sec / (1 + int(sc.get("cuts") or 0))
+        if longest and shot > longest:
+            out.append(f"{beat['role']}: план держится ~{shot:.1f} с (больше {longest:g} с) — раздели на два плана: "
+                       f"другой ракурс, крупность или место (или `cuts: N`, если смена кадра внутри сцены)")
+    need = rules.get("min_places")
+    if need and result["est_duration_sec"] >= 30:
+        places = [str(sc["place"]).strip().lower() for sc in scenes if sc.get("place")]
+        if len(places) < len(scenes):
+            out.append(f"у {len(scenes) - len(places)} сцен из {len(scenes)} не указано место действия (`place: кабинет начальника`)")
+        elif len(set(places)) < need:
+            out.append(f"мест действия {len(set(places))} ({', '.join(sorted(set(places)))}), нужно хотя бы {need}: "
+                       f"история идёт по миру героя (коридор, дом, улица), а не стоит в одной комнате")
+    name = (sb.get("_lint") or {}).get("hero_name")
+    if name:
+        said = " ".join((b.get("voice_text") or "") + " " + b["text"] for b in variant["beats"]).lower()
+        if str(name).lower()[:max(3, len(str(name)) - 2)] not in said:      # «Артём» → «Артёма», «Артёму»
+            out.append(f"имя главного героя «{name}» ни разу не звучит в тексте серии")
+    return out
+
+
 def _look_warnings(variant: dict, sb: dict, result: dict) -> list[str]:
     """What the sceptic and the reviewer used to catch by eye (docs/roadmap.md, п. 2). Digits on a plate
     of a project that writes plate numbers as words are an ISSUE (appended to result["issues"]); the rest
@@ -166,6 +199,7 @@ def _look_warnings(variant: dict, sb: dict, result: dict) -> list[str]:
             latin = sorted(set(re.findall(r"[A-Za-z][A-Za-z'’-]*", spoken)))
             if latin:
                 warnings.append(f"{role}: латиница в голосе ({', '.join(latin)}) — запиши в voice_text так, как это произносится")
+    warnings += _pace_warnings(variant, sb, rules, result)
     limit = rules.get("draft_max_share", 0.93) * rules["max_duration_sec"]
     if result["est_duration_sec"] > limit and result["est_duration_sec"] <= rules["max_duration_sec"]:
         warnings.append(f"оценка длины {result['est_duration_sec']:.0f} с > {limit:.0f} с (93% потолка {rules['max_duration_sec']} с): "

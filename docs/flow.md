@@ -1,89 +1,100 @@
-# Агентний флоу заводу
+# The factory's agent flow
 
-Статус (0.3.0): **агенти є, локальна частина працює.** Запуск: у чаті проєкту `/video <бриф>`.
-Платна частина схеми (гейт витрат, чистовик) вимкнена: бюджет 0, усе локально.
+Status (0.3.0): **the agents exist, the local part works.** Start: in the project's chat, `/video <brief>`.
+The paid part of the diagram (the spend gate, the final) is off: the budget is 0, everything is local.
 
-| роль | де | модель | що пише |
+| role | where | model | what it writes |
 |---|---|---|---|
-| Оркестратор | `.claude/commands/video.md` (основний чат) | модель чату | `brief.md`, `log.md`, `debate.md`, `review.md`, `feedback.md` |
-| Планувальник | `.claude/agents/planner.md` | sonnet | `plan.md`, відповіді в `debate.md` |
-| Розкадровувальник | `.claude/agents/storyboarder.md` | sonnet | `storyboard.yaml`, `storyboard_sheet.png`, сцени проєкту |
-| Скептик | `.claude/agents/sceptic.md` | sonnet, тільки читає | ≤ 5 заперечень на раунд або `ЗГОДА` |
-| Ревʼюер | `.claude/agents/reviewer.md` | haiku, тільки читає | `ОК` або список правок з цитатами брифу |
-| Дев | `.claude/agents/dev.md` | sonnet | рендер (`factory make`), правки за QA |
-| QA | `.claude/agents/qa.md` | sonnet | `qa.md`: механічні перевірки + кадри по сценах (`factory frames`) |
+| Orchestrator | `.claude/commands/video.md` (the main chat) | the chat's model | `brief.md`, `log.md`, `debate.md`, `review.md`, `feedback.md` |
+| Planner | `.claude/agents/planner.md` | sonnet | `plan.md`, answers in `debate.md` |
+| Storyboarder | `.claude/agents/storyboarder.md` | sonnet | `storyboard.yaml`, `storyboard_sheet.png`, the project's scenes |
+| Sceptic | `.claude/agents/sceptic.md` | sonnet, read-only | ≤ 5 objections a round or `ЗГОДА` |
+| Reviewer | `.claude/agents/reviewer.md` | haiku, read-only | `ОК` or a list of fixes with quotes from the brief |
+| Dev | `.claude/agents/dev.md` | sonnet | the render (`factory make`), fixes after QA |
+| QA | `.claude/agents/qa.md` | sonnet | `qa.md`: mechanical checks + frames per scene (`factory frames`) |
 
-Усі файли одного ролика: `projects/<slug>/episodes/<id>/`.
+All files of one video: `projects/<slug>/episodes/<id>/`.
 
-## Повна схема
+## Full diagram
 
 ```mermaid
 flowchart TD
-    U([Користувач]) -->|бриф ролика| O[Оркестратор]
+    U([User]) -->|video brief| O[Orchestrator]
 
-    subgraph PLAN [Планування — безкоштовно]
-        O --> P[Планувальник<br/>бриф → покроковий план]
-        P --> SB[Розкадровувальник<br/>план → сцени: текст + візуал]
-        SB --> C[Скептик<br/>шукає діри в плані й розкадровці]
-        C -->|є заперечення| P
-        C -->|згода або ліміт раундів| R[Ревʼюер<br/>план ↔ бриф користувача]
-        R -->|не відповідає: правки| P
+    subgraph PLAN [Planning — free]
+        O --> F[Facts<br/>checked, one facts.md per episode]
+        F --> P[Planner<br/>brief → step-by-step plan]
+        P --> C0[Sceptic: plan round<br/>wrong pictures caught before drawing]
+        C0 -->|objections, once| P
+        C0 --> SB[Storyboarder: skeleton<br/>plan → scenes: text + visual]
+        SB --> DR[Storyboarders: one per new scene file<br/>drawn at the same time]
+        DR --> AS[Storyboarder: assemble<br/>params, sounds, sheet]
+        AS --> C[Sceptic<br/>looks for holes in the plan and storyboard]
+        AS --> R[Reviewer<br/>plan ↔ the user's brief, texts only]
+        C -->|objections: fixes by scene file| DR
+        R -->|does not match: fixes| P
     end
 
-    R -->|ок| D0
+    R -->|ok| D0
 
-    subgraph DRAFT [Чернетка — тільки локальні моделі, $0]
-        D0[Дев: локальний режим<br/>локальний TTS, локальний аватар, монтаж] --> Q0[QA<br/>план ↔ відео, артефакти, ривки]
-        Q0 -->|не пройшло: репорт| D0
+    subgraph DRAFT [Draft — local models only, $0]
+        D0[Dev: local mode<br/>local TTS, local avatar, edit] --> Q0[QA<br/>plan ↔ video, artifacts, jerks]
+        Q0 -->|failed: report| D0
     end
 
-    Q0 -->|пройшло| H0{Користувач дивиться<br/>чернетку}
-    H0 -->|правки| O
-    H0 -->|ок, роби начисто| G{Підтвердження витрат<br/>кошторис $}
-    G -->|ні| O
+    Q0 -->|passed| H0{The user watches<br/>the draft}
+    H0 -->|fixes| O
+    H0 -->|ok, make the final| G{Spend confirmation<br/>estimate $}
+    G -->|no| O
 
-    subgraph PAID [Чистовик — платні API]
-        G -->|так| D1[Дев: платний режим<br/>ElevenLabs + HeyGen] --> Q1[QA]
-        Q1 -->|не пройшло: перемонтаж без нових викликів| D1
+    subgraph PAID [Final — paid APIs]
+        G -->|yes| D1[Dev: paid mode<br/>ElevenLabs + HeyGen] --> Q1[QA]
+        Q1 -->|failed: re-edit without new calls| D1
     end
 
-    Q1 -->|пройшло| H1{Користувач дивиться<br/>чистовик}
-    H1 -->|ок| DONE([Готово])
-    H1 -->|правки| ASK{Витрачаємо ще гроші<br/>чи доводимо своїми силами?}
-    ASK -->|своїми силами: перемонтаж,<br/>платні асети перевикористовуються| O
-    ASK -->|платимо| O
+    Q1 -->|passed| H1{The user watches<br/>the final}
+    H1 -->|ok| DONE([Done])
+    H1 -->|fixes| ASK{Spend more money<br/>or finish on our own?}
+    ASK -->|on our own: re-edit,<br/>paid assets are reused| O
+    ASK -->|pay| O
 ```
 
-## Правила, які в схемі не видно
+## Rules the diagram does not show
 
-0. **Розкадровка — головний артефакт планування.** Розкадровувальник перетворює план на
-   `storyboard.yaml` (формат: `docs/storyboard.md`), який рендер приймає без змін. Скептик
-   і ревʼюер дивляться на план **і** на розкадровку разом.
-0.1 **Стиль: нова тема чи погоджена.** Якщо в проєкту ще немає погодженого стилю (тема з
-   `approved: false` або теми ще немає), стиль звіряється з користувачем **під час розкадровки**:
-   розкадровувальник показує ключові кадри (персонаж, фон, екрани) і питає, чи в тому напрямку,
-   до того як план піде скептику. Правки стилю пишуться в тему. Коли користувач погоджує стиль,
-   тема отримує `approved: true` з датою, і для наступних роликів цей крок **пропускається**:
-   далі звичайні перевірки зі схеми (скептик → ревʼюер → QA → користувач на чернетці).
-1. **Ліміти циклів.** Суперечка планувальника і скептика — до 3 раундів; повернення ревʼюера —
-   до 3 разів; QA → Дев — до 3 спроб. Ліміт вичерпано → зупинка й питання користувачу з
-   усією історією, а не нескінченний цикл.
-2. **Гроші тільки після явного «так».** Гейт підтвердження показує кошторис. Після правок до
-   платного ролика питання «платимо чи доводимо своїми силами» ставиться **завжди**, навіть
-   якщо минулого разу відповідь була «платимо».
-3. **«Своїми силами» після оплати не означає «з нуля».** Оплачені озвучка й аватар лишаються в
-   прогоні; перемонтаж, порядок сцен, субтитри, графіка, кліпи товару переробляються безкоштовно.
-   Нові платні виклики потрібні, тільки якщо змінився **текст озвучки** або сцени з аватаром.
-4. **Кожен крок пише артефакт у папку прогону**: `brief.md` → `plan.json` → `debate.md` →
-   `review.json` → `draft/` → `qa_report.json` → `feedback.md` → … Будь-яке рішення можна
-   відтворити й пояснити, а впалий прогін продовжити з місця зупинки.
-5. **QA бачить план, а не тільки відео.** Він звіряє кожну сцену плану з тим, що в кадрі, і
-   окремо механічно перевіряє артефакти (ривки, заморожені кадри, чорні кадри, рассинхрон).
+0. **The storyboard is the main planning artifact.** The storyboarder turns the plan into
+   `storyboard.yaml` (format: `docs/storyboard.md`), which the render takes unchanged. The sceptic
+   and the reviewer look at the plan **and** the storyboard together.
+0.1 **Style: a new theme or an approved one.** If the project has no approved style yet (a theme with
+   `approved: false`, or no theme), the style is checked with the user **during storyboarding**:
+   the storyboarder shows key frames (character, background, screens) and asks whether the direction is right,
+   before the plan goes to the sceptic. Style fixes are written into the theme. When the user approves the style,
+   the theme gets `approved: true` with a date, and for the next videos this step is **skipped**:
+   then the usual checks of the diagram run (sceptic → reviewer → QA → the user on the draft).
+1. **Loop limits.** The planner–sceptic debate: up to 3 rounds; reviewer returns:
+   up to 3; QA → Dev: up to 3 tries. Limit used up → stop and ask the user with
+   the whole history, not an endless loop.
+2. **Money only after an explicit «да».** The confirmation gate shows the estimate. After fixes to a
+   paid video the question «платим или доводим своими силами» is asked **always**, even
+   if last time the answer was «платим».
+3. **«On our own» after payment does not mean «from scratch».** The paid voice-over and avatar stay in the
+   run; the re-edit, scene order, captions, graphics and product clips are redone for free.
+   New paid calls are needed only if the **voice-over text** or the avatar scenes changed.
+4. **Every step writes an artifact into the run folder**: `brief.md` → `plan.json` → `debate.md` →
+   `review.json` → `draft/` → `qa_report.json` → `feedback.md` → … Any decision can be
+   reproduced and explained, and a failed run continues from where it stopped.
+5. **QA sees the plan, not only the video.** It checks every scene of the plan against what is in the frame, and
+   separately checks the artifacts mechanically (jerks, frozen frames, black frames, desync).
 
-## Вирішено
+6. **What is slow is done once or side by side.** New scene files are drawn by several storyboarders at the
+   same time, one per file; a fix round redraws and re-checks only the changed scenes. The free voice keeps
+   every chosen take (`.cache/draft_voice`), so only the first draft of an episode waits for the voice.
+7. **Working files are in English**, the user is answered in their language; voice lines, on-screen texts and
+   the user's own words stay word for word (see `CLAUDE.md`).
 
-- **Дев** — агент, що викликає детермінований код (`factory make`) і правки робить у розкадровці
-  або сценах проєкту; `factory/` чіпає тільки для явного бага.
-- **Агенти** — на Claude, дешевших за модель основного чату (sonnet, ревʼюер — haiku). Скептик
-  тільки читає і відповідає коротко, але знімає заперечення лише під аргумент, а не під тиск.
-- **QA дивиться** аркуш кадрів (по три на сцену з репліками) і механічні перевірки з `results.json`.
+## Decided
+
+- **Dev** is an agent that calls deterministic code (`factory make`) and makes fixes in the storyboard
+  or the project's scenes; it touches `factory/` only for a clear bug.
+- **Agents** run on Claude models cheaper than the main chat's model (sonnet; the reviewer is haiku). The sceptic
+  is read-only and answers briefly, but drops an objection only for an argument, not under pressure.
+- **QA looks at** the frame sheet (three per scene with the lines) and the mechanical checks from `results.json`.

@@ -6,14 +6,16 @@ model: haiku
 ---
 
 You check one episode folder against the user's request. Read `brief.md` (and `feedback.md` if it
-exists — the user's later corrections win over the brief), `plan.md`, `storyboard.yaml`, and the
-project's `project.yaml`.
+exists — the user's later corrections win over the brief), `plan.md`, `facts.md` (the checked facts of the
+episode, if present), `storyboard.yaml`, and the project's `project.yaml`. You do not look at pictures: you
+can run while the sheet is still being drawn or checked. Working files are written in English (they cost fewer tokens and the user does not read them): your verdict lines. Kept in the project's language, word for word: every line the voice says, every on-screen text (plates, signs, titles), names, and the user's own words. The verdict and severity words stay as they are (`ЗГОДА`, `ПРАВКИ`, `ПРОЙШЛО`, `НЕ ПРОЙШЛО`, `блокер`, `важливо`, `дрібниця`).
 
 Go through the brief sentence by sentence. Each explicit wish of the user (topic, message, tone,
 length, language, CTA, a scene they described, something they said NOT to do) must be met by the
 storyboard. Also check: the goal and CTA match `project.yaml` unless the brief changed them; every
-number in `text` or `params` is in `facts` and comes from the brief; the language of `text` is the
-project's `language`.
+number in `text` or `params` is in `facts` and comes from `facts.md` or the brief; the language of `text` is the
+project's `language`; in a story project the main character is named, the part number matches
+`series.md`, and a part that is not the last ends on the cliffhanger with the CTA to the profile.
 
 Output ONLY:
 ```

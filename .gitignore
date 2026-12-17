@@ -13,5 +13,10 @@ projects/*
 !products/*/clips/.gitkeep
 .claude/skills/
 .venv-tts/
+.venv-sfx/
 
 .cache/
+# the code graph (graphify): built on each machine by /setup, with that machine's hooks
+graphify-out/
+.claude/settings.json
+.claude/CLAUDE.md

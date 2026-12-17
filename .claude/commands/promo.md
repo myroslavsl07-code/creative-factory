@@ -70,6 +70,8 @@ Rules for the copy:
 - **Line 1 sells.** It is all the viewer sees before «ещё». Tension or a question from the episode
   («Ты удалил соседа из чата — и его квартира исчезла»), never «Новая серия!», never a hashtag.
 - **Do not spoil** the twist or answer the fork; the fork is what brings comments.
+- **A part of a story** says which part it is («Часть 1») in the cover and, when it is not the last,
+  that the next part is in the profile; the pinned comment of the last part links back to part 1.
 - **The CTA is the project's `cta`**, said the series' way; the pinned comment turns it into a vote.
 - **Facts only.** Every number must be in the storyboard's `facts`; no invented release dates, view
   counts, «основано на реальных событиях», no promises the series does not make.

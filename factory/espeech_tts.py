@@ -182,6 +182,49 @@ def pitched(wav, sr: int, semitones: float):
     return librosa.effects.pitch_shift(wav.astype("float32"), sr=sr, n_steps=float(semitones))
 
 
+TAKE_CACHE = ROOT / ".cache" / "draft_voice"
+TAKE_CACHE_VERSION = 1          # raise it when the way a take is made changes
+
+
+def take_key(text: str, speed: float, seed: int, takes: int, nfe: int, ref: str) -> str:
+    """What decides a free take: the line, its tempo, the seeds tried, the diffusion steps, the voice
+    sample (its path, size and time) and the model file. Same key = the same chosen take."""
+    import hashlib
+    import json
+
+    def stamp(path: Path) -> list:
+        return [str(path), path.stat().st_size, int(path.stat().st_mtime)] if path.exists() else [str(path)]
+    k = {"v": TAKE_CACHE_VERSION, "text": text, "speed": round(float(speed), 4), "seed": seed, "takes": takes,
+         "nfe": nfe, "ref": stamp(Path(ref)), "ref_txt": stamp(Path(ref).with_suffix(".txt")),
+         "model": stamp(MODELS / "espeech" / "espeech_tts_rlv2.pt")}
+    return hashlib.sha256(json.dumps(k, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:24]
+
+
+def take_load(key: str):
+    """(score, wav, sr, stamped) of a take chosen before for this key, or None."""
+    import json
+    import numpy as np
+    d = TAKE_CACHE / key
+    try:
+        meta = json.loads((d / "take.json").read_text(encoding="utf-8"))
+        return meta["score"], np.load(d / "take.npy"), meta["sr"], meta["stamped"]
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def take_save(key: str, sc: float, wav, sr: int, stamped: dict) -> None:
+    """Keep the chosen take: the next render of the same line costs no synthesis and no Whisper."""
+    import json
+    import numpy as np
+    d = TAKE_CACHE / key
+    d.mkdir(parents=True, exist_ok=True)
+    np.save(d / "take.npy", np.asarray(wav, dtype="float32"))
+    chunks = [{"text": c.get("text", ""), "timestamp": list(c["timestamp"])} for c in stamped.get("chunks", [])]
+    (d / "take.json").write_text(json.dumps({"score": float(sc), "sr": int(sr),
+                                             "stamped": {"text": stamped.get("text", ""), "chunks": chunks}},
+                                            ensure_ascii=False), encoding="utf-8")
+
+
 def run_job(job_path: Path) -> None:
     """Factory entry: voice every beat of a video, pick the clearest take, time its words.
     job.json: {ref, speed, gap, takes, nfe (diffusion steps, 32), seed, beats: [{text, speed?, speaker?, says?}], out_wav, out_json,
@@ -190,18 +233,16 @@ def run_job(job_path: Path) -> None:
     import numpy as np
     import soundfile as sf
     try:
-        from loudness import TARGET_DB, leveled, offset_of      # run as a script: factory/ is on sys.path
+        from loudness import TARGET_DB, cleaned, leveled, offset_of      # run as a script: factory/ is on sys.path
     except ImportError:
-        from factory.loudness import TARGET_DB, leveled, offset_of
+        from factory.loudness import TARGET_DB, cleaned, leveled, offset_of
     import time
     job = json.loads(job_path.read_text(encoding="utf-8"))
     spans = []
     clock = {"load": 0.0, "tts": 0.0, "asr": 0.0, "takes": 0}      # where the seconds go
-    t0 = time.monotonic()
-    tts = Synth(Path(job["ref"]), job.get("nfe", 32))
-    asr(np.zeros(8000, dtype="float32"), 16000)      # load Whisper now, so it is counted as loading (the two models
-                                                     # cannot be imported from two threads at once: tried 16.12.2026)
-    clock["load"] = time.monotonic() - t0
+    clock["cached"] = 0
+    tts = None                                       # the models load at the first line that is not in the cache
+    use_cache = job.get("cache", True)
     parts, beats, words, t, sr = [], [None] * len(job["beats"]), [], 0.0, 24000
     units = plan_units(job)
     for u_i, u in enumerate(units):
@@ -209,8 +250,20 @@ def run_job(job_path: Path) -> None:
         speed = job.get("speed", 1.0) * u["speed"] * who.get("speed", 1.0)
         if sum(ch.isalpha() for ch in u["text"]) <= SHORT_LETTERS:   # the model rushes and swallows a very short line
             speed *= SHORT_SPEED
+        ref = who.get("ref") or job["ref"]
+        key = take_key(u["text"], speed, job.get("seed", 7), job.get("takes", 3), job.get("nfe", 32), ref)
+        kept = take_load(key) if use_cache else None
         best = None
-        for k in range(job.get("takes", 3)):
+        if kept:
+            best, sr = (kept[0], kept[1], kept[3]), kept[2]
+            clock["cached"] += 1
+        elif tts is None:
+            t0 = time.monotonic()
+            tts = Synth(Path(job["ref"]), job.get("nfe", 32))
+            asr(np.zeros(8000, dtype="float32"), 16000)  # load Whisper now, so it is counted as loading (the two
+                                                         # models cannot be imported from two threads at once: tried 16.12.2026)
+            clock["load"] = time.monotonic() - t0
+        for k in range(0 if kept else job.get("takes", 3)):
             t1 = time.monotonic()
             wav, sr = tts(u["text"], speed, job.get("seed", 7) + k, who.get("ref"))
             t2 = time.monotonic()
@@ -226,6 +279,8 @@ def run_job(job_path: Path) -> None:
                 best = (sc, wav, stamped)
             if sc >= 0.999:            # a take Whisper hears word for word: no need for more
                 break
+        if not kept and use_cache:
+            take_save(key, best[0], best[1], sr, best[2])
         wav, stamped = best[1].astype("float32"), best[2]
         if u["trim"]:                          # cut the silence the model puts before the first word (keep 0.1 s)
             loud = np.flatnonzero(np.abs(wav) > 0.01)
@@ -239,7 +294,7 @@ def run_job(job_path: Path) -> None:
         # pitch-shifted line that a person hears fine; the length does not change
         wav = pitched(wav, sr, who.get("pitch", 0)).astype("float32")
         # every line at the same level, whoever says it; a whisper is quieter by its own offset
-        wav = leveled(wav, sr, job.get("level_db") or TARGET_DB, offset_of(u["level"]))
+        wav = leveled(cleaned(wav, sr), sr, job.get("level_db") or TARGET_DB, offset_of(u["level"]))
         if u["lead"]:
             parts.append(np.zeros(int(sr * u["lead"]), dtype="float32"))
             t += u["lead"]
@@ -266,7 +321,7 @@ def run_job(job_path: Path) -> None:
     sf.write(job["out_wav"], np.concatenate(parts), sr)
     clock = {k: round(v, 1) if isinstance(v, float) else v for k, v in clock.items()}
     print(f"time: load {clock['load']} s, synthesis {clock['tts']} s, Whisper {clock['asr']} s; "
-          f"{clock['takes']} takes for {len(units)} lines", flush=True)
+          f"{clock['takes']} takes for {len(units)} lines, {clock['cached']} lines from the cache", flush=True)
     Path(job["out_json"]).write_text(json.dumps({"duration": round(t, 3), "beats": beats, "words": words, "spans": spans,
                                                  "clock": clock},
                                                 ensure_ascii=False, indent=1), encoding="utf-8")

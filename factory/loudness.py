@@ -39,6 +39,72 @@ def active_db(x: np.ndarray, sr: int, win: float = 0.05) -> float | None:
     return float(10 * np.log10(power[keep].mean()))
 
 
+def _frames_db(x: np.ndarray, n: int) -> np.ndarray:
+    frames = np.asarray(x[:len(x) // n * n], dtype=np.float64).reshape(-1, n)
+    return 10 * np.log10(np.maximum((frames ** 2).mean(axis=1), 1e-14))
+
+
+def cleaned(x: np.ndarray, sr: int, low_hz: float = 70.0, depth_db: float = 30.0, hold: float = 0.05) -> np.ndarray:
+    """A take with only the voice left in it. Not an effect: the speech itself is not touched.
+    1. The rumble below the voice (under ~70 Hz) is removed.
+    2. The hiss a voice model leaves in its pauses is turned down by 30 dB, with soft edges and 50 ms kept
+       around every word. Each bought voice has its own hiss (measured 16.12.2026: -50...-59 dBFS, one
+       voice mostly below 40 Hz), and between two speakers the track is digital silence: without this the
+       background switches on and off with every line, and it is heard in headphones."""
+    x = np.asarray(x, dtype=np.float32)
+    speech = active_db(x, sr)
+    if speech is None or len(x) < sr // 10:
+        return x
+    spec = np.fft.rfft(x.astype(np.float64))
+    f = np.fft.rfftfreq(len(x), 1 / sr)
+    lo = low_hz * 0.4                                   # a raised-cosine slope from 0 at 28 Hz to 1 at 70 Hz
+    spec *= np.where(f <= lo, 0.0, np.where(f >= low_hz, 1.0, 0.5 - 0.5 * np.cos(np.pi * (f - lo) / (low_hz - lo))))
+    y = np.fft.irfft(spec, len(x))
+    n = max(1, int(sr * 0.01))
+    db = _frames_db(y, n)
+    heard = db[db > -100.0]
+    if not len(heard):
+        return y.astype(np.float32)
+    # a pause is what lies near the take's own floor: never anything within 30 dB of the speech, and
+    # always what is 50 dB under it (a clean take has a floor too low to find by itself)
+    gate = min(max(float(np.percentile(heard, 10)) + 8.0, speech - 50.0), speech - 30.0)
+    is_open = db >= gate
+    k = max(1, int(hold / 0.01))
+    is_open = np.convolve(is_open.astype(np.float64), np.ones(2 * k + 1), mode="same") > 0      # keep word edges
+    floor = 10 ** (-depth_db / 20)
+    gain = np.repeat(np.where(is_open, 1.0, floor), n)
+    gain = np.concatenate([gain, np.full(len(y) - len(gain), gain[-1] if len(gain) else 1.0)])
+    r = max(1, int(sr * 0.02))
+    gain = np.convolve(np.pad(gain, r, mode="edge"), np.ones(2 * r + 1) / (2 * r + 1), mode="valid")   # 20 ms glides
+    return (y * gain).astype(np.float32)
+
+
+def noise_check(x: np.ndarray, sr: int, below: float, edge: float = 0.1) -> dict | None:
+    """QA: is there a background in the pauses? Measured in the middle of every pause of 0.3 s or longer
+    that is not digital silence (0.1 s from each word is left out: a word fades, that is not noise). The
+    pauses must lie at least `below` dB under the speech. None when there is no speech or no such pause."""
+    speech = active_db(x, sr)
+    if speech is None:
+        return None
+    db = _frames_db(x, max(1, int(sr * 0.01)))
+    low, k, mids, start = db < speech - 30.0, int(edge / 0.01), [], None
+    for i, v in enumerate(list(low) + [False]):
+        if v and start is None:
+            start = i
+        elif not v and start is not None:
+            if i - start >= 3 * k:
+                mids.append(db[start + k:i - k])
+            start = None
+    mids = np.concatenate(mids) if mids else np.zeros(0)
+    mids = mids[mids > -135.0]                 # digital silence (the gap put between two lines) is not a pause of a take
+    if len(mids) < 5:
+        return None
+    gap = speech - float(np.median(mids))
+    return {"ok": bool(gap >= below), "noise_db": round(float(np.median(mids)), 1),
+            "detail": f"the pauses are {gap:.0f} dB under the voice (at least {below:g}): "
+                      + ("clean" if gap >= below else "a background is heard in headphones")}
+
+
 def leveled(x: np.ndarray, sr: int, target_db: float = TARGET_DB, offset_db: float = 0.0, peak: float = 0.97) -> np.ndarray:
     """`x` at the target level (+ the line's own offset). The gain stops where the peaks would clip."""
     now = active_db(x, sr)

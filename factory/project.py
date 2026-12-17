@@ -119,6 +119,8 @@ name: {name_q}
 slug: {slug}
 created: "{created}"
 format: пиксель-арт 9:16, ведущий у доски + анимированные сцены
+genre: ""            # жанр историй: хоррор | комедия | истории с работы | семейная драма | любой свой
+tone: ""             # как рассказывать: жутко и тихо | весело и быстро | сухо, с иронией ...
 goal: подписаться, чтобы смотреть следующие серии
 audience: 16–30 лет, зрители TikTok
 platforms: [tiktok]
@@ -131,6 +133,8 @@ series:
   fact_sources: [Wikipedia]
   fact_check: true
   next_hook: true    # финал серии — вопрос-хук на следующую
+  story_parts_min: 2 # одна история — минимум столько серий: обрыв на самом напряжённом месте, продолжение в профиле
+  names: invent      # invent — если в источнике нет имён, герои получают обычные имена; keep — только имена из источника
   episodes: []
 rules:
   max_duration_sec: 110
@@ -146,6 +150,7 @@ look:
 hero:
   kind: pixel_character   # pixel_character | none
   description: ""
+  name: ""           # имя главного героя (звучит в каждой серии); пусто — планер даёт имя каждой истории
   side: left         # ведущий всегда с этой стороны доски/экрана
 style_refs: []       # файлы в assets/
 voice:
@@ -166,9 +171,9 @@ voice:
 budget_usd: 0        # потолок трат на один финал; 0 — платного нет
 automation:
   ask_user: [draft]  # где ждать пользователя: plot | sheet | draft | final; [] — нигде
-  debate_rounds: 3
-  review_returns: 3
-  qa_tries: 3
+  debate_rounds: 2   # раунды скептика (каждый раунд — это раскадровщик и скептик заново; третий почти ничего не находил)
+  review_returns: 1
+  qa_tries: 2
   on_limit: decide   # ask | decide — когда раунды кончились без согласия
   paid_final: false  # true — финал ElevenLabs сам после принятого черновика
   max_paid_chars: 2000

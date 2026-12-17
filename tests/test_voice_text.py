@@ -63,3 +63,30 @@ def test_numeral_gender_folds():
     assert norm_words("двадцать две") == norm_words("22")
     assert norm_words("одна одно обе") == ["один", "один", "оба"]
     assert word_score("двадцать две тысячи", "22000") == 1.0
+
+
+def test_draft_take_cache_keeps_the_chosen_take(tmp_path, monkeypatch):
+    """A line voiced once with the free voice is not voiced again: same line and settings = same key."""
+    import numpy as np
+    from factory import espeech_tts as tts
+    monkeypatch.setattr(tts, "TAKE_CACHE", tmp_path)
+    ref = tmp_path / "ref.wav"
+    ref.write_bytes(b"sample")
+    key = tts.take_key("Бомбой можно копать.", 1.0, 7, 3, 32, str(ref))
+    assert key == tts.take_key("Бомбой можно копать.", 1.0, 7, 3, 32, str(ref))
+    assert key != tts.take_key("Бомбой можно копать!", 1.0, 7, 3, 32, str(ref))      # another line
+    assert key != tts.take_key("Бомбой можно копать.", 0.9, 7, 3, 32, str(ref))      # another tempo
+    assert key != tts.take_key("Бомбой можно копать.", 1.0, 7, 3, 64, str(ref))      # other diffusion steps
+    assert tts.take_load(key) is None
+    wav = np.linspace(-0.5, 0.5, 2400, dtype="float32")
+    stamped = {"text": " Бомбой можно копать.", "chunks": [{"text": " Бомбой", "timestamp": (0.0, 0.4)},
+                                                          {"text": " можно", "timestamp": (0.4, 0.7)},
+                                                          {"text": " копать.", "timestamp": (0.7, None)}]}
+    tts.take_save(key, 0.97, wav, 24000, stamped)
+    sc, got, sr, st = tts.take_load(key)
+    assert (sc, sr) == (0.97, 24000) and np.array_equal(got, wav)
+    assert [c["timestamp"] for c in st["chunks"]] == [[0.0, 0.4], [0.4, 0.7], [0.7, None]]
+    words = tts.word_times(st, "Бомбой можно копать.", 0.0, 0.1)       # the kept stamps still time the words
+    assert [w["text"] for w in words] == ["Бомбой", "можно", "копать."]
+    ref.write_bytes(b"another sample, longer")                          # a new voice sample: the old take is not used
+    assert tts.take_key("Бомбой можно копать.", 1.0, 7, 3, 32, str(ref)) != key
