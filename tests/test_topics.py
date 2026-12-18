@@ -87,3 +87,34 @@ def test_stackexchange_questions_become_topics_with_author_link_and_licence(tmp_
     md = (pdir / "topics.md").read_text(encoding="utf-8")
     assert "https://workplace.stackexchange.com/questions/83144/x" in md and "CC BY-SA" in md and "автор Hans Moleman" in md
     assert "topics: 1" in capsys.readouterr().out
+
+
+def test_a_horror_project_gets_horror_subreddits_and_the_permission_mark():
+    cfg = topics.settings({"genre": "хоррор"}, source="reddit")
+    assert "LetsNotMeet" in cfg["subreddits"] and cfg["period"] == "year"
+    assert topics.settings({"genre": "хоррор"}, source="reddit", period="week")["period"] == "week"      # the command line wins
+    assert topics.settings({"genre": "хоррор", "series": {"topics": {"subreddits": ["x"]}}}, source="reddit")["subreddits"] == ["x"]
+    assert topics.settings({"genre": "хоррор"})["source"] == "stackexchange"                            # only for Reddit
+    t = {"id": "a", "subreddit": "nosleep", "title": "T", "score": 900, "comments": 9, "words": 400, "date": "2026-12-01",
+         "author": "u", "url": "https://www.reddit.com/r/nosleep/a", "text": "x"}
+    assert "разрешение автора" in topics.to_markdown([t], topics.settings({"genre": "хоррор"}, source="reddit"))
+    assert "разрешение автора" not in topics.to_markdown([{**t, "subreddit": "LetsNotMeet"}], topics.settings({}, source="reddit"))
+
+
+def test_a_story_for_three_parts_needs_a_long_source():
+    cfg = topics.settings({"genre": "хоррор", "series": {"story_parts_min": 3, "episode_sec": [70, 90]}}, source="reddit")
+    assert cfg["min_words"] == 900 and cfg["max_words"] == topics.MULTI_MAX_WORDS
+    assert topics.settings({"series": {"story_parts_min": 3}}, source="reddit", min_words=300)["min_words"] == 300
+
+
+def test_seen_stories_are_logged_and_judged_ones_never_come_back(tmp_path):
+    t = {"id": "abc", "subreddit": "LetsNotMeet", "title": "The man at the bus stop", "url": "u", "author": "a", "score": 900, "words": 1200}
+    topics.log_seen(tmp_path, [t])
+    assert topics.story_log(tmp_path)["abc"]["status"] == "seen" and "abc" not in topics.used_ids(tmp_path)
+    topics.mark(tmp_path, "abc", "rejected", "one scare, holds one part")
+    assert "abc" in topics.used_ids(tmp_path) and topics.story_log(tmp_path)["abc"]["note"].startswith("one scare")
+    topics.log_seen(tmp_path, [t])                                   # seen again: the verdict stays
+    assert topics.story_log(tmp_path)["abc"]["status"] == "rejected"
+    topics.log_seen(tmp_path, [{**t, "id": "xyz"}])
+    topics.mark(tmp_path, "xyz", "picked")
+    assert "xyz" in (tmp_path / "topics_used.txt").read_text(encoding="utf-8")

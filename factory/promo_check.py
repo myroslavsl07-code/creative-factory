@@ -5,7 +5,7 @@ cut off under «ещё», a 6th hashtag, a number that is not in the storyboard'
 series hashtag never reaches the user. promo.md format:
 
     ## tiktok | shorts | reels        one section per platform
-    ### caption / title / description / hashtags / cover / pinned_comment
+    ### caption / title / description / hashtags / cover / pinned_comment / credit (author + link of a source)
     <text>
 """
 from __future__ import annotations
@@ -28,6 +28,7 @@ LIMITS = {
               "caption": 2200, "first_line": 125, "tags": (3, 5)},
 }
 COVER_MAX_CHARS, COVER_MAX_WORDS, PIN_MAX = 32, 6, 150
+CREDIT_MAX = 300
 TAG_RX = re.compile(r"^#[0-9A-Za-zА-Яа-яЁёІіЇїЄєҐґ_]+$")
 
 
@@ -103,7 +104,11 @@ def check(promo_path: str | Path, storyboard_path: str | Path) -> dict:
         pin = fields.get("pinned_comment", "")
         if pin and len(pin) > PIN_MAX:
             issues.append(f"{plat}: закреплённый комментарий {len(pin)} симв. > {PIN_MAX}")
-        text = "\n".join(v for k, v in fields.items() if k != "hashtags")
+        # `credit`: the source's author, title and link (a CC BY / BY-SA post): kept as written, in any language,
+        # with the numbers of its link; only its length counts
+        if len(fields.get("credit", "")) > CREDIT_MAX:
+            issues.append(f"{plat}: credit {len(fields['credit'])} симв. > {CREDIT_MAX}")
+        text = "\n".join(v for k, v in fields.items() if k not in ("hashtags", "credit"))
         for num in re.findall(r"\d+(?:[.,]\d+)?", text):
             if num not in known:
                 issues.append(f"{plat}: число {num} нет в facts раскадровки — выдумка")

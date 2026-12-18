@@ -18,6 +18,11 @@ the voice and on-screen texts stay in the project's language.
 It prints the run folder and mechanical QA (resolution, fps, hook by 3 s, pace, smooth motion,
 voice heard back by Whisper...). Append to the episode's `log.md`: date, run folder, QA result.
 
+Events sit on their words by code: a scene's event is written as `{word: "..."}` (`flashT`, plates `t`, sounds
+`at`; «Event times by the spoken word» in `docs/storyboard.md`) and each render resolves it from its own voice
+(`results.json` → `events`). Never tune such a time to a voice by hand; an event that is late or early gets
+another word or a `shift`, and an old plain number that belongs to a word is rewritten as a word.
+
 After a QA report (`qa.md` in the episode folder) or user feedback (`feedback.md`): fix exactly
 what is listed, nothing else, then render again.
 - Wrong picture / timing inside a scene → the scene's `params` or `sheet_t` in `storyboard.yaml`,
@@ -26,7 +31,7 @@ what is listed, nothing else, then render again.
   hand, the thumb on a phone), follow the «one whole body» rule in `library/look.md` (read it before touching a scene; the scene
   reference is `projects/<slug>/scenes/PARAMS.md`: start from it, keep it in step) and check the pose
   at full size with `still`: one head, two arms, two legs, all attached, no distortion.
-  Also «Faces read, arms stay simple», «Light is a smooth gradient», «Objects obey continuity»,
+  Also «Faces read, arms stay simple», «Light is never a dither grid» (pixel scenes: pixel-locked stepped light; start from the settings and code in `library/pixel_light.md`), «Objects obey continuity»,
   «Motion serves the story», «Bodies have weight and touch what they use» (a seated person sits on the seat, hands reach their thing) in `library/look.md` and «A rework keeps earlier fixes» in `CLAUDE.md`.
   After a fix check only the scenes you changed: `frames RUN --scenes 3,7`.
 - Wrong words → `text` in the storyboard; tell the orchestrator, because a text change means the

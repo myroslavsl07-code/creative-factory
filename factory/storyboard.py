@@ -3,6 +3,7 @@
 A storyboard is a short video written scene by scene: what is said, what is on screen.
 Whoever writes it — a person, an LLM, the planner/storyboarder agents, or the product template
 flow — the renderer, QA and report are the same. Format: storyboards/README.md.
+Event times may be tied to a spoken word (`{word: ...}`): factory/word_timing.py resolves them.
 """
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ import json
 import re
 from pathlib import Path
 
-from . import costs, loudness, project, report, script, sfx
+from . import costs, loudness, project, report, script, sfx, word_timing
 from .common import library, load_config, load_yaml, write_json
 from .scenes import templates
 
@@ -108,7 +109,23 @@ def lint(variant: dict, sb: dict) -> dict:
             except ValueError as e:
                 result["issues"].append(f"{beat['role']}: {e}")
     result["issues"] += [f"sfx: {p}" for p in sfx.problems(variant)]
+    # Events tied to a spoken word ({word: ...}, factory/word_timing.py): the word must be in the scene's line.
+    wps = {**library("rules"), **(variant.get("rules") or {})}.get("words_per_sec") or 2.0
+    timed = []
+    for beat, sc in zip(variant["beats"], sb.get("scenes") or []):
+        scene = {**beat, **({"sheet_t": sc["sheet_t"]} if "sheet_t" in sc else {})}
+        errors: list[str] = []
+        word_timing.resolve_estimated(scene, wps, errors=errors)
+        result["issues"] += [f"{beat['role']}: {e}" for e in errors]
+        timed.append(scene)
     result["warnings"] = _look_warnings(variant, sb, result)
+    # a hint, one line for the whole storyboard: a time tuned by hand does not follow the voice
+    by_hand = [(beat["role"], word_timing.hand_tuned(scene, word_timing.estimate_words(scene, wps)[1] + 1.0))
+               for beat, scene in zip(variant["beats"], timed)]
+    by_hand = [f"{role}: {', '.join(found)}" for role, found in by_hand if found]
+    if by_hand:
+        result["warnings"].append(f"event times set by hand in {len(by_hand)} scene(s) ({'; '.join(by_hand)}) — tie them to the "
+                                  f"spoken word, e.g. flashT: {{word: \"...\"}} (docs/storyboard.md), so they follow the voice of every render")
     result["ok"] = not result["issues"]
     return result
 

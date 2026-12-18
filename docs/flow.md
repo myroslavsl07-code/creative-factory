@@ -22,13 +22,16 @@ flowchart TD
     U([User]) -->|video brief| O[Orchestrator]
 
     subgraph PLAN [Planning — free]
-        O --> F[Facts<br/>checked, one facts.md per episode]
+        O --> F[Facts<br/>one agent on the cheap model, one facts.md per episode]
         F --> P[Planner<br/>brief → step-by-step plan]
         P --> C0[Sceptic: plan round<br/>wrong pictures caught before drawing]
         C0 -->|objections, once| P
-        C0 --> SB[Storyboarder: skeleton<br/>plan → scenes: text + visual]
-        SB --> DR[Storyboarders: one per new scene file<br/>drawn at the same time]
-        DR --> AS[Storyboarder: assemble<br/>params, sounds, sheet]
+        C0 --> SB[Storyboarder: skeleton<br/>existing scenes first; events bound to words]
+        SB --> VW[Script: free voice into the cache<br/>runs while the scenes are drawn]
+        SB --> DR[Storyboarders: one per layer file<br/>background, objects, character at the same time]
+        DR --> LC[Sceptic: layer check<br/>each layer right after it is drawn]
+        LC -->|defects, once| DR
+        LC --> AS[Script: assemble<br/>patches, sounds, lint, picture checks by code, sheet]
         AS --> C[Sceptic<br/>looks for holes in the plan and storyboard]
         AS --> R[Reviewer<br/>plan ↔ the user's brief, texts only]
         C -->|objections: fixes by scene file| DR
@@ -85,9 +88,13 @@ flowchart TD
 5. **QA sees the plan, not only the video.** It checks every scene of the plan against what is in the frame, and
    separately checks the artifacts mechanically (jerks, frozen frames, black frames, desync).
 
-6. **What is slow is done once or side by side.** New scene files are drawn by several storyboarders at the
-   same time, one per file; a fix round redraws and re-checks only the changed scenes. The free voice keeps
-   every chosen take (`.cache/draft_voice`), so only the first draft of an episode waits for the voice.
+6. **What is slow is done once, side by side, or by code.** Existing scenes are used first. A new scene is a
+   shell with layer files: background, objects and character are drawn at the same time by different
+   storyboarders, and each layer is checked right after it is drawn. Assembling the storyboard, the picture
+   checks a ruler can do (plates, text, empty or frozen frames, a cropped hero) and the timing of events to the
+   spoken words are code, not agents. The free voice is voiced into `.cache/draft_voice` while the scenes are
+   drawn, so the draft render takes about a minute. Every review pass stays: plan round, layer checks, the
+   sceptic and the reviewer on the sheet, QA of the draft, QA of the final.
 7. **Working files are in English**, the user is answered in their language; voice lines, on-screen texts and
    the user's own words stay word for word (see `CLAUDE.md`).
 

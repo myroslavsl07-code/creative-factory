@@ -11,7 +11,11 @@ it can be drawn by rendering a sheet of key frames.
 Read first: `plan.md` (and `debate.md`, `review.md`, `feedback.md` if present — they say what to
 change), `docs/storyboard.md` (the format), the project's `project.yaml`, `library/look.md` (how things must look) and the
 scene reference `projects/<slug>/scenes/PARAMS.md`: which scenes exist, their params, checked poses, weak
-spots. START from it and do not read the scenes' HTML or the rig: open one scene's code only when the
+spots. **A scene already shown is reused:** beats in one place use the same template, mode and camera params; what the new beat needs is added to that scene as an object or an action, never as another view or mode of the same place. **Existing scenes first:** a beat is drawn with a scene, mode or board the project already has whenever
+one shows it truthfully (another framing, zoom, plate or time of day of an existing scene is not a new scene);
+something new is drawn only when no existing scene can show the thing as it really looked. In your report say
+for each new layer why nothing existing fits. START from the reference (it is a short index; the full header of one template is its `## <template>` section of
+`scenes/PARAMS_full.md` — read only the sections you need) and do not read the scenes' HTML or the rig: open one scene's code only when the
 reference does not answer (no `PARAMS.md` → the comment block at the top of each template, and write the
 reference yourself as you go). A previous episode's storyboard is the fastest example of working params.
 
@@ -20,6 +24,9 @@ Then:
    numbers from the plan's `Facts`), `scenes`. One beat of the plan = one scene, unless a beat is
    too long to stay on one picture (> ~5 s): split it. `text` is exactly what the voice says.
    Use `sheet_t: <seconds>` on a scene whose key moment is not near its end.
+   An event that happens on a word is bound to that word, never to a hand-tuned second:
+   `flashT: {word: "взорвал"}`, `plates: [{..., t: {word: "Вену", shift: -0.2}}]`, `sfx: [{..., at: {word: "взорвал"}}]`
+   («Events on words» in `docs/storyboard.md`). The render puts it on the word of the real voice.
    Every scene names its `place` (the plan's place, the same word for the same place). After the first
    3–5 s no shot holds longer than ~4.5 s: give a long line two scenes with another framing or angle,
    or `cuts: N` when the scene itself switches the shot inside. Two scenes in a row are never the same
@@ -43,14 +50,14 @@ Then:
    or out, no shake or glitch jerks, calm opening), «Motion serves the story» (no running for its
    own sake, human scale, presenter beside the board), and «A rework keeps earlier fixes» in `CLAUDE.md` (when you
    rework a scene, keep every fix from earlier `qa.md` / `feedback.md`).
-   Sounds: a scene whose picture makes a sound (steps, a door, a blow, a rockfall, fire, wind, a roar) gets `sfx`
+   Sounds: a scene whose picture makes a sound (steps, a door, a blow, a rockfall, fire, an engine, a roar; never wind, air or another noise bed: under a voice it is static) gets `sfx`
    (format: «Scene sounds» in `docs/storyboard.md`; rule «Scene sounds stay under the voice» in `CLAUDE.md`): the
    sound described in English, `at` on the moment it happens in the picture, a quiet looping bed per place at most.
    Make each new sound with `sfx <project> "..."`: it prints `heard:` with a verdict (`ok`, `weak`,
    `NOT THIS SOUND`) and what the file sounds most like. Keep only `ok`; for the rest use other words, a simpler
    sound the catalogue has, or Openverse (`--source openverse --search`, then `--pick`, which is heard the same way). No sound that nothing in the frame makes.
    Faces and heads: rule «A face has real geometry» in `library/look.md` holds for people, animals and creatures: a profile has one eye and the nose at the front edge, a creature's head is drawn from the anatomy of a real animal (snout, nostrils at its tip, eyes in sockets, a hinged jaw), never a flat mask; look at every new head from the side and from the front at full size with `still`. Roads, paths and fences lead somewhere and never stop in the middle of the ground; a reflection is dim, tinted and bent, or it is left out (rule «A reflection is a reflection, the world has no loose ends»).
-   Characters: follow the «one whole body» rule in `library/look.md`, and «Bodies have weight and touch what they use»: a seated person sits ON the seat (hips and thighs on it, feet on the floor, never a «wall sit» in front of the sofa), a hand reaches the thing it uses; look at every seated pose at full size with `still`. Also «Faces read, arms stay simple» (no crossed or knotted arms, no covered or boxed eyes) and «Light is a smooth gradient, never a dither grid». For every pose you add or change
+   Characters: follow the «one whole body» rule in `library/look.md`, and «Bodies have weight and touch what they use»: a seated person sits ON the seat (hips and thighs on it, feet on the floor, never a «wall sit» in front of the sofa), a hand reaches the thing it uses; look at every seated pose at full size with `still`. Also «Faces read, arms stay simple» (no crossed or knotted arms, no covered or boxed eyes) and «Light is never a dither grid» (in a pixel scene: pixel-locked stepped light, rim light, AO shadows, light pools from openings, strength by context; start from `library/pixel_light.md` and its reference code). For every pose you add or change
    (lying, sitting, pointing, a close-up hand), render a `still` at full size and count: one head,
    two arms, two legs, every part attached at its joint, nothing stretched, sheared or poking
    through. Never make a pose by rotating another pose and adding a limb: draw it as its own pose of
@@ -60,25 +67,37 @@ Then:
 
 The orchestrator says which one; with no word about it, do the whole job above alone.
 
-- **Skeleton** (an episode with several new visuals; nothing is drawn yet). Write the whole `storyboard.yaml`:
-  every scene with its text, place, framing and timing, real params for the scenes that already exist, and for a
-  visual that does not exist yet the template name, mode and params you WANT (they will be drawn to your spec). Run
-  `lint` until ok. Do not draw and do not run `sheet`. Then write `scenes_todo.md` in the episode folder, one section
-  per template FILE to create or extend (one file = one section, so two drawers never edit the same file):
-  the file name; every mode and param it must take; per scene that uses it — the scene number, what is seen, what
-  moves and when; the plan's `New visuals` line for it (how it really looked), word for word; which existing
-  scene of the project to take the look, the ground, the sky and the light from. Return the list of sections.
-- **Draw one file** (you are given one section of `scenes_todo.md`, or a list of sceptic / QA defects of one
-  template file). Draw or fix ONLY that template file in `projects/<slug>/scenes/`. Do not touch `storyboard.yaml`,
-  `PARAMS.md` or any other template: other drawers work beside you at the same time. Check every mode with `still`
-  at full size and look at it. Document the modes and params in the comment block at the top of the file. If a
-  param has to differ from the spec, say so in your report: the assembler puts it into the storyboard. Return:
-  the file, its modes and params, what differs from the spec, what you could not draw.
-- **Assemble** (after the drawers). Put the drawers' real params into `storyboard.yaml`, add their modes to
-  `PARAMS.md`, add the sounds, run `lint`, then the `sheet`: after a first drawing look at every page; after a fix
-  round run `sheet --scenes` for the changed scenes, look only at those, and then render the full sheet once
-  without looking at it. Fix small things yourself (a plate position, a timing); a template that is wrong goes
-  back in your report with the scene numbers, you do not redraw it here.
+- **Skeleton** (nothing is drawn yet). Write the whole `storyboard.yaml`: every scene with its text, place,
+  framing, its sounds (`sfx`, described in English) and its events bound to words; real params for the scenes
+  that already exist, and for a visual that does not exist yet the template name, mode and params you WANT (they
+  will be drawn to your spec). Do not draw and do not run `sheet`.
+  A NEW scene is a thin shell plus layer files, so its parts are drawn at the same time by different drawers.
+  You write the shell `scenes/<name>.html` yourself: the includes (`<!--INCLUDE:<name>_bg.js-->`,
+  `<!--INCLUDE:<name>_obj.js-->`, `_hero.js` when a person is in it), the params, the camera (`zoom/px/py/sx/sy`),
+  the draw order, `window.renderAt(t)`, the debug param `only: "bg" | "obj" | "hero"` (draws just those layers
+  over mid-grey), `window.sceneBoxes(t)` (the boxes `check` measures: hero, feet, floor, texts), and at its top
+  the CONTRACT every layer obeys: frame size, horizon and floor line, where the light comes from and its colour,
+  the palette roles, the anchor points (where the hero stands, where each object sits, per mode), what moves and
+  when. Give each layer file a stub that draws nothing, so `lint` passes; run `lint` until ok.
+  Then write `scenes_todo.md`, one section per LAYER FILE to create or extend (one file = one section, so two
+  drawers never edit the same file): the file, its kind (`background` | `objects` | `character`), every mode and
+  param it must take, per scene that uses it — the scene number, what is seen, what moves and on which word; the
+  plan's `New visuals` line for it (how it really looked), word for word; which existing scene to take the look,
+  the ground, the sky and the light from. An existing scene that is already split into layer files (its shell
+  lists them) gets a section only for the layer that changes: a new board is `office_boards.js`, a new pose is
+  `_hero.js`. Nothing new to draw → no `scenes_todo.md`. Return the list of sections.
+- **Draw one layer** (you are given one section of `scenes_todo.md`, or a list of sceptic / QA / `check` defects
+  of one file). Read the shell's contract and ONLY your layer file; draw or fix only that file in
+  `projects/<slug>/scenes/`. Do not touch `storyboard.yaml`, `PARAMS.md`, the shell or another layer: other
+  drawers work beside you at the same time. Check every mode with `still` at full size, alone (`only`) and in
+  the whole scene, and look at it. Document the modes and params in the comment block at the top of your file.
+  If a param has to differ from the spec, or a scene needs a `sheet_t`, write it into
+  `EP/patches/<your file's name>.yaml` (`{template, scenes: {<n>: {params: {...}, sheet_t: ...}}, notes}`;
+  `factory assemble` merges it) — never into the storyboard. Copy the final stills you looked at (the layer
+  alone and the whole scene, one pair per scene that uses the layer) to `EP/layers/<file>_s<scene>[_only].png`:
+  the checker of your layer cannot render, it reads these. Return: the file, its modes and params, the still
+  paths, what differs from the spec, what you could not draw.
+- There is no «Assemble» call any more: `factory assemble EP` is a script the orchestrator runs.
 
 Working files are written in English (they cost fewer tokens and the user does not read them): `scenes_todo.md`, `PARAMS.md`, the comments in the storyboard and in the scene code. Kept in the project's language, word for word: every line the voice says, every on-screen text (plates, signs, titles), names, and the user's own words. The verdict and severity words stay as they are (`ЗГОДА`, `ПРАВКИ`, `ПРОЙШЛО`, `НЕ ПРОЙШЛО`, `блокер`, `важливо`, `дрібниця`).
 

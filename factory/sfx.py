@@ -269,6 +269,8 @@ def credits(project_dir: Path) -> list[str]:
 
 def cues(variant: dict, timeline: dict) -> list[dict]:
     """Every `sfx` of every scene with its time in the video: [{sound, source, t, dur, level, loop, scene}]."""
+    from . import word_timing
+    variant, _ = word_timing.resolve_variant(variant, timeline)      # `at: {word: ...}` -> seconds of this voice
     out = []
     for i, (beat, t) in enumerate(zip(variant.get("beats") or [], timeline.get("beats") or [])):
         for cue in beat.get("sfx") or []:
@@ -357,7 +359,8 @@ def mix_for(variant: dict, timeline: dict, vdir: Path, total_sec: float, rules: 
     """Write `vdir/mix.wav` (voice + sounds) when the storyboard has `sfx`. Returns what was mixed, or None."""
     found = cues(variant, timeline)
     project_dir = variant.get("project_dir")
-    if not found or not project_dir:
+    music = music_of(Path(project_dir)) if project_dir else None
+    if not (found or music) or not project_dir:
         return None
     voice = splice.decode(vdir / timeline["audio"])
     voice_db = loudness.active_db(voice, splice.SR)
@@ -367,14 +370,49 @@ def mix_for(variant: dict, timeline: dict, vdir: Path, total_sec: float, rules: 
     files = [resolve(Path(project_dir), cue) for cue in found]
     placed = [(cue, splice.decode(f)) for cue, f in zip(found, files)]
     sounds = bed(placed, voice_db, total, float(rules.get("sfx_under_voice_db", DEFAULT_UNDER_DB)))
-    splice.write_wav(vdir / "mix.wav", mixed(voice, sounds))
     splice.write_wav(vdir / "sfx.wav", sounds)
+    if music:                       # the project's music under the whole video, its own level, faded in and out
+        sounds = sounds + music_bed(music, voice_db, total)
+    splice.write_wav(vdir / "mix.wav", mixed(voice, sounds))
     info = {"audio": "mix.wav", "bed": "sfx.wav", "voice_db": round(voice_db, 1),
+            **({"music": {"file": str(music["file"]), "under_voice_db": music["under"]}} if music else {}),
             "cues": [dict({k: c[k] for k in ("scene", "sound", "source", "t", "loop")}, file=str(f),
                           played=round(min(c["dur"] or len(x) / splice.SR, total_sec - c["t"]), 2))
                      for (c, x), f in zip(placed, files)]}
     (vdir / "sfx.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     return info
+
+
+MUSIC_UNDER_DB, MUSIC_MIN_UNDER_DB, MUSIC_FADE = 18.0, 12.0, 2.5
+
+
+def music_of(project_dir: Path) -> dict | None:
+    """`music` of project.yaml: {file, under_voice_db}. A project without it has no music (rule: none unless asked)."""
+    from . import project
+    m = (project.load(project_dir).get("music") or {}) if (project_dir / "project.yaml").exists() else {}
+    if not m.get("file"):
+        return None
+    f = Path(m["file"]) if Path(m["file"]).is_absolute() else project_dir / m["file"]
+    if not f.exists():
+        raise RuntimeError(f"music: {f} not found (project.yaml music.file)")
+    return {"file": f, "under": max(float(m.get("under_voice_db", MUSIC_UNDER_DB)), MUSIC_MIN_UNDER_DB)}
+
+
+def music_bed(music: dict, voice_db: float, total: int) -> np.ndarray:
+    """The music looped to `total` samples, `under` dB under the voice, faded in and out."""
+    x = splice.decode(music["file"])
+    if not len(x):
+        return np.zeros(total, np.float32)
+    x = np.tile(x, total // len(x) + 1)[:total].astype(np.float32)
+    db = loudness.active_db(x, splice.SR)
+    if db is None:
+        return np.zeros(total, np.float32)
+    x *= np.float32(10 ** ((voice_db - music["under"] - db) / 20))
+    m = min(int(MUSIC_FADE * splice.SR), total // 2)
+    if m:
+        x[:m] *= np.linspace(0.0, 1.0, m, dtype=np.float32)
+        x[-m:] *= np.linspace(1.0, 0.0, m, dtype=np.float32)
+    return x
 
 
 def check(vdir: Path, info: dict, rules: dict) -> dict:
@@ -388,6 +426,8 @@ def check(vdir: Path, info: dict, rules: dict) -> dict:
         if db is not None and (worst is None or db > worst):
             worst, at = db, a / splice.SR
     if worst is None:
+        if info.get("music") and not info.get("cues"):
+            return {"ok": True, "detail": f"music only, {info['music']['under_voice_db']:g} dB under the voice"}
         return {"ok": False, "detail": "the storyboard has sfx, but the sound track is silent"}
     under = info["voice_db"] - worst
     return {"ok": under >= need,

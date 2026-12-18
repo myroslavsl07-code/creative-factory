@@ -57,6 +57,16 @@ def _voice_spans(beats: list[dict]) -> tuple[str, list[tuple[int, int]]]:
     return _beat_spans([{"text": spoken_of(b)} for b in beats])
 
 
+def spoken_words(beats: list[dict], vtext: str, vspans, starts: list[float], ends: list[float]) -> dict:
+    """Real word times of the lines whose `voice_text` differs from the caption text, {"<beat index>": [{text,
+    start, end}]}: the timeline's `words` are caption words (re-timed by length), and an event tied to a spoken
+    word (factory/word_timing.py) needs the word as it was said. Call it before `retime_to_captions`."""
+    import re
+    return {str(k): [{"text": m.group(), "start": round(starts[s + m.start()], 3), "end": round(ends[s + m.end() - 1], 3)}
+                     for m in re.finditer(r"\S+", vtext[s:e])]
+            for k, ((s, e), b) in enumerate(zip(vspans, beats)) if spoken_of(b) != b["text"].strip()}
+
+
 def retime_to_captions(beats: list[dict], vtext: str, vspans, starts: list[float], ends: list[float]):
     """Per-character times of the SPOKEN text -> per-character times of the CAPTION text.
     A beat whose voice_text is absent or equal to text is copied as is. Otherwise the time span of
@@ -122,10 +132,11 @@ def estimated_timings(text: str, wps: float) -> tuple[list[float], list[float], 
 def preview(beats: list[dict], out_dir: Path, wps: float) -> dict:
     text, spans = _voice_spans(beats)
     starts, ends, duration = estimated_timings(text, wps)
+    said = spoken_words(beats, text, spans, starts, ends)
     text, spans, starts, ends = retime_to_captions(beats, text, spans, starts, ends)
     audio = Path(out_dir) / "voice.wav"
     run_ffmpeg(["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{duration:.3f}", str(audio)])
-    return {"audio": audio.name, "mode": "preview", "chars": len(text),
+    return {"audio": audio.name, "mode": "preview", "chars": len(text), **({"spoken": said} if said else {}),
             **_timeline(text, spans, starts, ends, duration)}
 
 
@@ -247,6 +258,8 @@ def tighten_gaps(tl: dict, out_dir: Path, max_gap: float) -> dict:
     out["beats"][-1]["end"] = out["duration"]
     if tl.get("voice_spans"):
         out["voice_spans"] = [{**s, "start": mv(s["start"]), "end": mv(s["end"])} for s in tl["voice_spans"]]
+    if tl.get("spoken"):
+        out["spoken"] = {k: [{**w, "start": mv(w["start"]), "end": mv(w["end"])} for w in ws] for k, ws in tl["spoken"].items()}
     return out
 
 
@@ -276,8 +289,9 @@ def elevenlabs(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict | str | N
         raise RuntimeError("ElevenLabs alignment does not match the sent text; timings would be wrong")
     starts, ends = al["character_start_times_seconds"], al["character_end_times_seconds"]
     dur = ends[-1]
+    said = spoken_words(beats, text, spans, starts, ends)
     ctext, cspans, starts, ends = retime_to_captions(beats, text, spans, starts, ends)
-    tl = {"audio": audio.name, "mode": "elevenlabs", "chars": len(text),
+    tl = {"audio": audio.name, "mode": "elevenlabs", "chars": len(text), **({"spoken": said} if said else {}),
           **_timeline(ctext, cspans, starts, ends, dur)}
     cdir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(audio, cdir / "voice.mp3")
@@ -362,9 +376,10 @@ def elevenlabs_cast(beats: list[dict], out_dir: Path, cfg: dict, vcfg: dict, tur
         else:
             starts[i] = ends[i] = last
     splice.write_wav(Path(out_dir) / "voice.wav", np.concatenate(parts))
+    said = spoken_words(beats, text, spans, starts, ends)
     ctext, cspans, starts, ends = retime_to_captions(beats, text, spans, starts, ends)
     tl = {"audio": "voice.wav", "mode": "elevenlabs", "chars": paid if paid else len(text), "cast": len(segs),
-          "voice_spans": vspans,
+          "voice_spans": vspans, **({"spoken": said} if said else {}),
           **_timeline(ctext, cspans, starts, ends, round(t, 3))}
     if vcfg.get("max_gap"):
         tl = tighten_gaps(tl, out_dir, float(vcfg["max_gap"]))
@@ -390,8 +405,10 @@ def elevenlabs_line(beat: dict, prev_text: str, next_text: str, out_dir: Path, c
     if "".join(al["characters"]) != text:
         raise RuntimeError("ElevenLabs alignment does not match the sent text; timings would be wrong")
     starts, ends = al["character_start_times_seconds"], al["character_end_times_seconds"]
+    said = spoken_words([beat], text, [(0, len(text))], starts, ends).get("0")
     ctext, _, cs, ce = retime_to_captions([beat], text, [(0, len(text))], starts, ends)
-    line = {"duration": round(ends[-1], 3), "chars": len(text), "words": _words(ctext, cs, ce)}
+    line = {"duration": round(ends[-1], 3), "chars": len(text), "words": _words(ctext, cs, ce),
+            **({"spoken": said} if said else {})}
     cdir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(audio, cdir / "voice.mp3")
     (cdir / "line.json").write_text(json.dumps(line, ensure_ascii=False), encoding="utf-8")

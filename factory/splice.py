@@ -118,7 +118,7 @@ def _shift_beat(b: dict, dt: float) -> dict:
 
 
 def splice_timeline(old: dict, i: int, new_words: list[dict], ns: float, shift_frames: int, fps: int,
-                    old_text_len: int, new_text_len: int, audio: str) -> dict:
+                    old_text_len: int, new_text_len: int, audio: str, new_spoken: list[dict] | None = None) -> dict:
     """Timeline of the run with scene `i` re-voiced. `new_words`: its caption words, times from the
     start of the new clip (speech starts at `ns`). Scene i starts where it did; the voice of scene i
     begins where the old one did; everything after moves by `shift_frames` whole frames."""
@@ -151,6 +151,13 @@ def splice_timeline(old: dict, i: int, new_words: list[dict], ns: float, shift_f
             beats.append({"start": b["start"], "end": round(b["end"] + dt, 3), "speech_end": speech_end})
         else:
             beats.append(_shift_beat(b, dt))
-    out = copy.deepcopy({k: v for k, v in old.items() if k not in ("beats", "words")})
+    out = copy.deepcopy({k: v for k, v in old.items() if k not in ("beats", "words", "spoken")})
+    # real times of spoken words (lines with a voice_text): scene i gets the new take's, later scenes move along
+    spoken = {k: [dict(w) if int(k) < i else {**w, "start": round(w["start"] + dt, 3), "end": round(w["end"] + dt, 3)} for w in ws]
+              for k, ws in (old.get("spoken") or {}).items() if int(k) != i}
+    if new_spoken:
+        spoken[str(i)] = [{**w, "start": round(w["start"] + off, 3), "end": round(w["end"] + off, 3)} for w in new_spoken]
+    if spoken:
+        out["spoken"] = spoken
     out.update({"audio": audio, "duration": round(old["duration"] + dt, 3), "beats": beats, "words": words})
     return out

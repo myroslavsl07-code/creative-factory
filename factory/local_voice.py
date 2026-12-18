@@ -25,7 +25,7 @@ from dotenv import load_dotenv
 from num2words import num2words
 
 from .common import ROOT
-from .voice import _timeline, _voice_spans, retime_to_captions
+from .voice import _timeline, _voice_spans, retime_to_captions, spoken_words
 
 LATIN = {"a": "а", "b": "б", "c": "к", "d": "д", "e": "е", "f": "ф", "g": "г", "h": "х", "i": "і",
          "j": "дж", "k": "к", "l": "л", "m": "м", "n": "н", "o": "о", "p": "п", "q": "к", "r": "р",
@@ -152,8 +152,9 @@ def synthesize(beats: list[dict], out_dir: Path, cfg: dict) -> dict:
         wf.setframerate(sr)
         wf.writeframes(np.concatenate(chunks).tobytes())
     spoken_text = " ".join(speakable(w) for w in text.split())
+    said = spoken_words(beats, text, spans, starts, ends)
     ctext, cspans, starts, ends = retime_to_captions(beats, text, spans, starts, ends)
-    return {"audio": audio.name, "mode": "local", "chars": len(text), "spoken_text": spoken_text,
+    return {"audio": audio.name, "mode": "local", "chars": len(text), "spoken_text": spoken_text, **({"spoken": said} if said else {}),
             **_timeline(ctext, cspans, starts, ends, t)}
 
 

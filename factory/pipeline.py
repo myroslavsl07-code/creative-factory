@@ -181,7 +181,8 @@ def _render_redo(v, product, vdir, run_dir, cfg, rules, mode, old_run: Path, red
             audio, shift = splice.splice_audio(audio, inside[0]["start"], inside[-1]["end"], new_audio,
                                                take["words"][0]["start"], take["words"][-1]["end"], fps)
             tl = splice.splice_timeline(tl, i, take["words"], take["words"][0]["start"], shift, fps,
-                                        len(old_beats[i]["text"].strip()), len(beat["text"].strip()), "voice.wav")
+                                        len(old_beats[i]["text"].strip()), len(beat["text"].strip()), "voice.wav",
+                                        take.get("spoken"))
             old_beats[i] = beat
             print(f"scene {i + 1}: new voice {take['duration']:.2f}s, the video is {shift / fps:+.2f}s longer", flush=True)
         splice.write_wav(vdir / "voice.wav", audio)

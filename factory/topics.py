@@ -7,8 +7,11 @@ Two free, official sources:
 - `stackexchange` — the open Stack Exchange API, no keys (300 requests a day per address). Posts are
   CC BY-SA: a retelling names the author and links the post.
 - `reddit` — Reddit's API with the user's own app keys (`REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` in .env;
-  a "script" app from https://www.reddit.com/prefs/apps). Reddit refuses anonymous scripts (403 / 429,
-  checked 16.12.2026) and the factory does not work around that.
+  a "script" app from https://www.reddit.com/prefs/apps). Without keys: the project's own Reddit login in
+  Chrome (`topics PROJECT --login` once, profile `.cache/publish_profile/<slug>/reddit`, like publishing):
+  the same top pages the user would open, one per subreddit, read as JSON by code. No LLM reads Reddit.
+  A horror project (`genre`) gets horror subreddits; on some of them (`ASK_AUTHOR`) the author's permission
+  is needed before a retelling is published.
 `--from-json FILE` reads a saved Reddit listing instead of the network (tests; a listing the user saved).
 
 Everything here is counting: no LLM picks the topic. The result is `topics.md` (for a person) and
@@ -29,6 +32,15 @@ from .common import ROOT, write_json
 DEFAULTS = {"source": "stackexchange", "sites": ["workplace"],
             "subreddits": ["tifu", "AmItheAsshole", "MaliciousCompliance", "pettyrevenge"],
             "period": None, "min_score": None, "min_words": 80, "max_words": 900}
+# a project whose `genre` has one of the words gets these subreddits and filters when series.topics names none
+GENRES = {("хоррор", "ужас", "horror", "крипи", "мистик"): {
+    "subreddits": ["LetsNotMeet", "Thetruthishere", "Glitch_in_the_Matrix", "creepyencounters"],   # true-story subs; nosleep only by hand
+    "period": "year", "min_score": 200}}     # first-hand accounts are rarer: a month of top often has no long one
+# a story of several parts needs enough source: words per part of the spoken retelling (pace × seconds) × this
+SOURCE_PER_SPOKEN = 1.5
+MULTI_MAX_WORDS = 8000
+# authors keep the rights there and the subreddit's rules ask for their permission before a narration
+ASK_AUTHOR = {"nosleep", "shortscarystories", "creepypasta"}
 BY_SOURCE = {"stackexchange": {"period": "all", "min_score": 100}, "reddit": {"period": "week", "min_score": 500}}
 PERIODS = ("hour", "day", "week", "month", "year", "all")
 DAYS = {"hour": 1 / 24, "day": 1, "week": 7, "month": 30, "year": 365}
@@ -39,10 +51,25 @@ USER_AGENT = "video-conveyor-topics/0.1 (local script)"
 def settings(project: dict, **overrides) -> dict:
     """`series.topics` of project.yaml over the defaults, CLI options over both (None = not given)."""
     series = project.get("series") or {}
-    cfg = {**DEFAULTS, **(series.get("topics") or series.get("reddit") or {})}
+    own = series.get("topics") or series.get("reddit") or {}
+    cfg = {**DEFAULTS, **own}
     cfg.update({k: v for k, v in overrides.items() if v is not None})
     if cfg["source"] not in BY_SOURCE:
         raise ValueError(f"source must be one of {', '.join(BY_SOURCE)}")
+    genre = str(project.get("genre") or "").lower()
+    by_genre = next((v for words, v in GENRES.items() if any(w in genre for w in words)), {})
+    if cfg["source"] == "reddit" and by_genre and not own.get("subreddits"):
+        for k, v in by_genre.items():               # what neither series.topics nor the command line set
+            if own.get(k) is None and overrides.get(k) is None:
+                cfg[k] = v
+    parts = int(series.get("story_parts_min") or 1)
+    if parts >= 2 and series.get("episode_sec"):    # a story for several episodes of a set length: enough source
+        lo, hi = series["episode_sec"]
+        need = round(parts * (lo + hi) / 2 * 2.5 * SOURCE_PER_SPOKEN, -1)
+        if own.get("min_words") is None and overrides.get("min_words") is None:
+            cfg["min_words"] = int(need)
+        if own.get("max_words") is None and overrides.get("max_words") is None:
+            cfg["max_words"] = MULTI_MAX_WORDS
     for k, v in BY_SOURCE[cfg["source"]].items():
         if cfg.get(k) is None:
             cfg[k] = v
@@ -75,6 +102,52 @@ def fetch_reddit(subreddits: list[str], period: str, limit: int = 50) -> list[di
             r = client.get(f"https://oauth.reddit.com/r/{sub}/top", params={"t": period, "limit": min(limit, 100), "raw_json": 1})
             r.raise_for_status()
             posts += from_listing(r.json())
+    return posts
+
+
+REDDIT_PROFILE = "reddit"
+
+
+def browser_profile(slug: str) -> Path:
+    from .yt_upload import profile_dir
+    return profile_dir(slug, REDDIT_PROFILE)
+
+
+def login(slug: str) -> Path:
+    """A plain Chrome window on Reddit's login page with the project's profile: the user signs in and closes it."""
+    from .yt_upload import open_login
+    prof = browser_profile(slug)
+    open_login(prof, "https://www.reddit.com/login")
+    return prof
+
+
+def fetch_reddit_browser(slug: str, subreddits: list[str], period: str, limit: int = 50) -> list[dict]:
+    """The subreddits' top through the project's own Reddit login (Chrome profile): one page per subreddit."""
+    import time
+    from playwright.sync_api import sync_playwright
+    from .yt_upload import _context
+    prof = browser_profile(slug)
+    if not prof.exists():
+        raise RuntimeError(f"нет входа в Reddit у проекта {slug}: python -m factory topics {slug} --login, войди и закрой окно "
+                           f"(или ключи REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET в .env, их вписывает владелец)")
+    posts = []
+    with sync_playwright() as p:
+        ctx = _context(p, prof)
+        try:
+            me = ctx.request.get("https://www.reddit.com/api/me.json")
+            if not (me.ok and (me.json().get("data") or {}).get("name")):
+                raise RuntimeError(f"вход в Reddit у проекта {slug} не сохранился: topics {slug} --login ещё раз")
+            for n, sub in enumerate(subreddits):
+                if n:
+                    time.sleep(2)                      # a person's pace, not a crawl
+                r = ctx.request.get(f"https://www.reddit.com/r/{sub}/top.json",
+                                    params={"t": period, "limit": min(limit, 100), "raw_json": 1})
+                if r.ok:
+                    posts += from_listing(r.json())
+                else:
+                    print(f"  r/{sub}: HTTP {r.status}, пропущен")
+        finally:
+            ctx.close()
     return posts
 
 
@@ -144,10 +217,45 @@ def pick(posts: list[dict], cfg: dict, used: set[str] = frozenset(), top: int = 
     return out[:top]
 
 
+STATUSES = ("seen", "picked", "rejected")
+
+
+def story_log(pdir: Path) -> dict:
+    """`stories.json` of the project: every story the search showed, {id: {title, url, author, status, note, ...}}."""
+    f = pdir / "stories.json"
+    return json.loads(f.read_text(encoding="utf-8-sig")) if f.exists() else {}
+
+
+def log_seen(pdir: Path, found: list[dict]) -> None:
+    log = story_log(pdir)
+    today = dt.date.today().isoformat()
+    for t in found:
+        entry = log.setdefault(t["id"], {"status": "seen", "first_seen": today})
+        entry.update({k: t.get(k) for k in ("title", "subreddit", "url", "author", "score", "words")}, last_seen=today)
+    write_json(pdir / "stories.json", log)
+
+
+def mark(pdir: Path, story_id: str, status: str, note: str = "") -> dict:
+    """A judged story: `picked` (made into a series) or `rejected` (with why); it never shows up again."""
+    if status not in STATUSES:
+        raise ValueError(f"status must be one of {', '.join(STATUSES)}")
+    log = story_log(pdir)
+    if story_id not in log:
+        raise ValueError(f"{story_id}: такой истории нет в stories.json (сначала topics)")
+    log[story_id].update(status=status, note=note, judged=dt.date.today().isoformat())
+    write_json(pdir / "stories.json", log)
+    if status == "picked":
+        with (pdir / "topics_used.txt").open("a", encoding="utf-8") as f:
+            f.write(f"{story_id} {log[story_id].get('title', '')}\n")
+    return log[story_id]
+
+
 def used_ids(pdir: Path) -> set[str]:
-    """Posts the project already made (or refused): ids listed in `topics_used.txt`, one per line."""
+    """Posts the project already made or refused: ids in `topics_used.txt` (one per line) and the picked or
+    rejected stories of `stories.json`."""
     f = pdir / "topics_used.txt"
-    return {line.split()[0] for line in f.read_text(encoding="utf-8-sig").splitlines() if line.strip()} if f.exists() else set()
+    ids = {line.split()[0] for line in f.read_text(encoding="utf-8-sig").splitlines() if line.strip()} if f.exists() else set()
+    return ids | {k for k, v in story_log(pdir).items() if v.get("status") in ("picked", "rejected")}
 
 
 def to_markdown(topics: list[dict], cfg: dict, pace: float | None = None) -> str:
@@ -162,7 +270,8 @@ def to_markdown(topics: list[dict], cfg: dict, pace: float | None = None) -> str
              + "Сделанную или отклонённую тему впиши в `topics_used.txt` (id поста), она больше не попадёт в список.", ""]
     for n, t in enumerate(topics, 1):
         excerpt = t["text"][:280]
-        lines += [f"## {n}. {t['title']}",
+        ask = (not se and str(t["subreddit"]).lower() in {a.lower() for a in ASK_AUTHOR})
+        lines += [f"## {n}. {t['title']}", *(["⚠ нужно разрешение автора на пересказ (правило сабреддита)"] if ask else []),
                   f"{'' if se else 'r/'}{t['subreddit']} · ▲ {t['score']} · 💬 {t['comments']} · {t['words']} слов "
                   f"(целиком ≈ {t['words'] / pace:.0f} с голоса) · {t['date']} · автор {t['author']} · id `{t['id']}`",
                   t["url"], "", f"> {excerpt}{'…' if len(t['text']) > 280 else ''}", ""]
@@ -180,9 +289,12 @@ def run(pdir: Path, project: dict, pace: float | None = None, top: int = 10, lim
         posts = from_listing(json.loads(Path(from_json).read_text(encoding="utf-8-sig")))
     elif cfg["source"] == "stackexchange":
         posts = fetch_stackexchange(cfg["sites"], cfg["period"], limit)
-    else:
+    elif os.environ.get("REDDIT_CLIENT_ID", "").strip():
         posts = fetch_reddit(cfg["subreddits"], cfg["period"], limit)
+    else:                                           # no keys: the project's own login in Chrome
+        posts = fetch_reddit_browser(pdir.name, cfg["subreddits"], cfg["period"], limit)
     topics = pick(posts, cfg, used_ids(pdir), top)
+    log_seen(pdir, topics)
     write_json(pdir / "topics.json", {"date": dt.date.today().isoformat(), "settings": cfg, "topics": topics})
     out = pdir / "topics.md"
     out.write_text(to_markdown(topics, cfg, pace), encoding="utf-8")

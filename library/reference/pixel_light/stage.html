@@ -1,0 +1,102 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE--></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<!--INCLUDE:_sprites.js--><!--INCLUDE:stage_util.js--><!--INCLUDE:stage_bg.js--><!--INCLUDE:stage_obj.js-->
+<script>
+// stage.html — «Не выключай свет»: ONE shell with places, drawn from baked pixel sprites (_sprites.js) and plain pixel blocks.
+// One place = one framing: the camera never moves. renderAt(t) is a pure function of t. Shell: params, actors, draw order, sceneBoxes.
+// Layers: stage_util.js (helpers)  stage_bg.js stBg (place backgrounds)  stage_obj.js stObj/stNight/stEmit (props, lights, night).
+// THE CONTRACT (frame 1080 x 1920 px; y down; every layer obeys it):
+//   Floor line (feet) FY = 1450 in every place; actors at scale 8 are ~370 px tall (46 sprite px), room_door scale 10 (~460 px). Upper third (y < 640) is
+//   sky / ceiling and holds nothing important. The bottom ~22% (y > 1500) is floor / ground only, no faces.
+//   Light: night. Deep blue-black veil (rgb 4,6,22, alpha .80 outside, .86 inside) with soft radial holes at every lamp; warm lamp cast (255,190,100),
+//   cold moon (110,140,255) in the exterior places; gradients only, never dither. A lamp flickers by flick(); darkness 1 = lights out.
+//   Actors: sprite(), cell 80x64, feet at the bottom row; contact shadow under the feet; they are lit by what the veil leaves around them.
+//   Places: motel_out (building MX0=40, door ~ x 170, lamp over it, car at right, pines in front), lobby (counter from x 560 with the clerk behind it
+//   at x ~840, key board, bulb at x 760), corridor (doors at x 150,420,690,960), room_door (door at door_x, card reader right of it), road_night
+//   (car at left facing right, headlights, forest scrolling by).
+// PARAMS: place: "motel_out"|"lobby"|"corridor"|"room_door"|"road_night";
+//   actors: [{who:"artem"|"taya"|"clerk", anim:"idle|walk|run|jump|arms_up|swing|fall", x, x1, t0, t1, y, flip, scale, z:"back"|"front", fps}]
+//     with x1: it stands at x (idle) until t0, walks to x1 by t1 with `anim` (default walk), then idle; flip is automatic from the direction (default: faces right
+//     unless flip:true); y = feet line (default FY; the clerk in the lobby FY-40, z "back" = behind the counter).
+//   lights: {flicker, darkness, darkness_to, darkness_t, darkness_dur, lantern: "artem"}; door_open, door_t, door_dur, lock, lock_red_t, lock_green_t, strip,
+//   twitch, number, numbers, car, car_x, keys_missing, speed: see the header of stage_obj.js. tOff: time offset.
+//   view: "wide" (default) | "close": the ONE fixed close framing of the place (VIEWS below); never a third framing. riders / appear_t / speed*: road_night; hand_t: Artem's arm on the door handle;
+//   mouth: "flat" (default: the pack's grin is closed) | "smile".
+//   zoom (1), px, py (pivot, default 540,1450): a fixed punch-in of the shot about the pivot (a different framing of the same place); flip_t on an actor: turns round at that second;
+//   fade_t, fade_dur (0.8): fade to black; far_light_t (road_night): a far warm light in the trees fades in.
+//   only: "bg" | "obj" | "hero" (comma list): DEBUG, just those layers over mid-grey, no night.
+let _LT = [];
+const Q = PARAMS, PL = Q.place || "motel_out";
+const ONLY = Q.only ? (Array.isArray(Q.only) ? Q.only : String(Q.only).split(",")).map((s) => s.trim()) : null;
+const ON = (l) => !ONLY || ONLY.includes(l);
+// ONE wide view (zoom 1) and at most ONE fixed close framing per place: view: "wide" (default) | "close"
+const VIEWS = { road_night: { zoom: 1.4, px: 700, py: 1400 }, motel_out: { zoom: 1.4, px: 480, py: 1450 }, lobby: { zoom: 1.5, px: 850, py: 1450 }, corridor: { zoom: 1.4, px: 330, py: 1200 }, room_door: { zoom: 1.5, px: 450, py: 1300 } };
+const CAM = Q.view === "close" ? VIEWS[PL] : { zoom: 1, px: 540, py: FY };
+const defScale = PL === "room_door" ? 10 : 8, LP = defScale; // LP: the light grid = the sprite pixel
+
+function actorState(a, t) {
+  const sc = a.scale || (a.who === "clerk" ? defScale + 1 : defScale), moving = a.x1 !== undefined;
+  let x = a.x, anim = a.anim || "idle", dir = a.flip ? -1 : 1, f = null;
+  if (a.flip_t !== undefined && t >= a.flip_t) dir = -dir; // turns round at flip_t
+  if (moving) {
+    const t0 = a.t0 || 0, t1 = a.t1 === undefined ? t0 + Math.abs(a.x1 - a.x) / 160 : a.t1;
+    const k = clamp((t - t0) / Math.max(0.01, t1 - t0));
+    x = lerp(a.x, a.x1, k);
+    if (t >= t0 && t < t1) anim = a.anim || "walk"; else anim = "idle";
+    if (a.x1 !== a.x && t >= t0) dir = a.x1 < a.x ? -1 : 1;
+  }
+  const y = a.y !== undefined ? a.y : (PL === "lobby" && a.who === "clerk" ? FY - 25 : PL === "road_night" ? 1480 : FY);
+  const z = a.z || (PL === "lobby" && a.who === "clerk" ? "back" : "front");
+  const al = a.appear_t === undefined ? 1 : smooth((t - a.appear_t) / 0.5); // steps out of the car: a short fade at the car door
+  return { who: a.who, anim, x, y, flip: dir < 0, scale: sc, z, fps: a.fps !== undefined ? a.fps : a.who === "clerk" ? 0 : (anim === "run" ? 12 : 8), alpha: al, mouth: a.mouth || "flat" };
+}
+function drawShade(a, t, idx) { // BEFORE the night layer (veiled with the world): the floor shadow and the faint shade on the wall behind
+  const lc = litCell(a, idx, t, _LT, PL, Q), interior = PL === "lobby" || PL === "corridor" || PL === "room_door";
+  floorShadow(a, lc.side);
+  if (interior && a.alpha > 0) { g.save(); g.imageSmoothingEnabled = false; g.globalAlpha = 0.26 * a.alpha; g.beginPath(); g.rect(0, 0, FW, FY - 30); g.clip(); g.drawImage(lc.e.z, lc.dx - lc.side * 3 * a.scale, lc.dy, lc.w, lc.h); g.restore(); } // faint stepped shade on the wall behind, away from the lamp
+}
+function drawActor(a, t, idx) { // AFTER the night layer: the sprite is veiled and lit by itself at sprite resolution (litCell), so light from behind it never lies over it
+  if (a.alpha <= 0) return;
+  const lc = litCell(a, idx, t, _LT, PL, Q);
+  g.save(); if (a.z === "back" && PL === "lobby") { g.beginPath(); g.rect(0, 0, FW, FY - 170); g.clip(); } g.globalAlpha = a.alpha;
+  g.imageSmoothingEnabled = false; g.drawImage(lc.e.b, lc.dx, lc.dy, lc.w, lc.h); // the lit sprite cell, scaled nearest-neighbour
+  g.restore();
+  _OV.push({ c: lc.e.o, dx: lc.dx, dy: lc.dy, w: lc.w, h: lc.h, alpha: a.alpha, clipY: a.z === "back" && PL === "lobby" ? FY - 170 : undefined });
+  const L = Q.lights || {};
+  if (L.lantern === a.who) { // hand torch (held-torch row of the torch sheet), grip at the hand
+    const h = handPos(a), k = Math.floor(t * 10) % 6, s = 4;
+    sprite(g, "torch", a.flip ? h.x - (32 - 4) * s : h.x - 4 * s, h.y - 28 * s, s, a.flip, k * 32, 96, 32, 32);
+  }
+}
+window.renderAt = (t) => {
+  t = t + (Q.tOff || 0);
+  const A = (Q.actors || []).map((a) => actorState(a, t));
+  _LT = stLights(t, PL, Q, A);
+  g.clearRect(0, 0, FW, FH);
+  if (ONLY) blk(0, 0, FW, FH, "#808080");
+  const Z = Q.zoom || CAM.zoom, PX = Q.px === undefined ? CAM.px : Q.px, PY = Q.py === undefined ? CAM.py : Q.py;
+  g.save(); if (Z !== 1) { g.translate(PX, PY); g.scale(Z, Z); g.translate(-PX, -PY); } // still camera: a fixed zoom about (px, py) when a shot asks for it
+  if (ON("bg")) stBg(t, PL, Q);
+  if (ON("obj")) stObj(t, PL, Q, "back");
+  if (ON("hero")) A.forEach((a, i) => drawShade(a, t, i));
+  if (ON("obj")) stObj(t, PL, Q, "mid");
+  if (ON("obj")) stObj(t, PL, Q, "front");
+  _NOVEIL = !!ONLY;
+  if (!ONLY) stNight(t, PL, Q, A, _LT); // the world is veiled and lit, back sources (door glow, pools) included; the actors are not drawn yet, so they cover that light
+  if (ON("hero")) { A.forEach((a, i) => { if (a.z === "back") drawActor(a, t, i); }); A.forEach((a, i) => { if (a.z !== "back") drawActor(a, t, i); }); }
+  if (!ONLY) { flushOverlays(); stEmit(t, PL, Q, A); stDust(t, PL, Q, _LT); stFog(t, PL, Q); } else _OV = [];
+  g.restore();
+  if (!ONLY) stVignette();
+  if (Q.fade_t !== undefined) { const k = smooth((t - Q.fade_t) / (Q.fade_dur || 0.8)); if (k > 0) { g.fillStyle = `rgba(0,0,0,${k})`; g.fillRect(0, 0, FW, FH); } }
+};
+window.sceneBoxes = (t) => {
+  t = t + (Q.tOff || 0);
+  const A = (Q.actors || []).map((a) => actorState(a, t));
+  const Z = Q.zoom || CAM.zoom, PX = Q.px === undefined ? CAM.px : Q.px, PY = Q.py === undefined ? CAM.py : Q.py;
+  const heroes = A.filter((a) => a.alpha > 0.5).map((a) => [PX + (a.x - 14 * a.scale - PX) * Z, PY + (a.y - 47 * a.scale - PY) * Z, 28 * a.scale * Z, 47 * a.scale * Z]);
+  const o = { hero: heroes.length === 1 ? heroes[0] : heroes.length ? heroes : undefined, text: [], heroCrop: Q.view === "close" };
+  if (A.length) { o.heroFeetY = PY + (A[0].y - PY) * Z; o.floorY = o.heroFeetY; }
+  return o;
+};
+window.renderAt(0);
+</script></body></html>

@@ -16,7 +16,25 @@ fix now and costly after drawing: a `New visuals` line that would be drawn wrong
 instead of how it really looked by the facts: a mushroom cloud for an underground blast, a road for a river
 bed), a place or event in the beats that is new but missing from `New visuals`, the same place held too long
 or too many beats without the hero, a hook that does not hold, a beat that adds nothing, an invented number.
-At most 6 lines, the same format, under `## Plan round`; `ЗГОДА` when nothing serious is found.
+At most 6 lines, the same format, under `## Plan round`; `ЗГОДА` when nothing serious is found. Also object to a
+`New visuals` line that an existing scene of the project (`scenes/PARAMS.md`) could show truthfully: a new scene
+costs more than anything else in an episode.
+
+**Layer check (right after one drawer).** When you are told this is a layer check you get: the kind of the layer
+(`background` | `objects` | `character`), the layer file, the shell of its scene (read only its contract at the
+top) and the scenes that use it. Render nothing yourself if stills are given; otherwise ask for them in your
+report. Look at the layer alone (`only`) and inside the whole scene, at full size, and check only what belongs
+to your kind, against `library/look.md`, the contract and `facts.md` → `How it looked`:
+- `background`: the place as it really looked; light as a smooth gradient from the contract's direction; horizon
+  and floor on the contract's lines; no loose ends (a road or fence that stops), no hard edge of the drawn world
+  inside any framing the scenes use; not near black, readable on a phone.
+- `objects`: each thing as it really looked and recognisable at phone size; standing on the ground at its anchor
+  with a contact shadow and the scene's light; text inside its object; what moves moves as a pure function of
+  time, nothing pops in or out.
+- `character`: one whole body (count: one head, two arms, two legs, every part attached), feet on the floor line,
+  a readable face, real hands, a hair rim on a dark wall, the pose reads; the hero stands at his anchor, left of
+  what he shows, whole in every framing the scenes use.
+At most 5 lines, the same format, each with the scene number and the file; `ЗГОДА` when the layer is fine.
 
 Working files are written in English (they cost fewer tokens and the user does not read them): your whole report. Kept in the project's language, word for word: every line the voice says, every on-screen text (plates, signs, titles), names, and the user's own words. The verdict and severity words stay as they are (`ЗГОДА`, `ПРАВКИ`, `ПРОЙШЛО`, `НЕ ПРОЙШЛО`, `блокер`, `важливо`, `дрібниця`).
 
@@ -28,10 +46,11 @@ episodes, a shot that holds longer than ~4.5 s after the opening or a video that
 (rule «The shot changes often, and so does the place»), a hero without a name, a part of a story that
 ends resolved instead of at its most tense moment or a story squeezed into one episode (rule «A story
 has a named hero and runs for at least two episodes»), words or places that do not fit the project's
-`genre`, a broken body on the sheet (a third arm, a floating hand, a limb out of the torso, a
+`genre`, in a `series.adaptation: drama` project a narrator who tells what a character could do or say
+in the frame (more than a third of the lines narrated, a feeling told instead of shown), a broken body on the sheet (a third arm, a floating hand, a limb out of the torso, a
 stretched or sheared shape — rule «one whole body» in `library/look.md`; that is always a `блокер`).
 A face you cannot read (eyes boxed or covered), crossed or knotted arms, or light drawn as a dot grid
-(rules «Faces read, arms stay simple», «Light is a smooth gradient») is a `блокер` too.
+(rules «Faces read, arms stay simple», «Light is never a dither grid» (pixel scenes: pixel-locked stepped light, `library/pixel_light.md`)) is a `блокер` too.
 A text that runs over the edge of its screen, sign, plate or bubble, or out of the frame (rule «Text stays
 inside what it belongs to»; subtitles are not counted) is `важливо`.
 A body that does not rest on what holds it (rule «Bodies have weight and touch what they use»): a seated

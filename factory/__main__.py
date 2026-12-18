@@ -141,6 +141,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--at", type=float, default=0.7, help="where in each scene, 0..1 (a scene's sheet_t wins)")
     p.add_argument("--scenes", help="only these scenes: 1,7,17 or 3-5 (after a fix look at what changed)")
     p.add_argument("-o", "--out")
+    p = sub.add_parser("check", help="picture checks by code on every scene's live page: plates, black/frozen/jumping frames, edges")
+    p.add_argument("storyboard")
+    p.add_argument("--scenes", help="only these scenes: 1,7,17 or 3-5 (after a fix) → check_fix.md")
+    p.add_argument("--t", choices=["mid", "all"], default="all",
+                   help="all (default): the whole scene, frame by frame at a low resolution; mid: one still per scene (fast, no motion checks)")
+    p.add_argument("--strict", action="store_true", help="exit 1 on an `important` finding too")
+    p = sub.add_parser("assemble", help="merge EP/patches/*.yaml into the storyboard, rebuild scenes/PARAMS.md, make missing sounds, lint, check, sheet")
+    p.add_argument("episode", help="the episode folder (or its storyboard.yaml)")
+    p.add_argument("--t", choices=["mid", "all"], default="all", help="how `check` looks at the scenes")
+    p = sub.add_parser("voice", help="voice every line with the free draft voice, no picture: fills the take cache for `make --draft`")
+    p.add_argument("storyboard")
+    p.add_argument("--draft", action="store_true", help="required: only the free local voice is pre-warmed, never a paid one")
     p = sub.add_parser("frames", help="frames of a finished video per scene with its line (QA)")
     p.add_argument("run_dir")
     p.add_argument("--variant", default="v01")
@@ -151,6 +163,18 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("promo-check", help="an episode's promo.md (captions, hashtags, cover) vs platform limits and facts")
     p.add_argument("promo")
     p.add_argument("storyboard")
+    p = sub.add_parser("publish", help="publish a finished episode: checks → EP/publish_<platform>.json; --upload uploads it with the user's Chrome")
+    p.add_argument("episode", help="the episode folder: projects/<slug>/episodes/<id> (with --login: or the project)")
+    p.add_argument("--platform", default="youtube")
+    p.add_argument("--again", action="store_true", help="publish an episode that published.json already has")
+    p.add_argument("--login", action="store_true", help="open the project's Chrome profile of the platform to sign in once")
+    p.add_argument("--at", metavar="'YYYY-MM-DD HH:MM'", help="scheduled: goes public at this local time (Studio's «Запланировать»)")
+    p.add_argument("--upload", action="store_true", help="after the checks, upload the full final and record the link")
+    p.add_argument("--done", metavar="URL", help="after the upload: write the link into published.json and log.md")
+    p.add_argument("--visibility", choices=["public", "unlisted", "private"],
+                   help="overrides publish.<platform>.visibility of project.yaml (with --done: what it was published as)")
+    p = sub.add_parser("sprites", help="bake the project's PNG packs (sprites.yaml) into scenes/_sprites.js for the scenes to draw")
+    p.add_argument("project")
     p = sub.add_parser("topics", help="story topics: top text posts that fit one video → PROJECT/topics.md (Stack Exchange without keys, Reddit with your own)")
     p.add_argument("project")
     p.add_argument("--source", choices=["stackexchange", "reddit"], help="default: series.topics.source of project.yaml, else stackexchange")
@@ -161,6 +185,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--limit", type=int, default=100, help="posts to read per site or subreddit")
     p.add_argument("--min-score", type=int)
     p.add_argument("--from-json", help="a saved Reddit listing instead of the network")
+    p.add_argument("--login", action="store_true", help="open Chrome with the project's own Reddit profile to sign in once (no keys needed then)")
+    p.add_argument("--mark", nargs=2, metavar=("ID", "STATUS"), help="record a judged story in PROJECT/stories.json: picked | rejected")
+    p.add_argument("--note", default="", help="with --mark: why (rejected) or the series it became (picked)")
     p = sub.add_parser("sfx", help="a scene sound for a project: made by earshot (local) or found on Openverse → PROJECT/assets/sfx")
     p.add_argument("project")
     p.add_argument("sound", help="what it sounds like, in English: \"rockfall, big boulders\"")
@@ -235,9 +262,67 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  ✗ {issue}")
         print("promo-check: ok" if res["ok"] else "promo-check: FAILED")
         return 0 if res["ok"] else 1
+    if a.cmd == "publish":
+        from . import publish, tt_upload, yt_upload
+        site = {"youtube": yt_upload, "tiktok": tt_upload}.get(a.platform)
+        if a.login:
+            if not site:
+                print(f"  ✗ платформа {a.platform}: есть youtube, tiktok")
+                return 1
+            slug = publish.project_of(a.episode).name
+            site.login(slug)
+            print(f"Chrome opened with the profile of project {slug} ({site.profile(slug)}): sign in to the {a.platform} "
+                  f"account of THIS project, then close every window of it")
+            return 0
+        if a.done:
+            print(f"published: {publish.record(a.episode, a.platform, a.done, "scheduled" if a.at else (a.visibility or "public"), a.at or "")}")
+            return 0
+        try:
+            res = publish.pack(a.episode, a.platform, a.again, a.visibility, a.at)
+        except RuntimeError as e:
+            print(f"  ✗ {e}")
+            res = {"ok": False}
+        for issue in res.get("issues", []):
+            print(f"  ✗ {issue}")
+        if res["ok"]:
+            d = res["pack"]
+            print(f"video: {d['video']} ({d['video_mb']} MB, {d['duration_sec']} s)")
+            print(f"title: {d.get('title') or d.get('caption', '').splitlines()[0]}")
+            print(f"visibility: {d['visibility']}{' at ' + d['publish_at'] if d['publish_at'] else ''}, made for kids: {d['made_for_kids']}, altered content: {d['altered_content']}")
+            print(f"account: the {a.platform} login of project {d['project']} ({site.profile(d['project'])})")
+            print(f"publish: ready → {res['out']}")
+            if a.upload:
+                try:
+                    url = site.upload(res["pack"], Path(a.episode) / "publish_error.png")
+                except yt_upload.NeedLogin as e:
+                    print(f"  ✗ {e}")
+                    return 2
+                except Exception as e:        # noqa: BLE001 — the screenshot shows what the page was doing
+                    print(f"  ✗ upload failed: {e}\n  screenshot: {Path(a.episode) / 'publish_error.png'}")
+                    return 1
+                print(f"published: {url} → {publish.record(a.episode, a.platform, url, d['visibility'], d['publish_at'])}")
+        else:
+            print("publish: NOT READY")
+        return 0 if res["ok"] else 1
+    if a.cmd == "sprites":
+        from . import sprites
+        f = sprites.bake(project.find(a.project))
+        print(f"sprites: {f} ({f.stat().st_size // 1024} KB)")
+        return 0
     if a.cmd == "topics":
         from . import topics
         pdir = project.find(a.project)
+        if a.mark:
+            try:
+                e = topics.mark(pdir, a.mark[0], a.mark[1], a.note)
+            except ValueError as err:
+                print(f"topics: {err}")
+                return 1
+            print(f"topics: {a.mark[0]} → {e['status']} ({e.get('title', '')}) → {pdir / 'stories.json'}")
+            return 0
+        if a.login:
+            print(f"Reddit login of project {pdir.name}: sign in in the Chrome window and close it → {topics.login(pdir.name)}")
+            return 0
         try:
             names = lambda s: [x.strip() for x in s.split(",") if x.strip()] if s else None   # noqa: E731
             out, found = topics.run(pdir, project.load(pdir), top=a.top, limit=a.limit, from_json=a.from_json, source=a.source,
@@ -304,6 +389,27 @@ def main(argv: list[str] | None = None) -> int:
         from . import sheets
         for page in sheets.pages(sheets.storyboard_sheet(a.storyboard, Path(a.out) if a.out else None, a.at, sheets.scene_set(a.scenes))):
             print(f"sheet: {page}")
+        return 0
+    if a.cmd == "check":
+        from . import check, sheets
+        res = check.run(a.storyboard, sheets.scene_set(a.scenes), a.t)
+        for f in res["findings"]:
+            print(check.line(f))
+        print(check.summary(res) + f" → {res['md']}")
+        return 0 if res["ok"] and not (a.strict and res["count"]["important"]) else 1
+    if a.cmd == "assemble":
+        from . import assemble
+        return assemble.main(a.episode, a.t)
+    if a.cmd == "voice":
+        if not a.draft:
+            ap.error("voice pre-warms only the free draft voice: add --draft (a paid voice is bought by `make --spend`)")
+        from . import prewarm
+        try:
+            res = prewarm.run(a.storyboard)
+        except (ValueError, RuntimeError) as e:
+            print(f"voice: {e}")
+            return 1
+        print(prewarm.report(res))
         return 0
     if a.cmd == "frames":
         from . import sheets

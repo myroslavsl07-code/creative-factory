@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .common import ROOT
 from .local_voice import models_dir
-from .voice import _timeline, _voice_spans, retime_to_captions, spoken_of
+from .voice import _timeline, _voice_spans, retime_to_captions, spoken_of, spoken_words
 
 VENV_PY = ROOT / ".venv-tts" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
 
@@ -61,8 +61,11 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     for i, ch in enumerate(text):                  # spaces take the gap between their neighbours
         if ch == " " and 0 < i < len(text) - 1:
             starts[i], ends[i] = ends[i - 1], starts[i + 1] if starts[i + 1] else ends[i - 1]
+    said = spoken_words(beats, text, spans, starts, ends)
     text, spans, starts, ends = retime_to_captions(beats, text, spans, starts, ends)
     tl = _timeline(text, spans, starts, ends, res["duration"])
+    if said:
+        tl["spoken"] = said
     # cut on the real beat edges (the pause between takes), not on Whisper's word guesses
     for k, b in enumerate(res["beats"]):
         tl["beats"][k]["speech_end"] = b["end"]

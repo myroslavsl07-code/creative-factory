@@ -63,6 +63,10 @@ Exactly this shape (the checker parses `##` platform / `###` field):
 ### cover
 ```
 
+A story taken from a CC BY / CC BY-SA source (Stack Exchange, Reddit) adds `### credit` to every platform
+section: the post title, its author, the link and the license, written as the source has them (not checked
+for language or numbers; publish puts it at the end of the caption / description).
+
 Only the platforms asked for. Under the package add `## варианты первой строки` with 2 more hooks
 for an A/B test (not checked, not posted).
 

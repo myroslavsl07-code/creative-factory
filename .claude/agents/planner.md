@@ -39,7 +39,7 @@ Rules:
   and in one place; after them no beat holds one shot longer than ~4.5 s: split a long line into two
   beats with another framing or angle. Move the story through the hero's world, at least 3 places in a
   video of 30 s or longer (the boss's office → the toilet where he thinks it over → home → a few
-  seconds of the morning → the office again); a return to a place is another angle. For each beat say
+  seconds of the morning → the office again); a return to a place keeps the same framing and backdrop (rule «One place, one framing» in `library/look.md`); no zoom or crop without a reason. For each beat say
   WHERE it is, the FRAMING and WHAT moves.
 - A story project (rule «A story has a named hero and runs for at least two episodes»):
   - the main character has a name in every episode: `hero.name` of the project, else the name already
@@ -54,6 +54,13 @@ Rules:
     what happened; only the last part gives the ending. Never stretch a thin story with invented
     events: if it does not hold two parts, say so in `Ризики` and return, the orchestrator takes
     another topic.
+- `series.adaptation: drama` (a cartoon, not a reading): the story is PLAYED. Every beat is something a
+  character does in the frame (walks, opens, hides, turns, runs), and what people say in the source becomes
+  their own lines (`speaker` / `says`, each character in `voice.speakers`): dialogue carries the story. The
+  narrator only opens the part, bridges a jump in time or place and gives the CTA, at most a third of the
+  lines; never tells what the frame already shows. Inner thoughts and feelings become an action, a face or
+  a line said aloud. Split the story so every part has its own scenes with a turn and a cliffhanger; the
+  length of a part is `series.episode_sec` ([70, 90] s: plan the draft voice at ~93% of the upper end).
 - `genre` and `tone` of the project decide the words, the pace and the places (a horror story: night,
   silence, slow reveal; a funny one: quick, light): nothing in the plan assumes an office unless the
   story happens in one.
@@ -65,6 +72,14 @@ Rules:
 - Visuals must be drawable in code in the project's style. Take places from what exists first: the scene
   reference `projects/<slug>/scenes/PARAMS.md` (which scenes and modes the project has), then `library/scenes/`.
   A new place is the slowest part of an episode to make: use one where the story needs it, not for variety.
+- **A scene already shown is reused** (`CLAUDE.md`): beats in one place share one scene and one view; a new event there is a new object or action in that scene, never another view or mode of the same place.
+- **Existing scenes first.** Read `projects/<slug>/scenes/PARAMS.md` before the beats and build the picture of
+  every beat from a scene, mode or board the project already has, whenever it shows the thing truthfully. A new
+  visual is planned only for a place or event that no existing scene can show as it really looked — never for
+  variety alone: drawing new scenes is two thirds of the time and cost of an episode. Next to each `New visuals`
+  line say in a few words why nothing existing fits.
+- The length is the project's normal length, not its ceiling: `max_duration_sec` is the limit a full story may
+  reach, not the target to fill. Say the story in as many beats as it needs and stop.
 - `New visuals` lists every place or event no existing scene draws, each with one line of what it really
   looked like, taken from the facts and not from the usual picture of such a thing: «underground cratering
   blast: the ground heaves into a dome, soil and dust thrown out, no tower and no mushroom cloud», «dry river

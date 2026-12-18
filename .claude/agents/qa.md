@@ -44,7 +44,7 @@ You check one rendered episode. You get the episode folder and the run folder.
    - reflections and loose ends (rule «A reflection is a reflection, the world has no loose ends»): a
      clean figure pasted inside an eye, a window or water, the same reflection trick used twice, a road,
      path, river or fence that stops in the middle of the ground → `важливо`.
-   - light (rule «Light is a smooth gradient»): a lamp cone, glow or wave drawn as a dot/checker grid → `блокер`.
+   - light (rules «Light is never a dither grid», «In a scene drawn on a pixel grid, light is part of that grid»): a cone or glow filled with a dot/checker grid → `блокер`; a smooth high-res blur over a pixel scene, or a character with no rim light / shadow, a halo outline or coloured stripe on a character, a burnt-out white patch, a flat-bottomed cone, a pool brighter than its source, light from a source behind the actors drawn over them → `важливо`.
    - text in its object (rule «Text stays inside what it belongs to»): every text drawn in a scene
      (chat, phone or monitor screen, sign, plate, board, label, bubble) fits inside the screen or
      object that carries it and inside the frame, with a margin; a text over the edge, cut by it or

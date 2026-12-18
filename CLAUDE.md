@@ -26,13 +26,18 @@ Commands the agents use:
 | `still PROJECT TEMPLATE --params ... --t ...` | one frame of a scene in the project's style |
 | `copy-scene PROJECT NAME` | copy a shared scene into the project to change it there |
 | `bible-check EP/storyboard.yaml --episode N` | a series project (`bible.md`): voice verbatim, on-screen texts in params, speaker tags |
-| `topics PROJECT [--source stackexchange --sites workplace]` | story topics: top text posts that fit one video → `PROJECT/topics.md` + `topics.json`. Stack Exchange needs no keys (CC BY-SA: name the author, link the post); `--source reddit` needs the user's own keys in `.env`. No LLM |
+| `topics PROJECT [--source stackexchange --sites workplace]` | story topics: top text posts that fit one video → `PROJECT/topics.md` + `topics.json`. Stack Exchange needs no keys (CC BY-SA: name the author, link the post); `--source reddit` reads through the project's own Reddit login in Chrome (`--login` once; /stories), or the user's keys in `.env`; a horror `genre` gets horror subreddits; every story shown is logged in `PROJECT/stories.json`, `--mark ID picked\|rejected` records the verdict so it never repeats. No LLM |
+| `sprites PROJECT` | bake the project's PNG packs (`PROJECT/sprites.yaml`: layered character sheets, tiles, props) into `scenes/_sprites.js`; a scene includes it and draws with `sprite()` / `actor()` |
 | `promo-check EP/promo.md EP/storyboard.yaml` | posting package (/promo): first line, hashtag count, cover, numbers vs `facts` |
 | `sfx PROJECT "rockfall, big boulders" [--source openverse --search \| --pick N] [--dur 8]` | a scene sound into `PROJECT/assets/sfx`: made by earshot on this machine (default, nothing to credit), or found on Openverse (`--search` lists, `--pick` downloads) |
 | `sfx-credits PROJECT` | attribution lines of the project's Openverse sounds that need one (CC BY): they go into the posting package |
 | `hear FILE [--what "a rockfall"] [--start S --end S] [--timeline]`, `hear RUN --sounds` | the agents' ears (earshot's listening models): what a sound or a part of it sounds like and how well it fits a description; `--timeline`: a whole soundtrack second by second; `--sounds`: every sound of the storyboard heard inside the finished video, exit 1 when one is not what it names |
 | `voice-test PROJECT --text ... --takes @f.json` | short PAID ElevenLabs takes with different settings, measured by Whisper (pick settings) |
+| `voice EP/storyboard.yaml --draft` | voice every line with the free draft voice, no picture: fills the take cache so the later `make --draft` voices nothing; no run folder. Started right after the skeleton, while the scenes are drawn |
+| `assemble EP` | the «assemble» step by code: merge the drawers' `EP/patches/<file>.yaml` into `storyboard.yaml`, rebuild `scenes/PARAMS.md` (an index) and `PARAMS_full.md` (every template's header) from the templates, make missing earshot sounds, then `lint`, `check`, the full `sheet`; exit 1 on a lint error, a `check` blocker or a patch that did not merge |
+| `check EP/storyboard.yaml [--scenes 3,7] [--t mid\|all] [--strict]` | picture checks by code on every scene's live page → `EP/check.md`: black / empty / frozen / jumping frames, the end of the drawn world in a zoom, plates (frame, caption band, overlap, text width, digits, Latin), `window.sceneBoxes(t)` of a template (hero whole, feet on the floor, text inside its object); exit 1 on a `blocker` |
 | `make EP/storyboard.yaml [--draft]` | render; prints the run folder; exit 1 if mechanical QA failed. `--draft` voices with the project's `voice.draft` (free local voice) without touching `project.yaml` |
+| `publish EP [--platform youtube\|tiktok] [--upload] [--at 'YYYY-MM-DD HH:MM'] [--login] [--done URL]` | /publish: QA passed, promo-check, limits, not published yet → `EP/publish_youtube.json`; `--upload` uploads the full final through YouTube Studio / TikTok Studio in the user's Chrome (Playwright, a Chrome profile per project and platform `.cache/publish_profile/<slug>/<platform>`: every project has its own accounts; `--login` signs in once), public at once or scheduled with `--at` and records the link in `EP/published.json` |
 | `frames RUN_DIR [--scenes 3,7]` | frames of the finished video per scene with its line → `RUN_DIR/v01/qa_frames.png`, 6 scenes a page (`_2.png`, ...) |
 
 ## Where things live
@@ -47,6 +52,17 @@ Commands the agents use:
 - `examples/ai-dev-course/` — a finished reference project. `library/` — shared scenes and themes:
   never edit it for one project (copy-scene instead).
 - Formats: `docs/storyboard.md`. The flow: `docs/flow.md`.
+- **Events sit on words, by code.** A scene's event says its word (`flashT: {word: "взорвал"}`, plates `t`, sounds
+  `at`; `factory/word_timing.py`) and every render puts it on that word of its own voice, draft or paid. Nobody
+  tunes seconds by hand; `results.json` → `events` says what second each event got.
+- **A scene is a shell plus layer files** (`<name>.html` with the contract at its top, `<name>_bg.js`,
+  `<name>_obj.js`, the hero rig `_hero.js`; the debug param `only` draws one layer alone): background, objects and
+  character are drawn by different drawers at the same time, each layer is checked right after it is drawn, and a
+  drawer reads only its own file. `scenes/PARAMS.md` is the short index everyone reads; one template's full header
+  is its section of `PARAMS_full.md`.
+- **A scene already shown is reused.** Inside one video, when the next beat happens in a place the viewer has already seen, it is the SAME scene, same view and backdrop, with the new thing added to it (the bulldozer drives into the shot of the glass that is already on screen; it does not get a second, redrawn view of the same ground). A second view or mode of one place is not drawn.
+- **Existing scenes first.** A new scene is drawn only when no existing one shows the thing truthfully: drawing
+  is two thirds of the time and cost of an episode.
 - Speed: scenes are drawn by several browsers at once (`video.cpu_share` of the CPU threads in
   `config.yaml`, 0.8 by default; `VC_RENDER_WORKERS=N` to set the number). `make` prints where the time
   went (voice, scenes, encode, checks) and writes it to `results.json` → `timings`: look there before
@@ -70,10 +86,10 @@ Commands the agents use:
   transitions). Objects belong to the world (light, contact shadow, haze), not pasted on top. Few zooms.
 - **How things look is in `library/look.md`**: bodies (one whole body, a pose of the rig), faces and arms, real face
   and head geometry for people, animals and creatures, reflections and roads that lead somewhere,
-  weight and contact (a seated person sits on the seat, hands touch what they use), gradient light, continuity and a steady camera, human scale, frequent shot and place changes, text
+  weight and contact (a seated person sits on the seat, hands touch what they use), light (smooth gradients; pixel-locked stepped light with rim light, shadows and strength by context in pixel scenes — tuned settings and code in `library/pixel_light.md`), continuity and a steady camera, human scale, frequent shot and place changes, text
   inside its object. Whoever draws, storyboards or checks a picture (storyboarder, dev, sceptic, QA)
   reads it before the work; planner, reviewer and promo do not need it. A break of «one whole body»,
-  «faces read» or «light is a gradient» is a `блокер`, the rest is `важливо`.
+  «faces read» or «light is never a dither grid» is a `блокер`, the rest is `важливо`.
 - **A story has a named hero and runs for at least two episodes.** In a project of stories the main
   character has a name in every episode, however short («Артём», not «один парень»): `hero.name` of the
   project, or the name the planner gives this story. A source without names gets ordinary names of the
@@ -99,12 +115,11 @@ Commands the agents use:
   candidate and plays a short take, it never approves a voice itself. The pool has one voice per
   character archetype: a character gets the voice of its archetype. Voices sound as they are: no
   reverb, filters or other effects, only the leveling.
-- **Scene sounds stay under the voice.** A scene may name its sounds (`sfx` in the storyboard, described in
-  English): steps, a door, wind, a rockfall. They are made by earshot on this machine (`.venv-sfx`, $0, nothing
+- **Scene sounds stay under the voice.** A scene may name its sounds (`sfx` in the storyboard, described in English): steps, a door, an engine, a rockfall. No noise beds: wind, air, «room tone», hiss or rustle under the voice sound like static, not like a place, so they are not used at all; a scene with nothing that makes a distinct sound stays silent. They are made by earshot on this machine (`.venv-sfx`, $0, nothing
   to credit) or taken from Openverse (CC0 / public domain / CC BY only; a CC BY sound is credited in the posting
   package, `sfx-credits`). A sound belongs to what is seen in the frame at that second; it sits 12 dB under the
   voice by default and never closer than 6 dB (QA `sfx_level`); no music under the voice unless the project asks
-  for it. Nobody has heard a sound until earshot's ears did: `sfx` prints how the new file is heard (`ok`, `weak`,
+  for it (`music.file` in `project.yaml`: looped under the whole video, `under_voice_db` 18 by default, never closer than 12; its credit goes into the posting package). Nobody has heard a sound until earshot's ears did: `sfx` prints how the new file is heard (`ok`, `weak`,
   `NOT THIS SOUND`), and `hear RUN --sounds` checks every sound inside the finished video; one that is not what the
   scene names is replaced. `make` never downloads: an Openverse sound is fetched with `sfx` first.
 - **Length margin for the paid voice.** The ElevenLabs final can run ~6% longer than the local

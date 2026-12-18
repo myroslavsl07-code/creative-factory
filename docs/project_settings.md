@@ -34,8 +34,11 @@ Each setting says who reads it: **code** (the CLI checks or renders) or **agents
 | `series.fact_check` | before the plan, check against the source and write down what is confirmed | `true` | orchestrator |
 | `series.next_hook` | the episode ends with a question hook for the next one | `true` | planner |
 | `series.story_parts_min` | one story takes at least this many episodes: every part but the last stops at its most tense moment and sends the viewer to the profile for the next part; `1`: a story in one episode | `2` | orchestrator, planner, sceptic, reviewer |
+| `series.adaptation` | `narrated`: a narrator tells the story over the pictures; `drama`: a cartoon, the characters act in the frame and speak their own lines, the narrator only bridges (at most a third of the lines) | `narrated` | planner, sceptic |
+| `series.episode_sec` | the length of one part, `[min, max]` seconds; with `story_parts_min` ≥ 2 it also sets how long a source story must be (`topics`: parts × seconds × 2.5 words/s × 1.5) | not set | planner, `topics` |
+| `music.file`, `music.under_voice_db` | music under the whole video (a free track in `assets/music/`, its author and licence in `assets/music/music.json`, credited in `promo.md`); looped, faded in and out, `under_voice_db` under the voice (never closer than 12) | none, `18` | render (`sfx.music_bed`) |
 | `series.names` | `invent`: if the source has no names, the heroes get ordinary names of the project's language (Артём, Маша); `keep`: only names from the source | `invent` | planner |
-| `series.topics` | where `factory topics` takes stories from: `source` (`stackexchange` / `reddit`), `sites` or `subreddits`, `period` (`week`/`month`/`year`/`all`), `min_score`, `min_words`, `max_words` | `stackexchange`, `[workplace]`, `all`, `100`, `80`, `900` (for `reddit`: `week`, `500`) | code (`topics`) |
+| `series.topics` | where `factory topics` takes stories from: `source` (`stackexchange` / `reddit`), `sites` or `subreddits`, `period` (`week`/`month`/`year`/`all`), `min_score`, `min_words`, `max_words` | `stackexchange`, `[workplace]`, `all`, `100`, `80`, `900` (for `reddit`: `week`, `500`; a horror genre: horror subreddits, `year`, `200`) | code (`topics`) |
 | `series.episodes` | the list of episode topics in order (may be empty: the planner proposes topics) | `[]` | orchestrator, planner |
 
 ## 3. Length and text rules (`rules`)
@@ -61,7 +64,7 @@ The user's rule: the story is not cut to fit a length. If the story is whole, ra
 | `look.palette` | `invent` (make one up), a path to an image or a list of hex | `invent` | `/new_prod` |
 | `style_refs` | reference images in `assets/` | `[]` | storyboarder |
 | `look.host_share` | share of the time the presenter is in the frame (the rest is animated scenes) | `0.3` | planner |
-| `look.locations` | the places; every return to a location is another angle | `[]` (the planner invents them) | planner, storyboarder |
+| `look.locations` | the places; every return to a location keeps its framing and backdrop | `[]` (the planner invents them) | planner, storyboarder |
 | `look.numbers_on_plates` | `words`: numbers on plates as words (the pixel font confuses 9 and «З») | `words` | storyboarder, reviewer |
 | `hero.kind` | `pixel_character` or `none` | `pixel_character` | storyboarder |
 | `hero.description` | how the hero looks and where it stands | from the user's idea | storyboarder, qa |
@@ -111,8 +114,23 @@ Before any `--spend` the character count is always written into `log.md` and int
 | `promo.series_tag` | one hashtag of the series, never changes after the first post | from the name |
 | `promo.topic_tags` | 1–2 niche hashtags | from the topic |
 | `promo.cover_pattern` | the cover text, `{title}` is the episode title | `<Название> · {title}` |
-| `publish.enabled` | auto-publishing (**not implemented yet**, see `docs/roadmap.md`) | `false` |
-| `publish.schedule` | how often, for example «одна серия в 2 дня» | empty |
+| `publish.manual` (true → the user publishes this project by hand, `publish` refuses), `publish.youtube.visibility` | what `/publish` sets the video to: `public`, `unlisted`, `private` | `public` |
+| `publish.youtube.schedule_time` | the time a scheduled video goes public when the request names only the day («опубликуй завтра») | `18:00` |
+| `publish.tiktok.visibility` | `public` (Everyone), `friends`, `private` (Only you) | `public` |
+| `publish.tiktok.ai_label` | TikTok's «AI-generated content» switch | `false` |
+| `publish.youtube.made_for_kids` | the «made for kids» answer of YouTube | `false` |
+| `publish.youtube.altered_content` | «altered or synthetic content»: `true` only for realistic footage that could be taken for real; stylised animation is `false` | `false` |
+| `publish.schedule` | how often, for example «одна серия в 2 дня» (not used by code yet) | empty |
+
+`/publish` uploads by code: Playwright drives the user's Chrome and sends the full final, no size limit
+(YouTube Shorts and TikTok; Instagram later). **Every project posts to its own accounts**: the login lives in a
+Chrome profile of the project and platform, `.cache/publish_profile/<project slug>/<platform>` (gitignored),
+signed in once by the user with `factory publish <project or EP> --platform <platform> --login`; it does not
+depend on the chat. It publishes only
+when the user's own message asks for it (`/publish ep10`, or «и опубликуй» in the `/video` request): a setting
+never publishes by itself. `factory publish EP` checks QA, promo-check and limits and writes `EP/publish_youtube.json`;
+`--upload` then uploads (`--at "YYYY-MM-DD HH:MM"`: scheduled, public at that local time) and records the link in `EP/published.json` (by hand: `--done URL`), so an episode is
+never posted twice.
 
 ### Story topics (`factory topics PROJECT`)
 
@@ -123,8 +141,13 @@ Picking a topic is counting, no models.
 
 - `stackexchange` (default): no keys needed, 300 requests a day. Sites: `workplace`, `interpersonal`,
   `parenting`, `law`, `travel` and others. The texts are under CC BY-SA: the author and a link to the post go into the video description.
-- `reddit`: the owner creates an app of type «script» at reddit.com/prefs/apps and writes
-  `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` into `.env` themselves. Without keys Reddit does not answer scripts, and this must not be worked around.
+- `reddit`: through the project's own Reddit login in Chrome (`factory topics <slug> --login` once, profile
+  `.cache/publish_profile/<slug>/reddit`, the skill `/stories`): the same top pages the user would open, one per
+  subreddit at a person's pace, read as JSON by code, not by an agent. Anonymous scripts are still not used.
+  If the owner writes `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` (an app of type «script» at reddit.com/prefs/apps)
+  into `.env`, the official API is used instead. A horror `genre` gets horror subreddits and filters when `series.topics`
+  names none (`GENRES` in `factory/topics.py`); nosleep and shortscarystories topics are marked: their authors' permission
+  is needed before a retelling is published.
   A Reddit listing saved from the browser is read with `--from-json file`.
 - A post is someone else's text. The video retells the story in its own words, the link to the post stays in `brief.md`.
 - A topic that was made or rejected is written into `topics_used.txt` (the post id at the start of the line): it will

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from . import project, storyboard
+from . import project, storyboard, word_timing
 from .common import load_config, load_theme
 
 WORDS_PER_SEC = 2.0      # local voice pace, see docs/storyboard.md
@@ -118,6 +118,8 @@ def storyboard_sheet(path: Path | str, out: Path | None = None, at: float = 0.7,
                 continue
             words = len(sc["text"].split())
             dur = max(words / WORDS_PER_SEC / float(sc.get("voice_speed", 1.0)), 1.0) + float(sc.get("pause_after", 0))
+            # no voice yet: an event tied to a word sits at the word's place in the line, at the project's tempo
+            sc, _ = word_timing.resolve_estimated(sc, (sb.get("_rules") or {}).get("words_per_sec") or WORDS_PER_SEC, dur)
             t = float(sc.get("sheet_t", dur * at))
             kind = sc["kind"]
             if kind == "screen":

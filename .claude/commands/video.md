@@ -43,7 +43,9 @@ defaults: `docs/project_settings.md`; a project without the block uses those def
 
 If `series.fact_check` is true and the series file (`series.file`, e.g. `series.md` in the project)
 is used and the episode has no `facts.md` yet: check the facts against `series.fact_sources`
-before the planner (`web-fetch` agents can read the pages, several in one message), and write `facts.md` in the
+before the planner — ONE `web-fetch` agent with `model: haiku` (finding pages and copying dates and numbers is
+simple work: the cheap model does it, the `reviewer` checks the result; give it every question and source in one
+prompt and ask for the facts, not the pages) — and write `facts.md` in the
 EPISODE folder: only confirmed facts with their source, `## Do not use` for what is not confirmed, and
 `## How it looked` for what the sources say about the look of the places and events (shape, scale, what was and
 was not there). Number and name wordings are kept in the project's language, ready for the voice. One file per
@@ -58,15 +60,32 @@ stay there. Numbers in the video come only from the episode's facts.
    drawn as the usual picture and not as the thing looked, a place held too long, too long without the hero.
    Objections → the `planner` fixes the plan once; no second plan round. If `plot` is in `ask_user`: show the
    plot (one line per beat), wait.
-2. Storyboard. Drawing new scenes is where the time goes, so they are drawn side by side:
-   - the plan's `New visuals` needs two or more template files → `storyboarder` «skeleton» (writes
-     `storyboard.yaml` and `scenes_todo.md`) → one `storyboarder` «draw one file» per section of `scenes_todo.md`,
-     ALL in one message (up to 5 at once; never two on the same file) → `storyboarder` «assemble» (params, sounds,
-     `lint`, the sheet);
-   - fewer → one `storyboarder` does the whole job.
-   A fix round goes the same way: group the defects by template file (the sceptic and QA name the file) → one
-   drawer per file in one message → «assemble», which re-renders and looks only at the changed scenes
-   (`sheet --scenes`) and then renders the full sheet once.
+2. Storyboard. Drawing new scenes is where the time and the tokens go (two thirds of an episode), so: existing
+   scenes first, new ones in small layer files drawn side by side, and everything a script can do is done by a
+   script.
+   - `storyboarder` «skeleton»: writes `storyboard.yaml` (events bound to words, see below) and, when something
+     has to be drawn, `scenes_todo.md` with one section per LAYER FILE. No `scenes_todo.md` → nothing new: run
+     `factory assemble EP` and go to 4.
+   - The text of the voice is fixed now, so in the SAME message that starts the drawers run
+     `factory voice EP/storyboard.yaml --draft` in the background: the free voice (5 minutes of an episode) is
+     in the cache by the time the pictures are ready.
+   - One `storyboarder` «draw one layer» per section of `scenes_todo.md`, ALL in one message (up to 8 at once;
+     never two on the same file). A new scene is three kinds of layers — background, objects, character — so its
+     background, its objects and a new pose of the hero are drawn at the same time by three drawers.
+   - As each drawer returns, start its checker at once, without waiting for the other drawers: `sceptic` «layer
+     check» with the kind of the layer (`background` | `objects` | `character`), the layer file and the scenes
+     that use it. Defects → back to the SAME drawer (`SendMessage`, it has the context), one return per layer;
+     what is still open after it goes into `debate.md` for the round of step 4.
+   - `factory assemble EP` (a script, no agent): merges the drawers' `patches/*.yaml` into the storyboard,
+     rebuilds `PARAMS.md`, makes the missing sounds, runs `lint`, `check` (the picture checks done by code:
+     plates, text, empty or frozen frames, world edges, a cropped hero) and the full `sheet`. Its findings go
+     back to the drawer of that file like a checker's defects.
+   A fix round goes the same way: group the defects by layer file (the sceptic and QA name the file) → one
+   drawer per file in one message → `factory assemble EP` (`sheet --scenes` for the changed scenes).
+   **Events are bound to words, not to seconds.** In the storyboard an event of a scene says its word
+   (`flashT: {word: "взорвал"}`, plates `t`, sounds `at`; «Events on words» in `docs/storyboard.md`) and the
+   render puts it on that word of whichever voice it renders — the draft voice, then the paid one. Nobody tunes
+   seconds by hand any more; a plain number stays only for an event that belongs to no word.
 3. **Style not approved** (`approved: false` in the project's `theme.yaml`): show the user the
    sheet (path + 1 line per scene) and ask "у тому напрямку?" before going on. Their fixes go to
    `feedback.md` → back to 2 (or 1 if the story changes). When they approve the style, run
@@ -89,7 +108,9 @@ show the sheet (path + one line per scene) and wait for OK before rendering.
 
 ## 3. Draft: dev ↔ QA (max `qa_tries`, $0)
 
-`dev` renders → `qa` checks → `НЕ ПРОЙШЛО` → `dev` fixes from `qa.md` → `qa` again. If the dev
+Render the draft yourself (`make EP/storyboard.yaml --draft`, about a minute: the voice is in the cache and
+the events sit on their words by code), run `hear RUN --sounds`, then `qa` checks. The `dev` is called only when
+something has to be fixed: `НЕ ПРОЙШЛО` → `dev` fixes from `qa.md` → `qa` again. If the dev
 changed the voice text, the reviewer checks the storyboard again before the next render. After
 `qa_tries` failed tries: stop, show the user `qa.md`, ask (a failed QA is never decided alone).
 A story project (`series.topics` in `project.yaml`): when the user gave no topic, run `factory topics <slug>`,
@@ -135,12 +156,15 @@ changed. Ask what to fix. Not in `ask_user` → the draft that passed QA counts 
      final ran ~12% longer than the draft in the first test (59.7 s vs 53 s): keep that margin.
   2. Count the characters; above `automation.max_paid_chars` stop and ask. Say the count to the user and
      in `log.md`, then exactly ONE `make EP/storyboard.yaml --spend`.
-  3. Re-time to the paid voice for $0: the dev tunes the params to the new `timeline.json`, then
-     `make EP/storyboard.yaml --reuse PAID_RUN --redo-picture 1,2,...,N` (all scenes). Never a second
+  3. No re-timing by hand: events bound to words already sit on the words of the paid voice in that render.
+     Only a picture fix or an event still written as a plain number needs
+     `make EP/storyboard.yaml --reuse PAID_RUN --redo-picture <scenes>` ($0). Never a second
      `--spend`; a final still too long is tightened with `voice_max_gap`.
   4. `qa` checks the final. If `final` is in `ask_user`: show it and wait.
 - **Promo**: if `automation.promo` is true, run `/promo` for the episode.
-- Done: say where the files are (final run folder, `promo.md`).
+- **Publish**: only if the user's own `/video` message asked to publish («и опубликуй»): run `/publish` for
+  the episode (YouTube for now). A setting alone never publishes.
+- Done: say where the files are (final run folder, `promo.md`, the link if published).
 
 ## Rules
 

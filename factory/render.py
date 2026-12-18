@@ -192,6 +192,11 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
     `reuse` {beat index: (segment file, shot kind)}: segments of an earlier run copied as they are
     (see factory/splice.py); their frame count must match the new timeline."""
     w, h, fps = cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"]
+    # events tied to a spoken word ({word: ...}) become seconds of THIS voice; plain numbers stay as they are
+    from . import word_timing
+    variant, events = word_timing.resolve_variant(variant, timeline)
+    for e in events:
+        print(f"  event scene {e['scene']} {e['path']}: «{e['matched']}» -> {e['t']:.2f} s ({e['at']:.2f} s of the video, {e['source']})", flush=True)
     work = vdir / "_work"
     work.mkdir(exist_ok=True)
     theme = load_theme(variant.get("theme"))
@@ -307,7 +312,7 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
         for name, out in zip(names, pool.map(lambda n: export(master, vdir / f"final_{n}.mp4", *EXPORTS[n]), names)):
             outputs[name] = out.name
     return {"outputs": outputs, "duration": round(total, 3), "hook_end": round(hook_end, 3), "shots": shots,
-            **({"sfx": sounds} if sounds else {}),
+            **({"sfx": sounds} if sounds else {}), **({"events": events} if events else {}),
             "timings": {"scenes": round(t_scenes - t_start, 1), "encode": round(time.monotonic() - t_scenes, 1),
                         "render_workers": workers}}
 
