@@ -132,6 +132,14 @@
    "gym_fg",
    "gym_2x_fg"
   ],
+  "gym_after": [
+   "sky_dusk",
+   "gym_after",
+   "gym_after_2x",
+   "gym_after_em",
+   "gym_after_fg",
+   "gym_after_2x_fg"
+  ],
   "ring": [
    "sky_dusk",
    "ring",
@@ -961,6 +969,19 @@
   "gym_2x_fg": [
    "gym_2x_fg"
   ],
+  "gym_after": [
+   "gym_after",
+   "gym_after_2x"
+  ],
+  "gym_after_2x_fg": [
+   "gym_after_2x_fg"
+  ],
+  "gym_after_em": [
+   "gym_after_em"
+  ],
+  "gym_after_fg": [
+   "gym_after_fg"
+  ],
   "gym_em": [
    "gym_em"
   ],
@@ -1660,6 +1681,14 @@
    "gym_em",
    "gym_fg",
    "gym_2x_fg"
+  ],
+  "gym_after": [
+   "sky_dusk",
+   "gym_after",
+   "gym_after_2x",
+   "gym_after_em",
+   "gym_after_fg",
+   "gym_after_2x_fg"
   ],
   "ring": [
    "sky_dusk",

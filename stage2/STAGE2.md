@@ -70,7 +70,7 @@ The one who speaks opens his mouth by himself: the engine finds the hero by `spe
 | `pose`, `poses` | settled pose; `[[t, name, seconds of the change]]`. Combine: `"sitchair+eatN+tellF"` = legs of the first, then arms (a pose gives both arms, an arm name ends with N = near, F = far; with a number after it, `stirF27`, it is far too). `+ph=150` raises the pelvis |
 | `emo`, `emos` | mood; `[[t, name, seconds]]` |
 | `acts` | `[[t, name, {on, ...}]]`: t is the moment that counts (the blow lands). See below |
-| `way` | `[[t, x, gy, s], ...]`: he walks there, runs if it is fast. `gait: walk, run, sneak, fly, hop` |
+| `way` | `[[t, x, gy, s], ...]`: he walks there, runs if it is fast. `gait: walk, run, sneak, fly, hop`; `hop` with `legUp: alt` = he skips, the legs take turns |
 | `look` | a hero's name, `cam`, `up`, `down`, `away`, `back`, `side`, `fwd`, or `[[t, what], ...]`. An array `[x, y]` = directions of the PICTURE: + right, - left, whatever his `dir` is |
 | `stare` | `1` or the second from which his eyes do not wander: a still look into the camera with `look: cam` |
 | `hold`, `holds` | a thing in a hand: `hold: can, holdHand: R` (R, L his own; N, F near, far); `holds: [[t, "can", "R"], [t2, null]]` |
@@ -88,7 +88,7 @@ The one who speaks opens his mouth by himself: the engine finds the hero by `spe
 | `ord` | who covers whom: default = the feet row; higher = in front |
 | `flesh` | skeleton: `[[t, 0..3, seconds]]` grows flesh back |
 | `with` | clothes and body changes: `{noShin: "R"}` ... |
-| also | `wink: t`, `halves: [t, 1.4]` (eyes blink one by one: two inside), `tears`, `tearsFrom`, `blush`, `gloom`, `shiver: [[t, 0..1]]`, `eyesGlow: "#7ff0ff"`, `gog: [t, seconds, from, to]` (goggles), `nosword`, `noshadow`, `air` (no floor under him), `gest: 0` (no hands of his own while he talks), `idle`, `beat` |
+| also | `wink: t`, `halves: [t, 1.4]` (eyes blink one by one: two inside), `openAt: [t1, t2]` (he wakes: the near eye opens at t1, the far one at t2), `tears`, `tearsFrom`, `blush`, `gloom`, `shiver: [[t, 0..1]]`, `eyesGlow: "#7ff0ff"`, `gog: [t, seconds, from, to]` (goggles), `nosword`, `noshadow`, `air` (no floor under him), `gest: 0` (no hands of his own while he talks), `idle`, `beat` |
 
 **acts** (moves.jpg). Blows need `on: "name"`: he steps in, hits, the other is hurt by himself (`react: "fly"` or `"none"` to change it, `pow: 1.5` harder, `part: "chest"`): jab cross hook upper punchdown slam kick spin push2 slap headbutt. `{at: [x, y]}` instead of `on`: the blow lands at a point of the world (a wall, a plate); `{star: 0}` = no star. Hurt: hurt1 hurt2 hurt3 hurtup shoved flinch recoil `fly {dist, h}` `faint {back: 1}` stumble. Dodges: duck leanback sidestep block. Jumps: `jump {dist, h}` `land {h}` (falls into the frame and lands at t) hop. Small: getup nod shake laugh sob snap clap knock bow stab throw catch stamp shrug `drop`. The time of the act is the hit: leave 0.4 s before it.
 **Parts of a hero** for `at`, `on:` and so on: `name.handR` (hand fist palm elbow foot shoulder knee + R L N F), head face mouth eyes crown chin ear chest back belly hip feet over side.
@@ -189,7 +189,8 @@ Tools: `cel(path, ramp, {sh, dsh, hl, line, in})` a shaded shape; `cut([[x, y, b
 - A hero pressed under the top line or behind the icon: look at the first and the last frame of every scene.
 - The same thing given to `hold` and as a prop: two things in the frame.
 - A free thing in a close-up with world points: it flies out of the frame. For a thing at the edge of the screen (a microphone, a fist): `scr: 1` and screen points.
-- `palm`, `crush`, `page`, `bigfist`, things with `scr: 1` or `ord: 900` and more lie in front of everything, also of the front layer of the place.
+- `palm`, `crush`, `page`, `bigfist`, things with `scr: 1` or `ord: 900` and more lie in front of everything, also of the front layer of the place. A big hand or leg drawn by your own file needs `ord: 950`, else the front layer hides all below row 360.
+- In a later scene of one take `t, at, fromT, untilT, from, until, way, keys` of fx and props are moved to its start by themselves; other times (`hit`, `flat`, `fold`) are not: count them from the first scene of the take.
 
 ## 15. What the critics found in the first seven episodes (avoid it from the start)
 

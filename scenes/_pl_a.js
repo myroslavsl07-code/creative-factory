@@ -25,7 +25,8 @@ Object.assign(PLACES, {
   corridor_broken: { sky: "sky_dusk", clouds: [], light: "corridor", floor: 322, hy: 200, mist: "#141f5c", motes: "#7fb6ff", ...CORR },
   corridor_open: { sky: "sky_dusk", clouds: [], light: "corridor_open", floor: 322, hy: 200, mist: "#5f86d8", motes: "#e2f6ff", ...CORR },
   corridor_broken_open: { sky: "sky_dusk", clouds: [], light: "corridor_open", floor: 322, hy: 200, mist: "#5f86d8", motes: "#e2f6ff", ...CORR },
-  gym: { sky: "sky_dusk", clouds: [], light: "gym", floor: 322, hy: 200, mist: "#4a66b4", motes: "#cfe4ff", gauge: [230.8, 133.1, 23.2] },   // gauge: middle and radius of the empty glass on the machine
+  gym: { sky: "sky_dusk", clouds: [], light: "gym", floor: 322, hy: 200, mist: "#4a66b4", motes: "#cfe4ff", gauge: [230.8, 133.1, 23.2] },
+  gym_after: { sky: "sky_dusk", clouds: [], light: "gym", floor: 322, hy: 200, mist: "#4a66b4", motes: "#cfe4ff", gauge: [230.8, 133.1, 23.2] },   // the steel plate is torn off the machine   // gauge: middle and radius of the empty glass on the machine
   // live crowd: ring -> crowd -> mid (ropes, posts, canvas) -> heroes -> ring_fg. screen = empty glass [x, y, w, h]
   ring: { sky: "sky_dusk", clouds: [], light: "ring", floor: 322, hy: 200, mist: "#22307c", motes: "#cfeaff", mid: "ring_mid", screen: [65, 62, 140, 54] },
   // school_hall: the windows are holes, the sky is seen through them. windows = their corners [left-top x, y, right-top, right-bottom, left-bottom], near -> far: draw flashes there
