@@ -1,0 +1,1958 @@
+{
+ "dir": "bg",
+ "always": [
+  "scrap"
+ ],
+ "place": {
+  "slab": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "slab",
+   "slab_fg",
+   "slab_em"
+  ],
+  "lake": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "lake",
+   "lake_fg",
+   "lake_em"
+  ],
+  "canyon": [
+   "sky_dusk",
+   "canyon",
+   "canyon_fg",
+   "canyon_em"
+  ],
+  "dump": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "dump",
+   "dump_fg",
+   "dump_em"
+  ],
+  "road": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "road",
+   "road_fg",
+   "road_em"
+  ],
+  "horizon": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "horizon",
+   "horizon_em"
+  ],
+  "ridge": [
+   "sky_red",
+   "cl_red",
+   "ridge",
+   "ridge_fg",
+   "ridge_em"
+  ],
+  "bridge": [
+   "sky_dusk",
+   "cl_far",
+   "bridge",
+   "bridge_em",
+   "bridge_fg"
+  ],
+  "bridge_hit": [
+   "sky_dusk",
+   "cl_far",
+   "bridge_hit",
+   "bridge_hit_em",
+   "bridge_hit_fg"
+  ],
+  "rails": [
+   "sky_dusk",
+   "cl_far"
+  ],
+  "school": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "school",
+   "school_fg",
+   "school_em"
+  ],
+  "godfall": [
+   "sky_red",
+   "cl_red",
+   "godfall",
+   "godfall_fg",
+   "godfall_em"
+  ],
+  "sky": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "cl_near",
+   "cl_sea"
+  ],
+  "corridor": [
+   "sky_dusk",
+   "corridor",
+   "corridor_2x",
+   "corridor_em"
+  ],
+  "corridor_broken": [
+   "sky_dusk",
+   "corridor_broken",
+   "corridor_broken_2x",
+   "corridor_broken_em",
+   "corridor_broken_fg",
+   "corridor_broken_2x_fg"
+  ],
+  "corridor_open": [
+   "sky_dusk",
+   "corridor_open",
+   "corridor_open_2x",
+   "corridor_open_em"
+  ],
+  "corridor_broken_open": [
+   "sky_dusk",
+   "corridor_broken_open",
+   "corridor_broken_open_2x",
+   "corridor_broken_open_em",
+   "corridor_broken_open_fg",
+   "corridor_broken_open_2x_fg"
+  ],
+  "gym": [
+   "sky_dusk",
+   "gym",
+   "gym_2x",
+   "gym_em",
+   "gym_fg",
+   "gym_2x_fg"
+  ],
+  "ring": [
+   "sky_dusk",
+   "ring",
+   "ring_2x",
+   "ring_em",
+   "ring_fg",
+   "ring_2x_fg",
+   "ring_mid",
+   "ring_2x_mid"
+  ],
+  "school_hall": [
+   "sky_dusk",
+   "school_hall",
+   "school_hall_2x",
+   "school_hall_em"
+  ],
+  "canteen": [
+   "sky_dusk",
+   "cl_far",
+   "canteen",
+   "canteen_2x",
+   "canteen_em",
+   "canteen_mid",
+   "canteen_2x_mid"
+  ],
+  "stairs": [
+   "sky_dusk",
+   "cl_far",
+   "stairs",
+   "stairs_2x",
+   "stairs_em"
+  ],
+  "stairs_hole": [
+   "sky_dusk",
+   "cl_far",
+   "stairs_hole",
+   "stairs_hole_2x",
+   "stairs_hole_em"
+  ],
+  "street_day": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "street_day",
+   "street_day_2x",
+   "street_day_em"
+  ],
+  "mountain": [
+   "sky_dusk",
+   "mountain",
+   "mountain_2x",
+   "mountain_em",
+   "mountain_fg",
+   "mountain_2x_fg"
+  ],
+  "machine": [
+   "sky_dusk",
+   "machine",
+   "machine_2x",
+   "machine_em",
+   "machine_fg",
+   "machine_2x_fg",
+   "machine_mid",
+   "machine_2x_mid"
+  ],
+  "warehouse": [
+   "sky_dusk",
+   "warehouse",
+   "warehouse_2x",
+   "warehouse_em",
+   "warehouse_fg",
+   "warehouse_2x_fg"
+  ],
+  "backyard": [
+   "sky_dusk",
+   "cl_far",
+   "backyard",
+   "backyard_2x",
+   "backyard_em",
+   "backyard_fg",
+   "backyard_2x_fg"
+  ],
+  "restaurant": [
+   "sky_dusk",
+   "restaurant",
+   "restaurant_2x",
+   "restaurant_em",
+   "restaurant_fg",
+   "restaurant_2x_fg"
+  ],
+  "street": [
+   "sky_dusk",
+   "cl_far",
+   "street",
+   "street_2x",
+   "street_em"
+  ],
+  "room": [
+   "sky_dusk",
+   "room",
+   "room_2x",
+   "room_em",
+   "room_fg",
+   "room_2x_fg"
+  ],
+  "airship_hatch": [
+   "sky_dusk",
+   "cl_far",
+   "airship_hatch",
+   "airship_hatch_2x",
+   "airship_hatch_em",
+   "airship_hatch_fg",
+   "airship_hatch_2x_fg"
+  ],
+  "island_sky": [
+   "sky_dusk",
+   "island_sky",
+   "island_sky_2x",
+   "island_sky_em",
+   "island_sky_fg",
+   "island_sky_2x_fg"
+  ],
+  "lagoon": [
+   "sky_dusk",
+   "cl_far",
+   "lagoon",
+   "lagoon_2x",
+   "lagoon_em",
+   "lagoon_fg",
+   "lagoon_2x_fg"
+  ],
+  "forge": [
+   "sky_dusk",
+   "cl_far",
+   "forge",
+   "forge_2x",
+   "forge_em",
+   "forge_fg",
+   "forge_2x_fg",
+   "forge_anvil",
+   "forge_anvil_2x"
+  ],
+  "airship_deck": [
+   "sky_dusk",
+   "airship_deck",
+   "airship_deck_2x",
+   "airship_deck_em",
+   "airship_deck_fg",
+   "airship_deck_2x_fg"
+  ],
+  "hill": [
+   "sky_dusk",
+   "cl_far",
+   "hill",
+   "hill_2x",
+   "hill_em",
+   "hill_fg",
+   "hill_2x_fg"
+  ],
+  "jungle_night": [
+   "sky_storm",
+   "jungle_night",
+   "jungle_night_2x",
+   "jungle_night_em",
+   "jungle_night_fg",
+   "jungle_night_2x_fg",
+   "jungle_night_mid",
+   "jungle_night_2x_mid"
+  ],
+  "cave": [
+   "sky_storm",
+   "cave",
+   "cave_2x",
+   "cave_em",
+   "cave_fg",
+   "cave_2x_fg"
+  ],
+  "tent": [
+   "sky_storm",
+   "tent",
+   "tent_2x",
+   "tent_em",
+   "tent_fg",
+   "tent_2x_fg"
+  ],
+  "glade": [
+   "sky_storm",
+   "glade",
+   "glade_2x",
+   "glade_em",
+   "glade_fg",
+   "glade_2x_fg",
+   "glade_mid",
+   "glade_2x_mid"
+  ],
+  "ward": [
+   "sky_dusk",
+   "ward",
+   "ward_2x",
+   "ward_em",
+   "ward_fg",
+   "ward_2x_fg"
+  ],
+  "hill_top": [
+   "sky_dusk",
+   "cl_far",
+   "hill_top",
+   "hill_top_2x",
+   "hill_top_em",
+   "hill_top_fg",
+   "hill_top_2x_fg"
+  ],
+  "hill_burnt": [
+   "sky_dusk",
+   "cl_far",
+   "hill_burnt",
+   "hill_burnt_2x",
+   "hill_burnt_em",
+   "hill_burnt_fg",
+   "hill_burnt_2x_fg"
+  ],
+  "train": [
+   "sky_dusk",
+   "train",
+   "train_2x",
+   "train_em",
+   "train_fg",
+   "train_2x_fg",
+   "train_mid",
+   "train_2x_mid",
+   "train_mid2",
+   "train_2x_mid2"
+  ],
+  "train_night": [
+   "sky_dusk",
+   "train_night",
+   "train_night_2x",
+   "train_night_em",
+   "train_night_fg",
+   "train_night_2x_fg"
+  ],
+  "office": [
+   "sky_dusk",
+   "office",
+   "office_2x",
+   "office_em",
+   "office_fg",
+   "office_2x_fg",
+   "office_mid",
+   "office_2x_mid"
+  ],
+  "gate": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "gate",
+   "gate_2x",
+   "gate_em",
+   "gate_fg",
+   "gate_2x_fg"
+  ],
+  "locker": [
+   "sky_dusk",
+   "locker",
+   "locker_2x",
+   "locker_em",
+   "locker_fg",
+   "locker_2x_fg"
+  ],
+  "mansion": [
+   "sky_dusk",
+   "mansion",
+   "mansion_2x",
+   "mansion_em",
+   "mansion_fg",
+   "mansion_2x_fg",
+   "mansion_mid",
+   "mansion_2x_mid"
+  ],
+  "shuttle": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "shuttle",
+   "shuttle_2x",
+   "shuttle_em",
+   "shuttle_fg",
+   "shuttle_2x_fg"
+  ],
+  "corridor_h": [
+   "sky_dusk",
+   "corridor_h",
+   "corridor_h_2x",
+   "corridor_h_em"
+  ],
+  "sky_city": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "sky_city",
+   "sky_city_2x",
+   "sky_city_em",
+   "sky_city_fg",
+   "sky_city_2x_fg"
+  ],
+  "mansion_gate": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "mansion_gate",
+   "mansion_gate_2x",
+   "mansion_gate_em"
+  ],
+  "exam": [
+   "sky_dusk",
+   "exam",
+   "exam_2x",
+   "exam_em"
+  ],
+  "exam_hit": [
+   "sky_dusk",
+   "exam_hit",
+   "exam_hit_2x",
+   "exam_hit_em"
+  ],
+  "exam_hole": [
+   "sky_dusk",
+   "exam_hole",
+   "exam_hole_2x",
+   "exam_hole_em"
+  ],
+  "square": [
+   "sky_dusk",
+   "cl_far",
+   "square",
+   "square_2x",
+   "square_em",
+   "square_mid",
+   "square_2x_mid"
+  ],
+  "roof": [
+   "sky_dusk",
+   "roof",
+   "roof_2x",
+   "roof_em"
+  ],
+  "heart_room": [
+   "sky_dusk",
+   "heart_room",
+   "heart_room_2x",
+   "heart_room_em"
+  ],
+  "worst_yard": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "worst_yard",
+   "worst_yard_2x",
+   "worst_yard_em"
+  ],
+  "worst_meter": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "worst_meter",
+   "worst_meter_2x",
+   "worst_meter_em"
+  ],
+  "worst_yard_snow": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "worst_yard_snow",
+   "worst_yard_snow_2x",
+   "worst_yard_snow_em"
+  ],
+  "worst_yard_night": [
+   "sky_dusk",
+   "cl_far",
+   "worst_yard_night",
+   "worst_yard_night_2x",
+   "worst_yard_night_em"
+  ],
+  "worst_yard_burnt": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "worst_yard_burnt",
+   "worst_yard_burnt_2x",
+   "worst_yard_burnt_em"
+  ],
+  "heavy_hall": [
+   "sky_dusk",
+   "heavy_hall",
+   "heavy_hall_2x",
+   "heavy_hall_em"
+  ],
+  "silver_lab": [
+   "sky_dusk",
+   "silver_lab",
+   "silver_lab_2x",
+   "silver_lab_em",
+   "silver_lab_mid",
+   "silver_lab_2x_mid"
+  ],
+  "boiler": [
+   "sky_dusk",
+   "boiler",
+   "boiler_2x",
+   "boiler_em",
+   "boiler_mid",
+   "boiler_2x_mid"
+  ],
+  "tent_empty": [
+   "sky_storm",
+   "tent_empty",
+   "tent_empty_2x",
+   "tent_empty_em"
+  ]
+ },
+ "scene": {
+  "fly": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   {
+    "seq": "flyp/%04d",
+    "name": "fly%04d",
+    "fps": 30,
+    "from": "frame0",
+    "last": 284
+   }
+  ],
+  "pov": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "cl_near",
+   "ship_side",
+   "ship_low"
+  ],
+  "giant": [
+   "ship_side",
+   "ship_low"
+  ],
+  "hatch": [
+   "ship_shut",
+   "ship_open"
+  ],
+  "ride": [
+   "ship_low"
+  ],
+  "cpuhand": [
+   "cpu"
+  ],
+  "rails": [
+   "sky_dusk",
+   "cl_far",
+   {
+    "seq": "railp/%04d",
+    "name": "rail%04d",
+    "fps": 30,
+    "from": "frame0",
+    "last": 95
+   }
+  ]
+ },
+ "fleet": [
+  "ship_side"
+ ],
+ "hold": {
+  "cpu": [
+   "cpu"
+  ]
+ },
+ "k": {
+  "cpu": [
+   "cpu"
+  ]
+ },
+ "fleetFront": [
+  "ship_side"
+ ],
+ "voice": true,
+ "img": {
+  "airship_deck": [
+   "airship_deck",
+   "airship_deck_2x"
+  ],
+  "airship_deck_2x_fg": [
+   "airship_deck_2x_fg"
+  ],
+  "airship_deck_em": [
+   "airship_deck_em"
+  ],
+  "airship_deck_fg": [
+   "airship_deck_fg"
+  ],
+  "airship_hatch": [
+   "airship_hatch",
+   "airship_hatch_2x"
+  ],
+  "airship_hatch_2x_fg": [
+   "airship_hatch_2x_fg"
+  ],
+  "airship_hatch_em": [
+   "airship_hatch_em"
+  ],
+  "airship_hatch_fg": [
+   "airship_hatch_fg"
+  ],
+  "backyard": [
+   "backyard",
+   "backyard_2x"
+  ],
+  "backyard_2x_fg": [
+   "backyard_2x_fg"
+  ],
+  "backyard_em": [
+   "backyard_em"
+  ],
+  "backyard_fg": [
+   "backyard_fg"
+  ],
+  "beast_eye_half": [
+   "beast_eye_half",
+   "beast_eye_half_2x"
+  ],
+  "beast_eye_half_em": [
+   "beast_eye_half_em"
+  ],
+  "beast_eye_open": [
+   "beast_eye_open",
+   "beast_eye_open_2x"
+  ],
+  "beast_eye_open_em": [
+   "beast_eye_open_em"
+  ],
+  "beast_eye_shut": [
+   "beast_eye_shut",
+   "beast_eye_shut_2x"
+  ],
+  "beast_hand": [
+   "beast_hand",
+   "beast_hand_2x"
+  ],
+  "beast_lie": [
+   "beast_lie",
+   "beast_lie_2x"
+  ],
+  "beast_lie_half": [
+   "beast_lie_half",
+   "beast_lie_half_2x"
+  ],
+  "beast_lie_half_em": [
+   "beast_lie_half_em"
+  ],
+  "beast_lie_open": [
+   "beast_lie_open",
+   "beast_lie_open_2x"
+  ],
+  "beast_lie_open_em": [
+   "beast_lie_open_em"
+  ],
+  "beast_pupil": [
+   "beast_pupil",
+   "beast_pupil_2x"
+  ],
+  "beast_up": [
+   "beast_up",
+   "beast_up_2x"
+  ],
+  "beast_up_em": [
+   "beast_up_em"
+  ],
+  "beast_up_open": [
+   "beast_up_open",
+   "beast_up_open_2x"
+  ],
+  "beast_up_open_em": [
+   "beast_up_open_em"
+  ],
+  "beast_up_tent": [
+   "beast_up_tent",
+   "beast_up_tent_2x"
+  ],
+  "boiler": [
+   "boiler",
+   "boiler_2x"
+  ],
+  "boiler_2x_mid": [
+   "boiler_2x_mid"
+  ],
+  "boiler_em": [
+   "boiler_em"
+  ],
+  "boiler_mid": [
+   "boiler_mid"
+  ],
+  "bridge": [
+   "bridge"
+  ],
+  "bridge_em": [
+   "bridge_em"
+  ],
+  "bridge_fg": [
+   "bridge_fg"
+  ],
+  "bridge_hit": [
+   "bridge_hit"
+  ],
+  "bridge_hit_em": [
+   "bridge_hit_em"
+  ],
+  "bridge_hit_fg": [
+   "bridge_hit_fg"
+  ],
+  "canteen": [
+   "canteen",
+   "canteen_2x"
+  ],
+  "canteen_2x_mid": [
+   "canteen_2x_mid"
+  ],
+  "canteen_em": [
+   "canteen_em"
+  ],
+  "canteen_mid": [
+   "canteen_mid"
+  ],
+  "cave": [
+   "cave",
+   "cave_2x"
+  ],
+  "cave_2x_fg": [
+   "cave_2x_fg"
+  ],
+  "cave_em": [
+   "cave_em"
+  ],
+  "cave_fg": [
+   "cave_fg"
+  ],
+  "cl_day_c": [
+   "cl_day_c"
+  ],
+  "cl_dayfar_c": [
+   "cl_dayfar_c"
+  ],
+  "cl_far": [
+   "cl_far"
+  ],
+  "corridor": [
+   "corridor",
+   "corridor_2x"
+  ],
+  "corridor_broken": [
+   "corridor_broken",
+   "corridor_broken_2x"
+  ],
+  "corridor_broken_2x_fg": [
+   "corridor_broken_2x_fg"
+  ],
+  "corridor_broken_em": [
+   "corridor_broken_em"
+  ],
+  "corridor_broken_fg": [
+   "corridor_broken_fg"
+  ],
+  "corridor_broken_open": [
+   "corridor_broken_open",
+   "corridor_broken_open_2x"
+  ],
+  "corridor_broken_open_2x_fg": [
+   "corridor_broken_open_2x_fg"
+  ],
+  "corridor_broken_open_em": [
+   "corridor_broken_open_em"
+  ],
+  "corridor_broken_open_fg": [
+   "corridor_broken_open_fg"
+  ],
+  "corridor_em": [
+   "corridor_em"
+  ],
+  "corridor_h": [
+   "corridor_h",
+   "corridor_h_2x"
+  ],
+  "corridor_h_em": [
+   "corridor_h_em"
+  ],
+  "corridor_open": [
+   "corridor_open",
+   "corridor_open_2x"
+  ],
+  "corridor_open_em": [
+   "corridor_open_em"
+  ],
+  "exam": [
+   "exam",
+   "exam_2x"
+  ],
+  "exam_em": [
+   "exam_em"
+  ],
+  "exam_hit": [
+   "exam_hit",
+   "exam_hit_2x"
+  ],
+  "exam_hit_em": [
+   "exam_hit_em"
+  ],
+  "exam_hole": [
+   "exam_hole",
+   "exam_hole_2x"
+  ],
+  "exam_hole_em": [
+   "exam_hole_em"
+  ],
+  "forge": [
+   "forge",
+   "forge_2x"
+  ],
+  "forge_2x_fg": [
+   "forge_2x_fg"
+  ],
+  "forge_anvil": [
+   "forge_anvil",
+   "forge_anvil_2x"
+  ],
+  "forge_em": [
+   "forge_em"
+  ],
+  "forge_fg": [
+   "forge_fg"
+  ],
+  "gate": [
+   "gate",
+   "gate_2x"
+  ],
+  "gate_2x_fg": [
+   "gate_2x_fg"
+  ],
+  "gate_em": [
+   "gate_em"
+  ],
+  "gate_fg": [
+   "gate_fg"
+  ],
+  "glade": [
+   "glade",
+   "glade_2x"
+  ],
+  "glade_2x_fg": [
+   "glade_2x_fg"
+  ],
+  "glade_2x_mid": [
+   "glade_2x_mid"
+  ],
+  "glade_em": [
+   "glade_em"
+  ],
+  "glade_fg": [
+   "glade_fg"
+  ],
+  "glade_mid": [
+   "glade_mid"
+  ],
+  "gym": [
+   "gym",
+   "gym_2x"
+  ],
+  "gym_2x_fg": [
+   "gym_2x_fg"
+  ],
+  "gym_em": [
+   "gym_em"
+  ],
+  "gym_fg": [
+   "gym_fg"
+  ],
+  "heart_room": [
+   "heart_room",
+   "heart_room_2x"
+  ],
+  "heart_room_em": [
+   "heart_room_em"
+  ],
+  "heavy_hall": [
+   "heavy_hall",
+   "heavy_hall_2x"
+  ],
+  "heavy_hall_em": [
+   "heavy_hall_em"
+  ],
+  "hill": [
+   "hill",
+   "hill_2x"
+  ],
+  "hill_2x_fg": [
+   "hill_2x_fg"
+  ],
+  "hill_burnt": [
+   "hill_burnt",
+   "hill_burnt_2x"
+  ],
+  "hill_burnt_2x_fg": [
+   "hill_burnt_2x_fg"
+  ],
+  "hill_burnt_em": [
+   "hill_burnt_em"
+  ],
+  "hill_burnt_fg": [
+   "hill_burnt_fg"
+  ],
+  "hill_em": [
+   "hill_em"
+  ],
+  "hill_fg": [
+   "hill_fg"
+  ],
+  "hill_top": [
+   "hill_top",
+   "hill_top_2x"
+  ],
+  "hill_top_2x_fg": [
+   "hill_top_2x_fg"
+  ],
+  "hill_top_em": [
+   "hill_top_em"
+  ],
+  "hill_top_fg": [
+   "hill_top_fg"
+  ],
+  "island_sky": [
+   "island_sky",
+   "island_sky_2x"
+  ],
+  "island_sky_2x_fg": [
+   "island_sky_2x_fg"
+  ],
+  "island_sky_em": [
+   "island_sky_em"
+  ],
+  "island_sky_fg": [
+   "island_sky_fg"
+  ],
+  "jungle_night": [
+   "jungle_night",
+   "jungle_night_2x"
+  ],
+  "jungle_night_2x_fg": [
+   "jungle_night_2x_fg"
+  ],
+  "jungle_night_2x_mid": [
+   "jungle_night_2x_mid"
+  ],
+  "jungle_night_em": [
+   "jungle_night_em"
+  ],
+  "jungle_night_fg": [
+   "jungle_night_fg"
+  ],
+  "jungle_night_mid": [
+   "jungle_night_mid"
+  ],
+  "lagoon": [
+   "lagoon",
+   "lagoon_2x"
+  ],
+  "lagoon_2x_fg": [
+   "lagoon_2x_fg"
+  ],
+  "lagoon_em": [
+   "lagoon_em"
+  ],
+  "lagoon_fg": [
+   "lagoon_fg"
+  ],
+  "locker": [
+   "locker",
+   "locker_2x"
+  ],
+  "locker_2x_fg": [
+   "locker_2x_fg"
+  ],
+  "locker_em": [
+   "locker_em"
+  ],
+  "locker_fg": [
+   "locker_fg"
+  ],
+  "machine": [
+   "machine",
+   "machine_2x"
+  ],
+  "machine_2x_fg": [
+   "machine_2x_fg"
+  ],
+  "machine_2x_mid": [
+   "machine_2x_mid"
+  ],
+  "machine_em": [
+   "machine_em"
+  ],
+  "machine_fg": [
+   "machine_fg"
+  ],
+  "machine_mid": [
+   "machine_mid"
+  ],
+  "mansion": [
+   "mansion",
+   "mansion_2x"
+  ],
+  "mansion_2x_fg": [
+   "mansion_2x_fg"
+  ],
+  "mansion_2x_mid": [
+   "mansion_2x_mid"
+  ],
+  "mansion_dish": [
+   "mansion_dish",
+   "mansion_dish_2x"
+  ],
+  "mansion_em": [
+   "mansion_em"
+  ],
+  "mansion_fg": [
+   "mansion_fg"
+  ],
+  "mansion_gate": [
+   "mansion_gate",
+   "mansion_gate_2x"
+  ],
+  "mansion_gate_em": [
+   "mansion_gate_em"
+  ],
+  "mansion_mid": [
+   "mansion_mid"
+  ],
+  "mountain": [
+   "mountain",
+   "mountain_2x"
+  ],
+  "mountain_2x_fg": [
+   "mountain_2x_fg"
+  ],
+  "mountain_em": [
+   "mountain_em"
+  ],
+  "mountain_fg": [
+   "mountain_fg"
+  ],
+  "office": [
+   "office",
+   "office_2x"
+  ],
+  "office_2x_fg": [
+   "office_2x_fg"
+  ],
+  "office_2x_mid": [
+   "office_2x_mid"
+  ],
+  "office_em": [
+   "office_em"
+  ],
+  "office_fg": [
+   "office_fg"
+  ],
+  "office_mid": [
+   "office_mid"
+  ],
+  "proba_far": [
+   "proba_far"
+  ],
+  "restaurant": [
+   "restaurant",
+   "restaurant_2x"
+  ],
+  "restaurant_2x_fg": [
+   "restaurant_2x_fg"
+  ],
+  "restaurant_em": [
+   "restaurant_em"
+  ],
+  "restaurant_fg": [
+   "restaurant_fg"
+  ],
+  "ring": [
+   "ring",
+   "ring_2x"
+  ],
+  "ring_2x_fg": [
+   "ring_2x_fg"
+  ],
+  "ring_2x_mid": [
+   "ring_2x_mid"
+  ],
+  "ring_em": [
+   "ring_em"
+  ],
+  "ring_fg": [
+   "ring_fg"
+  ],
+  "ring_mid": [
+   "ring_mid"
+  ],
+  "roof": [
+   "roof",
+   "roof_2x"
+  ],
+  "roof_em": [
+   "roof_em"
+  ],
+  "room": [
+   "room",
+   "room_2x"
+  ],
+  "room_2x_fg": [
+   "room_2x_fg"
+  ],
+  "room_em": [
+   "room_em"
+  ],
+  "room_fg": [
+   "room_fg"
+  ],
+  "school_hall": [
+   "school_hall",
+   "school_hall_2x"
+  ],
+  "school_hall_em": [
+   "school_hall_em"
+  ],
+  "scrap": [
+   "scrap"
+  ],
+  "shuttle": [
+   "shuttle",
+   "shuttle_2x"
+  ],
+  "shuttle_2x_fg": [
+   "shuttle_2x_fg"
+  ],
+  "shuttle_em": [
+   "shuttle_em"
+  ],
+  "shuttle_fg": [
+   "shuttle_fg"
+  ],
+  "silver_lab": [
+   "silver_lab",
+   "silver_lab_2x"
+  ],
+  "silver_lab_2x_mid": [
+   "silver_lab_2x_mid"
+  ],
+  "silver_lab_em": [
+   "silver_lab_em"
+  ],
+  "silver_lab_mid": [
+   "silver_lab_mid"
+  ],
+  "sky_city": [
+   "sky_city",
+   "sky_city_2x"
+  ],
+  "sky_city_2x_fg": [
+   "sky_city_2x_fg"
+  ],
+  "sky_city_dive": [
+   "sky_city_dive",
+   "sky_city_dive_2x"
+  ],
+  "sky_city_em": [
+   "sky_city_em"
+  ],
+  "sky_city_fg": [
+   "sky_city_fg"
+  ],
+  "sky_city_fly": [
+   "sky_city_fly",
+   "sky_city_fly_2x"
+  ],
+  "sky_city_fly_em": [
+   "sky_city_fly_em"
+  ],
+  "sky_day_c": [
+   "sky_day_c"
+  ],
+  "sky_dusk": [
+   "sky_dusk"
+  ],
+  "sky_storm": [
+   "sky_storm"
+  ],
+  "square": [
+   "square",
+   "square_2x"
+  ],
+  "square_2x_mid": [
+   "square_2x_mid"
+  ],
+  "square_em": [
+   "square_em"
+  ],
+  "square_mid": [
+   "square_mid"
+  ],
+  "stairs": [
+   "stairs",
+   "stairs_2x"
+  ],
+  "stairs_em": [
+   "stairs_em"
+  ],
+  "stairs_hole": [
+   "stairs_hole",
+   "stairs_hole_2x"
+  ],
+  "stairs_hole_em": [
+   "stairs_hole_em"
+  ],
+  "street": [
+   "street",
+   "street_2x"
+  ],
+  "street_day": [
+   "street_day",
+   "street_day_2x"
+  ],
+  "street_day_em": [
+   "street_day_em"
+  ],
+  "street_em": [
+   "street_em"
+  ],
+  "tent": [
+   "tent",
+   "tent_2x"
+  ],
+  "tent_2x_fg": [
+   "tent_2x_fg"
+  ],
+  "tent_em": [
+   "tent_em"
+  ],
+  "tent_empty": [
+   "tent_empty",
+   "tent_empty_2x"
+  ],
+  "tent_empty_em": [
+   "tent_empty_em"
+  ],
+  "tent_fg": [
+   "tent_fg"
+  ],
+  "tent_lamp": [
+   "tent_lamp",
+   "tent_lamp_2x"
+  ],
+  "tent_lamp_em": [
+   "tent_lamp_em"
+  ],
+  "tent_table": [
+   "tent_table",
+   "tent_table_2x"
+  ],
+  "train": [
+   "train",
+   "train_2x"
+  ],
+  "train_2x_fg": [
+   "train_2x_fg"
+  ],
+  "train_2x_mid": [
+   "train_2x_mid"
+  ],
+  "train_2x_mid2": [
+   "train_2x_mid2"
+  ],
+  "train_em": [
+   "train_em"
+  ],
+  "train_fg": [
+   "train_fg"
+  ],
+  "train_mid": [
+   "train_mid"
+  ],
+  "train_mid2": [
+   "train_mid2"
+  ],
+  "train_night": [
+   "train_night",
+   "train_night_2x"
+  ],
+  "train_night_2x_fg": [
+   "train_night_2x_fg"
+  ],
+  "train_night_em": [
+   "train_night_em"
+  ],
+  "train_night_fg": [
+   "train_night_fg"
+  ],
+  "ward": [
+   "ward",
+   "ward_2x"
+  ],
+  "ward_2x_fg": [
+   "ward_2x_fg"
+  ],
+  "ward_em": [
+   "ward_em"
+  ],
+  "ward_fg": [
+   "ward_fg"
+  ],
+  "ward_sick": [
+   "ward_sick",
+   "ward_sick_2x"
+  ],
+  "warehouse": [
+   "warehouse",
+   "warehouse_2x"
+  ],
+  "warehouse_2x_fg": [
+   "warehouse_2x_fg"
+  ],
+  "warehouse_em": [
+   "warehouse_em"
+  ],
+  "warehouse_fg": [
+   "warehouse_fg"
+  ],
+  "worst_meter": [
+   "worst_meter",
+   "worst_meter_2x"
+  ],
+  "worst_meter_em": [
+   "worst_meter_em"
+  ],
+  "worst_yard": [
+   "worst_yard",
+   "worst_yard_2x"
+  ],
+  "worst_yard_burnt": [
+   "worst_yard_burnt",
+   "worst_yard_burnt_2x"
+  ],
+  "worst_yard_burnt_em": [
+   "worst_yard_burnt_em"
+  ],
+  "worst_yard_em": [
+   "worst_yard_em"
+  ],
+  "worst_yard_night": [
+   "worst_yard_night",
+   "worst_yard_night_2x"
+  ],
+  "worst_yard_night_em": [
+   "worst_yard_night_em"
+  ],
+  "worst_yard_snow": [
+   "worst_yard_snow",
+   "worst_yard_snow_2x"
+  ],
+  "worst_yard_snow_em": [
+   "worst_yard_snow_em"
+  ]
+ },
+ "under": {
+  "slab": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "slab",
+   "slab_fg",
+   "slab_em"
+  ],
+  "lake": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "lake",
+   "lake_fg",
+   "lake_em"
+  ],
+  "canyon": [
+   "sky_dusk",
+   "canyon",
+   "canyon_fg",
+   "canyon_em"
+  ],
+  "dump": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "dump",
+   "dump_fg",
+   "dump_em"
+  ],
+  "road": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "road",
+   "road_fg",
+   "road_em"
+  ],
+  "horizon": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "horizon",
+   "horizon_em"
+  ],
+  "ridge": [
+   "sky_red",
+   "cl_red",
+   "ridge",
+   "ridge_fg",
+   "ridge_em"
+  ],
+  "bridge": [
+   "sky_dusk",
+   "cl_far",
+   "bridge",
+   "bridge_em",
+   "bridge_fg"
+  ],
+  "bridge_hit": [
+   "sky_dusk",
+   "cl_far",
+   "bridge_hit",
+   "bridge_hit_em",
+   "bridge_hit_fg"
+  ],
+  "rails": [
+   "sky_dusk",
+   "cl_far"
+  ],
+  "school": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "school",
+   "school_fg",
+   "school_em"
+  ],
+  "godfall": [
+   "sky_red",
+   "cl_red",
+   "godfall",
+   "godfall_fg",
+   "godfall_em"
+  ],
+  "sky": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "cl_near",
+   "cl_sea"
+  ],
+  "corridor": [
+   "sky_dusk",
+   "corridor",
+   "corridor_2x",
+   "corridor_em"
+  ],
+  "corridor_broken": [
+   "sky_dusk",
+   "corridor_broken",
+   "corridor_broken_2x",
+   "corridor_broken_em",
+   "corridor_broken_fg",
+   "corridor_broken_2x_fg"
+  ],
+  "corridor_open": [
+   "sky_dusk",
+   "corridor_open",
+   "corridor_open_2x",
+   "corridor_open_em"
+  ],
+  "corridor_broken_open": [
+   "sky_dusk",
+   "corridor_broken_open",
+   "corridor_broken_open_2x",
+   "corridor_broken_open_em",
+   "corridor_broken_open_fg",
+   "corridor_broken_open_2x_fg"
+  ],
+  "gym": [
+   "sky_dusk",
+   "gym",
+   "gym_2x",
+   "gym_em",
+   "gym_fg",
+   "gym_2x_fg"
+  ],
+  "ring": [
+   "sky_dusk",
+   "ring",
+   "ring_2x",
+   "ring_em",
+   "ring_fg",
+   "ring_2x_fg",
+   "ring_mid",
+   "ring_2x_mid"
+  ],
+  "school_hall": [
+   "sky_dusk",
+   "school_hall",
+   "school_hall_2x",
+   "school_hall_em"
+  ],
+  "canteen": [
+   "sky_dusk",
+   "cl_far",
+   "canteen",
+   "canteen_2x",
+   "canteen_em",
+   "canteen_mid",
+   "canteen_2x_mid"
+  ],
+  "stairs": [
+   "sky_dusk",
+   "cl_far",
+   "stairs",
+   "stairs_2x",
+   "stairs_em"
+  ],
+  "stairs_hole": [
+   "sky_dusk",
+   "cl_far",
+   "stairs_hole",
+   "stairs_hole_2x",
+   "stairs_hole_em"
+  ],
+  "street_day": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "street_day",
+   "street_day_2x",
+   "street_day_em"
+  ],
+  "mountain": [
+   "sky_dusk",
+   "mountain",
+   "mountain_2x",
+   "mountain_em",
+   "mountain_fg",
+   "mountain_2x_fg"
+  ],
+  "machine": [
+   "sky_dusk",
+   "machine",
+   "machine_2x",
+   "machine_em",
+   "machine_fg",
+   "machine_2x_fg",
+   "machine_mid",
+   "machine_2x_mid"
+  ],
+  "warehouse": [
+   "sky_dusk",
+   "warehouse",
+   "warehouse_2x",
+   "warehouse_em",
+   "warehouse_fg",
+   "warehouse_2x_fg"
+  ],
+  "backyard": [
+   "sky_dusk",
+   "cl_far",
+   "backyard",
+   "backyard_2x",
+   "backyard_em",
+   "backyard_fg",
+   "backyard_2x_fg"
+  ],
+  "restaurant": [
+   "sky_dusk",
+   "restaurant",
+   "restaurant_2x",
+   "restaurant_em",
+   "restaurant_fg",
+   "restaurant_2x_fg"
+  ],
+  "street": [
+   "sky_dusk",
+   "cl_far",
+   "street",
+   "street_2x",
+   "street_em"
+  ],
+  "room": [
+   "sky_dusk",
+   "room",
+   "room_2x",
+   "room_em",
+   "room_fg",
+   "room_2x_fg"
+  ],
+  "airship_hatch": [
+   "sky_dusk",
+   "cl_far",
+   "airship_hatch",
+   "airship_hatch_2x",
+   "airship_hatch_em",
+   "airship_hatch_fg",
+   "airship_hatch_2x_fg"
+  ],
+  "island_sky": [
+   "sky_dusk",
+   "island_sky",
+   "island_sky_2x",
+   "island_sky_em",
+   "island_sky_fg",
+   "island_sky_2x_fg"
+  ],
+  "lagoon": [
+   "sky_dusk",
+   "cl_far",
+   "lagoon",
+   "lagoon_2x",
+   "lagoon_em",
+   "lagoon_fg",
+   "lagoon_2x_fg"
+  ],
+  "forge": [
+   "sky_dusk",
+   "cl_far",
+   "forge",
+   "forge_2x",
+   "forge_em",
+   "forge_fg",
+   "forge_2x_fg",
+   "forge_anvil",
+   "forge_anvil_2x"
+  ],
+  "airship_deck": [
+   "sky_dusk",
+   "airship_deck",
+   "airship_deck_2x",
+   "airship_deck_em",
+   "airship_deck_fg",
+   "airship_deck_2x_fg"
+  ],
+  "hill": [
+   "sky_dusk",
+   "cl_far",
+   "hill",
+   "hill_2x",
+   "hill_em",
+   "hill_fg",
+   "hill_2x_fg"
+  ],
+  "jungle_night": [
+   "sky_storm",
+   "jungle_night",
+   "jungle_night_2x",
+   "jungle_night_em",
+   "jungle_night_fg",
+   "jungle_night_2x_fg",
+   "jungle_night_mid",
+   "jungle_night_2x_mid"
+  ],
+  "cave": [
+   "sky_storm",
+   "cave",
+   "cave_2x",
+   "cave_em",
+   "cave_fg",
+   "cave_2x_fg"
+  ],
+  "tent": [
+   "sky_storm",
+   "tent",
+   "tent_2x",
+   "tent_em",
+   "tent_fg",
+   "tent_2x_fg"
+  ],
+  "glade": [
+   "sky_storm",
+   "glade",
+   "glade_2x",
+   "glade_em",
+   "glade_fg",
+   "glade_2x_fg",
+   "glade_mid",
+   "glade_2x_mid"
+  ],
+  "ward": [
+   "sky_dusk",
+   "ward",
+   "ward_2x",
+   "ward_em",
+   "ward_fg",
+   "ward_2x_fg"
+  ],
+  "hill_top": [
+   "sky_dusk",
+   "cl_far",
+   "hill_top",
+   "hill_top_2x",
+   "hill_top_em",
+   "hill_top_fg",
+   "hill_top_2x_fg"
+  ],
+  "hill_burnt": [
+   "sky_dusk",
+   "cl_far",
+   "hill_burnt",
+   "hill_burnt_2x",
+   "hill_burnt_em",
+   "hill_burnt_fg",
+   "hill_burnt_2x_fg"
+  ],
+  "train": [
+   "sky_dusk",
+   "train",
+   "train_2x",
+   "train_em",
+   "train_fg",
+   "train_2x_fg",
+   "train_mid",
+   "train_2x_mid",
+   "train_mid2",
+   "train_2x_mid2"
+  ],
+  "train_night": [
+   "sky_dusk",
+   "train_night",
+   "train_night_2x",
+   "train_night_em",
+   "train_night_fg",
+   "train_night_2x_fg"
+  ],
+  "office": [
+   "sky_dusk",
+   "office",
+   "office_2x",
+   "office_em",
+   "office_fg",
+   "office_2x_fg",
+   "office_mid",
+   "office_2x_mid"
+  ],
+  "gate": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "gate",
+   "gate_2x",
+   "gate_em",
+   "gate_fg",
+   "gate_2x_fg"
+  ],
+  "locker": [
+   "sky_dusk",
+   "locker",
+   "locker_2x",
+   "locker_em",
+   "locker_fg",
+   "locker_2x_fg"
+  ],
+  "mansion": [
+   "sky_dusk",
+   "mansion",
+   "mansion_2x",
+   "mansion_em",
+   "mansion_fg",
+   "mansion_2x_fg",
+   "mansion_mid",
+   "mansion_2x_mid"
+  ],
+  "shuttle": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "shuttle",
+   "shuttle_2x",
+   "shuttle_em",
+   "shuttle_fg",
+   "shuttle_2x_fg"
+  ],
+  "corridor_h": [
+   "sky_dusk",
+   "corridor_h",
+   "corridor_h_2x",
+   "corridor_h_em"
+  ],
+  "sky_city": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "sky_city",
+   "sky_city_2x",
+   "sky_city_em",
+   "sky_city_fg",
+   "sky_city_2x_fg"
+  ],
+  "mansion_gate": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "mansion_gate",
+   "mansion_gate_2x",
+   "mansion_gate_em"
+  ],
+  "exam": [
+   "sky_dusk",
+   "exam",
+   "exam_2x",
+   "exam_em"
+  ],
+  "exam_hit": [
+   "sky_dusk",
+   "exam_hit",
+   "exam_hit_2x",
+   "exam_hit_em"
+  ],
+  "exam_hole": [
+   "sky_dusk",
+   "exam_hole",
+   "exam_hole_2x",
+   "exam_hole_em"
+  ],
+  "square": [
+   "sky_dusk",
+   "cl_far",
+   "square",
+   "square_2x",
+   "square_em",
+   "square_mid",
+   "square_2x_mid"
+  ],
+  "roof": [
+   "sky_dusk",
+   "roof",
+   "roof_2x",
+   "roof_em"
+  ],
+  "heart_room": [
+   "sky_dusk",
+   "heart_room",
+   "heart_room_2x",
+   "heart_room_em"
+  ],
+  "worst_yard": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "worst_yard",
+   "worst_yard_2x",
+   "worst_yard_em"
+  ],
+  "worst_meter": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "worst_meter",
+   "worst_meter_2x",
+   "worst_meter_em"
+  ],
+  "worst_yard_snow": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "worst_yard_snow",
+   "worst_yard_snow_2x",
+   "worst_yard_snow_em"
+  ],
+  "worst_yard_night": [
+   "sky_dusk",
+   "cl_far",
+   "worst_yard_night",
+   "worst_yard_night_2x",
+   "worst_yard_night_em"
+  ],
+  "worst_yard_burnt": [
+   "sky_day",
+   "cl_dayfar",
+   "cl_day",
+   "worst_yard_burnt",
+   "worst_yard_burnt_2x",
+   "worst_yard_burnt_em"
+  ],
+  "heavy_hall": [
+   "sky_dusk",
+   "heavy_hall",
+   "heavy_hall_2x",
+   "heavy_hall_em"
+  ],
+  "silver_lab": [
+   "sky_dusk",
+   "silver_lab",
+   "silver_lab_2x",
+   "silver_lab_em",
+   "silver_lab_mid",
+   "silver_lab_2x_mid"
+  ],
+  "boiler": [
+   "sky_dusk",
+   "boiler",
+   "boiler_2x",
+   "boiler_em",
+   "boiler_mid",
+   "boiler_2x_mid"
+  ],
+  "tent_empty": [
+   "sky_storm",
+   "tent_empty",
+   "tent_empty_2x",
+   "tent_empty_em"
+  ]
+ }
+}
