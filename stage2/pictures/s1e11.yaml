@@ -1,0 +1,638 @@
+# s1e11 «Вас там двое?». season of the script: {day: '61', top_line: В нём живёт мертвец. За помощь забирает по куску тела, corner: 'ладонь, под ней «ОСТАЛСЯ 61 ДЕНЬ», четыре чёрных пальца', cover_scene: 19, new_art: [дыра в потолке и корабль над ней, Дин Линдан, плашка с её именем, 'красная дорожка, выдернутая из-под ног'], caption: 'Она первая поняла, что их двое', est_sec: 61}
+id: s1e11
+title: "Вас там двое?"
+hold_sec: 1.6
+scenes:
+  # 1. LOOK: Общий. Голубая правая рука Ли Яо держит Хэлиана за воротник у стены, ботинки Хэлиана болтаются в воздухе. Сам Ли Яо слева повис на собственной руке и кричит Хэлиану в лицо.
+  - text: "Бей! По руке бей!"
+    speaker: li_yao
+    kind: screen
+    place: stairs
+    visual:
+      template: stage2
+      shot: s1
+      params:
+        place: stairs
+        season: {lines: ["В НЕМ ЖИВЕТ МЕРТВЕЦ", "ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА"], icon: {k: palm, dead: [1, 1, 1, 1, 0], text: "ОСТАЛСЯ 61 ДЕНЬ"}}
+        cam: [[0, {x: 150, y: 172, z: 2.05}], [0.05, {x: 152, y: 168, z: 2.34}, 1.75]]
+        cast:
+          - {id: helian, as: hel, x: 182, gy: 305, dir: -1, air: 1, pose: hung1a, emo: shock, blush: 0.7, look: ly, gest: 0, poses: [[0.04, hung1b, 0.19], [0.24, hung1a, 0.19], [0.44, hung1b, 0.19], [0.64, hung1a, 0.19], [0.84, hung1b, 0.19], [1.04, hung1a, 0.19], [1.24, hung1b, 0.19], [1.44, hung1a, 0.19], [1.64, hung1b, 0.19]]}
+          - {id: liyao_ice11, as: ly, x: 136, gy: 322, dir: 1, air: 1, pose: pull1a, emo: fear, look: hel, lead: arm, gest: 0, poses: [[0.08, pull1b, 0.26], [0.42, pull1a, 0.22], [0.72, pull1b, 0.24], [1.05, pull1a, 0.22], [1.35, pull1b, 0.24], [1.66, pull1a, 0.2]]}
+        props:
+          - {k: pillar11, x: 214, y: 322, s: 0.27, ord: 1, crack: 1, cy: 770}
+          - {k: fist1, size: 62, ord: 950}
+    sfx:
+      - {sound: "shoes drag over wet stones, faster and faster", at: 0.05, level: 12, dur: 1.7}
+      - {sound: "electric arcs crackle around a fist", at: 0, level: 12, dur: 1.6}
+  # 2. LOOK: Средний, снизу. За плечом Ли Яо призрак деда, это он держит руку. Его пальцы лежат поверх пальцев Ли Яо, глаза светятся белым.
+  - text: "Ли Яо спасает врага. От собственной руки."
+    kind: screen
+    place: stairs
+    visual:
+      template: stage2
+      shot: s2
+      params:
+        place: stairs
+        cam: [[0, {x: 128, y: 188, z: 1.42}], [0.45, {x: 117, y: 160, z: 1.85}, 1.1]]
+        cast:
+          - {id: helian, as: hel, x: 182, gy: 286, dir: -1, air: 1, pose: kick11a, emo: pain, blush: 0.7, look: ly, gest: 0, poses: [[0.04, kick11b, 0.209], [0.26, kick11a, 0.209], [0.48, kick11b, 0.209], [0.7, kick11a, 0.209], [0.92, kick11b, 0.209], [1.14, kick11a, 0.209], [1.36, kick11b, 0.209], [1.58, kick11a, 0.209], [1.8, kick11b, 0.209], [2.02, kick11a, 0.209], [2.24, kick11b, 0.209]]}
+          - {id: liyao_ice11, as: ly, x: 118, gy: 322, dir: 1, air: 1, pose: brace11a, emo: grit, look: hel, lead: arm, gest: 0, poses: [[0.2, brace11b, 0.28], [0.6, brace11a, 0.28], [1, brace11b, 0.28], [1.4, brace11a, 0.28], [1.8, brace11b, 0.28], [2.2, brace11a, 0.28]]}
+          - {id: master, as: gh, ghost: true, x: 92, gy: 306, s: 0.3, dir: 1, in: [0.3, 0.4], pose: work11, emo: focus, look: hel, ord: 300}
+        props:
+          - {k: pillar11, x: 214, y: 322, s: 0.27, ord: 1, crack: 1, cy: 770}
+        then:
+          - at: {word: От, shift: -0.12}
+            cam: [[0, {x: 160, y: 176, z: 3.4}], [2.3, {x: 162, y: 176, z: 3.6}, 1.5]]
+            dim: 0.3
+            cast: []
+            props:
+              - {k: grip2, x: 156, y: 216, size: 226, jerk: 9, ghost: {word: От, shift: 0.02}, squeeze: {word: руки, shift: -0.02}, ord: 950}
+        fx:
+          - {k: eyes11, at: gh.eyeN, r: 2.6, in: [0.5, 0.3]}
+          - {k: eyes11, at: gh.eyeF, r: 2.2, in: [0.5, 0.3]}
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", at: 0.3, level: 12, dur: 2.6}
+      - {sound: "knuckles crack, electric snap of a fist", at: {word: руки, shift: -0.03}, level: 9}
+  # 3. LOOK: Крупно. Хэлиан бьёт кулаком по голубому запястью, от удара летят искры, как от рельса. Рука даже не дрогнула.
+  - text: "Она… как железо!"
+    speaker: helian
+    kind: screen
+    place: stairs
+    visual:
+      template: stage2
+      shot: s3
+      params:
+        place: stairs
+        cam: [[0, {x: 150, y: 147, z: 2.06}], [{word: железо, shift: 0.25}, {x: 154, y: 146, z: 2.2}, 0.5]]
+        cast:
+          - {id: helian, as: hel, x: 182, gy: 286, dir: -1, air: 1, pose: kick11c, emo: grit, blush: 0.6, look: ly, gest: 0, poses: [[0.1, kick11b, 0.285], [0.4, kick11a, 0.285], [0.7, kick11b, 0.285], [1, kick11a, 0.285], [1.3, kick11b, 0.285], [1.6, kick11a, 0.285], [1.9, kick11b, 0.285], [2.2, kick11a, 0.285], [2.5, kick11b, 0.285]], armL: [[0, up11N, 0.02], [0.04, hit11N, 0.07], [0.24, up11N, 0.1], [{word: как, shift: -0.02}, hit11N, 0.07], [{word: как, shift: 0.18}, up11N, 0.1], [{word: железо, shift: -0.02}, hit11N, 0.07], [{word: железо, shift: 0.24}, ouch11N, 0.12]], emos: [[{word: железо, shift: 0.1}, pain, 0.1]]}
+          - {id: liyao_ice11, as: ly, x: 122, gy: 322, dir: 1, air: 1, pose: brace11a, emo: grit, look: hel, lead: arm, leadA: 0.6, gest: 0, shiver: [[0, 0], [0.06, 1.6], [0.3, 0], [0.55, 1.6], [0.8, 0], [0.95, 1.8], [1.25, 0]], poses: [[0.3, brace11b, 0.35], [0.8, brace11a, 0.35], [1.3, brace11b, 0.35], [1.8, brace11a, 0.35], [2.3, brace11b, 0.35]]}
+        props:
+          - {k: pillar11, x: 214, y: 322, s: 0.27, ord: 1, crack: 1, cy: 770}
+        then:
+          - at: {word: железо, shift: 0.36}
+            cam: [[0, {x: 178, y: 122, z: 3.5}], [1.35, {x: 178, y: 121, z: 3.75}, 1.2]]
+            cast:
+              - {id: helian, as: hel, x: 182, gy: 286, dir: -1, air: 1, pose: kick11c, emo: pain, blush: 0.9, look: [-0.5, 0.9], gest: 0, armL: blow3N, armR: wrist11N, poses: [[0.95, kick11a, 0.3], [1.3, kick11c, 0.3], [1.65, kick11b, 0.3], [2.0, kick11c, 0.3]], acts: [[1.75, shake]]}
+              - {id: liyao_ice11, as: ly, x: 122, gy: 322, dir: 1, air: 1, pose: brace11a, emo: grit, look: hel, lead: arm, leadA: 0.6, gest: 0, armL: hangF, ord: 360}
+            props:
+              - {k: pillar11, x: 214, y: 322, s: 0.27, ord: 1, crack: 1, cy: 770}
+            fx:
+              - {k: hot3, at: hel.handL}
+        fx:
+          - {k: spark11, at: ly.handR, dx: -9, dy: -2, r: 1.3, ts: [0.1, {word: как, shift: 0.05}, {word: железо, shift: 0.05}]}
+    sfx:
+      - {sound: "hammer hits an anvil, sparks", at: 0.08, level: 8, dur: 0.5}
+      - {sound: "hammer hits an anvil, sparks", at: {word: как, shift: 0.05}, level: 9, dur: 0.45}
+      - {sound: "hammer hits an anvil, sparks", at: {word: железо, shift: 0.05}, level: 8}
+  # 4. LOOK: Крупно. Лицо призрака, спокойное, как у человека за работой.
+  - text: "Не мешайте. Я почти закончил."
+    speaker: master
+    kind: screen
+    place: stairs
+    visual:
+      template: stage2
+      shot: s4
+      params:
+        place: stairs
+        cam: [[0, {x: 135, y: 121, z: 2.95}], [0.05, {x: 135, y: 120.5, z: 3.08}, 1.2], [{word: почти, shift: -0.1}, {x: 137, y: 118, z: 3.42}, 0.5]]
+        dim: 0.25
+        cast:
+          - {id: master, as: gh, ghost: true, x: 131, gy: 304, s: 0.31, dir: 1, with: {bare11: "n"}, pose: work11, armR: hangN, armL: hangF, emo: calm, look: [0.5, 0.8], poses: [[{word: почти, shift: -0.12}, chinwork11, 0.25]], emos: [[{word: почти, shift: -0.1}, focus, 0.2], [{word: закончил, shift: 0.25}, smirk, 0.2]], acts: [[{word: Не, shift: 0.02}, shake]]}
+        props:
+          - {k: sleeve4, x: 90, y: 313, ord: 940}
+          - {k: grip2, x: 160, y: 303, size: 132, slv: 0.08, jerk: 5, work: 1, squeeze: {word: закончил, shift: 0.1}, ord: 950}
+    sfx:
+      - {sound: "cold metal crystal gripped, small clink", at: {word: почти, shift: 0.05}, level: 10}
+  # 5. LOOK: Средний. Ли Яо левой рукой по одному отгибает чёрные пальцы. Отогнул два, они загибаются обратно.
+  - text: "Дед, он уже проиграл! Хватит!"
+    speaker: li_yao
+    kind: screen
+    place: stairs
+    visual:
+      template: stage2
+      shot: s5
+      params:
+        place: stairs
+        cam: [[0, {x: 117, y: 168.4, z: 3.5}], [0.05, {x: 117, y: 168.6, z: 3.64}, 2.1]]
+        cast:
+          - {id: liyao_ice11, as: ly, x: 120, dir: front, pose: stand, emo: grit, look: [0.1, 0.9], lead: null, gest: 0, armR: hid5R, armL: hid5L, emos: [[{word: проиграл, shift: -0.1}, angry, 0.2], [{word: Хватит, shift: 0.02}, pain, 0.08]], acts: [[{word: Хватит, shift: 0.06}, flinch]]}
+        props:
+          - {k: peel11, x: 27, y: 327, size: 174, a: 0.16, b: {word: проиграл, shift: -0.12}, c: {word: Хватит, shift: 0.05}, ord: 950}
+    sfx:
+      - {sound: "stone fingers bend with a creak, snap back", at: 0.1, level: 10, dur: 1.4}
+      - {sound: "knuckles crack, electric snap of a fist", at: {word: Хватит, shift: 0.05}, level: 8}
+  # 6. LOOK: Общий. Рубка корабля над школой, на стекле надпись «ПРИЁМНАЯ КОМИССИЯ». Профессор Се смотрит на пустое кресло, оно ещё крутится. Прямо за креслом, крупнее всего, в стекле дыра в форме девушки во весь рост.
+  - text: "А где Дин Линдан?! Только что сидела!"
+    speaker: se
+    pause_after: 0.5
+    kind: screen
+    place: airship_deck
+    visual:
+      template: stage2
+      shot: s6
+      params:
+        place: airship_deck
+        cam: [[0, {x: 113, y: 192, z: 1.12}], [0.9, {x: 114, y: 191, z: 1.2}, 0.9]]
+        cast:
+          - {id: xie_tingxian, as: se, x: 8, way: [[0, 8, 328], [0.45, 61, 328]], s: 0.255, dir: 1, pose: spread, emo: shock, look: [1, 0], poses: [[0.75, headache, 0.2], [1.2, spread, 0.2]], gest: 0}
+          - {id: pr11b, as: h1, x: 34, gy: 566, s: 0.36, dir: back, pose: stand, silh: "#0a1136", noshadow: 1, gest: 0, ord: 960, acts: [[0.5, shake]]}
+          - {id: pr11d, as: h2, x: 188, gy: 572, s: 0.36, dir: back, pose: stand, silh: "#0a1136", noshadow: 1, gest: 0, ord: 960, acts: [[0.8, shake]]}
+        props:
+          - {k: sign, x: 150, y: 106, text: "ПРИЁМНАЯ|КОМИССИЯ", fs: 14, c: "#e2f5ff", glow: 1, ord: 2}
+          - {k: chair11, x: 103, y: 320, s: 0.27, ord: 318}
+          - {k: wheel11, x: 112, y: 404, s: 0.25, ord: 955}
+        fx:
+          - {k: deck12, z: back}
+          - {k: papers11}
+        then:
+          - at: {word: Только, shift: -0.06}
+            place: sky
+            cam: {x: 135, y: 221, z: 1}
+            motes: 0
+            cast:
+              - {id: xie_tingxian, as: se, x: 80, gy: 486, s: 0.5, dir: 1, pose: leanout11, emo: shock, look: [0.6, 0.9], gest: 0, noshadow: 1, air: 1, poses: [[{word: сидела, shift: -0.1}, leanout11b, 0.25], [3.3, leanout11, 0.3]], emos: [[{word: сидела, shift: 0.1}, fear, 0.2]]}
+            gusts: [[2.2, 0.6], [3, 0.6]]
+            wind: -2
+            fx:
+              - {k: below11, z: back, t: {word: Только, shift: -0.06}, dur: 2.05}
+              - {k: sill11}
+    sfx:
+      - {sound: "small crowd of professors shouts and quarrels", level: 12, dur: 1.9}
+      - {sound: "wind roars in an open hatch", at: {word: Только, shift: -0.1}, level: 11}
+  # 7. LOOK: Общий. Свет меркнет. Ли Яо и Хэлиан поднимают головы: на стеклянном куполе потолка быстро растёт красная точка. Призрак деда занят и не смотрит вверх.
+  - text: "Ну вот. Ещё чуть-чуть."
+    speaker: master
+    kind: screen
+    place: stairs
+    visual:
+      template: stage2
+      shot: s7
+      params:
+        place: stairs
+        cam: [[0, {x: 136, y: 201, z: 1.3}], [0.5, {x: 134, y: 184, z: 1.42}, 0.8]]
+        cast:
+          - {id: helian, as: hel, x: 182, gy: 286, dir: -1, air: 1, pose: kick11c, emo: pain, blush: 0.6, look: ly, gest: 0, poses: [[0.1, kick11a, 0.2], [0.4, hangup11, 0.3], [0.72, hangup11b, 0.24], [1.0, hangup11, 0.24], [1.26, hangup11b, 0.24]], emos: [[0.45, awe, 0.2]]}
+          - {id: liyao_ice11, as: ly, x: 112, gy: 322, dir: 1, air: 1, pose: brace11a, emo: grit, look: hel, lead: arm, gest: 0, poses: [[0.35, self11c, 0.3], [0.68, self11d, 0.24], [0.96, self11c, 0.24], [1.22, self11d, 0.24]], emos: [[0.4, awe, 0.2]]}
+          - {id: master, as: gh, ghost: true, x: 88, gy: 306, s: 0.3, dir: 1, pose: work11, emo: focus, look: hel, ord: 300, acts: [[0.7, nod]]}
+        props:
+          - {k: pillar11, x: 214, y: 322, s: 0.27, ord: 1, crack: 1, cy: 770}
+        fx:
+          - {k: gloom11, z: back, a: [[0, 0], [0.15, 0.62, 0.5]]}
+          - {k: gloom11, a: [[0, 0], [0.15, 0.26, 0.5]]}
+        then:
+          - at: {word: Ещё, shift: -0.1}
+            cam: {x: 135, y: 221, z: 1}
+            motes: 0
+            cast:
+              - {id: liyao, as: ly, x: 82, gy: 560, s: 0.46, dir: back, pose: stand, armR: reach7, emo: shock, silh: "#0a1136", noshadow: 1, gest: 0, acts: [[1.75, flinch]]}
+              - {id: master, as: gh, ghost: true, x: 140, gy: 474, s: 0.34, dir: 1, pose: chinwork11, emo: focus, look: [0.6, 0.9], ord: 300, noshadow: 1}
+              - {id: helian, as: hel, x: 214, gy: 548, s: 0.46, dir: back, pose: stand, emo: shock, silh: "#0a1136", noshadow: 1, gest: 0, acts: [[1.9, flinch]]}
+            fx:
+              - {k: up11, z: back, t: {word: Ещё, shift: -0.1}, dur: 1.38}
+    sfx:
+      - {sound: "something falls from the sky, rising whistle", at: 0.6, level: 8}
+  # 8. LOOK: Белая вспышка, стекло дождём. Потом общий: в центре воронки на одном колене девушка в красной куртке, её кулак лежит на запястье Ли Яо. Чёрные пальцы разжались.
+  - text: "Простите! Не усидела!"
+    speaker: ding
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s8
+      params:
+        place: stairs_hole
+        flash: 0
+        cam: [[0, {x: 127, y: 246, z: 1.24}], [0.05, {x: 127, y: 247, z: 1.31}, 0.85], [{word: Не, shift: -0.12}, {x: 157, y: 225, z: 2.7}, 0.2, o2], [1.3, {x: 157, y: 224, z: 2.8}, 0.95]]
+        gusts: [[0.02, 1.2]]
+        cast:
+          - {id: ding_lingdang, as: ding, x: 160, dir: -1, pose: land11, emo: grin, look: ly, gest: 0, poses: [[0.42, landb11, 0.18], [0.66, landc11, 0.14], [0.84, landb11, 0.14], [{word: Не, shift: -0.1}, landlaugh11, 0.25], [1.45, landlaughb11, 0.171], [1.64, landlaugh11, 0.171], [1.83, landlaughb11, 0.171], [2.02, landlaugh11, 0.171], [2.21, landlaughb11, 0.171]], emos: [[0.5, laugh, 0.15]]}
+          - {id: liyao, as: ly, with: {blue11: [-9, 0.12]}, x: 56, dir: 1, ord: 310, pose: pinned11, emo: shock, look: ding, gest: 0, poses: [[0.45, pinnedb11, 0.25]]}
+          - {id: helian, as: hel, x: 206, way: [[0, 164, 286], [0.3, 200, 322]], gait: fly, dir: -1, pose: fallback, emo: shock, look: ding, gest: 0, poses: [[0.14, sitback, 0.14]], ord: 300}
+        props:
+          - {k: pillar11, x: 214, y: 322, s: 0.27, ord: 1, crack: 1, cy: 770}
+        fx:
+          - {k: crater11, z: mid, x: 124, y: 325, t: 0, r: 46}
+          - {k: crater11, x: 124, y: 325, t: 0, r: 46, part: front}
+          - {k: glass11, t: 0, n: 60, every: 1.6, head: 0.5}
+          - {k: dust, x: 130, y: 320, w: 190, h: 60, t: 0, dur: 1.2, n: 26}
+          - {k: ring, x: 124, y: 312, t: 0.02, r: 150, flat: 0.3, w: 8}
+          - {k: impact, at: ly.handR, t: 0.1, r: 26}
+          - {k: arcs, at: ly.handR, r: 14, n: 5, untilT: 0.7}
+    sfx:
+      - {sound: "huge glass roof shatters, a heavy landing", at: 0, level: 6}
+      - {sound: "glass rain on stone", at: {word: Простите, shift: 0.2, edge: end}, level: 11}
+  # 9. LOOK: Деталь: чёрные пальцы сами разжимаются один за другим, дрожат и трясутся, как после удара линейкой. На ладони мигает 61.
+  - text: "Ай! Кто это?!"
+    speaker: master
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s9
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 131, y: 147, z: 3.42}], [0.05, {x: 131, y: 146.5, z: 3.6}, 1.7]]
+        dim: 0.3
+        cast:
+          - {id: master, as: gh, ghost: true, x: 150, gy: 318, s: 0.29, dir: -1, pose: gasp, emo: shock, look: down, poses: [[{word: Кто, shift: -0.12}, gaspb11, 0.2], [{word: это, shift: 0.05}, gasp, 0.2]], emos: [[{word: Кто, shift: -0.05}, fear, 0.15]], talk: 1}
+        props:
+          - {k: sting11, x: 98, y: 330, size: 204, ts: [{word: Ай}, {word: Ай, shift: 0.14}, {word: Ай, shift: 0.27}, {word: Ай, shift: 0.4}, {word: Ай, shift: 0.52}], ord: 950}
+    sfx:
+      - {sound: "stone fingers bend with a creak, snap back", at: {word: Ай, shift: -0.03}, level: 10}
+  # 10. LOOK: Крупно. Хэлиан сидит у стены, держится за воротник и не сводит глаз с чёрной руки Ли Яо.
+  - text: "Это был не ты…"
+    speaker: helian
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s10
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 187, y: 250, z: 3.25}], [0.05, {x: 188, y: 249.5, z: 3.45}, 1.3]]
+        cast:
+          - {id: helian, as: hel, x: 192, way: [[0, 192, 322], [0.42, 192, 322], [0.56, 198, 322], [0.80, 198, 322], [0.94, 212, 322], [1.04, 213, 322], [1.18, 236, 322], [1.24, 238, 322], [1.39, 272, 322]], gait: slide, dir: -1, pose: collar11h, emo: fear, look: [-0.9, 0.3], gest: 0, poses: [[0.4, back11h, 0.14], [0.62, collar11h, 0.14], [0.80, back11h, 0.12], [0.96, collar11h, 0.1], [1.06, back11h, 0.1], [1.2, collar11h, 0.08]], emos: [[{word: не, shift: -0.05}, shock, 0.15]]}
+        props:
+          - {k: pillar11, x: 222, y: 322, s: 0.27, ord: 1, crack: 1, cy: 770}
+          - {k: dangle11, x: 54, y: 186, size: 150, ord: 950}
+    sfx:
+      - {sound: "cold breath behind the ear, ice creaks", level: 11}
+  # 11. LOOK: Двое. Ли Яо слева протягивает ей левую руку, за ними Хэлиан на четвереньках удирает вверх по лестнице. Рядом с девушкой плашка «ДИН ЛИНДАН. БОЕВОЙ ИНСТИТУТ». На слове «очень» она с сияющей улыбкой замахивается.
+  - text: "Спасибо! Вы меня очень вы…"
+    speaker: li_yao
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s11
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 133, y: 191, z: 1.55}], [0.05, {x: 133, y: 190, z: 1.62}, 1.2], [{word: очень, shift: -0.08}, {x: 131, y: 194, z: 1.55}, 0.35]]
+        cast:
+          - {id: liyao, as: ly, with: {blue11: [1.44, 99]}, x: 80, dir: 1, pose: offer11, armR: [[0, backHandN, 0.01], [1.5, catch11N, 0.13]], emo: smile, look: ding, acts: [[0.3, bow]], emos: [[{word: очень, shift: 0.12}, shock, 0.12]]}
+          - {id: ding_lingdang, as: ding, x: 190, way: [[0, 190, 322], [{word: очень, shift: 0.1}, 190, 322], [{word: вы, shift: -0.02, nth: 2}, 168, 322]], gait: slide, dir: -1, pose: fists, emo: grin, look: ly, gest: 0, acts: [[0.45, hop]], poses: [[{word: очень, shift: -0.08}, wind11, 0.24], [{word: вы, shift: -0.06, nth: 2}, strike11, 0.08]], emos: [[{word: очень, shift: -0.08}, laugh, 0.1]]}
+        props:
+          - {k: pillar11, x: 214, y: 322, s: 0.27, ord: 1, crack: 1, cy: 770}
+        plates:
+          - {t: -0.5, untilT: {word: вы, nth: 2}, x: 178, y: 97, lines: ["ДИН ЛИНДАН", "БОЕВОЙ ИНСТИТУТ"], size: 30}
+        then:
+          - at: {word: вы, nth: 2}
+            cam: {x: 135, y: 221, z: 1.35}
+            blur: 1
+            cast: []
+            props:
+              - {k: catch11, t: {word: вы, shift: 0.07, nth: 2}, ord: 950}
+            fx:
+              - {k: lines, r: 120}
+    sfx:
+      - {sound: "heavy comic slap punch hit", at: {word: вы, shift: 0.06, nth: 2}, level: 8}
+  # 12. LOOK: Общий. Белая вспышка. Правая рука Ли Яо сама поймала её кулак. Стена за спиной Ли Яо вылетает наружу целиком. Он стоит с открытым ртом, она прыгает от радости.
+  - text: "Ли Яо! Наконец-то кто-то держит удар!"
+    speaker: ding
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s12
+      params:
+        place: stairs_hole
+        flash: 0
+        gusts: [[0.02, 0.8], [{word: Яо, shift: 0.12, edge: end}, 1.6]]
+        cam: [[0, {x: 122, y: 206, z: 1.5}], [0.05, {x: 121, y: 203, z: 1.66}, 0.65]]
+        cast:
+          - {id: liyao, as: ly, with: {blue11: 1}, x: 94, dir: 1, pose: caught11, armL: flop12F, emo: freeze, look: ding, lead: arm, gest: 0, poses: [[0.3, caughtb11, 0.2]]}
+          - {id: ding_lingdang, as: ding, x: 170, dir: -1, pose: strike11, emo: awe, look: ly, gest: 0, poses: [[0.36, peer11, 0.25]]}
+        props:
+          - {k: pillar11, x: 214, y: 322, s: 0.27, ord: 1, crack: 1, cy: 770}
+        fx:
+          - {k: arcs, at: ly.handR, r: 15, untilT: 0.7}
+        then:
+          - at: 0.7
+            cam: [[0, {x: 137, y: 178, z: 2.9}], [0.75, {x: 136, y: 178, z: 3.15}, 1]]
+            cast:
+              - {id: ding_lingdang, as: ding, x: 170, dir: -1, pose: peer11, armL: hangN, emo: awe, look: [-0.7, 0.8], gest: 0, emos: [[{word: Яо, shift: -0.05}, delight, 0.2]], poses: [[{word: Яо, shift: -0.08}, push11, 0.2]], acts: [[{word: Ли, shift: 0.05}, nod]]}
+            props:
+              - {k: catch11, t: -9, x: 84, y: 294, size: 118, press: 5, fa: [0.96, 0.28, 0], ord: 950}
+            fx:
+              - {k: wall11, z: back, t: 99, pre: 0.1}
+          - at: {word: "Наконец-то", shift: -0.1}
+            cam: [[0, {x: 108, y: 204, z: 1.36}], [1.75, {x: 106, y: 200, z: 1.46}, 0.7]]
+            cast:
+              - {id: liyao, as: ly, with: {blue11: 1}, x: 110, dir: 1, pose: caughtb11, armL: flop12F, emo: freeze, look: ding, lead: arm, gest: 0, emos: [[1.98, shock, 0.12]], poses: [[1.86, caughtc11, 0.12], [2.16, caughtb11, 0.2]], acts: [[1.92, flinch]]}
+              - {id: ding_lingdang, as: ding, x: 182, dir: -1, pose: peer11, emo: delight, look: ly, gest: 0, poses: [[1.78, push11, 0.09], [2.2, peer11, 0.2]]}
+            fx:
+              - {k: wall11, z: back, t: 1.85, pre: 0.75, tx: 58, ty: 176}
+              - {k: arcs, at: ly.handR, r: 15, untilT: 2.1}
+          - at: {word: "кто-то", shift: -0.14}
+            cam: [[0, {x: 154, y: 167, z: 2.5}], [2.5, {x: 154, y: 166, z: 2.66}, 0.7]]
+            cast:
+              - {id: ding_lingdang, as: ding, x: 168, dir: -1, pose: cheer, emo: delight, look: [-0.6, 0.1], gest: 0, acts: [[{word: "кто-то", shift: 0.12}, hop], [{word: "кто-то", shift: 0.5}, hop]], poses: [[{word: "кто-то", shift: 0.25}, fists, 0.15]]}
+            fx:
+              - {k: wall11, z: back}
+            bgzoom: 1
+          - at: {word: держит}
+            cam: [[0, {x: 114, y: 161, z: 2.12}], [3.25, {x: 114, y: 160, z: 2.3}, 1.35]]
+            cast:
+              - {id: liyao, as: ly, x: 96, dir: 1, pose: give11, emo: shock, look: ding, lead: arm, leadA: 0.4, gest: 0, poses: [[3.3, shake11a, 0.162], [3.47, shake11b, 0.162], [3.64, shake11a, 0.162], [3.81, shake11b, 0.162], [3.98, shake11a, 0.162], [4.15, shake11b, 0.162], [4.32, shake11a, 0.162], [4.49, shake11b, 0.162]]}
+              - {id: ding_lingdang, as: ding, x: 166, dir: -1, pose: take11, emo: laugh, look: ly, gest: 0, poses: [[3.3, take11, 0.162], [3.47, take11b, 0.162], [3.64, take11, 0.162], [3.81, take11b, 0.162], [3.98, take11, 0.162], [4.15, take11b, 0.162], [4.32, take11, 0.162], [4.49, take11b, 0.162]]}
+            fx:
+              - {k: wall11, z: back}
+              - {k: dust, x: 70, y: 300, w: 150, h: 90, t: 1, dur: 4, n: 14}
+            bgzoom: 1
+    sfx:
+      - {sound: "fist breaks a stone pillar, heavy blast, rubble", at: {word: Яо, shift: 0.05, edge: end}, level: 8}
+  # 13. LOOK: Общий, бег по лестнице вверх. Дин Линдан бьёт, голубая рука отбивает: искры, искры, искры. Ли Яо болтается за рукой, как флаг.
+  - text: "Я не хочу держать удар!"
+    speaker: li_yao
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s13
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 128, y: 207, z: 1.22}], [0.05, {x: 124, y: 190, z: 1.4}, 1.9]]
+        cast:
+          - {id: ding_lingdang, as: ding, x: 192, way: [[0, 192, 322, 0.25], [2, 172, 258, 0.21]], dir: -1, gait: run, pose: run11, emo: laugh, look: ly, gest: 0, armL: [[0.02, punch11N, 0.07], [0.19, cock11N, 0.12], [0.36, punch11N, 0.07], [0.53, cock11N, 0.12], [0.7, punch11N, 0.07], [0.87, cock11N, 0.12], [1.04, punch11N, 0.07], [1.21, cock11N, 0.12], [1.38, punch11N, 0.07], [1.55, cock11N, 0.12], [1.72, punch11N, 0.07], [1.89, cock11N, 0.12]], armR: [[0.02, cock11F, 0.12], [0.19, punch11F, 0.07], [0.36, cock11F, 0.12], [0.53, high11F, 0.07], [0.7, cock11F, 0.12], [0.87, punch11F, 0.07], [1.04, cock11F, 0.12], [1.21, high11F, 0.07], [1.38, cock11F, 0.12], [1.55, punch11F, 0.07], [1.72, cock11F, 0.12], [1.89, high11F, 0.07]]}
+          - {id: liyao, as: ly, with: {blue11: 1}, x: 94, way: [[0, 94, 322, 0.25], [0.1, 94, 322, 0.25], [0.34, 78, 304, 0.245], [2, 68, 258, 0.21]], gait: fly, air: 1, dir: 1, pose: hit13, emo: shock, look: ding, lead: arm, leadA: 0.5, gest: 0, poses: [[0.11, flag13a, 0.16], [0.33, flag13b, 0.199], [0.54, flag13a, 0.199], [0.75, flag13b, 0.199], [0.96, flag13a, 0.199], [1.17, flag13b, 0.199], [1.38, flag13a, 0.199], [1.59, flag13b, 0.199], [1.8, flag13a, 0.199]], armR: [[0.02, parA11N, 0.07], [0.19, parB11N, 0.07], [0.36, parA11N, 0.07], [0.53, parB11N, 0.07], [0.7, parA11N, 0.07], [0.87, parB11N, 0.07], [1.04, parA11N, 0.07], [1.21, parB11N, 0.07], [1.38, parA11N, 0.07], [1.55, parB11N, 0.07], [1.72, parA11N, 0.07], [1.89, parB11N, 0.07]], armL: flagoutF}
+        fx:
+          - {k: wall11, z: back}
+          - {k: spark11, own: ly.handR, reach: 56, r: 0.55, ts: [0.09, 0.26, 0.43, 0.6, 0.77, 0.94, 1.11, 1.28, 1.45, 1.62, 1.79, 1.96], n: 20}
+          - {k: dust, at: ding.feet, w: 40, h: 16, n: 8, s: 0.6}
+    sfx:
+      - {sound: "fast series of fist blocks, metal sparks", at: 0.02, level: 8}
+  # 14. LOOK: Двое. Призрак деда летит рядом, подперев щёку, и любуется её кулаками.
+  - text: "Она мне нравится."
+    speaker: master
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s14
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 107, y: 203, z: 1.8}], [0.05, {x: 104, y: 175, z: 1.94}, 1.75]]
+        bgzoom: 1
+        cast:
+          - {id: ding_lingdang, as: ding, x: 147, way: [[0, 149, 257, 0.182], [1.8, 146, 229, 0.178]], gait: run, dir: -1, pose: run11, emo: laugh, look: ly, gest: 0, armL: [[0.05, punch11N, 0.07], [0.24, cock11N, 0.12], [0.43, punch11N, 0.07], [0.62, cock11N, 0.12], [0.81, punch11N, 0.07], [1, cock11N, 0.12], [1.19, punch11N, 0.07], [1.38, cock11N, 0.12], [1.57, punch11N, 0.07], [1.76, cock11N, 0.12]], armR: [[0.05, cock11F, 0.12], [0.24, punch11F, 0.07], [0.43, cock11F, 0.12], [0.62, high11F, 0.07], [0.81, cock11F, 0.12], [1, punch11F, 0.07], [1.19, cock11F, 0.12], [1.38, high11F, 0.07], [1.57, cock11F, 0.12], [1.76, punch11F, 0.07]], poses: [[0.1, runb11, 0.361], [0.48, run11, 0.361], [0.86, runb11, 0.361], [1.24, run11, 0.361], [1.62, runb11, 0.361]]}
+          - {id: liyao, as: ly, with: {blue11: 1}, x: 60, way: [[0, 62, 240, 0.18], [1.8, 59, 212, 0.176]], gait: fly, air: 1, dir: 1, pose: flag13a, emo: fear, look: ding, lead: arm, leadA: 0.5, gest: 0, poses: [[0.12, flag13b, 0.199], [0.33, flag13a, 0.199], [0.54, flag13b, 0.199], [0.75, flag13a, 0.199], [0.96, flag13b, 0.199], [1.17, flag13a, 0.199], [1.38, flag13b, 0.199], [1.59, flag13a, 0.199], [1.8, flag13b, 0.199]], armR: [[0.05, parA11N, 0.07], [0.24, parB11N, 0.07], [0.43, parA11N, 0.07], [0.62, parB11N, 0.07], [0.81, parA11N, 0.07], [1, parB11N, 0.07], [1.19, parA11N, 0.07], [1.38, parB11N, 0.07], [1.57, parA11N, 0.07], [1.76, parB11N, 0.07]], a: 0.95, armL: flagoutF}
+          - {id: master, as: gh, ghost: true, x: -16, way: [[0, -14, 412, 0.38], [1.8, -17, 384, 0.38]], gait: fly, dir: 1, air: 1, pose: lounge11, emo: delight, look: ding, ord: 400, poses: [[0.35, loungeb11, 0.5], [1, lounge11, 0.5]]}
+        fx:
+          - {k: wall11, z: back}
+          - {k: spark11, own: ly.handR, reach: 39, r: 0.5, ts: [0.12, 0.31, 0.5, 0.69, 0.88, 1.07, 1.26, 1.45, 1.64, 1.83], n: 18}
+    sfx:
+      - {sound: "fast series of fist blocks, metal sparks", at: 0.05, level: 12}
+  # 15. LOOK: Крупно. Губы Ли Яо сами загораются голубым, говорит стариковский голос. Глаза у Ли Яо в ужасе скошены на собственный рот. Дин Линдан замирает с занесённым кулаком.
+  - text: "Кто так бьёт?! Такой рукой мечи ковать!"
+    speaker: master
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s15
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 96.5, y: 155, z: 4.7}], [0.05, {x: 96.5, y: 155, z: 5.05}, 1.35]]
+        cast:
+          - {id: liyao, as: ly, with: {blue11: 1}, x: 104, way: [[0, 104, 314], [0.12, 104, 323], [0.22, 104, 321], [0.3, 104, 322]], gait: fly, dir: 1, pose: still11, emo: shock, look: down, lead: mouth, talk: 1, gest: 0, poses: [[0.5, recoil11, 0.2], [0.95, still11, 0.2]]}
+        then:
+          - at: {word: Такой, shift: -0.1}
+            cam: [[0, {x: 126, y: 168, z: 2.08}], [1.5, {x: 126, y: 167, z: 2.26}, 1.9]]
+            cast:
+              - {id: liyao, as: ly, with: {blue11: 1}, x: 96, dir: 1, pose: teach11, emo: shock, look: ding, lead: mouth, talk: 1, gest: 0}
+              - {id: ding_lingdang, as: ding, x: 170, dir: -1, pose: raise11, emo: shock, look: ly, gest: 0, talk: 0, emos: [[{word: рукой, shift: 0.2}, awe, 0.2]], poses: [[{word: рукой, shift: 0.05}, raiseb11, 0.2], [{word: мечи, shift: -0.02}, hammer11, 0.1], [{word: мечи, shift: 0.2}, raise11, 0.16], [{word: ковать, shift: 0.02}, hammer11, 0.1], [{word: ковать, shift: 0.24}, raise11, 0.16]]}
+            fx:
+              - {k: wall11, z: back}
+              - {k: spark11, own: ding.fistN, r: 1.1, ts: [{word: мечи, shift: 0.07}, {word: ковать, shift: 0.11}]}
+              - {k: mouth11, at: ly.mouth}
+            bgzoom: 1
+        fx:
+          - {k: mouth11, at: ly.mouth}
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", level: 12, dur: 1.6}
+      - {sound: "hammer hits an anvil, sparks", at: {word: мечи, shift: 0.06}, level: 10, dur: 0.4}
+      - {sound: "hammer hits an anvil, sparks", at: {word: ковать, shift: 0.1}, level: 10}
+  # 16. LOOK: Средний. Ли Яо зажимает рот левой ладонью и показывает глазами в потолок.
+  - text: "Это… радио."
+    speaker: li_yao
+    pause_after: 0.4
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s16
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 113, y: 156, z: 3.3}], [0.05, {x: 113, y: 154.5, z: 3.5}, 2]]
+        cast:
+          - {id: liyao, as: ly, x: 100, dir: 1, pose: radio11, emo: fear, look: [[0, ding], [{word: радио, shift: -0.25}, [0.2, -1]], [{word: радио, shift: 0.12, edge: end}, ding]], gest: 0, emos: [[{word: радио, shift: -0.1}, grin, 0.15], [{word: радио, shift: 0.05, edge: end}, fear, 0.12]], poses: [[0.1, radiob11, 0.14], [0.5, radio11, 0.2], [{word: радио, shift: -0.2}, radioup11, 0.2], [{word: радио, shift: 0.02, edge: end}, radio11, 0.14]]}
+          - {id: ding_lingdang, as: ding, x: 190, dir: -1, pose: hips11, emo: suspect, gest: 0, look: ly, ord: 400, way: [[0, 196, 318], [{word: радио, shift: -0.12, edge: end}, 196, 318], [{word: радио, shift: 0.2, edge: end}, 160, 318]], gait: run, poses: [[{word: радио, shift: -0.05, edge: end}, peek16, 0.26]]}
+        props:
+          - {k: horn16, x: 160, y: 122, fall: {word: радио, shift: 0.05, edge: end}, ord: 5}
+    sfx:
+      - {sound: "cricket chirps once, comic", at: {word: радио, shift: 0.1, edge: end}, level: 11}
+  # 17. LOOK: Общий, снизу вверх. Она показывает на него большим пальцем и кричит в дыру. Над проломом висит огромный корабль, из него торчат десять голов в мантиях.
+  - text: "Смешной! Профессор, этого беру!"
+    speaker: ding
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s17
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 148, y: 178, z: 3.0}], [0.05, {x: 148, y: 177, z: 3.2}, 1.4]]
+        cast:
+          - {id: ding_lingdang, as: ding, x: 156, dir: -1, pose: belly, emo: laugh, look: ly, gest: 0, poses: [[0.05, belly17b, 0.12], [0.2, belly, 0.12], [{word: Смешной, shift: -0.06}, thumb17, 0.18], [0.75, thumb17b, 0.16], [0.98, thumb17, 0.16], [1.2, thumb17b, 0.16]], talk: 1}
+          - {id: liyao, as: ly, x: 107, gy: 452, s: 0.42, dir: back, pose: nape17a, emo: grin, gest: 0, noshadow: 1, lead: null, poses: [[0.3, nape17b, 0.22], [0.62, nape17a, 0.22], [0.94, nape17b, 0.22], [1.24, nape17a, 0.22]], ord: 960}
+        then:
+          - at: {word: Профессор, shift: -0.1}
+            cam: [[0, {x: 150, y: 182, z: 1.38}], [1.45, {x: 149, y: 183, z: 1.46}, 2.6]]
+            motes: 0
+            cast:
+              - {id: liyao, as: ly, x: 118, gy: 330, s: 0.255, dir: 1, air: 1, pose: scruff11, emo: fear, look: up, gest: 0, poses: [[1.6, scruffb11, 0.342], [1.96, scruff11, 0.342], [2.32, scruffb11, 0.342], [2.68, scruff11, 0.342], [3.04, scruffb11, 0.342], [3.4, scruff11, 0.342], [3.76, scruffb11, 0.342], [4.12, scruff11, 0.342]], way: [[0, 118, 332], [{word: этого, shift: -0.12}, 118, 332], [{word: этого, shift: 0.06}, 115, 326], [{word: этого, shift: 0.22}, 118, 330], [{word: беру, shift: -0.05}, 118, 330], [{word: беру, shift: 0.13}, 122, 317]], gait: fly, ord: 300}
+              - {id: ding_lingdang, as: ding, x: 174, gy: 348, s: 0.255, dir: -1, pose: show17, emo: shout, look: up, gest: 0, poses: [[1.5, show17b, 0.224], [1.78, show17, 0.224], [2.06, show17b, 0.224], [2.34, show17, 0.224], [2.62, show17b, 0.2], [{word: этого, shift: -0.05}, look17, 0.18], [{word: беру, shift: -0.05}, take17, 0.18]], emos: [[{word: этого, shift: -0.05}, grin, 0.15], [{word: беру}, delight, 0.15]], ord: 340, talk: 1}
+            fx:
+              - {k: ship11, z: back, dx: 36, y: 7, t: {word: Профессор, shift: 0.1}, nod: {word: беру, shift: 0.2}}
+    sfx:
+      - {sound: "scrap metal and junk raining down, clattering", at: 0, level: 11, dur: 0.45}
+      - {sound: "huge airship engines hum above", at: {word: Профессор, shift: -0.1}, level: 11}
+  # 18. LOOK: Общий. Ли Яо на верхней ступеньке левой рукой выдёргивает красную дорожку, и Дин Линдан едет по лестнице вниз и хохочет. Второй кадр: она уже летит обратно, прямо на нас.
+  - text: "Да отстань ты уже…"
+    speaker: li_yao
+    pause_after: 0.8
+    cuts: 1
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s18
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 135, y: 214, z: 1.12}]]
+        cast:
+          - {id: liyao, as: ly, x: 95, gy: 216, s: 0.18, dir: front, pose: yankf11a, emo: angry, look: down, gest: 0, poses: [[{word: отстань, shift: 0.02}, yankf11b, 0.1], [{word: отстань, shift: 0.32}, yankf11c, 0.12], [{word: отстань, shift: 0.5}, yankf11b, 0.12], [{word: ты}, yankf11c, 0.2]], emos: [[{word: отстань, shift: 0.3}, grin, 0.2]], ord: 2}
+          - {id: ding_lingdang, as: ding, x: 130, gy: 296, s: 0.24, dir: -1, way: [[0, 172, 306, 0.25], [0.34, 160, 298, 0.245], [0.46, 146, 282, 0.245], [0.62, 140, 296, 0.255], [0.74, 138, 300, 0.262], [0.86, 138, 308, 0.275], [0.98, 139, 314, 0.287], [1.1, 140, 324, 0.302], [1.22, 141, 332, 0.318], [1.36, 142, 342, 0.336], [1.6, 143, 360, 0.37]], gait: fly, pose: fists, emo: delight, look: ly, gest: 0, poses: [[{word: отстань, shift: 0.08}, trip11, 0.12], [{word: отстань, shift: 0.3}, slide11, 0.12]], emos: [[{word: отстань, shift: 0.1}, laugh, 0.1]]}
+        props:
+          - {k: heap11, t: {word: отстань, shift: 0.05}, ord: 3, x: 137, y: 216}
+        fx:
+          - {k: wall11, z: back}
+          - {k: carpet11, z: back, t: {word: отстань, shift: 0.05}, dur: 0.6}
+        then:
+          - at: {word: уже, edge: end}
+            cam: {x: 135, y: 221, z: 1}
+            motes: 0
+            cast:
+              - {id: liyao, as: ly, x: 62, gy: 640, s: 0.55, dir: back, pose: stand, emo: shock, noshadow: 1, gest: 0, lead: null, poses: [[1.76, up2, 0.28]], ord: 960}
+            fx:
+              - {k: down18, z: back}
+            props:
+              - {k: flyat11, t: {word: уже, edge: end}, dur: 0.64, x0: 150, y0: 168, x1: 146, y1: 92, s0: 0.07, s1: 0.62, ord: 950}
+    sfx:
+      - {sound: "long carpet pulled away, whoosh, comic", at: {word: отстань, shift: 0.02}, level: 9}
+      - {sound: "body flies across a hall, long whoosh, comic", at: {word: уже, shift: -0.02, edge: end}, level: 7, dur: 0.9}
+  # 19. LOOK: Двое, главный кадр. Девушка в красном справа держит обе его руки: правую, чёрную, в голубых разрядах, и левую, обычную, в пластыре. Смотрит то на одну, то на другую.
+  - text: "Поймала."
+    speaker: ding
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s19
+      params:
+        place: stairs_hole
+        flash: 0
+        gusts: [[0.02, 1]]
+        cam: [[0, {x: 135, y: 196, z: 2.3}], [0.05, {x: 135, y: 194, z: 2.42}, 1.4]]
+        bgzoom: 1
+        cast:
+          - {id: ding_bare11, as: ding, x: 135, gy: 371, s: 0.33, dir: front, pose: lean19, emo: grin, look: [[0, [0.8, 0.7]], [0.5, [-0.8, 0.7]], [1.05, [0.8, 0.6]]], gest: 0, noshadow: 1, acts: [[{word: Поймала, shift: 0.35}, nod]]}
+        fx:
+          - {k: spot, x0: 135, y0: 0, x: 135, y: 330, w: 100, a: 0.55, z: back}
+          - {k: halo11, z: mid, x: 135, y: 178, r: 64}
+          - {k: float11, z: back, n: 22}
+          - {k: float11, n: 12, s: 1.1, x0: 60, x1: 210, y0: 130}
+        props:
+          - {k: caught19, t: 0, ord: 950}
+    sfx:
+      - {sound: "two hands caught, sudden silence", at: 0, level: 8}
+  # 20. LOOK: Деталь: чёрная ладонь в её бинтах, горит число 61.
+  - text: "Правой бьёшь, как старый мастер."
+    speaker: ding
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s20
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 135, y: 180, z: 2.7}], [0.05, {x: 134, y: 181, z: 2.86}, 2.2]]
+        cast:
+          - {id: ding_bare11, as: ding, x: 161, dir: -1, pose: lean20, emo: awe, look: [-0.8, 0.9], gest: 0, poses: [[{word: бьёшь, shift: -0.1}, lean20b, 0.3]], emos: [[{word: бьёшь, shift: 0.1}, grin, 0.2]]}
+        props:
+          - {k: palm20, x: 86, taps: [{word: Правой, shift: 0.2}, {word: бьёшь, shift: 0.12}], ord: 950}
+        fx:
+          - {k: spot, x0: 135, y0: 0, x: 135, y: 330, w: 100, a: 0.4, z: back}
+        then:
+          - at: {word: старый, shift: -0.12}
+            cam: [[0, "close:gh", 0, io, {k: 0.78, dx: 6}]]
+            dim: 0.2
+            cast:
+              - {id: master, as: gh, ghost: true, x: 104, gy: 318, s: 0.29, dir: 1, pose: proud11, emo: smile, look: cam, talk: 0, poses: [[{word: старый, shift: 0.35}, hat11, 0.25]], emos: [[{word: мастер}, smirk, 0.2]], acts: [[{word: мастер, shift: 0.1}, nod]], blush: 0.8}
+              - {id: liyao, as: ly, x: 152, dir: 1, pose: still11, emo: tired, look: side, gest: 0, ord: 500}
+    sfx:
+      - {sound: "glowing hands magic shimmer, rising sparkles", at: 0.05, level: 13, dur: 1.7}
+  # 21. LOOK: Деталь: левая рука Ли Яо, обычная, в пластыре и старых шрамах от железа.
+  - text: "А левой — как вор со свалки."
+    speaker: ding
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s21
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 135, y: 175.6, z: 2.68}], [0.05, {x: 135, y: 175.8, z: 2.78}, 1.8]]
+        cast:
+          - {id: ding_near11, as: ding, x: 164, gy: 311, dir: -1, pose: lean21, emo: suspect, look: [-0.8, 0.9], gest: 0, poses: [[{word: как, shift: -0.05}, lean21b, 0.25], [{word: вор, shift: 0.1}, lean21, 0.2]], emos: [[{word: вор, shift: -0.05}, scorn, 0.15]]}
+        props:
+          - {k: thief20, x: 92, y: 198, size: 134, taps: [{word: левой, shift: 0.1}, {word: как, shift: 0.1}], shake: {word: вор, shift: -0.12}, ord: 950}
+        then:
+          - at: {word: свалки, shift: -0.1}
+            cam: [[0, {x: 119, y: 165, z: 2.34}], [1.85, {x: 119, y: 165, z: 2.46}, 1.1]]
+            cast:
+              - {id: liyao, as: ly, x: 100, dir: 1, pose: hide11, emo: fear, look: ding, gest: 0, emos: [[{word: свалки, shift: 0.35}, grin, 0.2]], ord: 500}
+              - {id: ding_lingdang, as: ding, x: 168, dir: -1, pose: hips11, emo: smirk, look: ly, gest: 0}
+            props:
+              - {k: junk11, pt: ly.handL, t: 0, junk: {word: свалки, shift: -0.3}, n: 16, every: 0.07, ord: 960}
+        dim: 0.3
+    sfx:
+      - {sound: "metal pieces falling and clattering on the ground", at: {word: вор}, level: 9}
+  # 22. LOOK: Крупно. Ли Яо улыбается. Моргает сначала правый глаз, потом левый.
+  - text: "Я… разносторонний."
+    speaker: li_yao
+    pause_after: 0.5
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s22
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 93, y: 156, z: 3.7}], [0.05, {x: 93, y: 156, z: 3.85}, 0.8]]
+        cast:
+          - {id: liyao, as: ly, x: 100, dir: 1, pose: still11, emo: smile, look: cam, gest: 0, halves: [0.02, 9], poses: [[0.1, tilt22a, 0.14], [0.42, tilt22b, 0.14], [0.76, still11, 0.16]]}
+        then:
+          - at: {word: разносторонний, shift: -0.02}
+            cam: [[0, {x: 95.5, y: 155, z: 4.7}], [0.9, {x: 95.5, y: 155, z: 4.85}, 0.5]]
+            cast:
+              - {id: liyao, as: ly, x: 100, dir: 1, pose: still11, emo: grin, look: cam, gest: 0, openAt: [1.3, -9], poses: [[0.86, tilt22a, 0.14], [1.24, still11, 0.12]]}
+          - at: 1.42
+            cam: [[0, {x: 95.5, y: 155, z: 4.88}], [1.45, {x: 95.5, y: 155, z: 5.1}, 1.1]]
+            cast:
+              - {id: liyao, as: ly, x: 100, dir: 1, pose: still11, emo: grin, look: cam, gest: 0, openAt: [-9, 1.88], poses: [[1.43, tilt22b, 0.14], [1.9, still11, 0.16]], emos: [[2.05, fear, 0.15]]}
+    sfx:
+      - {sound: "two tiny blinks, one after another, comic", at: {word: разносторонний, shift: 0.06}, level: 12}
+  # 23. LOOK: Крупно. Дин Линдан наклоняется к его уху и смотрит ему за плечо, туда, где висит призрак. Звук обрывается.
+  - text: "Вас там двое?"
+    speaker: ding
+    pause_after: 1.0
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s23
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 147, y: 151, z: 2.84}], [{word: двое, shift: -0.22}, {x: 117, y: 149, z: 2.2}, 0.7]]
+        cast:
+          - {id: master, as: gh, ghost: true, x: 94, gy: 306, s: 0.29, dir: 1, pose: still11, emo: calm, look: ly, talk: 0, a: [[0, 0.12], [{word: двое, shift: 0.14}, 1, 0.22]], emos: [[{word: двое, shift: 0.3}, shock, 0.12]], ord: 300}
+          - {id: liyao, as: ly, x: 126, dir: 1, pose: still11, emo: fear, look: cam, gest: 0}
+          - {id: ding_lingdang, as: ding, talk: 1, x: 193, dir: -1, pose: ear11, emo: suspect, look: [[0, ly], [0.3, gh]], gest: 0, ord: 400, poses: [[0.1, earin11, 0.35]]}
+    sfx:
+      - {sound: "heartbeat, twice, very close", at: 0.1, level: 10}
+      - {sound: "single deep dramatic hit, low boom", at: {word: двое}, level: 8, music_stop: true}
+  # 24. LOOK: Двое. Ли Яо не дышит. За его плечом призрак деда очень медленно подносит палец к губам. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  - text: "Тс-с… Молчи до следующей серии."
+    speaker: master
+    kind: screen
+    place: stairs_hole
+    visual:
+      template: stage2
+      shot: s24
+      params:
+        place: stairs_hole
+        cam: [[0, {x: 105, y: 146.5, z: 2.92}], [0.05, {x: 105.5, y: 146, z: 2.78}, 1.9], [2.0, {x: 121, y: 142.5, z: 2.08}, 0.6], [2.7, {x: 122, y: 142, z: 2.0}, 2.4]]
+        cast:
+          - {id: master, as: gh, ghost: true, x: 96, gy: 310, s: 0.29, dir: 1, pose: still11, emo: cold, look: [[0, cam], [4.05, ding]], ord: 300, poses: [[0.05, hush24, 0.9]], emos: [[4.1, shock, 0.12]], talk: 1}
+          - {id: liyao, as: ly, x: 128, dir: 1, pose: still11, emo: fear, look: [[0, cam], [1.7, gh], [3.2, ding], [4.2, cam]], gest: 0, emos: [[4.35, pain, 0.1]], way: [[0, 128, 322], [4.4, 128, 322], [5.3, 130, 308]], gait: fly}
+          - {id: ding_lingdang, as: ding, x: 234, dir: -1, pose: ear11, emo: laugh, look: [[0, ly], [3.72, gh]], gest: 0, ord: 400, poses: [[4.2, grab11, 0.16]], emos: [[3.72, suspect, 0.12], [4.3, grin, 0.15], [4.74, suspect, 0.1]], way: [[0, 246, 322], [2.5, 246, 322], [2.95, 200, 322], [4.14, 200, 322], [4.36, 178, 322]], gait: run}
+        plates:
+          - {t: {word: следующей}, y: 72, lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ], size: 48}
+        fx:
+          - {k: spot, x0: 150, y0: 0, x: 146, y: 330, w: 120, a: 0.42, in: [2.4, 2]}
+          - {k: float11, z: back, n: 20}
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 11}
+      - {sound: "energy charges in the wrist, rising hum", at: 3.7, level: 10}
