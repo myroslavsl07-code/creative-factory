@@ -222,6 +222,14 @@
    "restaurant_fg",
    "restaurant_2x_fg"
   ],
+  "restaurant_after": [
+   "sky_dusk",
+   "restaurant_after",
+   "restaurant_after_2x",
+   "restaurant_after_em",
+   "restaurant_after_fg",
+   "restaurant_after_2x_fg"
+  ],
   "street": [
    "sky_dusk",
    "cl_far",
@@ -1176,6 +1184,19 @@
   "restaurant_2x_fg": [
    "restaurant_2x_fg"
   ],
+  "restaurant_after": [
+   "restaurant_after",
+   "restaurant_after_2x"
+  ],
+  "restaurant_after_2x_fg": [
+   "restaurant_after_2x_fg"
+  ],
+  "restaurant_after_em": [
+   "restaurant_after_em"
+  ],
+  "restaurant_after_fg": [
+   "restaurant_after_fg"
+  ],
   "restaurant_em": [
    "restaurant_em"
   ],
@@ -1729,6 +1750,14 @@
    "restaurant_em",
    "restaurant_fg",
    "restaurant_2x_fg"
+  ],
+  "restaurant_after": [
+   "sky_dusk",
+   "restaurant_after",
+   "restaurant_after_2x",
+   "restaurant_after_em",
+   "restaurant_after_fg",
+   "restaurant_after_2x_fg"
   ],
   "street": [
    "sky_dusk",

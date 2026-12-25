@@ -55,6 +55,7 @@ Pictures to choose from, in `stage2/atlas/`: `poses.jpg` `arms.jpg` `moves.jpg` 
   sfx: [{sound: whoosh, at: {word: "ты", shift: -0.1}}]
 ```
 **Time** is in seconds from the start of the SCENE, or a word of its line: `{word: "мой", shift: -0.1, edge: end, nth: 2}` works everywhere a time stands. A motion takes time: begin a pose 0.1-0.15 s before the word.
+**The pause after a line is shared**: the voice is cut in the middle of the silence, so half of `pause_after` stays in its own scene and the other half opens the NEXT one. After the last word a scene lives `0.24 + pause_after / 2` s (with 2.8 it is 1.6 s, not 2.8), the first word of the next scene sounds at `0.18 + half of that pause`. What happens in a long silence: the first half in this scene, the end of it at the beginning of the next (same `shot`, or a cut in the middle: that works well). `check` counts it so. Leave `pause_after` as the script has it: the voice is made from the script.
 **A take** (`shot`): the next scene names only what changes. A hero named again by the same `as` keeps his place and gets new `poses/emos/acts/look/way/dirs/hold`. `pose`, `emo`, `dir`, `look` in a later scene mean "from the start of this scene". A hero who first appears in a later scene of the take is not seen before it. Start a new `shot` for a new place, a jump in time, or a hard cut to another arrangement. A `cam` key with duration 0 (or absent in a new take) is a cut, with a duration it is a move.
 **Another picture inside a scene** (`cuts`): `then: [{at: {word: ...}, place, cast, props, fx, cam, plates, ...}]`: a full scene of its own, seen from `at` to the end of the scene (or to the next one). Times inside are seconds of the SCENE too. The cast must be named anew.
 The one who speaks opens his mouth by himself: the engine finds the hero by `speaker` (li_yao = any `liyao*`, master = `master`, helian = `helian*` ...). If somebody speaks with another's mouth (the dead man through Li Yao, Helian): `talk: 1` on the one whose mouth moves, `talk: 0` on the other.
@@ -66,7 +67,7 @@ The one who speaks opens his mouth by himself: the engine finds the hero by `spe
 | `id`, `as` | who (heroes.jpg), and his name in this take |
 | `x`, `gy`, `s` | feet x, feet row (default: the floor of the place), size (default 0.27: a man is about 186 high). Farther = smaller gy and s |
 | `dir`, `dirs` | 1 looks right, -1 left, `front`, `back`, `side`; `dirs: [[t, -1, 0.26]]` turns |
-| `pose`, `poses` | settled pose; `[[t, name, seconds of the change]]`. Combine: `"sitchair+eatN+tellF"` = legs of the first, then arms (a pose gives both arms, an arm name ends with N = near, F = far). `+ph=150` raises the pelvis |
+| `pose`, `poses` | settled pose; `[[t, name, seconds of the change]]`. Combine: `"sitchair+eatN+tellF"` = legs of the first, then arms (a pose gives both arms, an arm name ends with N = near, F = far; with a number after it, `stirF27`, it is far too). `+ph=150` raises the pelvis |
 | `emo`, `emos` | mood; `[[t, name, seconds]]` |
 | `acts` | `[[t, name, {on, ...}]]`: t is the moment that counts (the blow lands). See below |
 | `way` | `[[t, x, gy, s], ...]`: he walks there, runs if it is fast. `gait: walk, run, sneak, fly, hop` |
@@ -76,6 +77,7 @@ The one who speaks opens his mouth by himself: the engine finds the hero by `spe
 | `in`, `out` | `[t, seconds]` fade; `fromT`, `untilT` appear, vanish at once |
 | `ghost: true` | the blue ghost of the dead man; `ghost: {tear: [t, 0.5]}` torn like smoke and gathered |
 | `lead` | the part the dead man leads: `arm`, `legs`, `mouth`, `eyes`, `all`, or `[[t, "arm"], [t2, null]]` |
+| `leadA` | how strong the glow of the leading part is (default 1; 0.4 = only a shine, no lightning over a face) |
 | `armR`, `armL` | an arm with its own will over the pose: an arm name or `[[t, "hushN", 0.2], [t2, null]]` |
 | `dead` | black fingers other than the season's: `{v: [1,1,0,0,0], k: "grey"}` or `[[t, [..5 or 6 numbers 0..1], 0.5]]`: they blacken from the tip. 6th = the palm |
 | `inside: "hel"` | he is the small one inside the body of `hel` (who is not at the wheel): beats, shouts; give him `dir: front`, pose `block`, mood `shout` |
@@ -90,6 +92,7 @@ The one who speaks opens his mouth by himself: the engine finds the hero by `spe
 
 **acts** (moves.jpg). Blows need `on: "name"`: he steps in, hits, the other is hurt by himself (`react: "fly"` or `"none"` to change it, `pow: 1.5` harder, `part: "chest"`): jab cross hook upper punchdown slam kick spin push2 slap headbutt. `{at: [x, y]}` instead of `on`: the blow lands at a point of the world (a wall, a plate); `{star: 0}` = no star. Hurt: hurt1 hurt2 hurt3 hurtup shoved flinch recoil `fly {dist, h}` `faint {back: 1}` stumble. Dodges: duck leanback sidestep block. Jumps: `jump {dist, h}` `land {h}` (falls into the frame and lands at t) hop. Small: getup nod shake laugh sob snap clap knock bow stab throw catch stamp shrug `drop`. The time of the act is the hit: leave 0.4 s before it.
 **Parts of a hero** for `at`, `on:` and so on: `name.handR` (hand fist palm elbow foot shoulder knee + R L N F), head face mouth eyes crown chin ear chest back belly hip feet over side.
+Two may hold each other at the same time (an embrace, a scuffle): `j: "hel.back"` in an arm of one and `j: "ly.back"` in an arm of the other.
 Moods (30): calm smile grin smirk laugh happy angry rage grit shock fear sad worry tired pain focus think suspect awe greedy cold sleep shout delight sly evil scorn shame hope freeze.
 Chair: pose `sitchair` + prop `chair` at the same x; on furniture of the place `gy = seat row + 150*s`. `attable` = arms on a table. Floor: sit sitback squat kneel kneel1 beg bowfloor crawl lie prone side.
 
@@ -108,13 +111,13 @@ Chair: pose `sitchair` + prop `chair` at the same x; on furniture of the place `
 
 `props: [{k: can, x, y, s: 0.27, rot, ...}]`: a thing with its own zero at x, y. Movement: `way: [[t, x, y, turn, size], ...]` with `arc: 60` (a throw), `spin`, `drop: [t, floor row, bounce]` (it falls and bounces), `bob`, `sway`; `at: "ly.handR", dx, dy` goes with a hero; `in, out, fromT, untilT, a, flip, ord, under, soft`; `scr: 1` = screen, not world.
 In the hand (`hold`) or on the scene: can coin notebook pencil ticket insurance remote lamp cane badge mic mug plush phone money umbrella bag apple crableg claw crab shrimp hammer blade flagman paper key match flower bone box{text} amulet wig{c: red} ringstone{crack} cap capup{n} bun crutch card{text, env} teacup backpack mask knife snowball shovel horn candle boot helmet steelhand rope medal radio scope (and of the heroes: note_wei mic_anchor umbrella_shut tray_waiter punch).
-Big (zero = middle of the bottom): chair{broken: t} stool table{w, h, cloth, text} armchair bench{w} bed{w} mirror crack blanket{w, h, flat: t} crate barrel sack{text} anvil irondoor{open: 0..1} door rock heapcans{n, w, h} icepile{n, w, h} banner{text, w} dog{act: run|pull|stand|sit, mouth, bark: [t]}.
+Big (zero = middle of the bottom): chair{broken: t} stool table{w, h, cloth, text} armchair bench{w} bed{w} mattress{w} (striped, on the floor, with a pillow) mirror crack blanket{w, h, flat: t} crate barrel sack{text} anvil irondoor{open: 0..1} door rock heapcans{n, w, h} icepile{n, w, h} banner{text, w} dog{act: run|pull|stand|sit, mouth, bark: [t]}.
 - `sword`: Small Black, the flying black sword that acts like a dog: `{k: sword, name: sword, way: [[t, x, y, angle], ...], carry: can, wag: 1, growl: 1}`.
 - `sign`: words on a wall: `{k: sign, x, y, text: "ДВА|РЯДА", fs: 10, board: "#1b2a66", c, glow: 1}`.
 - `screen`: words on an empty glass of the place: `{k: screen, box: "screen" | "screens.2" | "poster" | [x, y, w, h], text: "СИЛА 35|1:59", cs: ["#eaf6ff", "#ff7a96"], scan: 1, on: t}`; `text` may be keys `[[t, "..."], ...]`.
 - `pic`: any picture of `scenes/bg`: `{k: pic, img: ward_sick, ord: 2}` as a layer of the place (dx, dy, a: numbers or keys, `under: mid`), or with `x, y, s, rot, way` as a thing (the beast, the shuttle), `loop: 480, vy: -900` an endless band, `add: 1` light, `imgs: [{t, img}]` changes.
-- `palm`: his right hand on the whole screen: `{k: palm, days: 98, dead: [[0, [1,0,0,0,0]], [t, [1,1,0,0,0], 0.5]], rise: [0, 0.35], clench: t}` with `cam: {x: 135, y: 221, z: 1}`, `cast: []`, `blur: 1`. The number may count: `days: [[0, 98], [1.2, 57]]`. `deadc: "grey"|"white"`, `hand: "L"`, `who: helian`.
-- `crush` = the hand flattens a can into a coin at `t`; `page` = Wei Te's notebook page: `ticks: [t, ...]`, `strike: t`; `bigfist` = a huge fist flies at the viewer: `way: [[t, x, y, size]]`, `who`.
+- `palm`: his right hand on the whole screen: `{k: palm, days: 98, dead: [[0, [1,0,0,0,0]], [t, [1,1,0,0,0], 0.5]], rise: [0, 0.35], clench: t}` with `cam: {x: 135, y: 221, z: 1}`, `cast: []`, `blur: 1`. The number may count: `days: [[0, 98], [1.2, 57]]`. `deadc: "grey"|"white"`, `hand: "L"`, `who: helian`. The sleeve is that of `who`: `who: liyao_shirt` = a bare arm, `bone: 1` = the hand of the skeleton.
+- `crush` = the hand flattens a can into a coin at `t` (`x, y` of the wrist, `s0` size, `who`, `bone`: then his face fits beside it, `cam: [[0, "close:ly", 0, io, {dx: 62}]]`); `page` = Wei Te's notebook page with ten boxes: `ticks: [t, ...]`, `strike: t`, `grip: 1.3` (a bigger hand); the pencil moves away after the last tick; `bigfist` = a huge fist flies at the viewer: `way: [[t, x, y, size]]`, `who`.
 
 ## 7. Effects: fx
 
@@ -123,13 +126,14 @@ light: flash is a param of the scene (`flash: t` or `[t, t2]`), `ring{r}` `glint
 air: `rain{splash: row}` `snow{wind}` `steam{w,h}` `fire{w,h,red}` `dust{w}` `mist` `rush{dir: [0,-700]}` (falling, flying) `breath` `burst` = a cloud of butterflies, `swarm{from, to, n, dur}` = butterflies from a hero into another
 break: `shards` `cracks{r,n}` `spill{item, n, vx, vy, floor}` `splash` `pile` `fall`
 devices: `power{x, y, r, v: 0..1 or keys, text: "???"}` = THE round device of strength, always signed СИЛА; a glass of the place: `{k: power, x, y, r}` from `gauge` in PLACES.md; `dome{x, y, r, t, hit}` `tape{from, to, chain}` `chain{from, to, breakT}`
-story: `zz` (sleep) `memory` (cold vignette of a memory) `slot{x, y, w, cross: [t0, t1], stand}` = light under a door and feet, `steps{who}` = blue footprints, `shade{side, x, t, a}` = a shadow comes over the frame, `glass{crack, frame}` = the whole screen is a mirror, `hud{...}`.
+story: `zz` (sleep) `memory` (cold vignette of a memory) `slot{x, y, w, h, cross: [t0, t1], stand: x, standT: t}` = light under a door; somebody passes (`cross`), or comes and stops at the point x (`stand`) from the moment `standT`, `steps{who}` = blue footprints, `shade{side, x, t, a}` = a shadow comes over the frame, `glass{crack, frame}` = the whole screen is a mirror, `hud{...}`.
 A number that changes is written as keys `[[t, value, ease]]`, the third is the NAME of the ease (`io`, `o`, `i`, `o2`, `b`), not seconds: `v: [[0, 0], [{word: "скидка"}, 0.6, o]]`. (In `poses/emos/dead/cam` the third is seconds.)
 Butterflies = the dead man enters or leaves a body. Never use them for beauty.
 
 ## 8. People: crowd
 
 `crowd: {k: people | pupils | ring | guild | vets, mode: cheer | stand | kneel | bow | gasp | run | sit | point, y0: 230, y1: 262, rows: 3, s0: 0.12, s1: 0.17, x0, x1, gap: 0.62, dark: 0.4, hole: [100, 170]}`: y0, s0 the far row. `mode` may be a list, everybody takes his own: `mode: [cheer, gasp, point]`. `place: 1` = the ready rows of `train` and `square`. `vx: -40` = the whole row runs (px of the world a second). `under: front` = in front of the layer of the place.
+Guests at the far tables of `restaurant`, `restaurant_after`: `fx: [{k: guests, z: back}]`; `turn: t, to: x` = at this moment all of them look there and gasp. For another place name them yourself: `at: [[x, gy, s, dir, id, row of the table top], ...]`.
 
 ## 9. The season over the picture
 

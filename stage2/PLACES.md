@@ -19,7 +19,7 @@ The engine itself draws in the right order: sky, place, `_mid` layers, heroes, `
 | `canteen` | big round table: who sits at it is `under: mid`, `x: 136, gy: 300, s: 0.216, dir: front`; `dome [135, 309, 112]`; `board [174, 126, 96, 27]` |
 | `stairs`, `stairs_hole` | grand staircase with the results board `screen [161, 76, 91, 38]`; `_hole`: a hole in the dome `[112, 36, 66, 37]` with the airship over it |
 | `mountain`, `machine` | the mountain for tourists now (kiosk with hammers `[160, 50, 110, 250]`) and the same place 40 000 years ago: the machine that breaks the sky, kneeling people (`mid`), core `[150, 84, 15]`; add rain |
-| `restaurant` | the dearest restaurant, a mountain of seafood on the table: `heap` x 140-265, y 90-300 |
+| `restaurant`, `restaurant_after` | the dearest restaurant, a mountain of seafood on the table: `heap` x 140-265, y 90-300; people at the far tables: `fx: [{k: guests, z: back}]`; `_after`: somebody has flown into the ice, the octopus is gone |
 
 ## Episodes 12-19
 | place | what, where |

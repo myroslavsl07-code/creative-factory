@@ -48,7 +48,8 @@ Object.assign(PLACES, {
   // backyard: poster = the sheet ОТБОР [x, y, w, h], lamp = its lamp [x, y]
   backyard: { sky: "sky_dusk", clouds: [["cl_far", 96, 1.2]], light: "backyard", moon: [200, 96], floor: 322, hy: 200, mist: "#3f5cb4", motes: "#a9d4ff", poster: [198, 130, 65, 88], lamp: [237, 105] },
   // restaurant: heap = the mountain of seafood on the table [x, y, w, h]
-  restaurant: { sky: "sky_dusk", clouds: [], light: "restaurant", floor: 322, hy: 200, mist: "#4f74cc", motes: "#e2f4ff", heap: [148, 92, 122, 152] },
+  restaurant: { sky: "sky_dusk", clouds: [], light: "restaurant", floor: 322, hy: 200, mist: "#4f74cc", motes: "#e2f4ff", heap: [148, 92, 122, 152], guests: [[20, 296, 0.19, 1, "umbrella", 238], [57, 297, 0.19, -1, "waiter", 239], [99, 266, 0.14, -1, "aunt_mei", 228]] },
+  restaurant_after: { sky: "sky_dusk", clouds: [], light: "restaurant", floor: 322, hy: 200, mist: "#4f74cc", motes: "#e2f4ff", heap: [148, 92, 122, 152], guests: [[20, 296, 0.19, 1, "umbrella", 238], [57, 297, 0.19, -1, "waiter", 239], [99, 266, 0.14, -1, "aunt_mei", 228]] },   // the octopus has gone from the heap, broken ice on the cloth
   // street: 450 wide, pan from Li Yao's house (cam -90) to the level crossing (cam 90); house_win = his window [x, y, w, h] in px of the 450 picture
   street: { sky: "sky_dusk", clouds: [["cl_far", 108, 1.2]], light: "street", moon: [200, 96], floor: 322, hy: 200, w: 450, mist: "#5f86d8", motes: "#9fe4ff", house_win: [88, 42, 66, 60] },
   room: { sky: "sky_dusk", clouds: [], light: "room", floor: 322, hy: 200, mist: "#2f4a9c", motes: "#a9ecff" },
