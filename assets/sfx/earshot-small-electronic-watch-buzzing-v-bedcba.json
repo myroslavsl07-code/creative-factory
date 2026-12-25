@@ -1,0 +1,12 @@
+{
+  "sound": "small electronic watch buzzing vibration",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-small-electronic-watch-buzzing-v-bedcba.wav: recipe/small_electronic_watch_buzzing_vibration (10.86 s, peak at 0.38 s, -14 LUFS, clean) [built]",
+    "built from: phone/vibrate; fridge/hum; hard_drive/spin (-5 semitones, under 2500 Hz)",
+    "heard as: phone/vibrate, fax/machine, hard_drive/spin; words: 'a phone vibration buzz' (z +4.3), 'a car horn honking' (z +3.2), 'an error buzz' (z +2.7); second ear: Hum 0.15, Mains hum 0.09, Buzzer 0.06, White noise 0.05",
+    "fit: z +3.12 for 'small electronic watch buzzing vibration' (the nearest design ui/error_buzz: z +1.33): a sketch: the second ear does not hear it (none of its classes of the thing (Buzz, Electronic organ, Electronic music) is among its top labels); recorded: p_real 0.88"
+  ]
+}

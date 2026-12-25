@@ -1,0 +1,12 @@
+{
+  "sound": "metal pieces falling and clattering on the ground",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-metal-pieces-falling-and-clatter-4cd60c.wav: recipe/metal_pieces_falling_and_clattering_on_t_n (4.42 s, peak at 0.34 s, -14 LUFS, clean) [built]",
+    "built from: metal/drop (scattered 7 a second over 4 s); plate/break (scattered 6 a second over 2.87 s)",
+    "heard as: metal/drop, heavy_drop/floor, can/drop; words: 'ice cubes in a glass' (z +3.4), 'a metal scrape' (z +3.2), 'a cymbal roll' (z +2.8); second ear: Music 0.37, Sound effect 0.07, Maraca 0.04, Chink, clink 0.04",
+    "fit: z +5.69 for 'metal pieces falling and clattering on the ground' (the nearest design metal/drop: z +3.47): a sketch: the second ear does not hear it (none of its classes of the thing (Heavy metal, Clatter) is among its top labels); recorded: p_real 0.98"
+  ]
+}

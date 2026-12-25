@@ -1,0 +1,11 @@
+{
+  "sound": "sharp sword blade slicing through metal, whoosh",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-sharp-sword-blade-slicing-throug-e2650c.wav: sword/swing (0.48 s, peak at 0.06 s, -15 LUFS, clean) [sword, whoosh]",
+    "also: sword/draw, swing/blade, swing/heavy",
+    "not understood: slicing"
+  ]
+}

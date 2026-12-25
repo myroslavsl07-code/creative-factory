@@ -1,0 +1,9 @@
+{
+  "sound": "soft music box melody, old memory",
+  "source": "earshot",
+  "made_by": "numpy synth (sandbox, 20.12.2026)",
+  "license": "made by code, no credit needed",
+  "earshot": [
+    "music-box sine notes, 3.4 s"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "heavy comic slap punch hit",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-comic-slap-punch-hit-945444.wav: punch/body (0.48 s, peak at 0.10 s, -16 LUFS, clean) [slap, punch]",
+    "also: hit/drop, hit/slap, hit/punch",
+    "not understood: comic"
+  ]
+}

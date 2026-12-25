@@ -1,0 +1,11 @@
+{
+  "sound": "chain of heavy explosions rolling, debris falling",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-chain-of-heavy-explosions-rollin-2be2e1.wav: explosion/big (2.91 s, peak at 0.02 s, -16 LUFS, clean) [debris, explosions]",
+    "also: explosion/far, explosion/huge, explosion/distant",
+    "not understood: chain, rolling"
+  ]
+}

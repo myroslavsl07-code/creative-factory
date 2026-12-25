@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE-->
+<style>canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// CONTRACT. The Artifact Graveyard at cold dusk (wide). 540×960 logical grid, drawn at 1x into a buffer, shown ×2 nearest. Feet line FEET = 596 (above the caption band y 634–711).
+// Light: pale moon upper right (cold lavender), violet glow from the swamp below, dead cyan glyph flicker on the junk. Rim light on ridges from the sky.
+// Layers back→front: sky(bands, moon, clouds) → garbage ships (turtle shells, glyph rows, drift) → far junk ridge (hazed) → mid ridge with the spine peak + dead golem → swamp (bubbles live) → near pile (FEET) → Li Yao → smoke, glints, sparks.
+// PARAMS: people: [{who:"liyao", x, feet, scale, pose:"crouch", mood, look:[dx,dy]}] (default: Li Yao crouching on the pile, x 214);  ships: true|false;  smoke: true|false;  vig: 0..1
+const P = PARAMS, cv = document.getElementById("c"), cx = cv.getContext("2d");
+</script>
+<!--INCLUDE:_px.js-->
+<!--INCLUDE:_head.js-->
+<!--INCLUDE:_junk.js-->
+<!--INCLUDE:_body.js-->
+<script>
+const HOR = 330, FEET = 596;
+const nz = (x, s, f) => vnoise(x * f, s) * 2 - 1;
+const farTop = (x) => 392 + nz(x, 1, 0.03) * 22 + nz(x, 2, 0.09) * 9 - Math.max(0, 1 - Math.abs(x - 90) / 70) * 40;
+const midTop = (x) => 470 - Math.pow(Math.max(0, 1 - Math.abs(x - 438) / 62), 1.3) * 250 + nz(x, 5, 0.05) * 16 + nz(x, 6, 0.14) * 5 - Math.max(0, 1 - Math.abs(x - 40) / 120) * 90 - (x > 300 && x < 560 ? 0 : 0);
+const nearTop = (x) => 604 + Math.pow(Math.abs(x - 190) / 170, 2) * (x < 190 ? 46 : 110) + Math.max(0, x - 330) * 0.9 + nz(x, 9, 0.05) * 9 + nz(x, 10, 0.2) * 4;
+const midBot = (x) => 522 + nz(x, 11, 0.07) * 9 + nz(x, 12, 0.2) * 3;
+function staticWorld(q) {
+  sky(q, HOR + 60);
+  mountain(q, { x0: -10, x1: 550, base: 470, top: farTop, seed: 1, n: 210, size: [9, 22], haze: 0.8, fog: 0.5, bot: () => 520, bias: 1.0 });
+  for (let i = 0; i < 6; i++) R(q, 0, 405 + i * 4, W, 4, rgba(HZ, 0.08 + 0.02 * i));
+  swampBase(q, 500, 960);
+  mountain(q, { x0: -10, x1: 550, base: 560, top: midTop, seed: 3, n: 340, size: [14, 34], haze: 0.5, fog: 0.25, bot: midBot, bias: 1.1, noclip: true, dark: 0.15, props: [{ kind: 'sword', x: 300, y: 470, L: 190, ang: -1.25, flip: 1 }, { kind: 'plate', x: 150, y: 455, L: 90, ang: 0.3 }, { kind: 'sword', x: 90, y: 440, L: 130, ang: -1.9, sd: 5 }, { kind: 'tube', x: 220, y: 480, L: 80, ang: 0.9 }] });
+  spinePeak(q, 439, 440, 262, 0.35);
+  for (let i = 0; i < 5; i++) R(q, 0, 514 + i * 3, W, 3, rgba(HZ, 0.28 - i * 0.05));       // shore mist
+  // dim bent reflection of the ridge in the swamp
+  for (let x = 0; x < W; x += 3) { const y = midBot(x) + 8, hh = 6 + 18 * hash(x * 0.1), a = 0.08 + 0.1 * hash(x * 0.3); R(q, x + Math.sin(x * 0.2) * 1, y, 2, hh, rgba(C.dusk, a)); }
+}
+function staticNear(q) { mountain(q, { x0: -30, x1: 580, base: 975, top: nearTop, seed: 7, n: 470, size: [16, 50], haze: 0.0, fog: 0, bias: 1.0, noclip: true, dark: 0.62, props: [{ kind: 'plate', x: 262, y: 636, L: 170, ang: 0.04, dk: 0 }, { kind: 'sword', x: 70, y: 700, L: 250, ang: -1.1 }, { kind: 'plate', x: 330, y: 700, L: 120, ang: -0.25, dk: 0.1 }, { kind: 'tube', x: 140, y: 640, L: 120, ang: 0.35, dk: 0.1 }, { kind: 'sword', x: 380, y: 810, L: 200, ang: -0.4, sd: 8, dk: 0.3 }, { kind: 'plate', x: 60, y: 840, L: 140, ang: 0.4, dk: 0.3 }], kinds: ["sword", "sword", "sword", "plate", "plate", "plate", "gear", "tube", "tube", "orb", "beam", "beam", "pipe", "pipe"] });
+  glowEll(q, 330, 760, 160, 40, C.violet, 0.22, 5); }
+window.renderAt = (t) => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  g.drawImage(cached("gv_world", W, H, staticWorld), 0, 0);
+  // ships (drift slowly, bob)
+  if (P.ships !== false) [[100, 255, 150, 0.45, 1, 3], [285, 190, 112, 0.6, 2, 2.2], [215, 318, 66, 0.78, 4, 1.6]].forEach(([x, y, w, hz, sd, sp]) => gship(g, x + t * sp * 0.6 + Math.sin(t * 0.2 + sd) * 4, y + Math.sin(t * 0.5 + sd) * 2, w, hz, t, sd));
+  // re-draw the mid ridge over the ships? ships sit in the sky above the ridges (y<330) — nothing to redraw.
+  golem(g, 440, 250, 0.74, -1, 0.3, t);
+  swampLive(g, t, 505, 960);
+  if (P.smoke !== false) { smoke(g, 120, 400, t, { h: 110, n: 8, r1: 20, a: 0.35, sp: 0.05 }); smoke(g, 345, 440, t + 3, { h: 130, n: 8, r1: 22, a: 0.3, sp: 0.045 }); smoke(g, 40, 470, t + 6, { h: 100, n: 7, a: 0.3 }); }
+  g.drawImage(cached("gv_near", W, H, staticNear), 0, 0);
+  glints(g, t, 1);
+  for (let i = 0; i < 26; i++) { const u = (((t * (0.05 + 0.07 * hash(i)) + hash(i * 3)) % 1) + 1) % 1, px = hash(i * 9) * W + Math.sin(t * 0.8 + i) * 8, py = 680 - u * (420 + 80 * hash(i)); R(g, px, py, 1, 1, rgba(i % 3 ? C.glow : C.violet, 0.9 * Math.sin(Math.PI * u))); }
+  (P.people || [{ who: "liyao", x: 246, feet: 624, scale: 1.3, pose: "crouch", mood: "calm" }]).forEach((pp) => drawPerson(g, { t, ...pp }));
+  veilVig(g, P.vig == null ? 0.5 : P.vig);
+  present(cx);
+};
+function veilVig(gg, a) { const gr = gg.createRadialGradient(270, 460, 260, 270, 480, 640); gr.addColorStop(0, rgba(C.ink, 0)); gr.addColorStop(1, rgba(C.ink, a)); gg.fillStyle = gr; gg.fillRect(0, 0, W, H); }
+</script></body></html>

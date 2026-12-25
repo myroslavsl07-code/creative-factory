@@ -1,0 +1,12 @@
+{
+  "sound": "sword hilt caught in a hand, quick whoosh rising",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-sword-hilt-caught-in-a-hand-quic-588035.wav: recipe/sword_hilt_caught_in_a_hand_quick_whoosh_plain (0.48 s, peak at 0.06 s, -15 LUFS, clean) [built]",
+    "built from: sword/swing",
+    "heard as: sword/swing, whip/swish, whoosh/rope; words: 'a fast whoosh' (z +4.3), 'a stick swung fast through the air' (z +4.2), 'a swoosh passing by' (z +3.1); second ear: Sound effect 0.10, Music 0.04, Whack, thwack 0.04, Boing 0.03",
+    "fit: z +5.21 for 'sword hilt caught in a hand, quick whoosh rising' (the nearest design sword/swing: z +4.66): a sketch: not clearly it yet; recorded: p_real 0.9"
+  ]
+}

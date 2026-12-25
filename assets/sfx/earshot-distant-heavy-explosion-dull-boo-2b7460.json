@@ -1,0 +1,12 @@
+{
+  "sound": "distant heavy explosion, dull boom",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-distant-heavy-explosion-dull-boo-2b7460.wav: recipe/distant_heavy_explosion_dull_boom_n (3.95 s, peak at 0.02 s, -14 LUFS, clean) [built]",
+    "built from: boom/heavy; explosion/huge",
+    "heard as: explosion/huge, explosion/big, impact/blast; words: 'an explosion' (z +4.5), 'a deep cinematic boom' (z +3.4), 'a big drum hit' (z +3.2); second ear: Explosion 0.78, Burst, pop 0.47, Eruption 0.08, Artillery fire 0.05",
+    "fit: z +3.83 for 'distant heavy explosion, dull boom' (the nearest design boom/heavy: z +3.35): a sketch: not clearly it yet; recorded: p_real 0.94"
+  ]
+}

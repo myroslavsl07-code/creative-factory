@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE-->
+<style>canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// CONTRACT. Two-shot at the Graveyard dusk (blurred backdrop): Li Yao upper left (higher, on the pile), Fatty Leung lower right, big, shouting, facing each other.
+// Light as in closeup.html. 540×960 grid ×2. Keep the chins above the caption band (y 634–711).
+// PARAMS: leung: {x, y, s, mood, ...}, liyao: {x, y, s, mood, pose:"bust"|...};  both optional.
+const P = PARAMS, cv = document.getElementById("c"), cx = cv.getContext("2d");
+</script>
+<script>window.PXD = 2;</script>
+<!--INCLUDE:_px.js-->
+<!--INCLUDE:_head.js-->
+<!--INCLUDE:_junk.js-->
+<!--INCLUDE:_body.js-->
+<script>
+window.renderAt = (t) => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  g.drawImage(cached("cu_bg", W, H, (q) => { q.scale(1 / PXD, 1 / PXD); bgBlur(q, 0); }), 0, 0);
+  for (let i = 0; i < 18; i++) { const x = (hash(i * 3.3) * W + t * (2 + hash(i) * 3) / PXD) % W, y = (120 + hash(i * 7.1) * 700) / PXD, r = (8 + hash(i * 1.9) * 22) / PXD, c = [C.glow, C.violet, C.ice][i % 3]; glowPx(g, x, y, r, c, 0.1 + 0.08 * hash(i * 5), 3); }
+  const ph = (t % 4.6), bl = ph > 4.3 ? Math.sin((ph - 4.3) / 0.3 * Math.PI) : 0, ph2 = ((t + 1.7) % 3.9), bl2 = ph2 > 3.6 ? Math.sin((ph2 - 3.6) / 0.3 * Math.PI) : 0;
+  drawPerson(g, { who: "liyao", pose: "bust", x: 69, y: 107, s: 0.75, dir: 1, mood: "calm", look: [0.7, 0.3], t, blink: bl, ...(P.liyao || {}) });
+  const sh = Math.sin(t * 14) * 0.6;     // the shout shakes the head by a pixel
+  drawPerson(g, { who: "leung", x: 176 + sh / 2, y: 239, s: 1.1, dir: -1, mood: "shout", look: [-0.8, -0.3], t, blink: bl2, ...(P.leung || {}) });
+  present(cx);
+};
+</script></body></html>

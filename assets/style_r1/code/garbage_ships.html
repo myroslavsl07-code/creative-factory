@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE-->
+<style>canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// CONTRACT. The garbage ships over the Graveyard: a sky shot, 540×960 grid, canvas ×2. Hazy yellow sky (as in graveyard.html), a dim sun upper right, far junk mountains at the bottom.
+// Ships: huge round turtle-shell hulls (hundreds of metres long: they fill the frame), thousands of glyph cells glowing in FIVE colours (cyan, violet, gold, red, white) on the shell,
+// hatches on the hull band opening and pouring junk; the essence between the ships turns turbulent (braided violet/cyan arcs). Far ships are hazed. Light from upper right; rim on characters.
+// PARAMS:
+//   ships: [{x, y, w, h, haze, seed, hatches, open, junk, drift}] — default: a big ship (x 330, y 330, w 235, h 125), a far one left (x 95, y 200, w 100, h 52, haze 0.55) and a far one right-top (x 470, y 130, w 62, h 32, haze 0.7)
+//   open: second the hatches start to open (default 0.5 → fully open at open+1.2); junk: false — no junk rain
+//   rider: {x, y, scale, face, ang, from: [x, y], to: [x, y], t0, t1} — Li Yao on «Малыш Чёрный»: a fixed place, or from → to between t0 and t1 (default: from [90, 560] to [290, 505] over the scene's first 6 s; scale 1)
+//   turbulence: true (default) — essence arcs between the ships;  zoom/focus: camera (1, 1.5, 2 only)
+//   plates: [{lines, x, y, lh, t, t1, gold}]
+const P = PARAMS, cv = document.getElementById("c"), cx = cv.getContext("2d");
+</script>
+<!--INCLUDE:_font.js-->
+<!--INCLUDE:_kit.js-->
+<!--INCLUDE:_world.js-->
+<!--INCLUDE:_hero.js-->
+<script>
+const SHIPS = P.ships || [{ x: 335, y: 340, w: 235, h: 125, haze: 0, seed: 1, hatches: 4, drift: 1 }, { x: 95, y: 215, w: 100, h: 52, haze: 0.55, seed: 4, hatches: 3, drift: -1 }, { x: 478, y: 135, w: 62, h: 32, haze: 0.72, seed: 7, hatches: 2, drift: 1 }];
+function back(g) {
+  skyGrave(g, 0, { sun_x: 430, sun_y: 590, h: 960 });
+  junkMountain(g, { base: 840, amp: 90, seed: 6.6, haze: 0.7, detail: 70, sc: 0.45, bottom: 980, steelMix: 0.5 });
+  junkMountain(g, { base: 900, amp: 70, seed: 2.9, haze: 0.5, detail: 70, sc: 0.6, bottom: 1000 });
+  vgrad(g, 0, 700, W, 260, [[0, rgba(C.haze_l, 0)], [1, rgba(C.haze, 0.6)]]);
+}
+window.renderAt = (t) => {
+  t0 = t; begin(cx, P);
+  cached("gs_back", back);
+  for (let i = 0; i < 6; i++) smokePuffs(cx, 40 + hash(i * 3) * 460, 900, 520, t + i * 5, { n: 5, a: 0.13, r0: 26, r1: 50, drift: 30, speed: 0.025, col: C.smoke, seed: hash(i) });
+  const op = clamp((t - (P.open == null ? 0.5 : +P.open)) / 1.2);
+  const order = SHIPS.slice().sort((a, b) => (b.haze || 0) - (a.haze || 0));
+  for (const s of order) ship(cx, { ...s, x: s.x + (s.drift || 0) * Math.sin(t * 0.25 + (s.seed || 0)) * 4 - (t - 0) * (s.drift || 0) * 1.2, y: s.y + Math.sin(t * 0.5 + (s.seed || 0) * 1.7) * 3, open: s.open == null ? op : s.open, junk: P.junk === false ? 0 : s.junk, fall: s.fall || (900 - s.y - s.h * 0.3) }, t);
+  if (P.turbulence !== false) { ridgeTurbulence(cx, t, 60, 330, 300, 470, 0.45 * op); ridgeTurbulence(cx, t, 250, 560, 520, 400, 0.4 * op); }
+  const R = P.rider === undefined ? {} : P.rider;
+  if (R !== false) {
+    const f = R.from || [90, 560], to = R.to || [290, 505], a = sm((t - (R.t0 || 0)) / ((R.t1 == null ? 6 : R.t1) - (R.t0 || 0)));
+    const x = R.x != null ? R.x : lerp(f[0], to[0], a), y = R.y != null ? R.y : lerp(f[1], to[1], a) + Math.sin(t * 1.6) * 3;
+    rider(cx, { x, y, scale: R.scale || 1, face: R.face || 1, ang: R.ang == null ? -0.1 : R.ang, rim: mix(C.ice, C.white, 0.3), rimDir: [1, -1], goggles: "eyes", red: false, mood: "calm" }, t);
+  }
+  veil(cx, 270, 470, 300, 700, 0.35, C.rust_d);
+  plates(P.plates, t);
+};
+window.renderAt(0);
+</script></body></html>

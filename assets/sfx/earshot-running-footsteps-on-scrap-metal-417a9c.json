@@ -1,0 +1,11 @@
+{
+  "sound": "running footsteps on scrap metal",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-running-footsteps-on-scrap-metal-417a9c.wav: step/metal (0.44 s, peak at 0.01 s, -14 LUFS, clean) [running]",
+    "not in this sound: scrap",
+    "also: step/grass, step/gravel, step/snow"
+  ]
+}

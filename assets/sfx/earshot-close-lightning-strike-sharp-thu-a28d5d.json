@@ -1,0 +1,10 @@
+{
+  "sound": "close lightning strike, sharp thunder crack",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-close-lightning-strike-sharp-thu-a28d5d.wav: thunder/crack (7.01 s, peak at 0.39 s, -14 LUFS, clean) [crack, close, lightning]",
+    "also: thunder/clap, slapstick/crack, thunder/roll"
+  ]
+}

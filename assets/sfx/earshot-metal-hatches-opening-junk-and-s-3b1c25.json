@@ -1,0 +1,12 @@
+{
+  "sound": "metal hatches opening, junk and scrap clattering down",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-metal-hatches-opening-junk-and-s-3b1c25.wav: door/opening (2.20 s, peak at 0.13 s, -22 LUFS, clean) [hatches, opening]",
+    "not in this sound: junk",
+    "also: door/slide, door/open, door/creak",
+    "not followed: material metal; this sound has no material to set and plays as designed"
+  ]
+}

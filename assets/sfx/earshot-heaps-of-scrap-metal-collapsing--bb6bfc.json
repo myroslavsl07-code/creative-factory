@@ -1,0 +1,12 @@
+{
+  "sound": "heaps of scrap metal collapsing, rolling clatter",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heaps-of-scrap-metal-collapsing--bb6bfc.wav: delete/snip (0.66 s, peak at 0.39 s, -14 LUFS, clean) [scrap, collapsing]",
+    "also: close/drawer, dice/roll, delete/sweep",
+    "not followed: material metal; this sound has no material to set and plays as designed",
+    "not understood: heaps, rolling, clatter"
+  ]
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE-->
+<style>canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// CONTRACT. Li Yao bust close-up (3/4 view), the Graveyard dusk blurred behind. 540×960 grid ×2. Head centre (x,y) at scale s (px per head unit, 100 units = head height).
+// Light: cold sky from the upper right, cyan glow of the essence watch on the right/below (stepped, follows the body), violet bounce from the swamp.
+// PARAMS: who "liyao" (default) | "leung";  x, y, s, dir (1 faces right), mood (smug|calm|shout|worried|grin), blink 0..1 (default: a blink every ~4 s), look:[dx,dy], goggles "forehead"
+const P = PARAMS, cv = document.getElementById("c"), cx = cv.getContext("2d");
+</script>
+<script>window.PXD = 2;</script>
+<!--INCLUDE:_px.js-->
+<!--INCLUDE:_head.js-->
+<!--INCLUDE:_junk.js-->
+<!--INCLUDE:_body.js-->
+<script>
+window.renderAt = (t) => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  g.drawImage(cached("cu_bg", W, H, (q) => { q.scale(1 / PXD, 1 / PXD); bgBlur(q, 0); }), 0, 0);
+  bgBlurLive(g, t);
+  const ph = (t % 4.2), blink = ph > 3.9 ? Math.sin((ph - 3.9) / 0.3 * Math.PI) : 0;
+  drawPerson(g, { who: P.who || "liyao", pose: "bust", x: 118, y: 165, s: 1.5, dir: 1, mood: "smug", t, blink: P.blink != null ? P.blink : blink, ...P });
+  present(cx);
+};
+function bgBlurLive(gg, t) { for (let i = 0; i < 18; i++) { const x = (hash(i * 3.3) * W + t * (2 + hash(i) * 3) / PXD) % W, y = (120 + hash(i * 7.1) * 700) / PXD, r = (8 + hash(i * 1.9) * 22) / PXD, c = [C.glow, C.violet, C.ice][i % 3]; glowPx(gg, x, y, r, c, 0.1 + 0.08 * hash(i * 5), 3); } }
+</script></body></html>
