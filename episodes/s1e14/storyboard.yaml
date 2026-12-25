@@ -1,0 +1,379 @@
+# Серия 14 «Чей это рюкзак?». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e14
+title: Чей это рюкзак?
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '58'
+- '90'
+season:
+  day: '58'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 58 ДНЕЙ», четыре чёрных пальца
+  cover_scene: 4
+  new_art:
+  - девяносто человек с мечами
+  - стальной шар из мечей с хозяевами
+  - холм со штабом
+  - бомба в рюкзаке
+  - рубка корабля с экранами
+  - шерсть под травой
+  caption: Он сам починил им эти мечи
+  est_sec: 60
+scenes:
+- kind: screen
+  place: forge
+  text: Он сам починил им эти мечи.
+  voice_direct: Fast, breathless, a disaster is running at us.
+  look: Общий. Из джунглей стеной бегут девяносто человек с поднятыми мечами. Крупнее всего спина Ли Яо на переднем плане, он стоит один и в левой руке
+    держит пульт.
+  sfx:
+  - sound: big crowd runs and yells, blades ring
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Извините за качество.
+  voice_direct: Polite shopkeeper, sincerely sorry, then a click.
+  look: Крупно. Ли Яо кланяется и большим пальцем левой руки жмёт кнопку.
+  sfx:
+  - sound: big button click, power surge
+    at:
+      word: качество
+      edge: end
+      shift: -0.05
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: gang
+  text: Меч! Фу! Стоять!
+  voice_direct: Dragged away, scolds his own sword like a big bad dog, voice slides up.
+  voice_level: 2.0
+  look: Общий. Мечи дёргаются все в одну сторону. Парень едет за своим клинком пятками по земле, как за огромной собакой, за ним второй, третий.
+  sfx:
+  - sound: magnetic hum, metal starts to fly together
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: thug
+  text: Снимите меня отсюда!
+  voice_direct: A huge man who is afraid of heights, squeals.
+  voice_level: 1.0
+  pause_after: 0.4
+  look: Общий, главный кадр. Над поляной висит стальной шар из девяноста мечей размером с дом. На нём, как игрушки на ёлке, болтаются хозяева, каждый держится
+    за свою рукоятку.
+  sfx:
+  - sound: ninety swords clang together into one ball
+    at: 0.02
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: thug
+  text: Я за него сорок баллов платил!
+  voice_direct: Hangs upside down and is outraged as a customer.
+  voice_level: 1.0
+  look: Средний. Громила висит вниз головой на рукояти своего двуручника и трясёт чеком.
+  sfx:
+  - sound: swinging metal creaks
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Гарантия — один день.
+  voice_direct: Shopkeeper's sincere regret.
+  talk: true
+  look: Крупно. Ли Яо разводит руками.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: master
+  text: Вор. Жулик. Молодец!
+  voice_direct: Counts his sins with growing pride, laughs on the last word.
+  voice_level: 1.0
+  look: Двое. Призрак деда аплодирует. Ли Яо сдувает с пульта дымок.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: helian
+  text: Бросайте железо! Руками его, идиоты!
+  voice_direct: Yells through a loudspeaker, loses his cold manners.
+  voice_level: 2.0
+  look: Общий. Круглый зелёный холм, на макушке палатка и стол с картой. Хэлиан с рупором, вокруг свита. Холм под ними чуть-чуть поднимается и опускается,
+    никто не замечает.
+  sfx:
+  - sound: loudspeaker feedback squeal
+    at: 0.02
+    level: 12.0
+  - sound: slow deep breathing of something huge under the ground
+    at:
+      word: идиоты
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: master
+  text: Есть вторая кнопка?
+  voice_direct: Suddenly practical.
+  look: Общий. Хозяева уже бегут на Ли Яо с голыми руками, у них за спиной висит пустой шар из мечей.
+  sfx:
+  - sound: big crowd runs and yells
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Нет. Есть рюкзак.
+  voice_direct: Calm, one eyebrow up.
+  look: Средний. Ли Яо снимает со спины пухлый рюкзак и подмигивает деду.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Только не рюкзак! Там вся выручка!
+  voice_direct: Bad theatre, tragic scream of a ruined merchant.
+  voice_level: 2.0
+  look: Общий. Ли Яо красиво спотыкается, рюкзак летит влево, в толпу. Он тянет к нему руки и рыдает.
+  sfx:
+  - sound: coins and a heavy bag tumble
+    at:
+      word: рюкзак
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: gang
+  text: Моё! Отдай! Я первый!
+  voice_direct: Greedy quarrel, several boys in one voice.
+  voice_level: 1.0
+  pause_after: 0.5
+  look: Общий. Слева куча-мала над рюкзаком. Крупнее всего справа, прямо на нас, из неё на четвереньках выползает Ли Яо и уходит на цыпочках.
+  sfx:
+  - sound: heavy comic slap punch hit
+    at:
+      word: Отдай
+    level: 11.0
+  - sound: cartoon tiptoe steps, plucked strings
+    at:
+      word: первый
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: helian
+  text: Дай сюда! Рюкзак мой!
+  voice_direct: Snaps like a greedy child, hugs it.
+  look: Общий. Хэлиан выхватывает рюкзак у свиты, ставит на стол поверх карты и обнимает. Вся свита наклоняется.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: helian
+  text: Посмотрим, сколько ты наторговал.
+  voice_direct: Tastes the victory, slow.
+  look: 'Деталь: пальцы Хэлиана ведут молнию. Внутри темно, потом голубой свет на его лице. Там не деньги.'
+  sfx:
+  - sound: zipper opens slowly
+    level: 10.0
+  - sound: clock ticking, tense, close
+    at:
+      word: наторговал
+      edge: end
+      shift: -0.1
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: gang
+  text: Тут записка… «Спасибо за покупку».
+  voice_direct: Reads it aloud by syllables, the voice goes down to nothing.
+  voice_level: -1.0
+  look: 'Деталь: рука парня вынимает из рюкзака листок. Кривым почерком: «Спасибо за покупку! Лавка Ли Яо». Под листком провода и голубые цифры 0:09.'
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: helian
+  text: Чей это рюкзак?!
+  voice_direct: The king squeaks, everything royal is gone.
+  voice_level: 2.0
+  look: Общий. Тикает всё быстрее. Свита перекидывает рюкзак по кругу, как горячую картошку, и он снова прилетает к Хэлиану.
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: airship
+  speaker: se
+  text: Беру его! Он мой! Мой!
+  voice_direct: A respectable professor turned football fan, hoarse with joy.
+  voice_level: 2.0
+  look: Общий. Рубка корабля. На самом большом экране крупно хитрое лицо Ли Яо. Профессор Се обнимает этот экран, очки набекрень, остальные профессора оттаскивают
+    его за мантию.
+  sfx:
+  - sound: small crowd of professors shouts and quarrels
+    level: 11.0
+  - sound: clock ticking, tense, close
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: airship
+  speaker: ding
+  text: Я его первая нашла!
+  voice_direct: Laughs, elbows her way through.
+  voice_level: 1.0
+  look: Средний. Дин Линдан вылезает снизу между двумя бородами и отпихивает профессора. Тиканье бомбы не прекращается.
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Закрываем уши.
+  voice_direct: Cosy and quiet, a man at the cinema.
+  pause_after: 1.1
+  cuts: 1
+  look: 'Общий. Пустая лавка. Трое сидят рядком на прилавке спиной к нам и смотрят на далёкий холм: Чжэн с булочкой, Ли Яо и призрак деда. На слове «уши»
+    все трое затыкают уши. Далеко на холме синяя вспышка, верх холма сдувает, как пену.'
+  sfx:
+  - sound: huge blast far away, blue energy, the wave arrives
+    at:
+      word: уши
+      edge: end
+      shift: 0.25
+    level: 6.0
+  - sound: rocks and rubble avalanche, falling stones
+    at:
+      word: уши
+      edge: end
+      shift: 0.7
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: helian
+  text: Ли… Яо…
+  voice_direct: Coughs out smoke, each syllable apart, hatred without strength.
+  voice_level: -2.0
+  look: Крупно. Хэлиан чёрный от копоти, волосы дыбом, видны только глаза. Изо рта выходит колечко дыма. За ним вся свита такая же.
+  sfx:
+  - sound: cough, puff of smoke, comic
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: zheng
+  text: Ли Яо… А холмы дышат?
+  voice_direct: Sleepy, then the last word wakes him up.
+  look: Двое. Чжэн справа перестаёт жевать. Оба смотрят в одну точку. Булочка падает.
+  sfx:
+  - sound: slow deep breathing of something huge under the ground
+    at:
+      word: дышат
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: gang
+  text: Тут… не земля. Тут шерсть.
+  voice_direct: Tiny frightened voice, every word separate.
+  voice_level: -2.0
+  look: 'Деталь: взрыв сорвал дёрн. Ладонь парня в копоти раздвигает траву. Под ней густая бурая шерсть, она поднимается и опускается.'
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: шерсть
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: helian
+  text: Все. С холма. Быстро.
+  voice_stress: "Вс+е. С холм+а. Б+ыстро."
+  voice_direct: 'Quiet, no king in the voice: he has just understood what they are standing on.'
+  voice_level: -1.0
+  pause_after: 0.6
+  look: Общий, издалека. Маленькие фигурки на холме замерли. Холм приподнимает край, как одеяло, и из-под него выходит лапа. Звук обрывается.
+  sfx:
+  - sound: ground cracks open, trees fall
+    at:
+      word: Быстро
+    level: 8.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Быстро
+      edge: end
+      shift: 0.2
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: master
+  text: Это не холм. Это следующая серия.
+  voice_direct: Slowly, impressed, almost respectful, the last words land like a verdict.
+  look: Общий. Холм встаёт на четыре лапы на фоне багрового неба, на макушке у него качается дымящаяся палатка штаба, в ней мечется фонарь. Плашка «ПРОДОЛЖЕНИЕ
+    СЛЕДУЕТ».
+  sfx:
+  - sound: giant footstep, the ground shakes
+    level: 9.0
+  - sound: tension rises and breaks off
+    at: 0.6
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

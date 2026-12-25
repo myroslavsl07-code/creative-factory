@@ -1,0 +1,370 @@
+# Серия 18 «Успел». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e18
+title: Успел
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '57'
+- '90'
+- 10 000
+season:
+  day: '57'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 57 ДНЕЙ», все пять пальцев чёрные; на словах «Сердце забери» мизинец белеет, надпись гаснет, ладонь становится серой
+  cover_scene: 18
+  new_art:
+  - тело, которое ведёт мертвец
+  - маленький Ли Яо внутри силуэта
+  - девяносто мечей в небе
+  - чёрная волна в коридоре
+  - старик в дверях с раскинутыми руками
+  - одна бабочка
+  caption: Мертвец получил тело. И просто ушёл гулять
+  est_sec: 62
+scenes:
+- kind: screen
+  place: glade
+  text: Мертвец получил тело. И просто ушёл гулять.
+  voice_direct: Disbelief, dry and quick.
+  look: Общий. Справа зверь занёс лапу над Дин Линдан. Слева тело Ли Яо спиной к ним спокойно уходит из кадра босиком по лужам, руки за спиной, походка
+    стариковская. Глаза светятся голубым.
+  sfx:
+  - sound: bare feet splash in puddles, slow and happy
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Дождь! Мокрый! Настоящий!
+  voice_direct: Laughs like a child, tastes every word.
+  voice_level: 1.0
+  look: Средний. Мертвец в теле Ли Яо ловит капли языком. Босые пальцы ног шевелятся в грязи.
+  sfx:
+  - sound: rain falls on leaves, soft
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Сорок тысяч лет ждал…
+  voice_direct: Blissful sigh, eyes closed.
+  look: Крупно. Лицо Ли Яо с улыбкой старика, по щекам дождь. Тень за ним на стволе дерева стариковская, с бородой.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: ding
+  text: Ли Яо! Ты куда?!
+  voice_direct: Strains with all her might, does not understand, calls him back.
+  voice_level: 2.0
+  look: Общий. Дин Линдан держит лапу на поднятых руках, ноги по щиколотку ушли в землю. За её спиной в грязи спит Чжэн.
+  sfx:
+  - sound: giant paw presses down, ground cracks
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Просили спасти. Когда — не сказали.
+  voice_direct: Light, a lawyer's smile, does not turn around.
+  look: Средний. Мертвец нюхает мокрый цветок. За его спиной, далеко и размыто, девушка под лапой.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Дед! Дед, обернись!
+  voice_direct: Muffled and tiny, from very far inside, hits the wall with his fists.
+  voice_level: -5.0
+  look: Крупно. Силуэт тела. Внутри, в груди, маленький Ли Яо колотит кулаками в стенку, как в стекло.
+  sfx:
+  - sound: muffled fists beat on thick glass
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: ding
+  text: Пожалуйста! Не уходи!
+  voice_direct: The last strength, voice breaks.
+  voice_level: 1.0
+  look: Крупно. Дин Линдан опускается на второе колено. На слове «уходи» молния, и картинка сменяется.
+  sfx:
+  - sound: close lightning strike, sharp thunder crack
+    at:
+      word: уходи
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: machine
+  speaker: child
+  text: Учитель, не надо!
+  voice_direct: A young pupil begs in the rain, thin and clear, an echo of many voices behind.
+  look: 'Вспышка памяти, общий. Та же ночь, что в серии 6: ливень, круглая машина, десять тысяч учеников на коленях. Крупнее всего ближний, мальчишка в
+    красной шапке, он тянет к нам руки.'
+  sfx:
+  - sound: heavy rain on stone, thousands of voices whisper far away
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: machine
+  text: В тот раз он обернулся поздно.
+  voice_direct: Quiet, slow, heavy.
+  voice_level: -1.0
+  pause_after: 0.9
+  cuts: 1
+  look: 'Крупно. Рука опускает рычаг, белая вспышка. Второй кадр, тоже крупно: та же красная шапка лежит в луже, за ней до горизонта мокрые пустые плащи.'
+  sfx:
+  - sound: heavy switch thrown, a huge machine starts
+    at:
+      word: раз
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Тьфу… Слабак я.
+  voice_direct: Says it about himself, a tired crack in the voice, gives in.
+  voice_level: -2.0
+  pause_after: 1.0
+  look: Крупно. Мертвец стоит под дождём, цветок в пальцах, улыбки больше нет. Тишина. Он медленно оборачивается, пока ещё не поздно.
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Эй, обезьяна. Отойди от девочки.
+  voice_direct: Not loud, terrible, a legend has woken up.
+  look: Общий, снизу. Он идёт обратно, лужи вокруг его ног разбегаются. Глаза горят голубым. Зверь поворачивает голову.
+  sfx:
+  - sound: epic war drum, gong and a low choir
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  text: Помните девяносто мечей из лавки?
+  voice_direct: A storyteller's sparkle, the trap closes.
+  voice_level: 1.0
+  look: Общий. Ночная поляна у лавки. Стальной шар дрожит, раскрывается, как цветок, и девяносто мечей один за другим взлетают в небо.
+  sfx:
+  - sound: ninety blades slide out and rise into the sky, singing metal
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Вместе чинили. Вместе и бьём!
+  voice_direct: Starts low and warm, then thunder, joy and pride in full voice on «бьём».
+  voice_level: 2.0
+  pause_after: 1.2
+  cuts: 1
+  look: 'Общий, снизу. Чёрное небо, в нём кругом стоят девяносто мечей, все остриём вниз. Крупнее всего мертвец в теле Ли Яо, правая рука поднята. Второй
+    кадр: он опускает руку, и девяносто мечей стеной летят вниз, прямо на нас.'
+  sfx:
+  - sound: great sword raised, blade rings
+    at:
+      word: чинили
+    level: 9.0
+  - sound: close lightning strike, sharp thunder crack
+    at:
+      word: бьём
+    level: 9.0
+  - sound: ninety blades fall from the sky like rain, a rising metal scream
+    at:
+      word: бьём
+      edge: end
+      shift: 0.15
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: ding
+  text: Ничего себе дедушка…
+  voice_direct: Whispers, forgets to be afraid.
+  pause_after: 0.4
+  look: 'Общий. Белая вспышка, земля подпрыгивает. Потом зверь лежит, пришпиленный к земле за шкуру: девяносто рукояток торчат по всему его контуру, ни
+    одна не задела спящих. Дин Линдан сидит в грязи с открытым ртом, целая.'
+  sfx:
+  - sound: ninety heavy blades hit the ground in one long wave
+    at: 0.02
+    level: 6.0
+  - sound: the giant falls, long rumble, mud splash
+    at:
+      word: Ничего
+      shift: 0.5
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Ну вот. Спас. Доволен?
+  voice_direct: Grumbles, embarrassed, pleased with himself.
+  pause_after: 0.9
+  cuts: 1
+  look: 'Крупно. Мертвец отряхивает ладони. За его плечом в темноте ледяной глаз ещё не погас. Второй кадр: зрачок выпускает последний красный луч, и луч
+    бьёт его в лоб.'
+  sfx:
+  - sound: eerie low beam hum, sharp stab
+    at:
+      word: Доволен
+      edge: end
+      shift: 0.1
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  text: Но глаз успел ударить. Внутрь.
+  voice_direct: Fast and tense, short sentences like steps.
+  pause_after: 1.2
+  look: Общий. Коридор в голове. Крупнее всего открытая дверь «ЛИ ЯО», на пороге без сил лежит маленький Ли Яо. Издалека на него катится чёрная волна и
+    срывает двери с петель.
+  sfx:
+  - sound: black wave rolls through a corridor, doors torn off one by one
+    at: 0.4
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  text: Мертвец мог просто отойти.
+  voice_direct: Quiet, gives him time to choose.
+  voice_level: -1.0
+  look: Средний. Мертвец с лампой стоит сбоку у стены, волна идёт мимо него, прямо на мальчишку. Он смотрит на лампу и ставит её на пол.
+  sfx:
+  - sound: old lamp is put on the floor, soft click
+    at:
+      word: отойти
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Занято!
+  voice_direct: Short, proud, almost cheerful, shouted into the face of the darkness.
+  voice_level: 1.0
+  pause_after: 0.9
+  cuts: 1
+  look: Общий, главный кадр. Старик встаёт в дверях «ЛИ ЯО» спиной к мальчишке и раскидывает руки, как в первой серии на рельсах. Чёрная волна во весь кадр.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 8.0
+  - sound: dark wave crashes, then absolute silence
+    at:
+      word: Занято
+      edge: end
+      shift: 0.2
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Первый раз… успел.
+  voice_direct: Surprised, light, happy; breath runs out.
+  voice_level: -3.0
+  look: Крупно. Старик ещё стоит, руки раскинуты. От пальцев к плечам он рассыпается голубыми бабочками. Он улыбается.
+  sfx:
+  - sound: swarm of paper wings fluttering, tiny chimes
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: Сердце забери, малыш. Жмёт.
+  voice_direct: Tender, a last joke, almost no voice.
+  voice_level: -4.0
+  pause_after: 0.5
+  look: 'Деталь: ладонь. На слове «забери» мизинец белеет, остальные четыре пальца из чёрных становятся серыми. Число 57 мигает и гаснет.'
+  sfx:
+  - sound: black stone turns back to skin, reversed glass ring
+    at:
+      word: забери
+    level: 8.0
+  - sound: heartbeat, twice, very close
+    at:
+      word: Жмёт
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Дед?..
+  voice_direct: Just woke up, soft, looks for him.
+  voice_level: -1.0
+  pause_after: 1.0
+  look: Крупно. Ли Яо открывает глаза, обычные, карие. За плечом у него никого, позади начинают шевелиться спящие. Звук обрывается.
+  sfx:
+  - sound: swarm of paper wings fluttering, tiny chimes
+    at: 0.1
+    level: 13.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Дед
+      edge: end
+      shift: 0.3
+    level: 11.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  text: Продолжение следует. Обещаю.
+  voice_direct: Very quiet, sad and warm, a spark of hope on «Обещаю».
+  voice_level: -1.0
+  pause_after: 1.3
+  cuts: 1
+  look: 'Общий. Ли Яо сидит под дождём среди девяноста мечей, рой тает в каплях. Второй кадр, крупно: одна бабочка отрывается от остальных и улетает вправо,
+    в темноту. Из темноты слышен чей-то глубокий первый вдох. Плашки нет: слова рассказчика и есть плашка, субтитр стоит по центру.'
+  sfx:
+  - sound: one tiny pair of wings, a single chime
+    at: 0.9
+    level: 11.0
+  - sound: deep first breath after a very long time
+    at:
+      word: Обещаю
+      edge: end
+      shift: 0.7
+    level: 8.0
+  visual:
+    template: kino
+    params: {}

@@ -1,0 +1,375 @@
+# Серия 26 «Худшая школа». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e26
+title: Худшая школа
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '29'
+- '20'
+- '15'
+- '2'
+- '10'
+- '7'
+season:
+  day: 29–2
+  top_line: Мертвец переселился к его врагу
+  corner: серая ладонь, рядом чёрная ладонь, надпись под ней бежит от «ОСТАЛОСЬ 29 ДНЕЙ» до «ОСТАЛОСЬ 2 ДНЯ»
+  cover_scene: 8
+  new_art:
+  - развалившийся силомер
+  - зал, где всё весит в десять раз больше
+  - ванна с жидким серебром
+  - экран пополам с одинаковыми движениями
+  - телевизор
+  caption: Он поставил мертвецу вторую банку
+  est_sec: 68
+  note: 'Там, где в look написано «экран пополам»: верхняя половина кадра Ли Яо, нижняя Хэлиан, движения совпадают кадр в кадр. Число в значке: 29 в сценах
+    1–8, 20 в сценах 9–14, 15 в сценах 15–19, 2 в последних четырёх сценах.'
+scenes:
+- kind: screen
+  place: worst_yard
+  text: Он ударил одним пальцем.
+  voice_direct: Hushed, a second before the disaster.
+  look: Крупно. Палец левой руки Ли Яо касается ржавой плиты. По ней бежит белая трещина, слышен скрип.
+  sfx:
+  - sound: one light touch, a tiny glass click, then silence
+    at: 0.1
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: thug
+  text: И всё?! Ой, не могу!
+  voice_direct: Laughs so hard that he can hardly speak, very sure of himself.
+  voice_level: 1.0
+  pause_after: 1.7
+  look: Общий. Хулиганы ржут. За спиной у них столетний силомер медленно наклоняется, у него отваливается верх, потом бок, потом он весь складывается в
+    кучу железа.
+  sfx:
+  - sound: huge old machine falls apart piece by piece
+    at:
+      word: могу
+      edge: end
+      shift: 0.1
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: headmistress
+  text: Вы точно уверены, что он калека?
+  voice_direct: Tired, sips from the mug, asks as if about the weather.
+  look: Общий. На кривом крыльце справа директриса с карандашом в волосах и огромной кружкой, рядом Сунь Бяо. Пыль садится. Хулиганы стоят с открытыми ртами.
+  sfx:
+  - sound: last small stones fall, dust settles
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: li_yao
+  text: Извините. Он у вас сто лет болел.
+  voice_direct: Sincerely guilty, a doctor at a grave.
+  look: Крупно. Ли Яо держит в руке отвалившуюся ручку и пытается приставить обратно.
+  sfx:
+  - sound: metal handle breaks off, comic
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: headmistress
+  text: Котёл починишь — не вылетишь.
+  voice_direct: Tired, thinks for one second, strikes a bargain.
+  look: 'Средний. Директриса показывает кружкой на кривую трубу котельной: из неё бьёт пар в три стороны.'
+  sfx:
+  - sound: boiler hisses and whistles in three voices, comic
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heavy_hall
+  speaker: clown
+  text: Здесь всё тяжелее в десять раз. Ползи.
+  voice_direct: Low officer's voice, no pity and no malice.
+  look: Общий. Зал, лампы на цепях висят у самого пола. Ли Яо лежит на животе, пол под ним прогнулся, над ним прибор «СИЛА 7 %». Пэн Хай без маски стоит
+    рядом, руки за спиной.
+  sfx:
+  - sound: heavy slow drag, floor beams creak
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heavy_hall
+  text: До экзамена месяц. Один ползёт сам.
+  voice_direct: Starts a race, energetic.
+  look: Экран пополам, нижняя половина пока тёмная. В верхней Ли Яо ползёт на животе, пальцы цепляются за доски.
+  sfx:
+  - sound: slow war drum starts a race
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: silver_lab
+  text: Второго тащит мертвец.
+  voice_direct: Colder, lower.
+  look: 'Экран пополам, загорается нижняя половина: белая лаборатория, ванна с ледяным серебром. Из неё ползёт Хэлиан, движение то же самое. Глаза голубые,
+    рука чёрная до локтя, от неё валит пар.'
+  sfx:
+  - sound: liquid metal boils, steam hisses
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heavy_hall
+  speaker: clown
+  text: Встань.
+  voice_direct: Low, one word, an order that is also a belief.
+  pause_after: 0.5
+  look: Экран пополам. Сверху Ли Яо поднимается на колено, снизу Хэлиан поднимается на колено. Прибор «СИЛА 19 %».
+  sfx:
+  - sound: heavy steel footsteps, floor cracks
+    at:
+      word: Встань
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heavy_hall
+  speaker: li_yao
+  text: Стою… стою… Лежу.
+  voice_direct: Squeezes the words out with growing pride; the last word comes flat from the floor.
+  pause_after: 0.6
+  look: Экран пополам. Оба встают в полный рост и шатаются. Перед словом «Лежу» оба падают лицом вниз.
+  sfx:
+  - sound: two heavy falls at the same moment
+    at:
+      word: Лежу
+      shift: -0.25
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Чёрный, он опять приходил?
+  voice_direct: Whispers, hopeful, exhausted.
+  voice_level: -1.0
+  look: Общий. Ночь. На столе вместо консервов лежит ровная монета. Меч смотрит в потолок. Ли Яо в обнимку с табуреткой клюёт носом.
+  sfx:
+  - sound: soft snoring, comic
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  text: Однажды он поставил две банки.
+  voice_direct: Warm, a small smile.
+  look: 'Деталь: подоконник, снег за стеклом. Две банки рядом, на второй крупно нацарапано гвоздём: «ДЕД».'
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: «Дед»… Это я, что ли?
+  voice_direct: Reads by syllables, puzzled, very quiet; something warm and painful.
+  voice_level: -2.0
+  pause_after: 0.7
+  look: Крупно, та же ночь. На подоконнике сидит белая фигура в шёлковой пижаме и вертит банку в чёрных пальцах. Надпись «ДЕД» повёрнута к нам. За его спиной
+    спит Ли Яо с табуреткой в обнимку.
+  sfx:
+  - sound: one tiny pair of wings, a single chime
+    at:
+      word: ли
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: silver_lab
+  speaker: father
+  text: До экзамена дотянет? Дальше неважно.
+  voice_direct: Low, asks about a machine, not about a son.
+  pause_after: 0.8
+  cuts: 1
+  look: 'Общий. Белая лаборатория. На стене огромная тень отца. В серебряной ванне Хэлиан, чернота дошла до плеча. Второй кадр, крупно: по щеке Хэлиана
+    катится слеза и вскипает.'
+  sfx:
+  - sound: one drop hisses and boils away
+    at:
+      word: неважно
+      edge: end
+      shift: 0.2
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heavy_hall
+  speaker: li_yao
+  text: Не могу. Я сломан.
+  voice_direct: No joke left, face on the floor.
+  voice_level: -2.0
+  look: Общий. Ли Яо лежит ничком, не шевелится. Прибор «СИЛА 31 %» над ним мигает.
+  sfx:
+  - sound: dark whoosh and a heavy drop
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heavy_hall
+  speaker: clown
+  text: Меня тоже ломали. Срослось. Вставай, Ли Яо.
+  voice_direct: Speaks about himself, no pity, squats next to him.
+  voice_level: -1.0
+  look: 'Двое. Пэн Хай сидит рядом на полу, рукав закатан: вся рука в старых шрамах, как в молниях. На слове «Вставай» он протягивает эту руку Ли Яо.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heavy_hall
+  speaker: li_yao
+  text: Я… сам!
+  voice_direct: Through his teeth, rises with the word, effort, then a roar of pride.
+  voice_level: 1.0
+  pause_after: 2.0
+  cuts: 2
+  look: Три кадра, на каждом прибор «СИЛА». Колено, 31. Второе колено, 58. Ли Яо встаёт в полный рост, 74, и все лампы на цепях разом взлетают к потолку.
+  sfx:
+  - sound: power counter runs up, bright success chime
+    at: 0.3
+    level: 9.0
+  - sound: heavy steel footsteps, floor cracks
+    at:
+      word: сам
+    level: 8.0
+  - sound: bright hopeful chord swell
+    at:
+      word: сам
+      edge: end
+      shift: 0.6
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heavy_hall
+  speaker: li_yao
+  text: Дед… видел?..
+  voice_direct: Lies on his back, happy and empty, calls by habit, almost without voice.
+  voice_level: -3.0
+  look: Крупно. Ли Яо рухнул на спину и улыбается лампам. Он косится за плечо, там никого.
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: silver_lab
+  speaker: master
+  text: Кто звал?
+  voice_direct: Wakes up abruptly, loud in an empty room.
+  pause_after: 0.7
+  look: Крупно. Другой конец города, белая лаборатория, тишина. В серебряной ванне рывком открываются голубые глаза и косятся за плечо.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: headmistress
+  text: Он нам ещё и котёл починил.
+  voice_direct: Tired, for the first time almost proud.
+  look: Общий. Двор худшей школы в снегу. Хулиганы гуськом несут за Ли Яо сумку с инструментами. На куче железа, бывшем силомере, из-под снега пробился
+    один цветок.
+  sfx:
+  - sound: busy forge, hammer rings, a queue murmurs
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: anchor
+  text: Надежда города, Хэлиан Ли! Ваш девиз?
+  voice_direct: The showman, juicy, from an old TV set.
+  voice_level: 1.0
+  look: Общий. Вечер, ужин. Ли Яо с ложкой перед маленьким телевизором. На экране Ведущий с мохнатым микрофоном и Хэлиан, рука в белой перчатке до локтя.
+  sfx:
+  - sound: old television hum, studio applause
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Сорок тысяч лет назад мои мечи убивали богов.
+  voice_direct: 'The old man''s voice comes from the TV out of another man''s mouth: slow, majestic, with the very same pride.'
+  pause_after: 0.4
+  look: Крупно, экран телевизора. Хэлиан улыбается прямо в камеру, усмешка стариковская, губы светятся голубым.
+  sfx:
+  - sound: great sword raised, blade rings
+    at:
+      word: мечи
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: …Дед?
+  voice_direct: The spoon falls, all the air is gone, joy and fear.
+  voice_level: -2.0
+  pause_after: 1.3
+  look: 'Общий. Ложка со звоном падает, Ли Яо застыл за столом. Крупнее всего меч Малыш Чёрный: он подбегает к телевизору и виляет экрану. Звук обрывается.'
+  sfx:
+  - sound: a spoon falls on the floor and rings
+    at: 0.02
+    level: 9.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Дед
+      edge: end
+      shift: 0.15
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: anchor
+  text: Оставайтесь с нами! До следующей серии!
+  voice_direct: The TV showman, juicy, cheerful, the sound of an old TV set.
+  voice_level: 1.0
+  look: Крупно. Лицо Ли Яо в свете экрана, в зрачках маленький Хэлиан машет рукой в белой перчатке. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

@@ -1,0 +1,405 @@
+# Серия 8 «Я сда…». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e08
+title: Я сда…
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '94'
+- '61'
+- '1'
+- '9'
+- '18'
+- '24'
+- '32'
+- '33'
+- '200'
+- '300'
+- '71'
+- '5'
+season:
+  day: 94–61
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, надпись под ней бежит от «ОСТАЛОСЬ 94 ДНЯ» до «ОСТАЛСЯ 61 ДЕНЬ», чёрные большой и указательный; чёрный средний появляется в значке вместе
+    с настоящим
+  cover_scene: 1
+  new_art:
+  - дед на коленях
+  - экран костюма с днём тренировки
+  - ток, жара, лёд
+  - ноги, приседающие со спящим телом
+  - Сунь Бяо смеётся
+  caption: Мертвец на коленях умоляет меня сдаться
+  est_sec: 64
+  note: Плашки «ДЕНЬ 1», «ДЕНЬ 9» и так далее крупные, на полсекунды в начале сцены. Сила показывается отдельным круглым прибором с подписью «СИЛА».
+scenes:
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Скажи «сдаюсь»! Умоляю!
+  voice_direct: A terrifying ancient spirit completely broken, wails, begs, voice cracks on «Умоляю».
+  voice_level: 1.0
+  look: Средний, главный кадр. Справа страшный призрак деда стоит на коленях, борода по полу, руки сложены в мольбе. Слева тощий Ли Яо в стальном костюме,
+    колени дрожат, но он улыбается. На груди выбито «СДАВАЙСЯ».
+  sfx:
+  - sound: electric arcs crackle around a fist
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: Ни за что.
+  voice_direct: Sweet, exhausted, enjoys every second of it.
+  look: Крупно. Пот течёт по лицу Ли Яо, улыбка до ушей.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  text: Сдаться может только Ли Яо. А больно обоим.
+  voice_direct: Quick explanation with a grin, stress on «только» and on «обоим».
+  look: 'Деталь: слово «СДАВАЙСЯ» на груди костюма. По пластинам пробегает разряд, и одновременно дёргаются рука Ли Яо и рука призрака.'
+  sfx:
+  - sound: electric arcs crackle around a fist
+    at:
+      word: обоим
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Месяц до отбора. Не приседаешь — бьёт током.
+  voice_direct: Flat, like reading a washing machine manual.
+  pause_after: 0.3
+  look: Общий. Крупная плашка «ДЕНЬ 1». Сунь Бяо у рубильника, кружка в руке. На слове «током» Ли Яо замирает на миг, и у него, и у деда волосы встают дыбом,
+    у деда ещё и борода.
+  sfx:
+  - sound: electric shock, comic zap
+    at:
+      word: током
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: А меня-то за что?!
+  voice_direct: Indignant scream of an innocent passer-by.
+  voice_level: 2.0
+  look: Крупно. Дед, борода торчит во все стороны, из неё идёт дымок.
+  sfx:
+  - sound: electric shock, comic zap
+    at: 0.1
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Сегодня жара.
+  voice_direct: Same flat voice, blows on his tea.
+  pause_after: 0.9
+  look: Общий. Крупная плашка «ДЕНЬ 9». Костюм раскалён докрасна, воздух дрожит, Ли Яо приседает. Сунь Бяо ставит холодный чайник ему на плечо. Чайник вскипает
+    и свистит.
+  sfx:
+  - sound: kettle starts to boil and whistles
+    at:
+      word: жара
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: О, кондиционер…
+  voice_direct: Teeth chatter, cheerful on purpose.
+  look: Общий. Крупная плашка «ДЕНЬ 18». Склад в инее, Ли Яо по шею в глыбе льда, на голове сосулька. Рядом в такой же глыбе застыл дед с открытым ртом.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Ноги забрал я! Почему приседаю тоже я?!
+  voice_direct: Sobs out loud, the greatest injustice in history.
+  voice_level: 2.0
+  look: 'Общий. Ночь. Крупная плашка «ДЕНЬ 24». Голова Ли Яо на груди, он сладко сопит, а голубые ноги под ним приседают в стальном костюме: вниз, вверх.
+    Призрак деда приседает рядом и рыдает.'
+  sfx:
+  - sound: soft snoring, comic
+    level: 12.0
+  - sound: steel suit creaks down and up, steady
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Ещё триста. Сдашься — прощай, остров.
+  voice_direct: Quiet and serious now, no tea.
+  look: Общий. Крупная плашка «ДЕНЬ 32». Сунь Бяо цепью опускает на плечи Ли Яо новые плиты. Бетон под ногами трескается. Ли Яо больше не улыбается.
+  sfx:
+  - sound: heavy chain and steel plates thrown, rattle
+    level: 9.0
+  - sound: dark whoosh and a heavy drop
+    at:
+      word: прощай
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: Дед… Сделай, чтобы не болело.
+  voice_direct: Barely a voice, tears held back, the pride is gone.
+  voice_level: -2.0
+  look: Крупно. Колено Ли Яо дрожит в сантиметре от пола. Капля пота падает и разбивается.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at: 0.1
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Это просьба, Ли Яо?
+  voice_direct: Hungry stillness, hope and shame together.
+  voice_level: -1.0
+  talk: true
+  look: Крупно. Дед поднимает голову, слёзы сразу высохли.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: Да. Просьба.
+  voice_direct: Closes his eyes, gives up the last bit of stubbornness, very quiet.
+  voice_level: -2.0
+  pause_after: 1.1
+  look: Крупно. Ли Яо закрывает глаза. И тут глубоко внутри два медленных удара в железо, как в серии 5. Дед вздрагивает и оглядывается.
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    at:
+      word: Просьба
+      edge: end
+      shift: 0.1
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: Тогда рот — мой.
+  voice_direct: Solemn and greedy, a judge and a thief in one.
+  look: 'Деталь: правая ладонь в стальной перчатке без пальцев. Два пальца уже чёрные. На слове «рот» от кончика вниз чернеет средний.'
+  sfx:
+  - sound: a finger turns to black stone, dull thud and a thin glass ring
+    at:
+      word: рот
+    level: 8.0
+  visual:
+    template: kino
+    shot: palm
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: О! А мне нормально.
+  voice_direct: Surprised, light, as if somebody took a mountain off his back.
+  look: Средний. Ли Яо легко встаёт под полутонной и крутит головой. Боль голубым разрядом стекает с него направо, за край кадра.
+  sfx:
+  - sound: glowing hands magic shimmer, rising sparkles
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: А-ай! За двоих-то больно!
+  voice_direct: Screams from the bottom of his soul, the bill has arrived.
+  voice_level: 2.0
+  look: Общий. Весь разряд пришёл в деда. Он складывается пополам, как раскладной стул, глаза на лоб.
+  sfx:
+  - sound: electric shock, comic zap
+    level: 9.0
+  - sound: wooden stool bonk, comic
+    at:
+      word: двоих-то
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Рот теперь мой. Вот сам и сдамся!
+  voice_direct: Pants, then a slow evil smile creeps into the voice.
+  look: Двое. Дед выпрямляется и берётся голубыми пальцами за подбородок Ли Яо. Губы Ли Яо загораются голубым.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    at:
+      word: сам
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Я сда…
+  voice_direct: 'The old man speaks through the boy''s mouth: triumphant, hasty, cut off in the middle of the word.'
+  voice_level: 1.0
+  pause_after: 0.5
+  look: Крупно. Рот Ли Яо светится голубым и открывается сам, голос стариковский. Глаза над ним в ужасе. Левая рука со шлепком зажимает рот.
+  sfx:
+  - sound: heavy comic slap punch hit
+    at:
+      word: сда
+      edge: end
+      shift: -0.05
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: …чи дам!
+  voice_direct: Muffled through his own palm, finishes the word in panic, very fast.
+  voice_level: 1.0
+  pause_after: 0.3
+  look: Крупно. Ли Яо договаривает сам, сквозь пальцы. Глаза бешеные.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Сдачи?!
+  voice_direct: One word, sincerely puzzled, frowns, stares at the screen.
+  pause_after: 1.3
+  look: 'Деталь, экран на груди костюма во весь кадр: крутится кружок загрузки, и через секунду загорается большой красный крест.'
+  sfx:
+  - sound: steel suit hums and thinks, slow electronic beeps, then a refusal buzzer
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Ха! Ха-ха-ха!
+  voice_direct: A rusty laugh breaks out, as if a door that was shut for years creaked open.
+  voice_level: 1.0
+  pause_after: 0.6
+  look: Средний. Сунь Бяо хохочет, держится за стеллаж, кружка трясётся, чай летит во все стороны. За окном у него за спиной беззвучная вспышка, никто не
+    оборачивается.
+  sfx:
+  - sound: distant heavy explosion, dull boom
+    at:
+      word: Ха
+      edge: end
+      shift: 0.6
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  text: Впервые за десять лет.
+  voice_direct: Warm and quiet, one simple fact.
+  look: Общий. Старик вытирает глаза пустым рукавом. За окном склада светает, крупная плашка «ДЕНЬ 33». За окном ещё одна вспышка, дрожит кружка.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 14.0
+  - sound: distant heavy explosion, dull boom
+    at:
+      word: лет
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: Семьдесят один! Когда отбор?
+  voice_direct: Hoarse, half asleep, proud, holds on with his last strength.
+  look: Средний. Утро. Рядом с Ли Яо круглый прибор «СИЛА», стрелка ползёт от 58 к 71 и замирает. Ли Яо стоит, глаза закрываются, под ними чёрные круги.
+  sfx:
+  - sound: power counter runs up, bright success chime
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Ой. Час назад.
+  voice_direct: Looks at his watch, completely flat.
+  pause_after: 0.6
+  look: 'Двое. Справа крупнее всего Ли Яо: он зевает и сам заклеивает себе рот широким белым пластырем. Старик слева смотрит на часы на левом запястье.
+    На слове «назад» за окном вспышка, стёкла вылетают внутрь.'
+  sfx:
+  - sound: chain of heavy explosions rolling, debris falling
+    at:
+      word: назад
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: anchor
+  text: Осталось пять билетов! Уже четыре!
+  voice_direct: School loudspeaker, thrilled, cut by static.
+  voice_level: 1.0
+  pause_after: 0.3
+  look: Общий. Двор старой школы в дыму, на третьем этаже взрывы, из окон вылетают парты. На столбе орёт громкоговоритель. Звук обрывается.
+  sfx:
+  - sound: school loudspeaker crackles, a gong
+    level: 11.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: четыре
+      edge: end
+      shift: 0.05
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Спишь? Ноги мои! Бежим в следующую серию!
+  voice_direct: Whispers with a thief's joy, then commands like a coach, very fast.
+  voice_level: 1.0
+  look: 'Общий. Крупнее всего Ли Яо: спит стоя, рот заклеен белым пластырем. На слове «Ноги» его ноги загораются голубым и сами несут спящее тело к выбитому
+    окну, призрак деда летит рядом. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  sfx:
+  - sound: soft snoring, comic
+    level: 11.0
+  - sound: distant heavy explosion, dull boom
+    at: 0.8
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
