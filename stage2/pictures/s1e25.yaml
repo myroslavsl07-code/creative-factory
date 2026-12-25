@@ -1,0 +1,710 @@
+# s1e25 «Лицо клоуна». season of the script: {day: '29', top_line: Его выгнали из школы за семь процентов, corner: 'серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛОСЬ 29 ДНЕЙ»', cover_scene: 1, new_art: [клоун в директорском кресле, 'парик, летящий через двор', снятая маска и портрет, ворота худшей школы, столетний силомер], caption: Он пришёл в маске. Маску пришлось снять, est_sec: 64}
+id: s1e25
+title: "Лицо клоуна"
+hold_sec: 1.6
+scenes:
+  # 1. LOOK: Общий, главный кадр. Тёмный кабинет. В директорском кресле сидит клоун в маске, красные башмаки на столе. Над ним на стене портрет героя города. В дверях слева застыл директор с чашкой.
+  - text: "Тук-тук. Я за своим учеником."
+    speaker: clown
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s1
+      params:
+        season: {lines: ["ЕГО ВЫГНАЛИ ИЗ ШКОЛЫ ЗА СЕМЬ ПРОЦЕНТОВ"], icon: {k: palm, dead: [1, 1, 1, 1, 0], deadc: grey, second: {dead: [1, 1, 1, 1, 1]}, text: "ОСТАЛОСЬ 29 ДНЕЙ"}}
+        place: office
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 142, y: 206, z: 1.5}, 0, io, {push: 0.03}], [{word: "Я", shift: -0.12}, {x: 160.5, y: 208, z: 3.6}, 0, io, {push: 0.05}]]
+        cast:
+          - {id: director, as: dir, x: 104, dir: 1, pose: stand+mugN, hold: tea25, holdHand: N, emo: shock, look: cl, acts: [[0.09, flinch], [0.35, flinch]], untilT: {word: "Я", shift: -0.12}}
+          - {id: clown, as: cl, x: 178, gy: 306, s: 0.232, under: mid, noshadow: 1, dir: front, dirs: [[0.04, -1, 0.3]], pose: boss25+hipN+hipF, poses: [[0.1, boss25+crossN+hipF, 0.3], [{word: "Я", shift: -0.12}, lean25+chestN+elbowF, 0.2], [{word: "учеником", shift: -0.1}, boss25t+oneF+hipN, 0.22]], emo: calm, look: dir}
+        props:
+          - {k: soles25, x: 178, y: 247, s: 0.155, gap: [[0, 205], [0.44, 300, 0.2]], tilt: [[0, 0], [{word: "учеником", shift: -0.1}, 0.17, 0.26]], tap: [0.07, 0.33], tapH: 104}
+          - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32, untilT: {word: "Я", shift: -0.12}}
+        fx:
+          - {k: impact, x: 147, y: 247, r: 11, t: 0.07}
+          - {k: impact, x: 210, y: 247, r: 12, t: 0.33}
+    sfx:
+      - {sound: 'a chair spins with a squeak, comic', at: 0, level: 9.0}
+      - {sound: 'two slow knocks on an iron door, long echo', at: 0.05, level: 11}
+  # 2. LOOK: Общий. Двое охранников делают шаг вперёд, видят башмаки, трескающие столешницу, и делают два шага назад.
+  - text: "Уберите это из моего кабинета!"
+    speaker: director
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s2
+      params:
+        place: office
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 110, y: 194, z: 1.3}], [0.05, {x: 116, y: 193, z: 1.36}, 0.9]]
+        cast:
+          - {id: director, as: dir, x: 80, gy: 332, dir: 1, emo: shout, look: cl, pose: stand+mugN+pointF, poses: [[0.4, stand+mugN+tellF, 0.12], [0.6, stand+mugN+pointF, 0.12]], hold: tea25, holdHand: N}
+          - {id: guard_b, as: gb, way: [[0, 14, 328], [0.7, 44, 328]], dir: 1, emo: calm, pose: fists, look: [[0, fwd]]}
+          - {id: guard_a, as: ga, way: [[0, 58, 312], [0.8, 122, 312]], dir: 1, emo: calm, pose: fists, look: [[0, fwd]]}
+          - {id: clown, as: cl, x: 178, gy: 306, s: 0.232, under: mid, noshadow: 1, dir: -1, pose: boss25+crossN+hipF, emo: calm, look: dir, talk: 0}
+        props:
+          - {k: soles25, x: 178, y: 247, s: 0.155, gap: 205, lift: [[0, 0], [0.72, 74, 0.3]]}
+          - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32}
+        then:
+          - at: {word: "моего", shift: -0.12}
+            place: office
+            bgzoom: 1
+            blur: 0
+            cam: [[0, {x: 160, y: 235, z: 1.8}], [{word: "моего", shift: -0.02}, {x: 160, y: 238, z: 1.95}, 0.3, o2]]
+            cast:
+              - {id: clown, as: cl, x: 178, gy: 306, s: 0.232, under: mid, noshadow: 1, dir: -1, pose: boss25+crossN+hipF, emo: calm, talk: 0, look: [[0, fwd], [{word: "моего", shift: 0.2}, [0, 0.8]]]}
+            props:
+              - {k: soles25, x: 178, y: 247, s: 0.155, gap: 205, lift: [[0, 74], [{word: "моего", shift: -0.07}, 0, 0.07]], tap: [{word: "моего", shift: 0.18}, {word: "моего", shift: 0.18}]}
+            fx:
+              - {k: deskcrack, z: mid, v: [[0, 0], [{word: "моего"}, 1, 0.34]]}
+              - {k: dust, x: 178, y: 256, t: {word: "моего", shift: 0.02}, w: 110, h: 26, dur: 0.7, n: 26, s: 0.6, c: "#c9d8ff"}
+              - {k: impact, x: 146, y: 247, r: 12, t: {word: "моего"}}
+              - {k: impact, x: 210, y: 247, r: 12, t: {word: "моего", shift: 0.02}}
+          - at: {word: "кабинета", shift: 0.09}
+            place: office
+            bgzoom: 1
+            blur: 0
+            cam: [[0, {x: 112, y: 193, z: 1.36}], [{word: "кабинета", shift: 0.05}, {x: 108, y: 193, z: 1.42}, 0.7]]
+            cast:
+              - {id: director, as: dir, x: 84, gy: 332, dir: 1, emo: shout, pose: stand+mugN+pointF, hold: tea25, holdHand: N, look: [[0, cl], [{word: "кабинета", shift: 0.42}, back]], emos: [[{word: "кабинета", shift: 0.42}, shock]], poses: [[{word: "кабинета", shift: 0.42}, stand+mugN+hangF, 0.2]]}
+              - {id: guard_b, as: gb, way: [[{word: "кабинета", shift: 0.1}, 44, 328], [{word: "кабинета", shift: 0.56}, 20, 328]], dir: 1, dirs: [[0, 1, 0.01]], emo: fear, pose: stop2}
+              - {id: guard_a, as: ga, way: [[{word: "кабинета", shift: 0.02}, 122, 312], [{word: "кабинета", shift: 0.6}, 54, 329]], dir: 1, dirs: [[0, 1, 0.01]], emo: fear, pose: stop2}
+              - {id: clown, as: cl, x: 178, gy: 306, s: 0.232, under: mid, noshadow: 1, dir: -1, pose: boss25+crossN+hipF, emo: calm, talk: 0, poses: [[{word: "кабинета", shift: 0.1}, boss25+crossN+waveF, 0.2]]}
+            props:
+              - {k: soles25, x: 178, y: 247, s: 0.155, gap: 205}
+              - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32}
+            fx: [{k: deskcrack, z: mid}]
+    sfx:
+      - {sound: 'dark whoosh and a heavy drop', at: {word: "моего", shift: -0.02}, level: 13, dur: 0.5}
+      - {sound: wooden table cracks, at: {word: "моего"}, level: 11.0}
+      - {sound: 'quick turn on wet ground, three steps', at: {word: "кабинета", shift: 0.09}, level: 13}
+  # 3. LOOK: Крупно. Маска наклоняется набок. Клоун скручивает из шарика собачку.
+  - text: "Вы выгнали Ли Яо. Почему?"
+    speaker: clown
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s3
+      params:
+        place: office
+        bgzoom: 1
+        blur: 0
+        k25: [[0, 0.34], [0.06, 0.5, 0.3, io], [0.48, 0.72, 0.34, io], [{word: "Яо", shift: 0.1}, 1, 0.42, io]]
+        sq25: 1
+        cam: [[0, {x: 163, y: 214, z: 2.6}], [0.1, {x: 164, y: 214, z: 2.72}, 1.5, l], [{word: "Почему", shift: -0.16}, {x: 168, y: 214, z: 2.92}, 0.34]]
+        cast:
+          - {id: clown, as: cl, x: 191, gy: 306, s: 0.232, under: mid, noshadow: 1, dir: -1, emo: calm, look: [[0, [-0.6, 0.7]], [{word: "Почему", shift: -0.14}, fwd]], hold: balloon25, holdHand: N, gest: 0, pose: lean25+s3dogN+s3dogAF, poses: [[0.1, lean25+s3dogN+s3dogBF, 0.14], [0.3, lean25+s3dogN+s3dogAF, 0.12], [0.44, lean25+s3dogN+s3dogCF, 0.14], [0.58, lean25+s3dogN+s3dogDF, 0.12], [{word: "Ли", shift: -0.08}, lean25+s3pokeN+s3dogDF, 0.09], [{word: "Ли", shift: 0.08}, lean25+s3dogN+s3dogEF, 0.1], [{word: "Яо", shift: -0.08}, lean25+s3pokeN+s3dogEF, 0.09], [{word: "Яо", shift: 0.1}, lean25+s3dogN+s3dogGF, 0.12], [{word: "Яо", shift: 0.3}, lean25+s3dogN+s3dogEF, 0.12], [{word: "Почему", shift: -0.18}, boss25t+s3upN+hipF, 0.26]]}
+        props:
+          - {k: file25, ord: 300, x: 143, y: 249, s: 0.18, way: [[0, 143, 249, -0.05, 0.18], [{word: "Ли", shift: -0.01}, 143, 249, -0.05, 0.18], [{word: "Ли", shift: 0.05}, 142, 249, -0.12, 0.18], [{word: "Ли", shift: 0.2}, 143, 249, -0.05, 0.18], [{word: "Яо", shift: -0.01}, 143, 249, -0.05, 0.18], [{word: "Яо", shift: 0.05}, 142, 249, -0.13, 0.18], [{word: "Яо", shift: 0.24}, 143, 249, -0.05, 0.18]]}
+    sfx:
+      - {sound: balloon squeaks and twists, at: 0.1, level: 11.0}
+  # 4. LOOK: Крупно. Директор поправляет парик.
+  - text: "У него семь процентов. Он калека."
+    speaker: director
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s4
+      params:
+        place: office
+        cam: [[0, "mid:dir", 0, io, {dy: 10}], [{word: "Он", shift: -0.1}, "close:dir", 0, io, {dy: 10, dx: 50, k: 0.9}]]
+        wig: [[0, 4, 0, 0.27], [{word: "калека", shift: 0.04}, 20, 5, 0.70, 0.1], [{word: "калека", shift: 0.6}, 2, 1, 0.20, 0.1]]
+        cast:
+          - {id: director_w, as: dir, x: 96, dir: 1, emo: angry, gest: 0, look: [[0, fwd], [{word: "калека", shift: 0.14}, up]], holds: [[0, card7, N], [{word: "Он", shift: -0.1}, null]], pose: stand+card25N+hipF, poses: [[{word: "семь", shift: -0.16}, stand+card25uN+hipF, 0.14], [{word: "процентов", shift: -0.12}, stand+card25uN+knock25bF, 0.12], [{word: "процентов", shift: 0.02}, stand+card25uN+knock25F, 0.07], [{word: "процентов", shift: 0.16}, stand+card25uN+knock25bF, 0.12], [{word: "процентов", shift: 0.44}, stand+card25N+knock25bF, 0.2], [{word: "Он", shift: -0.1}, stand+hangN+hangF, 0.02], [{word: "калека", shift: -0.24}, stand+via25N+hangF, 0.14], [{word: "калека", shift: -0.09}, stand+headN+hangF, 0.1], [{word: "калека", shift: 0.14}, stand+hangN+hangF, 0.14], [{word: "калека", shift: 0.44}, stand+via25N+hangF, 0.12], [{word: "калека", shift: 0.55}, stand+headN+hangF, 0.09]], acts: [[{word: "семь"}, nod]], emos: [[{word: "калека", shift: 0.12}, shock, 0.1]]}
+          - {id: guard_a, as: ga, x: 40, gy: 312, s: 0.25, dir: 1, pose: stand, emo: suspect, look: dir}
+    sfx:
+      - {sound: 'pencil scratches paper', at: {word: "процентов"}, level: 15, dur: 0.4}
+      - {sound: 'wooden xylophone, two notes on ribs, comic', at: {word: "калека", shift: 0.05}, level: 12}
+  # 5. LOOK: Короткая вспышка: ринг из серии 4, белый кулак в сантиметре от носа Ли Яо, таймер 0:01.
+  - text: "Он простоял против меня минуту."
+    speaker: clown
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s5
+      params:
+        place: office
+        bgzoom: 1
+        cam: [[0, "face:cl", 0, io, {push: 0.1}]]
+        cast:
+          - {id: clown, as: cl, x: 178, gy: 306, s: 0.232, under: mid, noshadow: 1, dir: -1, emo: calm, look: cam, pose: lean25}
+        props: [{k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32, soft: 1.5}]
+        then:
+          - at: {word: "простоял", shift: 0.04}
+            place: ring
+            wind: 0.3
+            gusts: [[{word: "минуту", shift: 0.1}, 4.0, 0.22]]
+            cam: [[0, {x: 132, y: 168, z: 1.24}], [{word: "минуту", shift: -0.14}, {x: 122, y: 154, z: 1.62}, 0.18, o2, {push: 0.05}]]
+            cast:
+              - {id: liyao, as: ly, x: 94, dir: 1, talk: 0, emo: grit, look: [[0, fwd], [{word: "минуту", shift: -0.04}, [0.9, 0.0, 0.9, 0.1]]], pose: fists, acts: [[0.70, duck], [1.14, leanback]], poses: [[{word: "минуту", shift: -0.12}, stand+backN+backHandF, 0.1], [{word: "минуту", shift: 0.5}, slump, 0.24]], emos: [[{word: "минуту", shift: -0.08}, shock, 0.06], [{word: "минуту", shift: 0.52}, smile, 0.2]]}
+            props:
+              - {k: screen, box: screen, text: [[0, "0:59"], [0.54, "0:46"], [0.68, "0:35"], [0.82, "0:24"], [0.96, "0:15"], [1.10, "0:08"], [1.24, "0:04"], [1.40, "0:01"], [{word: "минуту"}, "0:00"]], under: front, ord: 1, fs: 26}
+              - {k: bigfist, side: 1, ord: 500, way: [[0.44, 350, 168, 0.74], [0.70, 44, 160, 0.74], [0.90, 350, 172, 0.74], [0.96, 350, 176, 0.74], [1.14, 122, 176, 0.74], [1.36, 350, 184, 0.74], [1.40, 350, 184, 0.8], [{word: "минуту"}, 157, 194, 0.8], [{word: "минуту", shift: 0.44}, 158, 194, 0.8], [{word: "минуту", shift: 0.72}, 236, 214, 0.86]]}
+            crowd: {k: ring, mode: gasp, y0: 236, y1: 262, rows: 2}
+    sfx:
+      - {sound: 'dark whoosh and a heavy drop', at: 0.5, level: 12, dur: 0.5}
+      - {sound: 'dark whoosh and a heavy drop', at: 0.98, level: 13, dur: 0.4}
+      - {sound: 'boxing gong, once', at: {word: "минуту"}, level: 11.0}
+  # 6. LOOK: Двое. Клоун протягивает директору собачку из шарика, как когда-то Ли Яо.
+  - text: "А вы сколько простоите?"
+    speaker: clown
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s6
+      params:
+        place: office
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 116, y: 188, z: 1.6}], [{word: "простоите", shift: -0.1}, {x: 112, y: 186, z: 1.64}, 0.3]]
+        cast:
+          - {id: director, as: dir, x: 82, dir: 1, pose: stand+mugN, hold: tea25, holdHand: N, emo: suspect, look: cl, acts: [[{word: "простоите", shift: 0.4}, flinch]], emos: [[{word: "простоите", shift: 0.38}, shock]]}
+          - {id: clown, as: cl, x: 172, gy: 283, dir: -1, noshadow: 1, look: dir, pose: sitchair+hipN+hipF, poses: [[0.1, sitchair+offer25N+hipF, 0.3], [{word: "простоите", shift: 0.5}, sitchair+openN+hipF, 0.2]], holds: [[0, balloon25, N], [{word: "простоите", shift: 0.38}, null]]}
+        props: [{k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32}]
+        fx:
+          - {k: deskcrack, z: mid}
+          - {k: pop25, x: 129, y: 182, r: 20, t: {word: "простоите", shift: 0.38}}
+    sfx:
+      - {sound: balloon squeaks and twists, at: {word: "сколько"}, level: 13, dur: 0.6}
+      - {sound: 'chewing gum bubble pops, comic', at: {word: "простоите", shift: 0.38}, level: 8}
+  # 7. LOOK: Общий. Директор прячется за охранника, охранник прячется за директора.
+  - text: "Я директор! Я под охраной!"
+    speaker: director
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s7
+      params:
+        place: office
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 106, y: 190, z: 1.46}], [{word: "Я", nth: 2, shift: -0.1}, {x: 108, y: 187, z: 1.56}, 0.6]]
+        cast:
+          - {id: director, as: dir, x: 92, gy: 310, dir: 1, emo: fear, look: cl, gest: 0, pose: stand+pull25aN+hangF, poses: [[0.12, stand+pull25bN+chestF, 0.42], [{word: "директор", shift: 0.1}, stand+pull25bN+pointF, 0.16], [{word: "Я", nth: 2, shift: -0.1}, stand+pull25bN+chestF, 0.2], [{word: "охраной", shift: -0.1}, stand+pull25bN+stopF, 0.16]], emos: [[{word: "охраной", shift: -0.05}, shock]], acts: [[{word: "охраной", shift: 0.1}, flinch]], hold: null}
+          - {id: guard_b, as: gb, x: 40, gy: 320, dir: 1, emo: fear, look: cl, pose: stop2, poses: [[{word: "Я", nth: 2, shift: 0.3}, stop2+ph=250, 0.4]]}
+          - {id: guard_a, as: ga, dir: 1, dirs: [[0, 1, 0.01]], emo: calm, emos: [[{word: "Я", nth: 2, shift: -0.1}, fear]], look: cl, pose: fists, poses: [[{word: "Я", nth: 2, shift: -0.05}, stop2, 0.16]], way: [[0.04, 58, 354], [0.56, 134, 354], [{word: "Я", nth: 2, shift: 0.1}, 134, 354], [{word: "Я", nth: 2, shift: 0.72}, 56, 354]]}
+          - {id: clown, as: cl, x: 172, gy: 283, dir: -1, noshadow: 1, look: dir, talk: 0, pose: sitchair+hipN+hipF, poses: [[{word: "Я", nth: 2}, sitchair+chinRestN+hipF, 0.3]]}
+        fx: [{k: deskcrack, z: mid}]
+        props: [{k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32}]
+    sfx:
+      - {sound: 'cartoon tiptoe steps, plucked strings', level: 12.0}
+  # 8. LOOK: Деталь: рука в белой перчатке складывает пальцы для щелчка. Второй кадр: щелчок, белая вспышка, окно вылетает вместе с рамой, и парик директора улетает туда же.
+  - text: "Не бойтесь. Всего три процента."
+    speaker: clown
+    pause_after: 1.3
+    cuts: 1
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s8
+      params:
+        place: office
+        cam: [[0, {x: 112, y: 196, z: 1.9}, 0, io, {push: 0.05}]]
+        cast:
+          - {id: director, as: d0, x: 92, dir: 1, emo: fear, talk: 0, soft: 1.6, pose: stand+mugN+cheekF, hold: tea25, holdHand: N, look: cam, shiver: 1, acts: [[{word: "три", shift: -0.04}, flinch]]}
+        props: [{k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32, soft: 1.5}, {k: snap25, ord: 900, calm: {word: "три", shift: -0.12}, three: {word: "три", shift: -0.1}, t: {word: "процента", edge: end, shift: -0.06}, lens: 0.34, x: 160, y: 420, size: 280}]
+        fx: [{k: impact, x: 121, y: 178, r: 13, t: {word: "процента", edge: end, shift: -0.03}}]
+        then:
+          - at: {word: "процента", edge: end, shift: 0.09}
+            place: office_blown
+            flash: {word: "процента", edge: end, shift: 0.09}
+            wind: 0.3
+            gusts: [[{word: "процента", edge: end, shift: 0.24}, 1.8, 0.4]]
+            cam: [[0, {x: 126, y: 200, z: 1.12}], [{word: "процента", edge: end, shift: 0.12}, {x: 124, y: 195, z: 1.3}, 0.75, o2]]
+            cast:
+              - {id: director, as: d1, x: 104, dir: 1, pose: stand+mugN, hold: tea25, holdHand: N, emo: shock, talk: 0, untilT: {word: "процента", edge: end, shift: 0.18}}
+              - {id: director_bald, as: d2, x: 104, dir: 1, pose: stand+mugN, hold: tea25, holdHand: N, emo: shock, talk: 0, fromT: {word: "процента", edge: end, shift: 0.18}, look: [[0, fwd], [{word: "процента", edge: end, shift: 0.6}, up]]}
+              - {id: clown, as: cl, x: 198, gy: 326, dir: -1, talk: 0, look: d2, pose: stand+snap25N+hipF, poses: [[{word: "процента", edge: end, shift: 0.5}, stand+hangN+hipF, 0.3]]}
+            props:
+              - {k: window25, under: mid, way: [[{word: "процента", edge: end, shift: 0.09}, 74, 180, 0, 1.05], [{word: "процента", edge: end, shift: 0.22}, 73, 176, -0.35, 0.86], [{word: "процента", edge: end, shift: 0.62}, 70, 168, -2.8, 0.12]], untilT: {word: "процента", edge: end, shift: 0.62}}
+              - {k: wig25, ord: 600, way: [[{word: "процента", edge: end, shift: 0.18}, 107, 146, 0, 0.27], [{word: "процента", edge: end, shift: 0.36}, 101, 114, -1.1, 0.27], [{word: "процента", edge: end, shift: 0.6}, 88, 138, -3.4, 0.19], [{word: "процента", edge: end, shift: 0.88}, 73, 174, -6.2, 0.09]]}
+              - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32}
+            fx:
+              - {k: deskcrack, z: mid}
+              - {k: sheets25, x: 130, y: 220, rx: 90, ry: 60, n: 14, out: {word: "процента", edge: end, shift: 0.2}, untilT: {word: "процента", edge: end, shift: 1.1}}
+              - {k: shards, x: 76, y: 184, t: {word: "процента", edge: end, shift: 0.09}, n: 30, w: 50, h: 70, v: 120}
+              - {k: glint, at: d2.crown, dy: 6, w: 16, h: 8, n: 2, fromT: {word: "процента", edge: end, shift: 0.5}}
+    sfx:
+      - {sound: 'one finger snap, then a shock wave, window blows out', at: {word: "процента", edge: end, shift: -0.05}, level: 6.0}
+      - {sound: 'glass and metal cracking, sharp crack', at: {word: "процента", edge: end, shift: 0.14}, level: 9, dur: 1.4}
+  # 9. LOOK: Общий. Директор стоит, как стоял, с чашкой, лысина блестит, пиджак сдуло набок. За ним в дыре на месте окна медленно кружат листы бумаги.
+  - text: "Ой. Сквознячок."
+    speaker: clown
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s9
+      params:
+        place: office_blown
+        bgzoom: 1
+        blur: 0
+        wind: 1.4
+        gusts: [[0.1, 1.5, 0.3], [0.8, 1.1, 0.28], [1.5, 1.6, 0.3], [2.2, 1.3, 0.3]]
+        cam: [[0, {x: 100, y: 164, z: 2.2}], [{word: "Сквознячок", shift: -0.1}, {x: 112, y: 171, z: 1.9}, 0.35]]
+        cast:
+          - {id: director_bald, as: dir, x: 84, dir: 1, gest: 0, pose: stand+mugN+hangF, poses: [[{word: "Ой", shift: -0.34}, stand+mugN+out25F, 0.2], [{word: "Ой", shift: -0.12}, stand+mugN+pat25F, 0.14], [{word: "Ой", shift: 0.08}, stand+mugN+pat25bF, 0.1], [{word: "Ой", shift: 0.2}, stand+mugN+pat25F, 0.1], [{word: "Ой", shift: 0.36}, stand+mugN+pat25bF, 0.1], [{word: "Сквознячок", shift: -0.06}, stand+mugN+pat25F, 0.1], [{word: "Сквознячок", shift: 0.5}, stand+mugN+hangF, 0.4]], hold: tea25, holdHand: N, emo: shock, look: [[0, [-0.9, -0.3]], [{word: "Ой", shift: -0.16}, [0.5, -0.9]], [{word: "Сквознячок", shift: 0.06}, cl]]}
+          - {id: clown, as: cl, dir: -1, look: dir, pose: stand+hangN+hipF, poses: [[{word: "Ой", shift: -0.2}, stand+mouthN+hipF, 0.22], [{word: "Сквознячок", shift: -0.06}, stand+tellN+hipF, 0.24]], way: [[{word: "Ой", shift: -0.62}, 206, 326], [{word: "Ой", shift: -0.12}, 152, 326]]}
+        props:
+          - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32}
+          - {k: wig25, flap: 2.2, under: mid, way: [[0, 70, 172, -0.5, 0.27], [0.3, 55, 152, 0.3, 0.24], [0.6, 62, 146, -0.35, 0.16], [0.9, 56, 138, 0.2, 0.05]], untilT: 0.92}
+        fx:
+          - {k: sheets25, z: back, x: 82, y: 200, rx: 28, ry: 28, n: 8, v: 0.5}
+          - {k: sheets25, z: back, x: 156, y: 196, rx: 66, ry: 60, n: 7, fall: 1, h: 190, seed: 3}
+          - {k: glint, at: dir.crown, dy: 5, w: 14, h: 6, n: 2, untilT: {word: "Ой", shift: -0.2}}
+          - {k: deskcrack, z: mid}
+    sfx:
+      - {sound: 'papers flutter down, a squeaky hinge, comic', level: 12.0}
+  # 10. LOOK: Общий, двор. Ученики задрали головы. Крупнее всего толстый каменный лев у входа, на голову ему садится чёрный парик, и лев становится вылитым директором.
+  - text: "Директор прилетел!"
+    speaker: gang
+    pause_after: 0.8
+    kind: screen
+    place: school
+    visual:
+      template: stage2
+      shot: s10
+      params:
+        place: school_front25
+        cam: [[0, {x: 126, y: 204, z: 1.14}], [{word: "прилетел", shift: 0.04}, {x: 112, y: 198, z: 1.56}, 0.4, o2]]
+        cast:
+          - {id: pupil_a, as: p1, x: 58, gy: 334, dir: 1, emo: shock, look: [[0, [0.7, -0.8]], [{word: "прилетел"}, [0.9, -0.2]]], pose: stand, gest: 0, poses: [[0.08, stand+wig25F, 0.16], [{word: "прилетел", edge: end, shift: 0.02}, belly, 0.2]], emos: [[{word: "прилетел", edge: end, shift: -0.1}, laugh]], acts: [[{word: "прилетел", edge: end, shift: 0.05}, laugh]]}
+          - {id: pupil_b, as: p2, x: 224, gy: 334, dir: -1, emo: shock, look: up, pose: gasp, untilT: {word: "прилетел", shift: 0.3}}
+        props:
+          - {k: lion25, x: 142, y: 330, s: 0.27, ord: 320, wig: {word: "прилетел", shift: 0.02}, slip: [[0, 0], [{word: "прилетел", edge: end, shift: 0.12}, 1, 0.22]]}
+          - {k: wig25, ord: 700, way: [[0, 206, 84, 0, 0.42], [{word: "прилетел", shift: -0.3}, 122, 122, -0.5, 0.42], [{word: "прилетел", shift: 0.02}, 142, 172, 0.1, 0.54]], untilT: {word: "прилетел", shift: 0.02}}
+        fx: [{k: snow}, {k: dust, x: 142, y: 176, t: {word: "прилетел", shift: 0.02}, w: 50, h: 14, dur: 0.5, c: "#eef4ff"}]
+    sfx:
+      - {sound: 'soft furry thing lands on stone, comic', at: {word: "прилетел"}, level: 11.0}
+  # 11. LOOK: Крупно. Директор закрывает лысину чашкой.
+  - text: "Кто… кто вы такой?.."
+    speaker: director
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s11
+      params:
+        place: office_blown
+        wind: 0.8
+        cam: [[0, "close:dir", 0, io, {dy: 22, dx: 4}]]
+        cast:
+          - {id: director_bald, as: dir, x: 100, dir: 1, emo: fear, look: [[0, [0.8, 0.1]], [{word: "Кто"}, [0.6, -0.4]], [{word: "вы", shift: -0.1}, [0.9, 0.0]]], gest: 0, pose: stand+mugN+hangF, poses: [[0.3, stand+cupA25N+hangF, 0.26], [0.6, stand+cupB25N+hangF, 0.26], [0.92, stand+cup25N+hangF, 0.12], [1.12, stand+fistDownN+hangF, 0.2], [{word: "вы", shift: -0.12}, stand+fistDownN+pointF, 0.18]], acts: [[{word: "такой", shift: 0.1}, shake]], shiver: 1}
+        props: [{k: cuphat25, who: dir, ord: 400, t1: 1.02, dry: 0.9, rot: [[0, 0], [0.72, 3.0, 0.24]]}]
+        fx: [{k: coffee25, t: 1.0}, {k: sheets25, z: back, x: 90, y: 186, rx: 30, ry: 26, n: 5, v: 0.5}]
+    sfx:
+      - {sound: 'dishes clatter, crab shell crunches, comic', at: 1.0, level: 13, dur: 0.5}
+  # 12. LOOK: Крупно. Клоун берётся за край маски и снимает её. Под ней смуглый молодой мужчина, чёрные глаза. Над его плечом на портрете то же самое лицо.
+  - text: "Плохо смотрели на стену."
+    speaker: clown
+    pause_after: 0.4
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s12
+      params:
+        place: office_blown
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 193, y: 158, z: 1.9}, 0, io, {push: 0.05}], [{word: "стену", shift: -0.14}, {x: 199, y: 158, z: 2.9}, 0.2, o2]]
+        cast:
+          - {id: clown, as: cl, x: 228, gy: 322, dir: -1, emo: calm, look: [[0, fwd], [{word: "смотрели", shift: 0.1}, cam]], pose: stand+hangN+hangF, poses: [[0.1, stand+wall25N+hangF, 0.22], [{word: "смотрели", shift: 0.15}, stand+mask25N+hangF, 0.3]], untilT: {word: "стену", shift: -0.16}}
+          - {id: clown_bare, as: cb, x: 228, gy: 322, dir: -1, emo: calm, look: cam, pose: stand+mask25N+hangF, poses: [[{word: "стену", shift: -0.14}, stand+show25N+hangF, 0.4]], fromT: {word: "стену", shift: -0.16}, talk: 1}
+        props:
+          - {k: mask25, dir: -1, s: 0.27, ord: 500, fromT: {word: "стену", shift: -0.16}, from: cb.face, to: cb.handN, t0: {word: "стену", shift: -0.14}, t1: {word: "стену", shift: 0.26}, r0: 0, r1: -0.5, lift: 0}
+          - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32}
+        fx: [{k: deskcrack, z: mid}]
+    sfx:
+      - {sound: 'mask taken off, soft leather, a held breath', at: {word: "стену", shift: -0.4}, level: 9.0}
+  # 13. LOOK: Общий. Живой Пэн Хай стоит рядом со своим портретом, на раме чёрная лента. Плашка: «ПЭН ХАЙ. ГЕРОЙ ГОРОДА».
+  - text: "Пэн Хай. Герой, которого город похоронил."
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s13
+      params:
+        place: office_blown
+        bgzoom: 1
+        blur: 0
+        wind: 1
+        cam: [[0, {x: 164, y: 196, z: 1.42}], [0.05, {x: 166, y: 194, z: 1.48}, 0.6, o2], [{word: "Хай", shift: -0.24}, {x: 192, y: 150, z: 1.95}, 0.34, io, {push: 0.04}]]
+        cast:
+          - {id: clown_bare, as: cb, way: [[0, 226, 322], [0.7, 216, 322]], dir: -1, emo: calm, look: [-0.8, 0], pose: stand+tearN+hangF, poses: [[0.1, stand+tearOffN+hangF, 0.2]], untilT: 0.2, talk: 1}
+          - {id: peng25, as: ph, way: [[0, 226, 322], [0.7, 216, 322]], dir: -1, dirs: [[{word: "Хай", shift: -0.08}, 1, 0.3]], emo: calm, look: [[0, [-0.8, 0]], [{word: "Хай", shift: -0.08}, [0.8, -0.16, 0.3, 0], 0.3]], pose: stand+tearN+hangF, poses: [[0.1, stand+tearOffN+hangF, 0.2], [0.36, stand+collarN+collarF, 0.16], [{word: "Хай", shift: -0.06}, stand, 0.26]], fromT: 0.2, talk: 1}
+        props:
+          - {k: blouse26, ord: 700, fromT: 0.12, way: [[0.12, 196, 196, 0.1, 0.24], [0.34, 146, 166, -0.35, 0.25], [0.6, 104, 166, -0.9, 0.17], [0.95, 68, 176, -1.9, 0.05]], untilT: 0.95}
+          - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32}
+        plates: [{t: {word: "Пэн", shift: -0.14}, untilT: {word: "которого", shift: -0.08}, x: 100, y: 268, lines: ["ГЕРОЙ ГОРОДА"], size: 40}]
+        fx: [{k: deskcrack, z: mid}, {k: sheets25, z: back, x: 90, y: 190, rx: 80, ry: 70, n: 9, fall: 1, h: 200, seed: 5}]
+        then:
+          - at: {word: "которого", shift: -0.06}
+            place: office_blown
+            bgzoom: 1
+            blur: 0
+            wind: 1
+            cam: [[0, {x: 193, y: 153, z: 2.3}, 0, io, {push: 0.06}]]
+            cast:
+              - {id: peng25, as: ph, x: 231, gy: 322, dir: -1, emo: calm, look: [[0, [-0.8, 0.2, -0.2, 0.3]], [{word: "похоронил", shift: 0.2}, cam, 0.3]], pose: stand+hangN+hangF, poses: [[{word: "город", shift: -0.12}, stand+bandAN+hangF, 0.36], [{word: "похоронил", shift: 0.06}, stand+bandBN+hangF, 0.16]], emos: [[{word: "похоронил", shift: 0.16}, smirk]], talk: 1}
+            props:
+              - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32, untilT: {word: "похоронил", shift: 0.06}}
+              - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32, rib: 0, fromT: {word: "похоронил", shift: 0.06}}
+              - {k: band25, ord: 960, at: ph.handN, t: {word: "похоронил", shift: 0.06}}
+            fx: [{k: deskcrack, z: mid}]
+    sfx:
+      - {sound: 'sword wings fluttering, soft whoosh', at: 0.08, level: 10.0}
+      - {sound: 'epic war drum, gong and a low choir', at: {word: "Хай", shift: -0.1}, level: 9.0}
+  # 14. LOOK: Средний. Директор кланяется так низко, что стукается лысиной о стол.
+  - text: "Вернём Ли Яо! Сейчас же вернём!"
+    speaker: director
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s14
+      params:
+        place: office_blown
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 150, y: 200, z: 1.42}], [{word: "Сейчас", shift: -0.1}, {x: 151, y: 194, z: 1.56}, 0.4]]
+        cast:
+          - {id: director_bald, as: dir, x: 90, dir: 1, emo: fear, look: ph, pose: bonk25u, poses: [[{word: "Вернём", shift: 0.12}, bonk25, 0.16], [{word: "Ли", shift: 0.02}, bonk25u, 0.2], [{word: "Яо", shift: 0.1}, bonk25, 0.16], [{word: "Яо", shift: 0.44}, bonk25v, 0.24], [{word: "же", shift: -0.05}, bonk25u, 0.2], [{word: "вернём", nth: 2, edge: end, shift: -0.26}, bonk25, 0.13]]}
+          - {id: peng25, as: ph, x: 214, gy: 322, dir: -1, look: [[0, dir], [{word: "Яо", shift: 0.36}, [0.5, -0.1, 0.2, 0], 0.5]], emo: calm, pose: cross2, talk: 0}
+        props: [{k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32, rib: 0}]
+        fx:
+          - {k: deskcrack, z: mid}
+          - {k: impact, x: 150, y: 243, r: 10, t: {word: "Вернём", shift: 0.27}}
+          - {k: impact, x: 150, y: 243, r: 13, t: {word: "Яо", shift: 0.25}}
+          - {k: impact, x: 150, y: 243, r: 18, t: {word: "вернём", nth: 2, edge: end, shift: -0.1}}
+    sfx:
+      - {sound: 'wooden stool bonk, comic', at: {word: "Вернём", shift: 0.26}, level: 13}
+      - {sound: 'wooden stool bonk, comic', at: {word: "Яо", shift: 0.24}, level: 12}
+      - {sound: 'wooden stool bonk, comic', at: {word: "вернём", nth: 2, edge: end, shift: -0.1}, level: 11.0}
+  # 15. LOOK: Средний. Пэн Хай снимает портрет, под ним светлый квадрат на стене. Он берёт портрет под мышку и уходит влево.
+  - text: "Поздно. Я здесь больше не вишу."
+    speaker: clown
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s15
+      params:
+        place: office_blown
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 172, y: 172, z: 1.7}], [1.1, {x: 128, y: 180, z: 1.66}, 1.1, io]]
+        take25: {t0: 0.94, t1: 1.30, way: [[0.40, 175, 147, 0, 0.32], [0.52, 175, 140.5, -0.02, 0.32], [0.70, 166, 160, -0.07, 0.32], [0.88, 164, 193, -0.03, 0.31]]}
+        cast:
+          - {id: peng_carry, as: ph, way: [[0.54, 193, 292, 0.24], [0.95, 188, 292, 0.24], [1.26, 187, 292, 0.24], [2.4, 86, 300, 0.25]], dir: awayL, dirs: [[0.54, -1, 0.40]], under: mid, noshadow: 1, emo: calm, emos: [[{word: "больше"}, smirk]], look: [[0, fwd], [{word: "больше"}, [-0.75, 0.1]]], pose: stand, poses: [[0.1, stand+frameLN+frameRF, 0.3], [0.46, stand+frameL2N+frameR2F, 0.12], [0.64, stand+frameL3N+frameR3F, 0.18], [0.82, stand+frameL4N+frameR4F, 0.18], [1.2, stand+carry25N+hangF, 0.24]], gest: 0, talk: 1}
+          - {id: director_bald, as: dir, way: [[1.1, 40, 334], [2.0, 70, 334]], dir: 1, pose: beg, emo: fear, look: ph, talk: 0}
+        props:
+          - {k: portrait25, under: wall, ord: 5, x: 175, y: 147, s: 0.32, rib: 0, untilT: 0.40}
+          - {k: take25, who: ph, under: mid, ord: 100, fromT: 0.40}
+        fx:
+          - {k: bright25, z: back, t: 0.40}
+          - {k: deskcrack, z: mid}
+          - {k: dust, x: 175, y: 186, t: 0.5, w: 50, h: 8, dur: 0.6, n: 12, s: 0.5, c: "#c9d8ff"}
+    sfx:
+      - {sound: picture taken off a nail, at: 0.46, level: 10.0}
+  # 16. LOOK: Общий. В дверях Сунь Бяо. Кладёт на стол тяжёлую связку ключей с биркой «ШКОЛЬНЫЙ СКЛАД», и стол наконец разваливается.
+  - text: "И я здесь больше не работаю."
+    speaker: sun_biao
+    kind: screen
+    place: office
+    visual:
+      template: stage2
+      shot: s16
+      params:
+        place: office_blown
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 155, y: 243, z: 1.6}, 0, io, {push: 0.03}]]
+        cast:
+          - {id: sun_biao, as: sb, s: 0.275, way: [[0, 121, 350, 0.275], [0.4, 126, 350, 0.275]], dir: 1, emo: calm, look: [[0, dir]], gest: 0, pose: stand+show26F+hangN, poses: [[0.2, stand+swing26F+hangN, 0.24], [0.46, stand+show26F+hangN, 0.24], [0.72, stand+swing26F+hangN, 0.24], [0.96, stand+show26F+hangN, 0.24], [{word: "не", shift: -0.14}, stand+over26F+hangN, 0.3]], hold: keys25, holdHand: L}
+          - {id: director_bald, as: dir, x: 201, gy: 296, s: 0.232, under: mid, noshadow: 1, dir: -1, talk: 0, emo: hope, emos: [[0.5, suspect], [{word: "больше"}, fear]], look: sb, pose: sitchair+elbowN+elbowF, poses: [[{word: "больше", shift: 0.05}, sitchair+stopN+elbowF, 0.2]]}
+        fx: [{k: bright25, z: back}, {k: deskcrack, z: mid}]
+        then:
+          - at: {word: "работаю", shift: -0.12}
+            place: office_bare
+            bgzoom: 1
+            blur: 0
+            cam: [[0, {x: 155, y: 243, z: 1.62}, 0, io, {push: 0.03}]]
+            cast:
+              - {id: sun_biao, as: sb, x: 126, gy: 350, s: 0.275, dir: 1, emo: calm, gest: 0, pose: stand+over26F+hangN, poses: [[{word: "работаю", shift: -0.02}, stand+drop26F+hangN, 0.08], [{word: "работаю", shift: 0.34}, stand+hipF+hangN, 0.3]], look: [[0, dir], [{word: "работаю", shift: 0.46}, fwd]], holds: [[0, keys25, L], [{word: "работаю", shift: -0.02}, null]]}
+              - {id: director_bald, as: dir, x: 201, gy: 296, s: 0.232, ord: 200, noshadow: 1, dir: -1, emo: fear, talk: 0, look: sb, pose: sitchair+stopN+elbowF, poses: [[{word: "работаю", shift: 0.12}, sitchair+upFistN+waveF, 0.14]], emos: [[{word: "работаю", shift: 0.08}, shock]]}
+            props:
+              - {k: pic, img: office_desk, ord: 300, px: 135, py: 304, clip: [[120, 200], [196, 200], [192, 262], [198, 285], [194, 320], [120, 320]], way: [[{word: "работаю", shift: 0.1}, 135, 304, 0, 1], [{word: "работаю", shift: 0.36}, 135, 304, 0.3, 1]], untilT: {word: "работаю", shift: 0.4}}
+              - {k: pic, img: office_desk, ord: 300, px: 258, py: 304, clip: [[196, 200], [275, 200], [275, 320], [194, 320], [198, 285], [192, 262]], way: [[{word: "работаю", shift: 0.1}, 258, 304, 0, 1], [{word: "работаю", shift: 0.36}, 258, 304, -0.3, 1]], untilT: {word: "работаю", shift: 0.4}}
+              - {k: deskcrack25, ord: 301, untilT: {word: "работаю", shift: 0.12}}
+              - {k: pic, img: office_wreck, ord: 300, fromT: {word: "работаю", shift: 0.4}}
+              - {k: keys25, ord: 500, fromT: {word: "работаю", shift: -0.02}, way: [[{word: "работаю", shift: -0.02}, 176, 212, 0, 0.275], [{word: "работаю", shift: 0.1}, 177, 226, 0.06, 0.27], [{word: "работаю", shift: 0.36}, 180, 245, 0.16, 0.26]]}
+            fx:
+              - {k: bright25, z: back}
+              - {k: impact, x: 180, y: 244, r: 14, t: {word: "работаю", shift: 0.1}}
+              - {k: dust, x: 200, y: 304, t: {word: "работаю", shift: 0.16}, dur: 1.0, w: 150, h: 40, n: 34, s: 1.15, c: "#c9d8ff"}
+    sfx:
+      - {sound: 'cold metal crystal gripped, small clink', at: 0.2, level: 13}
+      - {sound: 'heavy keys dropped, a table collapses, comic', at: {word: "работаю", shift: 0.08}, level: 8.0}
+  # 17. LOOK: Общий. Снежная улица, трое идут слева направо: Сунь Бяо, между ними Ли Яо с палкой, справа Пэн Хай с портретом под мышкой, он надевает маску клоуна обратно. Ли Яо косится то на портрет, то на него.
+  - text: "А новая школа хорошая?"
+    speaker: li_yao
+    kind: screen
+    place: street
+    visual:
+      template: stage2
+      shot: s17
+      params:
+        img: [sky_day, cl_day, cl_dayfar]
+        place: street25
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 132, y: 189, z: 1.36}], [0.01, {x: 296, y: 189, z: 1.36}, 2.17, l]]
+        cast:
+          - {id: sun_biao, as: sb, way: [[-2, -96, 322], [4.17, 370, 322]], dir: 1, emo: calm, look: fwd}
+          - {id: liyao_vet, as: ly, way: [[-2, -42, 326], [4.17, 424, 326]], dir: 1, hold: cane, holdHand: L, pose: cane, emo: hope, look: [[0, [0.7, 0.45, 0.4, 0.4]], [{word: "новая"}, [0.8, -0.25, 0.4, -0.1], 0.24]]}
+          - {id: clown_carry_bare, as: c1, way: [[-2, 10, 330], [4.17, 476, 330]], dir: 1, emo: calm, look: fwd, talk: 0, pose: stand+carry25N+hangF, poses: [[{word: "школа", shift: -0.1}, stand+carry25N+faceF, 0.4]], untilT: {word: "хорошая", shift: 0.12}}
+          - {id: clown_carry, as: c2, way: [[-2, 10, 330], [4.17, 476, 330]], dir: 1, emo: calm, look: fwd, talk: 0, pose: stand+carry25N+faceF, poses: [[{word: "хорошая", shift: 0.15}, stand+carry25N+hangF, 0.3]], fromT: {word: "хорошая", shift: 0.12}}
+        props: [{k: mask25, dir: 1, s: 0.27, ord: 600, from: c1.handF, to: c1.face, t0: {word: "школа", shift: -0.1}, t1: {word: "хорошая", shift: 0.1}, r0: 0.6, r1: 0, untilT: {word: "хорошая", shift: 0.12}}]
+        fx: [{k: snow, n: 140}]
+    sfx:
+      - {sound: 'footsteps on gravel, walking fast', level: 13.0}
+      - {sound: 'mask taken off, soft leather, a held breath', at: {word: "хорошая"}, level: 14, dur: 0.6}
+  # 18. LOOK: Тот же план, все трое идут дальше. Сунь Бяо смотрит прямо перед собой, Ли Яо спотыкается.
+  - text: "Худшая. Другие отказали."
+    speaker: sun_biao
+    kind: screen
+    place: street
+    visual:
+      template: stage2
+      shot: s18
+      params:
+        img: [sky_day, cl_day, cl_dayfar]
+        place: street25
+        cam: [[0, "mid:sb"]]
+        cast:
+          - {id: sun_biao, as: sb, way: [[-0.6, 80, 322], [1.6, 200, 322]], dir: 1, emo: calm, look: [[0, fwd], [{word: "Худшая"}, [0.8, 0.2]]], acts: [[{word: "Худшая", shift: 0.14}, nod]]}
+        fx: [{k: snow, n: 140}]
+        then:
+          - at: {word: "Другие", shift: -0.1}
+            place: street25
+            bgzoom: 1
+            blur: 0
+            cam: [[0, {x: 246, y: 190, z: 1.36}], [{word: "Другие", shift: -0.08}, {x: 266, y: 190, z: 1.4}, 1.3, o]]
+            cast:
+              - {id: sun_biao, as: sb, way: [[{word: "Другие", shift: -0.7}, 160, 322], [{word: "Другие", shift: 0.5}, 206, 322]], dir: 1, emo: calm, look: [[0, ly]]}
+              - {id: liyao_vet, as: ly, way: [[{word: "Другие", shift: -0.7}, 220, 326], [{word: "Другие", shift: 0.3}, 252, 326]], dir: 1, holds: [[0, cane, L], [{word: "Другие", shift: 0.16}, null]], pose: cane, poses: [[{word: "Другие", shift: 0.16}, stand, 0.1], [{word: "отказали", shift: 0.62}, stand+hangN+openF, 0.2]], emo: worry, look: [[0, [0.8, 0.5]], [{word: "отказали", shift: 0.5}, back]], acts: [[{word: "Другие", shift: 0.24}, stumble, {by: 18}]], emos: [[{word: "Другие", shift: 0.16}, shock]]}
+              - {id: clown_carry, as: c2, way: [[{word: "Другие", shift: -0.7}, 286, 330], [{word: "Другие", shift: 0.6}, 322, 330]], dir: 1, emo: calm, look: [[0, fwd], [{word: "отказали", shift: 0.1}, back]], talk: 0, pose: stand+carry25N+hangF}
+            props:
+              - {k: cane, ord: 640, s: 0.27, fromT: {word: "Другие", shift: 0.16}, way: [[{word: "Другие", shift: 0.16}, 278, 256, 0], [{word: "Другие", shift: 0.32}, 282, 292, -0.8], [{word: "Другие", shift: 0.5}, 270, 327, -1.5], [{word: "Другие", shift: 1.1}, 280, 329, -1.57]]}
+            fx: [{k: snow, n: 140}, {k: glint, x: 288, y: 331, w: 22, h: 5, n: 3, untilT: {word: "Другие", shift: 0.5}}]
+    sfx:
+      - {sound: 'footsteps on gravel, walking fast', level: 13.0, dur: 1.4}
+      - {sound: 'shoes drag over wet stones, faster and faster', at: {word: "Другие", shift: 0.14}, level: 13, dur: 0.7}
+  # 19. LOOK: Общий. Двор худшей школы, кривые ворота, дымит труба котельной. Крупнее всего посреди двора ржавый силомер, вдвое выше человека. Пятеро хулиганов встают вокруг Ли Яо с палкой.
+  - text: "О! Новую грушу привезли."
+    speaker: thug
+    kind: screen
+    place: worst_yard
+    visual:
+      template: stage2
+      shot: s19
+      params:
+        img: [sky_day, cl_day, cl_dayfar]
+        place: yard25
+        cam: [[0, {x: 135, y: 224, z: 1.0}], [0.1, {x: 138, y: 224, z: 1.07}, 2.0, o2]]
+        cast:
+          - {id: gang_a, as: g3, way: [[0, 206, 317, 0.2], [0.6, 180, 318, 0.2]], dir: -1, emo: grin, look: ly, pose: cross2, talk: 0}
+          - {id: gang_d25, as: g5, way: [[0, 74, 316, 0.2], [0.5, 94, 318, 0.2]], dir: 1, emo: smirk, look: ly, pose: pockets, acts: [[{word: "привезли", shift: 0.1}, laugh]], talk: 0}
+          - {id: gang_e25, as: g4, way: [[0, 262, 324, 0.205], [0.7, 236, 324, 0.205]], dir: -1, emo: laugh, look: ly, pose: belly, talk: 0}
+          - {id: liyao_vet, as: ly, way: [[0, 104, 332, 0.215], [0.7, 119, 331, 0.215]], dir: -1, dirs: [[{word: "О", nth: 1, shift: 0.35}, 1, 0.26], [{word: "грушу", shift: -0.1}, -1, 0.26]], hold: cane, holdHand: L, pose: cane, emo: worry, look: [[0, g1], [{word: "О", nth: 1, shift: 0.35}, g2], [{word: "грушу", shift: -0.1}, g1]], acts: [[{word: "привезли", shift: 0.04}, flinch]]}
+          - {id: gang_c, as: g2, way: [[0, 256, 346, 0.24], [0.7, 209, 344, 0.24]], dir: -1, emo: grin, look: ly, pose: fists, poses: [[0.7, stand+hipN+hipF, 0.26], [{word: "привезли", shift: 0.1}, belly, 0.26]], talk: 0}
+          - {id: gang_b, as: g1, way: [[0, 24, 446, 0.38], [0.6, 54, 440, 0.38]], dir: 1, emo: grin, look: ly, pose: stand+hipN+hipF, poses: [[{word: "Новую", shift: -0.1}, stand+hipN+tellF, 0.2], [{word: "грушу", shift: -0.06}, stand+hipN+pointF, 0.16], [{word: "привезли", shift: 0.2}, stand+hipN+hipF, 0.25]]}
+        fx:
+          - {k: oldcrack25, z: back, c: [150.2, 215.1], r: 13.4, w: 0.9}
+          - {k: snow, n: 40}
+          - {k: gum25, at: g1.mouth, d: 1, dx: 2, t0: -0.6, t: {word: "О", nth: 1, shift: -0.02}, r: 17, stay: 0.1}
+        then:
+          - at: 0.70
+            place: yard25
+            bgzoom: 1
+            blur: 1.1
+            cam: [[0, {x: 141, y: 216, z: 1.5}], [0.72, {x: 143, y: 215, z: 1.6}, 1.8, l]]
+            cast:
+              - {id: gang_c, as: g2, x: 132, gy: 372, s: 0.29, dir: 1, emo: laugh, soft: 1.3, talk: 0, look: ly, pose: belly, acts: [[1.0, laugh, {dur: 1.4}]]}
+              - {id: gang_a, as: g3, x: 216, gy: 376, s: 0.29, dir: -1, emo: laugh, soft: 1.3, talk: 0, look: ly, pose: cross2, poses: [[{word: "привезли"}, stand+pointN+hipF, 0.2]], acts: [[1.2, laugh, {dur: 1.2}]]}
+              - {id: gang_d25, as: g5, x: 58, gy: 372, s: 0.28, dir: 1, emo: laugh, soft: 1.3, talk: 0, look: ly, pose: pockets, acts: [[0.9, laugh, {dur: 1.5}]]}
+              - {id: liyao_vet, as: ly, way: [[0.7, 186, 452, 0.42], [{word: "грушу", shift: -0.02}, 186, 452, 0.42], [{word: "грушу", shift: 0.16}, 170, 454, 0.42]], dir: -1, dirs: [[0, -1, 0.01], [{word: "грушу", shift: 0.34}, 1, 0.26]], emo: worry, emos: [[{word: "грушу", shift: -0.02}, shock, 0.08], [{word: "привезли", shift: 0.16}, worry, 0.2]], look: [[0, g1], [{word: "грушу", shift: 0.34}, g3], [{word: "привезли", shift: 0.34}, cam]], talk: 0, pose: stand+chestN+hangF, acts: [[{word: "грушу", shift: -0.02}, flinch]]}
+              - {id: gang_b, as: g1, x: 92, gy: 462, s: 0.43, dir: 1, emo: grin, look: [[0, ly], [{word: "привезли", shift: -0.1}, cam]], pose: stand+hipF+hangN, poses: [[{word: "Новую", shift: 0.1}, stand+hipF+clapup25N, 0.24], [{word: "грушу", shift: -0.12}, stand+hipF+clap25N, 0.1], [{word: "привезли"}, stand+tellF+clap25N, 0.24]], emos: [[{word: "привезли", shift: 0.2}, laugh]]}
+            fx:
+              - {k: oldcrack25, z: back, c: [150.2, 215.1], r: 13.4, w: 0.9}
+              - {k: snow, n: 30}
+              - {k: dust, x: 160, y: 262, t: {word: "грушу", shift: -0.02}, w: 40, h: 12, dur: 0.5, n: 10, s: 0.5, c: "#c9d8ff"}
+    sfx:
+      - {sound: 'chewing gum bubble pops, comic', at: {word: "О", nth: 1, shift: -0.02}, level: 9.0}
+      - {sound: 'quick turn on wet ground, three steps', at: 0.1, level: 15, dur: 0.6}
+  # 20. LOOK: Средний. На ржавом силомере крупно шкала, стрелка стоит на нуле. Громила выдёргивает у Ли Яо палку и сам на неё опирается, остальные кидают в кепку булки и мелочь: спорят на его удар.
+  - text: "Бей! Ставлю обед на ноль!"
+    speaker: thug
+    kind: screen
+    place: worst_yard
+    visual:
+      template: stage2
+      shot: s20
+      params:
+        img: [sky_day, cl_day, cl_dayfar]
+        place: yard25
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 128, y: 219, z: 1.7}], [0.05, {x: 134, y: 215, z: 1.95}, 0.8, o2]]
+        cast:
+          - {id: gang_b, as: g1, x: 86, gy: 330, s: 0.23, dir: 1, emo: laugh, look: ly, pose: stand+pushN+pushF, poses: [[0.44, stand+hipN+hipF, 0.2]]}
+          - {id: liyao_vet, as: ly, x: 112, gy: 328, s: 0.215, dir: 1, emo: shock, look: g2, pose: cane, holds: [[0, cane, L], [0.3, null]], acts: [[0.36, stumble, {by: 14}]]}
+          - {id: gang_c, as: g2, x: 188, gy: 332, s: 0.235, dir: -1, emo: grin, look: ly, talk: 0, pose: stand+snatch25N, poses: [[0.26, stand+caneN, 0.24]], holds: [[0, null], [0.3, cane, N]]}
+        fx: [{k: oldcrack25, z: back, c: [150.2, 215.1], r: 13.4, w: 0.9}]
+        then:
+          - at: {word: "Ставлю", shift: -0.06}
+            place: worst_yard
+            cam: {x: 110, y: 200, z: 2.0}
+            cast:
+              - {id: gang_e25, as: g4, x: 164, dir: -1, emo: laugh, soft: 1.4, talk: 0, acts: [[{word: "Ставлю", shift: 0.05}, throw], [{word: "обед", shift: 0.1}, laugh]]}
+              - {id: gang_a, as: g5, x: 88, dir: 1, emo: laugh, soft: 1.4, talk: 0, acts: [[{word: "Ставлю", shift: 0.16}, throw]]}
+            props:
+              - {k: grasp25, ord: 900, x: 28, y: 280, d: [0.97, 0.05, 0.20], m: [0.02, -0.95, 0.3], fa: [-0.97, 0.22, -0.1], size: 200, who: arm_b25}
+              - {k: cap25, ord: 901, scr: 1, x: 138, y: 256, s: 1.3, n: 3}
+              - {k: grasp25, ord: 930, x: 28, y: 280, d: [0.97, 0.05, 0.20], m: [0.02, -0.95, 0.3], fa: [-0.97, 0.22, -0.1], size: 200, who: arm_b25, clip: [[0, 170], [112, 170], [99, 212], [89.5, 227], [81.5, 242], [78.6, 254.6], [74, 273], [66, 290], [0, 330]]}
+              - {k: bun25, ord: 902, scr: 1, s: 1.1, fromT: {word: "Ставлю", shift: -0.06}, way: [[{word: "Ставлю", shift: -0.06}, 292, 150, 0, 1.1], [{word: "Ставлю", shift: 0.3}, 112, 192, -4.2, 1.1]], arc: 56}
+              - {k: coin, ord: 903, scr: 1, s: 1.0, fromT: {word: "Ставлю", shift: 0.18}, way: [[{word: "Ставлю", shift: 0.18}, 100, 150, 0, 0.6], [{word: "Ставлю", shift: 0.5}, 146, 190, 6.1, 0.9]], arc: 50}
+              - {k: bun25, ord: 904, scr: 1, s: 1.1, fromT: {word: "обед", shift: -0.1}, way: [[{word: "обед", shift: -0.1}, 292, 168, 0, 1.1], [{word: "обед", shift: 0.24}, 126, 180, -3.0, 1.1]], arc: 50}
+          - at: {word: "на", shift: -0.1}
+            place: worst_meter
+            bgzoom: 1
+            blur: 0
+            cam: [[0, {x: 111, y: 186, z: 1.26}, 0, io, {push: 0.03}]]
+            cast: []
+            fx: [{k: needle25, z: back, shake: 0.008, v: [[0, 0], [{word: "на", shift: -0.02}, 0.40, 0.13, o2], [{word: "ноль", shift: -0.02}, 0, 0.13, i2], [{word: "ноль", shift: 0.12}, 0.05, 0.07, o2], [{word: "ноль", shift: 0.2}, 0, 0.09]]}, {k: snow, n: 24}]
+    sfx:
+      - {sound: 'boys laugh mockingly, far echo of memory', level: 10.0}
+      - {sound: 'quick turn on wet ground, three steps', at: 0.34, level: 13, dur: 0.6}
+      - {sound: 'cold metal crystal gripped, small clink', at: {word: "Ставлю", shift: 0.44}, level: 12}
+  # 21. LOOK: Средний, крыльцо. Директриса с карандашом в волосах и огромной кружкой говорит это Сунь Бяо и клоуну. Оба медленно поворачивают к ней головы.
+  - text: "Силомеру сто лет. Сломает — вылетит."
+    speaker: headmistress
+    kind: screen
+    place: worst_yard
+    visual:
+      template: stage2
+      shot: s21
+      params:
+        img: [sky_day, cl_day, cl_dayfar]
+        place: porch25
+        cam: [[0, {x: 173, y: 158, z: 4.0}], [0.05, {x: 173, y: 155, z: 4.35}, 1.5, o]]
+        cast:
+          - {id: headmistress, as: hm, x: 176, gy: 250, s: 0.175, dir: -1, emo: tired, look: [[0, fwd], [{word: "Силомеру"}, [-0.8, 0.2]], [{word: "лет", shift: -0.1}, cam]], pose: sip, poses: [[0.08, mug, 0.18], [{word: "сто", shift: 0.12}, stand+side25N+mugF, 0.2], [{word: "лет", shift: 0.04}, stand+bun25N+mugF, 0.24]]}
+        fx: [{k: snow, n: 40}]
+        then:
+          - at: {word: "Сломает", shift: -0.1}
+            place: yard25
+            cam: [[0, {x: 110, y: 193, z: 1.22}], [{word: "Сломает", shift: -0.06}, {x: 111, y: 192, z: 1.27}, 1.4, o]]
+            cast:
+              - {id: liyao_vet, as: ly, x: 176, gy: 324, s: 0.205, dir: -1, talk: 0, emo: worry, emos: [[{word: "вылетит", shift: 0.2}, shock]], look: [[0, hm], [{word: "Сломает", shift: 0.1}, [-0.6, -0.7]], [{word: "вылетит", shift: 0.1}, hm]], pose: stand, acts: [[{word: "вылетит", shift: 0.34}, flinch]]}
+              - {id: headmistress25, as: hm, x: 82, gy: 452, s: 0.48, ord: 600, dir: 1, emo: tired, emos: [[{word: "вылетит", shift: -0.06}, angry, 0.16]], look: [[0, [0.8, 0.1]], [{word: "вылетит", shift: 0.02}, ly]], hold: pencil25, holdHand: N, gest: 0, pose: stand+pen3N+mug25F, poses: [[{word: "Сломает", shift: -0.08}, stand+pen1N+mug25F, 0.18], [{word: "Сломает", shift: 0.2}, stand+pen1bN+mug25F, 0.12], [{word: "Сломает", shift: 0.34}, stand+pen1N+mug25F, 0.1], [{word: "вылетит", shift: -0.14}, stand+pen3N+mug25F, 0.13], [{word: "вылетит", shift: 0.0}, stand+pen2N+mug25F, 0.16], [{word: "вылетит", shift: 0.24}, stand+pen2bN+mug25F, 0.12], [{word: "вылетит", shift: 0.38}, stand+pen2N+mug25F, 0.1]]}
+            fx: [{k: oldcrack25, z: back, c: [150.2, 215.1], r: 13.4, w: 0.9}, {k: snow, n: 40}]
+    sfx:
+      - {sound: 'pencil scratches paper', at: {word: "Сломает", shift: -0.04}, level: 15, dur: 0.3}
+      - {sound: 'heartbeat, twice, very close', at: {word: "вылетит", shift: 0.3}, level: 11.0}
+  # 22. LOOK: Крупно, глаз Ли Яо во весь кадр: в зрачке загорается ледяная белая трещина. Второй кадр: та же трещина идёт по ржавой плите сверху донизу, и Ли Яо подносит к ней один палец левой руки. Звук обрывается.
+  - text: "Он у вас и так треснул."
+    speaker: li_yao
+    pause_after: 0.8
+    cuts: 1
+    kind: screen
+    place: worst_yard
+    visual:
+      template: stage2
+      shot: s22
+      params:
+        img: [sky_day, cl_day, cl_dayfar]
+        place: yard25
+        bgzoom: 1
+        cam: [[0, {x: 122, y: 199, z: 5.2}], [0.04, {x: 125, y: 199.5, z: 15}, 0.34, i2]]
+        cast:
+          - {id: liyao_vet, as: ly, x: 118, gy: 331, s: 0.215, dir: 1, emo: focus, look: [0.8, 0.1], pose: stand}
+        then:
+          - at: 0.36
+            place: worst_yard
+            cam: {x: 135, y: 221, z: 1}
+            cast: []
+            props: [{k: eye25, ord: 900, t0: 0.36, zoom: [[0, 1.02], [0.36, 1.12, 0.4, o2]], v: [[0, 0], [0.06, 1, 0.34]], narrow: [[0, 0.9], [0.0, 0, 0.12], [0.2, 0.55, 0.16]]}]
+          - at: 0.73
+            place: rust25
+            bgzoom: 1
+            blur: 0
+            cam: [[0, {x: 135, y: 221, z: 1.02}, 0, io, {push: 0.05}]]
+            cast: []
+            fx: [{k: oldcrack25, z: back}, {k: rustcrack, z: back, v: [[0, 0], [{word: "треснул"}, 1, 0.5]], a: [[0, 1], [{word: "треснул", shift: 0.55}, 0.12, 0.4]]}]
+            props: [{k: finger25, ord: 950, size: 80, ang: 0.5, m: [0.1, 0.3, 0.95], way: [[0.73, 62, 268], [{word: "так", shift: 0.26}, 116, 222], [{word: "треснул", shift: 0.7}, 121, 217], [2.13, 123, 216]]}]
+    sfx:
+      - {sound: 'glass ice slowly cracks, thin ringing', at: {word: "треснул", shift: -0.1}, level: 8.0}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: "треснул", edge: end, shift: 0.3}, level: 8.0, music_stop: true}
+  # 23. LOOK: Крупно. Палец в сантиметре от ржавой плиты. За ним размыто ржущие лица. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  - text: "Ну бей! Или до следующей серии ждать?"
+    speaker: thug
+    kind: screen
+    place: worst_yard
+    visual:
+      template: stage2
+      shot: s23
+      params:
+        img: [sky_day, cl_day, cl_dayfar]
+        place: worst_yard
+        cam: [[0, {x: 84, y: 198, z: 1.84}], [0.05, {x: 90, y: 197, z: 1.95}, 1.5, l]]
+        cast:
+          - {id: gang_b, as: g1, x: 88, gy: 338, dir: 1, emo: laugh, soft: 1.0, look: fwd, acts: [[0.5, laugh]], pose: stand+hipN+pointF, poses: [[{word: "бей", shift: -0.1}, stand+hipN+tellF, 0.16]]}
+          - {id: gang_c, as: g2, x: 46, gy: 354, dir: 1, emo: laugh, soft: 1.0, talk: 0, acts: [[0.9, laugh]], pose: belly, poses: [[{word: "бей", shift: 0.2}, stand+pointF, 0.25]]}
+          - {id: gang_a, as: g3, x: 10, gy: 344, s: 0.25, dir: 1, emo: laugh, soft: 1.2, talk: 0, acts: [[1.2, laugh]], pose: cross2}
+        props:
+          - {k: pic, img: rustside25, ord: 900, x: 135, y: 240, scr: 1}
+          - {k: finger25, ord: 950, size: 84, ang: 0.16, m: [0.1, 0.3, 0.95], way: [[0, 122, 256], [0.7, 158, 243], [1.45, 168, 240]]}
+        fx: [{k: snow, n: 30}, {k: sidecrack25, a: 0.12}]
+        then:
+          - at: {word: "Или", shift: -0.08}
+            place: yard25
+            bgzoom: 1
+            blur: 0.9
+            cam: [[0, {x: 129, y: 204, z: 4.0}], [{word: "Или", shift: -0.06}, {x: 131, y: 203, z: 4.5}, 0.86, l]]
+            cast:
+              - {id: liyao_vet, as: ly, x: 114, gy: 331, s: 0.215, dir: 1, talk: 0, emo: focus, emos: [[{word: "до", shift: 0.12}, smirk, 0.24]], look: [0.8, 0.35, 0.2, 0.3], pose: stand+touch25F+hangN}
+            fx:
+              - {k: oldcrack25, z: back, c: [150.2, 215.1], r: 13.4, w: 0.9}
+              - {k: snow, n: 30}
+          - at: {word: "следующей", shift: -0.03}
+            place: worst_yard
+            cam: [[0, {x: 90, y: 197, z: 1.95}], [{word: "следующей"}, {x: 97, y: 196, z: 2.06}, 3.4, l]]
+            cast:
+              - {id: gang_b, as: g1, x: 90, gy: 338, dir: 1, emo: laugh, emos: [[4.42, shock, 0.12]], soft: 0.8, look: [[0, fwd], [{word: "следующей"}, cam], [{word: "ждать", shift: 0.1}, fwd], [4.4, [0.8, 0.4]]], acts: [[{word: "следующей", shift: 0.1}, laugh, {dur: 1.0}], [4.44, flinch]], pose: spread, poses: [[{word: "серии", shift: 0.1}, belly, 0.25], [4.44, stop2, 0.18]]}
+              - {id: gang_c, as: g2, x: 47, gy: 354, dir: 1, emo: laugh, emos: [[4.46, shock, 0.12]], soft: 0.9, talk: 0, look: [[0, fwd], [4.44, [0.8, 0.4]]], acts: [[2.5, laugh, {dur: 1.7}], [4.5, flinch]], pose: stand+pointF, poses: [[{word: "ждать"}, belly, 0.3], [4.48, gasp, 0.2]]}
+              - {id: gang_a, as: g3, x: 11, gy: 344, s: 0.25, dir: 1, emo: laugh, emos: [[4.5, shock, 0.12]], soft: 1.2, talk: 0, acts: [[2.7, laugh, {dur: 1.6}]], pose: cross2}
+            props:
+              - {k: pic, img: rustside25, ord: 900, x: 135, y: 240, scr: 1}
+              - {k: finger25, ord: 950, size: 84, ang: 0.16, m: [0.1, 0.3, 0.95], way: [[{word: "следующей"}, 176, 238], [{word: "ждать"}, 186, 234], [4.12, 187, 233.5], [4.3, 209, 227], [5.9, 209.6, 226.8]]}
+            fx:
+              - {k: snow, n: 30}
+              - {k: sidecrack25, a: [[0, 0.12], [4.28, 2.4, 0.1], [4.7, 1.5, 0.6]]}
+              - {k: flare25, x: 208, y: 214, t: 4.28}
+            plates: [{t: {word: "ждать", edge: end, shift: -0.32}, x: 126, y: 279, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 44}]
+    sfx:
+      - {sound: 'boys laugh mockingly, far echo of memory', at: 2.4, level: 13.0, dur: 1.9}
+      - {sound: tension rises and breaks off, at: 0.9, level: 10.0}
+      - {sound: 'glass ice slowly cracks, thin ringing', at: 4.28, level: 6.0}
