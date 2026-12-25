@@ -116,3 +116,10 @@ def test_the_fast_copy_is_read_only_when_it_is_finished(tmp_path, monkeypatch):
     assert (slow / "hf" / "hub" / "model.bin").read_bytes() == b"12345"
     with pytest.raises(SystemExit, match="GB free"):
         fastcopy.copy(slow, tmp_path / "other", spare=1e18)
+
+
+def test_the_stress_written_in_the_storyboard_reaches_the_voice(tmp_path):
+    v = _voice(tmp_path, "narrator", "li_yao")
+    job = json.loads(qwen_voice.job_of([{"text": "Замок.", "voice_stress": "зам+ок"}, BEATS[1]], tmp_path, v).read_text(encoding="utf-8"))
+    assert job["beats"][0]["stress"] == "зам+ок" and "stress" not in job["beats"][1] and job["stress_check"] is True
+    assert "stress_check" in qwen_voice.job_of([BEATS[0]], tmp_path, {**v, "stress_check": False}).read_text(encoding="utf-8")

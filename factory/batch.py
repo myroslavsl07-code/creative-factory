@@ -1,7 +1,7 @@
 """Many episodes in one go: `python -m factory batch EP.yaml EP.yaml ... [--draft]`.
 
 The graphics card and the processor work at the same time: one process voices all the episodes one after another
-(the models load once), and an episode is drawn as soon as its voice is ready. While one episode is encoded and
+(the models load once and stay for the next call, see gpu_queue.py), and an episode is drawn as soon as its voice is ready. While one episode is encoded and
 checked, the next one is already drawn (render.SCENE_LOCK). Voices go through the take cache, so the picture of every
 episode is exactly the one `make` gives.
 """
@@ -23,14 +23,14 @@ def run(paths: list[Path], draft: bool = True, at_once: int = 2) -> dict[str, di
     ready = {r: threading.Event() for r in runs}
     jobs: dict[str, Path] = {}
     cmd: list[str] = []
+    acted: dict[Path, tuple[Path, dict]] = {}                 # the jobs of the voices that act: they go through the queue of the card
     for r in runs:
         for v in read_json(r / "plan.json")["variants"]:
             voice = v.get("voice") or {}
             if voice.get("_project_dir") and voice.get("engine") == "qwen" and qwen_voice.available(voice):
                 d = r / v["id"] / "_voice"
                 d.mkdir(parents=True, exist_ok=True)
-                jobs[str(qwen_voice.job_of(v["beats"], d, voice).resolve())] = r
-                cmd = qwen_voice.command(voice, "--jobs")
+                acted[qwen_voice.job_of(v["beats"], d, voice)] = (r, voice)
             elif voice.get("_project_dir") and voice.get("ref") and espeech_voice.available():
                 d = r / v["id"] / "_voice"
                 d.mkdir(parents=True, exist_ok=True)
@@ -40,6 +40,13 @@ def run(paths: list[Path], draft: bool = True, at_once: int = 2) -> dict[str, di
 
     def voices() -> None:
         try:
+            if acted:
+                for j, res in qwen_voice.spoken(list(acted), next(iter(acted.values()))[1]):
+                    (j.parent / "voice_log.txt").write_text(res["log"], encoding="utf-8")
+                    if res["ok"]:
+                        r = acted[j][0]
+                        voiced[r.name] = round(time.monotonic() - t0, 1)
+                        ready[r].set()
             if jobs:
                 p = subprocess.Popen([*cmd, *jobs],
                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",

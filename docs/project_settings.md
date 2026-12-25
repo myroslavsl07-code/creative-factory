@@ -116,6 +116,10 @@ describe: "Deep mature male storyteller, slightly husky, calm power."   # who he
 - Every line is said 4 times a round (up to 3 rounds). Whisper hears each take, the voice print and the melody are measured, the
   best one stays in `.cache/draft_voice/qwen`. An episode of 2 minutes takes about 5 minutes of the card.
 - The sample ends with a statement: a question at its end can make the model stop at once.
+- Stresses are checked: another voice says the line with the right and the wrong stresses, the take has to be nearer to the right one. The two best
+  takes are checked, the next ones only when both are wrong. «LISTEN: maybe a wrong stress» in `voice_log.txt` = no take passed. A word the dictionary
+  gets wrong: `voice_stress: "зам+ок закр+ыт"` on the scene (the whole line, `+` before the vowel). Off: `voice.draft.stress_check: false`.
+- One process has the card for all episodes (`factory/gpu_queue.py`), keeps the models for `VC_GPU_IDLE_MIN` minutes (10) and then leaves.
 - Models on a fast disk: `python -m factory.fastcopy FOLDER`, then `voice.fast_models_dir` in `config.yaml`.
 - Close games before voicing: with a full card the model swaps into RAM and is ten times slower.
 

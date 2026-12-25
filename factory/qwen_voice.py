@@ -1,12 +1,14 @@
 """The free voices that act (Qwen3-TTS) for project storyboards: $0, on the graphics card.
 
 The engine lives outside the repo, in its own environment (`voice.draft.home`: venv, VoiceDesign, Base), so this module only writes a
-job, runs factory/qwen_say.py there and turns its answer into the usual timeline.
+job, hands it to the one process that has the graphics card (factory/gpu_queue.py; it runs factory/qwen_say.py there) and turns the answer into
+the usual timeline.
 
     voice:
       draft: {engine: qwen, home: F:/qwen-tts, narrator: narrator, gap_sec: 0.32}
       speakers: {li_yao: {}, leung: {voice: leung}}          # who may speak; `voice` = the file name in assets/voices/
 
+`double: {voice: li_yao, lowpass: 1500}` is the same man behind a thick door: nothing above 1500 Hz, a short echo.
 A hero's voice is `assets/voices/<name>.wav` (a sample of 5-12 s) and `<name>.yaml` (`text`: what the sample says, `describe`: who he is, in
 English). How a line is acted: `voice_direct` of the scene, in English («stunned and guilty, a long awkward pause after «Ой»»).
 """
@@ -18,6 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from . import gpu_queue
 from .common import ROOT, load_yaml
 from .espeech_voice import timeline_of
 from .voice import spoken_of
@@ -47,13 +50,15 @@ def voices(voice: dict) -> dict:
     """{speaker: {wav, text, describe, prints?}} of the project: the narrator and everybody in `voice.speakers`."""
     d = Path(voice["_project_dir"]) / "assets" / "voices"
     who = {voice.get("narrator", "narrator"): voice.get("narrator", "narrator")}
-    who |= {name: (s or {}).get("voice", name) for name, s in (voice.get("speakers") or {}).items()}
+    spk = voice.get("speakers") or {}
+    who |= {name: (s or {}).get("voice", name) for name, s in spk.items()}
     out = {}
     for name, file in who.items():
         if (d / f"{file}.yaml").is_file() and (d / f"{file}.wav").is_file():
             y = load_yaml(d / f"{file}.yaml")
             out[name] = {"wav": str((d / f"{file}.wav").resolve()), "text": y["text"], "describe": y.get("describe", ""),
-                         **({"prints": str((d / f"{file}.npz").resolve())} if (d / f"{file}.npz").is_file() else {})}
+                         **({"prints": str((d / f"{file}.npz").resolve())} if (d / f"{file}.npz").is_file() else {}),
+                         **({"lowpass": spk[name]["lowpass"]} if (spk.get(name) or {}).get("lowpass") else {})}
     return out
 
 
@@ -68,10 +73,10 @@ def job_of(beats: list[dict], out_dir: Path, voice: dict) -> Path:
     job = {"home": str(python_of(voice).parent.parent.parent), "narrator": voice.get("narrator", "narrator"), "voices": voices(voice),
            "gap": voice.get("gap_sec", voice.get("beat_gap_sec", 0.32)), "level_db": voice.get("level_db"), "takes": voice.get("takes", 4),
            "rounds": voice.get("rounds", 3), "batch": voice.get("batch", 8), "seed": voice.get("seed", 1), "speed": voice.get("speed", 1.0),
-           "turn_gap": 0.28, "pauses": voice.get("pauses") or {},
+           "stress_check": voice.get("stress_check", True), "turn_gap": 0.28, "pauses": voice.get("pauses") or {},
            "beats": [{"text": spoken_of(b), "speed": b.get("voice_speed", 1.0), "pause_after": b.get("pause_after", 0.0), "group": b.get("voice_group"),
                       "pause_before": b.get("voice_pause_before"), "speaker": b.get("speaker"), "says": b.get("says"), "level": b.get("voice_level"),
-                      "direct": b.get("voice_direct")} for b in beats],
+                      "direct": b.get("voice_direct"), **({"stress": b["voice_stress"]} if b.get("voice_stress") else {})} for b in beats],
            "out_wav": str((out_dir / "voice.wav").resolve()), "out_json": str((out_dir / "voice_words.json").resolve())}
     (out_dir / "voice_job.json").write_text(json.dumps(job, ensure_ascii=False, indent=1), encoding="utf-8")
     return out_dir / "voice_job.json"
@@ -81,14 +86,20 @@ def command(voice: dict, *args: str) -> list[str]:
     return [str(python_of(voice)), str(ROOT / "factory" / "qwen_say.py"), *args]
 
 
+def spoken(jobs: list[Path], voice: dict):
+    """(job, {ok, log}) of every job as soon as it is voiced. The models stay on the card between the jobs and between the calls."""
+    tickets = {gpu_queue.submit(j): j for j in jobs}
+    for t, res in gpu_queue.results(list(tickets), command(voice, "--serve")):
+        yield tickets[t], res
+
+
 def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     if not available(voice):
         raise RuntimeError(f"Qwen voice: no engine in {python_of(voice).parent.parent.parent} (venv, VoiceDesign, Base; `voice.draft.home`)")
     out_dir = Path(out_dir)
     job = job_of(beats, out_dir, voice)
-    p = subprocess.run(command(voice, "--job", str(job.resolve())), capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT,
-                       env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-    (out_dir / "voice_log.txt").write_text(p.stdout + "\n" + p.stderr, encoding="utf-8")
-    if p.returncode != 0:
-        raise RuntimeError(f"Qwen voice failed: {p.stderr.strip()[-600:]}")
+    (_, res), = spoken([job], voice)
+    (out_dir / "voice_log.txt").write_text(res["log"], encoding="utf-8")
+    if not res["ok"]:
+        raise RuntimeError(f"Qwen voice failed: {res['log'].strip()[-600:]}")
     return timeline_of(beats, json.loads((out_dir / "voice_words.json").read_text(encoding="utf-8")), "qwen")
