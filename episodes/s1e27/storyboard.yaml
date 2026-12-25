@@ -1,48 +1,283 @@
-# Серия 27 «Какой красивый дракон». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
 id: s1e27
 title: Какой красивый дракон
 goal: ''
 hook_title: false
-hold_sec: 1.2
+hold_sec: 1.6
 hero_name: Ли Яо
-facts:
-- '1'
+facts: ['1']
 season:
   day: '1'
   top_line: Мертвец переселился к его врагу
   corner: серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛСЯ 1 ДЕНЬ»
   cover_scene: 1
-  new_art:
-  - дорожка из открытых банок через ночную улицу
-  - Хэлиан в шёлковой пижаме на рельсах с раскинутыми руками
-  - ворота особняка
+  new_art: [дорожка из открытых банок через ночную улицу, Хэлиан в шёлковой пижаме на рельсах с раскинутыми руками, ворота особняка]
   caption: Он ловит мертвеца. На консервы
   est_sec: 61
-  note: 'Рельсы и фары (сцены от слов «Какой красивый дракон» до «Теперь успел») повторяют кадр в кадр сцены 1–2 серии 1: те же рельсы, те же фары, та же
-    поза.'
+  note: 'Рельсы и фары (сцены от слов «Какой красивый дракон» до «Теперь успел») повторяют кадр в кадр сцены 1–2 серии 1: те же рельсы, те же фары, та же поза.'
 scenes:
 - kind: screen
   place: street
   text: Ли Яо ловит мертвеца. На консервы.
   voice_direct: Deadpan, a comic stop before «На консервы».
-  look: Общий, главный кадр. Ночь. Через всю пустую улицу, от окна Ли Яо до далёкого моста, тянется ровная дорожка из открытых консервных банок, над каждой
-    вьётся пар. Ли Яо на корточках ставит последнюю.
+  look: Общий, главный кадр. Ночь. Через всю пустую улицу, от окна Ли Яо до далёкого моста, тянется ровная дорожка из открытых консервных банок, над каждой вьётся пар. Ли Яо на корточках ставит последнюю.
   sfx:
-  - sound: metal cans set down one by one, soft clinks
-    level: 11.0
+  - {sound: 'metal cans set down one by one, soft clinks', at: 0.08, level: 10.0}
+  - sound: ghost appears, hollow airy whoosh
+    at: {word: мертвеца, shift: 0.0}
+    level: 10.0
+    dur: 1.2
+  - sound: cold metal crystal gripped, small clink
+    at: {word: консервы, shift: 0.46}
+    level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s1
+    params:
+      place: street
+      bgzoom: 1
+      season:
+        lines: [МЕРТВЕЦ ПЕРЕСЕЛИЛСЯ К ЕГО ВРАГУ]
+        icon:
+          k: palm
+          dead: [1, 1, 1, 1, 0]
+          deadc: grey
+          second:
+            dead: [1, 1, 1, 1, 1]
+          text: ОСТАЛСЯ 1 ДЕНЬ
+      cam:
+      - - 0
+        - {x: 116, y: 262, z: 1.45}
+      - - 0.02
+        - {x: 111, y: 259, z: 1.7}
+        - 1.95
+        - io
+      - - {word: На, shift: -0.18}
+        - {x: 147, y: 230, z: 3.1}
+        - 0.62
+        - io
+      - - {word: консервы, shift: 0.42}
+        - {x: 146, y: 235, z: 3.5}
+        - 0.6
+        - o2
+      cast:
+      - id: liyao_vet
+        as: ly
+        x: 66
+        dir: 1
+        pose: squat+ph=176
+        emo: focus
+        look:
+        - [0, down]
+        - [0.4, fwd]
+        - - {word: мертвеца, shift: 0.0}
+          - cam
+        - - {word: На, shift: -0.1}
+          - fwd
+        poses:
+        - [0.04, squat, 0.1]
+        - [0.4, squat+waftA27, 0.14]
+        - [0.58, squat+waftB27, 0.12]
+        - [0.74, squat+waftA27, 0.12]
+        - [0.88, squat+waftB27, 0.12]
+        - - {word: мертвеца, shift: 0.08}
+          - squat+hushA27
+          - 0.2
+        emos:
+        - [0.42, sly, 0.2]
+      - id: helian_silk
+        as: hel
+        lead: eyes
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 0
+        x: 182
+        gy: 257
+        s: 0.103
+        dir: -1
+        ord: 10
+        pose: dream27
+        emo: calm
+        look:
+        - [0, fwd]
+        - - {word: консервы, shift: 0.62}
+          - cam
+        way:
+        - [0, 182, 257]
+        - [1.3, 169, 257]
+        - [2.45, 158, 257]
+        gait: walk
+        poses:
+        - - {word: консервы, shift: 0.36}
+          - squat+restC27+takeC27F
+          - 0.13
+      props:
+      - k: path27
+        ord: 8
+        skip: [0, 1, 2, 3, 4, 5]
+        n: 13
+        bend: 34
+        w: 0.75
+        crush:
+        - [6, -9]
+        - [7, -9]
+        - [8, -9]
+        - [9, -9]
+        - [10, -9]
+        - [11, -9]
+        - [12, -9]
+      - k: path27
+        ord: 300
+        skip: [0]
+        n: 6
+        bend: 34
+        w: 0.75
+        wind:
+        - [0.5, 0]
+        - [0.75, 0.5]
+        - [1.1, 0.5]
+        - [1.8, 0.1]
+      - k: hot27
+        x: 118
+        y: 322
+        ord: 330
+        s: 0.45
+        way:
+        - [0, 118, 309]
+        - [0.13, 118, 322]
+        wind:
+        - [0.5, 0]
+        - [0.62, 0.9]
+        - [0.8, 0.5]
+        - [0.94, 1.1]
+        - [1.7, 0.1]
+      - k: dark27
+        r: [170, 212, 56, 56]
+        a: 0.86
+        ord: 5
 - kind: screen
   place: street
   speaker: li_yao
   text: В Хэлиане мой дед. Так банки плющит только он.
   voice_direct: Whispers to the viewer, a detective with proof in his hands.
-  look: Средний. Ли Яо из-за угла показывает на ладони консервную банку, расплющенную в ровную монету, сбоку ещё торчит этикетка. У ноги сидит ржавый меч
-    и облизывается на дорожку.
+  look: Средний. Ли Яо из-за угла показывает на ладони консервную банку, расплющенную в ровную монету, сбоку ещё торчит этикетка. У ноги сидит ржавый меч и облизывается на дорожку.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s2
+    params:
+      place: street
+      bgzoom: 1
+      cam:
+      - - 0
+        - {x: 13, y: 211, z: 2.1}
+      - - 0.02
+        - {x: 13, y: 213, z: 2.35}
+        - 1.3
+        - o2
+      cast:
+      - id: helian
+        as: pst
+        portrait: [14, 190.5, 50, 69.5]
+        dir: 1
+        emo: grin
+        look: cam
+        light: face
+        talk: 0
+      - id: liyao_vet
+        as: ly
+        talk: 1
+        x: -22
+        gy: 322
+        dir: 1
+        ord: 330
+        nosword: 1
+        pose: squat+ph=176+chalkA27
+        emo: sly
+        look:
+        - [0, pst]
+        - - {word: дед, shift: 0.26}
+          - cam
+        poses:
+        - [0.14, squat+ph=176+poke27b+cr=0.40, 0.1]
+        - [0.42, squat+ph=176+poke27, 0.1]
+        - [0.54, squat+ph=176+poke27b+cr=0.40, 0.09]
+        - [0.72, squat+ph=176+chalkB27, 0.1]
+        - [0.84, squat+ph=176+chalkA27, 0.08]
+        - [0.94, squat+ph=176+chalkC27, 0.09]
+        - [1.04, squat+ph=176+chalkB27, 0.08]
+        - [1.14, squat+ph=176+chalkC27, 0.08]
+        - [1.26, squat+ph=176+hr=-0.08+cr=0.26, 0.16]
+        emos:
+        - - {word: дед, shift: -0.05}
+          - grin
+          - 0.15
+      props:
+      - k: paper27
+        under: wall
+        ord: -5
+        at: [38, 212]
+        z: 0.28
+      - k: beard27
+        ord: 200
+        at: [38, 212]
+        z: 0.28
+        t: [0.74, 1.22]
+      then:
+      - at: {word: Так, shift: -0.08}
+        place: street
+        blur: 1
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - k: palmcoin27
+          t: {word: плющит, shift: 0.02}
+      - at: {word: только, shift: -0.14}
+        place: street
+        cam:
+        - - 0
+          - {x: 133, y: 172, z: 2.4}
+        - - 0.04
+          - {x: 132, y: 169, z: 2.72}
+          - 0.9
+          - o2
+        cast:
+        - id: liyao_vet
+          as: ly
+          talk: 1
+          x: 110
+          dir: 1
+          nosword: 1
+          pose: stand+showC27F
+          emo: grin
+          look: cam
+          hold: flatup27
+          holdHand: F
+          poses:
+          - - {word: он, shift: 0.1}
+            - stand+showC27F+hr=-0.12
+            - 0.14
+          emos:
+          - - {word: он, shift: 0.12}
+            - sly
+            - 0.1
+          wink: {word: он, shift: -0.12}
+        props:
+        - k: lickat27
+          at: ly.handF
+          dx: 34
+          dy: 45
+          s: 0.3
+          rot: -2.5
+          ord: 340
+          in: {word: только, shift: 0.12}
+  sfx:
+  - {sound: pencil scratches paper, at: 0.74, level: 9.0, dur: 0.5}
+  - sound: cold metal crystal gripped, small clink
+    at: {word: Так, shift: -0.04}
+    level: 9.0
+  - sound: heavy comic slap punch hit
+    at: {word: плющит, shift: 0.02}
+    level: 11.0
 - kind: screen
   place: mansion_gate
   speaker: li_yao
@@ -52,8 +287,123 @@ scenes:
   pause_after: 0.3
   look: 'Вспышка памяти, день: ворота богатого особняка, снег. Ли Яо висит на решётке и орёт. На воротах плакат с улыбающимся Хэлианом.'
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s3
+    params:
+      place: mansion_gate
+      bgzoom: 1
+      flash: 0
+      cam:
+      - - 0
+        - {x: 152, y: 190, z: 1.2}
+      - - {word: Верни, shift: -0.1}
+        - {x: 155, y: 184, z: 1.38}
+        - 0
+        - io
+      - - {word: Верни, shift: -0.08}
+        - {x: 155, y: 184, z: 1.44}
+        - 1.0
+        - io
+      cast:
+      - {id: helian, as: hel, portrait: poster, dir: -1, emo: grin, look: cam, talk: 0}
+      - id: gang_g2
+        as: g2
+        x: 60
+        gy: 322
+        s: 0.29
+        dir: 1
+        talk: 0
+        pose: grab
+        emo: grin
+        look: ly
+        ord: 340
+        fromT: {word: деда, shift: 0.05}
+        way:
+        - - {word: деда, shift: 0.1}
+          - 50
+          - 322
+        - - {word: деда, shift: 0.34}
+          - 82
+          - 322
+        gait: fly
+      - id: liyao_vet
+        as: ly
+        talk: 1
+        x: 137
+        gy: 230
+        air: 1
+        noshadow: 1
+        nosword: 1
+        dir: 1
+        ord: 330
+        pose: gateA27
+        emo: shout
+        look: hel
+        gait: fly
+        poses:
+        - [0.2, gateB27, 0.12]
+        - [0.34, gateA27, 0.12]
+        - [0.48, gateB27, 0.12]
+        - [0.62, gateA27, 0.12]
+        - - {word: Верни, shift: -0.02}
+          - gateB27
+          - 0.1
+        - - {word: Верни, shift: 0.1}
+          - gateA27
+          - 0.1
+        - - {word: Верни, shift: 0.22}
+          - gateB27
+          - 0.1
+        - - {word: деда, shift: 0.0}
+          - gateA27
+          - 0.1
+        - - {word: деда, shift: 0.12}
+          - gateB27
+          - 0.1
+        - - {word: деда, shift: 0.24}
+          - gateA27
+          - 0.1
+        - - {word: деда, shift: 0.38}
+          - gateC27
+          - 0.16
+        emos:
+        - - {word: деда, shift: 0.4}
+          - shock
+          - 0.08
+      props:
+      - k: gate27
+        under: wall
+        ord: -6
+        bars: [111.5, 162]
+        rail: [22.5, 171.5, 229.4]
+        v:
+        - [0.16, 0]
+        - [0.2, 0.8]
+        - [0.66, 0.6]
+        - [0.8, 0]
+        - - {word: Верни, shift: -0.06}
+          - 0
+        - - {word: Верни, shift: 0.0}
+          - 1
+        - - {word: деда, shift: 0.36}
+          - 1
+        - - {word: деда, shift: 0.5}
+          - 0
+      - {k: mem27, a: 1.15}
+      - k: white27
+        v:
+        - [0, 1]
+        - [0.24, 0]
+      fx:
+      - {k: snow, wind: -30}
+      - {k: offsnow27, t: 0.2}
+      - k: offsnow27
+        t: {word: Верни, shift: 0.0}
+  sfx:
+  - {sound: 'a page of memory turns, soft magic whoosh', at: 0.0, level: 9.0}
+  - sound: heaps of scrap metal collapsing, rolling clatter
+    at: {word: Верни, shift: -0.05}
+    level: 12.0
 - kind: screen
   place: mansion_gate
   speaker: gang
@@ -62,26 +412,309 @@ scenes:
   voice_level: 1.0
   look: Двое охранников выкидывают Ли Яо головой в сугроб, наружу торчат ботинки.
   sfx:
-  - sound: heavy iron gate slams, a body lands in snow, comic
-    at:
-      word: нельзя
-      edge: end
-      shift: -0.1
-    level: 9.0
+  - sound: body flies across a hall, long whoosh, comic
+    at: {word: нельзя, shift: -0.2}
+    level: 11.0
+    dur: 0.4
+  - sound: heavy bag and body fall flat, apples roll, comic
+    at: {word: нельзя, shift: 0.18}
+    level: 8.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s4
+    params:
+      place: mansion_gate
+      bgzoom: 1
+      cam:
+      - - 0
+        - {x: 128, y: 201, z: 1.15}
+      - - {word: города, shift: -0.06}
+        - {x: 152, y: 199, z: 1.85}
+        - 0
+        - io
+      - - {word: без, shift: -0.1}
+        - {x: 132, y: 201, z: 1.15}
+        - 0
+        - io
+      - - {word: нельзя, shift: 0.14}
+        - {x: 198, y: 222, z: 1.44}
+        - 0
+        - io
+      - - {word: нельзя, shift: 0.16}
+        - {x: 198, y: 222, z: 1.54}
+        - 0.7
+        - o2
+      cast:
+      - {id: helian, as: hel, portrait: poster, dir: -1, emo: grin, look: cam, talk: 0}
+      - id: gang_g1
+        as: g1
+        x: 48
+        gy: 318
+        s: 0.29
+        dir: 1
+        talk: 0
+        emo: scorn
+        ord: 316
+        look: ly
+        untilT: {word: нельзя, shift: 0.14}
+        pose: gsA27
+        poses:
+        - [0.22, gsA27, 0.3]
+        - [0.68, gsB27, 0.3]
+        - [1.14, gsA27, 0.3]
+        - [1.6, gsB27, 0.3]
+        - [2.04, gsA27, 0.3]
+        - [2.46, gsB27, 0.3]
+        - - {word: нельзя, shift: -0.21}
+          - gsA27
+          - 0.24
+        - - {word: нельзя, shift: -0.06}
+          - push
+          - 0.09
+      - id: gang_g2
+        as: g2
+        x: 150
+        gy: 322
+        s: 0.29
+        dir: 1
+        talk: 1
+        emo: grin
+        ord: 318
+        look:
+        - [0, ly]
+        - - {word: города, shift: -0.05}
+          - cam
+        - - {word: без, shift: 0.0}
+          - ly
+        untilT: {word: нельзя, shift: 0.14}
+        pose: gbA27
+        poses:
+        - [0.22, gbA27, 0.3]
+        - [0.68, gbB27, 0.3]
+        - [1.14, gbA27, 0.3]
+        - [1.6, gbB27, 0.3]
+        - [2.04, gbA27, 0.3]
+        - [2.46, gbB27, 0.3]
+        - - {word: нельзя, shift: -0.21}
+          - gbA27
+          - 0.24
+        - - {word: нельзя, shift: -0.06}
+          - push
+          - 0.09
+      - id: gang_g1
+        as: g1_arms
+        noshadow: 1
+        x: 48
+        gy: 318
+        s: 0.29
+        dir: 1
+        talk: 0
+        emo: scorn
+        ord: 346
+        look: ly
+        untilT: {word: нельзя, shift: 0.14}
+        pose: gsA27
+        poses:
+        - [0.22, gsA27, 0.3]
+        - [0.68, gsB27, 0.3]
+        - [1.14, gsA27, 0.3]
+        - [1.6, gsB27, 0.3]
+        - [2.04, gsA27, 0.3]
+        - [2.46, gsB27, 0.3]
+        - - {word: нельзя, shift: -0.21}
+          - gsA27
+          - 0.24
+        - - {word: нельзя, shift: -0.06}
+          - push
+          - 0.09
+      - id: gang_g2
+        as: g2_arms
+        noshadow: 1
+        x: 150
+        gy: 322
+        s: 0.29
+        dir: 1
+        talk: 0
+        emo: grin
+        ord: 347
+        look: ly
+        untilT: {word: нельзя, shift: 0.14}
+        pose: gbA27
+        poses:
+        - [0.22, gbA27, 0.3]
+        - [0.68, gbB27, 0.3]
+        - [1.14, gbA27, 0.3]
+        - [1.6, gbB27, 0.3]
+        - [2.04, gbA27, 0.3]
+        - [2.46, gbB27, 0.3]
+        - - {word: нельзя, shift: -0.21}
+          - gbA27
+          - 0.24
+        - - {word: нельзя, shift: -0.06}
+          - push
+          - 0.09
+      - id: liyao_vet
+        as: ly
+        x: 128
+        gy: 256
+        air: 1
+        ord: 345
+        dir: 1
+        nosword: 1
+        pose: log27
+        emo: grit
+        talk: 0
+        untilT: {word: нельзя, shift: 0.14}
+        gait: fly
+        way:
+        - [0, 122, 258]
+        - [0.22, 104, 254]
+        - [0.45, 128, 259]
+        - [0.68, 152, 253]
+        - [0.91, 128, 259]
+        - [1.14, 104, 254]
+        - [1.37, 128, 259]
+        - [1.6, 152, 253]
+        - [1.82, 128, 259]
+        - [2.04, 104, 254]
+        - [2.25, 128, 259]
+        - [2.46, 154, 252]
+        - - {word: нельзя, shift: -0.21}
+          - 94
+          - 250
+        - - {word: нельзя, shift: -0.05}
+          - 160
+          - 244
+        - - {word: нельзя, shift: 0.04}
+          - 214
+          - 230
+        - - {word: нельзя, shift: 0.14}
+          - 268
+          - 244
+        poses:
+        - [0.22, log27b, 0.3]
+        - [0.68, log27, 0.3]
+        - [1.14, log27b, 0.3]
+        - [1.6, log27, 0.3]
+        - [2.04, log27b, 0.3]
+        - [2.46, log27, 0.3]
+        - - {word: нельзя, shift: -0.05}
+          - dive27
+          - 0.14
+      - id: liyao_vet
+        as: legs
+        x: 194
+        gy: 352
+        air: 1
+        ord: 330
+        dir: 1
+        talk: 0
+        nosword: 1
+        pose: stuckA27
+        clip: [100, 0, 170, 318]
+        fromT: {word: нельзя, shift: 0.14}
+        emo: pain
+        gait: fly
+        way:
+        - - {word: нельзя, shift: 0.14}
+          - 190
+          - 306
+        - - {word: нельзя, shift: 0.2}
+          - 194
+          - 354
+        poses:
+        - - {word: нельзя, shift: 0.26}
+          - stuckB27
+          - 0.09
+        - - {word: нельзя, shift: 0.37}
+          - stuckA27
+          - 0.09
+        - - {word: нельзя, shift: 0.48}
+          - stuckB27
+          - 0.09
+        - - {word: нельзя, shift: 0.59}
+          - stuckA27
+          - 0.09
+        - - {word: нельзя, shift: 0.7}
+          - stuckB27
+          - 0.09
+        - - {word: нельзя, shift: 0.82}
+          - stuckA27
+          - 0.1
+      props:
+      - {k: mem27}
+      - k: drift27
+        x: 246
+        y: 340
+        s: 0.3
+        ord: 350
+        untilT: {word: нельзя, shift: 0.14}
+      - k: drift27
+        x: 194
+        y: 340
+        s: 0.3
+        ord: 350
+        hole: {word: нельзя, shift: 0.17}
+        fromT: {word: нельзя, shift: 0.14}
+      fx:
+      - {k: snow, wind: -30}
+      - k: snowup27
+        x: 194
+        y: 296
+        t: {word: нельзя, shift: 0.18}
+        n: 90
 - kind: screen
   place: street
   text: Завтра экзамен. И последний день из ста.
   voice_direct: Quick, the pressure rises.
   look: 'Деталь: афиша во весь кадр, «ЗАВТРА ЭКЗАМЕН». Хэлиан на ней поднял руку в белой перчатке, и сквозь перчатку прожигается «1 ДЕНЬ».'
   sfx:
-  - sound: clock ticking, tense, close
-    level: 12.0
+  - {sound: 'clock ticking, tense, close', level: 12.0}
+  - sound: heavy comic slap punch hit
+    at: {word: экзамен, shift: 0.12}
+    level: 15.0
+  - sound: coal glows and hisses, steam, comic deflating
+    at: {word: последний, shift: -0.05}
+    level: 11.0
+    dur: 1.4
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s5
+    params:
+      place: street
+      flash: 0
+      cam:
+      - - 0
+        - {x: 118, y: 214, z: 1.3}
+      - - 0.04
+        - {x: 131, y: 219, z: 1.04}
+        - 0.5
+        - o2
+      - - {word: последний, shift: -0.1}
+        - {x: 133, y: 216, z: 1.1}
+        - 0.55
+        - io
+      - - {word: день, shift: 0.1}
+        - {x: 188, y: 260, z: 2.3}
+        - 0.75
+        - io
+      cast:
+      - id: helian_glove27
+        as: pst
+        portrait: [55, 157, 118, 228]
+        px: -5
+        dir: 1
+        emo: grin
+        look: cam
+        light: face
+      props:
+      - {k: paper27, under: wall, ord: -5}
+      - k: glove27
+        rise: [0.02, 0.34]
+        tap:
+        - {word: экзамен, shift: 0.12}
+        burn: {word: последний, shift: -0.05}
+        ord: 400
 - kind: screen
   place: street
   speaker: li_yao
@@ -90,46 +723,297 @@ scenes:
   voice_level: 1.0
   look: Общий. Тот самый бродячий пёс из серии 2 счастливо вылизывает третью банку. Ли Яо оттаскивает его за хвост, меч рычит на пса.
   sfx:
-  - sound: small dog growls happily and tugs, bones rattle, comic
-    level: 11.0
+  - {sound: 'small dog growls happily and tugs, bones rattle, comic', level: 11.0}
+  - sound: heavy bag and body fall flat, apples roll, comic
+    at: {word: Фу, nth: 2, shift: 0.32}
+    level: 8.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s6
+    params:
+      place: street
+      bgzoom: 1
+      cam:
+      - - 0
+        - {x: 198, y: 240, z: 1.46}
+      - - {word: не, shift: -0.05}
+        - {x: 170, y: 266, z: 3.2}
+        - 0
+        - io
+      - - {word: Фу, nth: 2, shift: -0.12}
+        - {x: 222, y: 244, z: 1.42}
+        - 0
+        - io
+      - - {word: Фу, nth: 2, shift: 0.1}
+        - {x: 226, y: 252, z: 1.5}
+        - 0.3
+        - o2
+      cast:
+      - id: liyao_vet
+        as: ly
+        x: 264
+        gy: 294
+        s: 0.19
+        dir: -1
+        nosword: 1
+        pose: tug27
+        emo: grit
+        look: down
+        way:
+        - [0, 258, 294]
+        - [0.22, 264, 294]
+        - [0.6, 257, 294]
+        - [0.8, 265, 294]
+        - [1.2, 257, 294]
+        - - {word: Фу, nth: 2, shift: 0.05}
+          - 262
+          - 294
+        poses:
+        - [0.12, tug27+pr=-0.44+ph=292, 0.18]
+        - [0.5, tug27+pr=-0.12, 0.2]
+        - [0.74, tug27+pr=-0.46+ph=290, 0.16]
+        - [1.15, tug27, 0.2]
+        - - {word: Фу, nth: 2, shift: -0.1}
+          - tug27+pr=-0.46+ph=288
+          - 0.16
+        - - {word: Фу, nth: 2, shift: 0.1}
+          - fallback
+          - 0.14
+        - - {word: Фу, nth: 2, shift: 0.26}
+          - sitback
+          - 0.14
+        emos:
+        - - {word: Фу, nth: 2, shift: 0.05}
+          - shock
+          - 0.1
+        - - {word: Фу, nth: 2, shift: 0.5}
+          - pain
+          - 0.1
+      props:
+      - k: path27
+        ord: 270
+        skip: [0, 1]
+        n: 14
+      - {k: path27, ord: 400, n: 2}
+      - k: dog27
+        only: 1
+        x: 212
+        y: 291
+        s: 0.2
+        flip: 1
+        lick: 1
+        tail: ly.handN
+        tail2: ly.handF
+        free: {word: Фу, nth: 2, shift: 0.06}
+        ord: 280
+      - k: dog27
+        x: 212
+        y: 291
+        s: 0.2
+        flip: 1
+        lick: 1
+        tail: ly.handN
+        tail2: ly.handF
+        free: {word: Фу, nth: 2, shift: 0.06}
+        ord: 300
+      - k: sword
+        x: 146
+        y: 252
+        rot: 0.42
+        s: 0.2
+        growl: 1
+        ord: 420
+        way:
+        - [0, 140, 250, 0.4]
+        - [0.35, 150, 255, 0.46]
+        - [0.75, 141, 250, 0.4]
+        - [1.2, 151, 256, 0.46]
+        - [1.7, 142, 250, 0.4]
+        - [2.1, 151, 255, 0.46]
 - kind: screen
   place: bridge_hit
   speaker: li_yao
   text: Тут мы познакомились. Тут и вспомнит.
   voice_direct: Quiet, warm, looks at the wall, talks himself into believing it.
   voice_level: -1.0
-  look: Общий. Под мостом. Крупнее всего опора с вмятиной в форме ладони, выше человека. Ли Яо садится под ней, меч ложится рядом. Последняя банка стоит
-    у самых рельсов.
+  look: Общий. Под мостом. Крупнее всего опора с вмятиной в форме ладони, выше человека. Ли Яо садится под ней, меч ложится рядом. Последняя банка стоит у самых рельсов.
   sfx:
-  - sound: soft music box melody, old memory
-    level: 13.0
+  - {sound: 'soft music box melody, old memory', level: 13.0}
+  - sound: cold metal crystal gripped, small clink
+    at: {word: Тут, nth: 2, shift: 0.3}
+    level: 10.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s7
+    params:
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      cam:
+      - - 0
+        - {x: 194, y: 168, z: 1.62}
+      - - 0.02
+        - {x: 194, y: 170, z: 1.68}
+        - 1.0
+        - o2
+      - - {word: познакомились, shift: 0.3}
+        - {x: 166, y: 241, z: 1.3}
+        - 0.7
+        - io
+      - - {word: и, shift: 0.02}
+        - {x: 172, y: 242, z: 1.42}
+        - 1.0
+        - io
+      cast:
+      - id: liyao_vet
+        as: ly
+        x: 174
+        gy: 322
+        dir: 1
+        nosword: 1
+        pose: stand+wallN27
+        emo: hope
+        look:
+        - [0, up]
+        - - {word: Тут, nth: 2}
+          - fwd
+        poses:
+        - [0.3, stand+wallN27+hr=0.12, 0.3]
+        - - {word: познакомились, edge: end, shift: 0.0}
+          - sitback
+          - 0.3
+        - - {word: вспомнит, shift: 0.15}
+          - sitback+hr=-0.12
+          - 0.25
+        dirs:
+        - - {word: познакомились, edge: end, shift: -0.1}
+          - -1
+          - 0.25
+        way:
+        - - {word: познакомились, shift: 0.4}
+          - 174
+          - 322
+        - - {word: познакомились, edge: end, shift: 0.08}
+          - 204
+          - 322
+        emos:
+        - - {word: вспомнит, shift: -0.1}
+          - smile
+          - 0.2
+      props:
+      - k: palmglow27
+        t: 0.1
+        at: [217, 152]
+        ord: 4
+      - {k: hot27, x: 118, y: 308, s: 0.36, ord: 300}
+      - k: sword
+        x: 150
+        y: 312
+        rot: 0.1
+        s: 0.2
+        ord: 330
+        way:
+        - - {word: познакомились, edge: end, shift: 0.0}
+          - 150
+          - 240
+          - 1.2
+        - - {word: Тут, nth: 2, shift: 0.3}
+          - 150
+          - 312
+          - 0.1
+        in:
+        - {word: познакомились, edge: end, shift: -0.1}
+        - 0.15
 - kind: screen
   place: street
   speaker: master
   text: О! Тушёнка! И тут тушёнка!
   voice_direct: Muffled, from far away, mouth full, the happiest thief in the world.
   pause_after: 0.8
-  look: Общий. Дальний конец улицы. Из темноты высовывается чёрная рука, хватает банку, хлопает по ней ладонью, и по асфальту катится ровная монета. Рука
-    уже тянется к следующей банке, ближе к нам.
+  look: Общий. Дальний конец улицы. Из темноты высовывается чёрная рука, хватает банку, хлопает по ней ладонью, и по асфальту катится ровная монета. Рука уже тянется к следующей банке, ближе к нам.
   sfx:
+  - {sound: 'one can crushed flat in one blow, coin rings and rolls', at: 0.6, level: 9.0}
   - sound: one can crushed flat in one blow, coin rings and rolls
-    at: 0.6
+    at: {word: тут, edge: end, shift: 0.12}
     level: 9.0
-  - sound: two more cans crushed, each one closer
-    at:
-      word: тут
-      edge: end
-      shift: 0.3
-    level: 8.0
+  - sound: one can crushed flat in one blow, coin rings and rolls
+    at: {word: тушёнка, nth: 2, shift: 0.66}
+    level: 6.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s8
+    params:
+      coin27: 1
+      place: street
+      bgzoom: 1
+      cam:
+      - - 0
+        - {x: 133, y: 246, z: 4.6}
+      - - {word: Тушёнка, shift: 0.45}
+        - {x: 142, y: 252, z: 3.7}
+        - 0.5
+        - io
+      cast: []
+      props:
+      - k: path27
+        ord: 300
+        n: 14
+        crush:
+        - [8, 0.6]
+        - - 6
+          - {word: тут, edge: end, shift: 0.12}
+      - k: slap27
+        hits:
+        - [0.6, 8]
+        - - {word: тут, edge: end, shift: 0.12}
+          - 6
+        from: [98, 240]
+        ord: 310
+      - k: dark27
+        r: [100, 228, 32, 32]
+        a: 0.97
+        ord: 400
+      - k: roll27
+        t0: 0.62
+        way:
+        - [0.62, 138, 251, 0, 0.11]
+        - [0.9, 158, 262, 3.2, 0.19]
+        - [1.35, 240, 330, 9, 0.5]
+        fall: 9
+        ord: 500
+      fx:
+      - k: eyes27
+        x: 122
+        y: 224
+        r: 0.9
+        w: 2.6
+        hide:
+        - [0.31, 0.56]
+        untilT: {word: Тушёнка, shift: 0.5}
+      - k: eyes27
+        x: 128
+        y: 227
+        r: 0.95
+        w: 2.8
+        fromT: {word: Тушёнка, shift: 0.62}
+        blink:
+        - {word: тут, shift: -0.15}
+        hide:
+        - - {word: тут, edge: end, shift: -0.22}
+          - {word: тут, edge: end, shift: 0.09}
+      then:
+      - at: {word: тушёнка, nth: 2, shift: 0.34}
+        place: street
+        blur: 1
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        coin27: 1
+        props:
+        - k: crush
+          t: {word: тушёнка, nth: 2, shift: 0.66}
+          who: helian_silk
+          dead: [1, 1, 1, 1, 1, 1]
+          hold: 0.2
 - kind: screen
   place: bridge_hit
   speaker: li_yao
@@ -138,11 +1022,78 @@ scenes:
   voice_level: -2.0
   look: Крупно. Глаза Ли Яо закрываются. Голова падает на грудь.
   sfx:
+  - {sound: heavy comic slap punch hit, at: 0.02, level: 11.0}
+  - {sound: heavy comic slap punch hit, at: 0.4, level: 11.0}
   - sound: soft snoring, comic
-    level: 13.0
+    at: {word: не, nth: 2, shift: 0.1}
+    level: 12.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s9
+    params:
+      coin27: 1
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {k: 0.9, dx: 8, dy: 10}
+      - - {word: Только, nth: 2, shift: -0.1}
+        - close:ly
+        - 0.8
+        - io
+        - {k: 1.0, dx: 12, dy: 6}
+      cast:
+      - id: liyao_vet
+        as: ly
+        x: 206
+        gy: 322
+        dir: -1
+        pose: sitback+cheekN+cheekF
+        emo: shock
+        look:
+        - [0, cam]
+        - [0.7, fwd]
+        - - {word: не, nth: 2}
+          - down
+        poses:
+        - [0.24, sitback, 0.1]
+        - [0.36, sitback+cheekN+cheekF, 0.08]
+        - - {word: не, shift: -0.1}
+          - sitback
+          - 0.22
+        - - {word: спать, shift: 0.05}
+          - sitback+hr=0.18
+          - 0.35
+        - - {word: Только, nth: 2, shift: -0.05}
+          - sitback+hr=-0.14
+          - 0.12
+        - - {word: не, nth: 2, shift: -0.08}
+          - sitback+hr=0.55
+          - 0.4
+        emos:
+        - [0.5, focus, 0.15]
+        - - {word: спать, shift: 0.0}
+          - sleep
+          - 0.35
+        - - {word: Только, nth: 2, shift: -0.06}
+          - shock
+          - 0.08
+        - - {word: Только, nth: 2, shift: 0.16}
+          - tired
+          - 0.12
+        - - {word: не, nth: 2, shift: 0.0}
+          - sleep
+          - 0.25
+      fx:
+      - k: zz27
+        at: ly.crown
+        dx: 19
+        dy: 12
+        t: {word: не, nth: 2, shift: 0.12}
 - kind: screen
   place: bridge_hit
   speaker: li_yao
@@ -152,12 +1103,45 @@ scenes:
   pause_after: 0.4
   look: Крупно. Совсем рядом звякает монета. Ли Яо открыл один глаз.
   sfx:
-  - sound: a flattened can rings very close, then silence
-    at: 0.05
-    level: 9.0
+  - {sound: 'a flattened can rings very close, then silence', at: 0.05, level: 9.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s10
+    params:
+      coin27: 1
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      one27: {who: ly, t: 0.36}
+      cam:
+      - - 0
+        - {x: 156, y: 292, z: 2.9}
+      - - 0.22
+        - face:ly
+        - 0.16
+        - o2
+        - {k: 0.78, dx: 10}
+      cast:
+      - id: liyao_vet
+        as: ly
+        x: 206
+        gy: 322
+        dir: -1
+        pose: sitback+hr=0.4
+        emo: sleep
+        look: side
+        emos:
+        - [0.36, suspect, 0.08]
+        poses:
+        - [0.46, sitback+hr=0.06, 0.2]
+      props:
+      - k: roll27
+        t0: 0
+        way:
+        - [0, 122, 307, 0, 0.3]
+        - [0.2, 156, 312, 6, 0.3]
+        fall: 0.05
+        ord: 500
 - kind: screen
   place: bridge_hit
   speaker: li_yao
@@ -167,33 +1151,143 @@ scenes:
   look: Общий. Белая фигура в шёлковой пижаме проходит мимо последней банки, босиком, как во сне. Рельсы у неё под ногами начинают дрожать.
   sfx:
   - sound: rails hum softly, a train is far away
-    at:
-      word: куда
+    at: {word: Ты}
     level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s11
+    params:
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      cam:
+      - - 0
+        - face:hel
+        - 0
+        - io
+        - {k: 0.74, dx: -10, dy: -5}
+      - - 0.36
+        - {x: 140, y: 233, z: 1.3}
+        - 0
+        - io
+      - - {word: Ты, shift: -0.15}
+        - {x: 139, y: 230, z: 1.38}
+        - 0.5
+        - io
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: all
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 0
+        x: 156
+        gy: 298
+        s: 0.245
+        dir: -1
+        under: mid
+        emo: awe
+        look: fwd
+        pose: dream27
+        way:
+        - [0, 172, 298]
+        - [2.2, 124, 298]
+        gait: walk
+      - id: liyao_vet
+        as: ly
+        talk: 1
+        x: 208
+        gy: 322
+        dir: -1
+        pose: sitback
+        emo: shock
+        look: hel
+        poses:
+        - [0.14, sitback+pointN, 0.16]
+        - - {word: банка, shift: 0.12}
+          - sitback+pointN+hr=0.14
+          - 0.12
+        - - {word: Ты, shift: -0.2}
+          - kneel1+pointN
+          - 0.25
+        - - {word: куда, shift: -0.05}
+          - stand+askN
+          - 0.25
+        emos:
+        - [0.3, hope, 0.15]
+        - - {word: Ты, shift: -0.1}
+          - worry
+          - 0.2
+      props:
+      - {k: hot27, x: 118, y: 308, s: 0.36, ord: 300}
+      - k: hum27
+        t: {word: Ты}
+        a: 1
 - kind: screen
   place: rails
   speaker: master
   text: Какой красивый дракон…
   voice_direct: 'Exactly as in the first episode: hushed, enchanted, a childlike delight, the last word trails off dreamily.'
   pause_after: 0.4
-  look: 'Общий, кадр в кадр первая сцена сериала: ночь, рельсы, далёкие фары. Слева на путях стоит Хэлиан в белой пижаме, говорит голосом деда. На слове
-    «красивый» он раскидывает руки.'
+  look: 'Общий, кадр в кадр первая сцена сериала: ночь, рельсы, далёкие фары. Слева на путях стоит Хэлиан в белой пижаме, говорит голосом деда. На слове «красивый» он раскидывает руки.'
   sfx:
-  - sound: dragon train rushes closer, rails hum, the roar grows
-    level: 14.0
+  - {sound: 'dragon train rushes closer, rails hum, the roar grows', level: 14.0}
   - sound: train horn blast close, a dragon roar
-    at:
-      word: дракон
-      edge: end
-      shift: 0.02
+    at: {word: дракон, edge: end, shift: 0.02}
     level: 9.0
   visual:
-    template: kino
-    shot: rail
-    params: {}
+    template: stage2
+    shot: s12
+    params:
+      gusts:
+      - - {word: дракон, edge: end, shift: -0.1}
+        - 1.8
+        - 0.4
+      place: rails27
+      need:
+      - {place: rails}
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1}
+      - - {word: дракон, shift: -0.1}
+        - {x: 139, y: 212, z: 1.14}
+        - 0.9
+        - io
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: all
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 1
+        x: 86
+        gy: 322
+        dir: 1
+        pose: stand
+        emo: awe
+        look: up
+        poses:
+        - - {word: красивый, shift: -0.14}
+          - spread
+          - 0.3
+        - - {word: дракон, shift: 0.25}
+          - spread+cr=-0.16
+          - 0.5
+        emos:
+        - - {word: красивый, shift: -0.05}
+          - delight
+          - 0.3
+      props:
+      - k: train27
+        v:
+        - [0, 0.06]
+        - - {word: дракон, shift: 0.0}
+          - 0.36
+        - - {word: дракон, edge: end, shift: 0.45}
+          - 0.54
+        ord: 0
 - kind: screen
   place: rails
   speaker: li_yao
@@ -202,28 +1296,218 @@ scenes:
   voice_level: -1.0
   look: Крупно. Глаза Ли Яо, в них растут две фары.
   sfx:
-  - sound: heartbeat, twice, very close
-    level: 9.0
+  - {sound: 'heartbeat, twice, very close', level: 9.0}
+  - sound: quick turn on wet ground, three steps
+    at: {word: Нет-нет-нет, edge: end, shift: -0.35}
+    level: 11.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s13
+    params:
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      - {place: rails}
+      k27:
+      - [0, 0.1]
+      - [0.8, 0.3]
+      cam:
+      - - 0
+        - face:ly
+        - 0
+        - io
+        - {k: 0.86, dx: 10}
+      cast:
+      - id: liyao_vet
+        as: ly
+        talk: 1
+        x: 150
+        gy: 322
+        dir: -1
+        light: train27
+        pose: stand
+        emo: shock
+        look: fwd
+        poses:
+        - - {word: Нет, nth: 1, shift: 0.0}
+          - stand+hr=-0.10
+          - 0.14
+      fx:
+      - k: lamps27
+        who: ly
+        v:
+        - [0, 0.0]
+        - [0.8, 0.18]
+      then:
+      - at: {word: Нет, nth: 1, edge: end, shift: 0.02}
+        place: rails27
+        need:
+        - {place: rails}
+        cam:
+        - - 0
+          - {x: 142, y: 164, z: 1.7}
+        - - 0.02
+          - {x: 142, y: 162, z: 1.95}
+          - 0.4
+          - io
+        cast:
+        - id: helian_silk
+          as: hel
+          lead: all
+          dead:
+            v: [1, 1, 1, 1, 1, 1]
+            k: black
+          talk: 0
+          x: 86
+          gy: 322
+          dir: away
+          pose: stand+wideA27+wideA27F
+          emo: delight
+          look: fwd
+        props:
+        - k: train27
+          v:
+          - [0, 0.24]
+          - [0.35, 0.32]
+          ord: 0
+      - at: {word: Нет-нет-нет, shift: 0.0}
+        place: bridge27
+        need:
+        - {place: bridge_hit}
+        k27:
+        - [0, 0.4]
+        - - {word: Нет-нет-нет, edge: end}
+          - 0.8
+        cam:
+        - - 0
+          - face:ly
+          - 0
+          - io
+          - {k: 1.1, dx: 10}
+        - - {word: Нет-нет-нет, shift: 0.5}
+          - face:ly
+          - 0
+          - io
+          - {k: 1.95, dx: 22, dy: 10}
+        - - {word: Нет-нет-нет, edge: end, shift: -0.42}
+          - {x: 118, y: 190, z: 1.3}
+          - 0
+          - io
+        cast:
+        - id: liyao_vet
+          as: ly
+          talk: 1
+          x: 150
+          gy: 322
+          dir: -1
+          light: train27
+          pose: stand+hr=-0.12
+          emo: fear
+          look: fwd
+          poses:
+          - - {word: Нет-нет-нет, shift: 0.34}
+            - stand+hr=0.12
+            - 0.12
+          emos:
+          - - {word: Нет-нет-нет, edge: end, shift: -0.45}
+            - shout
+            - 0.1
+          way:
+          - - {word: Нет-нет-нет, edge: end, shift: -0.38}
+            - 150
+            - 322
+          - - {word: Нет-нет-нет, edge: end, shift: 0.24}
+            - 20
+            - 322
+        fx:
+        - k: lamps27
+          who: ly
+          v:
+          - [0, 0.28]
+          - - {word: Нет-нет-нет, shift: 1.0}
+            - 0.9
+          untilT: {word: Нет-нет-нет, edge: end, shift: -0.42}
 - kind: screen
   place: rails
   speaker: li_yao
   text: Дед, это поезд!!
   voice_direct: Screams with his whole life, much stronger than the first time, voice breaks.
   voice_level: 3.0
-  look: 'Общий, кадр в кадр первая серия: Ли Яо бежит справа, машет обеими руками. На слове «это» фигура в пижаме спокойно оборачивается. Фары заливают
-    кадр.'
+  look: 'Общий, кадр в кадр первая серия: Ли Яо бежит справа, машет обеими руками. На слове «это» фигура в пижаме спокойно оборачивается. Фары заливают кадр.'
   sfx:
+  - {sound: 'shoes drag over wet stones, faster and faster', level: 12.0, dur: 1.6}
   - sound: train horn blast close, a dragon roar
-    at:
-      word: поезд
-    level: 7.0
+    at: {word: поезд}
+    level: 8.0
   visual:
-    template: kino
-    shot: rail
-    params: {}
+    template: stage2
+    shot: s14
+    params:
+      place: rails27
+      need:
+      - {place: rails}
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1}
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: all
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 0
+        x: 86
+        gy: 322
+        dir: away
+        pose: stand+wideA27+wideA27F
+        emo: delight
+        look:
+        - [0, fwd]
+        - - {word: это, shift: -0.05}
+          - ly
+        dirs:
+        - - {word: это, shift: -0.05}
+          - 1
+        poses:
+        - [0.3, stand+wideB27+wideB27F, 0.2]
+        - [0.62, stand+wideA27+wideA27F, 0.2]
+        - - {word: это, shift: -0.05}
+          - stand
+          - 0.22
+        emos:
+        - - {word: это, shift: -0.05}
+          - calm
+          - 0.01
+      - id: liyao_vet
+        as: ly
+        talk: 1
+        x: 262
+        gy: 318
+        dir: -1
+        pose: hi27
+        emo: shout
+        look: hel
+        way:
+        - [0, 262, 318]
+        - - {word: поезд, shift: 0.35}
+          - 198
+          - 319
+      props:
+      - k: train27
+        v:
+        - [0, 0.58]
+        - - {word: поезд, edge: end}
+          - 0.9
+        - - {word: поезд, edge: end, shift: 0.25}
+          - 0.95
+        ord: 0
+      - k: white27
+        v:
+        - - {word: поезд, edge: end, shift: -0.08}
+          - 0
+        - - {word: поезд, edge: end, shift: 0.2}
+          - 0.96
 - kind: screen
   place: rails
   text: В прошлый раз он не успел.
@@ -232,12 +1516,66 @@ scenes:
   pause_after: 0.5
   look: Общий. Всё замерло. Между двумя огромными фарами в воздухе висит Ли Яо в прыжке, рука вытянута к белой пижаме. Летят капли.
   sfx:
-  - sound: deep calm low swell, held breath
-    level: 10.0
+  - {sound: 'deep calm low swell, held breath', level: 10.0}
   visual:
-    template: kino
-    shot: rail
-    params: {}
+    template: stage2
+    shot: s15
+    params:
+      place: rails27
+      need:
+      - {place: rails}
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1.0}
+      - - 0.05
+        - {x: 135, y: 220, z: 1.06}
+        - 1.0
+        - l
+      - - {word: он, shift: -0.04}
+        - {x: 126, y: 186, z: 2.5}
+        - 0
+        - io
+      - - {word: он, shift: 0.0}
+        - {x: 124, y: 186, z: 2.85}
+        - 1.4
+        - io
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: all
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 0
+        x: 68
+        gy: 322
+        dir: 1
+        pose: stand
+        emo: calm
+        look: ly
+      - id: liyao_vet
+        as: ly
+        x: 206
+        gy: 290
+        dir: -1
+        air: 1
+        ord: 330
+        pose: leap27
+        emo: shout
+        look: hel
+        talk: 0
+        way:
+        - [0, 206, 290]
+        - [2.8, 200, 290]
+        gait: fly
+      props:
+      - {k: train27, v: 0.95, ord: 0}
+      - k: white27
+        v:
+        - [0, 0.9]
+        - [0.2, 0]
+      fx:
+      - {k: drops27}
 - kind: screen
   place: rails
   text: Теперь успел.
@@ -247,21 +1585,148 @@ scenes:
   cuts: 1
   look: 'Белая вспышка. Второй кадр: поезд гремит мимо, на путях пусто.'
   sfx:
+  - sound: sword hilt caught in a hand, quick whoosh rising
+    at: {word: успел, shift: 0.02}
+    level: 10.0
   - sound: single deep dramatic hit, low boom
-    at:
-      word: успел
-      edge: end
-      shift: 0.05
+    at: {word: успел, shift: 0.62}
     level: 7.0
   - sound: train thunders past very close, wheels and wind
-    at:
-      word: успел
-      edge: end
-      shift: 0.2
+    at: {word: успел, shift: 0.68}
     level: 8.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s16
+    params:
+      place: rails27
+      need:
+      - {place: rails}
+      eyes27: 0.5
+      cam:
+      - - 0
+        - {x: 146, y: 166, z: 3.2}
+      - - 0.02
+        - {x: 143, y: 166, z: 3.5}
+        - 0.5
+        - l
+      - - {word: успел, shift: -0.14}
+        - {x: 86, y: 166, z: 1.9}
+        - 0
+        - io
+      - - {word: успел, shift: -0.12}
+        - {x: 70, y: 166, z: 2.2}
+        - 0.6
+        - o2
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: all
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 0
+        x: 68
+        gy: 322
+        dir: 1
+        air: 1
+        gait: fly
+        pose: stand
+        emo: calm
+        look: ly
+        way:
+        - [0, 68, 322]
+        - - {word: успел, shift: 0.05}
+          - 68
+          - 322
+        - - {word: успел, shift: 0.46}
+          - 63
+          - 322
+        - - {word: успел, shift: 0.66}
+          - -100
+          - 300
+        poses:
+        - - {word: успел, shift: 0.03}
+          - swept27
+          - 0.34
+        - - {word: успел, shift: 0.44}
+          - flung27
+          - 0.16
+        emos:
+        - - {word: успел, shift: 0.05}
+          - awe
+          - 0.1
+      - id: liyao_vet
+        as: ly
+        x: 200
+        gy: 290
+        dir: -1
+        air: 1
+        ord: 330
+        nosword: 1
+        pose: leap27
+        emo: shout
+        look: hel
+        talk: 0
+        way:
+        - [0, 200, 290]
+        - - {word: успел, shift: -0.145}
+          - 198
+          - 290
+        - - {word: успел, shift: -0.14}
+          - 184
+          - 292
+        - - {word: успел, shift: 0.02}
+          - 164
+          - 294
+        - - {word: успел, shift: 0.46}
+          - 159
+          - 294
+        - - {word: успел, shift: 0.66}
+          - -4
+          - 272
+        gait: fly
+        poses:
+        - - {word: успел, shift: -0.142}
+          - leap27c
+          - 0.001
+        - - {word: успел, shift: 0.0}
+          - leap27d
+          - 0.08
+        - - {word: успел, shift: 0.12}
+          - leap27e
+          - 0.3
+        emos:
+        - [0.1, grit, 0.15]
+      props:
+      - {k: train27, v: 0.96, ord: 0}
+      - k: tent27
+        t: {word: успел, shift: 0.04}
+        ord: 326
+      - k: white27
+        v:
+        - - {word: успел, shift: 0.52}
+          - 0
+        - - {word: успел, shift: 0.66}
+          - 1
+      fx:
+      - k: drops27
+        rush: {word: успел, shift: 0.42}
+      then:
+      - at: {word: успел, shift: 0.68}
+        place: rails27
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - k: under27
+          t: {word: успел, shift: 0.66}
+          last: 0.42
+          ord: 1
+        - k: white27
+          v:
+          - - {word: успел, shift: 0.68}
+            - 1
+          - - {word: успел, shift: 0.84}
+            - 0
 - kind: screen
   place: bridge_hit
   speaker: li_yao
@@ -271,8 +1736,118 @@ scenes:
   pause_after: 0.5
   look: Общий. Двое лежат в пыли под мостом. Слева Ли Яо держит за воротник фигуру в пижаме и трясёт. За ними мелькают вагоны.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s17
+    params:
+      place: bridge27
+      pull27:
+        who: hel
+        t: 0.5
+        at:
+        - [n, 1.35]
+        - [f, 1.75]
+      need:
+      - {place: bridge_hit}
+      cam:
+      - - 0
+        - {x: 138, y: 248, z: 1.4}
+      - - {word: Цел, shift: -0.12}
+        - {x: 141, y: 237, z: 2.1}
+        - 0.2
+        - o2
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: all
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 0
+        x: 165
+        gy: 322
+        dir: -1
+        pose: held27+pr=-1.1+cr=-1.1+hr=-0.9+ph=24
+        emo: calm
+        look: ly
+        poses:
+        - [0.34, held27, 0.24]
+        - - {word: Дед, shift: 0.0}
+          - held27b
+          - 0.09
+        - - {word: Дед, shift: 0.12}
+          - held27
+          - 0.09
+        - - {word: Дед, shift: 0.24}
+          - held27b
+          - 0.09
+        - - {word: Дед, shift: 0.36}
+          - held27
+          - 0.09
+        - - {word: Цел, shift: 0.0}
+          - held27b
+          - 0.09
+        - - {word: Цел, shift: 0.12}
+          - held27
+          - 0.09
+        - - {word: Цел, shift: 0.24}
+          - held27b
+          - 0.09
+        - - {word: Цел, shift: 0.36}
+          - held27
+          - 0.12
+        emos:
+        - - {word: Цел, edge: end}
+          - pout27
+          - 0.2
+      - id: liyao_vet
+        as: ly
+        talk: 1
+        x: 130
+        gy: 322
+        dir: 1
+        ord: 330
+        gait: fly
+        way:
+        - [0, 134, 322]
+        - [0.32, 134, 322]
+        - [0.58, 118, 322]
+        pose: col27+cr=0.62
+        emo: fear
+        look: hel
+        tears: 1
+        poses:
+        - [0.34, col27, 0.24]
+        - - {word: Дед, shift: 0.0}
+          - col27+cr=0.46+px=34
+          - 0.09
+        - - {word: Дед, shift: 0.12}
+          - col27
+          - 0.09
+        - - {word: Дед, shift: 0.24}
+          - col27+cr=0.46+px=34
+          - 0.09
+        - - {word: Дед, shift: 0.36}
+          - col27
+          - 0.09
+        - - {word: Цел, shift: 0.0}
+          - col27+cr=0.46+px=34
+          - 0.09
+        - - {word: Цел, shift: 0.12}
+          - col27
+          - 0.09
+        - - {word: Цел, shift: 0.24}
+          - col27+cr=0.46+px=34
+          - 0.09
+        - - {word: Цел, shift: 0.36}
+          - col27
+          - 0.12
+      props:
+      - {k: wagons27, under: mid}
+      fx:
+      - {k: dust, x: 135, y: 318, w: 170, t: 0}
+  sfx:
+  - {sound: 'train thunders past very close, wheels and wind', at: 0.0, level: 13.0}
+  - {sound: 'heavy bag and body fall flat, apples roll, comic', at: 0.0, level: 8.0}
 - kind: screen
   place: bridge_hit
   speaker: master
@@ -280,13 +1855,112 @@ scenes:
   voice_direct: Grumpy, sincerely upset, dusts off his pyjamas.
   look: Крупно. Лицо Хэлиана с надутыми губами старика, волосы в пыли.
   sfx:
-  - sound: wooden stool bonk, comic
-    at:
-      word: спугнул
-    level: 13.0
+  - sound: heavy comic slap punch hit
+    at: {word: спугнул, shift: -0.08}
+    level: 12.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s18
+    params:
+      place: bridge27
+      pull27:
+        who: hel
+        until: {word: спугнул, shift: -0.12}
+        at:
+        - [n, 1.35]
+        - [f, 1.75]
+      need:
+      - {place: bridge_hit}
+      eyes27: 0.3
+      cam:
+      - - 0
+        - close:hel
+        - 0
+        - io
+        - {k: 0.86, dy: 6, dx: -4}
+      - - {word: спугнул, shift: -0.2}
+        - close:hel
+        - 0.22
+        - o2
+        - {k: 0.76, dy: 10, dx: -4}
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: eyes
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 1
+        x: 165
+        gy: 322
+        dir: -1
+        pose: held27
+        emo: pout27
+        look:
+        - [0, ly]
+        - - {word: спугнул, shift: 0.12}
+          - down
+        - - {word: спугнул, shift: 0.6}
+          - ly
+        poses:
+        - - {word: мне, shift: -0.1}
+          - held27+hr=-0.10
+          - 0.2
+        - - {word: дракона, shift: -0.05}
+          - held27+hr=0.12
+          - 0.25
+        - - {word: спугнул, shift: -0.3}
+          - held27+liftN27+hr=-0.06
+          - 0.14
+        - - {word: спугнул, shift: -0.14}
+          - held27+knockN27+hr=0.10
+          - 0.09
+        - - {word: спугнул, shift: 0.1}
+          - held27+brA27+hr=0.06
+          - 0.2
+        - - {word: спугнул, shift: 0.32}
+          - held27+brB27+hr=0.10
+          - 0.11
+        - - {word: спугнул, shift: 0.46}
+          - held27+brA27+hr=0.06
+          - 0.13
+        - - {word: спугнул, shift: 0.62}
+          - held27+brB27+hr=0.12
+          - 0.11
+        emos:
+        - - {word: дракона, shift: -0.1}
+          - sad
+          - 0.2
+        - - {word: спугнул, shift: -0.2}
+          - pout27
+          - 0.12
+      - id: liyao_vet
+        as: ly
+        x: 118
+        gy: 322
+        dir: 1
+        ord: 330
+        talk: 0
+        pose: col27
+        emo: fear
+        look: hel
+        poses:
+        - - {word: спугнул, shift: -0.08}
+          - kneeb27+cr=0.16
+          - 0.12
+      props:
+      - {k: wagons27, under: mid}
+      fx:
+      - k: brush27
+        at: hel.handN
+        ts:
+        - {word: спугнул, shift: 0.34}
+        - {word: спугнул, shift: 0.64}
+      - k: dusthair27
+        who: hel
+        fall:
+        - 0.05
+        - {word: спугнул, shift: -0.08}
 - kind: screen
   place: bridge_hit
   speaker: li_yao
@@ -295,11 +1969,69 @@ scenes:
   voice_level: 1.0
   look: Двое. Ли Яо сгребает его в охапку. Старик застывает, руки торчат в стороны, он не знает, куда их деть.
   sfx:
-  - sound: bright hopeful chord swell
-    level: 11.0
+  - {sound: bright hopeful chord swell, at: 0.25, level: 11.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s19
+    params:
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      cam:
+      - - 0
+        - {x: 134, y: 236, z: 1.4}
+      - - {word: Дед, shift: -0.05}
+        - two:ly,hel
+        - 0.3
+        - o2
+        - {dx: -3, dy: 16}
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: all
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 0
+        x: 152
+        gy: 322
+        dir: -1
+        pose: kneeb27
+        emo: pout27
+        look: ly
+        poses:
+        - [0.3, stiff27, 0.12]
+        - - {word: Дед, shift: 0.1}
+          - stiff27+hr=-0.12
+          - 0.15
+        emos:
+        - [0.28, suspect, 0.08]
+      - id: liyao_vet
+        as: ly
+        talk: 1
+        x: 96
+        gy: 322
+        dir: 1
+        ord: 330
+        pose: kneeb27
+        emo: hope
+        look: hel
+        way:
+        - [0, 96, 322]
+        - [0.16, 96, 322]
+        - [0.36, 112, 322]
+        poses:
+        - [0.12, hug27, 0.2]
+        - - {word: Дед, shift: 0.0}
+          - hug27+cr=0.30
+          - 0.2
+        emos:
+        - [0.3, grin, 0.12]
+        gait: fly
+      props:
+      - {k: wagons27, under: mid}
+      fx:
+      - {k: dust, x: 135, y: 318, w: 110, t: 0.32}
 - kind: screen
   place: bridge_hit
   speaker: master
@@ -307,8 +2039,95 @@ scenes:
   voice_direct: Grumbles, does not know how to be hugged.
   look: Крупно. Голова Ли Яо у него на плече, он смотрит на неё скошенными глазами.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s20
+    params:
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      eyes27: 0.3
+      cam:
+      - - 0
+        - {x: 136, y: 198, z: 2.6}
+      - - 0.02
+        - {x: 136, y: 198, z: 2.85}
+        - 0.8
+        - o2
+      - - {word: помнёшь, shift: 0.03}
+        - {x: 137, y: 194, z: 3.15}
+        - 0
+        - io
+      - - {word: помнёшь, shift: 0.06}
+        - {x: 138, y: 192, z: 3.35}
+        - 0.8
+        - o2
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: eyes
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 1
+        x: 152
+        gy: 322
+        dir: -1
+        pose: stiff27
+        emo: suspect
+        look:
+        - [0, ly]
+        - - {word: Пижаму, shift: 0.0}
+          - down
+        poses:
+        - - {word: Пусти, shift: 0.1}
+          - stiff27+hr=-0.08
+          - 0.16
+        - - {word: Пусти, edge: end}
+          - stiff27+hr=0.06
+          - 0.2
+        - - {word: помнёшь, shift: 0.05}
+          - stiff27+hr=-0.10+cr=-0.10
+          - 0.25
+        - - {word: помнёшь, edge: end, shift: -0.1}
+          - stiff27+hr=-0.02+cr=-0.10
+          - 0.25
+        emos:
+        - - {word: Пижаму, shift: 0.1}
+          - pout27
+          - 0.1
+      - id: liyao_vet
+        as: ly
+        x: 112
+        gy: 322
+        dir: 1
+        ord: 330
+        talk: 0
+        pose: hug27
+        emo: happy
+        look: down
+        tears: 1
+        poses:
+        - - {word: Пусти, shift: 0.2}
+          - hug27+cr=0.28
+          - 0.2
+        - - {word: Пижаму, shift: 0.0}
+          - hug27+hr=0.18+cr=0.28
+          - 0.2
+        - - {word: помнёшь, shift: 0.1}
+          - hug27+hr=0.24+cr=0.26
+          - 0.35
+      props:
+      - {k: wagons27, under: mid}
+      - k: silk27
+        ord: 950
+        t: {word: Пижаму, shift: 0.03}
+        a: {word: Пижаму, shift: -0.1}
+        b: {word: помнёшь, shift: 0.04}
+  sfx:
+  - {sound: 'train thunders past very close, wheels and wind', at: 0.0, level: 16.0}
+  - sound: sword hilt caught in a hand, quick whoosh rising
+    at: {word: Пижаму, shift: 0.06}
+    level: 12.0
 - kind: screen
   place: bridge_hit
   speaker: li_yao
@@ -318,11 +2137,68 @@ scenes:
   pause_after: 0.9
   look: Крупно. Лицо Ли Яо на чужом шёлковом плече, глаза закрыты. На спину ему медленно, неуверенно опускается чёрная ладонь.
   sfx:
-  - sound: soft music box melody, old memory
-    level: 13.0
+  - {sound: 'soft music box melody, old memory', level: 13.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s21
+    params:
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      cam:
+      - - 0
+        - {x: 134, y: 196, z: 2.5}
+      - - 0.1
+        - {x: 129, y: 197, z: 3.1}
+        - 2.2
+        - io
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: all
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 0
+        x: 104
+        gy: 322
+        dir: away
+        ord: 340
+        pose: stiff27
+        emo: sad
+        poses:
+        - [0.12, stiff27+palmUp27, 0.45]
+        - - {word: ночь, shift: -0.1}
+          - stiff27+palmNear27
+          - 0.3
+        - - {word: банку, shift: 0.1}
+          - stiff27+palmUp27
+          - 0.25
+        - - {word: ставил, shift: 0.12}
+          - stiff27+palmOn27
+          - 0.6
+      - id: liyao_vet
+        as: ly
+        talk: 1
+        x: 152
+        gy: 322
+        dir: -1
+        ord: 330
+        pose: emb27
+        emo: weep27
+        tears: 1
+        poses:
+        - - {word: ночь, shift: 0.0}
+          - emb27+cr=0.27
+          - 0.4
+        - - {word: ставил, shift: 0.0}
+          - emb27
+          - 0.3
+        - - {word: ставил, edge: end, shift: 0.1}
+          - emb27+cr=0.30
+          - 0.4
+      props:
+      - {k: wagons27, under: mid}
 - kind: screen
   place: bridge_hit
   speaker: master
@@ -332,24 +2208,200 @@ scenes:
   look: Крупно. Он отодвигает Ли Яо от себя и разглядывает, как прохожего. Глаза голубые, чужие. Звук обрывается.
   sfx:
   - sound: single deep dramatic hit, low boom
-    at:
-      word: знакомы
+    at: {word: знакомы}
     level: 8.0
     music_stop: true
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s22
+    params:
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      eyes27: 0.32
+      open27:
+        who: hel
+        t0: {word: Мы, shift: -0.1}
+        t1: {word: знакомы, edge: end, shift: 0.2}
+      cam:
+      - - 0
+        - {x: 136, y: 220, z: 1.8}
+      - - 0.02
+        - {x: 134, y: 218, z: 2.05}
+        - 1.5
+        - o2
+      - - {word: Мы, shift: -0.1}
+        - close:hel
+        - 0
+        - io
+        - {k: 0.95}
+      - - {word: Мы, shift: 0.0}
+        - face:hel
+        - 0.8
+        - io
+        - {k: 0.9}
+      - - {word: знакомы, edge: end, shift: 0.03}
+        - close:ly
+        - 0
+        - io
+        - {k: 1.0, dx: 6}
+      - - {word: знакомы, edge: end, shift: 0.05}
+        - close:ly
+        - 0.5
+        - io
+        - {k: 1.12, dx: 6}
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: eyes
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 1
+        x: 164
+        gy: 322
+        dir: -1
+        ord: 335
+        pose: off27b+cr=0.14
+        emo: calm
+        look: ly
+        poses:
+        - [0.1, off27b, 0.28]
+        - - {word: Мальчик, shift: 0.1}
+          - off27b+hr=-0.12
+          - 0.3
+        - - {word: Мы, shift: 0.0}
+          - off27b+hr=0.12
+          - 0.4
+        emos:
+        - - {word: знакомы, shift: -0.05}
+          - cold
+          - 0.3
+      - id: liyao_vet
+        as: ly
+        x: 104
+        gy: 322
+        dir: 1
+        ord: 325
+        talk: 0
+        pose: kneeb27+cr=0.22
+        emo: happy
+        look: hel
+        tears: 1
+        poses:
+        - [0.08, kneeb27+cr=-0.06, 0.26]
+        - [0.4, kneeb27+hr=0.0, 0.3]
+        - - {word: знакомы, edge: end, shift: 0.16}
+          - kneeb27+hr=0.26
+          - 0.4
+        emos:
+        - [0.12, brave27, 0.2]
+        - - {word: знакомы, edge: end, shift: 0.12}
+          - sad
+          - 0.26
+        way:
+        - [0, 124, 322]
+        - [0.12, 124, 322]
+        - [0.36, 104, 322]
+        gait: fly
+      props:
+      - {k: wagons27, under: mid}
 - kind: screen
   place: bridge_hit
   text: Продолжение следует.
   voice_direct: Almost a whisper, warm and sad, no joke at all.
   voice_level: -2.0
   pause_after: 0.8
-  look: 'Общий. Двое в пыли под огромной вмятиной в форме ладони. Ли Яо глотает слёзы и молча протягивает ему правую руку: знакомиться. Последний вагон
-    уходит, становится темно. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  look: 'Общий. Двое в пыли под огромной вмятиной в форме ладони. Ли Яо глотает слёзы и молча протягивает ему правую руку: знакомиться. Последний вагон уходит, становится темно. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
   sfx:
-  - sound: soft music box melody, old memory
-    level: 12.0
+  - {sound: 'soft music box melody, old memory', at: 0.6, level: 12.0}
+  - {sound: 'glowing hands magic shimmer, rising sparkles', at: 3.05, level: 12.0, dur: 0.75}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s23
+    params:
+      place: bridge27
+      need:
+      - {place: bridge_hit}
+      eyes27: 0.3
+      cam:
+      - - 0
+        - {x: 156, y: 220, z: 1.4}
+      - - 0.1
+        - {x: 159, y: 215, z: 1.64}
+        - 3.3
+        - io
+      cast:
+      - id: helian_silk
+        as: hel
+        lead: eyes
+        dead:
+          v: [1, 1, 1, 1, 1, 1]
+          k: black
+        talk: 0
+        x: 214
+        gy: 322
+        dir: -1
+        ord: 335
+        pose: kneeb27
+        emo: calm
+        look:
+        - [0, ly]
+        - - {word: следует, shift: 0.45}
+          - ly.handN
+        - [3.3, ly]
+        poses:
+        - - {word: следует, shift: 0.5}
+          - kneeb27+hr=0.24
+          - 0.3
+        - [2.1, kneeb27+hr=0.22+cr=0.10+dkA27F, 0.6]
+        - [2.86, kneeb27+hr=0.18+cr=0.15+dkT27F, 0.3]
+        - [3.3, kneeb27+hr=0.04+cr=0.15+dkT27F, 0.3]
+        emos:
+        - - {word: следует, shift: 0.6}
+          - wonder27
+          - 0.3
+      - id: liyao_vet
+        as: ly
+        x: 104
+        gy: 322
+        dir: 1
+        ord: 330
+        talk: 0
+        pose: kneeb27+hr=0.26
+        emo: sad
+        look:
+        - [0, down]
+        - - {word: следует, shift: 0.0}
+          - hel
+        tears: 1
+        poses:
+        - [0.04, kneeb27+wpA27F+hr=0.36+cr=0.20, 0.26]
+        - [0.36, kneeb27+wpB27F+hr=0.38+cr=0.20, 0.18]
+        - [0.58, kneeb27+wpA27F+hr=0.36+cr=0.20, 0.16]
+        - [0.78, kneeb27+wpB27F+hr=0.38+cr=0.21, 0.16]
+        - [1.0, kneeb27+hr=0.12, 0.26]
+        - - {word: следует, shift: 0.12}
+          - offer27b
+          - 0.4
+        emos:
+        - [0.04, weep27, 0.1]
+        - [1.05, brave27, 0.3]
+      props:
+      - {k: wagons27, under: mid, t1: 0.75}
+      - {k: wakep27, ord: 6, at: hel.handF, t: 2.0, r: 84, dur: 0.6}
+      - {k: wakep27, ord: 7, at: ly.handN, t: 2.5, r: 60, dur: 0.6}
+      - k: night27
+        ord: 5
+        v:
+        - [0.6, 0]
+        - [1.25, 0.42]
+        - [2.2, 0.6]
+      fx:
+      - {k: spark27, a: ly.handN, t: 3.08}
+      plates:
+      - t: 0.2
+        x: 145
+        y: 72
+        lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+        size: 48
