@@ -100,3 +100,19 @@ def test_timeline_of_both_engines_is_the_same_shape():
            "beats": [{"start": 0.0, "end": 1.0, "match": 1.0}], "spans": []}
     a, b = espeech_voice.timeline_of(beats, res, "espeech"), espeech_voice.timeline_of(beats, res, "qwen")
     assert b["mode"] == "qwen" and {k: v for k, v in a.items() if k != "mode"} == {k: v for k, v in b.items() if k != "mode"}
+
+
+def test_the_fast_copy_is_read_only_when_it_is_finished(tmp_path, monkeypatch):
+    from factory import espeech_tts, fastcopy
+    slow, fast = tmp_path / "slow", tmp_path / "fast"
+    (slow / "hf" / "hub").mkdir(parents=True)
+    (slow / "hf" / "hub" / "model.bin").write_bytes(b"12345")
+    monkeypatch.setattr(espeech_tts, "MODELS", slow)
+    monkeypatch.setattr(espeech_tts, "FAST", fast)
+    assert espeech_tts.model_dir("hf") == slow / "hf"
+    (fast / "hf").mkdir(parents=True)                                  # a copy that was broken off
+    assert espeech_tts.model_dir("hf") == slow / "hf"
+    assert fastcopy.copy(slow, fast, spare=0) == ["hf"] and espeech_tts.model_dir("hf") == fast / "hf"
+    assert (slow / "hf" / "hub" / "model.bin").read_bytes() == b"12345"
+    with pytest.raises(SystemExit, match="GB free"):
+        fastcopy.copy(slow, tmp_path / "other", spare=1e18)

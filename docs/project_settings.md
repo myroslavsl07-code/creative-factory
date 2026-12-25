@@ -112,6 +112,7 @@ describe: "Deep mature male storyteller, slightly husky, calm power."   # who he
 - Every line is said 4 times a round (up to 3 rounds). Whisper hears each take, the voice print and the melody are measured, the
   best one stays in `.cache/draft_voice/qwen`. An episode of 2 minutes takes about 5 minutes of the card.
 - The sample ends with a statement: a question at its end can make the model stop at once.
+- Models on a fast disk: `python -m factory.fastcopy FOLDER`, then `voice.fast_models_dir` in `config.yaml`.
 - Close games before voicing: with a full card the model swaps into RAM and is ten times slower.
 
 ## 6. Automation

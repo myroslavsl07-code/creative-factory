@@ -10,7 +10,8 @@ across sentences) in several takes, Whisper picks the take that matches the text
 
 The sample's transcript is read from <ref>.txt next to it; if missing, Whisper large-v3-turbo writes
 it once (check and fix it by hand: a wrong transcript makes the clone mumble). Stress marks come from
-RUAccent. Models live in models/ (VC_MODELS_DIR): espeech/, vocos/, hf/ (Whisper, RUAccent cache).
+RUAccent. Models live in models/ (VC_MODELS_DIR): espeech/, vocos/, hf/ (Whisper, RUAccent cache). A copy on a
+fast disk (`voice.fast_models_dir` in config.yaml or VC_FAST_MODELS_DIR) is read instead when it is there.
 """
 from __future__ import annotations
 
@@ -31,8 +32,25 @@ def _models_dir() -> Path:
     return Path(os.environ.get("VC_MODELS_DIR") or ROOT / "models")
 
 
-MODELS = _models_dir()
-os.environ.setdefault("HF_HOME", str(MODELS / "hf"))
+def _fast_dir() -> Path | None:
+    """VC_FAST_MODELS_DIR, else `voice.fast_models_dir` of config.yaml (read as a line: this environment has no factory code)."""
+    import re
+    d = os.environ.get("VC_FAST_MODELS_DIR")
+    if d is None and (ROOT / "config.yaml").exists():
+        m = re.search(r"^  fast_models_dir:[ \t]*[\"']?([^\"'#\r\n]*)", (ROOT / "config.yaml").read_text(encoding="utf-8-sig"), re.M)
+        d = m.group(1).strip() if m else ""
+    return Path(d) if d else None
+
+
+MODELS, FAST = _models_dir(), _fast_dir()
+
+
+def model_dir(name: str) -> Path:
+    """The folder of one model: its copy on the fast disk when there is a finished one, else the one in VC_MODELS_DIR."""
+    return FAST / name if FAST and (FAST / name).is_dir() and (FAST / f"{name}.ok").is_file() else MODELS / name
+
+
+os.environ.setdefault("HF_HOME", str(model_dir("hf")))
 # pydub and the Whisper pipeline call `ffmpeg`: models/bin/ffmpeg.exe (a copy of the factory's own)
 os.environ["PATH"] = str(MODELS / "bin") + os.pathsep + os.environ.get("PATH", "")
 
@@ -84,7 +102,7 @@ def accentizer():
     from ruaccent import RUAccent
     acc = RUAccent()
     acc.load(omograph_model_size="turbo3.1", use_dictionary=True, tiny_mode=False,
-             workdir=str(MODELS / "ruaccent"))
+             workdir=str(model_dir("ruaccent")))
     return acc
 
 
@@ -386,9 +404,9 @@ class Synth:
         self.torch, self.infer, self.nfe = torch, infer_process, nfe
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.acc = accentizer()
-        self.model = load_model(DiT, MODEL_CFG, str(MODELS / "espeech" / "espeech_tts_rlv2.pt"),
-                                vocab_file=str(MODELS / "espeech" / "vocab.txt"), device=self.device)
-        self.vocoder = load_vocoder(vocoder_name="vocos", is_local=True, local_path=str(MODELS / "vocos"),
+        self.model = load_model(DiT, MODEL_CFG, str(model_dir("espeech") / "espeech_tts_rlv2.pt"),
+                                vocab_file=str(model_dir("espeech") / "vocab.txt"), device=self.device)
+        self.vocoder = load_vocoder(vocoder_name="vocos", is_local=True, local_path=str(model_dir("vocos")),
                                     device=self.device)
         self._prep, self._refs, self.ref = preprocess_ref_audio_text, {}, str(ref)
         self.sample(self.ref)
@@ -441,9 +459,9 @@ def main() -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     ref_text = transcript(a.ref, device)
     acc = accentizer()
-    model = load_model(DiT, MODEL_CFG, str(MODELS / "espeech" / "espeech_tts_rlv2.pt"),
-                       vocab_file=str(MODELS / "espeech" / "vocab.txt"), device=device)
-    vocoder = load_vocoder(vocoder_name="vocos", is_local=True, local_path=str(MODELS / "vocos"), device=device)
+    model = load_model(DiT, MODEL_CFG, str(model_dir("espeech") / "espeech_tts_rlv2.pt"),
+                       vocab_file=str(model_dir("espeech") / "vocab.txt"), device=device)
+    vocoder = load_vocoder(vocoder_name="vocos", is_local=True, local_path=str(model_dir("vocos")), device=device)
     ref_audio, ref_text = preprocess_ref_audio_text(str(a.ref), acc.process_all(ref_text))
 
     takes_dir = a.out.with_suffix("")
