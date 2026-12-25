@@ -66,3 +66,39 @@ def test_voice_needs_draft_and_a_project_with_an_espeech_draft(tmp_path, capsys)
     assert "voice.draft" in capsys.readouterr().out
     with pytest.raises(ValueError, match="nothing to pre-warm"):
         prewarm.run(_project(tmp_path / "b", {**PROJECT, "voice": {"draft": {"engine": "piper"}}}))
+
+
+def test_many_episodes_are_voiced_in_one_line_to_the_card(tmp_path, monkeypatch, capsys):
+    from factory import qwen_voice
+    path = _project(tmp_path, {**PROJECT, "voice": {**PROJECT["voice"], "speakers": {"boss": {"voice": "narrator", "lowpass": 1500}}, "draft": {"engine": "qwen"}}})
+    two = path.parent.parent / "ep2" / "storyboard.yaml"
+    two.parent.mkdir()
+    two.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+    with pytest.raises(ValueError, match="нет голоса «boss»"):
+        list(prewarm.run_many([path, two]))
+    d = tmp_path / "assets" / "voices"
+    d.mkdir(parents=True)
+    (d / "narrator.wav").write_bytes(b"x")
+    (d / "narrator.yaml").write_text("text: a", encoding="utf-8")
+    asked = []
+
+    def spoken(jobs, voice):
+        asked.append(len(jobs))
+        for j in jobs:
+            job = json.loads(j.read_text(encoding="utf-8"))
+            assert job["voices"]["boss"]["lowpass"] == 1500 and "lowpass" not in job["voices"]["narrator"]
+            words, beats, t = [], [], 0.0
+            for b in job["beats"]:
+                a = t
+                for w in b["text"].split():
+                    words.append({"text": w, "start": t, "end": t + 0.4})
+                    t += 0.5
+                beats.append({"start": a, "end": t, "match": 1.0})
+            span = {"speaker": None, "text": "А б", "heard": "А п", "beat": 0, "match": 0.9, "tries": 8, "doubt": ["б"]}
+            (j.parent / "voice_words.json").write_text(json.dumps({"duration": t, "beats": beats, "words": words, "spans": [span]}), encoding="utf-8")
+            yield j, {"ok": j.parent.parent.name == "ep", "log": "no luck"}
+    monkeypatch.setattr(qwen_voice, "spoken", spoken)
+    assert main(["voice", str(path), str(two), "--draft"]) == 1
+    out = capsys.readouterr().out
+    assert asked == [2] and "1 said again, 1 misheard, 1 with a doubtful stress" in out and "ep2: FAILED: no luck" in out
+    assert (path.parent / "voice" / "timeline.json").exists() and not (tmp_path / "runs").exists()

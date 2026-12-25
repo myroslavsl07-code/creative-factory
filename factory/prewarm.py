@@ -57,6 +57,48 @@ def run(path: Path | str) -> dict:
             "weak": [(i + 1, mt) for i, mt in enumerate(tl.get("matches") or []) if mt < low]}
 
 
+def run_many(paths: list[Path]) -> list[dict]:
+    """The voice stage of many episodes at once (the qwen voice only): all of them stand in the line to the graphics card, the picture is not
+    touched. Every episode gets `voice/` beside its storyboard: voice.wav, voice_words.json (the time of every word, what was heard in every line),
+    timeline.json (what the scenes and the captions read), voice_log.txt. Yields the numbers of every episode as soon as it is ready."""
+    import json
+    jobs, plans = {}, {}
+    for p in map(Path, paths):                                       # a hero without a voice is told before the card is asked for anything
+        v = plans[p] = variant_for(p)
+        voice = v.get("voice") or {}
+        if voice.get("engine") != "qwen":
+            raise ValueError(f"{p}: many episodes at once are for the qwen voice, this one has «{voice.get('engine')}»")
+        gone = qwen_voice.missing(v["beats"], voice)
+        if gone:
+            raise ValueError(f"{p.parent.name}: " + "; ".join(gone))
+    for p, v in plans.items():
+        d = p.parent / "voice"
+        d.mkdir(exist_ok=True)
+        jobs[qwen_voice.job_of(v["beats"], d, v["voice"])] = p
+    for j, res in qwen_voice.spoken(list(jobs), next(iter(plans.values()))["voice"]) if jobs else ():
+        p, d = jobs[j], j.parent
+        (d / "voice_log.txt").write_text(res["log"], encoding="utf-8")
+        if not res["ok"]:
+            yield {"episode": p.parent.name, "error": res["log"].strip()[-600:]}
+            continue
+        said = json.loads((d / "voice_words.json").read_text(encoding="utf-8"))
+        v = plans[p]
+        (d / "timeline.json").write_text(json.dumps(espeech_voice.timeline_of(v["beats"], said, "qwen"), ensure_ascii=False, indent=1), encoding="utf-8")
+        n, S = v["voice"].get("takes", 4), said["spans"]
+        yield {"episode": p.parent.name, "sec": round(said["duration"] + float(v.get("hold_sec", 0.0)), 1), "lines": len(S),
+               "again": [s for s in S if (s.get("tries") or 0) > n], "misheard": [s for s in S if s["match"] < 0.985],
+               "doubt": [s for s in S if s["doubt"]]}
+
+
+def row(r: dict) -> str:
+    if r.get("error"):
+        return f"{r['episode']}: FAILED: {r['error']}"
+    out = [f"{r['episode']}: {r['sec']} s, {r['lines']} lines, {len(r['again'])} said again, {len(r['misheard'])} misheard, {len(r['doubt'])} with a doubtful stress"]
+    out += [f"  scene {s['beat'] + 1} [{s['speaker'] or 'narrator'}] «{s['text']}» is heard as «{s['heard']}» ({s['match']:.0%})" for s in r["misheard"]]
+    out += [f"  scene {s['beat'] + 1} [{s['speaker'] or 'narrator'}] «{s['text']}»: stress of {', '.join(s['doubt'])}" for s in r["doubt"]]
+    return "\n".join(out)
+
+
 def report(res: dict) -> str:
     rows = [f"voice: {res['lines']} lines in {res['seconds']} s: {res['voiced']} voiced now ({res['takes']} takes), "
             f"{res['cached']} lines from the cache; `make --draft` will take all of them from the cache"]

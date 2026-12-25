@@ -159,7 +159,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("episode", help="the episode folder (or its storyboard.yaml)")
     p.add_argument("--t", choices=["mid", "all"], default="all", help="how `check` looks at the scenes")
     p = sub.add_parser("voice", help="voice every line with the free draft voice, no picture: fills the take cache for `make --draft`")
-    p.add_argument("storyboard")
+    p.add_argument("storyboard", nargs="+", help="several storyboards: all of them in one line to the card, the result goes into EP/voice/")
+    p.add_argument("--keep", action="store_true", help="one storyboard: also write EP/voice/ (the sound, the time of every word)")
     p.add_argument("--draft", action="store_true", help="required: only the free local voice is pre-warmed, never a paid one")
     p = sub.add_parser("new-voice", help="voices for heroes out of descriptions (assets/voices/<name>.yaml): 3 samples each, the best one is chosen by measure")
     p.add_argument("yaml", nargs="+", type=Path)
@@ -499,7 +500,13 @@ def main(argv: list[str] | None = None) -> int:
             ap.error("voice pre-warms only the free draft voice: add --draft (a paid voice is bought by `make --spend`)")
         from . import prewarm
         try:
-            res = prewarm.run(a.storyboard)
+            if a.keep or len(a.storyboard) > 1:
+                bad = 0
+                for r in prewarm.run_many(a.storyboard):
+                    print(prewarm.row(r), flush=True)
+                    bad += bool(r.get("error"))
+                return 1 if bad else 0
+            res = prewarm.run(a.storyboard[0])
         except (ValueError, RuntimeError) as e:
             print(f"voice: {e}")
             return 1
