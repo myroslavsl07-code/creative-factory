@@ -32,6 +32,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: zheng
+  pause_after: 0.4
   text: Через тридцать секунд вернётся связь.
   voice_direct: Sleepy and polite, a claw at the boy's throat; stress on «тридцать».
   look: Крупно, главный кадр. Багровый коготь у горла Ли Яо. Слева лицо Ли Яо, справа Чжэн, один глаз красный. Сверху загорается таймер 0:30 и начинает
@@ -45,6 +46,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: zheng
+  pause_after: 0.6
   text: Уговори меня.
   voice_direct: Almost asks for it, he does not want to do this.
   look: Крупно. Чжэн наклоняет голову. Коготь чуть надавливает.
@@ -67,6 +69,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: zheng
+  pause_after: 0.5
   text: У меня есть.
   voice_direct: Apologises, bored.
   talk: true
@@ -87,6 +90,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: zheng
+  pause_after: 0.7
   text: Все так говорят.
   voice_stress: "Вс+е т+ак говор+ят."
   voice_direct: Tired, has heard it many times.
@@ -108,6 +112,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: zheng
+  pause_after: 0.8
   text: У меня их не бывает.
   voice_direct: Quieter than before, true.
   voice_level: -2.0
@@ -122,7 +127,7 @@ scenes:
   text: У меня тоже.
   voice_direct: Simple, no trick in it.
   voice_level: -2.0
-  pause_after: 0.3
+  pause_after: 0.9
   look: 'Вся сцена в памяти: открытая дверь «ДРУЗЬЯ», за ней пустая кладовка, в углу одна швабра. Лампочка качается.'
   sfx:
   - sound: a page of memory turns, soft magic whoosh
@@ -133,6 +138,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: li_yao
+  pause_after: 0.4
   text: Тогда меняемся. Тайна на тайну.
   voice_direct: The market kid wakes up, quick and firm.
   look: Крупно. Ли Яо сам берётся левой рукой за коготь.
@@ -147,6 +153,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: li_yao
+  pause_after: 0.8
   text: Во мне живёт мертвец.
   voice_direct: Says it aloud for the first time in his life, almost relieved.
   voice_level: -1.0
@@ -162,6 +169,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: zheng
+  pause_after: 0.3
   text: Смешно. Прощай, Ли Яо.
   voice_direct: A sad half-smile, then the full stop.
   look: Двое. Чжэн закрывает красный глаз, коготь уходит назад для удара.
@@ -179,7 +187,7 @@ scenes:
   text: Здравствуй, внучек.
   voice_direct: 'The old man speaks out loud through the boy''s mouth: warm, creepy, very pleased.'
   voice_level: 1.0
-  pause_after: 0.7
+  pause_after: 1.0
   look: Крупно. Рот Ли Яо светится голубым, говорит стариковский голос. Правая рука с четырьмя чёрными пальцами сама перехватывает коготь в воздухе. Чжэн
     замирает. Таймер 0:04.
   sfx:
@@ -195,6 +203,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: zheng
+  pause_after: 0.6
   text: Вас… двое?!
   voice_direct: All sleepiness is gone, breath catches, then childish delight.
   voice_level: 1.0
@@ -205,6 +214,7 @@ scenes:
 - kind: screen
   place: cave
   speaker: li_yao
+  pause_after: 0.6
   text: Улыбаемся и машем.
   voice_direct: Through clenched teeth, without moving the lips.
   voice_level: -1.0
@@ -226,6 +236,7 @@ scenes:
 - kind: screen
   place: airship
   speaker: anchor
+  pause_after: 0.3
   text: Есть связь! Они живы! Какие милые!
   voice_direct: The announcer melts, tears in the voice.
   voice_level: 1.0
@@ -253,7 +264,7 @@ scenes:
   text: Демон.
   voice_direct: Through a smile, almost tender.
   voice_level: -1.0
-  pause_after: 0.8
+  pause_after: 1.0
   look: Крупно, улыбка Ли Яо на камеру. Оба не выдерживают и прыскают.
   visual:
     template: kino
@@ -261,6 +272,7 @@ scenes:
 - kind: screen
   place: glade
   speaker: zheng
+  pause_after: 0.6
   text: Покажи руку.
   voice_direct: Awake, interested, gentle.
   look: Общий. Поляна, дождь. Они сидят на поваленном дереве, прислонясь к тёмной туше зверя. Рядом висит камера-дрон, Чжэн накидывает на обоих халат, как
@@ -274,6 +286,7 @@ scenes:
 - kind: screen
   place: glade
   speaker: zheng
+  pause_after: 0.8
   text: А когда почернеет пятый?
   voice_direct: Careful, already guesses.
   look: Двое под халатом. Чжэн касается белого мизинца Ли Яо и отдёргивает руку. Прямо за их затылками, на лбу зверя, вздрагивает огромное закрытое веко.
@@ -292,7 +305,7 @@ scenes:
   text: Тогда это буду уже не я.
   voice_direct: Tries to say it lightly, does not succeed.
   voice_level: -1.0
-  pause_after: 0.5
+  pause_after: 1.0
   look: Крупно. По лицу Ли Яо течёт вода, он улыбается. За его ухом веко зверя вздрагивает ещё раз, и под ним проступает полоска ледяного света.
   sfx:
   - sound: huge wet eyelid twitches once
@@ -305,6 +318,7 @@ scenes:
 - kind: screen
   place: glade
   speaker: zheng
+  pause_after: 0.5
   text: Так не проси.
   voice_direct: As simple as closing a window.
   talk: true
@@ -317,7 +331,7 @@ scenes:
   speaker: li_yao
   text: Не буду. Клянусь.
   voice_direct: Firm, light, a promise to his first friend.
-  pause_after: 0.5
+  pause_after: 0.9
   talk: true
   look: 'Деталь: левый мизинец Ли Яо цепляется за мизинец Чжэна.'
   sfx:
@@ -331,7 +345,7 @@ scenes:
   speaker: zheng
   text: Главное, тварь сдохла.
   voice_direct: Yawns, stretches, pats the giant behind him.
-  pause_after: 0.6
+  pause_after: 1.0
   look: Общий. Чжэн не глядя похлопывает зверя по лбу. На слове «сдохла» прямо за их затылками на лбу зверя медленно открывается ледяной глаз величиной
     с дверь, зрачок красный. Звук обрывается.
   sfx:

@@ -2,7 +2,7 @@ id: s1e02
 title: Скелет
 goal: ''
 hook_title: false
-hold_sec: 1.2
+hold_sec: 1.6
 hero_name: Ли Яо
 facts: ['99', '31']
 season:
@@ -113,63 +113,100 @@ scenes:
   sfx:
   - sound: coal glows and hisses, steam, comic deflating
     at: {word: сжёг}
-    level: 9.0
+    level: 15
   visual:
     template: stage2
     shot: night
     params:
-      place: room
+      place: bridge_hit
+      memory: 1
       cam:
       - - 0
-        - {x: 60, y: 262, z: 2.1}
+        - {x: 150, y: 200, z: 1.12}
       - - 0.05
-        - {x: 54, y: 272, z: 2.6}
-        - 3.6
+        - {x: 172, y: 190, z: 1.42}
+        - 1.9
       cast:
-      - id: liyao_home
+      - id: master
+        as: ghost
+        ghost: true
+        x: 78
+        dir: 1
+        pose: proud
+        emo: scorn
+        look: [0.9, -0.1]
+        poses:
+        - - {word: спас, shift: -0.15}
+          - proud+aimN
+          - 0.25
+      - id: liyao
         as: ly
-        x: 50
-        gy: 300
-        s: 0.135
+        x: 146
         dir: 1
-        pose: bed
-        emo: sleep
-        untilT: {word: сжёг, shift: 0.06}
-        noshadow: 1
-      - id: liyao_skel
-        as: sk
-        x: 50
-        gy: 300
-        s: 0.135
-        dir: 1
-        pose: bed
-        emo: sleep
-        fromT: {word: сжёг, shift: 0.06}
-        noshadow: 1
-      props:
-      - k: blanket
-        x: 62
-        y: 303
-        s: 0.135
-        w: 420
-        h: 150
-        ord: 400
-        flat: {word: сжёг, shift: 0.04}
+        pose: wide+limpF
+        emo: shock
+        look: [0.9, -0.2]
+        armR:
+        - [0, stopN]
+        lead: arm
+        shiver: 0.6
       fx:
-      - k: heart
-        x: 58
-        y: 286
-        r: 34
-        v: 5
-        untilT: {word: сжёг, shift: 0.3}
-      - {k: steam, x: 58, y: 284, w: 60, h: 46, n: 14, s: 0.7}
-      - k: ring
-        x: 58
-        y: 288
-        t: {word: сжёг}
-        r: 60
-        dur: 0.5
-      flash: {word: сжёг}
+      - {k: arcs, at: ly.handR, follow: 1, r: 22, n: 8}
+      - {k: dust, x: 224, y: 318, t: 0.1, w: 90}
+      then:
+      - at: {word: За, shift: -0.12}
+        place: room
+        cam:
+        - - 0
+          - {x: 60, y: 262, z: 2.1}
+        - - 0.05
+          - {x: 54, y: 272, z: 2.6}
+          - 3.6
+        flash: {word: сжёг}
+        cast:
+        - id: liyao_home
+          as: ly
+          x: 50
+          gy: 300
+          s: 0.135
+          dir: 1
+          pose: bed
+          emo: sleep
+          untilT: {word: сжёг, shift: 0.06}
+          noshadow: 1
+        - id: liyao_skel
+          as: sk
+          x: 50
+          gy: 300
+          s: 0.135
+          dir: 1
+          pose: bed
+          emo: sleep
+          fromT: {word: сжёг, shift: 0.06}
+          noshadow: 1
+        props:
+        - k: blanket
+          x: 62
+          y: 303
+          s: 0.135
+          w: 420
+          h: 150
+          ord: 400
+          flat: {word: сжёг, shift: 0.04}
+        fx:
+        - k: heart
+          x: 58
+          y: 286
+          r: 34
+          v: 5
+          untilT: {word: сжёг, shift: 0.3}
+        - {k: steam, x: 58, y: 284, w: 60, h: 46, n: 14, s: 0.7}
+        - k: ring
+          x: 58
+          y: 288
+          t: {word: сжёг}
+          r: 60
+          dur: 0.5
 - kind: screen
   place: room
   speaker: li_yao
@@ -411,7 +448,7 @@ scenes:
       - - 0
         - {x: 135, y: 226, z: 1.1}
       - - {word: сколько}
-        - {x: 176, y: 214, z: 1.45}
+        - {x: 160, y: 218, z: 1.3}
         - 0.6
       cast:
       - {id: waiter, as: wtr, x: 62, dir: 1, emo: suspect, pose: say4, hold: coin, holdHand: R, look: ly}
@@ -433,7 +470,7 @@ scenes:
       - {k: table, x: 184, y: 328, w: 330, cloth: 1, ord: 340}
       - {k: crab, x: 160, y: 250, s: 0.3, ord: 341}
       - {k: claw, x: 196, y: 250, s: 0.3, ord: 342}
-      - {k: sign, x: 66, y: 150, text: ЕШЬ|СКОЛЬКО|ВЛЕЗЕТ, fs: 12, board: '#16245e', glow: 1}
+      - {k: sign, x: 160, y: 132, text: ЕШЬ СКОЛЬКО|ВЛЕЗЕТ, fs: 9, board: '#16245e', glow: 1}
       fx:
       - k: spill
         item: shrimp
@@ -1038,6 +1075,11 @@ scenes:
         - [0, up]
         - - {word: твой}
           - ly
+        acts:
+        - [0.35, clap]
+        - [0.8, clap]
+        - - {word: Хэлиан, edge: end}
+          - laugh
       - id: liyao_shirt
         as: ly
         x: 180
@@ -1061,6 +1103,38 @@ scenes:
           - 0.3
         armL: armholdF
         shiver: 0.5
+        acts:
+        - - {word: Хэлиан, shift: 0.12}
+          - flinch
+      props:
+      - k: shrimp
+        x: 176
+        y: -20
+        s: 0.27
+        ord: 600
+        way:
+        - - {word: твой, shift: -0.2}
+          - 214
+          - 40
+          - 0
+        - - {word: Хэлиан, shift: 0.12}
+          - 186
+          - 136
+          - 7
+        - - {word: Хэлиан, shift: 0.5}
+          - 208
+          - 330
+          - 12
+      fx:
+      - k: spill
+        item: shrimp
+        n: 5
+        x: 120
+        y: 40
+        every: 1.1
+        vx: [-60, 60]
+        vy: [20, 80]
+        floor: 400
 - kind: screen
   place: restaurant
   speaker: helian
@@ -1110,10 +1184,10 @@ scenes:
   pause_after: 0.3
   look: Общий. За соседним столом поднимается громила, вдвое шире Ли Яо, и его тень накрывает весь стол. В огромных пальцах крошечная тетрадка. На слове «Беру» он ставит в ней галочку, и музыка обрывается.
   sfx:
-  - {sound: pencil scratches paper, at: 0.1, level: 11.0}
+  - {sound: pencil scratches paper, at: 0.1, level: 11}
   - sound: single deep dramatic hit, low boom
     at: {word: Беру}
-    level: 7.0
+    level: 9
     music_stop: true
   visual:
     template: stage2
@@ -1200,8 +1274,8 @@ scenes:
   voice_direct: The same low polite clerk, sincerely does not want to rush the client.
   look: Общий. Вэй Те аккуратно садится напротив Ли Яо, стул под ним складывается, он ставит на стол локти и ждёт. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
   sfx:
-  - {sound: 'wooden chair cracks under a giant, comic', level: 9.0}
-  - {sound: tension rises and breaks off, at: 0.6, level: 12.0}
+  - {sound: 'wooden chair cracks under a giant, comic', level: 12.0}
+  - {sound: tension rises and breaks off, at: 0.6, level: 13.0}
   visual:
     template: stage2
     shot: end

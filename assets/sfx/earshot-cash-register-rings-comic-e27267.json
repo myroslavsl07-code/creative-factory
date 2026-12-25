@@ -1,0 +1,11 @@
+{
+  "sound": "cash register rings, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-cash-register-rings-comic-e27267.wav: cash_register/open (2.89 s, peak at 2.20 s, -15 LUFS, clean) [cash register, rings]",
+    "also: coin/drop, coins/handful, chips/stack",
+    "not understood: comic"
+  ]
+}

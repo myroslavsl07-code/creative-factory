@@ -1,0 +1,12 @@
+{
+  "sound": "huge fist whistles through the air",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-fist-whistles-through-the-a-b57593.wav: recipe/huge_fist_whistles_through_the_air (2.31 s, peak at 0.06 s, -14 LUFS, clean) [built]",
+    "built from: hit/drop; whistle/person; fall/air (-5 semitones, under 2500 Hz)",
+    "not listened: tuned for a clean sound and the length only",
+    "measured: 2.31 s, hit at 0.07 s, 1.2 kHz bright, 1.7 onsets/s; the nearest real design hit/drop: 0.24 s, hit at 0.09 s, 1.6 kHz, 12 onsets/s"
+  ]
+}

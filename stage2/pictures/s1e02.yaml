@@ -32,6 +32,8 @@ scenes:
   - text: "Вчера мертвец его спас. За ночь сжёг всё мясо."
     speaker: narrator
     pause_after: 0.25
+    sfx:
+      - {sound: "coal glows and hisses, steam, comic deflating", at: {word: "сжёг"}, level: 15}
     visual:
       template: stage2
       shot: night
@@ -331,6 +333,9 @@ scenes:
   - text: "Записал. Беру."
     speaker: wei_te
     pause_after: 0.3
+    sfx:
+      - {sound: "pencil scratches paper", at: 0.1, level: 11}
+      - {sound: "single deep dramatic hit, low boom", at: {word: "Беру"}, level: 9, music_stop: true}
     visual:
       template: stage2
       shot: giant
@@ -362,6 +367,9 @@ scenes:
   - text: "Доедайте. Кости — в следующей серии."
     speaker: wei_te
     pause_after: 1.2
+    sfx:
+      - {"sound": "wooden chair cracks under a giant, comic", "level": 12.0}
+      - {"sound": "tension rises and breaks off", "at": 0.6, "level": 13.0}
     visual:
       template: stage2
       shot: end

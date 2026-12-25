@@ -1,0 +1,11 @@
+{
+  "sound": "soft snoring, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-soft-snoring-comic-db1390.wav: snore/person (4.13 s, peak at 0.94 s, -14 LUFS, clean) [snoring]",
+    "also: lion/roar, fly/buzz, bed/creak",
+    "not understood: comic"
+  ]
+}

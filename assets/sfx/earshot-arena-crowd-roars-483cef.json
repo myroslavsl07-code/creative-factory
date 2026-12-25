@@ -1,0 +1,11 @@
+{
+  "sound": "arena crowd roars",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-arena-crowd-roars-483cef.wav: crowd/cheer (4.55 s, peak at 1.62 s, -15 LUFS, clean) [crowd]",
+    "also: clap/group, cafe/busy, crowd/boo",
+    "not understood: roars"
+  ]
+}

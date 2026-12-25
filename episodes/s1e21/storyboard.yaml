@@ -200,6 +200,7 @@ scenes:
 - kind: screen
   place: gate
   speaker: gang
+  pause_after: 0.5
   text: Он его… пальцем?..
   voice_direct: Whispers, forgets to hold the phone.
   voice_level: -1.0
@@ -281,6 +282,7 @@ scenes:
     params: {}
 - kind: screen
   place: locker
+  pause_after: 0.6
   text: Помните, одна бабочка улетела?
   voice_direct: A storyteller's whisper, a chill.
   voice_level: -1.0
@@ -309,6 +311,7 @@ scenes:
 - kind: screen
   place: locker
   speaker: helian
+  pause_after: 0.4
   text: Кто здесь?!
   voice_direct: Jumps up, the same fear as another boy had once.
   voice_level: 1.0

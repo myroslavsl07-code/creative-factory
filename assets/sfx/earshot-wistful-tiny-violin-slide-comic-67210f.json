@@ -1,0 +1,12 @@
+{
+  "sound": "wistful tiny violin slide, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wistful-tiny-violin-slide-comic-67210f.wav: recipe/wistful_tiny_violin_slide_comic (0.38 s, peak at 0.24 s, -14 LUFS, clean) [built]",
+    "built from: slide/paper; whoosh/soft; flick/thin (-5 semitones, under 2500 Hz)",
+    "not listened: tuned for a clean sound and the length only",
+    "measured: 0.38 s, hit at 0.23 s, 3.4 kHz bright, 9.8 onsets/s; the nearest real design slide/panel: 0.49 s, hit at 0.10 s, 1.2 kHz, 10.7 onsets/s"
+  ]
+}

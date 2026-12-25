@@ -308,6 +308,9 @@ scenes:
   - text: "Ты спал. Я гулял."
     speaker: master
     pause_after: 0.3
+    sfx:
+      - {sound: "huge fist whistles through the air", at: {word: "гулял", shift: -0.1}, level: 11}
+      - {sound: "single deep dramatic hit, low boom", at: {word: "гулял", edge: end, shift: 0.05}, level: 10, music_stop: true}
     visual:
       template: stage2
       shot: glove

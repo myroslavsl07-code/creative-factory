@@ -1,0 +1,11 @@
+{
+  "sound": "splashes, happy running steps in puddles",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-splashes-happy-running-steps-in--08921b.wav: step/puddle (4.23 s, peak at 3.66 s, -15 LUFS, clean) [splashes, running]",
+    "played: a recording of the whole action (5 events); one event: events=1 or \"a single ...\"",
+    "also: splash/plunge, splash/big, splash/small"
+  ]
+}

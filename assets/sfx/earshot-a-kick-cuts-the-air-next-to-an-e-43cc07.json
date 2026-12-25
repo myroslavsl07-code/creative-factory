@@ -1,0 +1,12 @@
+{
+  "sound": "a kick cuts the air next to an ear, whoosh",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-kick-cuts-the-air-next-to-an-e-43cc07.wav: kick/soft (1.06 s, peak at 0.02 s, F#2 -49c, -18 LUFS, clean) [kick]",
+    "not in this sound: next",
+    "also: kick/deep, kick/punch, cajon/bass",
+    "not understood: air, ear"
+  ]
+}
