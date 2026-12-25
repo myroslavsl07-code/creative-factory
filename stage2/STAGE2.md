@@ -70,7 +70,8 @@ The one who speaks opens his mouth by himself: the engine finds the hero by `spe
 | `emo`, `emos` | mood; `[[t, name, seconds]]` |
 | `acts` | `[[t, name, {on, ...}]]`: t is the moment that counts (the blow lands). See below |
 | `way` | `[[t, x, gy, s], ...]`: he walks there, runs if it is fast. `gait: walk, run, sneak, fly, hop` |
-| `look` | a hero's name, `cam`, `up`, `down`, `away`, `back`, `side`, `fwd`, or `[[t, what], ...]` |
+| `look` | a hero's name, `cam`, `up`, `down`, `away`, `back`, `side`, `fwd`, or `[[t, what], ...]`. An array `[x, y]` = directions of the PICTURE: + right, - left, whatever his `dir` is |
+| `stare` | `1` or the second from which his eyes do not wander: a still look into the camera with `look: cam` |
 | `hold`, `holds` | a thing in a hand: `hold: can, holdHand: R` (R, L his own; N, F near, far); `holds: [[t, "can", "R"], [t2, null]]` |
 | `in`, `out` | `[t, seconds]` fade; `fromT`, `untilT` appear, vanish at once |
 | `ghost: true` | the blue ghost of the dead man; `ghost: {tear: [t, 0.5]}` torn like smoke and gathered |
@@ -99,6 +100,7 @@ Chair: pose `sitchair` + prop `chair` at the same x; on furniture of the place `
 - Beyond z 1.5 the background grows slower than the heroes. Fx and things that must sit on the background need z <= 1.5, or `bgzoom: 1`.
 - `dx`, `dy` move the picture on the screen: `dy: 36` = everything 36 points lower (a hat, a raised hand, an octopus comes out from under the top line).
 - A travel tells a story by itself: from a sleeping face along the blanket to the feet (s1e03, scene 17).
+- At z 1.0 the picture is exactly the screen: the camera cannot go up, down or aside. For a travel z 1.1 and more.
 - `close` puts the chin above the captions. In `mid`/`knee` keep hands with things above row 320.
 - Never empty air on top of a tiny figure: if the figure is lower than 1/3 of the frame, come closer.
 
@@ -127,7 +129,7 @@ Butterflies = the dead man enters or leaves a body. Never use them for beauty.
 
 ## 8. People: crowd
 
-`crowd: {k: people | pupils | ring | guild | vets, mode: cheer | stand | kneel | bow | gasp | run | sit | point, y0: 230, y1: 262, rows: 3, s0: 0.12, s1: 0.17, x0, x1, gap: 0.62, dark: 0.4, hole: [100, 170]}`: y0, s0 the far row. `place: 1` = the ready rows of `train` and `square`. `vx: -40` = the whole row runs (px of the world a second). `under: front` = in front of the layer of the place.
+`crowd: {k: people | pupils | ring | guild | vets, mode: cheer | stand | kneel | bow | gasp | run | sit | point, y0: 230, y1: 262, rows: 3, s0: 0.12, s1: 0.17, x0, x1, gap: 0.62, dark: 0.4, hole: [100, 170]}`: y0, s0 the far row. `mode` may be a list, everybody takes his own: `mode: [cheer, gasp, point]`. `place: 1` = the ready rows of `train` and `square`. `vx: -40` = the whole row runs (px of the world a second). `under: front` = in front of the layer of the place.
 
 ## 9. The season over the picture
 
@@ -137,7 +139,7 @@ season: {lines: ["В НЕМ ЖИВЕТ МЕРТВЕЦ", "ЗА ПОМОЩЬ ЗА�
 season: {icon: {dead: [[0, [1,0,0,0,0]], [{word: "по рукам"}, [1,1,0,0,0], 0.5]]}}        # a finger goes black during the scene
 ```
 The line: `season.top_line` of the script as one or two strings, the rows (22 letters) are made by the engine; it fades out while a plate stands at the top. The icon text: exactly `season.corner`. Ё is written Е. Episodes 19-21: `deadc: grey`, no text. 22-27: `icon: {k: palm, dead: [1,1,1,1,0], deadc: grey, second: {dead: [1,1,1,1,1]}, text: ...}`. 33-35: `icon: {k: door, glow: 0.4}`. A clock (episode 32): `clock: {from: 60, t: 0.5}` runs on through the scenes, `stop: t`.
-`plates: [{t: 0.2, y: 72, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48}]` in the last scene, no head above y 120 under it. Other plates only if the script asks.
+`plates: [{t: 0.2, y: 72, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48}]` in the last scene, no head above y 120 under it. Other plates only if the script asks. A picture of `then` has its own plates: repeat them there, or the line on top comes back.
 Scene params too: `dim: 0.3`, `fade: [t, seconds, 1]` (to black; without 1 = from black), `freeze: t` (the picture stops), `bolt: t` (lights up the lamps of the place), `wind: 1`, `gusts: [[t, 1]]`, `push`, `motes`, `light`, `blur: 0`, `fg: false`.
 
 ## 10. Places, heroes: PLACES.md, HEROES.md
@@ -183,3 +185,20 @@ Tools: `cel(path, ramp, {sh, dsh, hl, line, in})` a shaded shape; `cut([[x, y, b
 - A hero pressed under the top line or behind the icon: look at the first and the last frame of every scene.
 - The same thing given to `hold` and as a prop: two things in the frame.
 - A free thing in a close-up with world points: it flies out of the frame. For a thing at the edge of the screen (a microphone, a fist): `scr: 1` and screen points.
+- `palm`, `crush`, `page`, `bigfist`, things with `scr: 1` or `ord: 900` and more lie in front of everything, also of the front layer of the place.
+
+## 15. What the critics found in the first seven episodes (avoid it from the start)
+
+1. The first second is weak: a detail without a face, a fist that hangs still. The very first picture needs a face AND the danger, and it moves.
+2. A thing hangs in the air without a hand (a telephone, a lamp, a suit, a cut-off sleeve). The hand is there from the first picture.
+3. What is said is not seen. «По рукам» = a handshake; «три куска» = three fingers light up one after another; «Беру» = the pencil makes its tick on this very word. The act comes ON the word.
+4. The main picture of a scene lives 0.1-0.8 s, or a flash covers it. An answer, a fright, the end of a fight stay at least 0.8 s after the flash.
+5. Two standing figures talk longer than 1.5 s: here people leave. Something happens between them: a step round, a hand on a shoulder, a thing passes, a shadow grows over them.
+6. The caption lies on what the line is about (feet, hands, a letter, keys). Lift that thing above row 320: `dy: -30`, or another framing.
+7. The icon with the number lies on a face or on hair: the hero stands to the right of x 70 or lower than row 150 on the screen, in the first and in the last frame of the scene.
+8. A gap between a man and what he lies or sits on: bed, chair, step. Look at it with `--cw 300`.
+9. A finger points somewhere else; black fingers are lost on dark cloth: put them before something light.
+10. Sides jump: who stood right in the last scene stands right in the next one, the table too, unless the camera went round.
+11. Two of the same: the octopus on the head and again on the heap, three equal waiters in the crowd (`ids`, `mode` as a list).
+12. An expensive or crowded place without people: 3-4 dark figures behind (`silh: 1`, or a `crowd` with `dark: 0.6`).
+13. The last picture is weaker than the one before it. It shows a threat or a question, and something moves to the last frame.
