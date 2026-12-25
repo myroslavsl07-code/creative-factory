@@ -1,0 +1,699 @@
+id: s1e09
+title: "А он спит"
+template: kino
+hold_sec: 1.6
+scenes:
+  # 1. the brawl, somebody stands upside down in the middle of it
+  - text: "Тысяча человек дерётся за четыре билета."
+    visual:
+      template: stage2
+      shot: brawl
+      params:
+        season: {lines: ["В НЕМ ЖИВЕТ МЕРТВЕЦ", "ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА"], icon: {k: palm, dead: [1, 1, 1, 0, 0], text: "ОСТАЛСЯ 61 ДЕНЬ"}}
+        place: school_hall
+        cam: [[0, {x: 136, y: 248, z: 1.11}], [0.05, {x: 136, y: 254, z: 1.16}, 1.75, io], [{word: "четыре", shift: -0.12}, {x: 136, y: 258, z: 1.22}, 0.5, io], [2.7, {x: 136, y: 259, z: 1.25}, 0.6]]
+        cast:
+          - {id: liyao_suit_x, as: ly, x: 142, gy: 340, s: 0.25, dir: -1, pose: nap9, emo: sleep, with: {breath: 3.4, swell: 1.6}, light: day, ord: 334, poses: [[0.5, nap9b, 0.7], [1.3, nap9, 0.5], [1.96, nap9k, 0.34], [2.6, nap9s, 0.3]]}
+          - {id: gang_b, as: a1, dir: -1, x: 58, gy: 356, s: 0.25, pose: wide, emo: rage, look: [[0, b1], [0.8, b2], [1.95, up]], acts: [[0.18, hook, {"on": b1, react: none, pow: 1.3}], [1.30, kick, {"on": b2, react: none, pow: 1.1}]], poses: [[1.98, "wide+openN+openF+cr=0.12+hr=-0.3", 0.16]], dirs: [[1.96, 1, 0.12]], emos: [[1.98, greedy, 0.1]], ord: 346}
+          - {id: pupil_b, as: b1, x: 16, gy: 356, s: 0.25, dir: 1, pose: guard, emo: pain, acts: [[0.18, fly, {dist: 190, h: 50, dur: 0.8}]], untilT: 1.0, ord: 345}
+          - {id: gang_a, as: b2, dir: 1, pose: wide, emo: rage, fromT: 0.70, way: [[0.70, -50, 356, 0.25], [1.16, 14, 356, 0.25]], acts: [[1.30, fly, {dist: 190, h: 60, dur: 0.8}]], emos: [[1.30, pain, 0.04]], untilT: 2.1, ord: 345}
+          - {id: gang_c, as: c1, dir: 1, x: 214, gy: 356, s: 0.25, pose: wide, emo: rage, look: [[0, d1], [1.1, d2], [2.0, up]], acts: [[0.62, cross, {"on": d1, react: none, pow: 1.3}], [1.64, upper, {"on": d2, react: none, pow: 1.1}]], poses: [[2.06, "stand+upN2+upF2", 0.16]], emos: [[2.06, greedy, 0.1]], ord: 348}
+          - {id: pupil_a, as: d1, x: 256, gy: 356, s: 0.25, dir: -1, pose: guard, emo: angry, acts: [[0.62, fly, {dist: 190, h: 50, dur: 0.8}]], emos: [[0.62, pain, 0.04]], untilT: 1.4, ord: 347}
+          - {id: pupil_b, as: d2, dir: -1, pose: wide, emo: rage, fromT: 1.04, way: [[1.04, 322, 356, 0.25], [1.50, 256, 356, 0.25]], acts: [[1.64, fly, {dist: 190, h: 60, dur: 0.8}]], emos: [[1.64, pain, 0.04]], untilT: 2.4, ord: 347}
+        props:
+          - {k: ticket, s: 0.24, way: [[1.96, 82, 110, -0.5], [2.24, 90, 178, 0.16], [3.40, 94, 192, -0.16]], ease: o, fromT: 1.96, ord: 905}
+          - {k: ticket, s: 0.24, way: [[2.06, 194, 108, 0.6], [2.34, 190, 174, -0.14], [3.40, 186, 189, 0.14]], ease: o, fromT: 2.06, ord: 905}
+          - {k: ticket, s: 0.24, way: [[2.16, 106, 100, 0.4], [2.44, 104, 156, 0.20], [3.40, 101, 168, -0.20]], ease: o, fromT: 2.16, ord: 905}
+          - {k: ticket, s: 0.24, way: [[2.26, 176, 100, -0.6], [2.54, 174, 153, -0.20], [3.40, 177, 165, 0.20]], ease: o, fromT: 2.26, ord: 905}
+        fx:
+          - {k: hallwin9, z: back, every: 0.55}
+          - {k: spot, z: back, x0: 70, y0: 40, x: 136, y: 340, w: 60, a: 0.8}
+          - {k: spot, z: front, x0: 70, y0: 40, x: 136, y: 340, w: 46, a: 0.16}
+          - {k: finger9, z: back, x: 134.6, y: 339, r: 30}
+          - {k: brawl9, z: back, at: [[70, 250, a, 0, 0], [104, 248, e, 1, 0.5], [168, 249, c, 0, 0.8], [204, 250, b, 1, 0.3], [50, 266, d, 0, 1.0], [222, 268, c, 1, 1.2]], out: [1.92, 0.16]}
+          - {k: brawl9, z: back, at: [[40, 286, e, 0, 0.4], [226, 288, d, 1, 0.9]], out: [1.92, 0.16]}
+          - {k: grab9, z: back, in: [1.92, 0.16], men: [[78, 284, pupil_b, 0], [102, 280, gang_c, 0.4], [172, 281, pupil_a, 0.2, 1], [204, 286, gang_a, 0.7, 1], [82, 262, pupil_a, 0.55], [118, 260, gang_b, 0.1], [152, 260, pupil_b, 0.75, 1], [188, 264, gang_c, 0.3, 1]]}
+          - {k: junk9, z: back, n: 7, v: 330, y0: 126, y1: 216, items: [desk9, chair9, "@pupil_b"], untilT: 2.0}
+          - {k: dust, x: 135, y: 346, w: 260, h: 60, n: 16, s: 1.3}
+    sfx:
+      - {sound: 'chain of heavy explosions rolling, debris falling', level: 11.0}
+      - {sound: 'school desks crash, crowd yells and fights', at: 0.3, level: 12.0}
+      - {sound: heavy comic slap punch hit, at: 0.18, level: 10.0}
+  # 2. the cover: he sleeps on two fingers
+  - text: "А он спит."
+    pause_after: 0.6
+    visual:
+      template: stage2
+      shot: sleeper
+      params:
+        place: school_hall
+        cam: [[0, {x: 131, y: 270, z: 1.75}], [0.02, {x: 131, y: 275, z: 1.88}, 0.5], [{word: "спит", shift: -0.05}, {x: 131, y: 284, z: 2.26}, 0.16, o], [0.75, {x: 131, y: 285, z: 2.4}, 1.0]]
+        cast:
+          - {id: liyao_suit_x, as: ly, x: 135, dir: -1, pose: nap9, emo: sleep, with: {breath: 1.9}, poses: [[0.1, nap9b, 0.7], [0.9, nap9, 0.7]]}
+        props:
+          - {k: chair9, s: 0.34, way: [[0.1, -30, 250, 0], [0.62, 310, 226, 7]], arc: 24, ord: 900, untilT: 0.65}
+        fx:
+          - {k: hallwin9, z: back, every: 0.6, seed: 2}
+          - {k: brawl9, z: back, at: [[80, 264, b, 0, 0.1], [186, 266, a, 1, 0.5], [104, 254, e, 0, 0.9], [164, 254, c, 1, 0.2]]}
+          - {k: junk9, z: back, n: 4, v: 340, y0: 170, y1: 215, s0: 0.13, s1: 0.18, seed: 3}
+          - {k: finger9, z: back, x: 127, y: 321}
+          - {k: zz, x: 152, y: 244, s: 0.8, z: front}
+    sfx:
+      - {sound: 'soft snoring, comic', level: 10.0}
+      - {sound: 'body flies across a hall, long whoosh, comic', at: 0.12, level: 14.0}
+  # 3. two with pipes on tiptoe
+  - text: "Бей, пока спит."
+    speaker: thug
+    visual:
+      template: stage2
+      shot: sneak
+      params:
+        place: school_hall
+        cam: [[0, {x: 112, y: 242, z: 1.24}], [0.05, {x: 118, y: 243, z: 1.31}, 1.95, l]]
+        cast:
+          - {id: liyao_suit_x, as: ly, x: 172, dir: -1, pose: nap9k, emo: sleep, with: {breath: 5.0, swell: 1.7}, poses: [[0.3, "nap9k+ph=494", 0.6], [1.0, "nap9k+ph=502", 0.6]], ord: 322}
+          - {id: gang_b, as: g1, dir: 1, gait: slide, pose: tip9a, hold: pipe9, holdHand: N, emo: grin, look: [[0, ly], [0.40, g2], [0.80, ly]], way: [[0, 34, 326, 0.27], [0.12, 34, 326, 0.27], [0.30, 60, 326, 0.27], [0.42, 60, 326, 0.27], [0.60, 86, 326, 0.27], [0.72, 86, 326, 0.27], [0.90, 110, 326, 0.27]], poses: [[0.14, tip9b, 0.16], [0.44, tip9a, 0.16], [0.74, tip9b, 0.16], [1.0, tip9c, 0.12], [{word: "спит", shift: -0.06}, hit9, 0.16], [1.55, "hit9+cr=-0.24+hr=-0.04", 0.4]], shiver: [[0, 0], [1.6, 0.4]], emos: [[{word: "спит"}, rage, 0.15]], talk: 1, ord: 330}
+          - {id: gang_a, as: g2, dir: 1, gait: slide, pose: tip9b, hold: pipe9, holdHand: N, emo: evil, look: [[0, ly], [0.5, g1], [0.95, ly]], way: [[0, -24, 318, 0.262], [0.20, -24, 318, 0.262], [0.38, 6, 318, 0.262], [0.50, 6, 318, 0.262], [0.68, 34, 318, 0.262], [0.80, 34, 318, 0.262], [0.98, 58, 318, 0.262], [1.1, 58, 318, 0.262], [1.28, 74, 318, 0.262]], poses: [[0.22, tip9a, 0.16], [0.52, tip9b, 0.16], [0.82, tip9a, 0.16], [1.12, tip9c, 0.14], [1.38, "wide+bat9N+bat9F+ph=316+cr=0.10", 0.16], [1.65, "wide+bat9N+bat9F+ph=316+cr=-0.02", 0.35]], shiver: [[0, 0], [1.7, 0.4]], talk: 0, ord: 316}
+        fx:
+          - {k: hallwin9, z: back, every: 0.7, seed: 5}
+          - {k: brawl9, z: back, at: [[60, 250, c, 0, 0.1], [186, 252, a, 1, 0.5], [112, 246, e, 0, 0.9], [212, 262, b, 1, 0.2], [18, 256, d, 0, 0.4]], dark: 0.5}
+          - {k: junk9, z: back, n: 4, v: 300, y0: 110, y1: 180, seed: 7}
+          - {k: finger9, z: back, x: 164, y: 321}
+          - {k: zz, x: 190, y: 236, s: 0.8, z: front}
+    sfx:
+      - {sound: 'cartoon tiptoe steps, plucked strings', level: 11.0}
+  # 4. the ghost: hush. the legs of the dead man turn like a propeller and take both to the right
+  - text: "Тише. Ребёнка разбудите."
+    speaker: master
+    visual:
+      template: stage2
+      shot: hush
+      params:
+        place: school_hall
+        cam: [[0, {x: 122, y: 206, z: 1.34}], [0.05, {x: 124, y: 204, z: 1.40}, 1.25], [1.36, {x: 140, y: 200, z: 1.32}, 0.22, io], [1.80, {x: 166, y: 200, z: 1.32}, 0.26, io]]
+        cast:
+          - {id: liyao_suit_x, as: ly, x: 150, dir: -1, pose: nap9k, emo: sleep, with: {breath: 3.0, swell: 1.5}, lead: [[0, null], [1.38, legs]], poses: [[0.02, nap9, 0.3], [1.40, nap9k, 0.14], [1.58, rot9_2, 0.06], [1.640, rot9_1, 0.035], [1.675, rot9_0, 0.035], [1.710, rot9_7, 0.035], [1.745, rot9_6, 0.035], [1.780, rot9_5, 0.035], [1.815, rot9_4, 0.035], [1.850, rot9_3, 0.035], [1.885, rot9_2, 0.035], [1.920, rot9_1, 0.035], [1.955, rot9_0, 0.035], [1.990, rot9_7, 0.035]]}
+          - {id: master, as: ghost, ghost: {up: 4}, dir: -1, emo: smirk, look: [[0, g1], [1.80, [0.8, -0.3]]], pose: "stand+hushN+hangF", gait: hop, way: [[0, 158, 318, 0.25], [0.32, 200, 336, 0.272], [1.36, 200, 336, 0.272], [1.50, 216, 336, 0.272]], in: [0, 0.2], poses: [[{word: "Ребёнка", shift: -0.04}, "stand+prayN+prayF+hr=0.24", 0.2], [1.42, "squat+headN+headF+cr=0.10+hr=0.3", 0.12]], ord: 300, emos: [[1.44, sleep, 0.1], [1.84, smile, 0.12]]}
+          - {id: gang_b, as: g1, x: 90, gy: 320, dir: 1, pose: "hit9+cr=-0.22", hold: pipe9, holdHand: N, emo: rage, look: [[0, ly], [0.12, ghost], [1.42, [0.6, -0.5]]], shiver: [[0, 0], [0.2, 0.5], [0.8, 0.2], [1.40, 1]], poses: [[0.0, "hit9+cr=0.14", 0.12], [0.86, "wide+bat9N+bat9F+cr=0.06", 0.24], [1.44, "wide+bat9N+bat9F+cr=-0.10+hr=-0.06", 0.2]], emos: [[0.12, shock, 0.05], [0.9, awe, 0.15], [1.42, fear, 0.1]], talk: 0, ord: 324, untilT: 1.735}
+          - {id: gang_a, as: g2, x: 52, gy: 318, s: 0.264, dir: 1, pose: "wide+bat9N+bat9F+ph=310+cr=-0.02", hold: pipe9, holdHand: N, emo: evil, look: [[0, ly], [0.16, ghost], [0.5, g1], [0.8, ghost], [1.48, [0.6, -0.5]]], shiver: [[0, 0], [0.2, 0.5], [0.9, 0.2], [1.40, 1]], poses: [[0.04, "wide+bat9N+bat9F+ph=310+cr=0.16", 0.12], [1.0, "wide+bat9N+bat9F+ph=310+cr=0.06", 0.24], [1.50, "wide+bat9N+bat9F+ph=310+cr=-0.10+hr=-0.06", 0.2]], emos: [[0.16, shock, 0.05], [1.05, awe, 0.15], [1.48, fear, 0.1]], talk: 0, ord: 314, untilT: 1.875}
+        props:
+          - {k: pipe9, s: 0.27, way: [[1.735, 70, 170, 0.3], [2.1, 210, 60, 11]], fromT: 1.735, untilT: 2.1, arc: 20, ord: 900}
+          - {k: pipe9, s: 0.262, way: [[1.875, 42, 170, 0.3], [2.2, 150, 70, 10]], fromT: 1.875, untilT: 2.2, arc: 16, ord: 900}
+        fx:
+          - {k: hallwin9, z: back, every: 0.8, seed: 6}
+          - {k: brawl9, z: back, at: [[60, 250, c, 0, 0.1], [186, 252, a, 1, 0.5], [112, 246, e, 0, 0.9], [214, 262, b, 1, 0.2]], dark: 0.5}
+          - {k: junk9, z: back, n: 3, v: 300, y0: 100, y1: 170, seed: 8}
+          - {k: arcs, at: ly.kneeR, follow: 1, r: 15, n: 7, t: 1.40, untilT: 1.62}
+          - {k: arcs, at: ly.kneeL, follow: 1, r: 15, n: 7, t: 1.44, untilT: 1.62}
+          - {k: rotor9, z: back, half: -1, x: 150, y: 177, r: 82, t: 1.64, d: 0.28}
+          - {k: rotor9, z: front, half: 1, x: 150, y: 177, r: 82, t: 1.64, d: 0.28}
+          - {k: thrown9, z: front, men: [{id: gang_b, t0: 1.735, t1: 2.03, from: [92, 204], to: [300, 186], arc: 12, s: 0.27, r0: 0.4, r1: 1.6}, {id: gang_a, t0: 1.875, t1: 2.19, from: [52, 202], to: [310, 186], arc: 16, s: 0.264, r0: 0.35, r1: 1.6}]}
+          - {k: impact, x: 100, y: 194, r: 24, t: 1.72, z: front, untilT: 1.87}
+          - {k: impact, x: 62, y: 190, r: 24, t: 1.86, z: front, untilT: 2.0}
+        then:
+          - at: 2.04
+            place: school_hall
+            cam: [[0, {x: 154, y: 222, z: 1.12}], [2.05, {x: 156, y: 222, z: 1.16}, 0.5]]
+            cast:
+              - {id: liyao_suit_x, as: ly, x: 124, gy: 316, s: 0.245, dir: -1, pose: rot9_6, emo: sleep, with: {breath: 3.0}, lead: legs, poses: [[2.06, rot9_5, 0.05], [2.12, rot9_4, 0.06], [2.2, nap9v, 0.25]]}
+            fx:
+              - {k: hallwin9, z: back, every: 0.7, seed: 9}
+              - {k: brawl9, z: back, at: [[60, 252, c, 0, 0.1], [100, 250, a, 1, 0.5], [84, 268, e, 0, 0.9], [160, 246, b, 1, 0.2]], dark: 0.42}
+              - {k: junk9, z: back, n: 3, v: 320, y0: 110, y1: 170, seed: 10}
+              - {k: finger9, z: back, x: 117, y: 315, r: 22}
+              - {k: lockers9, z: back, x: 174, y: 318, s: 0.27, shut: [2.30, 2.42], men: [{t: 2.20, t0: 2.02, id: gang_b, i: 0, from: [70, 186], arc: 10}, {t: 2.32, t0: 2.08, id: gang_a, i: 1, from: [40, 200], arc: 40}]}
+              - {k: impact, x: 200, y: 210, r: 20, t: 2.20, untilT: 2.34}
+              - {k: impact, x: 240, y: 210, r: 20, t: 2.32, untilT: 2.46}
+    sfx:
+      - {sound: 'ghost appears, hollow airy whoosh', level: 12.0}
+      - {sound: 'knuckles crack, electric snap of a fist', at: 1.38, level: 12.0}
+      - {sound: heavy comic slap punch hit, at: 1.73, level: 8.0}
+      - {sound: heavy comic slap punch hit, at: 1.87, level: 9.0}
+      - {sound: 'body flies across a hall, long whoosh, comic', at: 1.76, level: 13.0}
+      - {sound: 'metal locker doors slam, comic', at: 2.30, level: 9.0}
+  # 5. two men in two lockers
+  - text: "Он точно спит?!"
+    speaker: thug
+    pause_after: 0.4
+    visual:
+      template: stage2
+      shot: lockers
+      params:
+        place: school_hall
+        cam: [[0, {x: 156, y: 222, z: 1.16}], [0.02, {x: 158, y: 222, z: 1.2}, 0.65], [{word: "спит", shift: -0.06}, {x: 166, y: 222, z: 1.5}, 0.2, io], [1.0, {x: 167, y: 222, z: 1.56}, 0.72]]
+        cast:
+          - {id: liyao_suit_x, as: ly, x: 124, gy: 316, s: 0.245, dir: -1, pose: nap9v, emo: sleep, with: {breath: 3.0, mumble: [0.9, 1.7]}, lead: [[0, legs], [0.3, null]], poses: [[0.1, nap9, 0.26], [0.62, nap9s, 0.16], [0.8, nap9s2, 0.1], [0.92, nap9s, 0.1], [1.04, nap9s2, 0.1], [1.16, nap9s, 0.1], [1.28, nap9s2, 0.1], [1.40, nap9s, 0.1], [1.5, nap9, 0.2]]}
+        fx:
+          - {k: hallwin9, z: back, every: 0.7, seed: 9}
+          - {k: brawl9, z: back, at: [[60, 252, c, 0, 0.1], [100, 250, a, 1, 0.5], [84, 268, e, 0, 0.9], [160, 246, b, 1, 0.2]], dark: 0.42}
+          - {k: junk9, z: back, n: 3, v: 320, y0: 110, y1: 170, seed: 10, untilT: 0.7}
+          - {k: finger9, z: back, x: 117, y: 315, r: 22}
+          - {k: zz, x: 142, y: 252, s: 0.7, z: front}
+          - {k: lockers9, z: back, x: 174, y: 318, s: 0.27, dt: 2.57, shut: [-1, -1], men: [{t: -1, id: gang_b, i: 0, from: [0, 0]}, {t: -1, id: gang_a, i: 1, from: [0, 0]}], dent: [[0.3, 0, 0.5, 0.58], [0.44, 1, 0.45, 0.68], [0.96, 0, 0.62, 0.38], [1.3, 1, 0.4, 0.46]], eyes: 0.17}
+    sfx:
+      - {sound: 'metal pieces falling and clattering on the ground', at: 0.34, level: 14.0}
+  # 6. half a ton on two fingers; the camera turns over; the word
+  - text: "На нём костюм в полтонны. Скажет «сдаюсь» — снимется."
+    visual:
+      template: stage2
+      shot: halfton
+      params:
+        place: school_hall
+        cam: [[0, {x: 130, y: 250, z: 2.7}], [0.05, {x: 127, y: 288, z: 3.3}, 0.75, io], [{word: "полтонны", shift: -0.1}, {x: 127, y: 295, z: 3.6}, 0.16, o], [1.7, {x: 127, y: 295.5, z: 3.7}, 0.5], [2.2, {x: 130.5, y: 213, z: 5.2}, 0.24, io], [2.5, {x: 130.5, y: 213, z: 5.6}, 0.5]]
+        cast:
+          - {id: liyao_suit_x, as: ly, x: 135, dir: -1, pose: nap9, emo: sleep, with: {breath: 2.6}, poses: [[0.3, nap9b, 0.6], [1.1, nap9, 0.5]]}
+        fx:
+          - {k: hallwin9, z: back, every: 0.7, seed: 11}
+          - {k: brawl9, z: back, at: [[84, 264, b, 0, 0.1], [184, 266, a, 1, 0.5], [112, 254, e, 0, 0.9], [160, 254, c, 1, 0.2]]}
+          - {k: finger9, z: back, x: 127, y: 321, r: 20, crack: [{word: "полтонны", shift: 0.02}, {word: "полтонны", shift: 0.34}]}
+          - {k: thrown9, z: front, men: [{item: desk9, t0: 0.3, t1: 0.72, from: [62, 214], to: [106, 272], arc: 4, s: 0.17, r0: 0, r1: 3.4, dark: 0.02}]}
+          - {k: impact, x: 116, y: 268, r: 11, t: 0.72, z: front}
+          - {k: shards, x: 110, y: 270, t: 0.72, n: 36, s: 0.42, v: 90, c: "#8fa3e0", z: front}
+          - {k: dust, x: 127, y: 322, t: {word: "полтонны", shift: 0.02}, dur: 0.7, w: 50, h: 14, n: 12, s: 0.4}
+          - {k: turn9, z: front, t: 2.2, d: 0.26}
+        then:
+          - at: {word: "сдаюсь", shift: -0.06}
+            place: school_hall
+            cam: {x: 135, y: 221, z: 1.0}
+            cast: []
+            props: [{k: chest9, scr: 1, dy: 20, k0: 0.9, blink: {word: "снимется", shift: 0.02}, tease: 3.56, says: [[-9, "СДАВАЙСЯ", "#ff5f80"], [3.08, ""], [3.14, "СДАВАЙСЯ", "#ff5f80"], [3.26, ""], [3.32, "СДАВАЙСЯ", "#ff5f80"]], push: 0.005}]
+            fx: [{k: flip9, z: back, blur: 2, men: [[34, 268, a, 0, 0], [238, 270, b, 1, 0.6], [135, 280, e, 0, 0.3]], s: 0.34, junk: {}}]
+    sfx:
+      - {sound: 'steel suit creaks, floor tile cracks', level: 11.0}
+      - {sound: 'wooden stool bonk, comic', at: 0.72, level: 11.0}
+      - {sound: 'dark whoosh and a heavy drop', at: 2.18, level: 13.0}
+      - {sound: heavy electronic lock clicks open, at: {word: снимется}, level: 14.0}
+  # 7. the tape is not for snoring
+  - text: "Рот он заклеил, чтобы мертвец не сдался за него."
+    visual:
+      template: stage2
+      shot: tape
+      params:
+        place: school_hall
+        cam: [[0, {x: 134, y: 248, z: 3.9}], [0.05, {x: 134, y: 249, z: 4.7}, 1.4]]
+        cast:
+          - {id: liyao_suit_x, as: ly, x: 135, dir: -1, pose: nap9, emo: sleep, with: {mumble: [0.08, 1.5], lips: 1}, lead: mouth, leadA: 0.3, shiver: [[0, 0.3]], emos: [[0.5, focus, 0.3], [0.95, sleep, 0.2]]}
+        fx:
+          - {k: hallwin9, z: back, every: 0.7, seed: 12}
+          - {k: brawl9, z: back, at: [[100, 262, b, 0, 0.1], [172, 264, a, 1, 0.5]]}
+          - {k: turn9, z: front, t: -1}
+        then:
+          - at: {word: "мертвец", shift: -0.12}
+            place: school_hall
+            cam: [[0, {x: 160, y: 240, z: 1.9}], [1.45, {x: 160, y: 240, z: 2.02}, 2.2]]
+            cast:
+              - {id: liyao_suit_x, as: ly, x: 135, dir: -1, pose: nap9, emo: sleep, with: {mumble: [1.0, 2.2], breath: 2.2, lips: 1, jerk: 2.96}, shiver: [[0, 0], [2.94, 0.9], [3.2, 0]], poses: [[1.7, nap9b, 0.4], [2.4, nap9, 0.3], [2.95, nap9k, 0.08], [3.15, nap9, 0.3]]}
+              - {id: master, as: ghost, ghost: true, way: [[0, 198, 372, 0.27], [2.0, 198, 372, 0.27], [2.4, 188, 372, 0.27], [2.97, 188, 372, 0.27], [3.08, 200, 370, 0.27]], gait: slide, dir: -1, emo: shock, look: [[0, ly], [3.3, cam]], pose: "stand+chestN+hangF", ord: 400, poses: [[2.06, "stand+pluck9N+hangF+cr=0.10", 0.40], [2.98, "stand+stopN+openF+cr=-0.16", 0.07], [3.3, "stand+chestN+hangF", 0.2]], emos: [[2.0, sly, 0.15], [2.98, shock, 0.04]], talk: 0}
+            fx:
+              - {k: hallwin9, z: back, every: 0.7, seed: 13}
+              - {k: brawl9, z: back, at: [[84, 262, b, 0, 0.1], [222, 266, a, 1, 0.5], [112, 252, e, 0, 0.9], [170, 252, c, 1, 0.2]], dark: 0.45}
+              - {k: junk9, z: back, n: 3, v: 320, y0: 160, y1: 210, seed: 14}
+              - {k: finger9, z: back, x: 127, y: 321}
+              - {k: impact, at: ly.mouth, r: 9, t: 2.97, z: front, untilT: 3.12}
+    sfx:
+      - {sound: 'muffled angry mumbling through tape, comic', level: 11.0}
+      - {sound: 'wooden stool bonk, comic', at: 2.96, level: 14.0}
+  # 8. the bell
+  - text: "М-м… Обед уже?"
+    speaker: li_yao
+    pause_after: 0.5
+    visual:
+      template: stage2
+      shot: bell
+      params:
+        place: school_hall
+        cam: [[0, {x: 150, y: 206, z: 1.5}], [0.05, {x: 150, y: 206, z: 1.58}, 0.6]]
+        cast:
+          - {id: liyao_suit_x, as: ly, x: 135, dir: -1, pose: nap9, emo: sleep, with: {mumble: [0.12, 0.4]}, poses: [[0.04, nap9v, 0.10], [0.20, nap9k, 0.12], [0.33, down9, 0.12], [0.45, down9b, 0.12]], emos: [[0.14, peek, 0.08]], ord: 322}
+          - {id: pupil_a, as: last, x: 78, gy: 300, s: 0.24, dir: -1, pose: "stand+guardN+hangF+cr=0.2", emo: tired, acts: [[0.05, faint]], talk: 0, ord: 300}
+        props: [{k: bell9, x: 196, y: 130, s: 0.3, under: mid}]
+        fx:
+          - {k: sound9, z: back, x: 196, y: 130, r0: 22, r1: 60, n: 5, arc: [[0, 3.14]]}
+          - {k: fallen9, z: back, lit: [99, 1], at: [[40, 254, gang_a, lie, 0], [74, 250, pupil_b, prone, 1], [178, 252, gang_c, prone, 0], [212, 256, pupil_a, lie, 1], [108, 258, gang_b, prone, 0], [56, 274, pupil_a, prone, 0], [96, 280, gang_c, lie, 1], [190, 276, pupil_b, lie, 0], [226, 284, gang_a, prone, 1], [44, 300, gang_b, lie, 0], [214, 306, pupil_a, prone, 1], [78, 304, pupil_b, lie, 1]]}
+          - {k: fallen9, z: front, lit: [99, 1], at: [[66, 344, gang_c, lie, 0], [206, 348, gang_a, lie, 1]]}
+          - {k: finger9, z: back, x: 127, y: 321}
+        then:
+          - at: {word: "Обед", shift: -0.12}
+            place: school_hall
+            cam: [[0, {x: 118, y: 208, z: 2.0}], [{word: "Обед", shift: 0.34}, {x: 116, y: 230, z: 1.36}, 0.3, io], [1.4, {x: 115, y: 230, z: 1.42}, 0.7]]
+            cast:
+              - {id: liyao_suit_x, as: ly, x: 135, gy: 316, s: 0.262, dir: 1, pose: "stand+mouthN+hangF", emo: sleep, with: {breath: 0, rip: {word: "Обед", shift: 0.03}}, acts: [[{word: "Обед", shift: -0.08}, land, {h: 60}]], armR: [[{word: "Обед", shift: 0.0}, wideN, 0.09], [{word: "уже", shift: 0.02}, headN, 0.2], [1.72, null, 0.2]], poses: [[1.72, up2, 0.25]], look: [[0, down], [0.95, [-0.7, 0.3]], [1.3, [0.7, 0.2]], [1.66, up]], emos: [[{word: "Обед", shift: 0.03}, shock, 0.05], [0.95, tired, 0.2], [1.68, yawn, 0.15]], holds: [[0, tape9, N], [{word: "уже"}, null]], idle: 1}
+            props:
+              - {k: tape9, x: 96, y: 206, s: 0.262, drop: [{word: "уже"}, 318, 0.1], fromT: {word: "уже"}, spin: 0.6, vx: -6}
+            fx:
+              - {k: dust, x: 135, y: 318, t: 0.6, dur: 0.7, w: 120, h: 34, n: 18}
+              - {k: fallen9, z: back, lit: [{word: "Обед", shift: 0.12}, 0.34], at: [[40, 254, gang_a, lie, 0], [74, 250, pupil_b, prone, 1], [178, 252, gang_c, prone, 0], [212, 256, pupil_a, lie, 1], [108, 258, gang_b, prone, 0], [56, 274, pupil_a, prone, 0], [96, 280, gang_c, lie, 1], [190, 276, pupil_b, lie, 0], [226, 284, gang_a, prone, 1], [44, 300, gang_b, lie, 0], [214, 306, pupil_a, prone, 1], [78, 304, pupil_b, lie, 1]]}
+              - {k: spot, z: back, x0: 40, y0: 60, x: 120, y: 290, w: 120, a: 0.6, in: [{word: "Обед", shift: 0.12}, 0.34]}
+              - {k: fallen9, z: front, lit: [{word: "Обед", shift: 0.2}, 0.34], at: [[66, 344, gang_c, lie, 0], [206, 348, gang_a, lie, 1]]}
+    sfx:
+      - {sound: school bell rings, level: 10.0}
+      - {sound: 'tape ripped off, comic', at: {word: Обед}, level: 11.0}
+      - {sound: 'last small stones fall, dust settles', at: 1.3, level: 13.0}
+  # 9. the canteen: a tray through the fight
+  - text: "Извините. Извините. Компот свободен?"
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: tray
+      params:
+        place: canteen
+        cam: [[0, {x: 90, y: 236, z: 1.46}], [0.1, {x: 96, y: 234, z: 1.46}, 0.8, l], [0.9, {x: 158, y: 232, z: 1.54}, 1.6, l]]
+        cast:
+          - {id: liyao_suit, as: ly, dir: 1, pose: "stand+trayN9+hangF", hold: tray9, holdHand: N, emo: smile, look: [[0, fwd], [0.9, down], [2.0, fwd]], way: [[0, 58, 322, 0.26], [0.45, 94, 322, 0.26], [0.95, 106, 322, 0.26], [2.5, 178, 322, 0.26]], acts: [[0.62, leanback], [1.86, duck]], ord: 325}
+          - {id: gang_b, as: a1, gait: slide, way: [[0, 40, 336, 0.28], [1.4, 40, 336, 0.28], [1.95, 14, 336, 0.28]], dir: 1, pose: guard, emo: rage, acts: [[0.62, jab, {"on": b1, pow: 0.5}], [1.0, cross, {"on": b1, react: none, pow: 0.9}]], look: b1, talk: 0, ord: 320}
+          - {id: pupil_b, as: b1, x: 157, gy: 336, s: 0.28, dir: -1, pose: guard, emo: angry, acts: [[1.01, faint]], emos: [[1.0, pain, 0.04]], look: a1, talk: 0, ord: 319}
+          - {id: gang_c, as: c1, x: 230, gy: 334, s: 0.28, dir: 1, pose: "wide+grabN+grabF", emo: rage, talk: 0, ord: 318, acts: [[1.72, throw]], dirs: [[1.76, -1, 0.1]]}
+        fx:
+          - {k: hallwin9, z: back, every: 0.7, seed: 1}
+          - {k: brawl9, z: back, s: 0.19, at: [[40, 284, a, 0, 0], [96, 280, e, 1, 0.5], [176, 282, c, 0, 0.8], [232, 286, b, 1, 0.3]], dark: 0.35}
+          - {k: junk9, z: back, n: 5, v: 300, y0: 90, y1: 146, items: [chair9, "@pupil_a", chair9], seed: 2}
+          - {k: thrown9, z: back, men: [{id: pupil_a, t0: 1.62, t1: 2.3, from: [256, 108], to: [36, 96], arc: 10, s: 0.24, r0: -1.35, r1: -1.75}]}
+        then:
+          - at: {word: "Компот", shift: -0.16}
+            place: canteen
+            cam: [[0, {x: 141, y: 190, z: 2.1}], [{word: "Компот", shift: -0.05}, {x: 141, y: 189, z: 2.25}, 0.2, o], [3.1, {x: 141, y: 189, z: 2.35}, 0.7]]
+            cast:
+              - {id: liyao_suit, as: ly, x: 130, gy: 322, dir: 1, pose: "stand+trayN9+hangF", emo: smile, look: [[0, down], [{word: "свободен", shift: -0.02}, [0.6, -0.2]], [3.35, cam]], armL: [[0, hangF], [{word: "Компот", shift: -0.12}, catchF9, 0.1], [{word: "свободен", shift: -0.05}, show9F, 0.2], [3.56, drinkF, 0.2]], holds: [[0, null, N], [{word: "Компот", shift: 0.02}, glass9, F]], emos: [[{word: "свободен"}, happy, 0.15]], idle: 1}
+              - {id: gang_a, as: e1, x: 190, gy: 316, s: 0.25, dir: -1, pose: guard, emo: rage, soft: 0.8, talk: 0, ord: 200, way: [[2.9, 190, 316, 0.25], [3.7, 90, 316, 0.25]]}
+            props:
+              - {k: tray9, at: ly.handR, x: 0, y: -2, s: 0.27, ord: 890}
+              - {k: glass9, s: 0.27, way: [[{word: "Компот", shift: -0.16}, 214, 96, -1.5], [{word: "Компот", shift: 0.02}, 181, 171, 0]], ease: l, untilT: {word: "Компот", shift: 0.02}, ord: 900}
+            fx:
+              - {k: hallwin9, z: back, every: 0.7, seed: 1}
+              - {k: brawl9, z: back, s: 0.2, at: [[96, 286, b, 0, 0], [180, 286, a, 1, 0.7]], dark: 0.35}
+              - {k: junk9, z: back, n: 4, v: 300, y0: 130, y1: 190, items: [chair9, "@pupil_a"], seed: 3}
+              - {k: drops9, z: front, x: 181, y: 158, t: {word: "Компот", shift: 0.02}, n: 14}
+              - {k: impact, x: 181, y: 168, r: 11, t: {word: "Компот", shift: 0.02}}
+    sfx:
+      - {sound: 'school desks crash, crowd yells and fights', level: 13.0}
+      - {sound: 'body flies across a hall, long whoosh, comic', at: 1.66, level: 12.0}
+      - {sound: 'a glass caught in the air, liquid splash', at: {word: Компот}, level: 11.0}
+  # 10. one whole table under a dome
+  - text: "Страховка от переломов, недорого?"
+    speaker: zheng
+    visual:
+      template: stage2
+      shot: dome
+      params:
+        place: canteen
+        bgzoom: 1
+        cam: [[0, {x: 146, y: 221, z: 1.62}], [0.05, {x: 144, y: 216, z: 1.78}, 0.9], [1.12, {x: 137, y: 211, z: 1.92}, 0.14, o], [{word: "недорого", shift: -0.05}, {x: 142, y: 211, z: 1.98}, 0.2, io], [2.0, {x: 143, y: 211, z: 2.04}, 0.6]]
+        cast:
+          - {id: zheng_dongming, as: zh, x: 170, gy: 306, s: 0.226, dir: -1, under: mid, pose: "stand+eatN+leaf9F", hold: bun, holdHand: N, emo: calm, look: [[0, down], [0.15, cam], [1.24, [-0.8, -0.1]], [1.5, cam]], armL: [[0, eatN], [0.14, chestN, 0.14], [1.44, eatN, 0.13], [1.72, chestN, 0.13], [2.40, eatN, 0.12]], armR: [[0, lowF], [0.10, leaf9F, 0.2]], emos: [[0.15, sly, 0.15]], acts: [[0.02, nod], [1.52, nod]]}
+        props:
+          - {k: card9z, x: 110, y: 244, s: 0.155, ord: 313}
+          - {k: insurance, at: zh.handR, x: 0, y: -8, s: 0.226, ord: 304}
+          - {k: ticket, at: zh.chest, x: -4, y: 2, s: 0.09, ord: 301}
+        fx:
+          - {k: hallwin9, z: back, every: 0.7, seed: 4}
+          - {k: brawl9, z: back, s: 0.175, at: [[84, 266, a, 0, 0], [140, 260, e, 1, 0.5], [206, 268, c, 0, 0.8]], dark: 0.45}
+          - {k: splat9, z: back, id: pupil_b, x: 114, y: 227, s: 0.16, t0: 0.84, t: 1.20, from: [84, 120, 0.04], slide: [1.44, 20, 0.8]}
+          - {k: dome, x: 135, y: 312, r: 118, tall: 1.6, t: -1, hit: 1.20}
+          - {k: thrown9, z: front, men: [{item: chair9, t0: 0.20, t1: 0.52, from: [262, 90], to: [204, 142], arc: 14, s: 0.2, r0: 0, r1: -3}, {item: chair9, t0: 0.52, t1: 1.0, from: [204, 142], to: [276, 260], arc: 30, s: 0.2, r0: -3, r1: 4, trail: 0}]}
+          - {k: impact, x: 202, y: 144, r: 11, t: 0.52, z: front}
+    sfx:
+      - {sound: 'hologram electronic hum, soft and steady', level: 14.0}
+      - {sound: 'wooden stool bonk, comic', at: 0.52, level: 12.0}
+      - {sound: 'body bumps into a glass dome and slides down, squeak, comic', at: 1.19, level: 9.0}
+  # 11. two at the table
+  - text: "Дорого, Чжэн. Хэлиана не видел?"
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: table
+      params:
+        place: canteen
+        bgzoom: 1
+        blur: 0
+        cam: [[0, {x: 122, y: 192, z: 2.1}], [0.05, {x: 121, y: 190, z: 2.26}, 1.1], [{word: "Хэлиана", shift: -0.05}, {x: 120, y: 186, z: 2.4}, 0.3, io], [1.9, {x: 120, y: 186, z: 2.48}, 0.9]]
+        cast:
+          - {id: liyao_suit, as: ly, x: 102, gy: 302, s: 0.232, dir: 1, under: mid, pose: "stand+eatN+tableF", emo: happy, hold: bun, holdHand: N, look: [[0, [0.5, 0.2]], [0.5, zh], [{word: "Хэлиана", shift: -0.05}, [0.7, -0.5]], [2.2, zh]], armR: [[0, eatN], [0.16, nudge9N, 0.16], [0.40, nudge9b, 0.16], [0.86, eatN, 0.18], [1.26, chestN, 0.16], [2.36, eatN, 0.16]], emos: [[1.4, think, 0.2], [2.2, smile, 0.2]]}
+          - {id: zheng_dongming, as: zh, x: 158, gy: 306, s: 0.226, dir: -1, under: mid, pose: "stand+leafO9+tableF", hold: insurance, holdHand: N, emo: calm, look: [[0, ly], [1.5, [-0.6, -0.5]], [2.2, ly]], armL: [[0, leafO9], [0.42, leafB9, 0.18], [1.5, lowN, 0.25]], emos: [[0.55, sad, 0.15], [2.1, sly, 0.2]], acts: [[0.5, flinch, {pow: 0.3}], [2.3, shake]]}
+          - {id: helian, as: hth, x: 131, gy: 238, s: 0.152, dir: -1, pose: "proud", emo: smirk, look: [-0.5, 0.2], clip: [131, 141, 12.8], fromT: 1.52, untilT: 2.62, in: [1.52, 0.12], talk: 0, noshadow: 1, ord: 901}
+        props:
+          - {k: ticket, at: zh.chest, x: -3, y: 1, s: 0.10, ord: 307}
+          - {k: tray9, bun: 0, x: 96, y: 231, s: 0.2, ord: 313}
+          - {k: cloud9, x: 131, y: 141, s: 0.152, to: [-104, 60], fromT: 1.46, untilT: 2.68, in: [1.46, 0.12], ord: 900}
+        fx:
+          - {k: hallwin9, z: back, every: 0.7, seed: 5}
+          - {k: brawl9, z: back, s: 0.18, at: [[84, 268, a, 0, 0.4], [136, 262, c, 1, 0.5], [196, 268, e, 0, 0.8]], dark: 0.42}
+          - {k: junk9, z: back, n: 4, v: 300, y0: 110, y1: 170, items: [chair9, "@pupil_a"], seed: 6}
+          - {k: thrown9, z: front, men: [{item: chair9, t0: 0.62, t1: 0.96, from: [250, 96], to: [196, 150], arc: 8, s: 0.2, r0: 0, r1: -3}, {item: chair9, t0: 0.96, t1: 1.4, from: [196, 150], to: [262, 250], arc: 30, s: 0.2, r0: 3, r1: -2, trail: 0}]}
+          - {k: impact, x: 192, y: 150, r: 9, t: 0.96, z: front, untilT: 1.12}
+          - {k: dome, x: 135, y: 312, r: 118, tall: 1.6, t: -1, hit: 0.96}
+    sfx:
+      - {sound: 'dishes clatter, crab shell crunches, comic', at: 0.42, level: 14.0}
+      - {sound: 'wooden stool bonk, comic', at: 0.96, level: 13.0}
+  # 12. all the heads turn
+  - text: "Ли Яо, а мой не нужен?"
+    speaker: zheng
+    visual:
+      template: stage2
+      shot: offer
+      params:
+        place: canteen
+        cam: [[0, {x: 146, y: 180, z: 2.6}], [0.05, {x: 145, y: 180, z: 2.7}, 0.9], [{word: "мой", shift: -0.02}, {x: 138, y: 180, z: 2.3}, 0.22, o], [1.5, {x: 138, y: 180, z: 2.38}, 0.6]]
+        cast:
+          - {id: zheng_dongming, as: zh, x: 164, gy: 318, s: 0.25, dir: -1, pose: "stand+fanN9+hangF", hold: ticket, holdHand: N, emo: sly, look: [[0, [-0.8, 0.1]], [{word: "мой"}, cam], [1.75, [-0.9, -0.1]]], armL: [[0, fanN9], [0.3, fanN9b, 0.14], [0.52, fanN9, 0.14], [0.74, fanN9b, 0.14], [0.98, swM9, 0.2], [1.26, swO9, 0.2], [1.52, swM9, 0.2], [1.80, swO9, 0.2]], ord: 400}
+          - {id: gang_b, as: a, x: 80, gy: 300, s: 0.2, dir: 1, pose: guard, emo: rage, soft: 0.5, acts: [[0.45, jab, {"on": b, pow: 0.3, star: 0}]], look: [[0, b], [1.10, [0.7, -0.5]], [1.32, [-0.1, 0.1]], [1.58, [0.7, -0.5]], [1.86, [-0.1, 0.1]]], emos: [[1.10, greedy, 0.08]], poses: [[1.10, stand, 0.12]], talk: 0}
+          - {id: pupil_b, as: b, x: 112, gy: 296, s: 0.2, dir: -1, pose: block, emo: angry, soft: 0.5, look: [[0, a], [1.13, [0.7, -0.5]], [1.35, [-0.3, 0.1]], [1.61, [0.7, -0.5]], [1.89, [-0.3, 0.1]]], dirs: [[1.10, 1, 0.12]], emos: [[1.13, greedy, 0.08]], poses: [[1.10, stand, 0.12]], talk: 0}
+          - {id: gang_c, as: c, x: 140, gy: 286, s: 0.185, dir: 1, pose: guard, emo: rage, soft: 0.5, acts: [[0.62, jab, {"on": d, pow: 0.3, star: 0}]], look: [[0, d], [1.16, [0.3, -0.6]], [1.38, [-0.7, 0.1]], [1.64, [0.3, -0.6]], [1.92, [-0.7, 0.1]]], emos: [[1.16, greedy, 0.08]], poses: [[1.12, stand, 0.12]], talk: 0}
+          - {id: pupil_a, as: d, x: 194, gy: 294, s: 0.195, dir: -1, pose: block, emo: shout, soft: 0.5, look: [[0, c], [1.19, [-0.3, -0.6]], [1.41, [-0.9, 0.1]], [1.67, [-0.3, -0.6]], [1.95, [-0.9, 0.1]]], emos: [[1.18, greedy, 0.08]], poses: [[1.12, stand, 0.12]], talk: 0}
+        fx:
+          - {k: hallwin9, z: back, every: 0.7, seed: 7}
+          - {k: junk9, z: back, n: 4, v: 320, y0: 120, y1: 190, items: [chair9, "@pupil_a"], seed: 8, untilT: 1.1}
+    sfx:
+      - {sound: 'glowing hands magic shimmer, rising sparkles', at: 0.2, level: 14.0}
+      - {sound: 'angry gust with a deep thump', at: {word: "мой", shift: 0.04}, level: 12.0}
+  # 13. the glass on a head, he goes into the light
+  - text: "Мне нужен его."
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: leave
+      params:
+        place: canteen
+        cam: [[0, {x: 114, y: 216, z: 1.9}], [0.40, {x: 142, y: 228, z: 1.5}, 0.36, io], [0.76, {x: 150, y: 230, z: 1.5}, 0.4]]
+        cast:
+          - {id: gang_c, as: g, x: 104, gy: 330, s: 0.27, dir: -1, pose: kneelslump, emo: pain, talk: 0, ord: 300, look: up}
+          - {id: liyao_suit, as: ly, dir: 1, pose: "stand+hangN+trayF9", hold: tray9, holdHand: F, emo: smile, look: [[0, [-0.7, 0.4]], [0.46, fwd]], armR: [[0, high9N], [0.10, put9N, 0.22], [0.40, let9N, 0.1], [0.56, null, 0.2]], way: [[0, 124, 322, 0.265], [0.44, 126, 322, 0.265], [1.17, 204, 316, 0.255]], ord: 322, light: null}
+        props:
+          - {k: glass9, full: 0, at: ly.handR, x: -2, y: -6, s: 0.27, untilT: 0.32, ord: 990}
+          - {k: glass9, full: 0, s: 0.27, x: 92, y: 187, fromT: 0.32, ord: 990, bob: 0.4, bobV: 9}
+        fx:
+          - {k: door9, z: back, x: 196, w: 52, y0: 104, y1: 306}
+          - {k: dents9, z: back, list: [[0.6, 142, 325, 9], [0.80, 164, 322, 9], [1.0, 186, 323, 9]]}
+          - {k: dust, x: 150, y: 326, t: 0.6, dur: 0.5, w: 50, h: 16, n: 9, s: 0.7}
+          - {k: dust, x: 182, y: 324, t: 0.9, dur: 0.5, w: 50, h: 16, n: 9, s: 0.7}
+          - {k: brawl9, z: back, s: 0.18, at: [[84, 276, a, 0, 0.4], [150, 272, c, 1, 0.5]], dark: 0.4}
+          - {k: junk9, z: back, n: 4, v: 300, y0: 120, y1: 180, items: [chair9, "@pupil_a"], seed: 9}
+    sfx:
+      - {sound: 'heavy steel footsteps, floor cracks', level: 9.0}
+  # 14. the board
+  - text: "Внимание! Остался один билет!"
+    speaker: anchor
+    visual:
+      template: stage2
+      shot: board
+      params:
+        place: stairs
+        cam: [[0, {x: 139, y: 206, z: 1.2}], [0.05, {x: 137, y: 212, z: 1.14}, 1.4], [{word: "один", shift: -0.05}, {x: 139, y: 198, z: 1.28}, 0.16, o], [1.8, {x: 139, y: 198, z: 1.33}, 0.8]]
+        cast: []
+        props:
+          - {k: board9, x: 150, y: 116, s: 0.25, fall: 0.22, down: {word: "один"}, ord: 200}
+        fx:
+          - {k: roll9, z: mid, men: [[-0.75, 128, 60, pupil_b], [-0.4, 140, 206, gang_c], [0.0, 134, 96, pupil_a], [0.42, 140, 186, gang_a], [0.8, 130, 66, gang_b], [1.2, 138, 210, pupil_b], [1.55, 134, 110, gang_c]]}
+          - {k: fallen9, z: back, at: [[48, 318, pupil_a, lie, 0], [222, 322, gang_a, lie, 1]]}
+          - {k: sound9, z: front, x: 74, y: 160, r0: 8, r1: 44, n: 4, arc: [[3.14, 0.8]], untilT: 1.1}
+          - {k: sound9, z: front, x: 226, y: 160, r0: 8, r1: 44, n: 4, arc: [[0, 0.8]], untilT: 1.1}
+          - {k: ring, x: 150, y: 178, r: 70, t: {word: "один", shift: 0.02}, z: front}
+          - {k: dust, x: 135, y: 330, w: 240, h: 50, n: 16, s: 1.2}
+    sfx:
+      - {sound: 'school loudspeaker crackles, a gong', level: 11.0}
+      - {sound: 'metal pieces falling and clattering on the ground', at: 0.8, level: 13.0}
+      - {sound: 'heavy bag and body fall flat, apples roll, comic', at: 1.1, level: 13.0}
+  # 15. the last one is his
+  - text: "Последний — мой. Сдавайся, мусор."
+    speaker: helian
+    visual:
+      template: stage2
+      shot: throne
+      params:
+        place: stairs
+        cam: [[0, {x: 140, y: 184, z: 2.2}], [0.05, {x: 140, y: 182, z: 2.32}, 1.2], [{word: "Сдавайся", shift: -0.1}, {x: 138, y: 174, z: 3.2}, 0.16, o], [1.55, {x: 138, y: 174, z: 3.36}, 0.5]]
+        cast:
+          - {id: helian, as: hel, x: 138, gy: 322, dir: -1, pose: "proud+fanN9+hipF", hold: ticket, holdHand: N, emo: smirk, look: [[0, [-0.5, 0.5]], [0.5, down], [1.06, cam], [1.6, [-0.2, 0.5]]], armL: [[0, lowN], [0.03, fanN9, 0.15], [0.24, fanN9b, 0.12], [0.38, fanN9, 0.12], [0.62, cheek9N, 0.16], [1.12, fanN9b, 0.14], [1.3, lowN, 0.16]], emos: [[0.6, happy, 0.12], [1.12, smirk, 0.1], [{word: "Сдавайся"}, scorn, 0.1], [1.95, evil, 0.1]], acts: [[1.72, nod]]}
+        fx:
+          - {k: one9, z: back}
+          - {k: rise, x: 138, y: 322, w: 150, n: 16}
+        then:
+          - at: {word: "мусор", shift: -0.04}
+            place: stairs
+            cam: [[0, {x: 135, y: 222, z: 1.04}], [2.04, {x: 135, y: 220, z: 1.10}, 0.6]]
+            cast:
+              - {id: helian, as: hel, x: 136, gy: 200, s: 0.15, dir: front, pose: "proud+wideN+hipF", hold: ticket, holdHand: N, emo: scorn, look: down, ord: 100}
+              - {id: liyao_suit, as: ly, x: 70, gy: 334, s: 0.23, dir: 1, pose: "stand+lowN+trayF9", hold: bun, holdHand: N, emo: smile, look: [0.7, -0.7], armR: [[0, lowN], [2.2, eatN, 0.18]], ord: 334}
+            props: [{k: tray9, bun: 0, at: ly.handL, x: 0, y: -1.5, s: 0.23, ord: 331}]
+            fx:
+              - {k: one9, z: back}
+              - {k: fallen9, z: back, at: [[214, 322, gang_a, lie, 1], [186, 334, pupil_b, lie, 1]]}
+              - {k: rise, x: 135, y: 200, w: 90, n: 14}
+    sfx:
+      - {sound: 'cold breath behind the ear, ice creaks', at: 0.1, level: 13.0}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: мусор}, level: 12.0}
+  # 16. an octopus?
+  - text: "Привет! Осьминога будешь?"
+    speaker: li_yao
+    pause_after: 0.9
+    cuts: 2
+    visual:
+      template: stage2
+      shot: octo
+      params:
+        place: stairs
+        cam: [[0, {x: 140, y: 184, z: 2.2}], [0.05, {x: 140, y: 184, z: 2.3}, 0.66], [0.72, {x: 175, y: 163, z: 4.4}, 0.24, i]]
+        cast:
+          - {id: liyao_suit, as: ly, x: 136, dir: 1, pose: "stand+offerN9+hangF", hold: octo9, holdHand: N, emo: happy, look: [[0, [0.6, -0.4]], [0.5, cam]], armL: [[0, waveF], [0.62, hangF, 0.2]], acts: [[0.3, nod]]}
+        fx: [{k: one9, z: back}, {k: steam, x: 178, y: 176, w: 26, h: 30, n: 8, s: 0.6}]
+        then:
+          - at: {word: "Осьминога", shift: 0.12}
+            place: restaurant
+            cam: [[0, {x: 151, y: 141, z: 3.1}], [1.10, {x: 150, y: 172, z: 2.1}, 0.26, io], [1.42, {x: 150, y: 172, z: 2.2}, 0.45]]
+            cast:
+              - {id: helian_octo, as: hel, x: 150, gy: 330, dir: 1, pose: "wide+rage9N", emo: rage, look: [[0, [0.8, -0.1]]], shiver: 0.6, talk: 0, armR: [[0, rage9N], [1.16, fistDownN, 0.1], [1.34, rage9N, 0.1], [1.54, fistDownN, 0.1]]}
+            props: [{k: icepile, x: 150, y: 334, s: 0.24, w: 620, h: 210, n: 44, ord: 340}]
+            fx: [{k: mem9, z: front, text: "ВТОРАЯ СЕРИЯ", x: 152}, {k: steam, x: 150, y: 300, w: 120, h: 40, n: 10, s: 1}]
+          - at: {word: "будешь", edge: end, shift: 0.14}
+            place: stairs
+            cam: [[0, "face:hel", 0, io, {k: 0.86, dx: 10}], [1.86, "face:hel", 0.55, io, {k: 1.0, dx: 10}]]
+            cast:
+              - {id: helian, as: hel, x: 138, dir: -1, pose: "stand+fistN+fistF", emo: cold, look: [[0, cam]], stare: 1, halves: [1.88, 0.55], shiver: [[0, 0.2], [2.0, 0.8]], emos: [[2.08, angry, 0.12]]}
+    sfx:
+      - {sound: 'wet tentacle slap, comic', at: {word: Осьминога, shift: 0.12}, level: 10.0}
+      - {sound: 'tension rises and breaks off', at: 1.84, level: 13.0}
+  # 17. three of the best close round him
+  - text: "Слышал? Сдавайся, пока целый!"
+    speaker: thug
+    cuts: 2
+    visual:
+      template: stage2
+      shot: ring
+      params:
+        place: stairs
+        cam: [[0, {x: 134, y: 228, z: 1.46}], [0.05, {x: 130, y: 208, z: 1.30}, 0.6], [0.7, {x: 129, y: 203, z: 1.36}, 0.9]]
+        cast:
+          - {id: liyao_suit, as: ly, x: 124, gy: 326, s: 0.245, dir: 1, pose: "stand+trayB9+drinkF", hold: bun, holdHand: F, emo: smile, look: [[0, fwd], [0.45, [-0.7, -0.5]], [1.0, [0.7, -0.6]]], armL: [[0, drinkF], [0.5, chestF, 0.2], [1.1, drinkF, 0.2]], acts: [[1.3, nod]], ord: 330}
+          - {id: gang_b9, as: a, dir: -1, pose: "wide+fistN+fistF", emo: evil, look: ly, way: [[0, 282, 320, 0.292], [0.55, 214, 320, 0.292]], poses: [[0.1, fists, 0.15], [0.72, tell, 0.2], [1.24, fists, 0.12]], ord: 326}
+          - {id: gang_a9, as: b, dir: 1, pose: "wide+hipN+hipF", emo: grin, look: ly, way: [[0, 4, 318, 0.292], [0.5, 84, 318, 0.292]], poses: [[0.62, fists, 0.12], [1.0, cross2, 0.25]], talk: 0, ord: 325}
+          - {id: gang_c9, as: c, dir: front, pose: "wide+fistN+fistF", emo: evil, look: down, way: [[0, 144, 290, 0.25], [0.4, 144, 306, 0.285]], poses: [[1.0, fists, 0.12]], talk: 0, ord: 300}
+        props: [{k: post9, x: 174, y: 324, s: 0.27, ord: 322}, {k: tray9, bun: 0, at: ly.handR, x: 0, y: -1.5, s: 0.245, ord: 331}]
+        fx:
+          - {k: one9, z: back}
+          - {k: fallen9, z: back, at: [[34, 292, pupil_a, lie, 0], [236, 290, pupil_b, prone, 1]]}
+          - {k: dust, x: 80, y: 322, t: 0.5, dur: 0.6, w: 70, h: 20, n: 10}
+          - {k: dust, x: 212, y: 322, t: 0.55, dur: 0.6, w: 70, h: 20, n: 10}
+        then:
+          - at: {word: "Сдавайся", shift: -0.1}
+            place: stairs
+            cam: [[0, {x: 136, y: 153, z: 2.7}], [1.55, {x: 136, y: 155, z: 2.92}, 1.0]]
+            fx: [{k: one9, z: back}]
+            cast:
+              - {id: gang_c9, as: c, x: 134, gy: 306, s: 0.27, dir: front, pose: "fists+cr=0.2", emo: evil, look: [0, 0.9], talk: 0, ord: 200, acts: [[1.9, laugh]]}
+              - {id: gang_a9, as: b, x: 100, gy: 322, s: 0.275, dir: 1, pose: "cross2+cr=0.42+hr=0.2", emo: grin, look: [0.4, 0.9], talk: 0, ord: 300, poses: [[2.0, "fists+cr=0.42+hr=0.2", 0.2]]}
+              - {id: gang_b9, as: a, x: 174, gy: 324, s: 0.28, dir: -1, pose: "tell+cr=0.42+hr=0.2", emo: evil, look: [-0.4, 0.9], ord: 301, poses: [[1.9, "fists+loadN+cr=0.45+hr=0.2", 0.2]]}
+          - at: {word: "целый", shift: -0.14}
+            place: stairs
+            cam: [[0, {x: 142, y: 214, z: 1.42}], [2.66, {x: 151, y: 210, z: 1.5}, 0.12, o], [2.9, {x: 152, y: 207, z: 1.54}, 0.55]]
+            cast:
+              - {id: liyao_suit, as: ly, x: 122, gy: 326, s: 0.25, dir: 1, pose: "stand+trayB9+chestF", hold: bun, holdHand: F, emo: smile, look: [[0, [0.7, -0.5]], [2.74, [0.9, 0]], [3.1, cam]], armL: [[0, chestF], [2.86, drinkF, 0.16]], acts: [[3.12, nod]], ord: 330}
+              - {id: gang_b9, as: a, x: 218, gy: 324, s: 0.292, dir: -1, pose: "wide+loadN+guardF", emo: rage, look: [[0, ly], [2.9, [-0.5, 0.2]]], acts: [[2.66, cross, {at: [178, 198], star: 1, pow: 1.4}]], emos: [[2.92, pain, 0.12]], ord: 326}
+              - {id: gang_a9, as: b, x: 64, gy: 318, s: 0.285, dir: 1, pose: "squat+fistN+fistF+cr=0.1", emo: evil, look: [[0, ly], [2.7, a]], poses: [[2.70, "squat+headN+headF+cr=0.36", 0.12]], emos: [[2.72, fear, 0.1]], talk: 0, ord: 310}
+              - {id: gang_c9, as: c, x: 146, gy: 298, s: 0.25, dir: -1, pose: fists, emo: evil, look: [[0, ly], [2.7, a]], emos: [[2.72, awe, 0.1]], talk: 0, ord: 300}
+            props:
+              - {k: post9, x: 174, y: 324, s: 0.27, hit: 2.66, ord: 322}
+              - {k: tray9, bun: 0, at: ly.handR, x: 0, y: -1.5, s: 0.25, ord: 331}
+            fx:
+              - {k: one9, z: back}
+              - {k: fallen9, z: back, at: [[34, 292, pupil_a, lie, 0], [236, 290, pupil_b, prone, 1]]}
+              - {k: shards, x: 172, y: 196, w: 18, h: 18, t: 2.66, n: 40, s: 0.9, v: 170, c: "#8fa0dc", z: front}
+              - {k: dust, x: 172, y: 204, t: 2.66, dur: 0.6, w: 50, h: 34, n: 14}
+    sfx:
+      - {sound: 'knuckles crack one after another, comic', level: 10.0}
+      - {sound: 'fist breaks a stone pillar, heavy blast, rubble', at: 2.66, level: 14.0}
+  # 18. listen to them!
+  - text: "Слушай их! Это умные люди!"
+    speaker: master
+    cuts: 1
+    visual:
+      template: stage2
+      shot: clever
+      params:
+        place: stairs
+        cam: [[0, {x: 129, y: 184, z: 2.0}], [0.05, {x: 128, y: 184, z: 2.12}, 1.05]]
+        cast:
+          - {id: liyao_suit, as: ly, x: 112, gy: 324, s: 0.25, dir: 1, pose: "stand+eatN+hangF", hold: bun, holdHand: N, emo: smile, look: [[0, ghost], [0.7, [0.5, -0.6]], [1.0, ghost]], acts: [[0.3, nod], [0.62, nod]], armR: [[0, eatN], [0.9, lowN, 0.2]], ord: 340}
+          - {id: master, as: ghost, ghost: true, x: 150, gy: 330, s: 0.262, dir: -1, emo: hope, look: ly, pose: "stand+reach9bN+hangF+cr=0.02", poses: [[0.05, "stand+reach9N+hangF+cr=0.16", 0.14], [0.26, "stand+reach9bN+hangF+cr=0.02", 0.12], [0.40, "stand+reach9N+hangF+cr=0.16", 0.14], [0.68, plead9, 0.16], [0.88, plead9b, 0.16], [1.04, plead9, 0.14]], tears: 1, ord: 336}
+          - {id: master, as: ghosth, ghost: true, x: 150, gy: 330, s: 0.262, dir: -1, emo: hope, look: ly, pose: "stand+reach9bN+hangF+cr=0.02", poses: [[0.05, "stand+reach9N+hangF+cr=0.16", 0.14], [0.26, "stand+reach9bN+hangF+cr=0.02", 0.12], [0.40, "stand+reach9N+hangF+cr=0.16", 0.14], [0.68, plead9, 0.16], [0.88, plead9b, 0.16], [1.04, plead9, 0.14]], talk: 0, noshadow: 1, ord: 350, clip: [66, 170, 30, 60], untilT: 0.70}
+          - {id: gang_a9, as: b, x: 66, gy: 362, s: 0.295, dir: 1, pose: "wide+hipN+hipF", emo: grin, look: ly, soft: 0.3, talk: 0, ord: 345, acts: [[0.42, nod], [0.95, nod]]}
+          - {id: gang_b9, as: a, x: 188, gy: 322, s: 0.285, dir: -1, pose: scratch, emo: think, look: ly, soft: 0.5, talk: 0, ord: 301}
+        fx: [{k: one9, z: back}, {k: pass9, x: 98, y: 198, r: 12, hits: [0.06, 0.42]}, {k: pass9, x: 124, y: 198, r: 12, hits: [0.02, 0.38]}]
+        props: [{k: post9, x: 166, y: 318, s: 0.27, hit: -1, ord: 290}]
+        then:
+          - at: {word: "Это", shift: -0.08}
+            place: stairs
+            cam: [[0, {x: 142, y: 180, z: 1.34}], [1.2, {x: 142, y: 179, z: 1.40}, 0.72], [1.97, {x: 133, y: 177, z: 1.54}, 0.12, o], [2.16, {x: 142, y: 179, z: 1.42}, 0.5]]
+            cast:
+              - {id: liyao_suit, as: ly, x: 119, gy: 328, s: 0.25, dir: 1, pose: "stand+eatN+hangF", emo: smile, look: [[0, [0.3, 0.3]], [1.5, [0.4, 0.9]], [2.34, cam]], holds: [[0, bun, N], [1.50, null], [1.92, bun, N]], armR: [[0, eatN], [1.42, lowN, 0.08]], poses: [[1.62, "squat+floorN+kneeF+cr=0.62", 0.2], [2.26, "stand+eatN+hangF", 0.24]], emos: [[1.5, shock, 0.06], [1.7, smile, 0.15], [2.3, happy, 0.15]], ord: 340}
+              - {id: gang_a9, as: b, x: 72, gy: 325, s: 0.29, dir: 1, pose: "wide+guardN+guardF", emo: rage, look: [[0, ly], [1.9, a]], poses: [[1.3, "wide+loadN+guardF", 0.2], [2.1, "fallback+headN+openF", 0.12]], acts: [[1.99, cross, {at: [146, 168], react: none, star: 0, pow: 1.3}]], emos: [[2.0, pain, 0.04]], talk: 0, ord: 320}
+              - {id: gang_b9, as: a, x: 170, gy: 324, s: 0.295, dir: -1, pose: "wide+guardN+guardF", emo: rage, look: [[0, ly], [1.9, b]], poses: [[1.34, "wide+loadN+guardF", 0.2], [2.1, "fallback+openN+headF", 0.12]], acts: [[1.99, cross, {at: [91, 163], react: none, star: 0, pow: 1.3}]], emos: [[2.0, pain, 0.04]], talk: 0, ord: 321}
+              - {id: master, as: ghost, ghost: {up: 6}, x: 208, gy: 332, s: 0.25, dir: -1, emo: happy, look: [[0, cam], [1.6, a], [2.4, cam]], pose: "proud+openN+hipF", poses: [[1.5, "stand+chestN+hipF", 0.2], [2.14, "stand+hangN+hangF+cr=0.16+hr=0.16", 0.25]], emos: [[1.5, hope, 0.15], [2.03, shock, 0.06], [2.28, shame, 0.2]], ord: 330}
+            props:
+              - {k: bun, x: 134, y: 212, s: 0.25, drop: [1.50, 322, 0.3], fromT: 1.50, untilT: 1.92, ord: 345}
+            fx:
+              - {k: one9, z: back}
+              - {k: impact, x: 95, y: 162, r: 11, t: 2.0, z: front, untilT: 2.16}
+              - {k: impact, x: 138, y: 166, r: 11, t: 2.03, z: front, untilT: 2.19}
+              - {k: sparks, x: 117, y: 170, n: 14, t: 2.0, z: front}
+              - {k: dust, x: 118, y: 324, t: 2.1, dur: 0.6, w: 130, h: 26, n: 12, s: 0.9}
+    sfx:
+      - {sound: 'ghost appears, hollow airy whoosh', at: 0.1, level: 13.0}
+      - {sound: heavy comic slap punch hit, at: 1.98, level: 8.0}
+      - {sound: 'dishes clatter, crab shell crunches, comic', at: 2.35, level: 14.0}
+  # 19. "I surrender"
+  - text: "Ладно, дед. Я сдаюсь."
+    speaker: li_yao
+    pause_after: 0.6
+    cuts: 1
+    visual:
+      template: stage2
+      shot: surrender
+      params:
+        place: stairs
+        cam: [[0, {x: 137, y: 186, z: 2.4}], [0.05, {x: 136, y: 184, z: 2.62}, 1.4]]
+        cast:
+          - {id: liyao_suit, as: ly, x: 132, gy: 324, s: 0.25, dir: 1, pose: "stand+hangN+hangF", emo: smile, look: [[0, [0.6, 0]], [0.8, down], [{word: "Я", shift: -0.1}, cam]], acts: [[0.3, nod]], emos: [[{word: "Я", shift: -0.08}, smirk, 0.1]], wink: 1.02, ord: 340, armR: [[0.62, up9N, 0.18]], armL: [[0.62, up9F, 0.18]]}
+          - {id: gang_a9b, as: b, way: [[0, 98, 440, 0.25], [0.03, 98, 440, 0.25], [0.19, 98, 316, 0.25], [0.27, 98, 324, 0.25]], gait: hop, dir: 1, pose: belly, emo: laugh, look: ly, soft: 0.4, talk: 0, ord: 300, acts: [[0.7, laugh], [1.2, laugh]]}
+          - {id: gang_b9b, as: a, way: [[0, 186, 440, 0.25], [0.10, 186, 440, 0.25], [0.26, 186, 316, 0.25], [0.34, 186, 324, 0.25]], gait: hop, dir: -1, pose: giggle, emo: laugh, look: ly, soft: 0.4, talk: 0, ord: 301, acts: [[0.5, laugh], [1.1, laugh]]}
+          - {id: gang_c9b, as: c, way: [[0, 160, 430, 0.24], [0.18, 160, 430, 0.24], [0.34, 160, 302, 0.24], [0.42, 160, 310, 0.24]], gait: hop, dir: -1, pose: belly, emo: laugh, look: ly, soft: 0.6, talk: 0, ord: 299, acts: [[0.6, laugh], [1.15, laugh]]}
+        fx: [{k: one9, z: back}]
+        then:
+          - at: {word: "сдаюсь", shift: -0.04}
+            place: stairs
+            cam: {x: 135, y: 221, z: 1.0}
+            cast: []
+            props: [{k: chest9, scr: 1, says: [[-9, "СДАВАЙСЯ", "#ff5f80"], [1.76, ""], [1.9, "СДАЛСЯ", "#9ff4ff"]], unlock: 2.18, dy: 20, k0: 0.9, push: 0.006}]
+    sfx:
+      - {sound: 'wooden stool bonk, comic', at: 0.10, level: 15.0}
+      - {sound: 'boys laugh mockingly, far echo of memory', at: {word: сдаюсь, edge: end, shift: -0.1}, level: 10.0}
+      - {sound: heavy electronic lock clicks open, at: {word: сдаюсь, edge: end, shift: 0.1}, level: 8.0}
+  # 20. the suit goes through the floor
+  - text: "Вот и умница."
+    speaker: helian
+    pause_after: 1.7
+    cuts: 1
+    visual:
+      template: stage2
+      shot: goodboy
+      params:
+        place: stairs
+        cam: [[0, "close:hel", 0, io, {k: 0.92}], [0.05, "close:hel", 1.2, io, {k: 1.04}]]
+        cast:
+          - {id: helian, as: hel, x: 138, dir: -1, pose: "proud+fanN9+hipF", hold: ticket, holdHand: N, emo: smile, look: [[0, [-0.5, 0.5]], [0.5, down]], emos: [[0.5, happy, 0.25]], armL: [[0, fanN9], [0.2, fanN9b, 0.13], [0.36, fanN9, 0.13], [0.52, fanN9b, 0.13], [0.68, fanN9, 0.13], [0.84, fanN9b, 0.13], [1.0, fanN9, 0.13]], acts: [[1.1, nod]]}
+        fx: [{k: one9, z: back}, {k: rise, x: 138, y: 322, w: 150, n: 16}]
+        then:
+          - at: 0.92
+            place: stairs
+            cam: [[0, {x: 146, y: 228, z: 1.44}], [1.0, {x: 149, y: 226, z: 1.54}, 0.9], [2.08, {x: 142, y: 240, z: 1.3}, 0.12, o], [2.25, {x: 142, y: 241, z: 1.34}, 0.35]]
+            cast:
+              - {id: liyao_suit, as: ls, x: 138, gy: 304, s: 0.245, dir: 1, pose: "stand+hangN+hangF", emo: smile, look: cam, ord: 306, untilT: 1.02, with: {says: [[-9, "СДАЛСЯ", "#9ff4ff"]]}}
+              - {id: liyao, as: ly, x: 138, gy: 304, s: 0.245, dir: 1, fromT: 1.02, pose: "stand+hangN+hangF", gait: slide, emo: smile, look: [[0, cam], [1.12, [0.5, 0.8]], [1.84, [-0.6, 0.5]], [2.4, cam]], way: [[0, 138, 305, 0.245], [1.14, 138, 305, 0.245], [1.30, 144, 305, 0.245], [1.46, 144, 305, 0.245], [1.60, 164, 304, 0.245], [1.80, 184, 303, 0.245]], poses: [[1.12, out9a, 0.18], [1.46, out9b, 0.13], [1.62, out9c, 0.14], [1.80, "stand+headN+hipF", 0.16], [2.14, "stand+hangN+hipF", 0.2]], ord: 307}
+              - {id: suit_e9, as: sh, dir: 1, light: day, fromT: 1.02, pose: "stand+hangN+hangF", gait: slide, air: 1, idle: 0, talk: 0, emo: calm, with: {open9: 1.02, says: [[-9, "СДАЛСЯ", "#9ff4ff"]]}, way: [[0, 138, 304, 0.245], [2.12, 138, 304, 0.245], [2.17, 138, 322, 0.245], [2.22, 138, 368, 0.245], [2.29, 138, 450, 0.245]], poses: [[1.46, "stand+hangN+hangF+cr=-0.05", 0.2], [1.80, "stand+hangN+hangF+cr=0.10", 0.16], [1.98, "stand+hangN+hangF+cr=-0.04", 0.12]], clip: [60, 80, 160, 238], ord: 306, untilT: 2.32}
+              - {id: gang_b9, as: a, way: [[0, 236, 326, 0.28], [2.11, 236, 326, 0.28], [2.21, 242, 308, 0.28], [2.33, 247, 326, 0.28]], gait: hop, dir: -1, pose: belly, emo: laugh, look: [[0, ly], [1.9, sh], [2.4, ly]], emos: [[1.14, shock, 0.05]], poses: [[1.16, gasp, 0.12], [2.10, "wide+headN+headF+cr=-0.16", 0.08]], talk: 0, ord: 320}
+              - {id: gang_a9, as: b, way: [[0, 68, 330, 0.28], [2.12, 68, 330, 0.28], [2.23, 64, 310, 0.28], [2.36, 60, 330, 0.28]], gait: hop, dir: 1, pose: "kneel+bellyN+fistF", emo: laugh, look: [[0, ly], [1.9, sh], [2.4, ly]], emos: [[1.18, shock, 0.05]], poses: [[1.20, "kneel+openN+headF+cr=-0.14", 0.14], [2.11, "squat+headN+headF+cr=-0.10", 0.08]], talk: 0, ord: 320}
+              - {id: gang_c9, as: c, x: 94, gy: 292, s: 0.235, dir: 1, pose: laugh9, emo: laugh, look: [[0, ly], [1.9, sh], [2.4, ly]], acts: [[2.36, jump, {h: 36, dist: 4, dur: 0.38}]], emos: [[1.22, shock, 0.05]], poses: [[1.22, "squat+headN+headF+cr=-0.06", 0.14]], talk: 0, ord: 298}
+            fx:
+              - {k: one9, z: back}
+              - {k: spot, z: back, x0: 138, y0: 40, x: 138, y: 306, w: 40, a: 0.8, in: [1.0, 0.08], out: [2.22, 0.1]}
+              - {k: spot, z: front, x0: 138, y0: 40, x: 138, y: 306, w: 32, a: 0.16, in: [1.0, 0.08], out: [2.22, 0.1]}
+              - {k: hole9, z: back, x: 138, y: 318, rx: 42, ry: 10, t: 2.10, thump: [2.10, 2.42]}
+              - {k: shards, x: 138, y: 312, w: 60, h: 6, t: 2.11, n: 46, s: 1.2, v: 190, c: "#8fa0dc", z: front}
+              - {k: shards, x: 138, y: 308, w: 40, h: 4, t: 1.90, n: 14, s: 0.6, v: 70, c: "#8fa0dc", z: front}
+              - {k: dust, x: 138, y: 318, t: 2.11, dur: 0.9, w: 170, h: 60, n: 26, s: 1.3}
+              - {k: impact, x: 138, y: 306, r: 22, t: 2.11, z: front, untilT: 2.3}
+    sfx:
+      - {sound: heavy electronic lock clicks open, at: 1.0, level: 10.0}
+      - {sound: 'steel suit creaks, floor tile cracks', at: 1.5, level: 10.0}
+      - {sound: 'huge weight smashes into concrete floor, cracks run', at: 2.09, level: 6.0}
+      - {sound: 'far crash one floor below, then another one even farther', at: {word: умница, edge: end, shift: 0.9}, level: 9.0}
+  # 21. down the hole; and nobody on the step
+  - text: "Он… ходил… в этом?!"
+    speaker: thug
+    pause_after: 1.0
+    cuts: 2
+    visual:
+      template: stage2
+      shot: hole
+      params:
+        place: stairs
+        cam: [[0, {x: 140, y: 238, z: 1.34}], [0.05, {x: 140, y: 238, z: 1.42}, 0.7], [0.80, {x: 138, y: 244, z: 1.56}, 0.4, io], [1.2, {x: 138, y: 244, z: 1.62}, 0.4]]
+        cast:
+          - {id: liyao, as: ly, way: [[0, 176, 298, 0.245], [0.5, 146, 300, 0.245]], dir: -1, pose: "stand+hangN+hipF", emo: smile, look: [[0, [-0.6, 0.7]], [1.16, cam]], poses: [[0.56, "squat+hangN+kneeF+cr=0.34", 0.24]], armR: [[0.62, headN, 0.2]], ord: 297}
+          - {id: gang_a9, as: b, x: 68, gy: 342, s: 0.285, dir: 1, pose: "wide+openN+openF", emo: shock, look: [0.5, 0.9], poses: [[0.05, "kneel+floorN+floorF", 0.28]], talk: 0, ord: 334}
+          - {id: gang_b9, as: a, x: 216, gy: 338, s: 0.285, dir: -1, pose: "wide+openN+openF", emo: shock, look: [[0, [-0.5, 0.9]], [1.0, c], [1.3, [-0.5, 0.9]]], poses: [[0.12, "kneel+floorN+floorF", 0.28]], ord: 336}
+          - {id: gang_c9, as: c, x: 95, gy: 312, s: 0.262, dir: 1, pose: "wide+openN+openF", emo: fear, look: [0.5, 0.9], poses: [[0.0, "kneel+floorN+floorF", 0.28]], talk: 0, ord: 310}
+        fx:
+          - {k: one9, z: back}
+          - {k: hole9, z: back, x: 138, y: 326, rx: 42, ry: 11, thump: [0.12, 0.5, 0.86, 1.2]}
+          - {k: dust, x: 138, y: 322, t: 0, dur: 0.9, w: 120, h: 50, n: 18, s: 1.2}
+          - {k: rise, x: 138, y: 322, w: 60, n: 14}
+        then:
+          - at: {word: "ходил", shift: -0.1}
+            place: stairs
+            cam: {x: 135, y: 221, z: 1.0}
+            cast: []
+            props: [{k: well9, scr: 1, push: 0.13, deep: 2.14}]
+          - at: {word: "этом", edge: end, shift: 0.02}
+            place: stairs
+            cam: [[0, {x: 148, y: 284, z: 2.6}], [2.90, {x: 147, y: 288, z: 3.2}, 0.7, o]]
+            cast: []
+            fx:
+              - {k: hole9, z: back, x: 138, y: 326, rx: 42, ry: 11, thump: [2.9]}
+              - {k: soles9, z: back, x: 147, y: 295, r: 1.35, a: 0.35}
+              - {k: dash9, z: front, x: 146, gy: 300, s: 0.245, t: 2.86, d: 0.57, len: 110}
+              - {k: dust, x: 150, y: 300, t: 2.92, dur: 0.6, w: 70, h: 14, n: 12, s: 0.5}
+    sfx:
+      - {sound: 'last small stones fall, dust settles', at: 0.1, level: 12.0}
+      - {sound: 'far crash one floor below, then another one even farther', at: 2.12, level: 10.0}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: этом, edge: end, shift: 0.1}, level: 7.0, music_stop: true}
+      - {sound: quick light whoosh of someone gone, at: {word: этом, edge: end, shift: 0.02}, level: 8.0}
+  # 22. he is behind them
+  - text: "Бить буду в следующей серии."
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: behind
+      params:
+        place: stairs
+        cam: [[0, {x: 140, y: 224, z: 1.42}], [0.05, {x: 140, y: 221, z: 1.47}, 0.55], [0.62, {x: 141, y: 215, z: 1.53}, 0.5, io], [2.3, {x: 141, y: 214, z: 1.60}, 1.9]]
+        cast:
+          - {id: liyao, as: ly, x: 140, gy: 362, s: 0.285, dir: 1, pose: "stand+hangN+hangF", emo: smile, look: [[0, [0.3, 0.2]], [{word: "Бить", shift: -0.1}, cam], [2.36, [0.7, 0]], [2.92, cam]], stare: 1.0, poses: [[{word: "Бить", shift: -0.12}, "wide+raise9N+hipF", 0.25]], lead: [[0, null], [0.5, arm]], emos: [[2.9, smirk, 0.2]], ord: 400, acts: [[1.6, nod]], armR: [[2.36, raise9o, 0.16], [2.74, raise9N, 0.08], [3.20, raise9o, 0.16], [3.56, raise9N, 0.08]]}
+          - {id: gang_a9, as: b, x: 68, gy: 342, s: 0.285, dir: 1, pose: "kneel+kneeN+kneeF", emo: awe, look: [[0, [0.8, 0.4]], [0.5, [0.9, -0.3]]], shiver: [[0, 0.1], [0.6, 0.7]], emos: [[0.55, shock, 0.1], [2.9, pain, 0.15]], poses: [[0.6, "kneel+openN+openF+cr=-0.16", 0.16], [2.86, "kneel+prayN+prayF", 0.2]], talk: 0, ord: 334}
+          - {id: gang_b9, as: a, x: 216, gy: 338, s: 0.285, dir: -1, pose: "kneel+headN+kneeF", emo: awe, look: [[0, [-0.8, 0.4]], [0.62, [-0.9, -0.3]]], shiver: [[0, 0.1], [0.7, 0.7]], emos: [[0.66, shock, 0.1], [3.2, rage, 0.12]], poses: [[0.7, "kneel+openN+openF+cr=-0.16", 0.16], [3.2, "kneel+fistN+floorF", 0.2]], talk: 0, ord: 336}
+          - {id: gang_c9, as: c, x: 95, gy: 312, s: 0.262, dir: 1, pose: "kneel+floorN+floorF", emo: awe, look: [[0, [0.7, 0.8]], [0.34, [0.9, -0.2]]], poses: [[0.38, "kneel+openN+openF+cr=-0.10", 0.16], [2.6, "kneel+headN+headF", 0.18]], emos: [[0.38, shock, 0.08], [2.6, fear, 0.1]], shiver: [[0, 0.1], [0.5, 0.7]], talk: 0, ord: 310}
+        plates: [{t: {word: "серии", shift: -0.1}, y: 72, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48}]
+        fx:
+          - {k: one9, z: back}
+          - {k: arcs, at: ly.handR, follow: 1, r: 9, n: 3, t: 0.7, untilT: 2.40}
+          - {k: arcs, at: ly.handR, follow: 1, r: 7, n: 2, t: 2.40, untilT: 2.80}
+          - {k: arcs, at: ly.handR, follow: 1, r: 14, n: 6, t: 2.80, untilT: 3.24}
+          - {k: arcs, at: ly.handR, follow: 1, r: 7, n: 2, t: 3.24, untilT: 3.62}
+          - {k: arcs, at: ly.handR, follow: 1, r: 17, n: 8, t: 3.62}
+          - {k: impact, at: ly.handR, r: 10, t: 2.80, z: front, untilT: 2.95}
+          - {k: impact, at: ly.handR, r: 13, t: 3.62, z: front, untilT: 3.80}
+          - {k: rise, x: 135, y: 330, w: 220, n: 18}
+          - {k: hole9, z: back, x: 138, y: 326, rx: 42, ry: 11, thump: [1.0, 2.6]}
+    sfx:
+      - {sound: electric arcs crackle around a fist, level: 11.0}
+      - {sound: 'knuckles crack, electric snap of a fist', at: 2.78, level: 13.0}
+      - {sound: 'knuckles crack, electric snap of a fist', at: 3.60, level: 11.0}
+      - {sound: tension rises and breaks off, at: 0.6, level: 11.0}
