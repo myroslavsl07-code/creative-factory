@@ -426,7 +426,7 @@ def video(src: str, out: str, rng: str | None = None, w: int = 540, fps: int = 3
 
 _NAMES_JS = """() => ({ cast: Object.keys(CAST), poses: Object.keys(P2), arms: Object.keys(ARMS), acts: Object.keys(MOVES), moods: Object.keys(EMO), items: Object.keys(HOLD),
   props: Object.keys(PROPS), fx: Object.keys(FX), places: Object.keys(PLACES), light: Object.keys(LIGHT), hands: Object.keys(HSH), crowds: Object.keys(CRSET), modes: Object.keys(CRMODE), pictures: Object.keys(IM) })"""
-_CAST_KEYS = set("leadA id as x gy s dir dirs pose poses emo emos keys way gait legUp hopV hopH acts look talk hold holds holdHand holdT holdRot holdS dead lead ghost in out fromT untilT wink halves gloom "
+_CAST_KEYS = set("leadA id as x gy s dir dirs pose poses emo emos keys way gait legUp hopV hopH acts look talk hold holds holdHand holdT holdRot holdS dead lead ghost in out fromT untilT wink halves openAt gloom "
                  "tears tearsFrom tearsUntil blush soft light eyesGlow shiver idle with gest beat gog gogglesOn nosword noshadow air seed armR armL flesh ord under a silh clip inside k halo edge mouth sway "
                  "open bend run v lean headk note portrait pk px py armsOff armsGone fall crack wall skew blur stare".split())
 _PART = re.compile(r"^(hand|fist|palm|elbow|foot|shoulder|knee)[RLNF]$|^(head|face|mouth|eyes|eyeN|eyeF|crown|chin|ear|chest|back|belly|hip|feet|over|side)$")
@@ -517,8 +517,9 @@ def _check_view(p: dict, N: dict, who: dict[str, str], say) -> None:
     for q in [p["crowd"]] if isinstance(p.get("crowd"), dict) else p.get("crowd") or []:
         if q.get("k") and q["k"] not in N["crowds"]:
             say(f"no crowd «{q['k']}»")
-        if q.get("mode") and q["mode"] not in N["modes"]:
-            say(f"crowd: no mode «{q['mode']}»")
+        for m in q["mode"] if isinstance(q.get("mode"), list) else [q.get("mode")]:
+            if m and m not in N["modes"]:
+                say(f"crowd: no mode «{m}»")
     for q in p.get("plates") or []:
         for s in q.get("lines") or []:
             if len(s) * (q.get("size") or 48) > 980:
