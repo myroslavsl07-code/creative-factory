@@ -66,7 +66,7 @@ function framing(sh, name, o = {}) {                                            
     case "mid": return (t) => { const [x, y] = hd(a, t), z = 0.94 * kz / S_(a, t) / Math.max(1, a.G.TALL / 690); return put(x, y, z, CX - 18 * face(a, t), 158); };
     case "knee": return (t) => { const [x, y] = hd(a, t), z = 0.66 * kz / S_(a, t) / Math.max(1, a.G.TALL / 690); return put(x, y, z, CX - 14 * face(a, t), 132); };
     case "full": return (t) => { const [x, y] = hd(a, t), s = S_(a, t), z = 296 * kz / (a.G.TALL * s); return put(x, a.W.gy(sh.tau(clamp(t, 0, sh.dur))), z, CX - 8 * face(a, t), 398); };
-    case "two": case "group": return (t) => { const L = A.map((q) => hd(q, t)), x0 = Math.min(...L.map((p) => p[0])), x1 = Math.max(...L.map((p) => p[0])), y0 = Math.min(...L.map((p) => p[1])), s = Math.max(...A.map((q) => S_(q, t))), w = Math.max(1, x1 - x0), z = clamp((o.w || 136) / w, 1, (o.max || 0.80) / s) * kz; return put((x0 + x1) / 2, y0, z, CX, o.Y ?? 150); };
+    case "two": case "group": return (t) => { const L = A.map((q) => hd(q, t)), x0 = Math.min(...L.map((p) => p[0])), x1 = Math.max(...L.map((p) => p[0])), y0 = Math.min(...L.map((p) => p[1])), s = Math.max(...A.map((q) => S_(q, t))), w = Math.max(1, x1 - x0), z = clamp((o.w || 130) / w, 1, (o.max || 0.80) / s) * kz; return put((x0 + x1) / 2, y0, z, CX + (k === "two" ? 9 : 0), o.Y ?? 154); };
   } console.log("no framing " + name); return () => ({ x: 135, y: CY_, z: 1 });
 }
 function cameraOf(sh) {
@@ -184,6 +184,12 @@ const icy = (P_, t) => { const z = P_.freeze; return z == null || t < z ? t : z 
 function drawShow(S_, t) {
   const v = S_.views.find((q) => t >= q.a - 1e-6 && t < q.b), n = S_.parts.length; let i = 0; while (i < n - 1 && t >= S_.parts[i + 1].T - 1e-6) i++; const z = S_.parts[i]; if (v) { const sh = v.sh || (v.sh = v.make()), tt = icy(sh.P, t - v.T); drawShot(sh, tt); if (sh.P.plates?.length) { P = sh.P; plates(t - v.T); } } else drawShot(S_.main, icy(S_.main.P, t));
   P = S_.main.P; if (P.plates?.length) plates(t); seasonTop(z.season || S_.main.P.season, t - z.T);
+}
+// for the check: where everybody's head is on the screen at the second t of the shot, and the points whose movement the eye sees
+function headsAt(S_, t) {
+  const v = S_.views.find((q) => t >= q.a - 1e-6 && t < q.b), sh = v ? v.sh || (v.sh = v.make()) : S_.main, u = icy(sh.P, v ? t - v.T : t); SH = sh; memo = sh.memo; P = sh.P; PL = sh.PL; CAM_ = (sh.camera ||= cameraOf(sh))(u); const L = [];
+  for (const A of sh.actors) { if (A.q.inside || A.q.portrait || A.c.shadow) continue; if (A.vis(u) * keyAt(A.q.a ?? 1, u) < 0.3) continue; const q = A.at(u), on = (n) => { const p = A.part(n, q); return [+wX(p[0]).toFixed(1), +wY(p[1]).toFixed(1)]; }; L.push({ n: A.name, silh: A.q.silh ? 1 : 0, back: q.hb ? 1 : 0, talk: A.q.talk ? 1 : 0, r: +(42 * q.s * CAM_.z * A.G.hk * (A.c.headk || 1)).toFixed(1), face: on("face"), pts: ["head", "handN", "handF", "elbowN", "elbowF", "kneeN", "kneeF"].map(on) }); }
+  return { heads: L, cam: [CAM_.x, CAM_.y, CAM_.z], other: (sh.P.props || []).filter((q) => !(q.fromT > u) && !(q.untilT < u) && (q.way || q.drop || q.spin || q.k === "palm" || q.k === "page" || q.k === "crush" || q.k === "bigfist" || q.k === "dog" || q.k === "sword")).length + (sh.P.fx || []).filter((q) => !(q.fromT > u) && !(q.untilT < u) && !(q.t != null && (u < q.t || u > q.t + (q.dur || 1.2)))).length + (sh.P.crowd ? 1 : 0), plate: (sh.P.plates || []).filter((q) => u > (q.t || 0) + 0.2 && !(q.untilT < u)).map((q) => [q.y ?? 72, (q.lines || []).length]) };
 }
 // the words of a draft (the factory burns its own captions into a finished video): _caps: [[from, to, text, colour], ...] in seconds of the shot
 function draftCaps(t) { const c = PARAMS._caps?.find((z) => t >= z[0] && t < z[1]); if (!c) return; O.save(); O.setTransform(1, 0, 0, 1, 0, 0); font(Math.min(64, Math.floor(980 / Math.max(1, c[2].length)))); O.textAlign = "center"; O.textBaseline = "alphabetic"; O.lineJoin = "round"; O.strokeStyle = "#05061a"; O.lineWidth = 18; O.strokeText(c[2], 540, 1384); O.fillStyle = c[3] || "#fff"; O.fillText(c[2], 540, 1384); O.restore(); }

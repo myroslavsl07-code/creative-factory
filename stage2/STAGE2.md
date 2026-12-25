@@ -33,7 +33,7 @@ python -m factory.stage2 cells CELLS.json OUT.jpg --cols 6 --cw 220        try l
 Look at the sheets with your own eyes (Read the image). **Whatever you have not seen is broken.** At most ~36 pictures on one sheet, or you will not see the hands.
 Real word times are used when the episode has a voice (`voice/timeline.json` beside the storyboard), else estimated ones: tie events to words, not to seconds, and both work.
 
-Pictures to choose from, in `stage2/atlas/`: `poses.jpg` `arms.jpg` `moves.jpg` (0.18 s before, at, 0.3 s after the moment) `moods.jpg` `hands.jpg` `things.jpg` `heroes.jpg`, `names.json`, and `places/<place>.jpg`: left with the grid and the floor line (red), right with Li Yao for the size. Open the sheets once at the start, and every place of your episode. Finished models: `stage2/pictures/s1e02.yaml` (jokes, a feast, a throw) and `s1e03.yaml` + `scenes/eps/s1e03.js` (a kick, a hand and legs with their own will, own things and effects of the episode).
+Pictures to choose from, in `stage2/atlas/`: `poses.jpg` `arms.jpg` `moves.jpg` (0.18 s before, at, 0.3 s after the moment) `moods.jpg` `hands.jpg` `things.jpg` `heroes.jpg`, `names.json`, and `places/<place>.jpg`: left with the grid and the floor line (red), right with Li Yao for the size. Open the sheets once at the start, and every place of your episode. The two models as film (every half second): `film_s1e02_a.jpg`, `_b.jpg`, `film_s1e03_a.jpg`, `_b.jpg`: this density and this care is the norm. Finished models: `stage2/pictures/s1e02.yaml` (jokes, a feast, a throw) and `s1e03.yaml` + `scenes/eps/s1e03.js` (a kick, a hand and legs with their own will, own things and effects of the episode).
 
 ## 3. A scene
 
@@ -97,6 +97,8 @@ Chair: pose `sitchair` + prop `chair` at the same x; on furniture of the place `
 `cam: "mid:ly"` or keys `[[t, framing, seconds, ease, {options}], ...]`. Framings: `wide`, `full:a`, `knee:a`, `mid:a`, `close:a`, `face:a`, `two:a,b`, `group:a,b,c`, `on:a.handR` (options `z: 3`), or `{x, y, z}` = the point of the world in the middle and the zoom. Options: `k` 1.1 closer, `dx`, `dy` shift on the screen, `push: 0.03` slow push-in (there is always a little).
 - The camera follows a hero who walks. A cut = 0 seconds, a quick move = 0.25-0.4, ease `io`, `o2`, `i2`, `b`.
 - Beyond z 1.5 the background grows slower than the heroes. Fx and things that must sit on the background need z <= 1.5, or `bgzoom: 1`.
+- `dx`, `dy` move the picture on the screen: `dy: 36` = everything 36 points lower (a hat, a raised hand, an octopus comes out from under the top line).
+- A travel tells a story by itself: from a sleeping face along the blanket to the feet (s1e03, scene 17).
 - `close` puts the chin above the captions. In `mid`/`knee` keep hands with things above row 320.
 - Never empty air on top of a tiny figure: if the figure is lower than 1/3 of the frame, come closer.
 
@@ -155,6 +157,8 @@ Tools: `cel(path, ramp, {sh, dsh, hl, line, in})` a shaded shape; `cut([[x, y, b
 `sfx: [{sound, at, level, dur, loop, source, music_stop}]`. Every blow, step into water, door, fall, thing on the floor has a sound at the same moment as the picture (the same `{word, shift}`). Not more than 3 at once. `music_stop` right before the last twist: silence works.
 
 ## 13. The way of work
+
+`check` also looks for you: a face under the top line, behind the icon, under the captions or the plate, a speaker out of the frame, faces lying one on the other, "nobody moves for a second and a half". Clear every such hint, or know why it is meant to be so.
 
 0. First lines of your file: `id: s1eNN`, `title`, `hold_sec: 1.6` (how long the last picture lives after the last word), then `scenes:` with `text`, `speaker`, `pause_after`, `cuts` copied from the script.
 
