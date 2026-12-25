@@ -1,0 +1,6 @@
+template: fx_obj
+scenes:
+  6:   # «в каждом федеральном городе»: a wide chain of blasts along the horizon (8 columns of fire and smoke, one after another)
+    params:
+      fx: {blast: {at: mid, t: 0.7, size: 1, chain: horizon}}
+notes: "blast.size 1..3 scales the whole blast (flash, fragments, shockwave ring); chain: horizon = 8 small blasts along y~204; cpu 12x10 with a bright core; westDust is a soft dust wall with Wolf's men (16-20 px) and head lamps."

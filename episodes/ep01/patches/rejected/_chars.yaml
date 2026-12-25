@@ -1,0 +1,11 @@
+template: _chars
+scenes:
+  19:  # kick: the rig kicks toward dir (+x). Li Yao stands LEFT of Leung, so he faces right, hits Leung's face and is pushed off backwards (flyTo is to the left)
+    params:
+      people:
+        - {who: liyao, pose: kick, dir: 1, x: 116, gy: 246, kickT: {word: "сбросить", shift: -0.3}, flyTo: [60, 224], flyT: 0.9}
+        - {who: leung, x: 134, gy: 246, pose: stand, dir: -1, hitT: {word: "сбросить", shift: -0.3}}
+        - {who: gang, x: 156, gy: 246, pose: stand, dir: -1, n: 4, spread: [150, 200]}
+  42:  # wail: the heap of the closeup lies at source y ~205, so the seat must be there: gy 235 puts the seat on the heap edge (the heap hides the shins and feet), the pose draws no block of its own
+    params: {who: liyao, zoom: 2, pose: wail, mood: shout, dir: 1, cx: 104, y0: 92, gy: 235, seat: false, wailT: {word: "провалился", shift: -0.2}}
+notes: "Moods: before wailT the wail pose is worry + sweat drop, after it wail. Leung climb: any Leung pose + climbT (seconds) = he rises from below gy (clipped at gy: use it on the deck edge); the duo scene 29 needs no change. grasp: the CPU anchor (fist top) is the hand joint, figure() returns out.cpu. Mini leap landing points are the path sampled at k/arcs of its length."

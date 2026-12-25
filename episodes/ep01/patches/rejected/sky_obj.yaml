@@ -1,0 +1,1 @@
+# rain mode now draws the rider by default (lower third, y ~336, moving left to right over pdur 6 s); no storyboard param needed for tile 28. noRider: true hides him.

@@ -1,0 +1,3 @@
+template: sky
+scenes: {}
+notes: "no storyboard param changes needed. Optional sky params: wc [[x,y,amp]] wave sources (ship hull centres, default per mode), waves, wild, hor, sinkT (rise: seconds for the ridge to sink, default 3), veil, moon, clouds."

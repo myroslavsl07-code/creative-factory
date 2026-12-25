@@ -1,0 +1,959 @@
+# v3, 22.12.2026: новые задники (stage.html, _vista.js) и персонажи пака, перерисованные под книгу (packs.yaml). v2: storyboard_v2.yaml
+id: ep01
+title: Кладбище артефактов
+goal: ''
+hook_title: false
+hold_sec: 1.5
+hero_name: Ли Яо
+facts:
+- '23'
+- '1327'
+- '10000'
+- '30'
+- '40'
+- '90'
+- '10'
+- '5000'
+- '3'
+- '2'
+- '5'
+- '4'
+scenes:
+- kind: screen
+  place: Кладбище артефактов
+  text: Сорок тысяч лет культивации.
+  sfx:
+  - sound: distant heavy explosion, dull boom
+    at:
+      word: тысяч
+    level: 14
+  visual:
+    template: stage
+    shot: open
+    params:
+      place: heaps
+      move:
+        from:
+        - -70
+        - 0
+        to:
+        - 60
+        - 0
+      fx:
+        fleet: &id001
+          n: 6
+          y: 44
+        boom:
+        - x: 150
+          y: 196
+          t:
+            word: тысяч
+          scale: 0.7
+      plates:
+      - lines:
+        - СОРОК ТЫСЯЧ
+        - ЛЕТ
+        - КУЛЬТИВАЦИИ
+        x: 108
+        y: 40
+        lh: 12
+        t: 0
+- kind: screen
+  place: Кладбище артефактов
+  text: Сезон один, эпизод один.
+  visual:
+    template: stage
+    shot: open
+    params:
+      place: heaps
+      fx:
+        fleet: *id001
+      plates:
+      - lines:
+        - СЕЗОН ОДИН
+        - ЭПИЗОД ОДИН
+        x: 108
+        y: 40
+        lh: 12
+        t: 0
+- kind: screen
+  place: Кладбище артефактов
+  text: Завод номер двадцать три. Все зовут его Кладбищем артефактов.
+  visual:
+    template: stage
+    shot: open
+    params:
+      place: heaps
+      fx:
+        fleet: *id001
+- kind: screen
+  place: Ржавое озеро
+  text: Сюда свозят сломанные артефакты, и они взрываются.
+  sfx:
+  - sound: glass and metal cracking, sharp crack
+    at:
+      word: артефакты
+    level: 14
+  - sound: huge explosion of scrap metal, debris rushing
+    at:
+      word: взрываются
+    level: 12
+  visual:
+    template: stage
+    params:
+      place: lake
+      move:
+        from:
+        - -35
+        - 0
+        to:
+        - 45
+        - 0
+      fx:
+        boom:
+        - x: 96
+          y: 200
+          t:
+            word: взрываются
+          scale: 1.3
+        - x: 150
+          y: 190
+          t:
+            word: взрываются
+            shift: 0.35
+          scale: 0.8
+        shake:
+          t:
+            word: взрываются
+          dur: 0.7
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Меня зовут Ли Яо. Я вырос на этой свалке.
+  voice_speed: 0.95
+  visual:
+    template: stage
+    shot: hero
+    params:
+      place: slab
+      cast:
+      - id: liyao
+        x: 92
+        gy: 250
+        talk: true
+      plates:
+      - lines:
+        - ЛИ ЯО
+        x: 108
+        y: 40
+        lh: 12
+        t:
+          word: зовут
+        until: 3.4
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Собираю хлам, чтобы был ужин на столе.
+  sfx:
+  - sound: cold metal crystal gripped, small clink
+    at:
+      word: хлам
+    level: 14
+  visual:
+    template: stage
+    shot: hero
+    params:
+      place: slab
+      cast:
+      - id: liyao
+        x: 92
+        gy: 250
+        talk: true
+- kind: screen
+  place: тропа между кучами
+  speaker: li_yao
+  text: Слишком близко, надо глубже!
+  sfx:
+  - sound: footsteps on gravel, walking fast
+    at: 0.1
+    level: 14
+    dur: 2.0
+  visual:
+    template: stage
+    params:
+      place: canyon
+      cast:
+      - id: liyao
+        x: 40
+        gy: 250
+        x1: 172
+        run: true
+      fx:
+        debrisT:
+          word: надо
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Часы дрожат — корабли летят сбрасывать хлам!
+  sfx:
+  - sound: small electronic watch buzzing vibration
+    at:
+      word: дрожат
+    level: 14
+    dur: 1.4
+  visual:
+    template: stage
+    params:
+      place: slab
+      cast:
+      - id: liyao
+        x: 112
+        gy: 250
+        talk: true
+      fx:
+        watch: true
+- kind: screen
+  place: небо над Кладбищем
+  text: Раз в день сюда летят корабли со всего города.
+  visual:
+    template: sky
+    params:
+      mode: horizon
+      ships: 12
+      move:
+        from:
+        - -34
+        - 0
+        to:
+        - 30
+        - 0
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Вот он! Корабль номер тысяча триста двадцать семь!
+  visual:
+    template: stage
+    shot: spot
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 96
+        gy: 250
+        talk: true
+      fx:
+        fleet:
+          n: 8
+          y: 40
+        scan:
+          t: 0.5
+          label: '1327'
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Он из богатого района. Там выбрасывают хорошие вещи!
+  visual:
+    template: stage
+    shot: spot
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 96
+        gy: 250
+        talk: true
+      fx:
+        fleet:
+          n: 8
+          y: 40
+- kind: screen
+  place: берег Ржавого озера
+  speaker: li_yao
+  text: Только бы успеть первым!
+  sfx:
+  - sound: rocks and rubble avalanche, falling stones
+    at:
+      word: Только
+    level: 12
+  visual:
+    template: stage
+    params:
+      place: lake
+      cast:
+      - id: liyao
+        x: 30
+        gy: 250
+        x1: 180
+        run: true
+      fx:
+        debrisT:
+          word: успеть
+          shift: -0.6
+- kind: screen
+  place: площадка на куче
+  speaker: li_yao
+  text: Толстяк Лян со своей бандой!
+  visual:
+    template: stage
+    shot: quarrel
+    params:
+      place: slab
+      cast:
+      - id: liyao
+        x: 50
+        gy: 250
+        talk: true
+      - id: leung
+        x: 132
+        gy: 248
+        dir: -1
+      - id: gang
+        x: 286
+        gy: 240
+        x1: 196
+        t0: 0
+        t1: 1.5
+        run: true
+        ph: 0
+      - id: gang
+        x: 312
+        gy: 238
+        x1: 222
+        t0: 0
+        t1: 1.8
+        run: true
+        ph: 0.3
+- kind: screen
+  place: площадка на куче
+  speaker: leung
+  text: Эй, щенок! Ты пришёл отобрать нашу еду!
+  visual:
+    template: stage
+    shot: quarrel
+    params:
+      place: slab
+      cast:
+      - id: liyao
+        x: 50
+        gy: 250
+      - id: leung
+        x: 132
+        gy: 248
+        dir: -1
+        talk: true
+      - &id002
+        id: gang
+        x: 196
+        gy: 240
+        dir: -1
+        ph: 0
+      - &id003
+        id: gang
+        x: 222
+        gy: 238
+        dir: -1
+        ph: 0.3
+- kind: screen
+  place: площадка на куче
+  speaker: li_yao
+  text: Мы все хотим ужин. Кто быстрее, тот и победил.
+  visual:
+    template: stage
+    shot: quarrel
+    params:
+      place: slab
+      cast:
+      - id: liyao
+        x: 50
+        gy: 250
+        talk: true
+      - id: leung
+        x: 132
+        gy: 248
+        dir: -1
+      - *id002
+      - *id003
+- kind: screen
+  place: площадка на куче
+  speaker: li_yao
+  text: А тебе, Лян, надо похудеть!
+  sfx:
+  - sound: heavy comic slap punch hit
+    at:
+      word: похудеть
+    level: 12
+  visual:
+    template: stage
+    shot: quarrel
+    params:
+      place: slab
+      cast:
+      - id: liyao
+        x: 50
+        gy: 250
+        talk: true
+      - id: leung
+        x: 132
+        gy: 248
+        dir: -1
+      - *id002
+      - *id003
+- kind: screen
+  place: дорога через свалку
+  speaker: leung
+  text: Держите его! Не отпускайте!
+  sfx:
+  - sound: footsteps on gravel, walking fast
+    at: 0.1
+    level: 14
+    dur: 2.0
+  visual:
+    template: stage
+    shot: chase
+    params:
+      place: road
+      cast:
+      - id: liyao
+        x: 124
+        gy: 251
+        sp: -24
+        run: true
+      - id: leung
+        x: 196
+        gy: 247
+        sp: -15
+        run: true
+        talk: true
+      - id: gang
+        x: 176
+        gy: 241
+        sp: -14
+        run: true
+      - id: gang
+        x: 214
+        gy: 239
+        sp: -15
+        run: true
+        ph: 0.4
+- kind: screen
+  place: дорога через свалку
+  speaker: leung
+  text: Земля шатается, не догнать!
+  sfx:
+  - sound: rocks and rubble avalanche, falling stones
+    at:
+      word: Земля
+    level: 12
+  visual:
+    template: stage
+    shot: chase
+    params:
+      place: road
+      cast:
+      - id: liyao
+        x: 124
+        gy: 251
+        sp: -24
+        run: true
+      - id: leung
+        x: 196
+        gy: 247
+        sp: -15
+        run: true
+        talk: true
+      - id: gang
+        x: 176
+        gy: 241
+        sp: -14
+        run: true
+      - id: gang
+        x: 214
+        gy: 239
+        sp: -15
+        run: true
+        ph: 0.4
+- kind: screen
+  place: дорога через свалку
+  speaker: leung
+  text: Чтоб его молнией ударило!
+  pause_after: 0.5
+  sfx:
+  - sound: huge explosion of scrap metal, debris rushing
+    at:
+      word: молнией
+    level: 10
+  visual:
+    template: stage
+    params:
+      place: road
+      cast:
+      - id: liyao
+        x: 36
+        gy: 251
+        dir: -1
+      - id: leung
+        x: 132
+        gy: 247
+        dir: -1
+        talk: true
+        acts:
+        - t:
+            word: молнией
+          anim: attack
+          dur: 0.7
+          fps: 6
+      - id: gang
+        x: 172
+        gy: 241
+        dir: -1
+      - id: gang
+        x: 198
+        gy: 239
+        dir: -1
+        ph: 0.4
+      fx:
+        flood:
+          at: left
+          t:
+            word: молнией
+          w: 70
+        shake:
+          t:
+            word: молнией
+          dur: 0.8
+- kind: screen
+  place: дорога через свалку
+  speaker: li_yao
+  text: Малыш Чёрный, мой меч, ко мне!
+  pause_after: 0.4
+  sfx:
+  - sound: sharp sword blade slicing through metal, whoosh
+    at:
+      word: меч
+    level: 10
+  visual:
+    template: stage
+    params:
+      place: road
+      cast:
+      - id: liyao
+        x: 84
+        gy: 251
+        dir: -1
+        talk: true
+      - id: leung
+        x: 176
+        gy: 247
+        dir: -1
+      - id: gang
+        x: 206
+        gy: 240
+        dir: -1
+      fx:
+        flood:
+          at: left
+          t: -0.6
+          w: 50
+        sword:
+          t:
+            word: меч
+          x: 116
+          y: 190
+- kind: screen
+  place: Кладбище артефактов
+  text: Чёрный меч прорезал поток, и герой взлетел.
+  sfx:
+  - sound: sword hilt caught in a hand, quick whoosh rising
+    at: 0.2
+    level: 12
+  visual:
+    template: stage
+    params:
+      place: heaps
+      fx:
+        fly:
+          x0: 70
+          y0: 246
+          x1: 150
+          y1: 104
+          t0: 0.2
+          t1: 3.4
+        fleet: *id001
+- kind: screen
+  place: небо над Кладбищем
+  text: 'Корабли огромные: сотни метров в длину.'
+  sfx:
+  - sound: deep calm low swell, held breath
+    at: 0.0
+    level: 16
+  visual:
+    template: sky
+    params:
+      mode: rise
+      ships: 5
+- kind: screen
+  place: небо над Кладбищем
+  text: Люки открываются, и хлам сыплется на землю.
+  sfx:
+  - sound: metal hatches opening, junk and scrap clattering down
+    at:
+      word: Люки
+    level: 12
+  visual:
+    template: sky
+    params:
+      mode: glyphs
+      ships: 3
+      view: belly
+      wc:
+      - - 106
+        - 150
+      hatchT:
+      - word: Люки
+      - word: Люки
+        shift: 0.4
+      - word: Люки
+        shift: 0.8
+- kind: screen
+  place: небо над Кладбищем
+  speaker: li_yao
+  text: Лечу туда, где сыплется лучшее!
+  sfx:
+  - sound: metal pieces falling and clattering on the ground
+    at: 0.2
+    level: 14
+  visual:
+    template: sky
+    params:
+      mode: rain
+      ships: 3
+      pdur: 2.6
+      hatchT:
+      - -1.5
+      - -1.0
+      - -0.5
+- kind: screen
+  place: куча сброса
+  text: Почти десять минут сыплется хлам. Потом корабли уходят.
+  visual:
+    template: stage
+    params:
+      place: dump
+      move:
+        from:
+        - -50
+        - 0
+        to:
+        - 45
+        - 0
+      fx:
+        dust: true
+        fleet:
+          n: 7
+          y: 36
+          sp: -16
+- kind: screen
+  place: куча сброса
+  speaker: li_yao
+  text: Есть! Кристальный процессор новейшей модели!
+  sfx:
+  - sound: cold metal crystal gripped, small clink
+    at:
+      word: Есть
+    level: 14
+  visual:
+    template: stage
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 92
+        gy: 250
+        talk: true
+      fx:
+        cpu:
+          from: liyao
+- kind: screen
+  place: куча сброса
+  speaker: leung
+  text: Опять ты первый, щенок!
+  visual:
+    template: stage
+    shot: deal
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 62
+        gy: 250
+      - id: leung
+        x: 152
+        gy: 248
+        dir: -1
+        talk: true
+      fx: &id004
+        cpu:
+          from: liyao
+- kind: screen
+  place: куча сброса
+  speaker: leung
+  text: Недаром тебя зовут Стервятник. Деньги тебе дороже жизни.
+  visual:
+    template: stage
+    shot: deal
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 62
+        gy: 250
+      - id: leung
+        x: 152
+        gy: 248
+        dir: -1
+        talk: true
+      fx: *id004
+- kind: screen
+  place: куча сброса
+  speaker: li_yao
+  text: Держи. Подарок в знак уважения, и мы квиты.
+  sfx:
+  - sound: cold metal crystal gripped, small clink
+    at:
+      word: Держи
+    level: 14
+  visual:
+    template: stage
+    shot: gift
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 62
+        gy: 250
+        talk: true
+      - id: leung
+        x: 152
+        gy: 248
+        dir: -1
+      fx:
+        cpu:
+          from: liyao
+          to: leung
+          t0:
+            word: Держи
+            shift: 0.1
+          t1:
+            word: Держи
+            shift: 1.0
+- kind: screen
+  place: куча сброса
+  speaker: li_yao
+  text: Это «Храбрый Дракон-семнадцать». Стоит три-четыре тысячи.
+  visual:
+    template: stage
+    shot: gift
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 62
+        gy: 250
+        talk: true
+      - id: leung
+        x: 152
+        gy: 248
+        dir: -1
+      fx: &id005
+        cpu:
+          from: leung
+- kind: screen
+  place: куча сброса
+  speaker: leung
+  text: Почему ты такой щедрый?
+  visual:
+    template: stage
+    shot: gift
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 62
+        gy: 250
+      - id: leung
+        x: 152
+        gy: 248
+        dir: -1
+        talk: true
+      fx: *id005
+- kind: screen
+  place: куча сброса
+  speaker: li_yao
+  text: Дикий Волк идёт с запада. Он обдирает всё дочиста.
+  visual:
+    template: stage
+    shot: gift
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 62
+        gy: 250
+        talk: true
+        dir: -1
+      - id: leung
+        x: 152
+        gy: 248
+        dir: -1
+      fx: *id005
+- kind: screen
+  place: куча сброса
+  speaker: leung
+  text: Молодец, парень! Уходим!
+  sfx:
+  - sound: distant heavy explosion, dull boom
+    at:
+      word: Уходим
+    level: 16
+  visual:
+    template: stage
+    shot: gift
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 62
+        gy: 250
+      - id: leung
+        x: 152
+        gy: 248
+        dir: 1
+        talk: true
+      fx: *id005
+- kind: screen
+  place: куча сброса
+  speaker: li_yao
+  text: Эх, мой процессор… Ничего, верну с процентами!
+  visual:
+    template: stage
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 108
+        gy: 250
+        talk: true
+- kind: screen
+  place: новая куча
+  speaker: li_yao
+  text: Скорее! Дикий Волк хуже Толстяка.
+  sfx:
+  - sound: footsteps on gravel, walking fast
+    at:
+      word: Волк
+    level: 14
+    dur: 1.5
+  visual:
+    template: stage
+    params:
+      place: slab
+      cast:
+      - id: liyao
+        x: 96
+        gy: 250
+        x1: 230
+        t0:
+          word: Волк
+          shift: 0.2
+        t1:
+          word: Волк
+          shift: 1.7
+        run: true
+        talk: true
+- kind: screen
+  place: западный хребет
+  text: С запада идут люди Дикого Волка.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Волка
+    level: 10
+    music_stop: true
+  visual:
+    template: stage
+    shot: west
+    params:
+      place: ridge
+      cast:
+      - id: wolf
+        x: 10
+        gy: 250
+        sp: 20
+        ph: 0
+      - id: wolf
+        x: 44
+        gy: 244
+        sp: 20
+        ph: 0.3
+      - id: wolf
+        x: -26
+        gy: 243
+        sp: 20
+        ph: 0.5
+      - id: wolf
+        x: 78
+        gy: 247
+        sp: 20
+        ph: 0.7
+      - id: wolf
+        x: -60
+        gy: 248
+        sp: 20
+        ph: 0.2
+      fx:
+        dust: true
+- kind: screen
+  place: западный хребет
+  text: Продолжение — в следующей серии.
+  visual:
+    template: stage
+    shot: west
+    params:
+      place: ridge
+      cast:
+      - id: wolf
+        x: 10
+        gy: 250
+        sp: 20
+        ph: 0
+      - id: wolf
+        x: 44
+        gy: 244
+        sp: 20
+        ph: 0.3
+      - id: wolf
+        x: -26
+        gy: 243
+        sp: 20
+        ph: 0.5
+      - id: wolf
+        x: 78
+        gy: 247
+        sp: 20
+        ph: 0.7
+      - id: wolf
+        x: -60
+        gy: 248
+        sp: 20
+        ph: 0.2
+      fx:
+        dust: true
+      plates:
+      - lines:
+        - ПРОДОЛЖЕНИЕ
+        - СЛЕДУЕТ
+        x: 108
+        y: 40
+        lh: 12
+        t:
+          word: Продолжение

@@ -1,0 +1,2612 @@
+# Серия 1 на движке kino (25.12.2026, сценарий под видео, живые голоса): герои нарисованы кодом, места — 3D в пикселях. Собрано из spec.py (tools/mkboard.py)
+id: ep01
+title: Кладбище артефактов
+goal: ''
+hook_title: false
+hold_sec: 1.5
+hero_name: Ли Яо
+facts:
+- '1327'
+- 0914
+- '1108'
+scenes:
+- kind: screen
+  place: Ржавое озеро
+  text: Эта свалка взрывается каждый день.
+  voice_direct: 'Opening hook of a movie trailer. Dark and intriguing: starts low and quiet, then a powerful jump up on the word «взрывается», and lands
+    heavily at the end.'
+  sfx:
+  - sound: huge explosion of scrap metal, debris rushing
+    level: 10
+  - sound: chain of heavy explosions rolling, debris falling
+    at:
+      word: взрывается
+    level: 10
+  visual:
+    template: kino
+    params:
+      place: lake
+      fx:
+      - k: boom
+        x: 52
+        y: 214
+        s: 0.75
+        t: -0.12
+        z: back
+        seed: 5
+        n: 14
+      - k: boom
+        x: 184
+        y: 232
+        s: 1.35
+        t:
+          word: взрывается
+          shift: 0.05
+        z: back
+        seed: 2
+        n: 26
+      - k: boom
+        x: 104
+        y: 222
+        s: 0.7
+        t:
+          word: взрывается
+          shift: 0.42
+        z: back
+        seed: 9
+        n: 12
+      - k: boom
+        x: 236
+        y: 218
+        s: 0.6
+        t:
+          word: каждый
+          shift: 0.1
+        z: back
+        seed: 4
+        n: 10
+- kind: screen
+  place: ущелье хлама
+  text: И каждый день сюда приходит он.
+  voice_direct: 'Intriguing, unhurried: rises in the middle and unveils the hero with a warm proud falling stress on the last word «он».'
+  sfx:
+  - sound: metal pieces falling and clattering on the ground
+    level: 18
+  - sound: cold metal crystal gripped, small clink
+    at:
+      word: он
+      shift: -0.1
+    level: 18
+  visual:
+    template: kino
+    params:
+      place: canyon
+      frame: mid
+      focus:
+      - 135
+      - 180
+      light: boom
+      wind: 1.3
+      cast:
+      - id: liyao
+        x: 122
+        y: 456
+        s: 1.02
+        gog:
+        - word: он
+          shift: -0.12
+        - 0.32
+        - 0
+        - 1
+        keys:
+        - - -9
+          - stand
+          - cold
+        - - word: он
+            shift: -0.2
+          - brow
+          - calm
+          - 0.2
+        - - word: он
+            shift: 0.22
+          - akimbo
+          - smirk
+      fx:
+      - k: fall
+        x0: 0
+        x1: 270
+        n: 10
+        floor: 560
+        v: 430
+        z: back
+      - k: dust
+        x: 135
+        y: 470
+        w: 300
+        h: 150
+        s: 2.4
+        n: 22
+      - k: sparks
+        x: 210
+        y: 330
+        n: 10
+- kind: screen
+  place: ущелье хлама
+  speaker: li_yao
+  text: А что? Ужин сам себя не найдёт!
+  voice_direct: Cheerful and carefree, shrugs it off with a chuckle, sing-song «А что?», as if it were the most normal thing in the world.
+  visual:
+    template: kino
+    params:
+      place: canyon
+      frame: close
+      focus:
+      - 150
+      - 170
+      light: boom
+      wind: 0.9
+      cast:
+      - id: liyao
+        x: 118
+        y: 716
+        s: 1.84
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - smirk
+        - - word: Ужин
+            shift: -0.1
+          - stand
+          - grin
+        - - word: найдёт
+            shift: 0.25
+          - stand
+          - laugh
+      fx:
+      - k: dust
+        x: 135
+        y: 480
+        w: 300
+        h: 160
+        s: 2.6
+        n: 14
+- kind: screen
+  place: Кладбище артефактов
+  text: Сорок тысяч лет культивации.
+  voice_direct: 'Epic movie-trailer title: grand, solemn, powerful, slow, big rising and falling melody, not shouting.'
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 14
+  - sound: distant heavy explosion, dull boom
+    at: 0.4
+    level: 16
+  visual:
+    template: kino
+    shot: open
+    params:
+      scene: fly
+      frame0: 60
+      plates:
+      - kind: title
+        lines:
+        - СОРОК ТЫСЯЧ
+        - ЛЕТ
+        - КУЛЬТИВАЦИИ
+        sizes:
+        - 84
+        - 60
+        - 84
+        y: 58
+        t: 0.05
+        untilT:
+          word: культивации
+          shift: 0.75
+- kind: screen
+  place: Кладбище артефактов
+  text: Сезон один, эпизод один.
+  voice_direct: Epic and calm, announces the season and the episode with relish, falling intonation at the end.
+  visual:
+    template: kino
+    shot: open
+    params:
+      scene: fly
+      frame0: 60
+      plates:
+      - lines:
+        - СЕЗОН ОДИН
+        - ЭПИЗОД ОДИН
+        y: 66
+        size: 44
+        t: 0.05
+        untilT:
+          word: один
+          nth: 2
+          shift: 0.45
+- kind: screen
+  place: Кладбище артефактов
+  text: Кладбище артефактов.
+  voice_direct: Dark and mysterious, names the place of the story, slow, lets the name ring.
+  visual:
+    template: kino
+    shot: open
+    params:
+      scene: fly
+      frame0: 60
+      plates:
+      - lines:
+        - КЛАДБИЩЕ
+        - АРТЕФАКТОВ
+        y: 66
+        size: 44
+        t: 0.1
+- kind: screen
+  place: дорога по свалке
+  text: Богатые выбрасывают. Бедные дерутся.
+  voice_direct: Quick and sharp. The first sentence cold and indifferent, the second tense and angry; only a very short pause between them.
+  sfx:
+  - sound: cold metal crystal gripped, small clink
+    at:
+      word: дерутся
+    level: 14
+  - sound: running footsteps on scrap metal
+    at: 0.2
+    level: 20
+  visual:
+    template: kino
+    params:
+      place: road
+      fleet:
+        n: 4
+        s: 0.8
+        y: 60
+        h: 46
+        v: -7
+      cast:
+      - id: gang_c
+        x: 92
+        gy: 318
+        s: 0.27
+        dir: 1
+        way:
+        - - 0
+          - 92
+        - - 0.7
+          - 86
+        - - 1.4
+          - 97
+        - - 2.1
+          - 88
+        - - 2.8
+          - 99
+        - - 3.5
+          - 90
+        - - 4.2
+          - 98
+        gait: 0
+        keys:
+        - - -9
+          - tug
+          - grit
+        - - word: дерутся
+          - tug
+          - rage
+      - id: gang_a
+        x: 178
+        gy: 318
+        s: 0.27
+        dir: -1
+        way:
+        - - 0
+          - 178
+        - - 0.7
+          - 172
+        - - 1.4
+          - 183
+        - - 2.1
+          - 174
+        - - 2.8
+          - 185
+        - - 3.5
+          - 176
+        - - 4.2
+          - 184
+        gait: 0
+        keys:
+        - - -9
+          - tug
+          - angry
+        - - word: дерутся
+          - tug
+          - rage
+      items:
+      - k: cpu
+        s: 0.3
+        gy: 999
+        way:
+        - - 0
+          - 133
+          - 184
+        - - 0.7
+          - 127
+          - 182
+        - - 1.4
+          - 138
+          - 184
+        - - 2.1
+          - 129
+          - 182
+        - - 2.8
+          - 140
+          - 184
+        - - 3.5
+          - 131
+          - 182
+        - - 4.2
+          - 139
+          - 184
+      fx:
+      - k: fall
+        x0: 190
+        x1: 262
+        n: 6
+        z: back
+        floor: 300
+        v: 250
+      - k: dust
+        x: 135
+        y: 322
+        w: 150
+        h: 26
+        n: 14
+        v: 0.9
+- kind: screen
+  place: ущелье хлама
+  speaker: li_yao
+  text: Я Ли Яо. И сегодня я буду первым!
+  voice_direct: Introduces himself with swagger and a grin, very confident; joyful push on «первым».
+  visual:
+    template: kino
+    params:
+      place: canyon
+      frame: mid
+      focus:
+      - 135
+      - 180
+      wind: 0.7
+      cast:
+      - id: liyao
+        x: 126
+        y: 452
+        s: 1.0
+        talk: true
+        keys:
+        - - -9
+          - akimbo
+          - smirk
+        - - word: сегодня
+            shift: -0.1
+          - thumb
+          - grin
+      plates:
+      - lines:
+        - ЛИ ЯО
+        y: 58
+        size: 56
+        t:
+          word: Ли
+- kind: screen
+  place: ущелье хлама
+  speaker: li_yao
+  text: О! Зажужжали! Летят, родимые!
+  voice_direct: Startled «О!», then instantly thrilled, excited and laughing, tender greedy joy on «родимые».
+  cuts: 1
+  sfx:
+  - sound: small electronic watch buzzing vibration
+    level: 20
+  visual:
+    template: kino
+    params:
+      scene: watch
+      place: canyon
+      focus:
+      - 140
+      - 170
+      shipsT: 0.3
+      then:
+        at:
+          word: Летят
+          shift: -0.06
+        place: canyon
+        frame: close
+        focus:
+        - 150
+        - 170
+        wind: 0.8
+        cast:
+        - id: liyao
+          x: 118
+          y: 716
+          s: 1.84
+          talk: true
+          keys:
+          - - -9
+            - stand
+            - awe
+          - - word: родимые
+              shift: -0.05
+            - stand
+            - greedy
+- kind: screen
+  place: горизонт Плавучего Копья
+  text: Раз в день корабли сбрасывают сюда свежий хлам.
+  voice_direct: Awed and rising with anticipation, as huge ships come out of the clouds; vivid storytelling.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 14
+  visual:
+    template: kino
+    params:
+      scene: vista
+      place: horizon
+      move:
+        from: -62
+        to: 56
+      fleetFront:
+        n: 9
+        s: 1.5
+        y: 84
+        h: 130
+        v: -9
+- kind: screen
+  place: Кладбище артефактов
+  speaker: li_yao
+  text: Не тот… Не тот… Вот он! Тринадцать двадцать семь!
+  voice_direct: Talks fast. Mutters «Не тот» twice, quick and disappointed, then a sudden loud triumphant shout «Вот он!» and rattles off the numbers in
+    excitement.
+  sfx:
+  - sound: small electronic watch buzzing vibration
+    at:
+      word: Вот
+    level: 18
+  - sound: cold metal crystal gripped, small clink
+    at:
+      word: Не
+      nth: 2
+    level: 22
+  visual:
+    template: kino
+    params:
+      scene: pov
+      fleet:
+        n: 5
+        s: 0.7
+        y: 70
+        h: 60
+        v: -5
+      scan:
+      - - 0
+        - 74
+        - 92
+        - 84
+        - 44
+        - 0914
+      - - word: Не
+          nth: 2
+          shift: -0.05
+        - 214
+        - 66
+        - 74
+        - 40
+        - '1108'
+      - - word: Вот
+          shift: -0.05
+        - 0
+        - 0
+        - 0
+        - 0
+        - '1327'
+- kind: screen
+  place: ущелье хлама
+  speaker: li_yao
+  text: Он из района богачей. Там выкидывают почти новое!
+  voice_direct: Excited and greedy, conspiratorial, talks fast, almost drooling, voice jumps up on «почти новое».
+  sfx:
+  - sound: crystal chime glissando, magic writing in the air
+    at:
+      word: Там
+    level: 18
+  visual:
+    template: kino
+    params:
+      place: canyon
+      frame: mid
+      focus:
+      - 140
+      - 175
+      wind: 0.5
+      cast:
+      - id: liyao
+        x: 116
+        y: 448
+        s: 0.98
+        talk: true
+        keys:
+        - - -9
+          - pointup
+          - grin
+        - - word: Там
+            shift: -0.1
+          - rub
+          - greedy
+      fx:
+      - k: glint
+        x: 135
+        y: 190
+        w: 230
+        h: 260
+        n: 6
+        t:
+          word: Там
+- kind: screen
+  place: Ржавое озеро
+  speaker: li_yao
+  text: Бегом! Кто первый, того и добыча!
+  voice_direct: Shouts «Бегом!» and speaks while running, short of breath, urgent, playful and excited.
+  sfx:
+  - sound: running footsteps on scrap metal
+    level: 12
+  - sound: chain of heavy explosions rolling, debris falling
+    at: 0.6
+    level: 18
+  visual:
+    template: kino
+    params:
+      place: lake
+      wind: 1.6
+      cast:
+      - id: liyao
+        x: 20
+        way:
+        - - 0
+          - 20
+        - - 3.2
+          - 262
+        talk: true
+        keys:
+        - - -9
+          - ready
+          - grin
+        rate: 1.65
+        trail: 1
+      fx:
+      - k: fall
+        x0: 20
+        x1: 250
+        n: 9
+        t: 0.5
+        z: back
+        floor: 290
+        v: 250
+      - k: boom
+        x: 48
+        y: 226
+        s: 0.7
+        t: 0.7
+        z: back
+        seed: 12
+        n: 10
+      - k: boom
+        x: 150
+        y: 224
+        s: 0.6
+        t: 1.7
+        z: back
+        seed: 7
+        n: 10
+      - k: lines
+        kind: side
+        n: 9
+- kind: screen
+  place: Кладбище артефактов
+  speaker: leung
+  text: Куда собрался, щенок?!
+  voice_direct: Roars threateningly from afar, furious and mocking, drags out «Куда-а», barks «щенок».
+  voice_level: 1.5
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at: 0.1
+    level: 10
+  - sound: running footsteps on scrap metal
+    level: 16
+  visual:
+    template: kino
+    shot: meet
+    params:
+      place: slab
+      cast:
+      - id: liyao
+        x: 62
+        dir: 1
+        way:
+        - - 0
+          - 20
+        - - 0.55
+          - 62
+        rate: 1.5
+        keys:
+        - - -9
+          - ready
+          - grin
+        - - 0.5
+          - stand
+          - shock
+          - 0.14
+      - id: leung
+        x: 300
+        s: 0.29
+        dir: -1
+        talk: true
+        way:
+        - - 0
+          - 268
+        - - 0.9
+          - 186
+        gait: walk
+        rate: 1.5
+        keys:
+        - - -9
+          - jab
+          - rage
+      - id: gang_a
+        x: 300
+        gy: 316
+        s: 0.25
+        dir: -1
+        pose: staff
+        emo: cold
+        hold: hook
+        holdHand: f
+        ph: 0.0
+        way:
+        - - 0
+          - 312
+        - - 1.1
+          - 228
+        gait: walk
+        rate: 1.4
+      - id: gang_b
+        x: 330
+        gy: 311
+        s: 0.25
+        dir: -1
+        pose: staff
+        emo: suspect
+        hold: shovel
+        holdHand: f
+        ph: 0.31
+        way:
+        - - 0
+          - 342
+        - - 1.25
+          - 250
+        gait: walk
+        rate: 1.4
+      - id: gang_c
+        x: 352
+        gy: 316
+        s: 0.25
+        dir: -1
+        pose: staff
+        emo: calm
+        hold: pole
+        holdHand: f
+        ph: 0.62
+        way:
+        - - 0
+          - 372
+        - - 1.4
+          - 268
+        gait: walk
+        rate: 1.4
+      plates:
+      - lines:
+        - ТОЛСТЯК ЛЯН
+        y: 58
+        size: 48
+        t:
+          word: щенок
+- kind: screen
+  place: Кладбище артефактов
+  speaker: li_yao
+  text: О, Толстяк Лян! И вся банда в сборе!
+  voice_direct: Mock-friendly sing-song greeting, sarcastic and teasing, smiling, not afraid at all.
+  visual:
+    template: kino
+    params:
+      place: slab
+      frame: two
+      focus:
+      - 140
+      - 200
+      cast:
+      - id: leung
+        x: 214
+        y: 428
+        s: 0.8
+        dir: -1
+        keys:
+        - - -9
+          - akimbo
+          - angry
+        - - word: сборе
+          - akimbo
+          - suspect
+      - id: liyao
+        x: 70
+        y: 442
+        s: 0.86
+        talk: true
+        wind: 0.4
+        keys:
+        - - -9
+          - stand
+          - smile
+        - - word: Толстяк
+            shift: -0.15
+          - shrug
+          - grin
+        - - word: вся
+            shift: -0.05
+          - thumb
+          - smirk
+- kind: screen
+  place: Кладбище артефактов
+  speaker: leung
+  text: Вали отсюда! Добыча наша!
+  voice_direct: Barks an order in rage, spits out the words, threatening, very loud.
+  voice_level: 1.5
+  visual:
+    template: kino
+    params:
+      place: slab
+      frame: mid
+      focus:
+      - 190
+      - 200
+      cast:
+      - id: gang_a
+        x: 36
+        y: 430
+        gy: 300
+        s: 0.74
+        dir: 1
+        pose: staff
+        hold: hook
+        holdHand: f
+        emo: cold
+      - id: gang_b
+        x: 246
+        y: 424
+        gy: 301
+        s: 0.76
+        dir: -1
+        pose: crossed
+        emo: suspect
+      - id: leung
+        x: 150
+        y: 432
+        s: 0.98
+        dir: -1
+        talk: true
+        keys:
+        - - -9
+          - jab
+          - shout
+        - - word: Добыча
+            shift: -0.05
+          - fist
+          - rage
+- kind: screen
+  place: Кладбище артефактов
+  speaker: li_yao
+  text: Кто быстрее, тот и ужинает!
+  voice_direct: Cheeky teasing challenge, quick, playful, a smirk in the voice, stress on «ужинает».
+  visual:
+    template: kino
+    params:
+      place: slab
+      frame: close
+      focus:
+      - 90
+      - 170
+      wind: 0.6
+      cast:
+      - id: liyao
+        x: 118
+        y: 716
+        s: 1.84
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - smirk
+        - - word: ужинает
+            shift: -0.1
+          - stand
+          - grin
+- kind: screen
+  place: Кладбище артефактов
+  speaker: li_yao
+  text: А тебе, Лян, ужинать вредно!
+  voice_direct: Laughs out loud while jumping, very cheeky joke, bright and ringing, almost sings the last word.
+  sfx:
+  - sound: heavy comic slap punch hit
+    at:
+      word: Лян
+      shift: 0.01
+    level: 8
+  visual:
+    template: kino
+    params:
+      place: slab
+      wind: 1.5
+      cast:
+      - id: leung
+        x: 184
+        s: 0.29
+        dir: -1
+        hitT:
+          word: Лян
+          shift: 0.03
+        keys:
+        - - -9
+          - take
+          - angry
+        - - word: Лян
+            shift: 0.03
+          - nose
+          - pain
+          - 0.08
+      - id: gang_a
+        x: 226
+        gy: 316
+        s: 0.25
+        dir: -1
+        pose: staff
+        emo: cold
+        hold: hook
+        holdHand: f
+        ph: 0.0
+      - id: gang_b
+        x: 252
+        gy: 311
+        s: 0.25
+        dir: -1
+        pose: staff
+        emo: suspect
+        hold: shovel
+        holdHand: f
+        ph: 0.31
+      - id: liyao
+        x: 56
+        gy: 323
+        talk: true
+        gait: 0
+        keys:
+        - - -9
+          - ready
+          - grin
+        - - word: Лян
+            shift: -0.45
+          - leap
+          - laugh
+          - 0.12
+        arcs:
+        - - word: Лян
+            shift: -0.45
+          - word: Лян
+            shift: 0.03
+          - 56
+          - 322
+          - 172
+          - 196
+          - 46
+        - - word: Лян
+            shift: 0.1
+          - word: вредно
+            shift: 0.42
+          - 172
+          - 196
+          - 322
+          - 44
+          - 46
+      fx:
+      - k: impact
+        x: 170
+        y: 176
+        t:
+          word: Лян
+          shift: 0.03
+        r: 34
+      - k: lines
+        kind: side
+        n: 10
+      - k: dust
+        x: 60
+        y: 322
+        t:
+          word: Лян
+          shift: -0.45
+        dur: 0.9
+        w: 50
+        h: 26
+        v: 1.2
+- kind: screen
+  place: Кладбище артефактов
+  speaker: leung
+  text: Мой нос! Держите гада!
+  voice_direct: Howls in pain and outrage «Мой нос!», nasal and offended, then yells the order at the top of his voice.
+  voice_level: 1.5
+  visual:
+    template: kino
+    params:
+      place: slab
+      frame: mid
+      focus:
+      - 190
+      - 200
+      wind: 0.5
+      cast:
+      - id: gang_b
+        x: 250
+        y: 424
+        gy: 301
+        s: 0.76
+        dir: -1
+        pose: stand
+        emo: shock
+      - id: leung
+        x: 142
+        y: 432
+        s: 0.98
+        dir: 1
+        talk: true
+        keys:
+        - - -9
+          - nose
+          - pain
+        - - word: Держите
+            shift: -0.1
+          - jab
+          - rage
+      fx:
+      - k: glint
+        x: 176
+        y: 196
+        w: 60
+        h: 40
+        n: 4
+- kind: screen
+  place: дорога по свалке
+  speaker: gang
+  text: Босс, стой! Сейчас всё рухнет!
+  voice_direct: 'Fast breathless panic: screams all of it in one breath, voice cracks, squeals on «рухнет».'
+  voice_level: 1
+  cuts: 1
+  sfx:
+  - sound: running footsteps on scrap metal
+    level: 14
+  - sound: rocks and rubble avalanche, falling stones
+    at:
+      word: Сейчас
+      shift: -0.1
+    level: 14
+  visual:
+    template: kino
+    params:
+      place: road
+      wind: 1.4
+      cast:
+      - id: liyao
+        x: 150
+        way:
+        - - 0
+          - 150
+        - - 1.1
+          - 250
+        gy: 320
+        rate: 1.7
+        keys:
+        - - -9
+          - ready
+          - laugh
+      - id: leung
+        x: 60
+        s: 0.29
+        way:
+        - - 0
+          - 40
+        - - 1.1
+          - 118
+        rate: 1.45
+        gait: run
+        keys:
+        - - -9
+          - point
+          - rage
+      - id: gang_c
+        x: -10
+        gy: 315
+        s: 0.25
+        talk: true
+        way:
+        - - 0
+          - -14
+        - - 1.1
+          - 60
+        rate: 1.5
+        keys:
+        - - -9
+          - ready
+          - shout
+      fx:
+      - k: lines
+        kind: side
+        n: 8
+      - k: fall
+        x0: 0
+        x1: 270
+        n: 8
+        z: back
+        floor: 300
+        v: 260
+      - k: dust
+        x: 90
+        y: 322
+        w: 200
+        h: 30
+        n: 22
+        v: 0.9
+      then:
+        at:
+          word: Сейчас
+          shift: -0.12
+        place: road
+        frame: mid
+        focus:
+        - 70
+        - 190
+        wind: 0.6
+        cast:
+        - id: gang_c
+          x: 136
+          y: 446
+          s: 0.96
+          dir: 1
+          talk: true
+          keys:
+          - - -9
+            - fear
+            - fear
+        fx:
+        - k: fall
+          x0: 0
+          x1: 270
+          n: 12
+          floor: 520
+          v: 420
+          z: back
+        - k: fall
+          x0: -10
+          x1: 280
+          n: 5
+          floor: 560
+          v: 620
+          t: 0.4
+        - k: dust
+          x: 135
+          y: 470
+          w: 280
+          h: 120
+          s: 2
+          n: 16
+- kind: screen
+  place: дорога по свалке
+  speaker: leung
+  text: Да чтоб тебя молнией шарахнуло!
+  voice_direct: Furious curse, roars at the sky with all his might, long drawn «молнией», explodes on «шарахнуло».
+  voice_level: 2
+  pause_after: 0.9
+  sfx:
+  - sound: close lightning strike, sharp thunder crack
+    at:
+      word: шарахнуло
+      shift: 0.38
+    level: 14
+  - sound: rocks and rubble avalanche, falling stones
+    at:
+      word: шарахнуло
+      shift: 0.6
+    level: 14
+  visual:
+    template: kino
+    params:
+      place: road
+      cast:
+      - id: leung
+        x: 62
+        s: 0.29
+        dir: 1
+        talk: true
+        keys:
+        - - -9
+          - fist
+          - rage
+        - - word: чтоб
+          - curse
+          - rage
+        - - word: шарахнуло
+            shift: 0.75
+          - fear
+          - shock
+          - 0.15
+      - id: gang_c
+        x: 24
+        gy: 314
+        s: 0.25
+        dir: 1
+        keys:
+        - - -9
+          - ready
+          - worry
+        - - word: шарахнуло
+            shift: 0.75
+          - fear
+          - shock
+          - 0.15
+      - id: liyao
+        x: 170
+        gy: 306
+        s: 0.2
+        way:
+        - - 0
+          - 132
+        - - word: шарахнуло
+            shift: 0.42
+          - 212
+        keys:
+        - - -9
+          - ready
+          - laugh
+        - - word: шарахнуло
+            shift: 0.42
+          - fear
+          - shock
+          - 0.1
+        - - word: шарахнуло
+            shift: 0.62
+          - crouch
+          - pain
+          - 0.2
+        rate: 1.6
+        untilT:
+          word: шарахнуло
+          shift: 1.02
+      fx:
+      - k: bolt
+        x0: 226
+        y0: -10
+        x1: 214
+        y1: 196
+        t:
+          word: шарахнуло
+          shift: 0.42
+        dur: 0.5
+      - k: boom
+        x: 214
+        y: 196
+        s: 0.9
+        t:
+          word: шарахнуло
+          shift: 0.45
+        z: back
+        seed: 4
+        n: 18
+      - k: fall
+        x0: 160
+        x1: 268
+        n: 44
+        t:
+          word: шарахнуло
+          shift: 0.36
+        floor: 316
+        v: 520
+        z_: 1
+      - k: pile
+        x: 214
+        y: 318
+        w: 62
+        h: 88
+        t:
+          word: шарахнуло
+          shift: 0.6
+        dur: 0.5
+      - k: dust
+        x: 214
+        y: 322
+        w: 170
+        h: 100
+        s: 1.9
+        n: 30
+        t:
+          word: шарахнуло
+          shift: 0.62
+- kind: screen
+  place: дорога по свалке
+  speaker: leung
+  text: Ой… Я же пошутил…
+  voice_direct: Suddenly quiet and small, stunned and guilty, a long awkward pause after «Ой», comic embarrassed mumble.
+  voice_level: -2
+  sfx:
+  - sound: metal pieces falling and clattering on the ground
+    level: 22
+  visual:
+    template: kino
+    params:
+      place: road
+      frame: close
+      focus:
+      - 120
+      - 180
+      wind: 0.3
+      cast:
+      - id: leung
+        x: 140
+        y: 654
+        s: 1.72
+        dir: 1
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - shock
+        - - word: Я
+            shift: -0.15
+          - stand
+          - worry
+      fx:
+      - k: dust
+        x: 135
+        y: 480
+        w: 300
+        h: 200
+        s: 3
+        n: 20
+- kind: screen
+  place: ущелье хлама
+  speaker: li_yao
+  text: Малыш Чёрный! Выручай!
+  voice_direct: Desperate scream for help at the top of his lungs from under an avalanche, strained voice.
+  voice_level: 2
+  pause_after: 1.0
+  cuts: 1
+  sfx:
+  - sound: rocks and rubble avalanche, falling stones
+    level: 14
+  - sound: sharp sword blade slicing through metal, whoosh
+    at:
+      word: Выручай
+      shift: 0.45
+    level: 8
+  - sound: sword hilt caught in a hand, quick whoosh rising
+    at:
+      word: Выручай
+      shift: 0.85
+    level: 8
+  visual:
+    template: kino
+    params:
+      place: canyon
+      frame: mid
+      focus:
+      - 130
+      - 170
+      light: boom
+      wind: 1.6
+      dim: 0.15
+      cast:
+      - id: liyao
+        x: 112
+        y: 476
+        s: 1.12
+        talk: true
+        goggles: 1
+        nosword: true
+        keys:
+        - - -9
+          - fear
+          - grit
+        - - word: Чёрный
+            shift: -0.1
+          - call
+          - shout
+      fx:
+      - k: fall
+        x0: 0
+        x1: 270
+        n: 14
+        floor: 560
+        v: 520
+        z: back
+      - k: fall
+        x0: -20
+        x1: 290
+        n: 5
+        floor: 620
+        v: 760
+        t: 0.2
+      then:
+        at:
+          word: Выручай
+          shift: 0.1
+        place: canyon
+        light: boom
+        wind: 1.8
+        fg: false
+        rays: 0.14
+        cast:
+        - id: liyao
+          x: 128
+          gy: 392
+          s: 0.385
+          talk: true
+          goggles: 1
+          nosword: true
+          hold: black
+          holdT:
+            word: Выручай
+            shift: 0.92
+          glowc: cyan
+          keys:
+          - - -9
+            - call
+            - shout
+          - - word: Выручай
+              shift: 0.92
+            - hero
+            - grin
+            - 0.05
+        swords:
+        - gy: 500
+          s: 0.405
+          mid: 0
+          untilT:
+            word: Выручай
+            shift: 0.92
+          way:
+          - - word: Выручай
+              shift: 0.42
+            - 330
+            - -60
+            - 2.6
+          - - word: Выручай
+              shift: 0.92
+            - 141
+            - 96
+            - 5.183
+        fx:
+        - k: fall
+          x0: 0
+          x1: 270
+          n: 20
+          floor: 400
+          v: 430
+          z: back
+          z_: 1
+        - k: impact
+          x: 141
+          y: 98
+          t:
+            word: Выручай
+            shift: 0.92
+          r: 46
+        - k: glyphs
+          x: 128
+          y: 394
+          r: 84
+          t:
+            word: Выручай
+            shift: 0.92
+          flat: 0.24
+          z: back
+        - k: sparks
+          x: 141
+          y: 98
+          n: 22
+          t:
+            word: Выручай
+            shift: 0.92
+        - k: fall
+          x0: -20
+          x1: 290
+          n: 6
+          floor: 620
+          v: 700
+- kind: screen
+  place: дорога по свалке
+  speaker: leung
+  text: Живой?! Да он летит!
+  voice_direct: Flabbergasted disbelief, voice jumps up on «Живой?!», gasps, then shouts in amazement «Да он летит!».
+  voice_level: 1.5
+  sfx:
+  - sound: huge explosion of scrap metal, debris rushing
+    at: 0.1
+    level: 10
+  - sound: sword hilt caught in a hand, quick whoosh rising
+    at:
+      word: Да
+    level: 10
+  visual:
+    template: kino
+    params:
+      place: road
+      cast:
+      - id: leung
+        x: 62
+        s: 0.29
+        dir: 1
+        talk: true
+        keys:
+        - - -9
+          - fear
+          - shock
+        - - word: летит
+            shift: -0.1
+          - point
+          - awe
+      - id: gang_c
+        x: 24
+        gy: 314
+        s: 0.25
+        dir: 1
+        keys:
+        - - -9
+          - fear
+          - shock
+        - - word: летит
+          - fear
+          - awe
+      fx:
+      - k: pile
+        x: 206
+        y: 318
+        w: 62
+        h: 78
+        t: -3
+        dur: 0.1
+        untilT: 0.3
+      - k: cutline
+        x0: 290
+        y0: 170
+        x1: 118
+        y1: 330
+        t: 0.12
+        dur: 0.6
+      - k: slash
+        x: 196
+        y: 262
+        r: 92
+        ang: -2.2
+        t: 0.18
+        dur: 0.5
+      - k: boom
+        x: 204
+        y: 292
+        s: 0.9
+        t: 0.26
+        seed: 8
+        n: 26
+      - k: riseout
+        way:
+        - - 0.34
+          - 204
+          - 316
+        - - word: летит
+            shift: 0.55
+          - 150
+          - 120
+        - - 9
+          - 96
+          - -260
+        s: 0.24
+- kind: screen
+  place: небо
+  text: Громадные корабли открывают люки…
+  voice_direct: Epic and tense, voice slowly rising, unfinished phrase that hangs in the air.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 12
+  visual:
+    template: kino
+    params:
+      scene: giant
+      place: sky
+- kind: screen
+  place: небо
+  text: …и с неба падает железный дождь.
+  voice_direct: Epic, heavy, dramatic, the phrase falls down like the junk from the sky.
+  sfx:
+  - sound: metal hatches opening, junk and scrap clattering down
+    at: 0.1
+    level: 10
+  visual:
+    template: kino
+    params:
+      scene: hatch
+      place: sky
+      hatchT: 0.12
+- kind: screen
+  place: небо
+  speaker: li_yao
+  text: Влево! Вниз! Держись, Малыш!
+  voice_direct: Shouts commands in the heat of a dangerous flight, sharp and quick, strained and thrilled.
+  voice_level: 1
+  sfx:
+  - sound: metal pieces falling and clattering on the ground
+    level: 12
+  - sound: sharp sword blade slicing through metal, whoosh
+    at:
+      word: Влево
+    level: 12
+  - sound: sword hilt caught in a hand, quick whoosh rising
+    at:
+      word: Вниз
+    level: 12
+  visual:
+    template: kino
+    params:
+      scene: ride
+      place: sky
+      talk: true
+      dodge:
+      - - 0
+        - 0
+        - 0
+        - 0
+      - - word: Влево
+          shift: 0.02
+        - 0
+        - 0
+        - 0
+      - - word: Влево
+          shift: 0.36
+        - -46
+        - -10
+        - -0.22
+      - - word: Вниз
+          shift: -0.06
+        - -40
+        - -6
+        - -0.1
+      - - word: Вниз
+          shift: 0.3
+        - -8
+        - 56
+        - 0.26
+      - - word: Держись
+          shift: 0.1
+        - 6
+        - 40
+        - 0.05
+      - - word: Держись
+          shift: 0.6
+        - 12
+        - -14
+        - -0.12
+      - - 9
+        - 16
+        - -30
+        - -0.1
+      rocks:
+      - - word: Влево
+          shift: -0.25
+        - word: Влево
+          shift: 0.5
+        - 250
+        - -40
+        - 196
+        - 330
+        - 1.9
+      - - word: Вниз
+          shift: -0.3
+        - word: Вниз
+          shift: 0.42
+        - -40
+        - 40
+        - 130
+        - 190
+        - 1.6
+- kind: screen
+  place: поле сброса
+  text: Десять минут, и небо снова пустое.
+  voice_direct: Calm after the storm, quiet, unhurried, breathes out, peaceful.
+  visual:
+    template: kino
+    params:
+      place: dump
+      fleet:
+        n: 7
+        s: 1.05
+        y: 62
+        h: 70
+        v: -13
+        leave:
+        - 0.1
+        - 1.35
+      fx:
+      - k: fall
+        x0: 20
+        x1: 250
+        n: 14
+        floor: 250
+        v: 240
+        dur: 0.9
+        z: back
+      - k: dust
+        x: 140
+        y: 250
+        w: 260
+        h: 70
+        s: 1.8
+        n: 26
+        z: back
+      - k: glint
+        x: 140
+        y: 210
+        w: 190
+        h: 110
+        n: 6
+        t:
+          word: небо
+- kind: screen
+  place: поле сброса
+  speaker: li_yao
+  text: Кристальный процессор! Новейший! Ха-ха, я богат!
+  voice_direct: Breathless amazement that grows into wild joy, laughs «Ха-ха!», shouts happily «я богат!».
+  cuts: 1
+  sfx:
+  - sound: cold metal crystal gripped, small clink
+    level: 12
+  - sound: crystal chime glissando, magic writing in the air
+    at:
+      word: процессор
+    level: 16
+  visual:
+    template: kino
+    params:
+      scene: cpuhand
+      place: dump
+      focus:
+      - 140
+      - 190
+      who: liyao
+      glyphT: 0.1
+      then:
+        at:
+          word: Ха-ха
+          shift: -0.06
+        place: dump
+        frame: mid
+        focus:
+        - 140
+        - 200
+        cast:
+        - id: liyao
+          x: 118
+          y: 452
+          s: 1.0
+          talk: true
+          glowc: cyan
+          hold: cpu
+          keys:
+          - - -9
+            - hold
+            - greedy
+          - - word: богат
+              shift: -0.1
+            - hold
+            - laugh
+        fx:
+        - k: glint
+          x: 135
+          y: 200
+          w: 220
+          h: 220
+          n: 6
+- kind: screen
+  place: поле сброса
+  speaker: leung
+  text: Опять… ты… первый!
+  voice_direct: Gasps for air after a long run, wheezing and panting between every word, exhausted, then angry on «первый».
+  sfx:
+  - sound: running footsteps on scrap metal
+    level: 16
+  visual:
+    template: kino
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 70
+        hold: cpu
+        keys:
+        - - -9
+          - hold
+          - greedy
+        - - word: ты
+          - hold
+          - smirk
+      - id: leung
+        x: 300
+        s: 0.29
+        dir: -1
+        way:
+        - - 0
+          - 262
+        - - 0.55
+          - 196
+        gait: run
+        rate: 1.2
+        talk: true
+        keys:
+        - - -9
+          - pant
+          - tired
+        - - word: первый
+            shift: -0.05
+          - jab
+          - angry
+      - id: gang_a
+        x: 300
+        gy: 316
+        s: 0.25
+        dir: -1
+        pose: staff
+        emo: cold
+        hold: hook
+        holdHand: f
+        ph: 0.0
+        way:
+        - - 0
+          - 306
+        - - 0.8
+          - 240
+        gait: run
+        rate: 1.25
+      - id: gang_b
+        x: 326
+        gy: 311
+        s: 0.25
+        dir: -1
+        pose: staff
+        emo: suspect
+        hold: shovel
+        holdHand: f
+        ph: 0.31
+        way:
+        - - 0
+          - 340
+        - - 1.0
+          - 262
+        gait: run
+        rate: 1.25
+- kind: screen
+  place: поле сброса
+  speaker: leung
+  text: Вот уж точно Стервятник! За монету удавишься!
+  voice_direct: Contemptuous and envious, bitter insult, growls «Стервятник», then sneers.
+  cuts: 1
+  visual:
+    template: kino
+    params:
+      place: dump
+      frame: mid
+      focus:
+      - 200
+      - 200
+      cast:
+      - id: leung
+        x: 146
+        y: 432
+        s: 0.98
+        dir: -1
+        talk: true
+        keys:
+        - - -9
+          - akimbo
+          - suspect
+        - - word: Стервятник
+            shift: -0.1
+          - jab
+          - angry
+      plates:
+      - lines:
+        - «СТЕРВЯТНИК»
+        y: 58
+        size: 46
+        t:
+          word: Стервятник
+        untilT:
+          word: За
+          shift: -0.1
+      then:
+        at:
+          word: За
+          shift: -0.08
+        place: dump
+        frame: mid
+        focus:
+        - 80
+        - 200
+        cast:
+        - id: liyao
+          x: 112
+          y: 452
+          s: 1.0
+          wind: 0.4
+          keys:
+          - - -9
+            - rub
+            - greedy
+          - - word: удавишься
+              shift: 0.2
+            - shrug
+            - smirk
+        fx:
+        - k: glint
+          x: 135
+          y: 180
+          w: 230
+          h: 220
+          n: 6
+- kind: screen
+  place: поле сброса
+  speaker: li_yao
+  text: Помнишь, я у тебя такой же увёл? Держи. Теперь квиты.
+  voice_direct: Brisk, warm and easy-going, smiling; a light quick «Держи», sincere at the end. No long pauses.
+  sfx:
+  - sound: cold metal crystal gripped, small clink
+    at:
+      word: Держи
+      shift: 0.4
+    level: 12
+  visual:
+    template: kino
+    params:
+      place: dump
+      frame: two
+      focus:
+      - 140
+      - 200
+      cast:
+      - id: leung
+        x: 214
+        y: 428
+        s: 0.8
+        dir: -1
+        keys:
+        - - -9
+          - akimbo
+          - suspect
+        - - word: увёл
+          - akimbo
+          - angry
+        - - word: Держи
+            shift: 0.05
+          - akimbo
+          - shock
+          - 0.12
+        - - word: Держи
+            shift: 0.4
+          - receive
+          - awe
+          - 0.34
+      - id: liyao
+        x: 66
+        y: 442
+        s: 0.86
+        talk: true
+        keys:
+        - - -9
+          - hold
+          - smirk
+        - - word: Держи
+            shift: -0.25
+          - offer
+          - smile
+        - - word: квиты
+            shift: -0.2
+          - stand
+          - smile
+          - 0.34
+      items:
+      - k: cpu
+        s: 0.4
+        gy: 999
+        way:
+        - - 0.0
+          - 129
+          - 314
+        - - word: Держи
+            shift: -0.25
+          - 129
+          - 314
+        - - word: Держи
+            shift: 0.05
+          - 157
+          - 304
+        - - word: квиты
+            shift: -0.24
+          - 157
+          - 304
+        - - word: квиты
+            shift: 0.02
+          - 164
+          - 326
+        - - 99
+          - 164
+          - 326
+- kind: screen
+  place: поле сброса
+  speaker: leung
+  text: Это… мне?
+  voice_direct: Touched and utterly confused, very quiet, trembling like a child who got a present, long pause in the middle, rising question.
+  voice_level: -3
+  sfx:
+  - sound: crystal chime glissando, magic writing in the air
+    level: 18
+  visual:
+    template: kino
+    params:
+      place: dump
+      frame: close
+      focus:
+      - 210
+      - 190
+      light: under
+      cast:
+      - id: leung
+        x: 148
+        y: 654
+        s: 1.72
+        dir: -1
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - awe
+        - - word: мне
+            shift: 0.2
+          - stand
+          - happy
+      fx:
+      - k: sparks
+        x: 120
+        y: 470
+        n: 14
+      - k: glint
+        x: 120
+        y: 430
+        w: 150
+        h: 80
+        n: 5
+- kind: screen
+  place: поле сброса
+  speaker: li_yao
+  text: «Храбрый Дракон-семнадцать»! Три тысячи, не меньше!
+  voice_direct: Enthusiastic salesman, proud and bragging, bright, emphasises the name, then the price with relish.
+  cuts: 1
+  visual:
+    template: kino
+    params:
+      scene: cpuhand
+      place: dump
+      focus:
+      - 160
+      - 200
+      who: leung
+      glyphT:
+        word: Храбрый
+      then:
+        at:
+          word: Три
+          shift: -0.08
+        place: dump
+        frame: mid
+        focus:
+        - 80
+        - 200
+        cast:
+        - id: liyao
+          x: 116
+          y: 452
+          s: 1.0
+          talk: true
+          wind: 0.4
+          keys:
+          - - -9
+            - akimbo
+            - smile
+          - - word: тысячи
+              shift: -0.1
+            - pointup
+            - smirk
+- kind: screen
+  place: поле сброса
+  speaker: leung
+  text: Так-так… А чего это ты такой добрый?
+  voice_direct: 'Deeply suspicious, squints: a quick low «Так-так», clearly heard, then a sly question that rises on «добрый». No long pauses.'
+  visual:
+    template: kino
+    params:
+      place: dump
+      frame: close
+      focus:
+      - 210
+      - 190
+      cast:
+      - id: leung
+        x: 148
+        y: 654
+        s: 1.72
+        dir: -1
+        talk: true
+        keys:
+        - - -9
+          - akimbo
+          - calm
+        - - 0.15
+          - akimbo
+          - suspect
+- kind: screen
+  place: поле сброса
+  speaker: li_yao
+  text: А ты обернись. Сюда идёт Дикий Волк.
+  voice_direct: Drops his voice, dead serious, quiet and ominous, slow, a chill on «Дикий Волк».
+  voice_level: -1
+  cuts: 1
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Дикий
+      shift: -0.05
+    level: 10
+  visual:
+    template: kino
+    params:
+      place: dump
+      frame: mid
+      focus:
+      - 90
+      - 200
+      cast:
+      - id: liyao
+        x: 156
+        y: 452
+        s: 1.0
+        dir: -1
+        talk: true
+        wind: 0.6
+        keys:
+        - - -9
+          - crossed
+          - cold
+        - - word: обернись
+            shift: -0.05
+          - jab
+          - focus
+      then:
+        at:
+          word: Дикий
+          shift: -0.05
+        place: ridge
+        wind: 1.2
+        vig: 0.62
+        cast:
+        - id: wolf
+          x: 176
+          gy: 315
+          s: 0.17
+          way:
+          - - 0
+            - 170
+          - - 9
+            - 205
+          gait: walk
+          rate: 0.95
+          ph: 0.2
+          keys:
+          - - -9
+            - stand
+            - cold
+        - id: wolf
+          x: 70
+          gy: 316
+          s: 0.17
+          way:
+          - - 0
+            - 60
+          - - 9
+            - 95
+          gait: walk
+          rate: 0.9
+          ph: 0.6
+          keys:
+          - - -9
+            - stand
+            - cold
+        - id: wolf
+          x: 118
+          gy: 318
+          s: 0.2
+          way:
+          - - 0
+            - 108
+          - - 9
+            - 146
+          gait: walk
+          rate: 0.9
+          ph: 0
+          keys:
+          - - -9
+            - stand
+            - cold
+- kind: screen
+  place: поле сброса
+  speaker: li_yao
+  text: После него и гайки не останется.
+  voice_direct: Cold quiet warning, grim, slow, final falling intonation.
+  voice_level: -1.5
+  visual:
+    template: kino
+    params:
+      place: dump
+      frame: two
+      focus:
+      - 140
+      - 200
+      cast:
+      - id: leung
+        x: 214
+        y: 428
+        s: 0.8
+        dir: -1
+        keys:
+        - - -9
+          - akimbo
+          - worry
+        - - word: гайки
+          - fear
+          - fear
+          - 0.2
+      - id: liyao
+        x: 66
+        y: 442
+        s: 0.86
+        talk: true
+        keys:
+        - - -9
+          - crossed
+          - cold
+        - - word: гайки
+            shift: -0.15
+          - fist
+          - focus
+- kind: screen
+  place: поле сброса
+  speaker: leung
+  text: Волк?! Ну спасибо, пацан! Парни, бегом!
+  voice_direct: Panic! Squeals «Волк?!», then hurried heartfelt thanks, then yells to his men to run.
+  sfx:
+  - sound: running footsteps on scrap metal
+    at:
+      word: бегом
+    level: 12
+  visual:
+    template: kino
+    params:
+      place: dump
+      cast:
+      - id: liyao
+        x: 66
+        keys:
+        - - -9
+          - akimbo
+          - smile
+      - id: leung
+        x: 176
+        s: 0.29
+        dir: -1
+        talk: true
+        keys:
+        - - -9
+          - fear
+          - fear
+        - - word: спасибо
+            shift: -0.15
+          - thumb
+          - grin
+        way:
+        - - 0
+          - 176
+        - - word: бегом
+            shift: -0.05
+          - 176
+        - - word: бегом
+            shift: 0.75
+          - 290
+        gait: run
+        turn:
+          word: Парни
+          shift: 0.05
+        rate: 1.6
+      - id: gang_a
+        x: 230
+        gy: 316
+        s: 0.25
+        dir: 0
+        pose: staff
+        emo: cold
+        hold: hook
+        holdHand: f
+        ph: 0.0
+        dirs:
+        - - 0
+          - -1
+        - - word: Парни
+            shift: 0.12
+          - 1
+        way:
+        - - 0
+          - 230
+        - - word: бегом
+            shift: 0.02
+          - 230
+        - - word: бегом
+            shift: 0.75
+          - 340
+        gait: run
+        rate: 1.5
+      - id: gang_b
+        x: 254
+        gy: 311
+        s: 0.25
+        dir: 0
+        pose: staff
+        emo: suspect
+        hold: shovel
+        holdHand: f
+        ph: 0.31
+        dirs:
+        - - 0
+          - -1
+        - - word: Парни
+            shift: 0.18
+          - 1
+        way:
+        - - 0
+          - 254
+        - - word: бегом
+            shift: 0.07
+          - 254
+        - - word: бегом
+            shift: 0.75
+          - 364
+        gait: run
+        rate: 1.5
+- kind: screen
+  place: поле сброса
+  speaker: li_yao
+  text: Фух, ушли… Мой процессор! Мои три тысячи!
+  voice_direct: 'Sighs with relief «Фух», then his voice breaks: comic sobbing and whining over the lost money, trembling, in his own voice, no falsetto,
+    fairly quick.'
+  visual:
+    template: kino
+    params:
+      place: dump
+      frame: close
+      focus:
+      - 150
+      - 190
+      wind: 0.4
+      cast:
+      - id: liyao
+        x: 116
+        y: 712
+        s: 1.8
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - smile
+        - - 0.1
+          - stand
+          - tired
+        - - word: Мой
+            shift: -0.12
+          - stand
+          - sad
+        tearsFrom:
+          word: Мой
+- kind: screen
+  place: поле сброса
+  speaker: li_yao
+  text: Ничего, Толстяк. Отдашь с процентами!
+  voice_direct: Sniffles, then a sly vengeful promise through his teeth, low, with an evil little chuckle at the end.
+  visual:
+    template: kino
+    params:
+      place: dump
+      frame: mid
+      focus:
+      - 150
+      - 200
+      wind: 0.4
+      cast:
+      - id: liyao
+        x: 118
+        y: 452
+        s: 1.0
+        talk: true
+        keys:
+        - - -9
+          - fist
+          - suspect
+        - - word: Отдашь
+            shift: -0.05
+          - rub
+          - greedy
+      fx:
+      - k: glint
+        x: 135
+        y: 170
+        w: 230
+        h: 200
+        n: 5
+        t:
+          word: Отдашь
+- kind: screen
+  place: поле сброса
+  speaker: li_yao
+  text: Так, быстро. Пока Волки не пришли…
+  voice_direct: Hurried nervous mutter, rummaging, glancing over his shoulder, half-whisper, quick.
+  sfx:
+  - sound: running footsteps on scrap metal
+    level: 14
+  - sound: metal pieces falling and clattering on the ground
+    at: 0.9
+    level: 16
+  visual:
+    template: kino
+    params:
+      place: dump
+      wind: 0.8
+      cast:
+      - id: liyao
+        x: 104
+        talk: true
+        way:
+        - - 0
+          - 60
+        - - 0.75
+          - 128
+        rate: 1.6
+        keys:
+        - - -9
+          - ready
+          - worry
+        - - 0.7
+          - dig
+          - focus
+          - 0.2
+      fx:
+      - k: toss
+        x: 166
+        y: 308
+        t: 0.95
+        n: 9
+      - k: dust
+        x: 166
+        y: 322
+        w: 70
+        h: 30
+        n: 12
+        t: 0.9
+- kind: screen
+  place: поле сброса
+  speaker: li_yao
+  text: Стоп. А это ещё что?
+  voice_direct: Freezes on «Стоп», holds his breath, then a hushed astonished whisper full of wonder, rising question.
+  voice_level: -3
+  pause_after: 0.5
+  cuts: 1
+  sfx:
+  - sound: hologram power up, rising electronic tone
+    at:
+      word: это
+      shift: -0.1
+    level: 14
+  visual:
+    template: kino
+    params:
+      place: dump
+      frame: close
+      focus:
+      - 150
+      - 200
+      light: under
+      wind: 0.2
+      cast:
+      - id: liyao
+        x: 116
+        y: 712
+        s: 1.8
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - focus
+        - - word: Стоп
+            shift: -0.05
+          - stand
+          - shock
+          - 0.14
+        - - word: Стоп
+            shift: 0.45
+          - stand
+          - awe
+      fx:
+      - k: sparks
+        x: 170
+        y: 470
+        n: 12
+      then:
+        at:
+          word: это
+          shift: -0.1
+        scene: find
+        place: dump
+        focus:
+        - 150
+        - 230
+- kind: screen
+  place: западный хребет
+  text: А Волки уже близко.
+  voice_direct: Very quiet and menacing, slow, a chill, danger right behind the hero's back.
+  voice_level: -1.5
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    level: 10
+  - sound: footsteps on gravel, walking fast
+    at: 0.2
+    level: 20
+  visual:
+    template: kino
+    params:
+      place: ridge
+      wind: 1.2
+      vig: 0.62
+      cast:
+      - id: wolf
+        x: 20
+        gy: 316
+        s: 0.25
+        way:
+        - - 0
+          - -6
+        - - 3
+          - 54
+        gait: walk
+        rate: 0.95
+        ph: 0.2
+        keys:
+        - - -9
+          - stand
+          - cold
+      - id: wolf
+        x: 230
+        gy: 315
+        s: 0.25
+        way:
+        - - 0
+          - 186
+        - - 3
+          - 232
+        gait: walk
+        rate: 0.9
+        ph: 0.6
+        keys:
+        - - -9
+          - stand
+          - cold
+      - id: wolf
+        x: 70
+        gy: 318
+        s: 0.27
+        way:
+        - - 0
+          - 60
+        - - 3
+          - 112
+        gait: walk
+        rate: 0.92
+        ph: 0.45
+        keys:
+        - - -9
+          - stand
+          - cold
+      - id: wolf
+        x: 130
+        gy: 323
+        s: 0.315
+        way:
+        - - 0
+          - 116
+        - - 3
+          - 172
+        gait: walk
+        rate: 0.9
+        ph: 0
+        keys:
+        - - -9
+          - stand
+          - cold
+- kind: screen
+  place: западный хребет
+  text: Продолжение — в следующей серии.
+  voice_direct: Intriguing, warm smile in the voice, invites to come back, unhurried.
+  visual:
+    template: kino
+    params:
+      place: ridge
+      frame: mid
+      focus:
+      - 135
+      - 190
+      blur: 1.0
+      wind: 1.0
+      vig: 0.66
+      light: red
+      cast:
+      - id: wolf
+        x: 44
+        y: 410
+        gy: 300
+        s: 0.66
+        pose: crossed
+        emo: cold
+      - id: wolf
+        x: 232
+        y: 410
+        gy: 301
+        s: 0.66
+        dir: -1
+        pose: crossed
+        emo: cold
+      - id: wolf
+        x: 130
+        y: 476
+        s: 1.0
+        keys:
+        - - -9
+          - crossed
+          - cold
+      plates:
+      - lines:
+        - ПРОДОЛЖЕНИЕ
+        - В СЛЕДУЮЩЕЙ СЕРИИ
+        y: 50
+        size: 46
+        t: 0.15
+        c: red

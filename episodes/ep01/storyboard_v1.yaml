@@ -1,0 +1,1279 @@
+id: ep01
+title: Кладбище артефактов
+goal: ''
+hook_title: false
+hold_sec: 1.5
+hero_name: Ли Яо
+facts:
+- '23'
+- '1327'
+- '10000'
+- '30'
+- '40'
+- '90'
+- '10'
+- '5000'
+- '3'
+- '2'
+- '5'
+- '4'
+scenes:
+- kind: screen
+  place: Ржавое озеро
+  text: Сорок тысяч лет культивации.
+  sfx:
+  - sound: distant heavy explosion, dull boom
+    at:
+      word: лет
+    level: 14
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: lakeshore
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.25
+          gy: 248
+          pose: stand
+          mood: calm
+      ships: low
+      fx:
+        blast:
+          at: far
+          t:
+            word: тысяч
+          size: 3
+        rain:
+          from: ships
+      plates:
+      - lines:
+        - СОРОК ТЫСЯЧ
+        - ЛЕТ
+        - КУЛЬТИВАЦИИ
+        x: 108
+        y: 56
+        lh: 12
+        t:
+          word: Сорок
+        until: 1.9
+- kind: screen
+  place: Ржавое озеро
+  text: Сезон один, эпизод один.
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: lakeshore
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.25
+          gy: 248
+          pose: stand
+          mood: calm
+      ships: low
+      fx:
+        rain:
+          from: ships
+- kind: screen
+  place: Ржавое озеро
+  text: 'Кладбище артефактов: сюда свозят отходы, а они взрываются.'
+  sfx:
+  - sound: glass and metal cracking, sharp crack
+    at:
+      word: отходы
+    level: 14
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: heaps
+        cast: []
+      fx:
+        blast:
+          at: mid
+          t:
+            word: взрываются
+          size: 3
+          crack: true
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Я Ли Яо, вырос на этой свалке. Собираю хлам, чтобы был ужин на столе.
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: slab
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.4
+          gy: 248
+          pose: crouch
+          mood: calm
+      fx:
+        blast:
+          at: far
+          x: 162
+          y: 197
+          far: true
+          t: 0.3
+          size: 2
+      plates:
+      - lines:
+        - ЛИ ЯО
+        x: 108
+        y: 70
+        lh: 12
+        t:
+          word: Ли
+        until: 2.2
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Слишком близко. Надо глубже.
+  sfx:
+  - sound: footsteps on gravel, walking fast
+    at:
+      word: Надо
+    dur: 2.0
+    level: 14
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: canyon
+        cast:
+        - who: liyao
+          rig: full
+          u: 0.0
+          gy: 246
+          pose: run
+          dir: 1
+      fx:
+        debrisT:
+          word: Надо
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Часы дрожат — корабли летят сбрасывать хлам!
+  sfx:
+  - sound: small electronic watch buzzing vibration
+    at:
+      word: дрожат
+    dur: 1.4
+    level: 14
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: slab
+        cast:
+        - who: liyao
+          rig: full
+          u: 0.1
+          gy: 248
+          pose: watch
+          mood: grin
+          buzz: true
+          watchGlow: true
+- kind: screen
+  place: небо над Кладбищем
+  speaker: li_yao
+  text: А я заберу лучшее!
+  visual:
+    template: sky
+    params:
+      mode: horizon
+      ships: 12
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Вот он! Корабль номер тысяча триста двадцать семь!
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: slab
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.2
+          gy: 248
+          pose: goggles
+          mood: shout
+          lensRed:
+            t: 0.5
+          lensShips: true
+- kind: screen
+  place: укрытие за кучей
+  speaker: li_yao
+  text: Он из богатого района. Там выбрасывают хорошие вещи!
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: heaps
+        cast:
+        - who: liyao
+          rig: full
+          u: 0.3
+          gy: 248
+          pose: talk
+          talk: side
+          dir: 1
+          mood: calm
+      fx:
+        rain:
+          from: ships
+- kind: screen
+  place: Кладбище
+  speaker: li_yao
+  text: Только бы успеть первым!
+  sfx:
+  - sound: rocks and rubble avalanche, falling stones
+    at:
+      word: Только
+    level: 12
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: lake
+        cast:
+        - who: liyao
+          rig: full
+          u: 0.0
+          gy: 248
+          pose: run
+          dir: -1
+          mood: worry
+      fx:
+        collapseT:
+          word: успеть
+          shift: -0.6
+- kind: screen
+  place: Кладбище
+  speaker: li_yao
+  text: Толстяк Лян со своей бандой!
+  sheet_t:
+    word: бандой
+    edge: end
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: slab
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.8
+          gy: 242
+          pose: talk
+          dir: 1
+          talk: true
+          mood: worry
+        - who: leung
+          rig: full
+          u: 0.4
+          gy: 242
+          pose: stand
+          dir: -1
+          mood: smug
+        - who: gang
+          rig: mini
+          u: 1.9
+          gy: 224
+          pose: run
+          dir: -1
+          move:
+            u1: 0.78
+            t0: 0.0
+            t1: 1.6
+        - who: gang
+          rig: mini
+          u: 2.0
+          gy: 226
+          pose: run
+          dir: -1
+          move:
+            u1: 0.89
+            t0: 0.0
+            t1: 1.7000000000000002
+        - who: gang
+          rig: mini
+          u: 2.1
+          gy: 224
+          pose: run
+          dir: -1
+          move:
+            u1: 0.99
+            t0: 0.0
+            t1: 1.8
+        - who: gang
+          rig: mini
+          u: 2.2
+          gy: 225
+          pose: run
+          dir: -1
+          move:
+            u1: 1.1
+            t0: 0.0
+            t1: 1.9000000000000001
+- kind: screen
+  place: Кладбище
+  speaker: leung
+  text: Эй, щенок! Ты пришёл отобрать нашу еду!
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: slab
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.8
+          gy: 242
+          pose: stand
+          dir: 1
+          mood: worry
+        - who: leung
+          rig: full
+          u: 0.4
+          gy: 242
+          pose: fist
+          dir: -1
+          talk: true
+          mood: shout
+        - who: gang
+          rig: mini
+          u: 0.78
+          gy: 224
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.89
+          gy: 226
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.99
+          gy: 224
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 1.1
+          gy: 225
+          pose: stand
+          dir: -1
+- kind: screen
+  place: Кладбище
+  speaker: li_yao
+  text: Мы все хотим ужин. Кто быстрее, тот и победил.
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: slab
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.8
+          gy: 242
+          pose: talk
+          dir: 1
+          talk: chest
+          mood: calm
+        - who: leung
+          rig: full
+          u: 0.4
+          gy: 242
+          pose: stand
+          dir: -1
+          mood: suspicious
+        - who: gang
+          rig: mini
+          u: 0.78
+          gy: 224
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.89
+          gy: 226
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.99
+          gy: 224
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 1.1
+          gy: 225
+          pose: stand
+          dir: -1
+- kind: screen
+  place: Кладбище
+  speaker: li_yao
+  text: А тебе, Лян, надо похудеть!
+  sheet_t:
+    word: похудеть
+    shift: -0.27
+  sfx:
+  - sound: heavy comic slap punch hit
+    at:
+      word: похудеть
+    level: 12
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: slab
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.8
+          gy: 242
+          pose: fist
+          dir: 1
+          talk: true
+          mood: grin
+        - who: leung
+          rig: full
+          u: 0.4
+          gy: 242
+          pose: shrug
+          dir: -1
+          mood: worry
+        - who: gang
+          rig: mini
+          u: 0.78
+          gy: 224
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.89
+          gy: 226
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.99
+          gy: 224
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 1.1
+          gy: 225
+          pose: stand
+          dir: -1
+- kind: screen
+  place: Кладбище
+  speaker: leung
+  text: Держите его! Не отпускайте!
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: road
+        cast:
+        - who: liyao
+          rig: mini
+          u: -0.1
+          gy: 236
+          pose: run
+          dir: -1
+          move:
+            u1: -0.6
+            t0: 0
+            t1: 1.8
+        - who: leung
+          rig: mini
+          u: 0.35
+          gy: 230
+          pose: talk
+          dir: -1
+          mood: shout
+        - who: gang
+          rig: mini
+          u: 0.6
+          gy: 228
+          pose: run
+          dir: -1
+          move:
+            u1: -0.3
+            t0: 0.0
+            t1: 2.0
+        - who: gang
+          rig: mini
+          u: 0.72
+          gy: 230
+          pose: run
+          dir: -1
+          move:
+            u1: -0.3
+            t0: 0.0
+            t1: 2.1
+        - who: gang
+          rig: mini
+          u: 0.84
+          gy: 232
+          pose: run
+          dir: -1
+          move:
+            u1: -0.3
+            t0: 0.0
+            t1: 2.2
+        - who: gang
+          rig: mini
+          u: 0.96
+          gy: 229
+          pose: run
+          dir: -1
+          move:
+            u1: -0.3
+            t0: 0.0
+            t1: 2.3
+      fx: {}
+- kind: screen
+  place: Кладбище
+  speaker: leung
+  text: Земля шатается, не догнать!
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: road
+        cast:
+        - who: liyao
+          rig: mini
+          u: -0.6
+          gy: 236
+          pose: run
+          dir: -1
+          move:
+            u1: -1.0
+            t0: 0
+            t1: 1.6
+        - who: leung
+          rig: mini
+          u: 0.3
+          gy: 230
+          pose: stand
+          dir: -1
+          mood: shout
+        - who: gang
+          rig: mini
+          u: 0.0
+          gy: 228
+          pose: run
+          dir: -1
+          move:
+            u1: -0.35
+            t0: 0.0
+            t1: 1.6
+        - who: gang
+          rig: mini
+          u: 0.12
+          gy: 230
+          pose: run
+          dir: -1
+          move:
+            u1: -0.44999999999999996
+            t0: 0.0
+            t1: 1.6
+        - who: gang
+          rig: mini
+          u: 0.24
+          gy: 232
+          pose: run
+          dir: -1
+          move:
+            u1: -0.55
+            t0: 0.0
+            t1: 1.6
+        - who: gang
+          rig: mini
+          u: 0.36
+          gy: 229
+          pose: run
+          dir: -1
+          move:
+            u1: -0.65
+            t0: 0.0
+            t1: 1.6
+      fx:
+        debrisT:
+          word: Земля
+- kind: screen
+  place: Кладбище
+  speaker: leung
+  text: Чтоб его молнией ударило!
+  voice_text: Чтоб его молнией ударило!
+  pause_after: 0.7
+  sfx:
+  - sound: huge explosion of scrap metal, debris rushing
+    at:
+      word: молнией
+    level: 10
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: road
+        cast:
+        - who: liyao
+          rig: mini
+          u: -0.85
+          gy: 236
+          pose: stand
+          dir: 1
+        - who: leung
+          rig: mini
+          u: 0.35
+          gy: 232
+          pose: spit
+          dir: -1
+          spitT:
+            word: Чтоб
+        - who: gang
+          rig: mini
+          u: -0.1
+          gy: 228
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.05
+          gy: 230
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.2
+          gy: 229
+          pose: stand
+          dir: -1
+      fx:
+        flood:
+          at: left
+          t:
+            word: молнией
+          w: 70
+- kind: screen
+  place: Кладбище
+  speaker: li_yao
+  text: Малыш Чёрный, мой меч, ко мне!
+  sheet_t: 2.4
+  pause_after: 0.7
+  sfx:
+  - sound: sharp sword blade slicing through metal, whoosh
+    at:
+      word: мне
+      edge: end
+      shift: 0.3
+    level: 10
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: road
+        cast:
+        - who: liyao
+          rig: mini
+          u: -0.2
+          gy: 234
+          pose: leap
+          dir: 1
+          leapT: 0.0
+        - who: leung
+          rig: mini
+          u: 0.45
+          gy: 230
+          pose: stand
+          dir: -1
+          mood: shout
+        - who: gang
+          rig: mini
+          u: 0.2
+          gy: 226
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.3
+          gy: 228
+          pose: stand
+          dir: -1
+        - who: gang
+          rig: mini
+          u: 0.6
+          gy: 227
+          pose: stand
+          dir: -1
+      fx:
+        flood:
+          at: left
+          t: 0.0
+          w: 70
+        sword:
+          mode: cut
+          t:
+            edge: end
+            shift: 0.3
+            word: мне
+          x: 134
+          y: 192
+- kind: screen
+  place: Кладбище
+  text: Чёрный меч прорезал поток. Ли Яо взлетел.
+  sfx:
+  - sound: sword hilt caught in a hand, quick whoosh rising
+    at: 0.2
+    level: 12
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: heaps
+        cast:
+        - who: liyao
+          rig: mini
+          u: -0.3
+          gy: 226
+          pose: ride
+          grabT: 0.3
+          riseFrom:
+            u: -0.3
+            gy: 226
+          riseTo:
+            u: 0.2
+            gy: 100
+          riseT:
+          - 0.5
+          - 3.0
+      fx:
+        sword:
+          mode: cut
+          t: 0.0
+          grabT: 0.3
+          riseT:
+          - 0.5
+          - 3.0
+      ships: low
+- kind: screen
+  place: небо над Кладбищем
+  text: 'Корабли огромные: сотни метров в длину.'
+  visual:
+    template: sky
+    params:
+      mode: rise
+      ships: 5
+- kind: screen
+  place: небо над Кладбищем
+  text: Люки открываются, и хлам сыплется на землю.
+  pause_after: 0.7
+  sfx:
+  - sound: metal hatches opening, junk and scrap clattering down
+    at:
+      word: Люки
+    level: 12
+  visual:
+    template: sky
+    params:
+      mode: glyphs
+      ships: 3
+      view: belly
+      wc:
+      - - 106
+        - 150
+      hatchT:
+      - word: Люки
+      - word: Люки
+        shift: 0.5
+      - word: Люки
+        shift: 1.0
+- kind: screen
+  place: небо над Кладбищем
+  speaker: li_yao
+  text: Лечу туда, где сыплется лучшее!
+  sfx:
+  - sound: metal pieces falling and clattering on the ground
+    at: 0.2
+    level: 14
+  visual:
+    template: sky
+    params:
+      mode: rain
+      ships: 3
+      hatchT:
+      - -1.5
+      - -1.0
+      - -0.5
+- kind: screen
+  place: куча сброса
+  text: Почти десять минут сыплется хлам. Потом корабли уходят.
+  pause_after: 1.2
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: mini
+          u: -0.3
+          gy: 234
+          pose: leap
+          dir: 1
+          leapT: 0.0
+        - who: gang
+          rig: mini
+          u: 1.9
+          gy: 224
+          pose: run
+          dir: -1
+          move:
+            u1: 0.45
+            t0: 3.2
+            t1: 4.8
+        - who: gang
+          rig: mini
+          u: 2.0
+          gy: 226
+          pose: run
+          dir: -1
+          move:
+            u1: 0.6
+            t0: 3.2
+            t1: 4.8999999999999995
+        - who: gang
+          rig: mini
+          u: 2.1
+          gy: 224
+          pose: run
+          dir: -1
+          move:
+            u1: 0.75
+            t0: 3.2
+            t1: 5.0
+        - who: gang
+          rig: mini
+          u: 2.2
+          gy: 225
+          pose: run
+          dir: -1
+          move:
+            u1: 0.9
+            t0: 3.2
+            t1: 5.1
+      fx:
+        dust:
+          t: 0.0
+          clear: true
+        shipsLeaving: true
+        cpu:
+          x: 92
+          y: 206
+- kind: screen
+  place: куча сброса
+  speaker: leung
+  text: Опять ты первый, щенок!
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.65
+          gy: 242
+          pose: sit
+          dir: 1
+          mood: grin
+        - who: leung
+          rig: full
+          u: 0.65
+          gy: 242
+          pose: belt
+          dir: -1
+          mood: smug
+          talk: true
+      fx:
+        cpu:
+          at: liyao
+- kind: screen
+  place: куча сброса
+  speaker: leung
+  text: Школьник из секты, без мастера, а живёшь тут больше десяти лет.
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.65
+          gy: 242
+          pose: sit
+          dir: 1
+          mood: calm
+        - who: leung
+          rig: full
+          u: 0.65
+          gy: 242
+          pose: stand
+          dir: -1
+          mood: suspicious
+          talk: true
+      fx:
+        cpu:
+          at: liyao
+- kind: screen
+  place: куча сброса
+  speaker: leung
+  text: Недаром тебя зовут Стервятник. Деньги тебе дороже жизни.
+  pause_after: 0.5
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.65
+          gy: 242
+          pose: sit
+          dir: 1
+          mood: worry
+        - who: leung
+          rig: full
+          u: 0.65
+          gy: 242
+          pose: shrug
+          dir: -1
+          mood: smug
+          talk: true
+      fx:
+        cpu:
+          at: liyao
+- kind: screen
+  place: куча сброса
+  speaker: li_yao
+  text: Держи. Когда-то ты забрал мой процессор, теперь мы квиты.
+  sfx:
+  - sound: cold metal crystal gripped, small clink
+    at:
+      word: Держи
+    level: 14
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.65
+          gy: 242
+          pose: talk
+          dir: 1
+          talk: side
+          mood: calm
+        - who: leung
+          rig: full
+          u: 0.65
+          gy: 242
+          pose: grasp
+          dir: -1
+          mood: worry
+      fx:
+        cpu:
+          at: between
+          to: leung
+          t0:
+            word: Держи
+            shift: 0.1
+          t1:
+            word: Держи
+            shift: 1.0
+        westDust:
+          a: 0.3
+          lights: true
+          men: false
+- kind: screen
+  place: куча сброса
+  speaker: li_yao
+  text: Это «Храбрый Дракон-семнадцать», новейший. Стоит три-четыре тысячи.
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.65
+          gy: 242
+          pose: talk
+          dir: 1
+          talk: chest
+          mood: calm
+        - who: leung
+          rig: full
+          u: 0.65
+          gy: 242
+          pose: grasp
+          dir: -1
+          mood: smug
+      fx:
+        cpu:
+          at: leung
+        westDust:
+          a: 0.4
+          lights: true
+          men: false
+- kind: screen
+  place: куча сброса
+  speaker: leung
+  text: Почему ты такой щедрый?
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.65
+          gy: 242
+          pose: stand
+          dir: 1
+          mood: calm
+        - who: leung
+          rig: full
+          u: 0.65
+          gy: 242
+          pose: grasp
+          dir: -1
+          mood: suspicious
+          talk: true
+      fx:
+        cpu:
+          at: leung
+        westDust:
+          a: 0.55
+          lights: true
+          men: false
+- kind: screen
+  place: куча сброса
+  speaker: li_yao
+  text: Дикий Волк идёт с запада. Он обдирает кучи дочиста.
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.65
+          gy: 242
+          pose: point
+          dir: -1
+          talk: true
+          mood: worry
+        - who: leung
+          rig: full
+          u: 0.65
+          gy: 242
+          pose: grasp
+          dir: -1
+          mood: worry
+      fx:
+        cpu:
+          at: leung
+        westDust:
+          a: 0.75
+          lights: true
+          men: false
+- kind: screen
+  place: куча сброса
+  speaker: leung
+  text: Молодец, парень! Уходим!
+  sfx:
+  - sound: distant heavy explosion, dull boom
+    at:
+      word: Уходим
+      edge: end
+    level: 16
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.65
+          gy: 242
+          pose: stand
+          dir: 1
+          mood: calm
+        - who: leung
+          rig: full
+          u: 0.65
+          gy: 242
+          pose: belt
+          dir: 1
+          talk: true
+          mood: grin
+        - who: gang
+          rig: mini
+          u: 0.09999999999999998
+          gy: 224
+          pose: run
+          dir: 1
+          move:
+            u1: 1.9
+            t0: 1.0
+            t1: 3.0
+        - who: gang
+          rig: mini
+          u: 0.25
+          gy: 226
+          pose: run
+          dir: 1
+          move:
+            u1: 1.9
+            t0: 1.1
+            t1: 3.0
+        - who: gang
+          rig: mini
+          u: 0.39999999999999997
+          gy: 224
+          pose: run
+          dir: 1
+          move:
+            u1: 1.9
+            t0: 1.2
+            t1: 3.0
+        - who: gang
+          rig: mini
+          u: 0.6000000000000001
+          gy: 225
+          pose: run
+          dir: 1
+          move:
+            u1: 1.9
+            t0: 1.3
+            t1: 3.0
+      fx:
+        cpu:
+          at: leung
+        westDust:
+          a: 0.9
+          lights: true
+          men: false
+- kind: screen
+  place: куча сброса
+  speaker: li_yao
+  text: Эх, мой процессор… Ничего, верну с процентами!
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: dump
+        cast:
+        - who: liyao
+          rig: full
+          u: -0.65
+          gy: 242
+          pose: talk
+          dir: 1
+          talk: side
+          mood: sad
+      fx:
+        westDust:
+          a: 0.9
+          lights: true
+          men: false
+- kind: screen
+  place: новая куча
+  speaker: li_yao
+  text: Скорее! Дикий Волк хуже Толстяка.
+  sheet_t:
+    word: Толстяка
+    edge: end
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Дикий
+    level: 10
+    music_stop: true
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: slab
+        cast:
+        - who: liyao
+          rig: full
+          u: 0.3
+          gy: 248
+          pose: hustle
+          dir: 1
+          rubT:
+            word: Скорее
+            edge: end
+          runT:
+            word: Волк
+            shift: 0.2
+      fx:
+        westDust:
+          a: 1.0
+          lights: true
+          men: false
+- kind: screen
+  place: новая куча
+  text: С запада идут люди Дикого Волка.
+  visual:
+    template: graveyard
+    params:
+      depth:
+        spot: ridge
+        cast:
+        - who: liyao
+          rig: full
+          u: 0.3
+          gy: 244
+          pose: stand
+          dir: -1
+          mood: worry
+          look:
+          - -1
+          - 0
+      fx:
+        westDust:
+          a: 1.0
+          lights: true
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Волка
+    level: 10
+    music_stop: true
