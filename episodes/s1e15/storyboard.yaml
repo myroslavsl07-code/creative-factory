@@ -1,23 +1,16 @@
-# Серия 15 «Ага». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
 id: s1e15
 title: Ага
 goal: ''
 hook_title: false
-hold_sec: 1.2
+hold_sec: 1.6
 hero_name: Ли Яо
-facts:
-- '57'
+facts: ['57']
 season:
   day: '57'
   top_line: В нём живёт мертвец. За помощь забирает по куску тела
   corner: ладонь, под ней «ОСТАЛОСЬ 57 ДНЕЙ», четыре чёрных пальца
   cover_scene: 1
-  new_art:
-  - зверь-холм с палаткой на спине под молниями
-  - лапа в пещере
-  - тень с рогами на стене
-  - отражение в луже
-  - три вспышки
+  new_art: [зверь-холм с палаткой на спине под молниями, лапа в пещере, тень с рогами на стене, отражение в луже, три вспышки]
   caption: Он показал мне, кто он. И теперь должен меня убить
   est_sec: 64
 scenes:
@@ -25,21 +18,449 @@ scenes:
   place: jungle_night
   text: Штаб поставили на холме. Холм проснулся.
   voice_direct: Deadpan, a dry pause between the sentences, thunder in the last word.
-  look: Общий, главный кадр. Ночь, ливень. Молния на миг высвечивает зверя ростом с трёхэтажный дом, руки до земли, как у обезьяны. На спине у него болтается
-    палатка, внутри горит лампа и мечутся тени.
+  look: Общий, главный кадр. Ночь, ливень. Молния на миг высвечивает зверя ростом с трёхэтажный дом, руки до земли, как у обезьяны. На спине у него болтается палатка, внутри горит лампа и мечутся тени.
   sfx:
+  - {sound: 'close lightning strike, sharp thunder crack', at: 0.0, level: 8.0}
+  - {sound: heavy rain in the jungle at night, at: 0.0, level: 14.0, loop: 1, dur: 21.5}
   - sound: close lightning strike, sharp thunder crack
-    at:
-      word: Холм
-      shift: 0.1
+    at: {word: Холм, shift: 0.0}
     level: 8.0
   - sound: giant footstep, the ground shakes
-    at:
-      word: проснулся
+    at: {word: проснулся, shift: 0.26}
     level: 8.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: hill
+    params:
+      season:
+        lines: [В НЕМ ЖИВЕТ МЕРТВЕЦ, ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА]
+        icon:
+          k: palm
+          dead: [1, 1, 1, 1, 0]
+          text: ОСТАЛОСЬ 57 ДНЕЙ
+      place: jungle_night
+      wind: 1.4
+      cam:
+      - - 0
+        - {x: 138, y: 224, z: 1.08}
+      - - 0.28
+        - {x: 135, y: 221, z: 1.0}
+        - 0.85
+        - io
+      - - {word: Холм, shift: -0.06}
+        - {x: 135, y: 214, z: 1.045}
+        - 0.3
+        - o2
+      - - {word: проснулся, shift: 0.24}
+        - {x: 135, y: 221, z: 1.0}
+        - 0.12
+        - o2
+      cast:
+      - id: gang_a
+        as: g1
+        way:
+        - [-0.6, 172, 312, 0.084]
+        - [0, 112, 313, 0.088]
+        - - {word: холме, shift: -0.23}
+          - -14
+          - 318
+          - 0.1
+        emo: shout
+        light: face
+        ord: 401
+      - id: gang_c
+        as: g2
+        way:
+        - [-0.5, 118, 312, 0.082]
+        - [0, 156, 313, 0.085]
+        - - {word: поставили, shift: 0.45}
+          - 240
+          - 317
+          - 0.098
+        - - {word: холме, shift: -0.18}
+          - 286
+          - 318
+          - 0.1
+        emo: shout
+        light: face
+        ord: 402
+      - id: gang_b
+        as: g3
+        untilT: {word: проснулся, shift: 0.35}
+        way:
+        - [-0.4, 160, 312, 0.086]
+        - [0, 136, 314, 0.09]
+        - - {word: поставили, shift: 0.05}
+          - 88
+          - 316
+          - 0.094
+        - - {word: поставили, shift: 0.62}
+          - 88
+          - 316
+          - 0.094
+        - - {word: холме, shift: 0.12}
+          - 112
+          - 316
+          - 0.095
+        - - {word: холме, shift: 0.34}
+          - 112
+          - 316
+          - 0.095
+        - - {word: Холм, shift: -0.08}
+          - 100
+          - 316
+          - 0.095
+        - - {word: проснулся, shift: 0.35}
+          - 100
+          - 316
+          - 0.095
+        emo: shock
+        look:
+        - - {word: Холм, shift: -0.1}
+          - [0.1, -1]
+        poses:
+        - - {word: Холм, shift: 0.0}
+          - halt15
+          - 0.14
+        - - {word: проснулся, shift: 0.06}
+          - up2
+          - 0.12
+        light: face
+        ord: 403
+        acts:
+        - - {word: поставили, shift: 0.12}
+          - stumble
+      - id: pupil_a
+        as: g4
+        untilT: {word: проснулся, shift: 0.37}
+        way:
+        - [0, 174, 314, 0.086]
+        - - {word: поставили, shift: -0.2}
+          - 174
+          - 314
+          - 0.086
+        - - {word: поставили, shift: 0.28}
+          - 200
+          - 316
+          - 0.092
+        - - {word: поставили, shift: 0.44}
+          - 200
+          - 316
+          - 0.092
+        - - {word: холме, shift: 0.02}
+          - 168
+          - 317
+          - 0.095
+        - - {word: Холм, shift: -0.2}
+          - 168
+          - 317
+          - 0.095
+        - - {word: Холм, shift: 0.02}
+          - 160
+          - 317
+          - 0.095
+        - - {word: проснулся, shift: 0.37}
+          - 160
+          - 317
+          - 0.095
+        emo: shout
+        emos:
+        - - {word: Холм, shift: 0.02}
+          - shock
+        look:
+        - - {word: Холм, shift: -0.02}
+          - [-0.1, -1]
+        poses:
+        - - {word: холме, shift: 0.06}
+          - wave
+          - 0.14
+        - - {word: Холм, shift: 0.05}
+          - gasp
+          - 0.14
+        - - {word: проснулся, shift: 0.08}
+          - halt15
+          - 0.12
+        light: face
+        ord: 404
+      - id: pupil_b
+        as: g5a
+        fromT: {word: поставили, shift: 0.12}
+        untilT: {word: поставили, shift: 0.52}
+        gait: fly
+        soft: 0.04
+        dir: -1
+        emo: shock
+        pose: toss15
+        poses:
+        - - {word: поставили, shift: 0.34}
+          - tossb15
+          - 0.16
+        way:
+        - - {word: поставили, shift: 0.12}
+          - 190
+          - 190
+          - 0.07
+        - - {word: поставили, shift: 0.26}
+          - 172
+          - 196
+          - 0.076
+        - - {word: поставили, shift: 0.52}
+          - 140
+          - 316
+          - 0.092
+        light: face
+        ord: 405
+      - id: pupil_b
+        as: g5
+        fromT: {word: поставили, shift: 0.52}
+        untilT: {word: проснулся, shift: 0.42}
+        way:
+        - - {word: поставили, shift: 0.52}
+          - 140
+          - 316
+          - 0.092
+        - - {word: холме, shift: 0.12}
+          - 140
+          - 316
+          - 0.093
+        - - {word: холме, shift: 0.44}
+          - 126
+          - 317
+          - 0.094
+        - - {word: Холм, shift: 0.02}
+          - 130
+          - 318
+          - 0.095
+        - - {word: проснулся, shift: 0.42}
+          - 130
+          - 318
+          - 0.095
+        emo: shock
+        look:
+        - - {word: Холм, shift: 0.02}
+          - [0, -1]
+        pose: crawl
+        poses:
+        - - {word: холме, shift: -0.02}
+          - stand
+          - 0.2
+        - - {word: Холм, shift: 0.08}
+          - squat
+          - 0.14
+        - - {word: проснулся, shift: 0.1}
+          - stop2
+          - 0.12
+        light: face
+        ord: 405
+      - id: gang_b
+        as: g3b
+        fromT: {word: проснулся, shift: 0.35}
+        gait: fly
+        soft: 0.05
+        dir: 1
+        way:
+        - - {word: проснулся, shift: 0.35}
+          - 102
+          - 316
+          - 0.095
+        - - {word: проснулся, shift: 0.56}
+          - 82
+          - 244
+          - 0.105
+        - - {word: проснулся, shift: 0.8}
+          - 68
+          - 319
+          - 0.115
+        - - {word: проснулся, shift: 0.98}
+          - 62
+          - 319
+          - 0.115
+        emo: shock
+        pose: toss15
+        poses:
+        - - {word: проснулся, shift: 0.7}
+          - lie
+          - 0.12
+        light: face
+        ord: 503
+      - id: pupil_a
+        as: g4b
+        fromT: {word: проснулся, shift: 0.37}
+        gait: fly
+        soft: 0.05
+        dir: 1
+        way:
+        - - {word: проснулся, shift: 0.37}
+          - 160
+          - 317
+          - 0.095
+        - - {word: проснулся, shift: 0.6}
+          - 178
+          - 232
+          - 0.105
+        - - {word: проснулся, shift: 0.87}
+          - 192
+          - 319
+          - 0.115
+        - - {word: проснулся, shift: 1.02}
+          - 200
+          - 319
+          - 0.115
+        emo: shock
+        pose: tossb15
+        poses:
+        - - {word: проснулся, shift: 0.76}
+          - prone
+          - 0.12
+        light: face
+        ord: 504
+      - id: pupil_b
+        as: g5b
+        fromT: {word: проснулся, shift: 0.42}
+        gait: fly
+        soft: 0.05
+        dir: 1
+        way:
+        - - {word: проснулся, shift: 0.42}
+          - 130
+          - 318
+          - 0.095
+        - - {word: проснулся, shift: 0.66}
+          - 128
+          - 238
+          - 0.12
+        - - {word: проснулся, shift: 0.8}
+          - 126
+          - 262
+          - 0.15
+        - - {word: проснулся, shift: 1.04}
+          - 120
+          - 372
+          - 0.24
+        emo: shock
+        pose: star15
+        poses:
+        - - {word: проснулся, shift: 0.66}
+          - toss15
+          - 0.24
+        light: face
+        ord: 520
+      props:
+      - k: hill15
+        imgs:
+        - {img: beast_up}
+        - {img: beast_up_em}
+        ord: 300
+        bolts: &id001
+        - -0.02
+        - {word: поставили, shift: 0.52}
+        - {word: Холм, shift: -0.05}
+        open:
+        - {word: проснулся, shift: 0.0}
+        - 0.09
+        beam: 1
+        hop: &id002
+        - {word: проснулся, shift: 0.26}
+        way: &id003
+        - [0, 124, 346, -0.05, 0.585]
+        - - {word: поставили, shift: 0.4}
+          - 136
+          - 339
+          - 0.045
+          - 0.6
+        - - {word: холме, shift: 0.27}
+          - 124
+          - 342
+          - -0.045
+          - 0.61
+        - - {word: Холм, shift: 0.26}
+          - 132
+          - 339
+          - 0.03
+          - 0.62
+      - {k: pic, img: jungle_night_fg, dy: -62, ord: 301}
+      - k: hill15
+        img: beast_up
+        part: fists
+        ord: 500
+        bolts: *id001
+        hop: *id002
+        way: *id003
+      - k: mudwave15
+        x: 60
+        y: 324
+        dir: 1
+        t: {word: проснулся, shift: 0.27}
+        h: 60
+        dur: 0.7
+        ord: 510
+      - k: mudwave15
+        x: 206
+        y: 324
+        dir: -1
+        t: {word: проснулся, shift: 0.27}
+        h: 60
+        dur: 0.7
+        ord: 511
+      fx:
+      - {k: bolt, z: sky, x0: 60, y0: -10, x1: 40, y1: 150, t: -0.06, dur: 0.45, g: 0.25}
+      - k: bolt
+        z: sky
+        x0: 206
+        y0: -10
+        x1: 232
+        y1: 130
+        t: {word: Холм, shift: -0.05}
+        dur: 0.45
+        g: 0.3
+      - {k: rain, n: 120, v: 620, slant: -0.18, a: 0.6, splash: 322}
+      - k: splash
+        x: 40
+        y: 336
+        t: {word: проснулся, shift: 0.26}
+        n: 44
+        v: 230
+        w: 60
+        s: 1.3
+      - k: splash
+        x: 222
+        y: 336
+        t: {word: проснулся, shift: 0.26}
+        n: 44
+        v: 230
+        w: 60
+        s: 1.3
+      - k: splash
+        x: 140
+        y: 317
+        t: {word: поставили, shift: 0.5}
+        n: 16
+        v: 120
+        w: 26
+      - k: splash
+        x: 130
+        y: 318
+        t: {word: проснулся, shift: 0.42}
+        n: 40
+        v: 240
+        w: 50
+        s: 1.2
+      - k: splash
+        x: 68
+        y: 319
+        t: {word: проснулся, shift: 0.8}
+        n: 22
+        v: 130
+        w: 40
+        s: 1.1
+      - k: splash
+        x: 192
+        y: 319
+        t: {word: проснулся, shift: 0.87}
+        n: 22
+        v: 130
+        w: 40
+        s: 1.1
 - kind: screen
   place: tent
   speaker: gang
@@ -48,11 +469,103 @@ scenes:
   voice_level: 2.0
   look: Средний, внутри палатки. Стол, карта и люди скатываются то влево, то вправо. Один обнимает шест.
   sfx:
-  - sound: furniture slides and crashes from side to side, comic
-    level: 9.0
+  - {sound: 'furniture slides and crashes from side to side, comic', at: 0.0, level: 9.0}
+  - {sound: 'wooden chair cracks under a giant, comic', at: 1.1, level: 10.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: tent
+    params:
+      place: tent
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 216, z: 1.12}
+      - - 0.05
+        - {x: 135, y: 208, z: 1.2}
+        - 1.3
+      - - {word: выходить, shift: -0.15}
+        - {x: 140, y: 196, z: 1.36}
+        - 0.3
+      cast:
+      - id: gang_c
+        as: gc
+        talk: 1
+        gait: fly
+        air: 1
+        way:
+        - [0, 66, 300, 0.27]
+        - [0.56, 72, 300, 0.27]
+        - [0.98, 230, 300, 0.27]
+        - [1.56, 224, 300, 0.27]
+        - [2.0, 66, 300, 0.27]
+        - [2.56, 72, 300, 0.27]
+        - [2.98, 230, 300, 0.27]
+        dir: 1
+        dirs:
+        - [0.66, -1, 0.2]
+        - [1.7, 1, 0.2]
+        - [2.64, -1, 0.2]
+        emo: shout
+        look: cam
+        pose: flag15
+        poses:
+        - [0.18, flagB15, 0.12]
+        - [0.44, flag15, 0.14]
+        - [0.98, flagB15, 0.12]
+        - [1.24, flag15, 0.12]
+        - [1.5, flagB15, 0.12]
+        - [1.72, flag15, 0.12]
+        - [1.98, flagB15, 0.12]
+        - [2.24, flag15, 0.12]
+        ord: 300
+      - id: gang_a
+        as: ga
+        talk: 0
+        gait: fly
+        way:
+        - [0, 20, 318, 0.27]
+        - [0.24, 20, 318, 0.27]
+        - [0.9, 96, 316, 0.27]
+        - [1.04, 118, 310, 0.27]
+        - [1.24, 208, 304, 0.27]
+        - [1.44, 206, 305, 0.27]
+        - [2.1, 104, 318, 0.27]
+        - [2.32, 20, 318, 0.27]
+        - [2.4, 18, 318, 0.27]
+        - [3.1, 118, 318, 0.27]
+        dir: 1
+        dirs:
+        - [1.1, -1, 0.14]
+        - [2.14, 1, 0.14]
+        pose: drag15
+        poses:
+        - [0.4, drag15b, 0.16]
+        - [0.7, drag15, 0.16]
+        - [1.0, drag15b, 0.16]
+        - [1.4, drag15, 0.16]
+        - [1.7, drag15b, 0.16]
+        - [2.0, drag15, 0.16]
+        emo: shock
+        ord: 420
+      props:
+      - {k: tentpole, x: 150, ord: 200}
+      - {k: swinglamp, x: 98, ord: 210}
+      fx:
+      - k: rollroom
+        z: back
+        use:
+        - {img: tent_table}
+        - {img: tent_empty}
+        - {img: sky_storm}
+        - {img: tent_empty_em}
+        table:
+        - [0, -118]
+        - [0.24, -26, 0.8]
+        - [1.3, -118, 0.8]
+        - [2.34, -26, 0.8]
+        bolts: [0.7]
+      - {k: dust, x: 200, y: 318, t: 1.06, w: 60, dur: 0.7}
+      - {k: dust, x: 60, y: 318, t: 2.12, w: 60, dur: 0.7}
 - kind: screen
   place: jungle_night
   speaker: anchor
@@ -61,14 +574,155 @@ scenes:
   voice_level: 1.0
   pause_after: 1.3
   cuts: 1
-  look: 'Крупно. Ухо Хэлиана с наушником, по щеке течёт дождь и сажа. На слове «не» из наушника сыплются голубые искры, и он гаснет. Второй кадр, рубка
-    корабля: все экраны в серой ряби, Дин Линдан прижалась лбом к иллюминатору.'
+  look: 'Крупно. Ухо Хэлиана с наушником, по щеке течёт дождь и сажа. На слове «не» из наушника сыплются голубые искры, и он гаснет. Второй кадр, рубка корабля: все экраны в серой ряби, Дин Линдан прижалась
+    лбом к иллюминатору.'
   sfx:
   - sound: radio static, electronic spark, dead silence
+    at: {word: не, shift: 0.0}
+    level: 8.0
+  - sound: two slow knocks on an iron door, long echo
+    at: {word: не, edge: end, shift: 0.3}
+    dur: 0.6
     level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: ear
+    params:
+      place: airship_deck
+      fg: false
+      cam:
+      - - 0
+        - close:an
+        - 0
+        - io
+        - {k: 1.12, dx: 34, dy: 2}
+      - - 0.03
+        - close:an
+        - 1.15
+        - io
+        - {k: 1.42, dx: 40, dy: 3}
+      cast:
+      - id: anchor
+        as: an
+        talk: 1
+        x: 130
+        gy: 322
+        dir: 1
+        emo: shock
+        look: cam
+        pose: mic_say
+        poses:
+        - [0.05, mic_say+cr=0.20+hr=0.08, 0.14]
+        - - {word: Держитесь, shift: 0.56}
+          - mic_say+cr=0.10
+          - 0.16
+        - - {word: Держитесь, edge: end, shift: 0.0}
+          - mic_say+cr=0.28+hr=0.12
+          - 0.12
+        emos:
+        - [0.08, alarm15]
+        shiver: 0.5
+        with: {open15: 1}
+      fx:
+      - {k: static, z: back}
+      - k: glitch15
+        t:
+        - [0.0, 0.1, 1]
+        - [0.64, 0.05, 0.5]
+        - - {word: Помощь, shift: -0.19}
+          - 0.14
+          - 1.3
+      then:
+      - at: {word: Помощь, shift: -0.06}
+        place: jungle_night
+        fg: false
+        blur: 1
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - k: macroear
+          press: {word: Помощь, shift: -0.04}
+          taps:
+          - {word: Помощь, shift: 0.36}
+          die: {word: не, shift: 0.02}
+          gaze:
+          - [0, 0.1]
+          - - {word: Помощь, shift: 0.06}
+            - 1
+            - 0.18
+          wide:
+          - [0, 0.3]
+          - - {word: Помощь, shift: 0.0}
+            - 0.55
+            - 0.2
+          - - {word: не, shift: 0.02}
+            - 1.5
+            - 0.14
+        fx:
+        - {k: rain, n: 70, v: 700, slant: -0.18, a: 0.4}
+        - k: earsparks
+          x: 125
+          y: 187
+          t: {word: не, shift: 0.02}
+          dur: 0.6
+        - k: steam
+          x: 125
+          y: 180
+          w: 16
+          h: 70
+          n: 7
+          v: 0.7
+          s: 0.6
+          c: '#9fb4e6'
+          fromT: {word: не, edge: end, shift: 0.0}
+      - at: {word: не, edge: end, shift: 0.22}
+        place: airship_deck
+        fg: false
+        cam:
+        - - 0
+          - close:dl
+          - 0
+          - io
+          - {k: 0.72, dy: 2}
+        - - {word: не, edge: end, shift: 0.23}
+          - close:dl
+          - 0.6
+          - o2
+          - {k: 0.82, dy: 2}
+        cast:
+        - id: ding_lingdang
+          as: dl
+          talk: 0
+          x: 120
+          dir: front
+          emo: worry
+          seed: 4
+          look: cam
+          stare: 1
+          pose: stand+glassN+glassF
+          emos:
+          - - {word: не, edge: end, shift: 0.56}
+            - sad
+          acts:
+          - - {word: не, edge: end, shift: 0.62}
+            - shake
+          tearsFrom: {word: не, edge: end, shift: 0.4}
+        props:
+        - k: hull
+          ord: 900
+          fy: 56
+          fog:
+          - [0, 0]
+          - - {word: не, edge: end, shift: 0.36}
+            - 0.6
+            - 0.35
+        fx:
+        - k: static
+          z: back
+          scr: 1
+          boxes:
+          - [18, 112, 88, 96]
+          - [166, 104, 92, 104]
 - kind: screen
   place: jungle_night
   speaker: helian
@@ -77,14 +731,169 @@ scenes:
   voice_level: -2.0
   pause_after: 1.3
   cuts: 1
-  look: 'Общий. Хэлиан один, по колено в грязи. Над ним, во всю высоту кадра, из дождя наклоняется морда. Второй кадр, во весь экран: на лбу зверя огромное
-    закрытое веко с ресницами длиной в руку, под ним медленно ворочается глаз.'
+  look: 'Общий. Хэлиан один, по колено в грязи. Над ним, во всю высоту кадра, из дождя наклоняется морда. Второй кадр, во весь экран: на лбу зверя огромное закрытое веко с ресницами длиной в руку, под ним
+    медленно ворочается глаз.'
   sfx:
-  - sound: low growl of a giant beast, very close
-    level: 9.0
+  - {sound: 'low growl of a giant beast, very close', at: 0.0, level: 9.0}
+  - sound: cold breath behind the ear, ice creaks
+    at: {word: идут, edge: end, shift: 0.0}
+    level: 8.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: bog
+    params:
+      place: jungle_night
+      wind: 1.2
+      cam:
+      - - 0
+        - {x: 135, y: 226, z: 1.12}
+      - - 0.05
+        - {x: 135, y: 221, z: 1.0}
+        - 1.5
+      cast:
+      - id: helian_mud
+        as: hel
+        x: 135
+        gy: 344
+        s: 0.225
+        dir: -1
+        emo: grit
+        look: down
+        clip: [0, 0, 270, 311]
+        pose: tug15
+        poses:
+        - [0.1, tug15b, 0.22]
+        - [0.44, tug15, 0.16]
+        - - {word: Ноги, shift: 0.0}
+          - tug15b
+          - 0.2
+        - - {word: Ноги, shift: 0.4}
+          - tug15
+          - 0.16
+        - - {word: не, shift: -0.22}
+          - tug15b
+          - 0.2
+        - - {word: не, shift: 0.1}
+          - gasp
+          - 0.22
+        emos:
+        - - {word: Ноги, shift: 0.42}
+          - fear
+        - - {word: идут, shift: 0.1}
+          - shock
+        shiver:
+        - [0, 0]
+        - - {word: не, shift: 0.08}
+          - 1
+        light: face
+        ord: 420
+      props:
+      - k: muzzle
+        img: beast_lie
+        x: 138
+        y: 322
+        s: 1
+        ord: 100
+        way:
+        - [0, 138, 244, 0.05, 1.1]
+        - - {word: идут, shift: 0.32}
+          - 138
+          - 312
+          - 0.0
+          - 1.16
+        - - {word: идут, edge: end, shift: 0.41}
+          - 138
+          - 318
+          - -0.02
+          - 1.16
+        bolts:
+        - 0.1
+        - {word: не, shift: 0.08}
+        eyes:
+        - [0, 0.8]
+        - - {word: не, shift: -0.02}
+          - 1.3
+          - 0.4
+      fx:
+      - {k: bog, z: mid, x: 135, y: 308, r: 48}
+      - {k: bogfront, x: 135, y: 308, r: 48}
+      - {k: rain, n: 120, v: 640, slant: -0.18, a: 0.5, splash: 322}
+      - {k: splash, x: 126, y: 308, t: 0.2, n: 10, v: 90, w: 30}
+      - k: splash
+        x: 126
+        y: 308
+        t: {word: Ноги, shift: 0.1}
+        n: 12
+        v: 110
+        w: 34
+      - k: splash
+        x: 126
+        y: 308
+        t: {word: не, shift: -0.12}
+        n: 12
+        v: 110
+        w: 34
+      - k: steam
+        x: 84
+        y: 306
+        w: 40
+        h: 50
+        n: 8
+        v: 0.8
+        s: 0.9
+        c: '#cfdcff'
+        t: {word: не, shift: -0.02}
+      - k: steam
+        x: 188
+        y: 306
+        w: 40
+        h: 50
+        n: 8
+        v: 0.8
+        s: 0.9
+        c: '#cfdcff'
+        t: {word: не, shift: -0.02}
+      then:
+      - at: {word: идут, edge: end, shift: -0.06}
+        place: jungle_night
+        fg: false
+        blur: 1
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - k: lid
+          img: beast_eye_shut
+          roll:
+          - [0, -1.0]
+          - - {word: идут, edge: end, shift: 0.08}
+            - -1.0
+          - - {word: идут, edge: end, shift: 0.4}
+            - 1.0
+            - 0.32
+          - - {word: идут, edge: end, shift: 0.56}
+            - 1.0
+          - - {word: идут, edge: end, shift: 0.86}
+            - -0.4
+            - 0.3
+          - - {word: идут, edge: end, shift: 1.1}
+            - 0.3
+            - 0.3
+          slit:
+          - [0, 0]
+          - - {word: идут, edge: end, shift: 0.36}
+            - 1
+            - 0.1
+          - - {word: идут, edge: end, shift: 0.48}
+            - 0.7
+            - 0.07
+          - - {word: идут, edge: end, shift: 0.56}
+            - 1
+            - 0.07
+          - - {word: идут, edge: end, shift: 0.7}
+            - 0
+            - 0.07
+        fx:
+        - {k: rain, n: 60, v: 700, slant: -0.18, a: 0.35}
 - kind: screen
   place: jungle_night
   speaker: li_yao
@@ -93,23 +902,427 @@ scenes:
   voice_level: 1.0
   look: Общий. Ли Яо слева влетает в кадр и левой рукой сбивает Хэлиана с ног. Лапа проходит над ними и сносит три дерева.
   sfx:
+  - {sound: heavy comic slap punch hit, at: 0.54, level: 7.0}
+  - {sound: 'the giant falls, long rumble, mud splash', at: 0.98, dur: 1.0, level: 12.0}
   - sound: giant paw sweeps, trees snap
-    at:
-      word: придурок
+    at: {word: придурок, shift: -0.02}
     level: 7.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: sweep
+    params:
+      place: jungle_night
+      wind: 1.2
+      cam:
+      - - 0
+        - {x: 138, y: 226, z: 1.1}
+      - - 0.05
+        - {x: 134, y: 228, z: 1.18}
+        - 0.5
+        - io
+      - - 0.56
+        - {x: 138, y: 240, z: 1.28}
+        - 0.4
+        - o2
+      cast:
+      - id: helian_mud
+        as: hel0
+        untilT: 0.525
+        x: 138
+        gy: 342
+        s: 0.225
+        dir: -1
+        clip: [0, 0, 270, 311]
+        emo: shock
+        look:
+        - [0, back]
+        pose: tug15b
+        poses:
+        - [0.02, brace, 0.2]
+        shiver: 0.8
+        light: face
+        ord: 330
+      - id: helian_mud
+        as: hel
+        fromT: 0.525
+        dir: -1
+        emo: pain
+        pose: fold15
+        poses:
+        - [0.74, lie, 0.22]
+        way:
+        - [0, 140, 330, 0.225]
+        - [0.525, 140, 330, 0.225]
+        - [0.7, 150, 306, 0.225]
+        - [0.94, 146, 324, 0.225]
+        gait: fly
+        light: face
+        ord: 330
+      - id: liyao_mud
+        as: ly
+        dir: 1
+        emo: shout
+        look: hel
+        way:
+        - [0, -70, 306, 0.225]
+        - [0.1, -56, 306, 0.225]
+        - [0.52, 86, 318, 0.225]
+        - [0.7, 98, 302, 0.225]
+        - [0.94, 112, 317, 0.225]
+        gait: fly
+        pose: dive15
+        poses:
+        - [0.76, land15, 0.2]
+        light: face
+        ord: 340
+      props:
+      - {k: jtree, img: glade, x: 236, y: 308, s: 1.08, crown: 1, seed: 1, ord: 60}
+      - {k: jtree, img: glade, x: 30, y: 306, s: 1.0, crown: 1, seed: 2, flip: 1, ord: 55}
+      - k: paw
+        img: beast_hand
+        s: 0.7
+        arm: 0.35
+        claws: 110
+        ord: 70
+        bolts: [0.04, 0.6]
+        way:
+        - [0, 214, 128, 0.0, 0.62]
+        - [0.5, 232, 92, -0.75, 0.7]
+        - [1.0, 250, 88, -0.95, 0.74]
+      fx:
+      - k: back
+        z: back
+        x: 140
+        y: 242
+        r: 150
+        a:
+        - [0, 0.62]
+        - [0.52, 0.95, 0.06]
+        - [0.7, 0.5, 0.4]
+      - {k: bolt, z: sky, x0: 206, y0: -10, x1: 178, y1: 150, t: 0.04, dur: 0.45, g: 0.28}
+      - {k: bog, z: mid, x: 138, y: 308, r: 46}
+      - {k: bogfront, x: 138, y: 308, r: 46, untilT: 0.5}
+      - {k: rain, n: 120, v: 640, slant: -0.18, a: 0.5, splash: 322}
+      - {k: hit, x: 130, y: 262, t: 0.51, r: 30, dur: 0.18}
+      - {k: splash, x: 138, y: 306, t: 0.52, n: 40, v: 230, w: 44, s: 1.3}
+      - {k: splash, x: 140, y: 318, t: 0.94, n: 60, v: 230, w: 150, s: 1.3}
+      then:
+      - at: {word: придурок, shift: -0.06}
+        place: jungle_night
+        wind: 2
+        cam: {x: 135, y: 221, z: 1}
+        cast:
+        - id: liyao_mud
+          as: ly2
+          talk: 1
+          x: 80
+          gy: 604
+          s: 0.56
+          dir: 1
+          pose: stand
+          emo: shout
+          look:
+          - - 0
+            - [0.9, -0.9]
+          - - {word: придурок, shift: 0.12}
+            - [0.2, -1]
+          - - {word: придурок, shift: 0.3}
+            - [-0.7, -0.9]
+          - - {word: придурок, edge: end, shift: 0.02}
+            - [0.95, 0.2]
+          emos:
+          - - {word: придурок, shift: 0.1}
+            - shock
+          - - {word: придурок, shift: 0.42}
+            - angry
+          way:
+          - [0, 80, 604, 0.56]
+          - - {word: придурок, shift: 0.02}
+            - 80
+            - 604
+            - 0.56
+          - - {word: придурок, shift: 0.14}
+            - 78
+            - 622
+            - 0.56
+          - - {word: придурок, shift: 0.42}
+            - 78
+            - 622
+            - 0.56
+          - - {word: придурок, shift: 0.58}
+            - 80
+            - 606
+            - 0.56
+          gait: fly
+          light: face
+          ord: 340
+        - id: helian_mud
+          as: hel2
+          talk: 0
+          x: 194
+          gy: 610
+          s: 0.56
+          dir: -1
+          pose: stand
+          emo: shock
+          look:
+          - - 0
+            - [-0.6, -0.9]
+          - - {word: придурок, shift: 0.12}
+            - [-0.1, -1]
+          - - {word: придурок, shift: 0.3}
+            - [0.7, -0.9]
+          emos:
+          - - {word: придурок, shift: 0.36}
+            - sleep
+          acts: []
+          way:
+          - [0, 194, 610, 0.56]
+          - - {word: придурок, shift: 0.02}
+            - 194
+            - 610
+            - 0.56
+          - - {word: придурок, shift: 0.14}
+            - 196
+            - 622
+            - 0.56
+          - - {word: придурок, shift: 0.36}
+            - 196
+            - 622
+            - 0.56
+          - - {word: придурок, shift: 0.74}
+            - 200
+            - 668
+            - 0.56
+          gait: fly
+          light: face
+          ord: 330
+        props:
+        - k: jtree
+          img: glade
+          x: 226
+          y: 312
+          s: 1.12
+          cy: 210
+          crown: 1
+          seed: 1
+          ord: 60
+          cut:
+          - {word: придурок, shift: 0.06}
+          - -1
+        - k: jtree
+          img: glade
+          x: 136
+          y: 306
+          s: 1.1
+          cy: 214
+          crown: 1
+          seed: 2
+          flip: 1
+          ord: 55
+          cut:
+          - {word: придурок, shift: 0.16}
+          - -1
+        - k: jtree
+          img: glade
+          x: 40
+          y: 312
+          s: 1.14
+          cy: 208
+          crown: 1
+          seed: 3
+          ord: 58
+          cut:
+          - {word: придурок, shift: 0.28}
+          - -1
+        - k: paw
+          img: beast_hand
+          arm: 0.62
+          claws: 135
+          ord: 600
+          bolts:
+          - {word: придурок, shift: 0.02}
+          way:
+          - - {word: придурок, shift: -0.04}
+            - 420
+            - 60
+            - -0.3
+            - 0.95
+          - - {word: придурок, shift: 0.12}
+            - 214
+            - 74
+            - 0.0
+            - 0.95
+          - - {word: придурок, shift: 0.34}
+            - 96
+            - 78
+            - 0.12
+            - 0.95
+          - - {word: придурок, shift: 0.52}
+            - -150
+            - 40
+            - 0.5
+            - 0.95
+          ease: l
+        - k: mudline
+          y: 310
+          xs: [80, 194]
+          ord: 610
+        - {k: pic, img: jungle_night_fg, dy: 26, ord: 640}
+        fx:
+        - {k: back, z: back, x: 136, y: 230, r: 190, a: 0.55}
+        - {k: rain, n: 90, v: 640, slant: -0.18, a: 0.45}
+        - k: lines
+          kind: side
+          fromT: {word: придурок, shift: 0.0}
+          untilT: {word: придурок, shift: 0.42}
+        - k: shards
+          x: 214
+          y: 214
+          t: {word: придурок, shift: 0.06}
+          n: 14
+          v: 200
+          w: 36
+          h: 40
+          s: 1.1
+          c: '#7f97de'
+        - k: shards
+          x: 134
+          y: 216
+          t: {word: придурок, shift: 0.16}
+          n: 14
+          v: 200
+          w: 36
+          h: 40
+          s: 1.1
+          c: '#7f97de'
+        - k: shards
+          x: 44
+          y: 214
+          t: {word: придурок, shift: 0.28}
+          n: 14
+          v: 200
+          w: 36
+          h: 40
+          s: 1.1
+          c: '#7f97de'
+        - k: locks
+          x: 194
+          y: 222
+          t: {word: придурок, shift: 0.14}
+          n: 10
+          w: 60
+          dir: -1
+        - k: locks
+          x: 84
+          y: 214
+          t: {word: придурок, shift: 0.28}
+          n: 8
+          w: 50
+          dir: -1
+          c: '#27337a'
+          c2: '#5a6cc4'
 - kind: screen
   place: jungle_night
   speaker: master
   text: Ты же его ненавидишь.
   voice_direct: Honestly curious, notes something down.
-  look: Двое. Хэлиан без сознания, но дышит, на губах надувается пузырь грязи. Ли Яо, ругаясь, запихивает его под корни и закрывает листом. Призрак деда
-    наблюдает, склонив голову.
+  look: Двое. Хэлиан без сознания, но дышит, на губах надувается пузырь грязи. Ли Яо, ругаясь, запихивает его под корни и закрывает листом. Призрак деда наблюдает, склонив голову.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: roots
+    params:
+      place: jungle_night
+      cam:
+      - - 0
+        - {x: 138, y: 258, z: 1.32}
+      - - 0.05
+        - {x: 135, y: 265, z: 1.44}
+        - 1.6
+      cast:
+      - id: helian_mud
+        as: hel
+        x: 92
+        gy: 320
+        dir: -1
+        emo: sleep
+        pose: lie
+        way:
+        - [0, 86, 320, 0.27]
+        - [0.16, 86, 320, 0.27]
+        - [0.32, 64, 320, 0.27]
+        - [0.98, 64, 320, 0.27]
+        - [1.03, 62, 323, 0.27]
+        - [1.12, 62, 320, 0.27]
+        gait: fly
+        light: face
+        ord: 312
+      - id: liyao_mud
+        as: ly
+        x: 200
+        gy: 322
+        dir: -1
+        emo: grit
+        look:
+        - [0, hel]
+        - - 0.38
+          - [0.9, -0.5]
+        - [0.72, hel]
+        - - 1.06
+          - [-0.75, -0.55]
+        pose: stuffA
+        poses:
+        - [0.16, stuffB, 0.14]
+        - [0.38, tear15, 0.13]
+        - [0.58, swing15, 0.14]
+        - [0.78, slap15, 0.15]
+        - [1.12, slapup15, 0.12]
+        emos:
+        - [0.6, shout]
+        - [1.06, angry]
+        light: face
+        ord: 322
+      - id: master
+        as: ghost
+        ghost: true
+        x: 106
+        gy: 268
+        s: 0.21
+        dir: 1
+        emo: suspect
+        look: ly
+        pose: squat
+        way:
+        - [0, 106, 277, 0.21]
+        - [0.8, 106, 277, 0.21]
+        - [0.98, 104, 267, 0.21]
+        - [1.36, 106, 275, 0.21]
+        air: 1
+        poses:
+        - - {word: ненавидишь, shift: -0.1}
+          - squat+tellN
+          - 0.25
+        emos:
+        - - {word: ненавидишь, shift: 0.2}
+          - sly
+        ord: 200
+      props:
+      - {k: rootball, img: glade_mid, x: 56, y: 334, s: 1.05, ord: 600}
+      - {k: leafplant15, ord: 318}
+      - {k: leaf6, ord: 320}
+      fx:
+      - k: mudbubble
+        at: hel.mouth
+        life: [0.18, 0.54]
+        s: 1.1
+      - {k: rain, n: 90, v: 640, slant: -0.18, a: 0.45, splash: 322}
+      - {k: splash, x: 136, y: 320, t: 0.22, n: 10, v: 90, w: 40}
+      - {k: shards, x: 206, y: 176, t: 0.58, n: 12, v: 150, w: 26, h: 16, s: 0.55, c: '#bfe6ff'}
+      - {k: splash, x: 112, y: 314, t: 0.98, n: 34, v: 170, w: 100, s: 1.2}
+      - {k: splash, x: 112, y: 316, t: 1.3, n: 8, v: 70, w: 80}
+  sfx:
+  - {sound: 'shoes drag over wet stones, faster and faster', at: 0.1, dur: 0.5, level: 12.0}
+  - {sound: 'ghost appears, hollow airy whoosh', at: 0.0, level: 13.0}
 - kind: screen
   place: jungle_night
   speaker: li_yao
@@ -118,8 +1331,83 @@ scenes:
   talk: true
   look: Крупно. Ли Яо вытирает лицо, на нём грязь и упрямая улыбка.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: mudface
+    params:
+      place: jungle_night
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {k: 0.93, dx: 58}
+      - - 0.05
+        - close:ly
+        - 1.6
+        - io
+        - {k: 1.0, dx: 58}
+      - - {word: завидует, shift: 0.12}
+        - mid:ly
+        - 0.3
+        - io
+        - {dx: 40}
+      cast:
+      - id: liyao_wipe
+        as: ly
+        x: 128
+        dir: 1
+        emo: angry
+        look: cam
+        pose: stand+wipeA15N
+        poses:
+        - [0.06, stand+wipeB15N, 0.38]
+        - [0.5, stand+fistN, 0.24]
+        - - {word: живёт, shift: -0.1}
+          - stand+chestN
+          - 0.25
+        - - {word: завидует, shift: 0.24}
+          - stand+fright15F
+          - 0.16
+        emos:
+        - [0.7, grin]
+        - - {word: завидует, shift: 0.24}
+          - shock
+        with:
+          wipe: [0.06, 0.44]
+        light: face
+        acts:
+        - - {word: Пусть, shift: 0.05}
+          - nod
+        - - {word: завидует, shift: 0.3}
+          - recoil
+          - {by: 16}
+        dirs:
+        - - {word: завидует, shift: 0.22}
+          - -1
+          - 0.2
+      props:
+      - k: hill
+        imgs:
+        - {img: beast_up}
+        - {img: beast_up_em}
+        x: 64
+        y: 330
+        s: 0.52
+        tent: 0
+        ord: 20
+        eyes:
+        - [0, 0]
+        - - {word: завидует, shift: 0.0}
+          - 1.8
+          - 0.14
+        bolts:
+        - {word: завидует, shift: 0.05}
+      fx:
+      - {k: rain, n: 90, v: 640, slant: -0.18, a: 0.45}
+  sfx:
+  - sound: giant footstep, the ground shakes
+    at: {word: завидует, shift: 0.12}
+    level: 9.0
 - kind: screen
   place: jungle_night
   speaker: zheng
@@ -128,14 +1416,332 @@ scenes:
   voice_level: 1.0
   look: Общий. Чжэн справа машет из чёрной щели в скале. Ли Яо несётся к нему, за спиной одно за другим падают деревья.
   sfx:
+  - {sound: 'giant footstep, the ground shakes', at: 0.88, level: 9.0}
+  - {sound: running through mud and branches, at: 0.1, level: 12.0}
+  - {sound: 'giant paw sweeps, trees snap', at: 1.44, level: 11.0}
   - sound: giant footstep, the ground shakes
-    level: 9.0
-  - sound: running through mud and branches
-    at: 0.2
-    level: 12.0
+    at: {word: Быстрее, shift: 0.62}
+    level: 7.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: crack
+    params:
+      place: jungle_night
+      wind: 1.3
+      cam:
+      - - 0
+        - {x: 126, y: 218, z: 1.08}
+      - - 0.05
+        - {x: 135, y: 221, z: 1.0}
+        - 0.9
+        - io
+      - - 1.25
+        - {x: 140, y: 224, z: 1.06}
+        - 0.8
+        - io
+      cast:
+      - id: zheng_dongming
+        as: zh
+        x: 214
+        gy: 323
+        s: 0.26
+        dir: -1
+        emo: shout
+        look: ly
+        pose: stand+waveF
+        poses:
+        - [0.72, stand+horn15N+horn15F, 0.24]
+        - - {word: Яо, shift: 1.06}
+          - stand+beck15F
+          - 0.24
+        acts:
+        - - {word: Яо, shift: 0.02}
+          - nod
+        light: face
+        ord: 34
+      - id: liyao_mud
+        as: ly
+        dir: 1
+        emo: shout
+        look:
+        - [0, zh]
+        - [0.95, back, 0.2]
+        - [1.4, zh, 0.2]
+        gait: run
+        way:
+        - [0, 40, 252, 0.085]
+        - [2.2, 128, 308, 0.2]
+        light: face
+        ord: 330
+      props:
+      - k: hill
+        imgs:
+        - {img: beast_up}
+        - {img: beast_up_em}
+        ord: 5
+        tent: 0
+        way:
+        - [0, 106, 305, -0.05, 0.55]
+        - [0.86, 118, 323, 0.04, 0.6]
+        - [1.74, 106, 344, -0.04, 0.655]
+        - [2.4, 110, 347, 0.0, 0.665]
+        hop: [0.86, 1.74]
+        eyes: 1.3
+        bolts: [0.05, 1.74]
+      - {k: pic, img: jungle_night_mid, ord: 8}
+      - k: crowntree
+        img: glade
+        x: 62
+        y: 262
+        s: 0.6
+        seed: 2
+        flip: 1
+        ord: 9
+        fall: [-0.05, -1]
+      - k: crowntree
+        img: glade
+        x: 154
+        y: 262
+        s: 0.62
+        seed: 1
+        ord: 9
+        fall: [0.62, -1]
+      - k: crowntree
+        img: glade
+        x: 30
+        y: 286
+        s: 0.92
+        seed: 3
+        ord: 9
+        fall: [1.16, 1]
+      - {k: cliff, img: cave, x: 232, y: 326, ord: 10}
+      - {k: cliff, img: cave, x: 232, y: 326, front: 1, ord: 400}
+      - {k: steps15, who: ly, ord: 320, big: 1.2}
+      fx:
+      - {k: back, z: back, x: 110, y: 170, r: 150, a: 0.3}
+      - {k: rain, n: 120, v: 640, slant: -0.18, a: 0.5, splash: 322}
+      - {k: dust, x: 30, y: 262, t: 0.66, w: 90, dur: 0.8}
+      - {k: dust, x: 116, y: 262, t: 0.88, w: 120, dur: 0.9}
+      - {k: dust, x: 100, y: 284, t: 1.84, w: 150, dur: 0.9}
+      - {k: splash, x: 100, y: 288, t: 1.86, n: 40, v: 180, w: 130, s: 1.2}
+      then:
+      - at: {word: Сюда, shift: -0.1}
+        place: jungle_night
+        wind: 1.6
+        cam:
+        - - 0
+          - mid:zh2
+          - 0
+          - io
+          - {k: 1.0, dx: 34}
+        - - {word: Сюда, shift: -0.08}
+          - mid:zh2
+          - 0.8
+          - io
+          - {k: 1.12, dx: 34}
+        cast:
+        - id: zheng_dongming
+          as: zh2
+          talk: 1
+          x: 212
+          gy: 323
+          s: 0.26
+          dir: -1
+          emo: fear
+          look:
+          - - 0
+            - [-0.9, -0.9]
+          - - {word: Сюда, shift: 0.1}
+            - [-0.9, 0.3]
+            - 0.14
+          - - {word: Сюда, shift: 0.52}
+            - [-0.9, -0.9]
+            - 0.14
+          pose: stand+beck15F
+          light: face
+          ord: 34
+        props:
+        - k: hill
+          imgs:
+          - {img: beast_up}
+          - {img: beast_up_em}
+          ord: 5
+          tent: 0
+          way:
+          - [0, 96, 372, 0.03, 0.8]
+          - - {word: Сюда, shift: 0.45}
+            - 102
+            - 384
+            - -0.03
+            - 0.88
+          eyes: 1.3
+          bolts:
+          - {word: Сюда, shift: 0.02}
+        - {k: pic, img: jungle_night_mid, ord: 8}
+        - {k: cliff, img: cave, x: 232, y: 326, ord: 10}
+        - {k: cliff, img: cave, x: 232, y: 326, front: 1, ord: 400}
+        fx:
+        - {k: rain, n: 90, v: 640, slant: -0.18, a: 0.45}
+      - at: {word: Быстрее, shift: -0.09}
+        place: jungle_night
+        wind: 1.8
+        cam:
+        - - 0
+          - {x: 160, y: 229, z: 1.15}
+        - - {word: Быстрее, shift: 0.3}
+          - {x: 170, y: 229, z: 1.2}
+          - 0.3
+          - io
+        cast:
+        - id: zheng_dongming
+          as: zh3
+          talk: 1
+          dir: -1
+          emo: shout
+          look:
+          - - 0
+            - [0.9, 0]
+          way:
+          - [0, 220, 323, 0.26]
+          - - {word: Быстрее, shift: 0.36}
+            - 220
+            - 323
+            - 0.26
+          - - {word: Быстрее, shift: 0.5}
+            - 246
+            - 323
+            - 0.26
+          - - {word: Быстрее, shift: 0.66}
+            - 330
+            - 323
+            - 0.26
+          gait: fly
+          pose: lean15
+          poses:
+          - - {word: Быстрее, shift: 0.3}
+            - lean15+catch15F
+            - 0.1
+          - - {word: Быстрее, shift: 0.42}
+            - lean15+catch15bF
+            - 0.04
+          light: face
+          ord: 340
+        - id: liyao_mud
+          as: ly
+          dir: 1
+          untilT: {word: Быстрее, shift: 0.34}
+          emo: shout
+          look: zh3
+          gait: run
+          way:
+          - [0, -20, 323, 0.26]
+          - - {word: Быстрее, shift: -0.09}
+            - -10
+            - 323
+            - 0.26
+          - - {word: Быстрее, shift: 0.34}
+            - 146
+            - 323
+            - 0.26
+          soft: 0.03
+          light: face
+          ord: 330
+        - id: liyao_mud
+          as: ly2
+          dir: 1
+          fromT: {word: Быстрее, shift: 0.34}
+          emo: shock
+          look: zh3
+          gait: fly
+          way:
+          - [0, 146, 323, 0.26]
+          - - {word: Быстрее, shift: 0.34}
+            - 146
+            - 323
+            - 0.26
+          - - {word: Быстрее, shift: 0.5}
+            - 186
+            - 316
+            - 0.26
+          - - {word: Быстрее, shift: 0.68}
+            - 330
+            - 318
+            - 0.26
+          pose: stand
+          poses:
+          - - {word: Быстрее, shift: 0.42}
+            - yank15
+            - 0.12
+          light: face
+          ord: 330
+        props:
+        - k: hill
+          imgs:
+          - {img: beast_up}
+          - {img: beast_up_em}
+          ord: 5
+          tent: 0
+          way:
+          - [0, 134, 384, 0.03, 0.88]
+          - - {word: Быстрее, shift: 0.5}
+            - 128
+            - 396
+            - -0.04
+            - 0.94
+          eyes: 1.3
+          bolts:
+          - {word: Быстрее, shift: 0.62}
+        - {k: pic, img: jungle_night_mid, ord: 8}
+        - {k: cliff, img: cave, x: 232, y: 326, ord: 10}
+        - {k: cliff, img: cave, x: 232, y: 326, front: 1, ord: 400}
+        - k: steps15
+          who: ly
+          ord: 320
+          untilT: {word: Быстрее, shift: 0.34}
+        - k: paw
+          img: beast_hand
+          arm: 0.3
+          claws: 130
+          ord: 600
+          bolts:
+          - {word: Быстрее, shift: 0.64}
+          way:
+          - - {word: Быстрее, shift: 0.4}
+            - 60
+            - -120
+            - 0.0
+            - 0.72
+          - - {word: Быстрее, shift: 0.64}
+            - 164
+            - 216
+            - 0.0
+            - 0.72
+          - - {word: Быстрее, shift: 0.9}
+            - 168
+            - 220
+            - 0.03
+            - 0.72
+          ease: i2
+        fx:
+        - {k: rain, n: 90, v: 640, slant: -0.18, a: 0.45}
+        - k: splash
+          x: 160
+          y: 318
+          t: {word: Быстрее, shift: 0.64}
+          n: 70
+          v: 260
+          w: 130
+          s: 1.4
+        - k: shards
+          x: 200
+          y: 240
+          t: {word: Быстрее, shift: 0.64}
+          n: 16
+          v: 190
+          w: 40
+          h: 60
+          s: 1.0
+          c: '#5a70c0'
 - kind: screen
   place: cave
   speaker: li_yao
@@ -143,11 +1749,83 @@ scenes:
   voice_direct: Panting, looks around, the voice echoes.
   look: Общий. Пещера. Оба с разбега останавливаются перед глухой стеной.
   sfx:
-  - sound: dripping water, cave echo
-    level: 11.0
+  - {sound: 'quick turn on wet ground, three steps', at: 0.0, level: 9.0}
+  - {sound: heavy comic slap punch hit, at: 0.19, level: 11.0}
+  - {sound: 'dripping water, cave echo', at: 0.0, level: 12.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: wall
+    params:
+      place: cave
+      cam:
+      - - 0
+        - {x: 122, y: 226, z: 1.06}
+      - - 0.04
+        - {x: 131, y: 226, z: 1.12}
+        - 0.4
+        - io
+      - - {word: куда, shift: -0.1}
+        - {x: 131, y: 222, z: 1.2}
+        - 0.4
+        - io
+      cast:
+      - id: liyao_mud
+        as: ly
+        dir: 1
+        emo: shout
+        gait: run
+        with: {wipe: -1}
+        way:
+        - [-0.7, 6, 322, 0.27]
+        - [0.18, 146, 322, 0.27]
+        soft: 0.03
+        poses:
+        - [0.2, stopwall15, 0.08]
+        - - {word: куда, shift: 0.02}
+          - stand+openN+openF
+          - 0.2
+        emos:
+        - [0.22, shock]
+        - - {word: куда, shift: 0.0}
+          - angry
+        look:
+        - [0, fwd]
+        - - {word: куда, shift: -0.02}
+          - zh
+        dirs:
+        - - {word: куда, shift: -0.02}
+          - -1
+          - 0.18
+        ord: 340
+      - id: zheng_dongming
+        as: zh
+        dir: 1
+        emo: fear
+        gait: run
+        way:
+        - [-0.7, -66, 324, 0.27]
+        - [0.28, 84, 324, 0.27]
+        soft: 0.03
+        poses:
+        - [0.32, halt15, 0.1]
+        - - {word: куда, shift: 0.1}
+          - stand
+          - 0.24
+        emos:
+        - [0.36, shock]
+        - - {word: куда, shift: 0.12}
+          - tired
+        look:
+        - [0, fwd]
+        - - {word: куда, shift: 0.06}
+          - ly
+        ord: 330
+      props:
+      - {k: cliff, img: cave, x: 170, y: 330, s: 0.31, front: 1, ord: 10}
+      fx:
+      - {k: dust, x: 178, y: 230, t: 0.2, w: 26, h: 60, dur: 0.7}
+      - {k: hit, x: 180, y: 218, t: 0.19, r: 12, dur: 0.14}
+      - {k: splash, x: 100, y: 330, t: 0.3, n: 16, v: 110, w: 34}
 - kind: screen
   place: cave
   speaker: zheng
@@ -156,8 +1834,67 @@ scenes:
   talk: true
   look: Крупно. Чжэн вытирает лоб рукавом. За его спиной вход, а в нём полоска дождя, и её закрывает тень.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: nowhere
+    params:
+      place: cave
+      blur: 0
+      cam:
+      - - 0
+        - {x: 130, y: 214, z: 1.14}
+      - - 0.05
+        - {x: 126, y: 210, z: 1.2}
+        - 1.6
+      cast:
+      - id: zheng_dongming
+        as: zh
+        x: 176
+        gy: 486
+        s: 0.55
+        dir: 1
+        emo: tired
+        look:
+        - [0, fwd]
+        - - {word: никуда, shift: 0.1}
+          - [-0.95, 0.1]
+          - 0.14
+        with: {slip: null}
+        noshadow: 1
+        ord: 900
+        pose: stand+brow15N
+        poses:
+        - [0.05, stand+brow15bN, 0.32]
+        - - {word: Дальше, shift: 0.24}
+          - stand
+          - 0.3
+        acts:
+        - [0.3, nod]
+        emos:
+        - - {word: никуда, shift: 0.2}
+          - fear
+        dirs:
+        - - {word: никуда, shift: 0.1}
+          - -1
+          - 0.26
+        air: 1
+      fx:
+      - k: entface15
+        img: beast_lie
+        z: back
+        t: {word: Дальше, shift: 0.12}
+        dur: 0.6
+      - k: dust
+        x: 70
+        y: 270
+        t: {word: никуда, shift: 0.12}
+        w: 70
+        h: 30
+        dur: 0.9
+  sfx:
+  - sound: tension rises and breaks off
+    at: {word: Дальше, shift: 0.18}
+    dur: 1.3
+    level: 11.0
 - kind: screen
   place: cave
   speaker: li_yao
@@ -166,11 +1903,234 @@ scenes:
   voice_level: 1.0
   look: Общий. Во вход, кроша камень, втискивается лапа с когтями размером с человека и шарит по полу. Коготь останавливается у ботинка Ли Яо.
   sfx:
-  - sound: claws scrape on stone, rubble
-    level: 7.0
+  - {sound: 'claws scrape on stone, rubble', at: 0.0, level: 8.0}
+  - {sound: 'rocks and rubble avalanche, falling stones', at: 0.02, dur: 1.6, level: 10.0}
+  - sound: cold metal crystal gripped, small clink
+    at: {word: К, nth: 2, shift: 0.44}
+    level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: pawin
+    params:
+      place: cave
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1.0}
+      - - 0.05
+        - {x: 137, y: 224, z: 1.07}
+        - 0.8
+        - io
+      cast:
+      - id: zheng_dongming
+        as: zh
+        dir: -1
+        emo: shock
+        look:
+        - [0, back]
+        - [0.24, ly, 0.12]
+        way:
+        - [0, 196, 326, 0.27]
+        - [0.36, 196, 326, 0.27]
+        - [0.58, 232, 323, 0.27]
+        soft: 0.04
+        pose: halt15
+        poses:
+        - [0.62, flath15, 0.12]
+        emos:
+        - [0.62, fear]
+        ord: 326
+      - id: liyao_mud
+        as: ly
+        dir: -1
+        emo: shock
+        look:
+        - [0, back]
+        - [0.2, zh, 0.12]
+        - - 0.62
+          - [-0.8, 0.2]
+        with: {wipe: -1}
+        way:
+        - [0, 148, 326, 0.27]
+        - [0.22, 152, 326, 0.27]
+        - [0.42, 170, 326, 0.27]
+        - [0.62, 170, 326, 0.27]
+        - [0.8, 182, 323, 0.27]
+        soft: 0.04
+        pose: halt15
+        poses:
+        - [0.24, push, 0.12]
+        - [0.74, flat15, 0.12]
+        dirs:
+        - [0.16, 1, 0.12]
+        emos:
+        - [0.2, shout]
+        ord: 340
+      props:
+      - {k: wall15, img: cave, x: 150, y: 320, ord: 10}
+      - k: pawin15
+        img: beast_hand
+        arm: -0.65
+        claws: 130
+        tap: 1
+        tapV: 9
+        ord: 600
+        bolts: [0.2]
+        way:
+        - [-0.06, 6, 146, 0.1, 0.5]
+        - [0.08, 34, 176, 0.06, 0.5]
+        - [0.22, 84, 248, 0.0, 0.5]
+        - [0.34, 82, 244, 0.04, 0.5]
+        - [0.5, 92, 228, 0.14, 0.5]
+        - [0.64, 102, 252, -0.06, 0.5]
+        - [0.9, 98, 248, 0.04, 0.5]
+      fx:
+      - {k: cracks15, z: mid, t: 0.0, dur: 0.2}
+      - {k: shards, x: 92, y: 150, t: 0.0, n: 26, v: 170, w: 60, h: 70, s: 1.4, c: '#5f78c4'}
+      - {k: dust, x: 60, y: 290, t: 0.06, w: 130, h: 70, dur: 1.2, s: 1.2}
+      - {k: splash, x: 126, y: 318, t: 0.21, n: 26, v: 170, w: 80}
+      - {k: splash, x: 142, y: 320, t: 0.63, n: 20, v: 140, w: 60}
+      - {k: dust, x: 236, y: 220, t: 0.6, w: 40, h: 90, dur: 0.7}
+      then:
+      - at: {word: К, nth: 2, shift: -0.09}
+        place: cave
+        cam:
+        - - 0
+          - {x: 160, y: 235, z: 1.15}
+        - - {word: К, nth: 2, shift: -0.05}
+          - {x: 160, y: 236, z: 1.2}
+          - 0.8
+          - io
+        cast:
+        - id: liyao_mud
+          as: ly2
+          talk: 1
+          x: 186
+          gy: 322
+          s: 0.27
+          dir: 1
+          emo: shout
+          look:
+          - - 0
+            - [0.85, -0.05, 0.3, 0]
+          - - {word: стене, nth: 2, shift: 0.1}
+            - [0.75, -0.25, -0.9, 0.9]
+            - 0.12
+          with: {wipe: -1}
+          pose: flat15
+          poses:
+          - - {word: К, nth: 2, shift: 0.46}
+            - flat15b
+            - 0.12
+          emos:
+          - - {word: стене, nth: 2, shift: 0.22}
+            - fear
+          shiver:
+          - [0, 0.3]
+          - - {word: стене, nth: 2, shift: 0.2}
+            - 1
+          ord: 330
+        - id: liyao_mud
+          as: lyS
+          talk: 0
+          x: 195
+          gy: 320
+          s: 0.27
+          dir: 1
+          look:
+          - - 0
+            - [0.85, -0.05]
+          pose: flat15
+          poses:
+          - - {word: К, nth: 2, shift: 0.46}
+            - flat15b
+            - 0.12
+          silh: 1
+          soft: 2
+          a: 0.55
+          noshadow: 1
+          ord: 318
+        - id: zheng_dongming
+          as: zh2
+          talk: 0
+          x: 233
+          gy: 323
+          s: 0.27
+          dir: 1
+          emo: fear
+          look:
+          - - 0
+            - [0.8, -0.25, -0.9, 0.8]
+          pose: flath15
+          shiver: 0.8
+          ord: 328
+        - id: zheng_dongming
+          as: zhS
+          talk: 0
+          x: 242
+          gy: 321
+          s: 0.27
+          dir: 1
+          look:
+          - - 0
+            - [0.8, -0.25]
+          pose: flath15
+          silh: 1
+          soft: 2
+          a: 0.55
+          noshadow: 1
+          ord: 317
+        props:
+        - {k: wall15, img: cave, x: 136, y: 320, ord: 10}
+        - k: pawin15
+          img: beast_hand
+          arm: -0.55
+          claws: 130
+          tap: 1
+          tapV: 5
+          tapd: -0.6
+          ord: 600
+          way:
+          - - {word: К, nth: 2, shift: -0.09}
+            - 50
+            - 226
+            - 0.16
+            - 0.5
+          - - {word: К, nth: 2, shift: 0.1}
+            - 64
+            - 268
+            - 0.0
+            - 0.5
+          - - {word: К, nth: 2, shift: 0.22}
+            - 64
+            - 268
+            - 0.0
+            - 0.5
+          - - {word: К, nth: 2, shift: 0.48}
+            - 93
+            - 270
+            - 0.0
+            - 0.5
+          - - {word: К, nth: 2, shift: 0.8}
+            - 95
+            - 270
+            - 0.0
+            - 0.5
+        fx:
+        - {k: cracks15, z: mid, t: -1}
+        - k: splash
+          x: 130
+          y: 330
+          t: {word: К, nth: 2, shift: 0.09}
+          n: 24
+          v: 150
+          w: 70
+        - k: chips
+          x: 163
+          y: 318
+          t: {word: К, nth: 2, shift: 0.4}
+          dir: -1.2
+          s: 0.8
+          n: 14
 - kind: screen
   place: cave
   speaker: master
@@ -178,8 +2138,270 @@ scenes:
   voice_direct: Businesslike, but quieter than usual.
   look: Двое. Ли Яо вжался в стену, рядом так же, зачем-то втянув живот, вжался призрак деда.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: flat
+    params:
+      place: cave
+      cam:
+      - - 0
+        - {x: 150, y: 176, z: 2.2}
+      - - 0.04
+        - {x: 151, y: 173, z: 2.4}
+        - 0.9
+      - - {word: Один, shift: -0.06}
+        - {x: 153, y: 172, z: 2.56}
+        - 1.1
+      cast:
+      - id: master
+        as: ghost
+        talk: 1
+        ghost: true
+        x: 138
+        gy: 322
+        s: 0.27
+        dir: 1
+        emo: worry
+        look:
+        - - 0
+          - [0.7, -0.1, -0.9, 0.7]
+        - - 0.42
+          - [0.7, 0.05, 0.4, 0]
+          - 0.12
+        pose: flat15
+        poses:
+        - [0.5, flat15b, 0.12]
+        - - {word: Один, shift: 0.02}
+          - flat15+one15F
+          - 0.16
+        - - {word: палец, shift: 0.34}
+          - flat15
+          - 0.2
+        emos:
+        - [0.46, sly]
+        acts:
+        - [0.56, nod]
+        - - {word: палец, shift: 0.1}
+          - nod
+        in: [0.02, 0.16]
+        ord: 300
+      - id: liyao_mud
+        as: ly
+        talk: 0
+        x: 182
+        gy: 322
+        s: 0.27
+        dir: 1
+        emo: fear
+        look:
+        - - 0
+          - [0.8, -0.2, -0.9, 0.8]
+        - - 0.26
+          - [-0.6, 0.1, -0.3, 0]
+          - 0.12
+        - - {word: Один, shift: 0.2}
+          - [-0.3, 0.3, -0.4, 0.4]
+          - 0.12
+        - - {word: палец, shift: 0.3}
+          - [0.5, 0.0, -0.9, 0.1]
+          - 0.14
+        with: {wipe: -1}
+        pose: flat15b
+        poses:
+        - [0.3, flat15, 0.16]
+        - - {word: Один, shift: 0.2}
+          - flat15+pinky15N
+          - 0.2
+        - - {word: палец, shift: 0.22}
+          - flat15+hide15N+hide15F
+          - 0.16
+        emos:
+        - [0.28, shock]
+        - [0.66, worry]
+        - - {word: Один, shift: 0.22}
+          - shock
+        - - {word: палец, shift: 0.26}
+          - grit
+        shiver:
+        - [0, 0.7]
+        - [0.4, 0.3]
+        - - {word: палец, shift: 0.24}
+          - 1
+        ord: 330
+      - id: liyao_mud
+        as: lyS
+        talk: 0
+        x: 191
+        gy: 320
+        s: 0.27
+        dir: 1
+        look:
+        - - 0
+          - [0.8, -0.2]
+        - - 0.26
+          - [-0.6, 0.1]
+          - 0.12
+        pose: flat15
+        silh: 1
+        soft: 2
+        a: 0.55
+        noshadow: 1
+        ord: 290
+      - {id: zheng_dongming, as: zh, talk: 0, x: 236, gy: 323, s: 0.27, dir: 1, emo: fear, pose: flath15, ord: 328}
+      props:
+      - {k: wall15, img: cave, x: 92, y: 320, ord: 10}
+      then:
+      - at: {word: и, shift: -0.05}
+        place: cave
+        cam:
+        - - 0
+          - {x: 148, y: 202, z: 1.54}
+        - - {word: и, shift: -0.03}
+          - {x: 153, y: 203, z: 1.68}
+          - 0.9
+        cast:
+        - id: master
+          as: ghost3
+          talk: 1
+          ghost: true
+          x: 133
+          gy: 322
+          s: 0.27
+          dir: 1
+          emo: shock
+          look:
+          - - 0
+            - [0.2, 0.7, -0.2, 0.7]
+          - - {word: труп, shift: 0.1}
+            - [0.7, 0.0, 0.4, 0]
+          pose: flat15
+          poses:
+          - - {word: он, shift: 0.02}
+            - flat15b
+            - 0.1
+          emos:
+          - - {word: труп, shift: 0.12}
+            - smirk
+          ord: 300
+        - id: liyao_mud
+          as: ly3
+          talk: 0
+          x: 186
+          gy: 322
+          s: 0.27
+          dir: 1
+          emo: shock
+          look:
+          - - 0
+            - [0.4, 0.2, -0.8, 0.8]
+          - - {word: труп, shift: 0.02}
+            - [0.8, -0.35, -0.9, 0.9]
+            - 0.1
+          with: {wipe: -1}
+          pose: flat15
+          poses:
+          - - {word: он, shift: -0.02}
+            - flat15s
+            - 0.12
+          emos:
+          - - {word: труп, shift: 0.1}
+            - dread15
+          shiver:
+          - [0, 0]
+          - - {word: труп, shift: 0.0}
+            - 1
+          ord: 330
+        - id: liyao_mud
+          as: lyS3
+          talk: 0
+          x: 195
+          gy: 320
+          s: 0.27
+          dir: 1
+          look:
+          - - 0
+            - [0.4, 0.2]
+          - - {word: труп, shift: 0.02}
+            - [0.8, -0.35]
+            - 0.1
+          pose: flat15
+          poses:
+          - - {word: он, shift: -0.02}
+            - flat15s
+            - 0.12
+          silh: 1
+          soft: 2
+          a: 0.55
+          noshadow: 1
+          ord: 290
+        - id: zheng_dongming
+          as: zh3
+          talk: 0
+          x: 232
+          gy: 323
+          s: 0.27
+          dir: 1
+          emo: fear
+          look:
+          - - 0
+            - [0.8, -0.25, -0.9, 0.8]
+          pose: flath15
+          shiver: 0.8
+          ord: 328
+        props:
+        - {k: wall15, img: cave, x: 92, y: 320, ord: 10}
+        - k: pawin15
+          img: beast_hand
+          arm: -1.18
+          claws: 150
+          tap: 1
+          tapV: 7
+          ord: 600
+          way:
+          - - {word: и, shift: -0.05}
+            - 28
+            - 204
+            - 0.06
+            - 0.46
+          - - {word: и, shift: 0.06}
+            - 34
+            - 206
+            - 0.04
+            - 0.46
+          - - {word: он, shift: 0.12}
+            - 62
+            - 210
+            - 0.0
+            - 0.46
+          - - {word: труп, shift: -0.06}
+            - 64
+            - 210
+            - 0.02
+            - 0.46
+          - - {word: труп, shift: 0.04}
+            - 84
+            - 212
+            - -0.02
+            - 0.46
+          - - {word: труп, shift: 0.6}
+            - 87
+            - 211
+            - 0.0
+            - 0.46
+        fx:
+        - k: chips
+          x: 162
+          y: 243
+          t: {word: труп, shift: 0.03}
+          dir: -1.9
+          s: 0.8
+          n: 16
+        - {k: drip, who: ly3, v: 1.4}
+  sfx:
+  - {sound: 'claws scrape on stone, rubble', at: 0.14, dur: 0.9, level: 10.0}
+  - {sound: 'deep calm low swell, held breath', at: 0.0, level: 13.0}
+  - sound: sharp sword blade slicing through metal, whoosh
+    at: {word: он, shift: 0.0}
+    level: 11.0
 - kind: screen
   place: cave
   speaker: li_yao
@@ -188,8 +2410,84 @@ scenes:
   voice_level: -1.0
   look: 'Деталь: белый мизинец Ли Яо, прижатый к мокрому камню. Коготь царапает стену в ладони от него.'
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: little
+    params:
+      place: cave
+      fg: false
+      cam:
+      - - 0
+        - {x: 190, y: 150, z: 2.3}
+      - - 0.05
+        - {x: 192, y: 150, z: 2.5}
+        - 2.1
+      cast: []
+      props:
+      - k: wallhand15
+        press:
+        - [0, 0]
+        - - {word: сказал, shift: 0.0}
+          - 0.4
+          - 0.2
+        - - {word: больше, shift: -0.02}
+          - 1
+          - 0.16
+        - - {word: не, shift: -0.05}
+          - 0.4
+          - 0.2
+        - - {word: прошу, shift: 0.0}
+          - 1.3
+          - 0.16
+        flinch:
+        - [0, 0]
+        - - {word: сказал, shift: 0.24}
+          - 1
+          - 0.14
+        - - {word: больше, shift: 0.32}
+          - 0.55
+          - 0.3
+        - - {word: прошу, shift: 0.02}
+          - 0
+          - 0.18
+        dx:
+        - [0, 0]
+        - - {word: сказал, shift: 0.3}
+          - -9
+          - 0.22
+        shiver:
+        - [0, 0.15]
+        - - {word: сказал, shift: 0.2}
+          - 1
+          - 0.2
+        - - {word: прошу, shift: 0.0}
+          - 0.3
+          - 0.3
+      - k: longclaw15
+        light: face
+        scr: 1
+        way:
+        - [0, 218, 60, 1.66, 0.2]
+        - [0.15, 218, 72, 1.66, 0.2]
+        - - {word: прошу, edge: end, shift: -0.05}
+          - 222
+          - 306
+          - 1.72
+          - 0.2
+        ease: l
+        ord: 500
+      fx:
+      - {k: wetwall, z: back, scr: 1}
+      - k: groove
+        scr: 1
+        z: back
+        from: [218, 72]
+        to: [222, 306]
+        t: 0.15
+        t1: {word: прошу, edge: end, shift: -0.05}
+        w: 7
+  sfx:
+  - {sound: 'sharp sword blade slicing through metal, whoosh', at: 0.1, level: 12.0}
+  - {sound: 'claws scrape on stone, rubble', at: 0.15, dur: 1.9, level: 9.0}
 - kind: screen
   place: cave
   speaker: zheng
@@ -198,11 +2496,190 @@ scenes:
   voice_level: -1.0
   look: Средний. Чжэн снимает фиолетовый халат, аккуратно складывает его на сухой камень и кладёт сверху свой погасший наушник.
   sfx:
+  - {sound: 'claws scrape on stone, rubble', at: 0.12, dur: 0.8, level: 11.0}
   - sound: silk cloth folded, calm
-    level: 13.0
+    at: {word: Отвернись, shift: -0.22}
+    level: 9.0
+  - sound: claws scrape on stone, rubble
+    at: {word: пожалуйста, shift: 0.28}
+    dur: 0.6
+    level: 14.0
+  - sound: cold metal crystal gripped, small clink
+    at: {word: пожалуйста, shift: 0.62}
+    level: 10.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: robe
+    params:
+      place: cave
+      cam:
+      - - 0
+        - {x: 114, y: 197, z: 2.2}
+      - - 0.03
+        - {x: 117, y: 196, z: 2.32}
+        - 0.8
+      - - 0.86
+        - {x: 178, y: 213, z: 1.42}
+        - 0.26
+        - o2
+      - - {word: Отвернись, shift: 0.12}
+        - {x: 180, y: 218, z: 1.5}
+        - 0.3
+      - - {word: Отвернись, edge: end, shift: -0.1}
+        - {x: 184, y: 243, z: 2.05}
+        - 0.36
+        - io
+      - - {word: пожалуйста, edge: end, shift: -0.1}
+        - {x: 188, y: 246, z: 2.16}
+        - 0.4
+        - io
+      cast:
+      - id: zheng_robe15
+        as: za
+        talk: 1
+        x: 140
+        dir: -1
+        emo: worry
+        look:
+        - [0, down]
+        - - 0.4
+          - [0.7, -0.1]
+        - [0.52, down]
+        - - 0.88
+          - [0.9, 0]
+        dirs:
+        - [0.86, 1, 0.26]
+        with: {open15: 1, slip: null, unsash: 1.14}
+        pose: stand+shy15N+shy15F
+        poses:
+        - [0.13, suck15, 0.09]
+        - [0.36, stand+shy15N+shy15F, 0.14]
+        - [0.51, suck15, 0.09]
+        - [0.86, stand+beltN, 0.22]
+        - [1.13, stand+beltpullN, 0.16]
+        - - {word: Отвернись, shift: -0.27}
+          - stand+collarN
+          - 0.16
+        emos:
+        - [0.15, dread15]
+        - [0.3, tired]
+        - [0.51, dread15]
+        - [0.7, tired]
+        - [1.1, grit]
+        untilT: {word: Отвернись, shift: 0.03}
+        ord: 320
+      - id: zheng_white
+        as: zb
+        talk: 1
+        fromT: {word: Отвернись, shift: 0.03}
+        x: 160
+        dir: 1
+        emo: still15
+        look:
+        - - {word: Отвернись, shift: 0.03}
+          - [0.9, 0]
+        - - {word: Отвернись, edge: end, shift: -0.08}
+          - down
+        - - {word: пожалуйста, edge: end, shift: -0.06}
+          - [0.9, -0.5]
+        pose: stand+hold15N+hold15F
+        poses:
+        - - {word: Отвернись, edge: end, shift: -0.1}
+          - put15
+          - 0.28
+        - - {word: пожалуйста, shift: 0.28}
+          - put15+pinch
+          - 0.15
+        - - {word: пожалуйста, shift: 0.46}
+          - put15+drop15N
+          - 0.18
+        - - {word: пожалуйста, shift: 0.72}
+          - put15
+          - 0.2
+        holds:
+        - - {word: Отвернись, shift: 0.03}
+          - robe15
+          - F
+        - - {word: пожалуйста, shift: 0.22}
+          - null
+        - - {word: пожалуйста, shift: 0.42}
+          - budsmall
+          - N
+        - - {word: пожалуйста, shift: 0.7}
+          - null
+        emos:
+        - - {word: пожалуйста, shift: 0.0}
+          - worry
+        acts:
+        - - {word: Отвернись, shift: 0.24}
+          - nod
+        ord: 320
+        with: {open15: 1}
+      - id: liyao_mud
+        as: ly
+        dir: -1
+        emo: still15
+        look: za
+        with: {wipe: -1}
+        gait: walk
+        way:
+        - [0, 248, 322, 0.27]
+        - [2.26, 248, 322, 0.27]
+        - [2.66, 288, 322, 0.27]
+        pose: stand
+        ord: 330
+        fromT: 0.8
+      props:
+      - k: paw15b
+        img: beast_hand
+        arm: -1.25
+        claws: 150
+        tap: 1
+        tapV: 7
+        ord: 600
+        'on': [2, 3]
+        way:
+        - [0, 22, 192, 0, 0.42]
+        - [1.0, 24, 190, 0.03, 0.42]
+        - [2.0, 20, 194, -0.03, 0.42]
+        - [2.34, 22, 194, 0.0, 0.42]
+        - [2.7, 48, 244, 0.0, 0.42]
+        - [3.56, 51, 242, 0.03, 0.42]
+        jab:
+        - [0.12, 12]
+        - [0.5, 12]
+        - [1.02, 11]
+        - [1.5, 12]
+        - [2.84, 8]
+        - [3.2, 8]
+      - k: ledge15
+        x: 82
+        y: 322
+        s: 0.27
+        light: face
+        cuts: [0.14, 0.52, 1.04, 1.52]
+        ord: 590
+      - k: robecloth
+        scr: 1
+        x: 135
+        y: 240
+        s: 0.27
+        t: {word: Отвернись, shift: -0.19}
+        dur: 0.52
+        ord: 900
+      - k: dryrock
+        x: 202
+        y: 322
+        s: 0.27
+        robe: {word: пожалуйста, shift: 0.22}
+        bud: {word: пожалуйста, shift: 0.62}
+        ord: 310
+      fx:
+      - k: sash15
+        who: za
+        t: 1.14
+        free: 1.24
+        untilT: {word: Отвернись, shift: -0.12}
 - kind: screen
   place: cave
   speaker: li_yao
@@ -211,8 +2688,74 @@ scenes:
   talk: true
   look: Крупно. Ли Яо смотрит на него, потом на лапу, потом снова на него.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: why
+    params:
+      place: cave
+      cam:
+      - - 0
+        - {x: 151, y: 193, z: 2.2}
+      - - 0.03
+        - {x: 154, y: 189, z: 2.36}
+        - 0.85
+      cast:
+      - id: liyao_mud
+        as: ly
+        x: 172
+        dir: -1
+        emo: suspect
+        with: {open15: 1, wipe: -1}
+        look:
+        - - 0
+          - [-0.95, -0.15]
+        - - {word: Зачем, shift: 0.14}
+          - [-0.95, 0.75]
+          - 0.12
+        - - {word: Зачем, edge: end, shift: 0.1}
+          - [-0.8, -0.05]
+          - 0.16
+        pose: stand
+        poses:
+        - - {word: Зачем, shift: 0.2}
+          - start15
+          - 0.12
+        emos:
+        - - {word: Зачем, shift: 0.2}
+          - dread15
+        - - {word: Зачем, edge: end, shift: 0.12}
+          - still15
+        ord: 320
+      props:
+      - k: ledge15
+        x: 98
+        y: 326
+        s: 0.27
+        light: face
+        cuts:
+        - -1
+        - -1
+        - {word: Зачем, shift: 0.14}
+        ord: 590
+      - k: paw15b
+        img: beast_hand
+        arm: -1.25
+        claws: 150
+        tap: 1
+        tapV: 7
+        ord: 600
+        'on': [2, 3]
+        way:
+        - [0, 52, 186, 0, 0.4]
+        - [0.9, 55, 183, 0.03, 0.4]
+        jab:
+        - - {word: Зачем, shift: 0.12}
+          - 16
+          - 0.5
+  sfx:
+  - sound: claws scrape on stone, rubble
+    at: {word: Зачем, shift: 0.13}
+    dur: 0.7
+    level: 10.0
 - kind: screen
   place: cave
   speaker: zheng
@@ -222,26 +2765,419 @@ scenes:
   look: Крупно. Лицо Чжэна наполовину в тени. На слове «отвернись» один глаз в темноте загорается красным.
   sfx:
   - sound: heartbeat, twice, very close
-    at:
-      word: отвернись
+    at: {word: отвернись, shift: 0.05}
     level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: redeye
+    params:
+      place: cave
+      cam:
+      - - 0
+        - face:zh
+        - 0
+        - io
+        - {k: 1.62, dx: 10, dy: -22}
+      - - 0.03
+        - face:zh
+        - 1.6
+        - io
+        - {k: 2.08, dx: 6, dy: -42}
+      cast:
+      - id: zheng_white
+        as: zh
+        x: 130
+        dir: 1
+        emo: calm
+        look: cam
+        with:
+          open15: 1
+          wear:
+          - k: redeye15
+            ky: 0
+            kq: 0
+            t: {word: отвернись, shift: 0.07}
+            min: 0.85
+        pose: stand
+        emos:
+        - - {word: отвернись, shift: 0.07}
+          - cold
+        acts:
+        - - {word: отвернись, shift: -0.02}
+          - nod
+      fx:
+      - k: dark15
+        z: front
+        scr: 1
+        x: 150
+        soft: 12
+        a:
+        - [0, 0.8]
+        - - {word: Просто, shift: 0.1}
+          - 0.92
+          - 0.5
+        eye:
+        - [0, 0]
+        - - {word: отвернись, shift: 0.07}
+          - 0
+        - - {word: отвернись, shift: 0.08}
+          - 0.74
+          - 0.1
 - kind: screen
   place: cave
   speaker: master
   text: Не смотри… Нет. Смотри. Такое раз в жизни.
   voice_direct: Whispers with an old scholar's delight and fear.
   voice_level: -2.0
-  look: 'Общий. Стена пещеры. На ней тень Чжэна растёт: из головы лезут рога, из пальцев когти, плечи упираются в потолок. Ли Яо стоит перед тенью и не
-    отворачивается.'
+  look: 'Общий. Стена пещеры. На ней тень Чжэна растёт: из головы лезут рога, из пальцев когти, плечи упираются в потолок. Ли Яо стоит перед тенью и не отворачивается.'
   sfx:
-  - sound: bones and armour grow, deep demonic breath
-    level: 8.0
+  - {sound: 'bones and armour grow, deep demonic breath', at: 0.18, level: 8.0}
+  - sound: low growl of a giant beast, very close
+    at: {word: раз, shift: -0.14}
+    level: 10.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: horns
+    params:
+      place: cave
+      cam:
+      - - 0
+        - {x: 150, y: 236, z: 1.18}
+      - - 0.1
+        - {x: 146, y: 232, z: 1.13}
+        - 1.1
+      - - {word: Нет, shift: -0.08}
+        - {x: 135, y: 221, z: 1.0}
+        - 0.34
+        - o2
+      cast:
+      - id: liyao_mud
+        as: ly
+        x: 96
+        gy: 326
+        s: 0.2
+        dir: away
+        look: up
+        with: {wipe: -1}
+        pose: stand
+        poses:
+        - [0.8, brace, 0.2]
+        - [1.2, stand, 0.2]
+        - - {word: Нет, shift: 0.06}
+          - brace
+          - 0.16
+        acts:
+        - - {word: Нет, shift: 0.08}
+          - recoil
+          - {by: 10}
+        ord: 330
+      - id: master
+        as: ghost
+        ghost: true
+        x: 50
+        gy: 326
+        s: 0.2
+        dir: 1
+        emo: fear
+        look:
+        - [0, down]
+        - - {word: Нет, shift: 0.0}
+          - [0.6, -0.7]
+        pose: stand+faceN
+        poses:
+        - - {word: Нет, shift: 0.05}
+          - stand+hushN
+          - 0.2
+        emos:
+        - - {word: Нет, shift: 0.0}
+          - awe
+        ord: 331
+      - id: zheng_white
+        as: zh
+        x: 236
+        gy: 556
+        s: 0.56
+        dir: awayL
+        look:
+        - [0, down]
+        pose: slump
+        poses:
+        - [0.22, slump+hr=0.5+cr=0.3, 0.1]
+        - [0.44, slump, 0.2]
+        - [0.66, slump+hr=0.55+cr=0.36, 0.1]
+        - [0.9, slump, 0.2]
+        - - {word: Нет, shift: -0.06}
+          - stand+hr=-0.2+cr=-0.1
+          - 0.14
+        shiver:
+        - [0, 0.5]
+        - - {word: Нет, shift: -0.1}
+          - 1
+        noshadow: 1
+        ord: 900
+      fx:
+      - k: shade15
+        z: back
+        foot: [226, 380]
+        wall: [168, 246]
+        s:
+        - [0, 0.165]
+        - [0.1, 0.178, 0.1]
+        - [0.22, 0.222, 0.12]
+        - [0.46, 0.212, 0.18]
+        - [0.66, 0.258, 0.12]
+        - [0.92, 0.248, 0.2]
+        - - {word: Нет, shift: -0.05}
+          - 0.28
+          - 0.16
+        h:
+        - [0, 0]
+        - - {word: Нет, shift: 0.02}
+          - 0
+        - - {word: Нет, shift: 0.021}
+          - 0.3
+        - - {word: Нет, shift: 0.03}
+          - 1
+          - 0.26
+        c:
+        - [0, 0]
+        - [0.22, 0.45, 0.12]
+        - [0.66, 1, 0.14]
+        w:
+        - [0, 0]
+        - [0.22, 0.1, 0.12]
+        - [0.66, 0.3, 0.12]
+        - - {word: Нет, shift: -0.05}
+          - 0.48
+          - 0.2
+        r:
+        - [0, 0]
+        - [0.66, 0.14, 0.14]
+        - - {word: Нет, shift: 0.0}
+          - 0.1
+          - 0.2
+        - - {word: Нет, shift: 0.25}
+          - 0.2
+          - 0.4
+        tail:
+        - [0, 1]
+        - [0.66, 0, 0.12]
+        red:
+        - [0, 0.05]
+        - [0.24, 0.3, 0.3]
+        - - {word: Нет, shift: 0.0}
+          - 0.9
+          - 0.3
+      - k: dust
+        x: 172
+        y: 88
+        t: {word: Нет, shift: 0.06}
+        w: 150
+        h: -46
+        dur: 1.0
+      then:
+      - at: {word: Смотри, nth: 2, shift: -0.03}
+        place: cave
+        cam:
+        - - 0
+          - {x: 74, y: 184, z: 2.2}
+        - - {word: Смотри, nth: 2, shift: 0.0}
+          - {x: 78, y: 180, z: 2.46}
+          - 1.0
+        cast:
+        - id: liyao_mud
+          as: ly
+          x: 104
+          dir: 1
+          emo: still15
+          look:
+          - - 0
+            - [0.9, -0.1]
+          - - {word: Смотри, nth: 2, shift: 0.4}
+            - [0.75, -0.8]
+          with: {open15: 1, wipe: -1}
+          pose: stand
+          poses:
+          - - {word: Смотри, nth: 2, shift: 0.24}
+            - brace
+            - 0.2
+          emos:
+          - - {word: Смотри, nth: 2, shift: 0.4}
+            - dread15
+          shiver:
+          - [0, 0.3]
+          - - {word: Смотри, nth: 2, shift: 0.5}
+            - 0.8
+          light: face
+          ord: 330
+        - id: master
+          as: ghost
+          ghost: true
+          talk: 1
+          x: 56
+          gy: 344
+          dir: 1
+          emo: awe
+          look:
+          - [0, ly]
+          - - {word: Смотри, nth: 2, shift: 0.3}
+            - [0.8, -0.8]
+          pose: stand+pointF
+          emos:
+          - - {word: Смотри, nth: 2, shift: 0.4}
+            - delight
+          ord: 340
+        fx:
+        - k: redlight
+          z: front
+          side: 1
+          y: 170
+          a:
+          - - {word: Смотри, nth: 2, shift: 0.0}
+            - 0.08
+          - - {word: Смотри, nth: 2, shift: 0.1}
+            - 0.62
+            - 0.8
+          r: 230
+      - at: {word: Такое, shift: -0.05}
+        place: cave
+        cam:
+        - - 0
+          - {x: 142, y: 214.5, z: 1.09}
+        - - {word: Такое}
+          - {x: 135, y: 221, z: 1.0}
+          - 1.5
+          - o2
+        cast:
+        - id: liyao_mud
+          as: ly
+          x: 92
+          gy: 326
+          s: 0.2
+          dir: away
+          look: up
+          with: {wipe: -1}
+          pose: stand
+          poses:
+          - - {word: раз, shift: 0.02}
+            - brace
+            - 0.2
+          - - {word: жизни, shift: 0.1}
+            - stand+fistN
+            - 0.25
+          acts:
+          - - {word: Такое, shift: 0.1}
+            - recoil
+            - {by: 6}
+          - - {word: раз, shift: 0.06}
+            - recoil
+            - {by: 8}
+          ord: 330
+        - id: master
+          as: ghost
+          ghost: true
+          talk: 1
+          x: 46
+          gy: 326
+          s: 0.2
+          dir: 1
+          emo: awe
+          look:
+          - - 0
+            - [0.6, -0.7]
+          pose: stand+pointN
+          poses:
+          - - {word: Такое, shift: 0.1}
+            - up2
+            - 0.25
+          - - {word: жизни, shift: -0.1}
+            - pray
+            - 0.25
+          emos:
+          - - {word: Такое, shift: 0.1}
+            - delight
+          ord: 331
+        - id: zheng_beast
+          as: zh
+          x: 228
+          gy: 556
+          s: 0.56
+          dir: awayL
+          look:
+          - [0, down]
+          - - {word: раз, shift: 0.1}
+            - [-2.6, 0.1]
+          pose: stand+clawlowN+clawlowF
+          poses:
+          - - {word: раз, shift: -0.04}
+            - stand+rise15N+clawlowF
+            - 0.3
+          - - {word: жизни, shift: 0.1}
+            - stand+clen15N+clawlowF
+            - 0.1
+          - - {word: жизни, shift: 0.42}
+            - stand+rise15N+hr=-0.15+clawlowF
+            - 0.16
+          shiver: 0.6
+          noshadow: 1
+          ord: 900
+        fx:
+        - k: shade15
+          z: back
+          flat: 0.54
+          foot: [220, 380]
+          wall: [170, 246]
+          s:
+          - - {word: Такое}
+            - 0.3
+          - - {word: Такое, shift: 0.02}
+            - 0.325
+            - 0.4
+          - - {word: раз, shift: -0.04}
+            - 0.362
+            - 0.35
+          - - {word: жизни, shift: -0.12}
+            - 0.35
+            - 0.5
+          h: 1
+          c: 1
+          w:
+          - - {word: Такое}
+            - 0.45
+          - - {word: Такое, shift: 0.02}
+            - 0.62
+            - 0.35
+          - - {word: раз}
+            - 0.8
+            - 0.3
+          - - {word: жизни, shift: -0.12}
+            - 1
+            - 0.4
+          r:
+          - - {word: Такое}
+            - 0.15
+          - - {word: Такое, shift: 0.02}
+            - 0.4
+            - 0.4
+          - - {word: раз, shift: -0.04}
+            - 0.56
+            - 0.3
+          - - {word: жизни, shift: -0.12}
+            - 0.86
+            - 0.45
+          red:
+          - - {word: Такое}
+            - 0.7
+          - - {word: Такое, shift: 0.02}
+            - 1.2
+            - 1.2
+        - k: dust
+          x: 172
+          y: 88
+          t: {word: раз, shift: 0.04}
+          w: 170
+          h: -46
+          dur: 1.2
 - kind: screen
   place: cave
   speaker: li_yao
@@ -250,37 +3186,607 @@ scenes:
   voice_level: 2.0
   pause_after: 1.4
   cuts: 1
-  look: 'Общий, со спины. Слева голубой кулак Ли Яо, справа багровые когти на краю кадра. Оба летят навстречу лапе. На слове «Два» белая вспышка, вторая,
-    третья. Второй кадр, снаружи: зверь валится набок, палатка слетает с него, как шляпа, из неё на четвереньках расползаются люди.'
+  look: 'Общий, со спины. Слева голубой кулак Ли Яо, справа багровые когти на краю кадра. Оба летят навстречу лапе. На слове «Два» белая вспышка, вторая, третья. Второй кадр, снаружи: зверь валится набок,
+    палатка слетает с него, как шляпа, из неё на четвереньках расползаются люди.'
   sfx:
+  - {sound: 'energy charges in the wrist, rising hum', at: 0.2, level: 11.0}
   - sound: three gigantic hits one after another
-    at:
-      word: Два
-      edge: end
-      shift: 0.05
+    at: {word: Два, shift: 0.1}
     level: 6.0
-  - sound: the giant falls, long rumble, mud splash
-    at:
-      word: Два
-      edge: end
-      shift: 0.8
-    level: 9.0
+  - sound: three gigantic hits one after another
+    at: {word: Два, shift: 0.56}
+    level: 6.0
+  - sound: three gigantic hits one after another
+    at: {word: Два, shift: 0.96}
+    level: 6.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: three
+    params:
+      place: cave
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1.0}
+      - - 0.05
+        - {x: 135, y: 219, z: 1.05}
+        - 0.7
+      - - {word: Раз, shift: 0.0}
+        - {x: 135, y: 214, z: 1.14}
+        - 0.16
+      - - {word: Два, shift: 0.0}
+        - {x: 135, y: 208, z: 1.26}
+        - 0.2
+        - i2
+      cast:
+      - id: liyao
+        as: ly
+        x: 108
+        gy: 470
+        s: 0.5
+        dir: away
+        emo: shout
+        noshadow: 1
+        pose: stand+load15N+load15F
+        poses:
+        - [0.02, fists15, 0.16]
+        - - {word: счёт, shift: -0.02}
+          - dip15
+          - 0.14
+        - - {word: три, shift: 0.04}
+          - fists15
+          - 0.12
+        - - {word: Раз, shift: -0.16}
+          - dip15
+          - 0.14
+        - - {word: Раз, shift: 0.02}
+          - fists15
+          - 0.12
+        - - {word: Два, shift: -0.18}
+          - dip15
+          - 0.16
+        acts:
+        - - {word: Раз, shift: 0.05}
+          - nod
+        ord: 420
+      props:
+      - k: paw
+        img: beast_hand
+        arm: -0.3
+        claws: 120
+        tap: 1
+        tapV: 5
+        ord: 250
+        bolts:
+        - 0.0
+        - {word: Раз, shift: -0.21}
+        way:
+        - [0, 134, 108, 0.0, 0.44]
+        - - {word: счёт, shift: 0.22}
+          - 150
+          - 128
+          - 0.08
+          - 0.5
+        - - {word: Раз, shift: -0.01}
+          - 156
+          - 134
+          - -0.06
+          - 0.55
+        - - {word: Два, shift: -0.06}
+          - 158
+          - 136
+          - 0.05
+          - 0.6
+        - - {word: Два, edge: end, shift: 0.01}
+          - 150
+          - 176
+          - 0.0
+          - 0.95
+      - k: redhand
+        scr: 1
+        ord: 610
+        d: [-0.26, -0.95, 0.1]
+        m: [-0.6, 0.1, -0.8]
+        fa: [0.3, 0.95, 0]
+        way:
+        - [0, 276, 410, 0, 0.42]
+        - - {word: счёт, shift: 0.07}
+          - 264
+          - 362
+          - 0
+          - 0.44
+        - - {word: три, shift: 0.1}
+          - 258
+          - 338
+          - 0
+          - 0.45
+        - - {word: Раз, shift: -0.04}
+          - 266
+          - 356
+          - 0
+          - 0.45
+        - - {word: Раз, shift: 0.11}
+          - 256
+          - 330
+          - 0
+          - 0.47
+        - - {word: Два, shift: 0}
+          - 264
+          - 352
+          - 0
+          - 0.46
+        - - {word: Два, edge: end, shift: 0.01}
+          - 224
+          - 290
+          - 0
+          - 0.56
+      fx:
+      - {k: dust, x: 90, y: 280, t: 0.0, w: 150, h: 60, dur: 2.2}
+      - k: lines
+        kind: radial
+        x: 135
+        y: 170
+        r: 110
+        fromT: {word: Два, shift: 0.02}
+      - {k: heart, at: ly.handL, r: 62, v: 14, in: 0.1}
+      - {k: arcs, at: ly.handL, r: 26, n: 6}
+      then:
+      - at: {word: Два, shift: 0.08}
+        place: cave
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - k: paw
+          img: beast_hand
+          arm: -0.35
+          claws: 60
+          ord: 100
+          way:
+          - - {word: Два, shift: 0.08}
+            - 122
+            - 138
+            - 0.0
+            - 1.12
+          - - {word: Два, shift: 0.2}
+            - 116
+            - 140
+            - -0.03
+            - 1.12
+          - - {word: Два, shift: 0.34}
+            - 86
+            - 122
+            - -0.2
+            - 1.06
+          - - {word: Два, shift: 0.5}
+            - 76
+            - 116
+            - -0.26
+            - 1.04
+        - k: redhand
+          scr: 1
+          ord: 600
+          d: [-0.62, -0.78, 0.1]
+          m: [-0.5, 0.4, -0.75]
+          fa: [0.55, 0.83, 0]
+          way:
+          - - {word: Два, shift: 0.08}
+            - 300
+            - 190
+            - 0.0
+            - 0.62
+          - - {word: Два, shift: 0.22}
+            - 214
+            - 318
+            - 0.0
+            - 0.62
+          - - {word: Два, shift: 0.5}
+            - 204
+            - 334
+            - 0.0
+            - 0.62
+        fx:
+        - {k: fillscr, z: back, c: '#1c0420'}
+        - {k: wedges, z: back, x: 120, y: 180, r: 70, n: 30, c: '#8a0f34'}
+        - k: redcuts
+          t: {word: Два, shift: 0.12}
+        - k: shards
+          x: 120
+          y: 170
+          t: {word: Два, shift: 0.2}
+          n: 22
+          v: 240
+          w: 90
+          h: 90
+          s: 1.4
+          c: '#5f78c4'
+      - at: {word: Два, shift: 0.5}
+        place: cave
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - k: paw
+          img: beast_hand
+          arm: 0.5
+          claws: 60
+          ord: 100
+          way:
+          - - {word: Два, shift: 0.5}
+            - 146
+            - 138
+            - 0.0
+            - 1.14
+          - - {word: Два, shift: 0.58}
+            - 150
+            - 132
+            - 0.02
+            - 1.12
+          - - {word: Два, shift: 0.72}
+            - 172
+            - 104
+            - 0.16
+            - 0.98
+          - - {word: Два, shift: 0.92}
+            - 178
+            - 98
+            - 0.2
+            - 0.96
+        - k: bluefist
+          scr: 1
+          g: 0.04
+          d: [0.42, -0.9, 0.1]
+          ord: 600
+          way:
+          - - {word: Два, shift: 0.5}
+            - 40
+            - 400
+            - 0
+            - 1.2
+          - - {word: Два, shift: 0.58}
+            - 88
+            - 304
+            - 0
+            - 1.3
+          - - {word: Два, shift: 0.74}
+            - 98
+            - 288
+            - 0
+            - 1.3
+          - - {word: Два, shift: 0.92}
+            - 100
+            - 284
+            - 0
+            - 1.3
+        fx:
+        - {k: fillscr, z: back, c: '#a9dcff'}
+        - {k: wedges, z: back, x: 136, y: 190, r: 60, n: 34}
+        - k: ring
+          x: 136
+          y: 190
+          t: {word: Два, shift: 0.58}
+          r: 190
+          w: 16
+          dur: 0.4
+        - k: shards
+          x: 140
+          y: 170
+          t: {word: Два, shift: 0.58}
+          n: 24
+          v: 250
+          w: 90
+          h: 70
+          s: 1.4
+          c: '#5f78c4'
+      - at: {word: Два, shift: 0.92}
+        place: cave
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast:
+        - id: liyao
+          as: l2
+          x: 64
+          gy: 350
+          s: 0.31
+          dir: 1
+          emo: shout
+          emos:
+          - - {word: Два, shift: 1.12}
+            - shock
+          look:
+          - - 0
+            - [0.8, -0.7]
+          pose: wind15
+          poses:
+          - - {word: Два, shift: 0.94}
+            - upper15
+            - 0.08
+          noshadow: 1
+          ord: 420
+          with: {open15: 1}
+        props:
+        - k: horned15
+          x: 206
+          y: 352
+          s: 0.275
+          ord: 410
+          w: 0.5
+          way:
+          - - {word: Два, shift: 0.92}
+            - 189
+            - 354
+            - 0.08
+            - 0.262
+          - - {word: Два, shift: 0.96}
+            - 189
+            - 354
+            - 0.08
+            - 0.262
+          - - {word: Два, shift: 1.05}
+            - 190
+            - 352
+            - -0.16
+            - 0.266
+          - - {word: Два, shift: 1.4}
+            - 192
+            - 352
+            - -0.1
+            - 0.266
+          rl:
+          - [0, 1]
+          - - {word: Два, shift: 0.95}
+            - 1
+          - - {word: Два, shift: 1.05}
+            - 0.16
+            - 0.1
+          rr:
+          - [0, 0.1]
+          - - {word: Два, shift: 0.95}
+            - 0.1
+          - - {word: Два, shift: 1.05}
+            - 0.27
+            - 0.12
+        - k: paw
+          img: beast_hand
+          claws: 90
+          ord: 100
+          way:
+          - - {word: Два, shift: 0.92}
+            - 124
+            - 146
+            - 0.1
+            - 0.95
+          - - {word: Два, shift: 0.97}
+            - 124
+            - 148
+            - 0.16
+            - 0.95
+          - - {word: Два, shift: 1.07}
+            - 134
+            - 108
+            - 0.4
+            - 0.92
+          - - {word: Два, shift: 1.4}
+            - 168
+            - 10
+            - 0.9
+            - 0.8
+        fx:
+        - {k: fillscr, z: back, c: '#cfe0ff'}
+        - {k: wedges, z: back, x: 134, y: 140, r: 84, n: 34, c: '#5a78dc'}
+        - k: slash15
+          x: 200
+          y: 246
+          r: 88
+          a0: -2.35
+          a1: -4.35
+          t: {word: Два, shift: 0.96}
+          dur: 0.46
+        - {k: heart, at: l2.handL, r: 46, v: 14, in: 0.01}
+        - {k: arcs, at: l2.handL, r: 24, n: 7}
+        - k: shards
+          x: 138
+          y: 146
+          t: {word: Два, shift: 0.98}
+          n: 44
+          v: 300
+          w: 80
+          h: 80
+          s: 1.7
+          c: '#3c56b0'
+        - k: ring
+          x: 138
+          y: 146
+          t: {word: Два, shift: 0.98}
+          r: 170
+          w: 12
+          dur: 0.4
+      flash:
+      - {word: Два, shift: 0.08}
+      - {word: Два, shift: 0.5}
+      - {word: Два, shift: 0.92}
 - kind: screen
   place: cave
   text: Зверь упал. И вот тут стало страшно.
   voice_direct: 'Almost a whisper, slower on the second phrase: the real danger is inside the cave.'
   voice_level: -2.0
-  look: Общий. Вход пещеры снова открыт, за ним дождь. Крупнее всего лужа на полу, в ней отражается рогатый силуэт. Он уменьшается и становится человеком
-    в рваной рубашке.
+  look: Общий. Вход пещеры снова открыт, за ним дождь. Крупнее всего лужа на полу, в ней отражается рогатый силуэт. Он уменьшается и становится человеком в рваной рубашке.
   sfx:
-  - sound: rain falls on stone, water drops
-    level: 11.0
+  - sound: the giant falls, long rumble, mud splash
+    at: {word: упал, shift: -0.35}
+    level: 8.0
+  - {sound: 'rain falls on stone, water drops', at: 0.0, level: 12.0}
+  - {sound: 'low growl of a giant beast, very close', at: 0.05, dur: 1.1, level: 11.0}
+  - sound: tension rises and breaks off
+    at: {word: упал, edge: end, shift: -0.02}
+    level: 10.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: pool
+    params:
+      place: cave
+      fg: false
+      wind: 1.3
+      cam: {x: 135, y: 221, z: 1}
+      cast: []
+      props:
+      - k: out15
+        imgs:
+        - {img: beast_up}
+        - {img: beast_up_em}
+        - {img: jungle_night}
+        - {img: jungle_night_mid}
+        - {img: sky_storm}
+        ord: 100
+        'off': 0.86
+        hit: 1.38
+        bolts: [0.0, 0.62]
+        cuts: 1
+        eyes:
+        - [0, 0.7]
+        - [0.07, 0.15, 0.04]
+        - [0.15, 0.8, 0.03]
+        - [0.24, 0.2, 0.05]
+        - [0.36, 0.55, 0.04]
+        - [0.46, 0.15, 0.06]
+        - [0.58, 0.4, 0.03]
+        - [0.66, 0, 0.12]
+        way:
+        - [0, 144, 322, 0.23, 0.52]
+        - [0.36, 118, 322, -0.17, 0.52, io]
+        - [0.7, 136, 322, 0.1, 0.53, io]
+        - [1.38, 280, 266, -1.47, 0.66, i2]
+        - [1.47, 280, 258, -1.4, 0.66, o2]
+        - [1.58, 280, 267, -1.47, 0.66, i2]
+        - [1.7, 280, 266, -1.46, 0.66, io]
+        tent:
+        - [0.86, 186, 138, -0.25, 0.2]
+        - [1.1, 166, 62, -2.3, 0.19, o2]
+        - [1.26, 170, 74, -3.6, 0.19, l]
+        - [1.62, 196, 314, -6.28, 0.19, i2]
+      fx:
+      - {k: rain, z: mid, n: 130, v: 640, slant: -0.18, a: 0.6}
+      - {k: crown15, x: 96, y: 306, w: 96, h: 92, t: 1.38}
+      - {k: crown15, x: 194, y: 318, w: 40, h: 24, t: 1.62, n: 6, s: 0.55, dur: 0.4}
+      - k: crawl15
+        x: 192
+        y: 317
+        s: 1.5
+        t: [1.64, 1.68, 1.76, 1.82, 1.92]
+      then:
+      - at: {word: И, shift: -0.06}
+        place: cave
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast:
+        - {id: zheng_beast, as: zh, x: 138, gy: 150, s: 0.26, dir: front, emo: cold, look: down, pose: stand+clawlowN+clawlowF, noshadow: 1, ord: 300}
+        props: []
+        fx:
+        - k: mirror15
+          z: back
+          imgs:
+          - {img: cave}
+          x: 138
+          y: 150
+          man: {word: тут, shift: 0.2}
+          h:
+          - [0, 1]
+          - - {word: тут, shift: 0.02}
+            - 1
+          - - {word: тут, shift: 0.03}
+            - 0.0
+            - 0.22
+          c:
+          - [0, 1]
+          - - {word: тут, shift: 0.02}
+            - 1
+          - - {word: тут, shift: 0.03}
+            - 0.0
+            - 0.2
+          w:
+          - [0, 0.3]
+          - - {word: тут, shift: 0.02}
+            - 0.3
+          - - {word: тут, shift: 0.03}
+            - 0.0
+            - 0.22
+          r:
+          - [0, 0.1]
+          - - {word: И, shift: 0.02}
+            - 0.34
+            - 0.22
+          - - {word: тут, shift: 0.03}
+            - 0.0
+            - 0.2
+          s:
+          - [0, 0.23]
+          - - {word: тут, shift: 0.03}
+            - 0.26
+            - 0.22
+          eye:
+          - [0, 1]
+          - - {word: тут, shift: 0.18}
+            - 0
+            - 0.1
+          amp:
+          - [0, 3.4]
+          - - {word: И, shift: 0.02}
+            - 1.1
+            - 0.4
+          - - {word: тут, shift: 0.02}
+            - 3.2
+            - 0.1
+          - - {word: тут, shift: 0.24}
+            - 0.9
+            - 0.2
+      - at: {word: страшно, shift: -0.02}
+        place: cave
+        fg: false
+        cam:
+        - - 0
+          - face:ly
+          - 0
+          - io
+          - {k: 1.46, dx: 22, dy: -74}
+        - - {word: страшно, shift: 0.0}
+          - face:ly
+          - 1.0
+          - io
+          - {k: 1.68, dx: 24, dy: -88}
+        cast:
+        - id: liyao_gulp15
+          as: ly
+          x: 126
+          dir: 1
+          emo: still15
+          look:
+          - - 0
+            - [0.72, 0.1]
+          - - {word: страшно, shift: 0.1}
+            - [0.72, -0.25]
+            - 0.2
+          with:
+            open15: 1
+            wipe: -1
+            gulp: {word: страшно, shift: 0.46}
+          pose: stand
+          emos:
+          - - {word: страшно, shift: 0.08}
+            - fright15
+          shiver: 0.4
+          light: face
+        fx:
+        - k: redlight
+          z: front
+          scr: 1
+          side: 1
+          y: 210
+          a:
+          - [0, 0.3]
+          - - {word: страшно, shift: 0.04}
+            - 1.15
+            - 0.36
+          r: 320
 - kind: screen
   place: cave
   speaker: zheng
@@ -289,8 +3795,142 @@ scenes:
   voice_level: -2.0
   look: Общий. Чжэн справа стоит к нам спиной. На мокрых пальцах ещё не погасли красные когти. Ли Яо слева, руки опущены.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: back
+    params:
+      place: cave
+      fg: false
+      wind: 0.4
+      cam:
+      - - 0
+        - {x: 134, y: 222, z: 1.02}
+      - - 0.04
+        - {x: 111, y: 233, z: 1.32}
+        - 1.55
+        - io
+      cast:
+      - id: liyao_mud
+        as: ly
+        dir: 1
+        emo: still15
+        look:
+        - - 0
+          - [0.7, -0.25]
+        with: {open15: 1, wipe: -1}
+        gait: walk
+        way:
+        - [0, 70, 324, 0.228]
+        - [0.2, 70, 324, 0.228]
+        - [0.46, 61, 321, 0.221]
+        - [0.58, 61, 321, 0.221]
+        - [0.94, 51, 318, 0.213]
+        - [1.08, 51, 318, 0.213]
+        - [1.6, 46, 316, 0.208]
+        pose: stand
+        emos:
+        - [0.24, fright15]
+        shiver:
+        - [0, 0.3]
+        - [0.9, 0.8]
+        light: face
+        ord: 330
+      - id: zheng_turn15
+        as: zh
+        x: 180
+        gy: 440
+        s: 0.52
+        dir: awayL
+        emo: cold
+        look:
+        - - 0
+          - [-2.35, 0.05]
+        - - {word: Ты, shift: -0.04}
+          - [-2.18, 0.0]
+          - 0.1
+        - - {word: не, shift: 0.02}
+          - [-2.4, 0.08]
+          - 0.1
+        - - {word: отвернулся, shift: 0.02}
+          - [-2.18, 0.0]
+          - 0.14
+        - - {word: отвернулся, shift: 0.38}
+          - [-2.05, 0.06]
+          - 0.2
+        pose: stand+clack15N+clack15F
+        poses:
+        - - {word: Ты, shift: -0.02}
+          - stand+snap15N+clack15F+cr=0.07+hr=0.10
+          - 0.05
+        - - {word: Ты, shift: 0.08}
+          - stand+clack15N+clack15F
+          - 0.06
+        - - {word: отвернулся, shift: -0.1}
+          - stand+snap15N+snap15F+cr=0.05+hr=0.12
+          - 0.86
+        noshadow: 1
+        ord: 900
+        with: {breath15: 3}
+      fx:
+      - k: click15
+        tip: zh.handL
+        dx: 20
+        dy: 40
+        t:
+        - {word: Ты, shift: 0.02}
+        - {word: отвернулся, shift: 0.76}
+      - k: click15
+        tip: zh.handR
+        dx: -14
+        dy: 36
+        t:
+        - {word: отвернулся, shift: 0.76}
+      - k: redlight
+        z: front
+        side: 1
+        y: 270
+        a:
+        - [0, 0.26]
+        - - {word: Ты}
+          - 0.46
+          - 0.06
+        - - {word: не}
+          - 0.3
+          - 0.1
+        - - {word: отвернулся, shift: 0.0}
+          - 0.62
+          - 0.7
+        - - {word: отвернулся, shift: 0.8}
+          - 0.44
+          - 0.3
+        r: 200
+      - k: puff15
+        tip: zh.head
+        dx: -20
+        dy: 20
+        t:
+        - {word: Ты, shift: 0.02}
+        - {word: не, shift: 0.04}
+        - {word: отвернулся, shift: 0.06}
+        - {word: отвернулся, shift: 0.4}
+        - {word: отвернулся, shift: 0.66}
+      - k: bead15
+        who: zh
+        at:
+        - [handL, -4, 44]
+        - [handR, 6, 44]
+        v: 1.3
+        r: 1.3
+        end: 420
+  sfx:
+  - {sound: 'dripping water, cave echo', at: 0.0, level: 12.0}
+  - {sound: 'cold breath behind the ear, ice creaks', at: 0.1, level: 11.0}
+  - sound: cold metal crystal gripped, small clink
+    at: {word: Ты, shift: 0.0}
+    dur: 0.3
+    level: 11.0
+  - sound: cold metal crystal gripped, small clink
+    at: {word: отвернулся, shift: 0.74}
+    level: 10.0
 - kind: screen
   place: cave
   speaker: li_yao
@@ -300,8 +3940,108 @@ scenes:
   talk: true
   look: Крупно. Ли Яо сглатывает.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: gulp
+    params:
+      place: cave
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1.0}
+      - - 0.03
+        - {x: 140, y: 214, z: 1.07}
+        - 1.25
+        - io
+      cast:
+      - id: liyao_gulp15
+        as: ly
+        x: 142
+        gy: 812
+        s: 1.0
+        dir: 1
+        emo: still15
+        look:
+        - - 0
+          - [0.62, -0.38]
+        - - {word: Не, shift: 0.0}
+          - [0.5, -0.36]
+          - 0.09
+        - - {word: Не, shift: 0.1}
+          - [0.72, -0.38]
+          - 0.12
+        - - {word: отвернулся, shift: 0.06}
+          - [0.62, -0.38]
+          - 0.14
+        - - {word: отвернулся, edge: end, shift: -0.16}
+          - [0.6, -0.22]
+          - 0.12
+        - - {word: отвернулся, edge: end, shift: 0.02}
+          - [0.62, -0.46]
+          - 0.14
+        with:
+          open15: 1
+          breath15: 2
+          wipe: -1
+          gulp: {word: отвернулся, edge: end, shift: -0.12}
+        pose: stand
+        gest: 0
+        emos:
+        - - {word: отвернулся, edge: end, shift: -0.2}
+          - fright15
+        shiver:
+        - [0, 0.2]
+        - - {word: отвернулся, edge: end, shift: -0.18}
+          - 0.7
+        light: face
+        noshadow: 1
+        ord: 330
+      props:
+      - k: softhand15
+        scr: 1
+        ord: 950
+        d: [-0.3, -0.95, 0.1]
+        m: [-0.5, 0.2, -0.85]
+        fa: [0.4, 0.9, 0]
+        blur: 1.3
+        shut:
+        - [0, 0]
+        - [0.3, 0.25, 0.3]
+        - - {word: отвернулся, edge: end, shift: -0.3}
+          - 0.05
+          - 0.25
+        - - {word: отвернулся, edge: end, shift: -0.24}
+          - 0.75
+          - 0.07
+        - - {word: отвернулся, edge: end, shift: -0.1}
+          - 0
+          - 0.18
+        way:
+        - [0, 268, 452, 0.1, 0.5]
+        - [0.75, 258, 432, 0.02, 0.5, io]
+        - [1.23, 250, 422, -0.03, 0.52, io]
+      fx:
+      - k: redlight
+        z: front
+        scr: 1
+        side: 1
+        y: 330
+        a:
+        - [0, 0.45]
+        - - {word: отвернулся, edge: end, shift: -0.24}
+          - 0.95
+          - 0.08
+        - - {word: отвернулся, edge: end, shift: -0.05}
+          - 0.75
+          - 0.3
+        r: 250
+  sfx:
+  - sound: cold metal crystal gripped, small clink
+    at: {word: отвернулся, edge: end, shift: -0.24}
+    dur: 0.3
+    level: 12.0
+  - sound: wet tentacle slap, comic
+    at: {word: отвернулся, edge: end, shift: -0.02}
+    level: 12.0
 - kind: screen
   place: cave
   speaker: zheng
@@ -311,8 +4051,101 @@ scenes:
   talk: true
   look: Крупно. Чжэн медленно поворачивает голову. Один глаз обычный, второй красный.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: turn
+    params:
+      place: cave
+      cam:
+      - - 0
+        - close:zh
+        - 0
+        - io
+        - {k: 0.92, dx: 8}
+      - - 0.05
+        - close:zh
+        - 0.95
+        - io
+        - {k: 0.98, dx: 10}
+      - - {word: семью, shift: 0.1}
+        - close:zh
+        - 0.8
+        - io
+        - {k: 1.1, dx: 13, dy: -6}
+      cast:
+      - id: zheng_turn15
+        as: zh
+        x: 146
+        dir: awayL
+        emo: cold
+        gest: 0
+        look:
+        - - 0
+          - [-2.35, 0.05]
+        - - 0.04
+          - [-1.62, 0.05]
+          - 0.44
+        - - 0.92
+          - [-0.78, 0.1]
+          - 0.44
+        - - {word: семью, shift: 0.24}
+          - [-0.7, 0.34]
+          - 0.2
+        - - {word: казнят, shift: 0.1}
+          - [-0.66, -0.02]
+          - 0.14
+        dirs:
+        - [0.92, -1, 0.46]
+        pose: stand+clawlowN+clawlowF
+        poses:
+        - - {word: семью, shift: 0.14}
+          - stand+clawlowN+show15F
+          - 0.28
+        - - {word: казнят, shift: 0.2}
+          - stand+clawlowN+grip15F
+          - 0.08
+        - - {word: казнят, edge: end, shift: -0.14}
+          - stand+clawlowN+show15F
+          - 0.22
+        emos:
+        - - {word: семью, shift: 0.1}
+          - sad
+        - - {word: казнят, shift: 0.08}
+          - cold
+        shiver:
+        - [0, 0]
+        - - {word: казнят, shift: 0.2}
+          - 0.6
+        with: {open15: 1, breath15: 2}
+      fx:
+      - k: redlight
+        z: front
+        scr: 1
+        side: -1
+        y: 330
+        a:
+        - [0, 0.2]
+        - [0.5, 0.4, 0.4]
+        - - {word: казнят, shift: 0.2}
+          - 0.85
+          - 0.1
+        - - {word: казнят, shift: 0.32}
+          - 0.6
+          - 0.4
+        r: 230
+      - k: bead15
+        who: zh
+        at:
+        - [back, 4, 16]
+        - [handL, 0, 26]
+        - [handR, 0, 26]
+        v: 1.3
+        untilT: 0.95
+  sfx:
+  - {sound: 'deep calm low swell, held breath', at: 0.0, level: 12.0}
+  - sound: knuckles crack, electric snap of a fist
+    at: {word: казнят, shift: 0.18}
+    dur: 0.6
+    level: 11.0
 - kind: screen
   place: cave
   speaker: li_yao
@@ -321,11 +4154,144 @@ scenes:
   voice_level: -1.0
   look: Двое. Ли Яо слева делает шаг назад и упирается в тупик. Чжэн справа делает шаг к нему.
   sfx:
-  - sound: heartbeat, twice, very close
-    level: 9.0
+  - {sound: 'claws scrape on stone, rubble', at: 0.0, dur: 1.1, level: 10.0}
+  - {sound: 'heartbeat, twice, very close', at: 0.0, level: 9.0}
+  - {sound: 'last small stones fall, dust settles', at: 0.72, dur: 0.8, level: 12.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: corner
+    params:
+      place: cave
+      cam:
+      - - 0
+        - {x: 146, y: 212, z: 1.16}
+      - - 0.03
+        - {x: 135, y: 208, z: 1.27}
+        - 1.1
+      cast:
+      - id: liyao_gulp15
+        as: ly
+        dir: 1
+        emo: still15
+        look:
+        - - 0
+          - [0.72, -0.08]
+        with: {open15: 1, breath15: 4, wipe: -1}
+        gait: walk
+        way:
+        - [0, 142, 326, 0.27]
+        - [0.08, 142, 326, 0.27]
+        - [0.7, 106, 326, 0.27]
+        pose: stand
+        poses:
+        - [0.68, pin15, 0.12]
+        acts:
+        - - 0.72
+          - recoil
+          - {by: 4}
+        emos:
+        - [0.7, fright15]
+        gest: 0
+        ord: 330
+      - id: zheng_beast
+        as: zh
+        dir: -1
+        emo: cold
+        look: ly.face
+        gait: walk
+        way:
+        - [0, 232, 326, 0.27]
+        - [1.15, 190, 326, 0.27]
+        pose: stand+clawlowN+clawlowF
+        ord: 340
+        with: {open15: 1}
+      props:
+      - {k: pinwall15, foot: 1, x: 134, y: 330, hit: 0.72, ord: 10}
+      fx:
+      - {k: redlight, z: front, side: 1, y: 260, a: 0.32, r: 200}
+      - k: bead15
+        who: zh
+        at:
+        - [handN, -2, 26]
+        - [handF, 2, 26]
+        v: 1.5
+        r: 0.8
+        end: 330
+      - {k: dust, x: 102, y: 186, t: 0.72, w: 44, h: -40, dur: 0.8, s: 0.6}
+      then:
+      - at: {word: меня, edge: end, shift: -0.04}
+        place: cave
+        cam:
+        - - 0
+          - two:ly,zh
+          - 0
+          - io
+          - {k: 1.1, dy: 27, dx: 9}
+        - - {word: меня, edge: end, shift: 0.0}
+          - two:ly,zh
+          - 1.0
+          - io
+          - {k: 1.24, dy: 36, dx: 11}
+        cast:
+        - id: liyao_gulp15
+          as: ly
+          x: 104
+          gy: 326
+          dir: 1
+          emo: fright15
+          look:
+          - - 0
+            - [0.72, -0.12]
+          - - {word: убьёшь, shift: 0.2}
+            - [0.7, 0.45]
+            - 0.1
+          - - {word: убьёшь, shift: 0.44}
+            - [0.72, -0.2]
+            - 0.12
+          with: {open15: 1, breath15: 5, wipe: -1}
+          pose: pin15
+          poses:
+          - - {word: убьёшь, shift: 0.24}
+            - pin15t
+            - 0.14
+          emos:
+          - - {word: убьёшь, shift: 0.02}
+            - brave15
+          - - {word: убьёшь, shift: 0.22}
+            - fright15
+          gest: 0
+          shiver:
+          - [0, 0.3]
+          - - {word: убьёшь, shift: 0.24}
+            - 0.8
+          ord: 330
+        - id: zheng_beast
+          as: zh
+          x: 186
+          gy: 326
+          dir: -1
+          emo: cold
+          look: ly.face
+          pose: stand+clawlowN+clawlowF
+          poses:
+          - - {word: убьёшь, shift: 0.06}
+            - stand+clawaimN+clawlowF
+            - 0.26
+          ord: 340
+          with: {open15: 1}
+        props:
+        - {k: pinwall15, foot: 1, x: 134, y: 330, hit: 0, ord: 10}
+        fx:
+        - k: redlight
+          z: front
+          side: 1
+          y: 260
+          a:
+          - [0, 0.26]
+          - - {word: убьёшь, shift: 0.1}
+            - 0.52
+            - 0.3
+          r: 210
 - kind: screen
   place: cave
   speaker: zheng
@@ -336,15 +4302,140 @@ scenes:
   look: Крупно. Чжэн улыбается, на щеках ямочки. Коготь ложится на горло Ли Яо. Звук обрывается.
   sfx:
   - sound: blade of a claw touches skin, thin ring
-    at:
-      word: Ага
-      edge: end
-      shift: -0.05
-    level: 8.0
+    at: {word: Ага, edge: end, shift: 0.23}
+    level: 6.0
     music_stop: true
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: aha
+    params:
+      place: cave
+      cam:
+      - - 0
+        - close:zh
+        - 0
+        - io
+        - {k: 1.16, dx: 10, dy: -6}
+      - - 0.03
+        - close:zh
+        - 0.7
+        - io
+        - {k: 1.3, dx: 13, dy: -14}
+      cast:
+      - id: zheng_beast
+        as: zh
+        x: 172
+        gy: 326
+        dir: -1
+        emo: happy
+        look:
+        - - 0
+          - [-0.62, 0.08]
+        - - {word: Ага, shift: 0.0}
+          - [-0.62, -0.04]
+          - 0.12
+        emos:
+        - - {word: Ага, shift: 0.05}
+          - smile
+          - 0.07
+        pose: stand+clawlowN+clawlowF
+        gest: 0
+        ord: 340
+        with: {open15: 1}
+      fx:
+      - k: redlight
+        z: front
+        scr: 1
+        side: -1
+        y: 320
+        a:
+        - [0, 0.3]
+        - - {word: Ага, shift: 0.04}
+          - 0.75
+          - 0.12
+        r: 240
+      then:
+      - at: {word: Ага, edge: end, shift: 0.13}
+        place: cave
+        cam:
+        - - 0
+          - close:ly
+          - 0
+          - io
+          - {k: 0.9, dx: 20, dy: 24}
+        - - {word: Ага, edge: end, shift: 0.15}
+          - close:ly
+          - 0.8
+          - io
+          - {k: 1.02, dx: 23, dy: 28}
+        cast:
+        - id: liyao_gulp15
+          as: ly
+          x: 104
+          gy: 326
+          dir: 1
+          emo: fright15
+          look:
+          - - 0
+            - [0.7, 0.02]
+          - - {word: Ага, edge: end, shift: 0.23}
+            - [0.62, -0.42]
+            - 0.08
+          with: {open15: 1, breath15: 6, wipe: -1}
+          pose: pin15
+          poses:
+          - - {word: Ага, edge: end, shift: 0.23}
+            - pin15t
+            - 0.12
+          gest: 0
+          shiver:
+          - [0, 0.3]
+          - - {word: Ага, edge: end, shift: 0.24}
+            - 0.9
+          - - {word: Ага, edge: end, shift: 0.63}
+            - 0.5
+          ord: 330
+        - id: zheng_beast
+          as: zh
+          x: 186
+          gy: 326
+          dir: -1
+          emo: smile
+          look: ly.face
+          pose: stand+clawaimN+clawlowF
+          poses:
+          - - {word: Ага, edge: end, shift: 0.14}
+            - stand+thro15N+clawlowF
+            - 0.11
+          - - {word: Ага, edge: end, shift: 0.42}
+            - stand+thrs15N+clawlowF
+            - 0.3
+          gest: 0
+          ord: 340
+          with: {open15: 1}
+        props:
+        - {k: pinwall15, x: 134, y: 330, hit: 0, ord: 10}
+        fx:
+        - k: redlight
+          z: front
+          scr: 1
+          side: 1
+          y: 270
+          a:
+          - [0, 0.3]
+          - - {word: Ага, edge: end, shift: 0.24}
+            - 0.7
+            - 0.06
+          - - {word: Ага, edge: end, shift: 0.38}
+            - 0.45
+            - 0.4
+          r: 230
+        - k: touch
+          at: ly.chin
+          oy: 4
+          ox: -1
+          t: {word: Ага, edge: end, shift: 0.25}
+          r: 11
 - kind: screen
   place: cave
   text: Продолжение следует.
@@ -352,12 +4443,170 @@ scenes:
   voice_level: -2.0
   pause_after: 1.6
   cuts: 1
-  look: 'Крупно: на сложенном фиолетовом халате загорается погасший наушник, на нём надпись «СВЯЗЬ ЧЕРЕЗ 0:30». Второй кадр, двое, силуэты на фоне дождя:
-    рука с когтями у горла, никто не двигается. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  look: 'Крупно: на сложенном фиолетовом халате загорается погасший наушник, на нём надпись «СВЯЗЬ ЧЕРЕЗ 0:30». Второй кадр, двое, силуэты на фоне дождя: рука с когтями у горла, никто не двигается. Плашка
+    «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
   sfx:
-  - sound: hologram power up, rising electronic tone
-    at: 0.2
-    level: 11.0
+  - {sound: 'hologram power up, rising electronic tone', at: 0.18, level: 8.0}
+  - sound: rain falls on stone, water drops
+    at: {word: следует, edge: end, shift: 0.12}
+    level: 8.0
+  - sound: heartbeat, twice, very close
+    at: {word: следует, edge: end, shift: 0.5}
+    level: 7.0
+  - sound: bones and armour grow, deep demonic breath
+    at: {word: следует, edge: end, shift: 0.62}
+    dur: 1.0
+    level: 8.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: last
+    params:
+      place: cave
+      cam:
+      - - 0
+        - {x: 141, y: 240, z: 2.16}
+      - - 0.05
+        - {x: 141, y: 237, z: 2.36}
+        - 1.75
+      light: face
+      cast: []
+      props:
+      - {k: dryrock, x: 140, y: 322, s: 0.27, light: face, robe: -1, bud: -1, 'on': 0.18, ord: 100}
+      - k: holo
+        x: 142
+        y: 252
+        t: 0.34
+        untilT: 1.08
+        up: 27
+        w: 43
+        h: 17
+        text: СВЯЗЬ ЧЕРЕЗ|0:30
+        fs: 62
+        fs2: 128
+        glitch: [0.62, 1.0]
+        ord: 200
+      - k: holo
+        x: 142
+        y: 252
+        t: 0.34
+        fromT: 1.08
+        up: 27
+        w: 43
+        h: 17
+        text: СВЯЗЬ ЧЕРЕЗ|0:29
+        fs: 62
+        fs2: 128
+        glitch: [1.08, 1.56]
+        ord: 200
+      fx:
+      - {k: budlight, x: 142, y: 255, t: 0.18}
+      then:
+      - at: {word: следует, edge: end, shift: 0.12}
+        place: cave
+        fg: false
+        cam: {x: 135, y: 221, z: 1.0}
+        cast:
+        - id: liyao
+          as: ly
+          x: 96
+          gy: 380
+          s: 0.32
+          dir: side
+          silh: '#04061c'
+          pose: pin15
+          poses:
+          - - {word: следует, edge: end, shift: 0.52}
+            - pin15t
+            - 0.16
+          - - {word: следует, edge: end, shift: 1.24}
+            - pin15h
+            - 0.16
+          shiver: 0.7
+          gest: 0
+          noshadow: 1
+          ord: 330
+          with: {breath15: 6}
+        - id: zheng_beast
+          as: zh
+          x: 196
+          gy: 380
+          s: 0.32
+          dir: -1
+          silh: '#04061c'
+          pose: stand+fan15N+clawlowF
+          poses:
+          - - {word: следует, edge: end, shift: 0.46}
+            - stand+fanc15N+clawlowF
+            - 0.14
+          - - {word: следует, edge: end, shift: 0.78}
+            - stand+fan15N+clawlowF
+            - 0.26
+          - - {word: следует, edge: end, shift: 1.18}
+            - stand+fanc15N+clawlowF
+            - 0.16
+          - - {word: следует, edge: end, shift: 1.44}
+            - stand+fan15N+clawlowF
+            - 0.22
+          gest: 0
+          noshadow: 1
+          ord: 340
+          with: {breath15: 2}
+        fx:
+        - {k: fall15, z: back, scr: 1, rock: 1}
+        - k: loom15
+          z: back
+          scr: 1
+          y: 377
+          x:
+          - [0, 206]
+          - - {word: следует, edge: end, shift: 0.6}
+            - 206
+          - - {word: следует, edge: end, shift: 0.61}
+            - 203
+            - 0.5
+          s:
+          - [0, 0.24]
+          - - {word: следует, edge: end, shift: 0.6}
+            - 0.24
+          - - {word: следует, edge: end, shift: 0.61}
+            - 0.34
+            - 0.5
+          h:
+          - [0, 0.05]
+          - - {word: следует, edge: end, shift: 0.66}
+            - 0.05
+          - - {word: следует, edge: end, shift: 0.67}
+            - 0.44
+            - 0.46
+          a:
+          - [0, 0]
+          - - {word: следует, edge: end, shift: 0.6}
+            - 0
+          - - {word: следует, edge: end, shift: 0.61}
+            - 0.58
+            - 0.16
+          w:
+          - [0, 0.02]
+          - - {word: следует, edge: end, shift: 0.7}
+            - 0.16
+            - 0.5
+          r: 0.1
+          rot:
+          - [0, 0.0]
+          - - {word: следует, edge: end, shift: 0.6}
+            - 0.0
+          - - {word: следует, edge: end, shift: 0.61}
+            - -0.25
+            - 0.55
+          eyes:
+          - [0, 0]
+          - - {word: следует, edge: end, shift: 1.2}
+            - 0
+          - - {word: следует, edge: end, shift: 1.21}
+            - 1
+            - 0.12
+        plates:
+        - t: {word: следует, edge: end, shift: -0.22}
+          y: 72
+          lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+          size: 48
