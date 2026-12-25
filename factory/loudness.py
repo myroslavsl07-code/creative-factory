@@ -105,16 +105,29 @@ def noise_check(x: np.ndarray, sr: int, below: float, edge: float = 0.1) -> dict
                       + ("clean" if gap >= below else "a background is heard in headphones")}
 
 
+def limited(x: np.ndarray, sr: int, peak: float = 0.97, win: float = 0.004) -> np.ndarray:
+    """Peaks over `peak` turned down by a smooth gain around them (no clipping); the rest is untouched."""
+    x = np.asarray(x, dtype=np.float32)
+    if not len(x) or float(np.abs(x).max()) <= peak:
+        return x
+    n = max(1, int(sr * win))
+    need = np.minimum(1.0, peak / np.maximum(np.abs(x), 1e-9))
+    pad = np.pad(need, 2 * n, constant_values=1.0)
+    low = np.lib.stride_tricks.sliding_window_view(pad, 2 * n + 1).min(axis=1)       # hold the lowest gain +-win
+    gain = np.convolve(low, np.ones(2 * n + 1) / (2 * n + 1), mode="valid")
+    return (x * gain).astype(np.float32)
+
+
 def leveled(x: np.ndarray, sr: int, target_db: float = TARGET_DB, offset_db: float = 0.0, peak: float = 0.97) -> np.ndarray:
-    """`x` at the target level (+ the line's own offset). The gain stops where the peaks would clip."""
+    """`x` at the target level (+ the line's own offset). A peaky voice does not stay quiet because of a few
+    sharp peaks (22.12.2026: lines 3-5 dB under the others): only those peaks are turned down (`limited`)."""
     now = active_db(x, sr)
     if now is None:
         return x
     gain = 10 ** ((target_db + offset_db - now) / 20)
     top = float(np.abs(x).max())
-    if top * gain > peak:
-        gain = peak / top
-    return (x * gain).astype(np.float32)
+    gain = min(gain, peak / top * 10 ** (8.0 / 20))          # at most 8 dB is ever taken off a peak
+    return limited(x * gain, sr, peak)
 
 
 def level_spans(x: np.ndarray, sr: int, spans: list[dict], target_db: float = TARGET_DB, ramp: float = 0.03) -> np.ndarray:

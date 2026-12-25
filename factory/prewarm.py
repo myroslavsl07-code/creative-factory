@@ -12,7 +12,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from . import espeech_voice, project, storyboard
+from . import espeech_voice, project, qwen_voice, storyboard
 from .common import library
 
 
@@ -28,7 +28,7 @@ def variant_for(path: Path | str) -> dict:
     if not voice_cfg.get("draft"):
         raise ValueError("--draft: project.yaml has no voice.draft (e.g. {engine: espeech, ref: ...})")
     voice_cfg = {**{k: v for k, v in voice_cfg.items() if k != "draft"}, **voice_cfg["draft"]}
-    if voice_cfg.get("engine") in ("espeech", "elevenlabs"):
+    if voice_cfg.get("engine") in ("espeech", "qwen", "elevenlabs"):
         sb["_voice"] = {**voice_cfg, **({"max_gap": sb["voice_max_gap"]} if sb.get("voice_max_gap") else {}),
                         "_project_dir": str(pdir), "language": proj.get("language", "uk")}
     return storyboard.to_variant(sb)
@@ -40,13 +40,13 @@ def run(path: Path | str) -> dict:
     import time
     variant = variant_for(path)
     voice = variant.get("voice") or {}
-    if voice.get("engine") != "espeech":
+    if voice.get("engine") not in ("espeech", "qwen"):
         raise ValueError(f"the draft voice of this project is «{voice.get('engine') or 'the shared local voice'}»: only the espeech "
                          f"draft keeps a take cache, there is nothing to pre-warm")
     rules = {**library("rules"), **(variant.get("rules") or {})}
     t0 = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="voice_warm_") as tmp:
-        tl = espeech_voice.synthesize(variant["beats"], Path(tmp), voice)
+        tl = (qwen_voice if voice["engine"] == "qwen" else espeech_voice).synthesize(variant["beats"], Path(tmp), voice)
         log = (Path(tmp) / "voice_log.txt").read_text(encoding="utf-8", errors="replace")
     m = re.search(r"(\d+) takes for (\d+) lines, (\d+) lines from the cache", log)
     takes, lines, cached = (int(x) for x in m.groups()) if m else (0, len(variant["beats"]), 0)

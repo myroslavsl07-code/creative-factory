@@ -182,7 +182,7 @@ def pitched(wav, sr: int, semitones: float):
     return librosa.effects.pitch_shift(wav.astype("float32"), sr=sr, n_steps=float(semitones))
 
 
-TAKE_CACHE = ROOT / ".cache" / "draft_voice"
+TAKE_CACHE = Path(os.environ.get("VC_VOICE_CACHE") or ROOT / ".cache" / "draft_voice")
 TAKE_CACHE_VERSION = 1          # raise it when the way a take is made changes
 
 
@@ -225,10 +225,76 @@ def take_save(key: str, sc: float, wav, sr: int, stamped: dict) -> None:
                                             ensure_ascii=False), encoding="utf-8")
 
 
+_KEPT: dict = {}
+
+
+def best_takes(lines: list[dict], job: dict, use_cache: bool, clock: dict) -> tuple[dict, int]:
+    """{key: (score, wav, stamped)} for every line. Takes are tried in the order of their seeds until Whisper hears a
+    line word for word. Whisper checks a take in its own thread while the next line is already being voiced:
+    the same takes win as one by one, in less time."""
+    import time
+    from collections import deque
+    from concurrent.futures import ThreadPoolExecutor
+    import numpy as np
+    done, sr, nfe = {}, 24000, job.get("nfe", 32)
+    queue: deque = deque()
+    for ln in lines:
+        if ln["key"] in done or any(q["key"] == ln["key"] for q, _ in queue):
+            clock["cached"] += 1
+            continue
+        kept = take_load(ln["key"]) if use_cache else None
+        if kept:
+            done[ln["key"]], sr = (kept[0], kept[1], kept[3]), kept[2]
+            clock["cached"] += 1
+        else:
+            queue.append((ln, 0))
+    if not queue:
+        return done, sr
+    t0 = time.monotonic()                            # the models load at the first line that is not in the cache
+    tts = _KEPT.get(nfe) or Synth(Path(job["ref"]), nfe)
+    _KEPT[nfe] = tts                                 # the next job of this process does not load it again
+    asr(np.zeros(8000, dtype="float32"), 16000)      # load Whisper now, so it is counted as loading (the two
+                                                     # models cannot be imported from two threads at once: tried 16.12.2026)
+    clock["load"] = time.monotonic() - t0
+
+    def check(wav, rate: int):
+        t = time.monotonic()                         # one Whisper pass gives what was heard (to pick the take) and the word times
+        out = _ASR({"raw": wav, "sampling_rate": rate}, return_timestamps="word", generate_kwargs={"language": "russian"})
+        clock["asr"] += time.monotonic() - t
+        return out
+
+    best: dict = {}
+    waiting: deque = deque()                         # takes that Whisper is listening to
+    with ThreadPoolExecutor(1) as ear:
+        while queue or waiting:
+            while waiting and (waiting[0][3].done() or not queue):
+                ln, k, wav, heard = waiting.popleft()
+                stamped = heard.result()
+                sc = score(ln["text"], stamped["text"].strip())
+                print(f"  take {k + 1}: {sc:.2f} heard: {stamped['text'].strip()}", flush=True)
+                if ln["key"] not in best or sc > best[ln["key"]][0]:
+                    best[ln["key"]] = (sc, wav, stamped)
+                if sc >= 0.999 or k + 1 >= job.get("takes", 3):      # word for word: no need for more
+                    done[ln["key"]] = b = best.pop(ln["key"])
+                    if use_cache:
+                        take_save(ln["key"], b[0], b[1], sr, b[2])
+                else:
+                    queue.appendleft((ln, k + 1))
+            if queue:
+                ln, k = queue.popleft()
+                t = time.monotonic()
+                wav, sr = tts(ln["text"], ln["speed"], job.get("seed", 7) + k, ln["ref"])
+                clock["tts"] += time.monotonic() - t
+                clock["takes"] += 1
+                waiting.append((ln, k, wav, ear.submit(check, wav, sr)))
+    return done, sr
+
+
 def run_job(job_path: Path) -> None:
     """Factory entry: voice every beat of a video, pick the clearest take, time its words.
     job.json: {ref, speed, gap, takes, nfe (diffusion steps, 32), seed, beats: [{text, speed?, speaker?, says?}], out_wav, out_json,
     speakers?: {name: {ref?, speed?, pitch?}}}: a character's own sample, tempo and pitch (semitones)."""
+    import copy
     import json
     import numpy as np
     import soundfile as sf
@@ -236,52 +302,27 @@ def run_job(job_path: Path) -> None:
         from loudness import TARGET_DB, cleaned, leveled, offset_of      # run as a script: factory/ is on sys.path
     except ImportError:
         from factory.loudness import TARGET_DB, cleaned, leveled, offset_of
-    import time
     job = json.loads(job_path.read_text(encoding="utf-8"))
     spans = []
     clock = {"load": 0.0, "tts": 0.0, "asr": 0.0, "takes": 0}      # where the seconds go
     clock["cached"] = 0
-    tts = None                                       # the models load at the first line that is not in the cache
     use_cache = job.get("cache", True)
     parts, beats, words, t, sr = [], [None] * len(job["beats"]), [], 0.0, 24000
     units = plan_units(job)
-    for u_i, u in enumerate(units):
+    lines = []                                       # what to say for every unit, in which voice and at which tempo
+    for u in units:
         who = (job.get("speakers") or {}).get(u["speaker"]) or {}
         speed = job.get("speed", 1.0) * u["speed"] * who.get("speed", 1.0)
         if sum(ch.isalpha() for ch in u["text"]) <= SHORT_LETTERS:   # the model rushes and swallows a very short line
             speed *= SHORT_SPEED
         ref = who.get("ref") or job["ref"]
-        key = take_key(u["text"], speed, job.get("seed", 7), job.get("takes", 3), job.get("nfe", 32), ref)
-        kept = take_load(key) if use_cache else None
-        best = None
-        if kept:
-            best, sr = (kept[0], kept[1], kept[3]), kept[2]
-            clock["cached"] += 1
-        elif tts is None:
-            t0 = time.monotonic()
-            tts = Synth(Path(job["ref"]), job.get("nfe", 32))
-            asr(np.zeros(8000, dtype="float32"), 16000)  # load Whisper now, so it is counted as loading (the two
-                                                         # models cannot be imported from two threads at once: tried 16.12.2026)
-            clock["load"] = time.monotonic() - t0
-        for k in range(0 if kept else job.get("takes", 3)):
-            t1 = time.monotonic()
-            wav, sr = tts(u["text"], speed, job.get("seed", 7) + k, who.get("ref"))
-            t2 = time.monotonic()
-            # one Whisper pass gives both what was heard (to pick the take) and the word times
-            stamped = _ASR({"raw": wav, "sampling_rate": sr}, return_timestamps="word", generate_kwargs={"language": "russian"})
-            heard = stamped["text"].strip()
-            clock["tts"] += t2 - t1
-            clock["asr"] += time.monotonic() - t2
-            clock["takes"] += 1
-            sc = score(u["text"], heard)
-            print(f"  take {k + 1}: {sc:.2f} heard: {heard}", flush=True)
-            if best is None or sc > best[0]:
-                best = (sc, wav, stamped)
-            if sc >= 0.999:            # a take Whisper hears word for word: no need for more
-                break
-        if not kept and use_cache:
-            take_save(key, best[0], best[1], sr, best[2])
-        wav, stamped = best[1].astype("float32"), best[2]
+        lines.append({"text": u["text"], "speed": speed, "ref": ref,
+                      "key": take_key(u["text"], speed, job.get("seed", 7), job.get("takes", 3), job.get("nfe", 32), ref)})
+    takes, sr = best_takes(lines, job, use_cache, clock)
+    for u_i, u in enumerate(units):
+        who = (job.get("speakers") or {}).get(u["speaker"]) or {}
+        best = takes[lines[u_i]["key"]]
+        wav, stamped = best[1].astype("float32"), copy.deepcopy(best[2])      # a line said twice shares its take
         if u["trim"]:                          # cut the silence the model puts before the first word (keep 0.1 s)
             loud = np.flatnonzero(np.abs(wav) > 0.01)
             cut = max(0, int(loud[0]) - int(0.1 * sr)) if len(loud) else 0
@@ -312,7 +353,8 @@ def run_job(job_path: Path) -> None:
         if len(u["parts"]) == 1 and u["parts"][0][1] == job["beats"][u["parts"][0][0]]["text"]:
             beats[u["parts"][0][0]].update(start=round(t, 3), end=round(t + dur, 3))   # whole-beat unit: as before
         parts.append(wav)
-        spans.append({"start": round(t, 3), "end": round(t + dur, 3), "speaker": u["speaker"], "level": u["level"]})
+        spans.append({"start": round(t, 3), "end": round(t + dur, 3), "speaker": u["speaker"], "level": u["level"],
+                      "text": u["text"], "heard": str(stamped.get("text") or "").strip()})   # QA: captions = voice
         t += dur
         if u_i < len(units) - 1:
             parts.append(np.zeros(int(sr * u["gap"]), dtype="float32"))
@@ -368,6 +410,11 @@ class Synth:
 def main() -> None:
     if len(sys.argv) == 3 and sys.argv[1] == "--job":
         return run_job(Path(sys.argv[2]))
+    if len(sys.argv) > 2 and sys.argv[1] == "--jobs":      # a batch: the models load once for all the episodes
+        for p in sys.argv[2:]:
+            run_job(Path(p))
+            print(f"JOB DONE {p}", flush=True)
+        return None
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref", required=True, type=Path)
     ap.add_argument("--text", required=True, help="text or @file.txt; blank line = new block (pause)")

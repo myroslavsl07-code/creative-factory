@@ -1,0 +1,555 @@
+# Free local voices (ESpeech clones a voice from its sample): real readers, no filters.
+# Source: Russian LibriSpeech, OpenSLR SLR96 (NVIDIA 2020) = LibriVox recordings, Public Domain in the USA.
+# Made by `python -m factory voices build <RuLS folder>` (factory/voicelib.py). `archetype` and `approved`
+# are set after the user listens (library/voices_local/ru/_samples/).
+ru:
+- id: m109_13587
+  file: library/voices_local/ru/m109_13587.wav
+  gender: male
+  pitch_hz: 109.6
+  pace_wps: 1.75
+  clean_db: 49.2
+  reader: Kazbek
+  librivox_reader_id: 13587
+  book: Вехи-Сборник статей о русской интеллигенции
+  book_url: https://librivox.org/vekhi-by-various/
+  minutes_in_corpus: 405
+  audition_match: 1.0
+  cloned_wps: 2.18
+- id: m129_8169
+  file: library/voices_local/ru/m129_8169.wav
+  gender: male
+  pitch_hz: 129.6
+  pace_wps: 2.19
+  clean_db: 48.4
+  reader: tovarisch
+  librivox_reader_id: 8169
+  book: Обрыв
+  book_url: https://librivox.org/obryv-by-ivan-goncharov/
+  minutes_in_corpus: 2481
+  audition_match: 1.0
+  cloned_wps: 1.98
+- id: m135_295
+  file: library/voices_local/ru/m135_295.wav
+  gender: male
+  pitch_hz: 135.6
+  pace_wps: 2.64
+  clean_db: 29.8
+  reader: Yakovlev Valery
+  librivox_reader_id: 295
+  book: Записки из подполья
+  book_url: https://librivox.org/zapiski-iz-podpolya-by-fyodor_dostoevsky/
+  minutes_in_corpus: 132
+  audition_match: 1.0
+  cloned_wps: 2.58
+- id: m137_2826
+  file: library/voices_local/ru/m137_2826.wav
+  gender: male
+  pitch_hz: 137.9
+  pace_wps: 2.07
+  clean_db: 28.6
+  reader: Chamberlain
+  librivox_reader_id: 2826
+  book: Поэмы
+  book_url: https://librivox.org/poemi-alexander-pushkin/
+  minutes_in_corpus: 18
+  audition_match: 1.0
+  cloned_wps: 2.35
+- id: m146_4471
+  file: library/voices_local/ru/m146_4471.wav
+  gender: male
+  pitch_hz: 146.8
+  pace_wps: 2.42
+  clean_db: 72.9
+  reader: Create
+  librivox_reader_id: 4471
+  book: Поэмы
+  book_url: https://librivox.org/poemi-alexander-pushkin/
+  minutes_in_corpus: 23
+  audition_match: 1.0
+  cloned_wps: 2.39
+- id: m146_8086
+  file: library/voices_local/ru/m146_8086.wav
+  gender: male
+  pitch_hz: 146.8
+  pace_wps: 2.11
+  clean_db: 52.7
+  reader: Mark Chulsky
+  librivox_reader_id: 8086
+  book: Силуэты русских писателей, Выпуск 3
+  book_url: https://librivox.org/silhouettes-russian-writers-issue-3-by-yuly-aykhenvald/
+  minutes_in_corpus: 2302
+  audition_match: 1.0
+  cloned_wps: 1.73
+- id: f163_5548
+  file: library/voices_local/ru/f163_5548.wav
+  gender: female
+  pitch_hz: 163.3
+  pace_wps: 2.16
+  clean_db: 52.4
+  reader: ni
+  librivox_reader_id: 5548
+  book: Поэмы
+  book_url: https://librivox.org/poemi-alexander-pushkin/
+  minutes_in_corpus: 8
+  audition_match: 1.0
+  cloned_wps: 2.43
+- id: f200_9014
+  file: library/voices_local/ru/f200_9014.wav
+  gender: female
+  pitch_hz: 200.0
+  pace_wps: 2.74
+  clean_db: 60.7
+  reader: Xenium5
+  librivox_reader_id: 9014
+  book: Евгений Онегин
+  book_url: https://librivox.org/eugene-onegin-by-alexander-pushkin/
+  minutes_in_corpus: 247
+  audition_match: 1.0
+  cloned_wps: 3.04
+- id: f242_3056
+  file: library/voices_local/ru/f242_3056.wav
+  gender: female
+  pitch_hz: 242.4
+  pace_wps: 2.31
+  clean_db: 62.8
+  reader: albus865
+  librivox_reader_id: 3056
+  book: Поэмы
+  book_url: https://librivox.org/poemi-alexander-pushkin/
+  minutes_in_corpus: 31
+  audition_match: 1.0
+  cloned_wps: 2.2
+- id: f262_5397
+  file: library/voices_local/ru/f262_5397.wav
+  gender: female
+  pitch_hz: 262.3
+  pace_wps: 2.07
+  clean_db: 57.9
+  reader: violin
+  librivox_reader_id: 5397
+  book: Поэмы
+  book_url: https://librivox.org/poemi-alexander-pushkin/
+  minutes_in_corpus: 168
+  audition_match: 1.0
+  cloned_wps: 1.87
+- id: f260_lv14457
+  file: library/voices_local/ru/f260_lv14457.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 260.9
+  clean_db: 65.6
+  reader: Лена Сухая
+  librivox_reader_id: 14457
+  book: Народные русские сказки (Russian Fairy Tales), Выпуск 1
+  book_url: https://librivox.org/russian-fairy-tales-1-by-alexander-nikolayevich-afanasyev/
+  source: LibriVox chapter https://www.archive.org/download/russianfairytales1_2007_librivox/russianfairytales1_06_afanasyev_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.49
+  cloned_wps: 2.69
+- id: f228_lv14453
+  file: library/voices_local/ru/f228_lv14453.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 228.6
+  clean_db: 54.2
+  reader: Hanna Ponomarenko
+  librivox_reader_id: 14453
+  book: Судный день ("Йом-Кипур")
+  book_url: https://librivox.org/yom-kippur-by-vladimir-korolenko/
+  source: LibriVox chapter https://www.archive.org/download/yomkippur_2612_librivox/jomkipur_13_korolenko_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.97
+  cloned_wps: 2.15
+- id: f301_lv8447
+  file: library/voices_local/ru/f301_lv8447.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 301.9
+  clean_db: 52.6
+  reader: Anastasiia Solokha
+  librivox_reader_id: 8447
+  book: Японские народные сказки (Yaponskie Narodnye Skazki)
+  book_url: https://librivox.org/yaponskie-narodnye-skazki-by-aleksandr-fyodorov-davydov/
+  source: LibriVox chapter https://www.archive.org/download/yaponskienarodnyeskazki_1607_librivox/yaponskienarodnyeskazki_07_fyodorov-davydov_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.5
+  cloned_wps: 1.67
+- id: f242_lv6661
+  file: library/voices_local/ru/f242_lv6661.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 242.4
+  clean_db: 49.4
+  reader: Irina Grinberg
+  librivox_reader_id: 6661
+  book: Woe from Wit [Горе от ума]
+  book_url: https://librivox.org/woe-from-wit-by-alexander-sergeyevich-griboedov/
+  source: LibriVox chapter https://www.archive.org/download/woe_from_wit_ig_librivox/goreotuma_03_griboedov_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.96
+  cloned_wps: 2.2
+- id: m131_lv7234
+  file: library/voices_local/ru/m131_lv7234.wav
+  gender: male
+  gender_from: pitch
+  pitch_hz: 131.9
+  clean_db: 63.2
+  reader: Vladimir Anyanov
+  librivox_reader_id: 7234
+  book: Учение Христа, изложенное для детей
+  book_url: https://librivox.org/teachings-of-christ-rus-by-leo-tolstoy/
+  source: LibriVox chapter https://www.archive.org/download/teachingsofchrist_1204_librivox/teachingsofchrist_1_tolstoy_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.38
+  cloned_wps: 1.96
+- id: f216_lv10762
+  file: library/voices_local/ru/f216_lv10762.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 216.2
+  clean_db: 36.5
+  reader: Maya S
+  librivox_reader_id: 10762
+  book: Portraits of Russian Poets
+  book_url: https://librivox.org/portraits-of-russian-poets-by-ilya-ehrenburg/
+  source: LibriVox chapter https://www.archive.org/download/portraitsrussianpoets_1612_librivox/portraitsofrussianpoets_12_ehrenburg_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.31
+  cloned_wps: 1.96
+- id: f220_lv10893
+  file: library/voices_local/ru/f220_lv10893.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 220.2
+  clean_db: 53.8
+  reader: MarinaF
+  librivox_reader_id: 10893
+  book: Portraits of Russian Poets
+  book_url: https://librivox.org/portraits-of-russian-poets-by-ilya-ehrenburg/
+  source: LibriVox chapter https://www.archive.org/download/portraitsrussianpoets_1612_librivox/portraitsofrussianpoets_20_ehrenburg_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.47
+  cloned_wps: 2.11
+- id: f247_lv15430
+  file: library/voices_local/ru/f247_lv15430.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 247.4
+  clean_db: 80.1
+  reader: T.Honcharyk
+  librivox_reader_id: 15430
+  book: Стихи (Poems)
+  book_url: https://librivox.org/Poems-by-dmitry-venevitinov/
+  source: LibriVox chapter https://www.archive.org/download/poems_2204_librivox/poems_02_venevitinov_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.17
+  cloned_wps: 2.65
+- id: f189_lv13368
+  file: library/voices_local/ru/f189_lv13368.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 189.0
+  clean_db: 86.7
+  reader: Tania Kay
+  librivox_reader_id: 13368
+  book: Белая стая. Часть 1-я
+  book_url: https://librivox.org/belaya-staya-1-by-anna-akhmatova/
+  source: LibriVox chapter https://www.archive.org/download/belayastaya1_2406_librivox/belayastaya1_01_ahmatova_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.49
+  cloned_wps: 2.49
+- id: f216_lv17116
+  file: library/voices_local/ru/f216_lv17116.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 216.2
+  clean_db: 66.5
+  reader: Евгения Сивохина
+  librivox_reader_id: 17116
+  book: Щелкунчик и мышиный царь
+  book_url: https://librivox.org/shchelkunchik-i-myshinyy-tsar-by-e-t-a-hoffmann/
+  source: LibriVox chapter https://www.archive.org/download/selkuncikimysinyjcar_2210_librivox/selkuncikimysinyjcar_03_gofman_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.57
+  cloned_wps: 2.14
+- id: f211_lv9697
+  file: library/voices_local/ru/f211_lv9697.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 211.5
+  clean_db: 46.7
+  reader: Jane Cazanova
+  librivox_reader_id: 9697
+  book: Сочинения
+  book_url: https://librivox.org/poetry-and-prose-by-evgeny-baratynsky/
+  source: LibriVox chapter https://www.archive.org/download/poetry_and_prose_1511_librivox/poetryandprose_22_baratynsky_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.82
+  cloned_wps: 2.84
+- id: f222_lv1593
+  file: library/voices_local/ru/f222_lv1593.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 222.2
+  clean_db: 62.8
+  reader: Kristine Bekere
+  librivox_reader_id: 1593
+  book: Aesops Fables in Russian
+  book_url: https://librivox.org/aesops-fables-in-russian/
+  source: LibriVox chapter https://www.archive.org/download/aesops_fables_russian_0905_librivox/basni_13_ezop_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.38
+  cloned_wps: 2.9
+- id: m157_lv3097
+  file: library/voices_local/ru/m157_lv3097.wav
+  gender: male
+  gender_from: pitch
+  pitch_hz: 157.0
+  clean_db: 43.9
+  reader: nitram
+  librivox_reader_id: 3097
+  book: Aesops Fables in Russian
+  book_url: https://librivox.org/aesops-fables-in-russian/
+  source: LibriVox chapter https://www.archive.org/download/aesops_fables_russian_0905_librivox/basni_31_ezop_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.42
+  cloned_wps: 2.39
+- id: f196_lv10637
+  file: library/voices_local/ru/f196_lv10637.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 196.7
+  clean_db: 65.4
+  reader: Vilya Levitskiy
+  librivox_reader_id: 10637
+  book: Portraits of Russian Poets
+  book_url: https://librivox.org/portraits-of-russian-poets-by-ilya-ehrenburg/
+  source: LibriVox chapter https://www.archive.org/download/portraitsrussianpoets_1612_librivox/portraitsofrussianpoets_02_ehrenburg_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.39
+  cloned_wps: 2.58
+- id: f212_lv12851
+  file: library/voices_local/ru/f212_lv12851.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 212.4
+  clean_db: 52.6
+  reader: Lika
+  librivox_reader_id: 12851
+  book: Сказки
+  book_url: https://librivox.org/tales-by-mikhail-saltykov-shchedrin/
+  source: LibriVox chapter https://www.archive.org/download/skazki_2110_librivox/tales_02_shedrin_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.22
+  cloned_wps: 2.33
+- id: m164_lv14829
+  file: library/voices_local/ru/m164_lv14829.wav
+  gender: male
+  gender_from: pitch
+  pitch_hz: 164.4
+  clean_db: 49.6
+  reader: Акбота
+  librivox_reader_id: 14829
+  book: Народные русские сказки (Russian Fairy Tales), Выпуск 2
+  book_url: https://librivox.org/russian-fairy-tales-2-by-alexander-nikolayevich-afanasyev/
+  source: LibriVox chapter https://www.archive.org/download/russianfairytales2_2103_librivox/russianfairytales2_09_afanasyev_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.47
+  cloned_wps: 2.75
+- id: m130_lv11905
+  file: library/voices_local/ru/m130_lv11905.wav
+  gender: male
+  gender_from: pitch
+  pitch_hz: 130.8
+  clean_db: 60.4
+  reader: Wolfgang Bas
+  librivox_reader_id: 11905
+  book: Childhood - Детство (version 2)
+  book_url: https://librivox.org/childhood-2-by-leo-tolstoy/
+  source: LibriVox chapter https://www.archive.org/download/childhood_2312_librivox/detstvo_15_tolstoy_64kb.mp3
+  audition_match: 0.97
+  pace_wps: 2.07
+  cloned_wps: 2.88
+- id: f210_lv10273
+  file: library/voices_local/ru/f210_lv10273.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 210.5
+  clean_db: 158.9
+  reader: foxything
+  librivox_reader_id: 10273
+  book: Childhood - Детство (version 2)
+  book_url: https://librivox.org/childhood-2-by-leo-tolstoy/
+  source: LibriVox chapter https://www.archive.org/download/childhood_2312_librivox/detstvo_06_tolstoy_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.3
+  cloned_wps: 2.93
+- id: f205_lv17145
+  file: library/voices_local/ru/f205_lv17145.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 205.1
+  clean_db: 43.9
+  reader: Helga35
+  librivox_reader_id: 17145
+  book: Childhood - Детство (version 2)
+  book_url: https://librivox.org/childhood-2-by-leo-tolstoy/
+  source: LibriVox chapter https://www.archive.org/download/childhood_2312_librivox/detstvo_08_tolstoy_64kb.mp3
+  audition_match: 0.97
+  pace_wps: 2.75
+  cloned_wps: 3.02
+- id: f226_lv17964
+  file: library/voices_local/ru/f226_lv17964.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 226.4
+  clean_db: 50.4
+  reader: Anna Sosnovskaya
+  librivox_reader_id: 17964
+  book: Childhood - Детство (version 2)
+  book_url: https://librivox.org/childhood-2-by-leo-tolstoy/
+  source: LibriVox chapter https://www.archive.org/download/childhood_2312_librivox/detstvo_24_tolstoy_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 3.04
+  cloned_wps: 3.39
+- id: m149_lv1063
+  file: library/voices_local/ru/m149_lv1063.wav
+  gender: male
+  gender_from: pitch
+  pitch_hz: 149.1
+  clean_db: 82.4
+  reader: Roberto Antonio Muñoz
+  librivox_reader_id: 1063
+  book: Aesops Fables in Russian
+  book_url: https://librivox.org/aesops-fables-in-russian/
+  source: LibriVox chapter https://www.archive.org/download/aesops_fables_russian_0905_librivox/basni_14_ezop_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.97
+  cloned_wps: 2.05
+- id: f248_lv9714
+  file: library/voices_local/ru/f248_lv9714.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 248.7
+  clean_db: 73.0
+  reader: Rita
+  librivox_reader_id: 9714
+  book: Сочинения
+  book_url: https://librivox.org/poetry-and-prose-by-evgeny-baratynsky/
+  source: LibriVox chapter https://www.archive.org/download/poetry_and_prose_1511_librivox/poetryandprose_01_baratynsky_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.49
+  cloned_wps: 2.97
+- id: f222_lv10331
+  file: library/voices_local/ru/f222_lv10331.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 222.3
+  clean_db: 71.8
+  reader: zadoroznyeva
+  librivox_reader_id: 10331
+  book: Сочинения
+  book_url: https://librivox.org/poetry-and-prose-by-evgeny-baratynsky/
+  source: LibriVox chapter https://www.archive.org/download/poetry_and_prose_1511_librivox/poetryandprose_34_baratynsky_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.01
+  cloned_wps: 2.68
+- id: m142_lv9682
+  file: library/voices_local/ru/m142_lv9682.wav
+  gender: male
+  gender_from: pitch
+  pitch_hz: 142.9
+  clean_db: 69.8
+  reader: yefim
+  librivox_reader_id: 9682
+  book: Сочинения
+  book_url: https://librivox.org/poetry-and-prose-by-evgeny-baratynsky/
+  source: LibriVox chapter https://www.archive.org/download/poetry_and_prose_1511_librivox/poetryandprose_47_baratynsky_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.79
+  cloned_wps: 2.22
+- id: f240_lv10763
+  file: library/voices_local/ru/f240_lv10763.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 240.0
+  clean_db: 54.5
+  reader: Lian Pang
+  librivox_reader_id: 10763
+  book: Portraits of Russian Poets
+  book_url: https://librivox.org/portraits-of-russian-poets-by-ilya-ehrenburg/
+  source: LibriVox chapter https://www.archive.org/download/portraitsrussianpoets_1612_librivox/portraitsofrussianpoets_28_ehrenburg_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.36
+  cloned_wps: 1.46
+- id: f237_lv11772
+  file: library/voices_local/ru/f237_lv11772.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 237.6
+  clean_db: 82.3
+  reader: Linda Olsen Fitak
+  librivox_reader_id: 11772
+  book: УШКУЙНИКИ, альманах
+  book_url: https://librivox.org/ushkuiniks-by-various/
+  source: LibriVox chapter https://www.archive.org/download/ushkuiniks_1903_librivox/ushkuiniks_01_collection_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.83
+  cloned_wps: 2.02
+- id: f187_lv10148
+  file: library/voices_local/ru/f187_lv10148.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 187.5
+  clean_db: 49.3
+  reader: Eva K.
+  librivox_reader_id: 10148
+  book: УШКУЙНИКИ, альманах
+  book_url: https://librivox.org/ushkuiniks-by-various/
+  source: LibriVox chapter https://www.archive.org/download/ushkuiniks_1903_librivox/ushkuiniks_02_collection_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.9
+  cloned_wps: 2.26
+- id: f272_lv14502
+  file: library/voices_local/ru/f272_lv14502.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 272.7
+  clean_db: 49.8
+  reader: Elizaveta Belova
+  librivox_reader_id: 14502
+  book: Народные русские сказки (Russian Fairy Tales), Выпуск 1
+  book_url: https://librivox.org/russian-fairy-tales-1-by-alexander-nikolayevich-afanasyev/
+  source: LibriVox chapter https://www.archive.org/download/russianfairytales1_2007_librivox/russianfairytales1_13_afanasyev_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.69
+  cloned_wps: 2.34
+- id: m131_lv14503
+  file: library/voices_local/ru/m131_lv14503.wav
+  gender: male
+  gender_from: pitch
+  pitch_hz: 131.1
+  clean_db: 54.8
+  reader: Vladimir Vakhter
+  librivox_reader_id: 14503
+  book: Народные русские сказки (Russian Fairy Tales), Выпуск 1
+  book_url: https://librivox.org/russian-fairy-tales-1-by-alexander-nikolayevich-afanasyev/
+  source: LibriVox chapter https://www.archive.org/download/russianfairytales1_2007_librivox/russianfairytales1_14_afanasyev_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 1.8
+  cloned_wps: 2.21
+- id: f242_lv14505
+  file: library/voices_local/ru/f242_lv14505.wav
+  gender: female
+  gender_from: pitch
+  pitch_hz: 242.4
+  clean_db: 68.4
+  reader: Anna Mytcul
+  librivox_reader_id: 14505
+  book: Народные русские сказки (Russian Fairy Tales), Выпуск 1
+  book_url: https://librivox.org/russian-fairy-tales-1-by-alexander-nikolayevich-afanasyev/
+  source: LibriVox chapter https://www.archive.org/download/russianfairytales1_2007_librivox/russianfairytales1_15_afanasyev_64kb.mp3
+  audition_match: 1.0
+  pace_wps: 2.1
+  cloned_wps: 2.41

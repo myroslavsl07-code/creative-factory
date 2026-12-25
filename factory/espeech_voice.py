@@ -22,10 +22,8 @@ def available() -> bool:
     return VENV_PY.exists() and (models_dir() / "espeech" / "espeech_tts_rlv2.pt").exists()
 
 
-def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
-    if not available():
-        raise RuntimeError(f"ESpeech voice: .venv-tts or {models_dir() / 'espeech'} is missing (see factory/espeech_tts.py)")
-    out_dir = Path(out_dir)
+def job_of(beats: list[dict], out_dir: Path, voice: dict) -> Path:
+    """The job file of one video for factory/espeech_tts.py."""
     pdir = Path(voice["_project_dir"])
     job = {"ref": str((pdir / voice["ref"]).resolve()), "speed": voice.get("speed", 1.0),
            "gap": voice.get("beat_gap_sec", 0.45), "level_db": voice.get("level_db"), "takes": voice.get("takes", 3), "nfe": voice.get("nfe", 32),
@@ -37,6 +35,14 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
                      for b in beats],
            "out_wav": str((out_dir / "voice.wav").resolve()), "out_json": str((out_dir / "voice_words.json").resolve())}
     (out_dir / "voice_job.json").write_text(json.dumps(job, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out_dir / "voice_job.json"
+
+
+def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
+    if not available():
+        raise RuntimeError(f"ESpeech voice: .venv-tts or {models_dir() / 'espeech'} is missing (see factory/espeech_tts.py)")
+    out_dir = Path(out_dir)
+    job_of(beats, out_dir, voice)
     proc = subprocess.run([str(VENV_PY), str(ROOT / "factory" / "espeech_tts.py"), "--job",
                            str((out_dir / "voice_job.json").resolve())],
                           capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT,
@@ -44,9 +50,12 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     (out_dir / "voice_log.txt").write_text(proc.stdout + "\n" + proc.stderr, encoding="utf-8")
     if proc.returncode != 0:
         raise RuntimeError(f"ESpeech voice failed: {proc.stderr.strip()[-600:]}")
-    res = json.loads((out_dir / "voice_words.json").read_text(encoding="utf-8"))
+    return timeline_of(beats, json.loads((out_dir / "voice_words.json").read_text(encoding="utf-8")), "espeech")
 
-    # per-character times from the per-word ones (the timeline format captions and cuts read)
+
+def timeline_of(beats: list[dict], res: dict, mode: str) -> dict:
+    """The answer of a voice engine ({words, beats, spans, duration}) as the usual timeline: per-character times from the per-word
+    ones (the format captions and cuts read)."""
     text, spans = _voice_spans(beats)          # the spoken spelling; captions are re-timed below
     starts, ends = [0.0] * len(text), [0.0] * len(text)
     pos, k = 0, 0
@@ -72,5 +81,5 @@ def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     for k in range(len(res["beats"]) - 1):
         mid = round((res["beats"][k]["end"] + res["beats"][k + 1]["start"]) / 2, 3)
         tl["beats"][k]["end"] = tl["beats"][k + 1]["start"] = mid
-    return {"audio": "voice.wav", "mode": "espeech", "chars": len(text),
+    return {"audio": "voice.wav", "mode": mode, "chars": len(text),
             "matches": [b["match"] for b in res["beats"]], "voice_spans": res.get("spans") or [], **tl}

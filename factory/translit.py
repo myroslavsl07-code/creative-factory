@@ -12,7 +12,7 @@ _LATIN = {"a": "а", "b": "б", "c": "к", "d": "д", "e": "е", "f": "ф", "g":
 _FOLD = str.maketrans({"і": "и", "ї": "и", "є": "е", "ґ": "г", "ё": "е", "э": "е", "ъ": "", "ь": "", "ʼ": "", "'": ""})
 
 # numeral gender variants fold to one form: «двадцать две» == «22» (= «двадцать два»)
-_GENDER = {"две": "два", "одна": "один", "одно": "один", "обе": "оба"}
+_GENDER = {"две": "два", "одна": "один", "одно": "один", "обе": "оба", "процент": "процентов", "процента": "процентов"}
 
 _ONES = "ноль один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать".split()
 _TENS = "_ _ двадцать тридцать сорок пятьдесят шестьдесят семьдесят восемьдесят девяносто".split()
@@ -47,6 +47,9 @@ def to_cyrillic(s: str) -> str:
 
 def norm_words(s: str) -> list[str]:
     """Words in one alphabet, letters/digits only, variant letters folded."""
+    s = s.replace("+", "")                                   # a stress mark of the voice spelling: «Я+о»
+    s = re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}\b)", "", s)  # «40 000» (Whisper groups thousands) = 40000
+    s = re.sub(r"\s*%", " процентов ", s)                    # «9%» = «девять процентов»
     s = re.sub(r"\d{1,6}", lambda m: " " + number_words(int(m.group())) + " ", s)
     s = to_cyrillic(s).translate(_FOLD)
     return [_GENDER.get(w, w) for w in re.sub(r"[^а-я0-9 ]", " ", s).split()]
@@ -118,3 +121,22 @@ def _word_score(expected: str, heard: str) -> float:
             best[i][j] = c
     matched, joins = best[n][m]
     return matched / max(n, m - joins)
+
+
+def word_diff(expected: str, heard: str) -> list[tuple[str, str]]:
+    """Where `heard` says other words than `expected`: [(expected words, heard words)], empty when they
+    match word for word (numbers as words, a near-identical long word and a word written together or apart
+    count as the same). Used to check that the captions say what the voice says («Мы» vs «Вы»)."""
+    import difflib
+    e, h = norm_words(expected), norm_words(heard)
+    out: list[tuple[str, str]] = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=e, b=h, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        a, b = e[i1:i2], h[j1:j2]
+        if len(a) == len(b) and all(same_word(x, y) for x, y in zip(a, b)):
+            continue
+        if a and b and same_word("".join(a), "".join(b)):   # «на встречу» / «навстречу», «из раненого» / «израненного»
+            continue
+        out.append((" ".join(a), " ".join(b)))
+    return out
