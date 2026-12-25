@@ -1,0 +1,10 @@
+{
+  "sound": "one wet blink, tiny",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-one-wet-blink-tiny-493389.wav: teleport/out (0.57 s, peak at 0.17 s, -14 LUFS, clean) [blink]",
+    "also: teleport/in, teleport/chip, pro_hover_tick/air"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "wrong answer buzzer, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wrong-answer-buzzer-comic-c21b25.wav: buzzer/deny (0.37 s, peak at 0.06 s, -14 LUFS, clean) [wrong answer, buzzer]",
+    "also: error/knock, error/chop, glitch/short",
+    "not understood: comic"
+  ]
+}

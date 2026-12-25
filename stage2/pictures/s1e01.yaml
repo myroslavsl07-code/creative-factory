@@ -1,0 +1,622 @@
+id: s1e01
+title: "Дед, это поезд!"
+template: kino
+hold_sec: 1.6
+scenes:
+  # 1. wide: the old man opens his arms to the lamps of the train
+  - text: "Какой красивый дракон…"
+    speaker: master
+    sfx:
+      - {sound: "dragon train rushes closer, rails hum, the roar grows", level: 15.5}
+      - {sound: "train horn blast close, a dragon roar", at: {word: "дракон", edge: end, shift: 0.02}, level: 11}
+    visual:
+      template: stage2
+      shot: rail
+      params:
+        place: rails
+        cam: [[0, {x: 135, y: 221, z: 1.0}], [0.05, {x: 130, y: 218, z: 1.10}, 2.1]]
+        cast:
+          - {id: master, as: ded, x: 82, gy: 326, s: 0.31, dir: 1, pose: cheer, emo: delight, look: [[0, [0.9, 0.05]]], way: [[0, 72, 326], [0.6, 80, 326]],
+             poses: [[0.12, up2, 0.25], [{word: "красивый", shift: 0.05}, cheer, 0.25], [{word: "дракон", shift: -0.12}, aim, 0.22], [{word: "дракон", edge: end, shift: 0.1}, up2, 0.3]], emos: [[{word: "дракон"}, happy]]}
+        fx:
+          - {k: railway, z: sky, place: bridge, keys: [[0, 72], [2.25, 82, l], [3.95, 95, i2]], load: [{scene: rails, frame0: 0}, {scene: rails, frame0: 66}, {scene: rails, frame0: 10}]}
+          - {k: longshade, z: back, who: ded, len: [[0, 24], [3.9, 90]], untilT: 3.97}
+        wind: 0.8
+        gusts: [[2.4, 0.4, 0.5], [3.7, 1.2, 0.5]]
+  # 2. the same take: Li Yao runs out of the dark, the old man turns round, white
+  - text: "Дед, это поезд!"
+    speaker: li_yao
+    pause_after: 0.55
+    sfx:
+      - {sound: "running footsteps on scrap metal", at: 0.05, level: 12}
+      - {sound: "huge hit turns into ringing glass and light", at: {word: "поезд", edge: end, shift: 0.05}, level: 9.5}
+    visual:
+      template: stage2
+      shot: rail
+      params:
+        cam: [[0, {x: 150, y: 218, z: 1.1}, 0.45], [{word: "поезд"}, {x: 132, y: 205, z: 1.22}, 0.5]]
+        cast:
+          - {id: liyao, as: ly, dir: -1, emo: shout, look: ded, way: [[0, 296, 356, 0.31], [1.25, 214, 346, 0.31]], pose: up2,
+             poses: [[0.22, spread, 0.16], [0.44, up2, 0.16], [0.66, spread, 0.16], [0.88, up2, 0.16], [1.1, spread, 0.16], [1.3, stop2, 0.16]]}
+          - {id: master, as: ded, untilT: {word: "поезд", edge: end, shift: 0.07}, look: [[{word: "это"}, ly]], emos: [[{word: "это"}, smile]], poses: [[0.3, cheer, 0.25], [{word: "это", shift: -0.05}, aim, 0.25], [{word: "поезд", shift: 0.12}, up2, 0.2]]}
+        fx:
+          - {k: white, t: {word: "поезд", edge: end, shift: 0.05}, rise: 0.16, stay: 2, dur: 0.3, untilT: 2.3}
+          - {k: burst, x: 82, y: 240, t: {word: "поезд", edge: end, shift: 0.05}, n: 170, pw: 1.5, s0: 2, s1: 15, dur: 3}
+  # 3. wide: the train goes by, a swarm instead of the old man, a river of wings to Li Yao
+  - text: "Он… рассыпался на бабочек?!"
+    speaker: li_yao
+    sfx:
+      - {sound: "swarm of paper wings fluttering, tiny chimes", level: 13}
+      - {sound: "crystal chime glissando, magic writing in the air", at: {word: "бабочек"}, level: 15}
+    visual:
+      template: stage2
+      shot: swarm
+      params:
+        place: bridge
+        cam: [[0, {x: 135, y: 221, z: 1.02}], [0.05, {x: 118, y: 220, z: 1.2}, 1.5], [{word: "бабочек", shift: -0.15}, "mid:ly", 0.3]]
+        cast:
+          - {id: liyao, as: ly, dir: 1, emo: shock, look: [[0, [0.9, -0.1]], [{word: "бабочек"}, [0.7, -0.5]]], pose: block, way: [[0, 104, 324], [0.55, 92, 324], [1.1, 90, 324], [2.0, 66, 324]],
+             poses: [[0.35, stop2, 0.25], [{word: "рассыпался", shift: 0.1}, gasp, 0.3], [{word: "бабочек", shift: -0.1}, spread, 0.22], [{word: "бабочек", shift: 0.45}, stop2, 0.25]], emos: [[1.0, awe], [{word: "бабочек"}, shock]], acts: [[0.08, flinch]]}
+        fx:
+          - {k: white, t: 0, stay: 0.05, dur: 0.4}
+          - {k: passing, x0: 0, y0: 95, x1: 197, y1: 106, h: 27, t: -0.1, dur: 0.9, z: back}
+          - {k: burst, x: 178, y: 226, t: -0.2, n: 150, pw: 0.8, s0: 2, s1: 10, dur: 2.0}
+          - {k: river, way: [[196, 246], [206, 150], [140, 110], [100, 170], [78, 226]], t: 0.5, spread: 2.2, dur: 1.3, n: 190, w: 34, s0: 2, s1: 8}
+          - {k: orbit, at: ly.chest, follow: 1, r: 62, n: 26, t: {word: "бабочек", shift: -0.2}, s0: 3, s1: 10}
+        gusts: [[0.1, 1.4, 0.4]]
+  # 4. mid: he beats them off, they go into his right palm
+  - text: "Кыш! Кыш отсюда!"
+    speaker: li_yao
+    pause_after: 0.4
+    sfx:
+      - {sound: "wings flutter very close, angry swarm", level: 10}
+      - {sound: "light is sucked into the chest, one deep heartbeat", at: {word: "отсюда", edge: end, shift: -0.35}, level: 9.5}
+    visual:
+      template: stage2
+      shot: shoo
+      params:
+        place: bridge
+        cam: [[0, "mid:ly"], [{word: "отсюда", edge: end, shift: -0.3}, "mid:ly", 0.35, io, {k: 1.08, dx: -30}]]
+        cast:
+          - {id: liyao, as: ly, x: 130, dir: 1, emo: pain, pose: block, acts: [[0.4, slap, {at: [190, 190], star: 0}], [0.92, slap, {at: [190, 180], star: 0}], [{word: "отсюда", edge: end, shift: 0.05}, flinch]],
+             look: [[0, [0.8, -0.2]], [0.6, [-0.6, -0.4]], [0.95, [0.7, 0.2]], [{word: "отсюда", edge: end, shift: -0.2}, [0.6, 0.35]]], armR: [[0, null], [{word: "отсюда", edge: end, shift: -0.35}, stopN, 0.16]], emos: [[0.35, shout], [{word: "отсюда", edge: end, shift: -0.3}, shock]], lead: [[{word: "отсюда", edge: end, shift: 0.02}, arm]]}
+        fx:
+          - {k: orbit, at: ly.chest, follow: 1, r: 74, n: 46, t: -1, untilT: {word: "отсюда", edge: end, shift: -0.15}, s0: 3, s1: 11, v: 2.4}
+          - {k: swarm, from: ly.chest, to: ly.handR, t: {word: "отсюда", edge: end, shift: -0.45}, n: 110, dur: 0.5, spread: 0.3, r0: 110, r1: 2, bend: 1.4, s1: 7}
+          - {k: ring, at: ly.handR, t: {word: "отсюда", edge: end, shift: 0.05}, r: 40, dur: 0.5, w: 3}
+        gusts: [[0.4, 0.8, 0.2], [0.92, 0.8, 0.2]]
+  # 5. close: a huge blue face behind his ear
+  - text: "Хорошее тело. Беру."
+    speaker: master
+    pause_after: 0.25
+    sfx:
+      - {sound: "cold breath behind the ear, ice creaks", level: 13}
+      - {sound: "single deep dramatic hit, low boom", at: {word: "Беру", shift: -0.02}, level: 9.5}
+    visual:
+      template: stage2
+      shot: ear
+      params:
+        place: bridge
+        cam: [[0, {x: 130, y: 176, z: 1.75}], [0.05, {x: 134, y: 172, z: 2.0}, 1.7], [{word: "Беру", shift: -0.02}, "face:ly", 0]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 96, gy: 438, s: 0.5, dir: 1, in: [0, 0.35], emo: sly, look: ly, pose: stand, ord: 100, emos: [[{word: "тело"}, greedy], [{word: "Беру", shift: -0.1}, evil]], untilT: {word: "Беру", shift: -0.02}}
+          - {id: master, as: ghost2, ghost: true, x: 112, gy: 366, s: 0.36, dir: 1, emo: evil, look: ly, pose: stand, ord: 100, fromT: {word: "Беру", shift: -0.02}, talk: 0}
+          - {id: liyao, as: ly, x: 172, dir: 1, emo: worry, pose: stand+stopN, shiver: [[0, 0], [0.8, 0.6]], poses: [[0.45, stand, 0.5]], look: [[0, [0.6, 0.3]], [0.8, [-0.5, 0]], [{word: "Беру", shift: -0.02}, cam]], emos: [[0.7, suspect], [{word: "Беру", shift: -0.02}, shock, 0.08]], acts: [[{word: "Беру", shift: 0.3}, shake]]}
+        fx: [{k: orbit, x: 135, y: 190, r: 60, n: 8, s0: 2, s1: 5}]
+  # 6. wide: he spins on the spot, nobody is here
+  - text: "Кто здесь?!"
+    speaker: li_yao
+    sfx:
+      - {sound: "quick turn on wet ground, three steps", at: 0.05, level: 11}
+    visual:
+      template: stage2
+      shot: spin
+      params:
+        place: bridge
+        cam: [[0, {x: 135, y: 226, z: 1.22}], [0.05, {x: 135, y: 222, z: 1.08}, 1.1]]
+        cast:
+          - {id: liyao, as: ly, way: [[0, 146, 324], [0.45, 128, 324], [0.95, 142, 324]], dir: -1, dirs: [[0.12, 1, 0.24], [0.5, -1, 0.24], [0.9, 1, 0.24]], emo: fear, pose: guard, poses: [[0.4, spread, 0.2], [0.8, guard, 0.2]], look: [[0, back], [0.3, up], [0.6, back], [0.95, [0.8, 0]]]}
+        fx: [{k: orbit, x: 135, y: 180, r: 96, n: 12, s0: 2, s1: 6}, {k: splash, x: 138, y: 326, t: 0.2}, {k: splash, x: 130, y: 326, t: 0.6}]
+  # 7. two: the ghost is twice as big, the title
+  - text: "Не вертись. Я внутри."
+    speaker: master
+    pause_after: 0.5
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", level: 10}
+      - {sound: "single deep dramatic hit, low boom", at: {word: "внутри"}, level: 10}
+    visual:
+      template: stage2
+      shot: title
+      params:
+        place: bridge
+        cam: [[0, {x: 142, y: 206, z: 1.24}], [0.05, {x: 138, y: 200, z: 1.36}, 2.2]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 92, gy: 400, s: 0.42, dir: 1, in: [0, 0.25], emo: smirk, look: ly, pose: proud, poses: [[{word: "вертись", shift: -0.1}, one, 0.3], [{word: "Я", shift: -0.05}, swear, 0.3]], emos: [[{word: "внутри"}, evil]], acts: [[{word: "внутри", edge: end}, laugh]], ord: 100}
+          - {id: liyao, as: ly, x: 194, dir: 1, dirs: [[0.12, -1, 0.25]], emo: shock, look: ghost, pose: guard, poses: [[0.25, stop2, 0.2], [{word: "внутри", shift: 0.1}, belly, 0.25]], acts: [[0.34, recoil, {by: 24}]], emos: [[{word: "внутри", shift: 0.1}, fear]], shiver: 0.4}
+        plates: [{t: {word: "Я", shift: -0.15}, y: 236, lines: ["МЕРТВЕЦ", "В ГОЛОВЕ"], size: 48}]
+        fx: [{k: ring, at: ly.chest, t: {word: "внутри"}, r: 60, dur: 0.6}]
+  # 8. knee: the legs go by themselves, the rest of him stays
+  - text: "Пойдём. Там был дракон."
+    speaker: master
+    sfx:
+      - {sound: "electric arcs crackle around a fist", level: 14}
+      - {sound: "shoes drag over wet stones, faster and faster", at: {word: "Там", shift: -0.2}, dur: 1.6, level: 12}
+    visual:
+      template: stage2
+      shot: legs
+      params:
+        place: bridge
+        cam: [[0, {x: 90, y: 292, z: 2.1}], [{word: "Там", shift: -0.12}, {x: 118, y: 262, z: 1.24}, 0], [{word: "Там", shift: -0.1}, {x: 160, y: 262, z: 1.24}, 1.5, l]]
+        cast:
+          - {id: liyao, as: ly, dir: -1, dirs: [[0.12, 1, 0.24]], way: [[0.38, 80, 324], [{word: "Там", shift: -0.12}, 98, 324], [{word: "дракон", edge: end, shift: 0.1}, 188, 324]], gait: walk, emo: shock, look: [[0, down]], pose: wide,
+             lead: legs, poses: [[0.1, dragback, 0.2], [{word: "был"}, dragback2, 0.25], [{word: "дракон"}, dragback, 0.25], [{word: "дракон", shift: 0.3}, dragback2, 0.25]]}
+        fx:
+          - {k: ring, x: 82, y: 318, t: 0.04, r: 46, dur: 0.5, flat: 0.35}
+          - {k: arcs, at: ly.footR, follow: 1, r: 13, n: 6, t: 0.04}
+          - {k: arcs, at: ly.footL, follow: 1, r: 13, n: 6, t: 0.04}
+          - {k: steps, who: ly}
+  # 9. wide, the framing of 1-2, but it is him on the rails
+  - text: "Куда?! Ноги! Стоять!"
+    speaker: li_yao
+    sfx:
+      - {sound: "footsteps on gravel, walking fast", dur: 1.5, level: 11}
+      - {sound: "cold metal crystal gripped, small clink", at: {word: "Стоять", shift: 0.12}, level: 9}
+    visual:
+      template: stage2
+      shot: rail2
+      params:
+        place: rails
+        cam: [[0, {x: 135, y: 226, z: 1.02}], [{word: "Стоять"}, {x: 122, y: 246, z: 1.24}, 0.3]]
+        cast:
+          - {id: liyao, as: ly, dir: 1, gait: walk, way: [[0, 58, 292, 0.25], [{word: "Стоять", shift: 0.12}, 126, 306, 0.28]], emo: shout, pose: dragback, look: down, lead: legs,
+             poses: [[0.35, dragback2, 0.22], [0.75, dragback, 0.22], [{word: "Ноги", shift: 0.1}, dragback2, 0.22], [{word: "Стоять", shift: 0.12}, cheer, 0.14], [{word: "Стоять", shift: 0.5}, wide+lookN, 0.3]], emos: [[{word: "Стоять", shift: 0.35}, awe]], acts: [[{word: "Стоять", shift: 0.14}, stumble, {by: 6}]]}
+        fx:
+          - {k: railway, z: sky, place: bridge, fr: 0, lamp: 0, load: [{scene: rails, frame0: 0}]}
+          - {k: ring, x: 126, y: 306, t: {word: "Стоять", shift: 0.14}, r: 60, dur: 0.5, flat: 0.3}
+          - {k: arcs, at: ly.footR, follow: 1, r: 12, n: 5}
+          - {k: arcs, at: ly.footL, follow: 1, r: 12, n: 5}
+          - {k: steps, who: ly}
+  # 10. close: the ghost looks into his chest like into a dark room; far away a line of light under a door, somebody stands there
+  - text: "Странно… Тут есть кто-то ещё."
+    speaker: master
+    pause_after: 0.3
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", at: 0.05, level: 14}
+      - {sound: "two slow knocks on an iron door, long echo", at: {word: "кто-то", shift: 0.05}, level: 10}
+    visual:
+      template: stage2
+      shot: sniff
+      params:
+        place: rails
+        cam: [[0, {x: 126, y: 196, z: 1.75}], [0.05, {x: 132, y: 202, z: 2.05}, 0.8], [{word: "Тут", shift: -0.4}, {x: 154, y: 218, z: 4}, 0.42, i2]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 66, gy: 344, s: 0.3, dir: 1, emo: suspect, look: ly.chest, pose: stand, poses: [[0.05, bow, 0.5]], ord: 400}
+          - {id: liyao, as: ly, x: 162, dir: -1, emo: worry, look: [[0, [-0.5, 0.6]]], pose: stand, poses: [[0.2, stop2, 0.3]], acts: [[0.45, leanback]], shiver: 0.4}
+        fx:
+          - {k: railway, z: sky, place: bridge, fr: 0, lamp: 0, load: [{scene: rails, frame0: 0}]}
+          - {k: dive, at: ly.chest, follow: 1, from: 0.3, t: {word: "Тут", shift: -0.18}, dur: 0.2}
+        then:
+          - at: {word: "Тут", shift: 0.02}
+            place: corridor
+            dim: 0.45
+            cam: [[0, {x: 135, y: 246, z: 1.5}], [{word: "Тут", shift: 0.04}, {x: 135, y: 268, z: 3.0}, 1.2]]
+            cast: []
+            fx:
+              - {k: behinddoor, t0: {word: "кто-то", shift: -0.35}, t1: {word: "ещё"}}
+  # 11. memory: the junkyard, a sword like a puppy, the machine of strength
+  - text: "Свалка. Сирота. Сила — тридцать пять процентов?!"
+    speaker: master
+    cuts: 1
+    sfx:
+      - {sound: "a page of memory turns, soft magic whoosh", level: 11}
+      - {sound: "sword wings fluttering, soft whoosh", at: {word: "Свалка", shift: 0.45}, level: 11}
+      - {sound: "far train horn, growing", at: {word: "Сирота"}, level: 15}
+      - {sound: "a page of memory turns, soft magic whoosh", at: {word: "Сила", shift: -0.2}, level: 12}
+      - {sound: "heavy comic slap punch hit", at: {word: "тридцать", shift: 0.0}, level: 10}
+      - {sound: "power counter runs and an error buzz", at: {word: "пять"}, level: 10}
+    visual:
+      template: stage2
+      shot: junk
+      params:
+        place: dump
+        cam: [[0, {x: 135, y: 236, z: 1.25}], [{word: "Сирота", shift: -0.1}, {x: 140, y: 262, z: 1.75}, 0.3]]
+        cast:
+          - {id: liyao_child, as: kid, x: 112, dir: 1, emo: grit, look: [[0, [0.9, 0.2]]], pose: pull, acts: [[{word: "Свалка", shift: 0.5}, stumble, {by: -90}], [{word: "Сирота", shift: 0.3}, laugh]], poses: [[{word: "Свалка", shift: 0.9}, sit, 0.3]], emos: [[{word: "Свалка", shift: 0.5}, shock], [{word: "Сирота"}, happy]]}
+        props:
+          - {k: heapcans, x: 190, y: 330, n: 70, w: 620, h: 260, ord: 330}
+          - {k: sword, name: sword, wag: 1, ord: 420, s: 0.24, way: [[0, 172, 262, 2.6], [{word: "Свалка", shift: 0.42}, 168, 258, 2.6], [{word: "Свалка", shift: 0.7}, 176, 206, 3.0], [{word: "Сирота", shift: 0.1}, 168, 252, 3.1], [{word: "Сирота", shift: 0.5}, 160, 262, 3.3], [{word: "Сирота", shift: 0.9}, 166, 254, 3.0], [{word: "Сирота", shift: 1.3}, 160, 262, 3.3]]}
+        fx: [{k: memory}, {k: glint, x: 172, y: 250, w: 80, h: 40, n: 6}, {k: dust, x: 176, y: 300, t: {word: "Свалка", shift: 0.45}, dur: 0.8, w: 70}]
+        then:
+          - at: {word: "Сила", shift: -0.12}
+            place: gym
+            flash: {word: "Сила", shift: -0.12}
+            cam: [[0, {x: 160, y: 212, z: 1.3}], [{word: "пять", shift: -0.1}, {x: 190, y: 172, z: 1.9}, 0.35]]
+            cast:
+              - {id: liyao_s, as: ly, x: 150, dir: 1, emo: focus, look: [[0, fwd], [{word: "пять", shift: 0.2}, [0.8, -0.6]]], pose: guard, acts: [[{word: "Сила", shift: 0.3}, hop], [{word: "тридцать", shift: 0.0}, cross, {at: [226, 200]}]], poses: [[{word: "пять", shift: 0.2}, slump, 0.4]], emos: [[{word: "пять", shift: 0.2}, shame]]}
+            fx:
+              - {k: memory}
+              - {k: power, x: 230.8, y: 133.1, r: 23.2, v: [[{word: "тридцать", shift: 0.0}, 0], [{word: "пять", shift: 0.1}, 0.35, o]]}
+  # 12. face: the old man is insulted, his stool is stronger
+  - text: "У моей табуретки больше!"
+    speaker: master
+    sfx:
+      - {sound: "wooden stool bonk, comic", at: {word: "табуретки", shift: 0.12}, level: 10}
+    visual:
+      template: stage2
+      shot: stool
+      params:
+        place: gym
+        cam: [[0, "close:ghost", 0, io, {k: 1.12, dx: -22}]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 120, dir: 1, emo: rage, look: [[0, [0.8, -0.2]], [0.35, cam]], pose: spread, acts: [[0.3, shake]]}
+        fx: [{k: memory}, {k: power, x: 226, y: 100, r: 30, v: 0.35, scr: 1}]
+        then:
+          - at: {word: "табуретки", shift: -0.05}
+            place: gym
+            dim: 0.12
+            cam: [[0, {x: 140, y: 262, z: 1.6}], [{word: "табуретки", shift: 0.2}, {x: 142, y: 258, z: 1.72}, 0.8]]
+            cast:
+              - {id: master, as: ghost, ghost: true, x: 98, gy: 334, s: 0.25, dir: 1, emo: angry, look: [[0, [0.9, 0.4]], [{word: "больше"}, cam]], pose: stand, acts: [[{word: "табуретки", shift: 0.14}, slap, {at: [160, 250], star: 0}]], poses: [[{word: "больше", shift: -0.1}, proud+pointN, 0.25]]}
+            props:
+              - {k: stool, x: 176, y: 322, s: 0.36, way: [[{word: "табуретки", shift: -0.05}, 176, 322, 0], [{word: "табуретки", shift: 0.14}, 176, 322, 0], [{word: "табуретки", shift: 0.26}, 178, 306, 0.12], [{word: "табуретки", shift: 0.42}, 178, 322, 0]]}
+            fx:
+              - {k: memory}
+              - {k: power, x: 182, y: 196, r: 28, v: [[{word: "табуретки", shift: 0.14}, 0], [{word: "больше", shift: 0.1}, 0.36, o]]}
+              - {k: ring, x: 178, y: 226, t: {word: "табуретки", shift: 0.14}, r: 40, dur: 0.4, w: 3}
+  # 13. mid: Helian pokes him, the court laughs, white comes from the edges
+  - text: "Ли Яо! Мусоровоз без тебя уехал!"
+    speaker: helian
+    sfx:
+      - {sound: "boys laugh mockingly, far echo of memory", at: {word: "уехал"}, level: 12}
+      - {sound: "far train horn, growing", at: {word: "уехал"}, level: 11}
+    visual:
+      template: stage2
+      shot: school
+      params:
+        place: school
+        cam: [[0, {x: 135, y: 212, z: 1.3}], [{word: "Мусоровоз", shift: -0.1}, {x: 136, y: 196, z: 1.6}, 0.4]]
+        cast:
+          - {id: pupil_a, as: p1, x: 236, gy: 312, s: 0.24, dir: -1, emo: grin, look: ly, acts: [[{word: "Мусоровоз", shift: 0.3}, laugh], [{word: "уехал", shift: 0.1}, laugh]]}
+          - {id: pupil_b, as: p2, x: 206, gy: 314, s: 0.24, dir: -1, emo: laugh, look: ly, acts: [[0.5, laugh], [{word: "без"}, laugh, {dur: 1.6}]], poses: [[{word: "уехал"}, giggle, 0.3]]}
+          - {id: helian, x: 156, dir: -1, emo: scorn, look: ly, pose: proud, poses: [[0.5, proud, 0.2], [{word: "Мусоровоз", shift: 0.5}, proud, 0.2], [{word: "уехал", shift: -0.1}, spread, 0.25]], acts: [[0.14, jab, {at: [100, 200], star: 0}], [{word: "Мусоровоз", shift: 0.1}, throw]], way: [[0, 152, 322], [0.3, 140, 322], [0.9, 152, 322]], emos: [[{word: "уехал"}, laugh]]}
+          - {id: liyao_s, as: ly, x: 92, dir: 1, emo: sad, look: [[0, helian], [{word: "Мусоровоз", shift: 0.2}, down]], pose: stand, poses: [[{word: "без"}, slump, 0.4]], acts: [[0.3, recoil, {by: 14}], [{word: "Мусоровоз", shift: 0.45}, hurt1]], emos: [[{word: "Мусоровоз", shift: 0.2}, shame], [{word: "уехал", shift: 0.2}, fear]]}
+        props:
+          - {k: can, s: 0.4, ord: 500, way: [[{word: "Мусоровоз", shift: 0.24}, 136, 190, 0], [{word: "Мусоровоз", shift: 0.45}, 96, 168, 5], [{word: "Мусоровоз", shift: 0.72}, 112, 226, 9], [{word: "Мусоровоз", shift: 0.95}, 122, 318, 14]], fromT: {word: "Мусоровоз", shift: 0.24}}
+        fx:
+          - {k: memory}
+          - {k: ring, x: 96, y: 168, t: {word: "Мусоровоз", shift: 0.45}, r: 26, dur: 0.35, w: 3}
+          - {k: whiteedge, keys: [[0, 0], [{word: "уехал", shift: -0.05}, 0], [2.85, 1, i2]]}
+  # 14. two: he stands on the rails, the ghost is furious, two lamps light up far behind
+  - text: "И ты стерпел?! Тьфу. Слабак."
+    speaker: master
+    sfx:
+      - {sound: "angry gust with a deep thump", level: 9}
+      - {sound: "dragon train rushes closer, rails hum, the roar grows", at: {word: "Слабак"}, level: 16}
+    visual:
+      template: stage2
+      shot: spit
+      params:
+        place: rails
+        cam: [[0, {x: 112, y: 238, z: 1.32}], [{word: "Слабак", shift: -0.12}, {x: 138, y: 232, z: 1.16}, 0.35]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 58, gy: 322, s: 0.29, dir: 1, emo: rage, look: ly, pose: stand, ord: 100, poses: [[0.05, swing, 0.25], [{word: "стерпел", shift: 0.0}, demand, 0.2], [{word: "стерпел", shift: 0.35}, spread, 0.25], [{word: "Тьфу", shift: 0.1}, proud, 0.3], [{word: "Слабак", shift: -0.05}, proud+flingN, 0.25]], acts: [[{word: "Тьфу", shift: 0.02}, nod]], emos: [[{word: "Тьфу"}, scorn]]}
+          - {id: liyao, as: ly, x: 122, gy: 302, s: 0.265, dir: -1, dirs: [[{word: "Слабак", shift: 0.22}, 1, 0.22]], emo: worry, look: [[0, ghost], [{word: "Тьфу", shift: 0.45}, down], [{word: "Слабак", shift: 0.2}, [0.9, -0.1]]], pose: guard, lead: legs, acts: [[{word: "стерпел", shift: 0.05}, leanback], [{word: "Тьфу", shift: 0.1}, flinch]], poses: [[{word: "стерпел", shift: 0.3}, stop2, 0.2], [{word: "Тьфу", shift: 0.12}, facepalm, 0.16], [{word: "Тьфу", shift: 0.5}, slump, 0.25], [{word: "Слабак", shift: 0.3}, up2, 0.2]], emos: [[{word: "стерпел"}, shock], [{word: "Тьфу"}, pain], [{word: "Тьфу", shift: 0.45}, shame], [{word: "Слабак", shift: 0.28}, shock]]}
+        fx:
+          - {k: railway, z: sky, place: bridge, keys: [[0, 40], [{word: "Слабак", shift: -0.02}, 40], [{word: "Слабак"}, 56], [3.1, 62, l]], lamp: [[0, 0], [{word: "Слабак"}, 1, 0.12]], load: [{scene: rails, frame0: 0}]}
+          - {k: arcs, at: ly.footR, follow: 1, r: 12, n: 5}
+          - {k: arcs, at: ly.footL, follow: 1, r: 12, n: 5}
+          - {k: glint, x: 172, y: 196, w: 40, h: 16, n: 6, fromT: {word: "Слабак"}}
+          - {k: ring, x: 172, y: 196, t: {word: "Слабак"}, r: 46, dur: 0.5, w: 3, z: back}
+        gusts: [[0.2, 1.2, 0.35], [{word: "стерпел", shift: 0.2}, 0.8, 0.3]]
+  # 15. wide: he pulls his own leg with both hands
+  - text: "Поезд! Отпусти ноги!"
+    speaker: li_yao
+    sfx:
+      - {sound: "far train horn, growing", at: 0.2, level: 11}
+      - {sound: "electric arcs crackle around a fist", at: {word: "Отпусти"}, level: 12}
+    visual:
+      template: stage2
+      shot: rail3
+      params:
+        place: rails
+        cam: [[0, {x: 135, y: 221, z: 1.0}], [{word: "Отпусти", shift: -0.1}, {x: 118, y: 256, z: 1.5}, 0.35]]
+        cast:
+          - {id: liyao, as: ly, x: 112, gy: 306, s: 0.28, dir: -1, dirs: [[{word: "Отпусти", shift: -0.2}, 1, 0.2]], emo: shout, look: [[0, back], [{word: "Отпусти"}, down]], pose: up2, lead: legs,
+             poses: [[0.22, spread, 0.15], [0.44, up2, 0.15], [0.66, spread, 0.14], [{word: "Отпусти", shift: -0.15}, shin, 0.2], [{word: "Отпусти", shift: 0.12}, shin2, 0.14], [{word: "Отпусти", shift: 0.32}, shin, 0.14], [{word: "Отпусти", shift: 0.52}, shin2, 0.14], [{word: "ноги"}, shin, 0.14], [{word: "ноги", shift: 0.2}, shin2, 0.14], [{word: "ноги", shift: 0.4}, shin, 0.14]], emos: [[{word: "Отпусти", shift: -0.1}, grit], [{word: "ноги"}, pain]]}
+        fx:
+          - {k: railway, z: sky, place: bridge, keys: [[0, 60], [2.14, 68, l]], load: [{scene: rails, frame0: 20}]}
+          - {k: longshade, z: back, who: ly, len: 50}
+          - {k: arcs, at: ly.footR, follow: 1, r: 16, n: 7}
+          - {k: arcs, at: ly.footL, follow: 1, r: 16, n: 7}
+          - {k: sparks, at: ly.footR, t: {word: "Отпусти", shift: 0.12}, n: 22}
+          - {k: sparks, at: ly.footL, t: {word: "ноги"}, n: 22}
+        gusts: [[1.0, 0.6, 0.5]]
+  # 16. close: the price. His finger touches the right hand, the hand turns to glass
+  - text: "Попроси. Одна просьба — один кусок тебя."
+    speaker: master
+    talk: true
+    sfx:
+      - {sound: "cold breath behind the ear, ice creaks", level: 13}
+      - {sound: "single deep dramatic hit, low boom", at: {word: "кусок", shift: -0.05}, level: 12}
+      - {sound: "glowing hands magic shimmer, rising sparkles", at: {word: "кусок", shift: 0.0}, dur: 1.2, level: 14}
+    visual:
+      template: stage2
+      shot: price
+      params:
+        place: rails
+        cam: [[0, "two:ghost,ly", 0, io, {k: 1.1}], [0.05, "two:ghost,ly", 2.4, io, {k: 1.24}]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 108, gy: 334, s: 0.29, dir: 1, emo: smirk, look: ly, pose: stand, ord: 400, way: [[0, 84, 334], [0.6, 112, 334]], poses: [[{word: "Одна", shift: -0.1}, one, 0.3]], emos: [[{word: "Одна"}, sly]]}
+          - {id: liyao, as: ly, x: 172, dir: 1, emo: fear, look: [[0, [0.7, 0.2]], [0.7, [-0.7, 0]], [{word: "просьба"}, [0.8, 0.1]]], pose: block, poses: [[0.5, stand+fistN, 0.3]], shiver: 0.7, acts: [[0.5, flinch]]}
+        fx:
+          - {k: railway, z: sky, place: bridge, keys: [[0, 66], [3.7, 72, l]], load: [{scene: rails, frame0: 0}]}
+        then:
+          - at: {word: "кусок", shift: -0.34}
+            place: rails
+            cam: {x: 135, y: 221, z: 1.0}
+            blur: 1
+            cast: []
+            props: [{k: glasshand, t: {word: "кусок", shift: 0}, stay: 0.7}]
+            fx:
+              - {k: railway, z: sky, place: bridge, pillar: 0, fr: 66, load: [{scene: rails, frame0: 0}]}
+  # 17. mid: he shouts over his shoulder, the wind of the train tears at him
+  - text: "Да ты кто такой?!"
+    speaker: li_yao
+    sfx:
+      - {sound: "dragon train rushes closer, rails hum, the roar grows", level: 12}
+    visual:
+      template: stage2
+      shot: who
+      params:
+        place: rails
+        cam: [[0, {x: 128, y: 160, z: 2.9}], [0.03, {x: 130, y: 156, z: 3.4}, 1.0]]
+        wind: -2.6
+        cast:
+          - {id: liyao, as: ly, x: 146, gy: 326, dir: 1, dirs: [[0.05, -1, 0.2]], emo: rage, look: [[0, [-0.8, -0.1]]], pose: fists, poses: [[0.08, spread, 0.2], [{word: "кто", shift: 0.05}, grab, 0.18]], lead: legs}
+          - {id: master, as: ghost, ghost: true, x: 82, gy: 340, s: 0.3, dir: 1, emo: calm, look: ly, pose: proud, ord: 100, emos: [[0.4, smirk]]}
+        fx:
+          - {k: railway, z: sky, place: bridge, keys: [[0, 74], [1.25, 80, l]], load: [{scene: rails, frame0: 55}]}
+          - {k: lines, kind: side, n: 12}
+  # 18. wide, red: the legend
+  - text: "Сорок тысяч лет назад мои мечи убивали богов."
+    speaker: master
+    sfx:
+      - {sound: "epic war drum, gong and a low choir", level: 9.5}
+      - {sound: "great sword raised, blade rings", at: {word: "убивали", shift: -0.36}, level: 10}
+      - {sound: "close lightning strike, sharp thunder crack", at: {word: "богов"}, level: 11.5}
+    visual:
+      template: stage2
+      shot: gods
+      params:
+        place: godfall
+        wind: 1.6
+        cam: [[0, {x: 135, y: 250, z: 1.5}], [0.05, {x: 135, y: 230, z: 1.06}, 1.15], [{word: "лет", shift: -0.05}, "close:god", 0], [{word: "лет", shift: 0}, "close:god", 0.9, io, {k: 1.12}], [{word: "мечи", shift: -0.12}, {x: 135, y: 226, z: 1.06}, 0], [{word: "убивали", shift: -0.3}, {x: 135, y: 186, z: 1.3}, 0.35], [{word: "богов", shift: 0.1}, {x: 135, y: 216, z: 1.04}, 0.25]]
+        cast:
+          - {id: master, as: god, dir: 1, way: [[0, 84, 326, 0.29], [1.0, 104, 330, 0.3]], emo: cold, look: [[0, [0.8, 0.1]], [{word: "лет", shift: 0.15}, cam], [{word: "убивали"}, up]], pose: fists, hold: blade, holdHand: R, holdS: 1.7,
+             poses: [[0.55, wide+fistF, 0.3], [{word: "лет", shift: 0.1}, stand+oneF, 0.35], [{word: "мечи", shift: -0.15}, spread, 0.3], [{word: "убивали", shift: -0.36}, wide+bladeN, 0.3], [{word: "богов", edge: end}, wide+bladeN+fistF, 0.3]], emos: [[{word: "убивали", shift: -0.2}, rage]]}
+        props:
+          - {k: blade, x: 40, y: 330, s: 0.42, ord: 200, way: [[{word: "мечи", shift: -0.1}, 40, 420, 0.06], [{word: "мечи", shift: 0.35}, 40, 262, -0.06]], bob: 1}
+          - {k: blade, x: 78, y: 330, s: 0.32, ord: 190, way: [[{word: "мечи", shift: 0.0}, 74, 400, 0], [{word: "мечи", shift: 0.42}, 74, 224, 0.03]], bob: 1}
+          - {k: blade, x: 232, y: 330, s: 0.42, ord: 200, way: [[{word: "мечи", shift: 0.05}, 230, 420, -0.06], [{word: "мечи", shift: 0.45}, 230, 262, 0.06]], bob: 1}
+          - {k: blade, x: 196, y: 330, s: 0.32, ord: 190, way: [[{word: "мечи", shift: 0.12}, 198, 400, 0], [{word: "мечи", shift: 0.5}, 198, 220, -0.03]], bob: 1}
+        fx:
+          - {k: godcrack, z: back, t: {word: "богов", shift: 0.1}}
+          - {k: bolt, x0: 180, y0: -10, x1: 100, y1: 62, t: {word: "богов"}, dur: 0.6}
+          - {k: bolt, x0: 60, y0: -10, x1: 40, y1: 180, t: {word: "богов", shift: 0.12}, dur: 0.4, g: 0.4}
+          - {k: shards, x: 140, y: 130, z: back, t: {word: "богов", shift: 0.12}, n: 40, v: 170, s: 1.6, c: "#8a3a6a"}
+          - {k: ring, x: 100, y: 62, t: {word: "богов"}, r: 120, dur: 0.6, w: 6}
+          - {k: rise, x: 135, y: 330, w: 240, h: 200, n: 30, c: "#ff9ab4"}
+        gusts: [[{word: "убивали", shift: -0.2}, 1.2, 0.3], [{word: "богов"}, 1.8, 0.35]]
+  # 19. wide: a small black figure before two lamps
+  - text: "Ты же тоже умрёшь!"
+    speaker: li_yao
+    sfx:
+      - {sound: "dragon train rushes closer, rails hum, the roar grows", level: 12}
+      - {sound: "train horn blast close, a dragon roar", at: {word: "умрёшь"}, level: 11}
+    visual:
+      template: stage2
+      shot: silh
+      params:
+        place: rails
+        cam: [[0, {x: 135, y: 226, z: 1.04}], [0.03, {x: 140, y: 236, z: 1.42}, 1.3]]
+        wind: 2.4
+        cast:
+          - {id: liyao, as: ly, x: 138, gy: 290, s: 0.2, dir: -1, dirs: [[{word: "тоже"}, 1, 0.2]], emo: shout, look: [[0, back]], pose: spread, silh: "#050820", noshadow: 1, poses: [[{word: "же"}, up2, 0.2], [{word: "умрёшь", shift: -0.1}, spread, 0.18]], acts: [[{word: "умрёшь", shift: 0.3}, leanback]]}
+        fx:
+          - {k: railway, z: sky, place: bridge, keys: [[0, 80], [1.45, 94, l]], load: [{scene: rails, frame0: 55}]}
+          - {k: longshade, z: back, who: ly, len: 110, w: 12, a: 0.7}
+          - {k: arcs, at: ly.footR, follow: 1, r: 12, n: 6}
+          - {k: arcs, at: ly.footL, follow: 1, r: 12, n: 6}
+          - {k: lines, n: 26, r: 130, x: 140, y: 170}
+  # 20. close: the ghost yawns, the light goes through him
+  - text: "Я сегодня уже умирал."
+    speaker: master
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 13}
+    visual:
+      template: stage2
+      shot: yawn
+      params:
+        place: rails
+        cam: [[0, "close:ghost", 0, io, {k: 0.92}], [0.05, "close:ghost", 1.9, io, {k: 1.05}]]
+        wind: 1.6
+        cast:
+          - {id: master, as: ghost, ghost: {a: 0.78, k: 0.5}, x: 128, dir: 1, emo: tired, look: [[0, [0.7, 0.1]], [{word: "уже"}, up], [{word: "умирал", edge: end, shift: -0.1}, cam]], pose: stand, poses: [[{word: "сегодня", shift: -0.05}, gasp, 0.3], [{word: "умирал", shift: 0.25}, stand, 0.3]], emos: [[{word: "сегодня"}, sleep], [{word: "умирал", shift: 0.35}, smirk]], acts: [[{word: "умирал", edge: end, shift: -0.1}, shrug]]}
+        fx:
+          - {k: railway, z: sky, place: bridge, pillar: 0, keys: [[0, 88], [2.03, 92, l]], load: [{scene: rails, frame0: 40}]}
+          - {k: glint, x: 135, y: 170, w: 90, h: 80, n: 5}
+  # 21. face: he breaks, white eats the frame
+  - text: "Спаси! Спаси меня!"
+    speaker: li_yao
+    pause_after: 0.3
+    sfx:
+      - {sound: "heartbeat, twice, very close", at: 0.1, level: 10}
+      - {sound: "tension rises and breaks off", at: {word: "Спаси", nth: 2, shift: -0.2}, dur: 1.1, level: 12, music_stop: true}
+    visual:
+      template: stage2
+      shot: save
+      params:
+        place: rails
+        cam: [[0, "close:ly"], [{word: "Спаси", nth: 2, shift: -0.05}, "face:ly", 0.18]]
+        wind: 2.6
+        cast:
+          - {id: liyao, as: ly, x: 135, gy: 326, dir: 1, dirs: [[0.05, -1, 0.22]], emo: fear, look: [[0, back], [0.35, [-0.7, -0.1]], [{word: "Спаси", nth: 2}, cam]], pose: stand, poses: [[{word: "Спаси", nth: 2, shift: -0.1}, pray, 0.2]], tearsFrom: {word: "Спаси", nth: 2}, emos: [[{word: "Спаси", shift: -0.05}, shout], [{word: "Спаси", edge: end, shift: 0.05}, shock], [{word: "Спаси", nth: 2, shift: -0.05}, shout]], acts: [[{word: "Спаси", edge: end}, shake]], shiver: 0.8}
+        fx:
+          - {k: railway, z: sky, place: bridge, pillar: 0, fr: 95, load: [{scene: rails, frame0: 70}]}
+          - {k: whiteedge, keys: [[0, 0.25], [{word: "Спаси", nth: 2}, 0.5], [{word: "меня", edge: end}, 1, i2]], r: 560}
+          - {k: white, t: 1.78, rise: 0.22, stay: 1}
+  # 22. the deal: the palm opens; the blow into the pillar; he flies off the rails, the train goes where he stood
+  - text: "По рукам."
+    speaker: master
+    pause_after: 2.4
+    cuts: 2
+    sfx:
+      - {sound: "energy charges in the wrist, rising hum", at: {word: "рукам", shift: -0.1}, level: 11}
+      - {sound: "fist breaks a stone pillar, heavy blast, rubble", at: {word: "рукам", edge: end, shift: 0.40}, level: 6}
+      - {sound: "train horn blast close, a dragon roar", at: {word: "рукам", edge: end, shift: 0.70}, level: 6}
+    visual:
+      template: stage2
+      shot: deal
+      params:
+        place: rails
+        cam: [[0, {x: 135, y: 226, z: 1.0}], [0.05, {x: 135, y: 214, z: 1.12}, 1.4]]
+        blur: 1
+        cast: []
+        props: [{k: palmown, opens: {word: "рукам", shift: 0.05}, arcs: [{word: "рукам", shift: 0.05}, 9]}]
+        fx:
+          - {k: white, t: 0, dur: 0.35}
+          - {k: railway, z: sky, place: bridge, pillar: 0, fr: 90, load: [{scene: rails, frame0: 60}]}
+          - {k: ring, x: 136, y: 220, t: {word: "рукам", shift: 0.08}, r: 130, dur: 0.6, w: 5}
+          - {k: rise, x: 135, y: 340, w: 200, h: 240, n: 34, fromT: {word: "рукам"}}
+        then:
+          - at: {word: "рукам", edge: end, shift: 0.08}
+            place: rails
+            cam: [[0, {x: 112, y: 234, z: 1.2}], [{word: "рукам", edge: end, shift: 0.40}, {x: 106, y: 230, z: 1.3}, 0.1]]
+            wind: 2
+            cast:
+              - {id: liyao, as: ly, x: 104, gy: 304, s: 0.27, dir: -1, emo: grit, look: [[0, [-0.9, -0.1]]], pose: wide+pushN, lead: arm, acts: [[{word: "рукам", edge: end, shift: 0.40}, push2, {at: [62, 200], pow: 2}], [{word: "рукам", edge: end, shift: 0.64}, shoved]], emos: [[{word: "рукам", edge: end, shift: 0.6}, shock]]}
+            fx:
+              - {k: railway, z: sky, place: bridge, fr: 93, hit: {word: "рукам", edge: end, shift: 0.40}, load: [{scene: rails, frame0: 60}]}
+              - {k: longshade, z: back, who: ly, len: 100}
+              - {k: arcs, at: ly.handR, follow: 1, r: 26, n: 9}
+              - {k: white, t: {word: "рукам", edge: end, shift: 0.40}, dur: 0.18}
+              - {k: shards, x: 58, y: 196, t: {word: "рукам", edge: end, shift: 0.40}, n: 60, v: 260, s: 1.7, c: "#4a64b8"}
+              - {k: ring, x: 58, y: 196, t: {word: "рукам", edge: end, shift: 0.40}, r: 130, dur: 0.5}
+          - at: {word: "рукам", edge: end, shift: 0.74}
+            place: rails
+            cam: {x: 135, y: 240, z: 1.0}
+            wind: 3
+            cast:
+              - {id: liyao, as: ly, x: 86, gy: 316, s: 0.3, dir: -1, emo: shout, look: [[0, [-0.8, 0]]], pose: spread, acts: [[{word: "рукам", edge: end, shift: 0.62}, fly, {dist: 78, h: 70, dur: 0.66}]], ord: 500}
+            fx:
+              - {k: sidetrain, z: back, t: {word: "рукам", edge: end, shift: 0.72}, load: [{scene: rails, frame0: 0}]}
+  # 23. mid: the print is taller than he is
+  - text: "Это… я сделал?"
+    speaker: li_yao
+    sfx:
+      - {sound: "rocks and rubble avalanche, falling stones", at: 0.0, dur: 1.3, level: 10}
+      - {sound: "last small stones fall, dust settles", at: 0.9, level: 12}
+    visual:
+      template: stage2
+      shot: print
+      params:
+        place: rails
+        cam: {x: 135, y: 240, z: 1.0}
+        wind: 3
+        cast:
+          - {id: liyao, as: ly, x: 178, gy: 316, s: 0.3, dir: -1, emo: shock, pose: lie, way: [[0, 164, 316], [0.3, 172, 316]], look: [[0, [-0.8, -0.3]]], poses: [[0.16, sitback, 0.28]], ord: 500}
+        fx:
+          - {k: sidetrain, z: back, t: -0.64, end: 0.30, load: [{scene: rails, frame0: 0}]}
+          - {k: dust, x: 190, y: 318, t: 0, dur: 0.9, w: 80}
+        then:
+          - at: 0.68
+            place: rails
+            cam: [[0, {x: 126, y: 236, z: 1.12}], [0.7, {x: 135, y: 240, z: 1.0}, 1.3]]
+            cast:
+              - {id: liyao, as: ly, x: 164, gy: 312, s: 0.27, dir: -1, emo: awe, pose: sitback, look: [[0, [-0.8, -0.5]], [{word: "сделал", shift: -0.1}, down]], poses: [[{word: "сделал", shift: -0.15}, sit+lookN, 0.35]], emos: [[{word: "сделал"}, fear]], acts: [[1.0, shake], [1.6, nod]], shiver: 0.4}
+            fx:
+              - {k: railway, z: sky, place: bridge_hit, fr: 0, lamp: 0, hit: 0, px: 2, ps: 0.98, py: 308, load: [{scene: rails, frame0: 0}]}
+              - {k: dust, x: 60, y: 312, t: 0.3, dur: 2.2, w: 130, h: 60}
+              - {k: shards, x: 56, y: 120, t: 0.72, n: 14, v: 60, s: 1.4, c: "#4a64b8"}
+              - {k: shards, x: 62, y: 150, t: 1.4, n: 10, v: 50, s: 1.2, c: "#4a64b8"}
+  # 24. close: "me", and for a moment his eyes are not his
+  - text: "Нет. Это сделал я."
+    speaker: master
+    pause_after: 0.35
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", level: 12}
+      - {sound: "heartbeat, twice, very close", at: {word: "я", shift: -0.12}, level: 9.5}
+    visual:
+      template: stage2
+      shot: me
+      params:
+        place: rails
+        cam: [[0, "two:ghost,ly", 0, io, {k: 1.0}], [0.05, "two:ghost,ly", 1.4, io, {k: 1.16}], [{word: "я", shift: -0.12}, "face:ly", 0.14]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 104, gy: 340, s: 0.3, dir: 1, in: [0, 0.3], emo: calm, look: ly, pose: stand, way: [[0.05, 84, 340], [0.7, 110, 340]], emos: [[{word: "Это"}, smirk]], acts: [[{word: "Нет", shift: 0.05}, shake]], ord: 100}
+          - {id: liyao, as: ly, x: 172, dir: 1, emo: worry, look: [[0, down], [0.5, [-0.6, 0]], [{word: "я", shift: -0.1}, cam]], pose: stand+lookN, acts: [[0.4, flinch]], emos: [[{word: "я", shift: -0.12}, evil, 0.08], [2.2, shock, 0.1]], lead: [[{word: "я", shift: -0.12}, eyes], [2.2, null]]}
+        fx:
+          - {k: railway, z: sky, place: bridge_hit, fr: 0, lamp: 0, hit: 0, load: [{scene: rails, frame0: 0}]}
+  # 25. the palm: the thumb goes black, the other four twitch in turn
+  - text: "Рука моя. Ещё четыре куска — и весь мой."
+    speaker: master
+    sfx:
+      - {sound: "a finger turns to black stone, dull thud and a thin glass ring", at: {word: "моя"}, level: 9}
+      - {sound: "knuckles crack, electric snap of a fist", at: {word: "четыре", shift: 0.0}, level: 13}
+    visual:
+      template: stage2
+      shot: palm
+      params:
+        place: rails
+        cam: {x: 135, y: 221, z: 1}
+        blur: 1
+        cast: []
+        props:
+          - {k: palmown, rise: [0, 0.3], dead: [[0, [0, 0, 0, 0, 0]], [{word: "моя"}, [1, 0, 0, 0, 0], 0.5]], tw: [{word: "четыре", shift: -0.05}, {word: "четыре", shift: 0.2}, {word: "четыре", shift: 0.45}, {word: "четыре", shift: 0.7}], untilT: {word: "мой", edge: end, shift: 0.5}}
+        fx:
+          - {k: railway, z: sky, place: bridge_hit, fr: 0, lamp: 0, pillar: 0, load: [{scene: rails, frame0: 0}]}
+          - {k: ring, x: 190, y: 220, t: {word: "моя"}, r: 90, dur: 0.6, w: 4}
+          - {k: heart, x: 138, y: 262, r: 26, v: 9, t: {word: "весь"}, untilT: 3.75}
+  # 26. the same palm: the number burns, then only the number is left
+  - text: "Через сто дней здесь останется кто-то один."
+    speaker: master
+    sfx:
+      - {sound: "metal burns into skin, short hiss", at: {word: "сто"}, level: 10}
+      - {sound: "single deep dramatic hit, low boom", at: {word: "один"}, level: 9.5, music_stop: true}
+    visual:
+      template: stage2
+      shot: palm2
+      params:
+        place: rails
+        cam: [[0, {x: 135.5, y: 229.5, z: 1.4}], [0.05, {x: 135.7, y: 232.9, z: 1.7}, 2.6]]
+        blur: 1
+        cast: []
+        props:
+          - {k: palmown, x: 122, y: 354, s0: 1.35, dead: [1, 0, 0, 0, 0], days: 100, daysT: {word: "сто"}, tw: [{word: "останется"}, {word: "останется", shift: 0.12}, {word: "останется", shift: 0.24}, {word: "останется", shift: 0.36}]}
+        fx:
+          - {k: railway, z: sky, place: bridge_hit, fr: 0, lamp: 0, pillar: 0, load: [{scene: rails, frame0: 0}]}
+          - {k: sparks, x: 137, y: 250, t: {word: "сто"}, n: 40}
+          - {k: ring, x: 137, y: 250, t: {word: "сто"}, r: 80, dur: 0.5, w: 4}
+          - {k: steam, x: 137, y: 236, w: 60, h: 80, n: 12, t: {word: "сто", shift: 0.1}, out: [2.0, 0.6]}
+          - {k: onlynumber, n: 100, size: 1.35, x: 127, y: 254, t: {word: "один"}}
+  # 27. wide: his own hand waves to the viewer
+  - text: "Остальное заберу в следующей серии."
+    speaker: master
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 12}
+      - {sound: "sword hilt caught in a hand, quick whoosh rising", at: 0.05, level: 11}
+      - {sound: "tension rises and breaks off", at: {word: "следующей"}, level: 11}
+    visual:
+      template: stage2
+      shot: end
+      params:
+        season: {icon: {k: palm, dead: [1, 0, 0, 0, 0], text: "ОСТАЛОСЬ 100 ДНЕЙ", fly: [0, 0.45]}}
+        place: rails
+        cam: [[0, {x: 140, y: 200, z: 1.45}], [0.1, {x: 146, y: 196, z: 1.62}, 4]]
+        cast:
+          - {id: master, as: ghost, ghost: true, out: [2.95, 0.7], x: 98, gy: 380, s: 0.32, dir: 1, emo: smirk, look: ly, pose: proud, ord: 100, acts: [[0.5, nod]], emos: [[{word: "следующей"}, happy]]}
+          - {id: liyao, as: ly, x: 164, gy: 330, dir: 1, emo: fear, look: [[0, [0.3, 0.6]], [1.0, [0.6, 0.1]]], pose: stand, lead: arm, shiver: 0.4,
+             armR: [[0, lookN], [0.6, elbow5N, 0.25], [0.95, byeA, 0.24], [1.25, byeB, 0.24], [1.55, byeA, 0.24], [1.85, byeB, 0.24], [2.15, byeA, 0.24], [2.45, byeB, 0.24], [2.75, byeA, 0.24], [3.05, byeB, 0.24], [3.35, byeA, 0.24], [3.65, byeB, 0.24], [3.95, byeA, 0.24]], armL: [[0, null], [1.5, armholdF, 0.3], [2.6, null, 0.3], [3.2, armholdF, 0.3]], emos: [[0.9, shock], [2.4, worry]], acts: [[0.6, flinch], [2.7, shake], [3.5, flinch]]}
+        fx:
+          - {k: railway, z: sky, place: bridge_hit, fr: 0, lamp: 0, hit: 0, load: [{scene: rails, frame0: 0}]}
+        plates: [{t: {word: "следующей"}, x: 156, y: 62, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48}]

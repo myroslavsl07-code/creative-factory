@@ -1,0 +1,11 @@
+{
+  "sound": "heavy landing, wooden boards crack",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-landing-wooden-boards-crac-c4d76b.wav: land/heavy (1.06 s, peak at 0.02 s, -15 LUFS, clean) [heavy landing]",
+    "also: slapstick/crack, land/soft, book/close",
+    "not understood: boards, crack"
+  ]
+}

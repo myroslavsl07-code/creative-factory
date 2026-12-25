@@ -1,0 +1,12 @@
+{
+  "sound": "comic slide whistle, up and down",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-comic-slide-whistle-up-and-down-2fb364.wav: recipe/comic_slide_whistle_up_and_down (1.03 s, peak at 0.56 s, -14 LUFS, clean) [built]",
+    "built from: whistle/person; slide/paper; whoosh/soft (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 1.03 s, hit at 0.56 s, 3.6 kHz bright, 7.1 onsets/s; the nearest real design whistle/person: 1.03 s, hit at 0.56 s, 3.9 kHz, 4.4 onsets/s"
+  ]
+}

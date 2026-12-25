@@ -1,0 +1,12 @@
+{
+  "sound": "furious typing on glass, sparks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-furious-typing-on-glass-sparks-c12e84.wav: keyboard/desktop (3.28 s, peak at 0.28 s, -17 LUFS, clean) [typing]",
+    "played: 15 events as a type at 4.8 a second; one event: events=1 or \"a single ...\"",
+    "also: keyboard/laptop, keyboard/mechanical, keyboard/space",
+    "not understood: furious, sparks"
+  ]
+}

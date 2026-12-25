@@ -1,0 +1,11 @@
+{
+  "sound": "small electronic screen hum, dead silence around",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-small-electronic-screen-hum-dead-9a950f.wav: room_tone/quiet (20.00 s, peak at 9.67 s, -22 LUFS, seamless loop, clean) [hum, silence]",
+    "not in this sound: dead",
+    "also: lose/descend, hit/drop, coin/drop"
+  ]
+}

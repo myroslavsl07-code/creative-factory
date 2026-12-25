@@ -1,0 +1,11 @@
+{
+  "sound": "soft key clicks, one by one",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-soft-key-clicks-one-by-one-42c193.wav: keyboard/mechanical (0.32 s, peak at 0.02 s, -18 LUFS, clean) [key clicks]",
+    "played: one event; the action: events=<n> or say it (\"footsteps\", \"knocking\", \"three knocks\")",
+    "also: keyboard/desktop, keyboard/laptop, keyboard/space"
+  ]
+}

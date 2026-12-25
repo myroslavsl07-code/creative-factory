@@ -1,0 +1,11 @@
+{
+  "sound": "giant clown shoes slap on wooden boards, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-giant-clown-shoes-slap-on-wooden-02e14c.wav: slapstick/crack (0.65 s, peak at 0.01 s, -16 LUFS, clean) [boards, slap]",
+    "also: hit/slap, hit/wood, hit/drop",
+    "not understood: clown, shoes, comic"
+  ]
+}

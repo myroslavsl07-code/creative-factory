@@ -1,0 +1,12 @@
+{
+  "sound": "an old lamp is lit, soft flare",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-an-old-lamp-is-lit-soft-flare-d5f7ac.wav: recipe/an_old_lamp_is_lit_soft_flare (2.62 s, peak at 0.06 s, -16 LUFS, clean) [built]",
+    "built from: shine/match; gas_stove/ignite; match/light (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 2.62 s, hit at 0.06 s, 5.6 kHz bright, 2.6 onsets/s; the nearest real design switch/light: 0.25 s, hit at 0.02 s, 3.0 kHz, 0 onsets/s"
+  ]
+}

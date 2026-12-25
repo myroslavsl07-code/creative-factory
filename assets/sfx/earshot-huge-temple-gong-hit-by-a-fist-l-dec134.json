@@ -1,0 +1,11 @@
+{
+  "sound": "huge temple gong hit by a fist, long vibration, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-temple-gong-hit-by-a-fist-l-dec134.wav: gong/hit (14.10 s, peak at 0.70 s, -14 LUFS, clean) [gong, hit]",
+    "also: hit/drop, hit/crit, hit/punch",
+    "not understood: temple, comic"
+  ]
+}

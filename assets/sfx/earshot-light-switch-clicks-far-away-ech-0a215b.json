@@ -1,0 +1,11 @@
+{
+  "sound": "light switch clicks far away, echo",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-light-switch-clicks-far-away-ech-0a215b.wav: switch/wall (0.63 s, peak at 0.19 s, -16 LUFS, clean) [light switch, clicks]",
+    "played: one event; the action: events=<n> or say it (\"footsteps\", \"knocking\", \"three knocks\")",
+    "also: switch/lamp, switch/light, switch/small"
+  ]
+}

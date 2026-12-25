@@ -1,0 +1,10 @@
+{
+  "sound": "one spoon stirs in a tin cup",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-one-spoon-stirs-in-a-tin-cup-7a4ccf.wav: spoon/stir (2.07 s, peak at 0.49 s, -19 LUFS, clean) [spoon, cup, stirs]",
+    "also: note/kalimba, rain/tin_roof, pluck/kalimba"
+  ]
+}

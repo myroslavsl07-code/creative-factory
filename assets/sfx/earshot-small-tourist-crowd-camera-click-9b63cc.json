@@ -1,0 +1,11 @@
+{
+  "sound": "small tourist crowd, camera clicks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-small-tourist-crowd-camera-click-9b63cc.wav: camera/shutter (0.35 s, peak at 0.10 s, -15 LUFS, clean) [camera, clicks]",
+    "also: shutter/dslr, shutter/film, shutter/mirror",
+    "not understood: tourist, crowd"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "a table shakes, clothes tugged, comic struggle",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-table-shakes-clothes-tugged-co-384f65.wav: cloth/flag (1.13 s, peak at 0.33 s, -20 LUFS, clean) [clothes]",
+    "also: tambourine/shake, whoosh/cloth, cloth/rustle",
+    "not understood: table, shakes, tugged, comic, struggle"
+  ]
+}

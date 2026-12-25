@@ -1,0 +1,12 @@
+{
+  "sound": "heavy rain on stone, thousands of voices whisper far away",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-rain-on-stone-thousands-of-2c0ca2.wav: rain/street (20.00 s, peak at 9.29 s, -22 LUFS, seamless loop, clean) [stone, rain]",
+    "also: rain/roof, rain/leaves, rain/tent",
+    "not followed: \"heavy\"; this sound has no control of its hardness and plays as designed",
+    "not understood: thousands, voices, whisper"
+  ]
+}

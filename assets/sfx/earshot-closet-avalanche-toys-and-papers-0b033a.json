@@ -1,0 +1,11 @@
+{
+  "sound": "closet avalanche, toys and papers fall, squeaky toy, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-closet-avalanche-toys-and-papers-0b033a.wav: recipe/avalanche (6.91 s, peak at 2.00 s, -14 LUFS, clean) [recipe]",
+    "built from: thunder/roll (-7 semitones); whoosh_big/deep (-5 semitones); break/rock (-5 semitones, 4 times); brown noise (under 120 to 300 Hz)",
+    "built from parts by the cookbook recipe avalanche: no design of the catalogue is this sound; `earshot recipe avalanche` prints the recipe to change; the nearest designs: rumble/quake, toy/squeak, paper/ball (sound=<id>)"
+  ]
+}

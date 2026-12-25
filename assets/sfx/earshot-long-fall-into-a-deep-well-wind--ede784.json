@@ -1,0 +1,12 @@
+{
+  "sound": "long fall into a deep well, wind goes up",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-long-fall-into-a-deep-well-wind--ede784.wav: wind/gale (20.00 s, peak at 13.09 s, -22 LUFS, seamless loop, clean) [wind]",
+    "also: wind/mountain, wind/open, wind/trees",
+    "not followed: \"long\"; say the length in seconds instead (\"0.3 seconds\")",
+    "not understood: well"
+  ]
+}

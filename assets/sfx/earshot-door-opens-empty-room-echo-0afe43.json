@@ -1,0 +1,11 @@
+{
+  "sound": "door opens, empty room echo",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-door-opens-empty-room-echo-0afe43.wav: door/opening (2.20 s, peak at 0.13 s, -22 LUFS, clean) [door opens]",
+    "not in this sound: empty room",
+    "also: door/open, door/creak, door/shut"
+  ]
+}

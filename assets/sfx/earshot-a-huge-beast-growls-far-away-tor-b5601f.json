@@ -1,0 +1,12 @@
+{
+  "sound": "a huge beast growls far away, torn paper flaps in the wind",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-huge-beast-growls-far-away-tor-b5601f.wav: recipe/monster_growl (3.38 s, peak at 0.24 s, -20 LUFS, clean) [recipe]",
+    "built from: lion/roar (-9 semitones, under 3000 Hz); snore/person (-10 semitones, under 3000 Hz); pig/oink (-15 semitones, under 3000 Hz)",
+    "built from parts by the cookbook recipe monster_growl: no design of the catalogue is this sound; `earshot recipe monster_growl` prints the recipe to change; the nearest designs: paper/rip, paper/tear, paper/page (sound=<id>)",
+    "as asked: far away (in a hall, duller and 6 dB softer)"
+  ]
+}

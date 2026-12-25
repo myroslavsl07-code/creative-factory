@@ -1,0 +1,10 @@
+{
+  "sound": "door closes very gently, small click",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-door-closes-very-gently-small-cl-bab3be.wav: door/shut (1.81 s, peak at 0.84 s, -20 LUFS, clean) [door closes, click]",
+    "also: door/close, door/opening, door/open"
+  ]
+}

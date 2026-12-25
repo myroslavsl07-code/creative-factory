@@ -1,0 +1,11 @@
+{
+  "sound": "single raindrops on wet cloth, empty silence",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-single-raindrops-on-wet-cloth-em-cda13a.wav: rain/window (12.00 s, peak at 8.95 s, -22 LUFS, seamless loop, clean) [raindrops, silence]",
+    "no single raindrops on wet cloth: rain/window is the nearest surface; also: rain/leaves (soft rain falling on leaves), rain/roof (rain drumming on a roof), rain/street (summer rain falling on a terrace). Name one with sound=<id>",
+    "not understood: cloth, empty"
+  ]
+}

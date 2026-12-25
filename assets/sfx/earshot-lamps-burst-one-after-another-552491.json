@@ -1,0 +1,12 @@
+{
+  "sound": "lamps burst one after another",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-lamps-burst-one-after-another-552491.wav: switch/light (0.25 s, peak at 0.02 s, -20 LUFS, clean) [lamps]",
+    "not in this sound: burst",
+    "also: explosion/far, explosion/near, explosion/huge",
+    "not understood: another"
+  ]
+}
