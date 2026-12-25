@@ -161,6 +161,12 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("voice", help="voice every line with the free draft voice, no picture: fills the take cache for `make --draft`")
     p.add_argument("storyboard")
     p.add_argument("--draft", action="store_true", help="required: only the free local voice is pre-warmed, never a paid one")
+    p = sub.add_parser("new-voice", help="voices for heroes out of descriptions (assets/voices/<name>.yaml): 3 samples each, the best one is chosen by measure")
+    p.add_argument("yaml", nargs="+", type=Path)
+    p.add_argument("--project", required=True, type=Path)
+    p.add_argument("--out", type=Path, help="where all the samples go (default: PROJECT/assets/voices/_tries)")
+    p.add_argument("--takes", type=int, default=3)
+    p.add_argument("--pick", nargs="*", default=[], help="samples of an earlier run chosen by ear: ding_13.wav")
     p = sub.add_parser("frames", help="frames of a finished video per scene with its line (QA)")
     p.add_argument("run_dir")
     p.add_argument("--variant", default="v01")
@@ -499,6 +505,11 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(prewarm.report(res))
         return 0
+    if a.cmd == "new-voice":
+        from . import qwen_voice
+        voice = (project.load(a.project).get("voice") or {}).get("draft") or {}
+        put = a.project / "assets" / "voices"
+        return qwen_voice.design(a.yaml, a.out or put / "_tries", put, voice, a.takes, a.pick)
     if a.cmd == "frames":
         from . import sheets
         for page in sheets.pages(sheets.run_frames(a.run_dir, a.variant, scenes=sheets.scene_set(a.scenes))):

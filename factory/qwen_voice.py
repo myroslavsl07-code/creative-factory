@@ -93,6 +93,13 @@ def spoken(jobs: list[Path], voice: dict):
         yield tickets[t], res
 
 
+def design(yamls: list[Path], out: Path, put: Path, voice: dict, takes: int = 3, pick: list[str] = ()) -> int:
+    """`factory new-voice`: see qwen_design.py."""
+    cmd = [str(python_of(voice)), "-X", "utf8", str(ROOT / "factory" / "qwen_design.py"), *(str(Path(y).resolve()) for y in yamls)]
+    return subprocess.run([*cmd, "--home", str(python_of(voice).parent.parent.parent), "--out", str(Path(out).resolve()), "--put", str(Path(put).resolve()),
+                           "--takes", str(takes), "--pick", *pick], cwd=ROOT).returncode
+
+
 def synthesize(beats: list[dict], out_dir: Path, voice: dict) -> dict:
     if not available(voice):
         raise RuntimeError(f"Qwen voice: no engine in {python_of(voice).parent.parent.parent} (venv, VoiceDesign, Base; `voice.draft.home`)")

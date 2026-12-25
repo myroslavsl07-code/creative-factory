@@ -82,7 +82,7 @@ Commands the agents use:
   (`assets/voices/<name>.wav` + `.yaml`) and every line is played by `voice_direct` of its scene, in English: the mood, the tempo, the
   stressed word. The model runs on the graphics card in its own environment (`voice.draft.home`), about 5 minutes for a new episode; takes
   are kept in `.cache/draft_voice/qwen`. `voice_log.txt` of the run gives the melody of every line in semitones: a line under 8 is flat, give it
-  a livelier direction. Setup and rules of a sample: `docs/project_settings.md`, section 5.
+  a livelier direction; «LISTEN: maybe a wrong stress» there names a word to listen to. A voice for a new hero: `factory new-voice`. Setup and rules of a sample: `docs/project_settings.md`, section 5.
 
 ## Hard rules
 
