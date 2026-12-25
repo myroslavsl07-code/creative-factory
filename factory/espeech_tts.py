@@ -268,6 +268,10 @@ def best_takes(lines: list[dict], job: dict, use_cache: bool, clock: dict) -> tu
             queue.append((ln, 0))
     if not queue:
         return done, sr
+    if "card" not in _KEPT:                          # the graphics card is for one at a time (gpu_queue.py); it is given back when this process ends
+        import gpu_queue
+        _KEPT["card"] = gpu_queue.card()
+        _KEPT["card"].__enter__()
     t0 = time.monotonic()                            # the models load at the first line that is not in the cache
     tts = _KEPT.get(nfe) or Synth(Path(job["ref"]), nfe)
     _KEPT[nfe] = tts                                 # the next job of this process does not load it again
