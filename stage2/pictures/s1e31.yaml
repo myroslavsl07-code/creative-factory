@@ -280,7 +280,7 @@ scenes:
               - {k: claw31, at: sh.handN, dx: 2, dy: 1, s: [[0, 0.5], [{word: "будешь", shift: -0.1}, 0.5], [{word: "будешь", shift: 0.3}, 1.0, 0.3]], an: [[0, 2.95], [{word: "просить", shift: 0}, 2.6, 0.5]], grab: [[0, 0], [{word: "просить", shift: 0.05}, 1, 0.55]], fromT: {word: "будешь", shift: -0.05}, clip: [168, 40, 110, 190], z: mid}
               - {k: tint, t: [2.3, 3.0, 3.8], c: ["#ff5f86", "#8fd8ff", "#c9b8ff"], x: 130, y: 110, a: 0.3}
     sfx:
-      - {sound: 'wind of a great height, fireworks far away', level: 9.0}
+      - {sound: 'wind of a great height, fireworks far away', level: 9.0, dur: 4.5}
       - {sound: "ghost appears, hollow airy whoosh", at: {word: "будешь", shift: -0.1}, level: 10.0}
   # 11. LOOK: Общий. Коридор в голове, двери вповалку. Под сорванной дверью «ДРУЗЬЯ» лежит настоящий Ли Яо, видно только руку. Рука не шевелится.
   - text: "Попроси — и она не упадёт."
@@ -309,7 +309,7 @@ scenes:
           - {k: eyedot, at: sh.eyeF, r: 6, t: {word: "Попроси", shift: 0}, z: mid}
           - {k: steam, x: 135, y: 300, w: 100, h: 30}
     sfx:
-      - {sound: echo of a deep voice in a long corridor, level: 11.0}
+      - {sound: echo of a deep voice in a long corridor, level: 11.0, dur: 2.9}
   # 12. LOOK: Крупно. Дин Линдан смотрит на салют, в руке у неё куриная косточка.
   - text: "Ты чего такой тихий?"
     speaker: ding
@@ -330,7 +330,7 @@ scenes:
           - {k: salute, x: 124, y: 82, t: 0.05, r: 14, every: 0.9, w: 24, h: 10, z: back}
           - {k: tint, t: [0.05, 0.5, 1.2, 1.7], c: ["#ff5f86", "#8fd8ff", "#c9b8ff"], x: 100, y: 120, r: 160, a: 0.32}
     sfx:
-      - {sound: "distant heavy explosion, dull boom", at: 0.05, level: 13.0, dur: 1.4}
+      - {sound: "distant heavy explosion, dull boom", at: 0.05, level: 18.0, dur: 1.4}
   # 13. LOOK: Двое. Чёрная ладонь ложится ей на спину. Под ногой у неё осыпается край.
   - text: "Всё хорошо. Это же я."
     speaker: li_yao
@@ -419,7 +419,7 @@ scenes:
           - {id: ding_lingdang, as: ding, x: 120, dir: -1, dirs: [[0.12, 1, 0.35]], pose: stand, emo: calm, look: fwd, emos: [[0.3, evil, 0.3]], poses: [[{word: "удавился", shift: 0.1}, "stand+fistN+fistF+cr=-0.3+hr=-0.45", 0.5]]}
         fx: [{k: tint, t: [0.5, 1.4], c: ["#ff5f86", "#ff5f86"], a: 0.34}]
     sfx:
-      - {sound: 'knuckles crack, electric snap of a fist', at: {word: удавился}, level: 10.0}
+      - {sound: 'knuckles crack, electric snap of a fist', at: {word: удавился}, level: 16.0}
   # 17. LOOK: Двое. Белая вспышка на стыке двух лбов. Второй кадр: Ли Яо отлетает от края на середину крыши, Дин Линдан трёт лоб.
   - text: "Отдай его!"
     speaker: ding

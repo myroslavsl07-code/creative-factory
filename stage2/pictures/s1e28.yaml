@@ -599,7 +599,7 @@ scenes:
           - {id: liyao_tied, as: l2, x: 135, dir: 1, pose: "stand+hp=0.15", gest: 0, idle: 0, talk: 1, emo: worry, look: cam, clip: [-60.5, 0, 200, 480], noshadow: 1, emos: [[{word: "я", shift: -0.05}, evil, 0.15], [{word: "не", edge: end}, worry, 0.25]]}
         fx: [{k: half28, x: [[0, 121], [0.04, 135.6, 0.46], [{word: "скажу", shift: -0.1}, 139.5, 0.4]], side: -1, a: [[0, 0.9], [{word: "я", shift: -0.1}, 0.5, 0.3], [{word: "не", edge: end}, 0.88, 0.4]], eye: "l2.eyeN", ex: -2.2, ey: -0.6, burn: [[{word: "завтра", shift: 0.02}, {word: "завтра", shift: 0.10}, 0.05, 0.9], [{word: "завтра", shift: 0.24}, {word: "завтра", shift: 0.34}, 0.05, 1], [{word: "я", shift: -0.05}, {word: "не", edge: end}]]}]
     sfx:
-      - {sound: "cold breath behind the ear, ice creaks", at: {word: я, shift: -0.05}, dur: 1.6, level: 9}
+      - {sound: "cold breath behind the ear, ice creaks", at: {word: я, shift: -0.05}, dur: 0.9, level: 12}
   # 20. LOOK: Крупно. Дин Линдан перестаёт жевать.
   - text: "А как я пойму?"
     speaker: ding

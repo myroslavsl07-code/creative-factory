@@ -409,7 +409,7 @@ scenes:
           - {k: ring, x: 150, y: 178, r: 70, t: {word: "один", shift: 0.02}, z: front}
           - {k: dust, x: 135, y: 330, w: 240, h: 50, n: 16, s: 1.2}
     sfx:
-      - {sound: 'school loudspeaker crackles, a gong', level: 11.0}
+      - {sound: 'school loudspeaker crackles, a gong', level: 11.0, dur: 5.0}
       - {sound: 'metal pieces falling and clattering on the ground', at: 0.8, level: 13.0}
       - {sound: 'heavy bag and body fall flat, apples roll, comic', at: 1.1, level: 13.0}
   # 15. the last one is his
@@ -519,7 +519,7 @@ scenes:
               - {k: dust, x: 172, y: 204, t: 2.66, dur: 0.6, w: 50, h: 34, n: 14}
     sfx:
       - {sound: 'knuckles crack one after another, comic', level: 10.0}
-      - {sound: 'fist breaks a stone pillar, heavy blast, rubble', at: 2.66, level: 14.0}
+      - {sound: 'fist breaks a stone pillar, heavy blast, rubble', at: 2.66, level: 14.0, dur: 0.9}
   # 18. listen to them!
   - text: "Слушай их! Это умные люди!"
     speaker: master
@@ -556,7 +556,7 @@ scenes:
               - {k: sparks, x: 117, y: 170, n: 14, t: 2.0, z: front}
               - {k: dust, x: 118, y: 324, t: 2.1, dur: 0.6, w: 130, h: 26, n: 12, s: 0.9}
     sfx:
-      - {sound: 'ghost appears, hollow airy whoosh', at: 0.1, level: 13.0}
+      - {sound: 'ghost appears, hollow airy whoosh', at: 0.1, level: 16.0, dur: 0.6}
       - {sound: heavy comic slap punch hit, at: 1.98, level: 8.0}
       - {sound: 'dishes clatter, crab shell crunches, comic', at: 2.35, level: 14.0}
   # 19. "I surrender"

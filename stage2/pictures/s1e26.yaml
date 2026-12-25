@@ -528,7 +528,7 @@ scenes:
           - {id: helian_b3, as: he, x: 158, gy: 330, s: 0.22, under: mid, dir: 1, pose: "slump+hr=0.3", emo: sleep, lead: arm, leadA: 0.25, talk: 1, look: [[0, down], [{word: звал, shift: -0.05}, cam], [{word: звал, shift: 0.42}, [-0.95, 0.1]]], emos: [[{word: звал, shift: -0.05}, shock, 0.05], [{word: звал, shift: 0.45}, suspect, 0.2]], poses: [[{word: звал, shift: -0.08}, "stand+hr=-0.1", 0.12], [{word: звал, shift: 0.42}, "stand+hr=-0.04+cr=-0.1", 0.24]]}
         fx: [{k: steam, x: 158, y: 262, w: 120, h: 40, n: 9}, {k: eyes26, who: he, a: 0.18, from: {word: звал, shift: -0.03}}]
     sfx:
-      - {sound: 'ghost appears, hollow airy whoosh', at: 0.08, level: 8.0}
+      - {sound: 'ghost appears, hollow airy whoosh', at: 0.08, level: 8.0, dur: 1.4}
   # 20. LOOK: Общий. Двор худшей школы в снегу. Хулиганы гуськом несут за Ли Яо сумку с инструментами. На куче железа, бывшем силомере, из-под снега пробился один цветок.
   - text: "Он нам ещё и котёл починил."
     speaker: headmistress
@@ -573,8 +573,8 @@ scenes:
               - {k: boiler26, x: 104, y: 308, s: 0.36, ord: 300, new: 1}
             fx: [{k: snow}, {k: jet26, x: 104, y: 132, a: -1.57, t: 0, w: 46, r: 11}]
     sfx:
-      - {sound: 'crystal chime glissando, magic writing in the air', at: 0.05, level: 11.0}
-      - {sound: 'busy forge, hammer rings, a queue murmurs', at: 0.4, level: 14.0}
+      - {sound: 'crystal chime glissando, magic writing in the air', at: 0.05, level: 16.0}
+      - {sound: 'busy forge, hammer rings, a queue murmurs', at: 0.4, level: 16.0}
   # 21. LOOK: Общий. Вечер, ужин. Ли Яо с ложкой перед маленьким телевизором. На экране Ведущий с мохнатым микрофоном и Хэлиан, рука в белой перчатке до локтя.
   - text: "Надежда города, Хэлиан Ли! Ваш девиз?"
     speaker: anchor

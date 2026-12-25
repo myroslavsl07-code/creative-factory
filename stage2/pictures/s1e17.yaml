@@ -434,9 +434,9 @@ scenes:
             fx: [{k: under, x: 168, y: 316, t: 3.4, dur: 1.9, r: 130, z: mid}, {k: bolt, x0: 236, y0: 40, x1: 214, y1: 262, t: 4.2, g: 0.45, z: back}, {k: rain, splash: 330}]
     sfx:
       - {sound: "giant paw rises, wind pulls up", at: 0.5, level: 9}
-      - {sound: "close lightning strike, sharp thunder crack", at: 0.7, level: 12, dur: 2.0}
-      - {sound: "heartbeat, twice, very close", at: {word: "Беги", nth: 2}, level: 10}
-      - {sound: "close lightning strike, sharp thunder crack", at: 4.2, level: 11, dur: 1.2}
+      - {sound: "close lightning strike, sharp thunder crack", at: 0.7, level: 15, dur: 2.0}
+      - {sound: "heartbeat, twice, very close", at: {word: "Беги", nth: 2}, level: 14}
+      - {sound: "close lightning strike, sharp thunder crack", at: 4.2, level: 18, dur: 1.2}
   - text: "Дед! Чего ты молчишь?!"
     speaker: li_yao
     visual:

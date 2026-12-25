@@ -562,7 +562,7 @@ scenes:
     sfx:
       - {"sound": "rain falls on leaves, soft", "at": 0, "level": 18, "dur": 4.5, "loop": true}
       - {sound: "black stone turns back to skin, reversed glass ring", at: {word: "забери"}, level: 8}
-      - {sound: "heartbeat, twice, very close", at: {word: "Жмёт", edge: end, shift: 0.04}, level: 9}
+      - {sound: "heartbeat, twice, very close", at: {word: "Жмёт", edge: end, shift: 0.04}, level: 9, dur: 0.8}
   - text: "Дед?.."
     speaker: li_yao
     pause_after: 1.0
@@ -584,7 +584,7 @@ scenes:
         props: []
         fx: [{k: rainx, n: 110, scr: 1}]
     sfx:
-      - {sound: "swarm of paper wings fluttering, tiny chimes", at: 0.1, level: 13}
+      - {sound: "swarm of paper wings fluttering, tiny chimes", at: {word: "Дед", edge: end, shift: 0.05}, level: 13}
       - {sound: "single deep dramatic hit, low boom", at: {word: "Дед", edge: end, shift: 0.3}, level: 11, music_stop: 1}
   - text: "Продолжение следует. Обещаю."
     pause_after: 1.3

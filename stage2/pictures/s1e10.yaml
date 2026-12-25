@@ -467,8 +467,8 @@ scenes:
         props: [{k: folds10, at: ly.handR, ox: -5, s: 0.27, ord: 350, fromT: 1.66}]
         fx: [{k: crater10, z: back, x: 184, y: 168, r: 22, t: -9}, {k: dust, x: 112, y: 322, t: {word: "домой", edge: end, shift: 0.0}, w: 70}, {k: arm10, who: ly, fromT: {word: "домой", edge: end, shift: -0.26}}]
     sfx:
-      - {sound: bright hopeful chord swell, level: 11.0}
-      - {sound: 'sudden stop, cloth stretched tight', at: {word: домой, edge: end, shift: -0.05}, level: 9.0}
+      - {sound: bright hopeful chord swell, level: 11.0, dur: 2.1}
+      - {sound: 'sudden stop, cloth stretched tight', at: {word: домой, edge: end, shift: -0.05}, level: 9.0, dur: 0.4}
   # 22. Крупно: чёрная рука захлопнулась на вороте. Потом двое: рука вытянута до предела, Ли Яо всем телом тянет в другую сторону, Хэлиан хватается за неё
   - text: "Дед?.. Я не просил!"
     speaker: li_yao
@@ -493,7 +493,7 @@ scenes:
             props: [{k: folds10, at: ly.handR, ox: -5, s: 0.27, ord: 350}]
             fx: [{k: crater10, z: back, x: 184, y: 168, r: 22, t: -9}, {k: arm10, who: ly}, {k: dust, x: 124, y: 322, t: {word: "просил", shift: 0.06}, w: 60}]
     sfx:
-      - {sound: electric arcs crackle around a fist, level: 13.0}
+      - {sound: electric arcs crackle around a fist, at: 0.75, level: 15.0}
   # 23. Дед смотрит на Хэлиана, глаза белые
   - text: "Он бы тебя добил."
     speaker: master

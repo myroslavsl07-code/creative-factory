@@ -623,7 +623,7 @@ scenes:
               - {k: sold14, z: back}
               - {k: drop14, item: bunbit14, from: zh.handN, t: {word: "дышат", shift: 0.2}, dx: -2, dy: -4, vx: -10, vy: -46, g: 300, s: 0.216, spin: -3.4}
     sfx:
-      - {sound: 'slow deep breathing of something huge under the ground', at: 1.36, level: 8.0}
+      - {sound: 'slow deep breathing of something huge under the ground', at: 1.8, level: 8.0}
       - {sound: 'wooden stool bonk, comic', at: {word: "дышат", shift: 0.62}, level: 14.0, dur: 0.5}
   # 22. Sooty hands part the torn turf: under it there is fur; the right hand goes out, comes back flat, lies on the fur and goes up with it. Then he tears a tuft out of the ground and holds it up between two faces; two beats of a heart throw both up
   - text: "Тут… не земля. Тут шерсть."

@@ -398,7 +398,7 @@ scenes:
     sfx:
       - {sound: "wooden stool bonk, comic", at: {word: "столб"}, level: 11}
       - {sound: "wooden stool bonk, comic", at: {word: "пол"}, level: 11}
-      - {sound: "cash register rings, comic", at: {word: "сорок"}, level: 10}
+      - {sound: "cash register rings, comic", at: {word: "сорок"}, level: 11, dur: 0.85}
     visual:
       template: stage2
       shot: pay

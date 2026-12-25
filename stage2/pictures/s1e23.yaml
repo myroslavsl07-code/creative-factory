@@ -162,7 +162,7 @@ scenes:
               - {k: cloudbank, scr: 1, ord: 1001, h: 300, a: 0.72, y: [[{word: Восемнадцать, shift: -0.3}, 330], [{word: Восемнадцать, shift: 0.2}, -420]]}
     sfx:
       - {sound: 'metal hatches opening, junk and scrap clattering down', at: {word: Со, shift: -0.06}, level: 15, dur: 0.8}
-      - {sound: 'sonic wind, a cloud bursts', at: {word: Восемнадцать, shift: -0.1}, level: 11}
+      - {sound: 'sonic wind, a cloud bursts', at: {word: Восемнадцать, shift: -0.1}, level: 11, dur: 4.5}
   # 5. LOOK: Крупно. Дин Линдан смотрит ему за плечо, туда, где когда-то висел призрак. Там пусто.
   - text: "Это я знаю. А кто был второй?"
     speaker: ding
@@ -231,8 +231,8 @@ scenes:
               - {k: cloudburst, x: 146, y: 270, t: {word: мертвец, shift: -0.06, nth: 2}, r: 150, n: 22, dur: 0.8, vy: 120, ord: 30}
     sfx:
       - {sound: 'ghost appears, hollow airy whoosh', at: {word: Мертвец, shift: -0.05}, level: 11, dur: 0.8}
-      - {sound: 'falling body, wind whistles louder', at: {word: Во, shift: 0.08}, level: 10}
-      - {sound: 'sonic wind, a cloud bursts', at: {word: мертвец, shift: -0.12, nth: 2}, level: 9}
+      - {sound: 'falling body, wind whistles louder', at: {word: Во, shift: 0.08}, level: 10, dur: 4.4}
+      - {sound: 'sonic wind, a cloud bursts', at: {word: мертвец, shift: -0.12, nth: 2}, level: 9, dur: 4.0}
   # 7. LOOK: Крупно. Она загибает палец. Высота 3300.
   - text: "Так. Дальше!"
     speaker: ding
@@ -297,7 +297,7 @@ scenes:
           - {k: pic, img: cabback_fg, ord: 999}
         season: {alt: [[0, 2900], [99, 2600]]}
     sfx:
-      - {sound: 'falling body, wind whistles louder', at: 0, level: 11}
+      - {sound: 'falling body, wind whistles louder', at: 0, level: 11, dur: 4.3}
       - {sound: 'sonic wind, a cloud bursts', at: 0, level: 13, dur: 0.9}
   # 10. LOOK: Крупно. Ли Яо открыл глаза.
   - text: "Зверя убил он! Не я!"
@@ -411,7 +411,7 @@ scenes:
             props:
               - {k: veil, mul: '#34509c', a: 1, ord: -999}
     sfx:
-      - {sound: 'heavy bag and body fall flat, apples roll, comic', at: 0.22, level: 15, dur: 0.4}
+      - {sound: 'heavy bag and body fall flat, apples roll, comic', at: 0.22, level: 20, dur: 0.4}
       - {sound: 'swarm of paper wings fluttering, tiny chimes', at: {word: молчат, shift: -0.12}, level: 16, dur: 0.8}
   # 13. LOOK: Средний. Двое, крыши за стеклом растут, по кабине летает курица из открытой коробки.
   - text: "А ты зачем у койки сидела?!"
