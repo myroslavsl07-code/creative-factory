@@ -95,6 +95,14 @@ def _merged(old: dict | None, new: dict | None) -> dict | None:
     return {k: v for k, v in r.items() if v is not None}
 
 
+def _own_pictures(code: str, scenes: Path) -> list[dict]:
+    """Pictures of `scenes/bg` that the own code of an episode takes by itself: the factory loads what the params name, so they are named here."""
+    f = scenes / "stage2.images.json"
+    known = json.loads(f.read_text(encoding="utf-8")).get("img", {}) if f.exists() else {}
+    said = {a or b for a, b in re.findall(r"""["'`]([a-z][a-z0-9_]+)["'`]|\bIM\.([a-z][a-z0-9_]+)""", code)}
+    return [{"img": n} for n in sorted({n.removesuffix("_2x") if n not in known else n for n in said} & set(known))]
+
+
 def expand(beats: list[dict], durations: list[float], code_dir: Path | str | None = None, episode: str | None = None) -> list[dict]:
     """The beats with the params of every stage2 shot written as parts. `durations`: the length of each beat as the
     segments are cut. `code_dir`/`episode`: own code of the episode, `<code_dir>/<episode>.js`, runs before the shot is built."""
@@ -104,6 +112,7 @@ def expand(beats: list[dict], durations: list[float], code_dir: Path | str | Non
         f = Path(code_dir) / f"{episode}.js"
         if f.exists():
             code.append(f.read_text(encoding="utf-8"))
+    own = _own_pictures(code[0], Path(code_dir).parent) if code else []
     season: dict | None = None
     of: dict[int, dict | None] = {}
     for i, b in enumerate(beats):
@@ -132,6 +141,8 @@ def expand(beats: list[dict], durations: list[float], code_dir: Path | str | Non
             v = {"_parts": parts, "_shotT": round(t, 4), "_shot": {"i": n, "n": len(g), "dur": round(s, 4)}}
             if code:
                 v["_code"] = code
+            if own:
+                v["_own"] = own
             beats[i]["visual"]["params"] = v
             t += durations[i]
     return beats
@@ -428,7 +439,8 @@ _NAMES_JS = """() => ({ cast: Object.keys(CAST), poses: Object.keys(P2), arms: O
   props: Object.keys(PROPS), fx: Object.keys(FX), places: Object.keys(PLACES), light: Object.keys(LIGHT), hands: Object.keys(HSH), crowds: Object.keys(CRSET), modes: Object.keys(CRMODE), pictures: Object.keys(IM) })"""
 _CAST_KEYS = set("leadA id as x gy s dir dirs pose poses emo emos keys way gait legUp hopV hopH acts look talk hold holds holdHand holdT holdRot holdS dead lead ghost in out fromT untilT wink halves openAt gloom "
                  "tears tearsFrom tearsUntil blush soft light eyesGlow shiver idle with gest beat gog gogglesOn nosword noshadow air seed armR armL flesh ord under a silh clip inside k halo edge mouth sway "
-                 "open bend run v lean headk note portrait pk px py armsOff armsGone fall crack wall skew blur stare".split())
+                 "open bend run v lean headk note portrait pk px py armsOff armsGone fall crack wall skew blur stare blink".split())
+_SFX_KEYS = set("sound at level dur loop music_stop fade".split())
 _PART = re.compile(r"^(hand|fist|palm|elbow|foot|shoulder|knee)[RLNF]$|^(head|face|mouth|eyes|eyeN|eyeF|crown|chin|ear|chest|back|belly|hip|feet|over|side)$")
 _FRAMES = {"wide", "full", "knee", "mid", "close", "face", "two", "group", "on"}
 
@@ -588,6 +600,13 @@ def _look(ep: dict, folder: Path, say) -> None:
                 say(i, f"{m} ({ts[0]:.1f}" + (f"-{ts[-1]:.1f} s)" if len(ts) > 1 else " s)"))
 
 
+def _bare_words(v) -> list:
+    """Keys that YAML read as yes and no: on, off, yes, no without quotes."""
+    if isinstance(v, dict):
+        return [k for k in v if isinstance(k, bool)] + [b for q in v.values() for b in _bare_words(q)]
+    return [b for q in v for b in _bare_words(q)] if isinstance(v, (list, tuple)) else []
+
+
 def check(src: str) -> int:
     """Everything that can be found without eyes. Returns the number of errors."""
     ep, folder = load(src), scenes_dir(src)
@@ -602,6 +621,14 @@ def check(src: str) -> int:
             for q in p.get("cast") or []:
                 who.setdefault(q.get("as") or q.get("id"), q.get("id"))
             _check_view(p, N, who, lambda m, i=i: bad.append(f"scene {i + 1}: {m}"))
+            if bare := _bare_words({"visual": p, "sfx": ep["beats"][i].get("sfx")}):
+                bad.append(f"scene {i + 1}: a field without quotes became {bare}: write \"on\": and \"off\": in quotes")
+            for v in [p, *(p.get("then") or [])]:
+                if any("talk" in q for q in v.get("cast") or []) and not any(q.get("talk") for q in v.get("cast") or []) and str(ep["scenes"][i].get("speaker") or ep["scenes"][i].get("who") or "") in {str(q.get("as") or q.get("id")) for q in v.get("cast") or []}:
+                    hints.append(f"scene {i + 1}: somebody has talk: 0 and nobody has talk: 1, the speaker keeps his mouth closed")
+            for e in ep["beats"][i].get("sfx") or []:
+                if odd := [k for k in e if k not in _SFX_KEYS]:
+                    bad.append(f"scene {i + 1}: sound «{e.get('sound')}» has unknown fields {odd}: a name of a sound with a comma needs quotes")
             for v in p.get("then") or []:
                 w2 = {q.get("as") or q.get("id"): q.get("id") for q in v.get("cast") or []}
                 _check_view(v, N, w2, lambda m, i=i, v=v: bad.append(f"scene {i + 1}, picture at {v.get('at'):.2f}: {m}"))
