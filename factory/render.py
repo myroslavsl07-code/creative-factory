@@ -100,6 +100,36 @@ def chunk_words(words: list[dict], max_words: int = 3, max_chars: int = 18) -> l
     return chunks
 
 
+def scene_lines(timeline: dict) -> list[list[dict]]:
+    """Captions of a `stage2` episode: `stage2.caption_lines` scene by scene, so that no caption runs over a cut or tears a
+    sentence. A caption that would only flash (under 0.3 s) joins its neighbour in the scene; a long one takes two rows."""
+    from .stage2 import caption_lines
+    words: list[dict] = []
+    for w in timeline["words"]:             # a dash alone is not a word on screen
+        if words and not any(ch.isalnum() for ch in w["text"]):
+            words[-1] = {**words[-1], "text": f"{words[-1]['text']} {w['text']}", "end": w["end"]}
+        else:
+            words.append(dict(w))
+    starts = [b["start"] - 1e-3 for b in timeline["beats"]]
+    scenes: list[list[dict]] = [[] for _ in starts]
+    for w in words:
+        scenes[max((n for n, t in enumerate(starts) if t <= w["start"]), default=0)].append(w)
+    out: list[list[dict]] = []
+    for scene in scenes:
+        lines = caption_lines(scene, 18)
+        n = 0
+        while n < len(lines) and len(lines) > 1:
+            until = lines[n + 1][0]["start"] if n + 1 < len(lines) else lines[n][-1]["end"] + 0.12
+            if until - lines[n][0]["start"] >= 0.3:
+                n += 1
+                continue
+            k = min(n, len(lines) - 2)
+            lines[k:k + 2] = [lines[k] + lines[k + 1]]
+            n = k
+        out += lines
+    return out
+
+
 def speaker_at(t: float, timeline: dict, beats: list[dict] | None = None) -> str | None:
     """Who speaks at this second: the voice's own spans know it to the phrase (`says`); without them the scene's `speaker`."""
     spans = [s for s in timeline.get("voice_spans") or [] if "speaker" in s]
@@ -143,7 +173,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     events = [f"Dialogue: 1,{_ts(0)},{_ts(hook_end)},Hook,,0,0,0,,{_esc(hook_text.rstrip('.'))}"] if hook_text else []
     if hook_text and fpx:
         events.insert(0, f"Dialogue: 0,{_ts(0)},{_ts(hook_end)},HookFrame,,0,0,0,,{_esc(hook_text.rstrip('.'))}")
-    chunks = chunk_words(timeline["words"])
+    staged = any((b.get("visual") or {}).get("template") == "stage2" for b in beats or [])
+    chunks = scene_lines(timeline) if staged else chunk_words(timeline["words"])
     for n, chunk in enumerate(chunks):
         # A caption stays a beat after its last word but never overlaps the next one:
         # libass would stack the two on top of each other.

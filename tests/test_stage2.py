@@ -58,3 +58,21 @@ def test_sounds_that_add_up_are_turned_down_and_the_quiet_ones_stay():
     worst = max(loudness.active_db(y[a:a + sr], sr) for a in range(0, len(y) - sr // 2, sr // 2))
     assert worst <= voice_db - 6.0
     assert np.array_equal(y[:sr], x[:sr]) and np.array_equal(y[-sr:], x[-sr:])
+
+
+def test_captions_of_a_stage2_episode_keep_sentences_and_scenes_apart():
+    from factory import render
+    said, t, words, beats = ["Где моё мясо?!", "Сгорело. Первый раз всегда так.", "А что? Пять кусков — и весь ты мой."], 0.0, [], []
+    for line in said:
+        start = t
+        for w in line.split():
+            words.append({"text": w, "start": t, "end": t + 0.25})
+            t += 0.3
+        beats.append({"start": start, "end": t})
+    lines = [" ".join(w["text"] for w in c) for c in render.scene_lines({"words": words, "beats": beats})]
+    assert " ".join(lines) == " ".join(said)
+    assert "Сгорело." in lines and "Где моё мясо?!" in lines
+    assert not any(line.startswith("—") for line in lines)
+    words[3]["end"], words[4]["start"] = words[3]["start"] + 0.1, words[3]["start"] + 0.15      # «Сгорело.» would only flash
+    lines = [" ".join(w["text"] for w in c) for c in render.scene_lines({"words": words, "beats": beats})]
+    assert "Сгорело." not in lines and " ".join(lines) == " ".join(said)

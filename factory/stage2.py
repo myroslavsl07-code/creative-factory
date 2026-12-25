@@ -218,21 +218,44 @@ def load(src: Path | str) -> dict:
 CAP_COLOURS = {"master": "#7fd8ff", "double": "#a9b2c8"}
 
 
+def caption_lines(words: list[dict], limit: int = 14) -> list[list[dict]]:
+    """The words of a phrase cut into captions. A new sentence begins a new caption (two short ones may share it when both
+    fit whole), and a short word (не, а, я, за) goes with the word after it, never with the one before."""
+    def size(line: list[dict]) -> int:
+        return len(" ".join(w["text"] for w in line))
+
+    def ends(w: dict) -> bool:
+        return bool(re.search(r"[.!?…][»\")]*$", w["text"]))
+
+    def short(w: dict) -> bool:
+        return len(re.sub(r"\W", "", w["text"])) <= 3 and not re.search(r"[.,!?…:;]$", w["text"])
+
+    sentences: list[list[dict]] = [[]]
+    for w in words:
+        sentences[-1].append(w)
+        if ends(w):
+            sentences.append([])
+    out: list[list[dict]] = []
+    for sentence in filter(None, sentences):
+        if out and size(out[-1] + sentence) <= limit:
+            out[-1] = out[-1] + sentence
+            continue
+        line: list[dict] = []
+        for w in sentence:
+            if line and size(line + [w]) > limit and not (len(line) == 1 and short(line[0]) and size(line + [w]) <= limit + 4):
+                rest = [line.pop()] if len(line) > 1 and short(line[-1]) else []
+                out.append(line)
+                line = rest
+            line.append(w)
+        out.append(line)
+    return out
+
+
 def captions(ep: dict, i: int) -> list[list]:
     """The words of scene `i` as captions: [from, to, text, colour] in seconds of the video."""
-    out, line = [], []
-
-    def flush() -> None:
-        if line:
-            out.append([ep["starts"][i] + line[0]["start"], ep["starts"][i] + line[-1]["end"] + 0.12,
-                        " ".join(w["text"] for w in line).upper().replace("Ё", "Е"), CAP_COLOURS.get(ep["scenes"][i].get("speaker"), "#ffffff")])
-            line.clear()
-    for w in ep["words"][i]:
-        if line and len(" ".join(x["text"] for x in line)) + len(w["text"]) > 14:
-            flush()
-        line.append(w)
-    flush()
-    return out
+    colour = CAP_COLOURS.get(ep["scenes"][i].get("speaker"), "#ffffff")
+    return [[ep["starts"][i] + line[0]["start"], ep["starts"][i] + line[-1]["end"] + 0.12,
+             " ".join(w["text"] for w in line).upper().replace("Ё", "Е"), colour] for line in caption_lines(ep["words"][i])]
 
 
 # --- the page -----------------------------------------------------------------------------------
@@ -388,7 +411,7 @@ _NAMES_JS = """() => ({ cast: Object.keys(CAST), poses: Object.keys(P2), arms: O
   props: Object.keys(PROPS), fx: Object.keys(FX), places: Object.keys(PLACES), light: Object.keys(LIGHT), hands: Object.keys(HSH), crowds: Object.keys(CRSET), modes: Object.keys(CRMODE), pictures: Object.keys(IM) })"""
 _CAST_KEYS = set("id as x gy s dir dirs pose poses emo emos keys way gait legUp hopV hopH acts look talk hold holds holdHand holdT holdRot holdS dead lead ghost in out fromT untilT wink halves gloom "
                  "tears tearsFrom tearsUntil blush soft light eyesGlow shiver idle with gest beat gog gogglesOn nosword noshadow air seed armR armL flesh ord under a silh clip inside k halo edge mouth sway "
-                 "open bend run v lean headk note portrait pk px py armsOff armsGone fall crack wall skew blur".split())
+                 "open bend run v lean headk note portrait pk px py armsOff armsGone fall crack wall skew blur stare".split())
 _PART = re.compile(r"^(hand|fist|palm|elbow|foot|shoulder|knee)[RLNF]$|^(head|face|mouth|eyes|eyeN|eyeF|crown|chin|ear|chest|back|belly|hip|feet|over|side)$")
 _FRAMES = {"wide", "full", "knee", "mid", "close", "face", "two", "group", "on"}
 
