@@ -1,0 +1,782 @@
+# s1e12 «Последний палец». season of the script: {day: '59', top_line: В нём живёт мертвец. За помощь забирает по куску тела, corner: 'ладонь, под ней «ОСТАЛОСЬ 59 ДНЕЙ», четыре чёрных пальца, белый только мизинец', cover_scene: 3, new_art: [корабль с люком, небо со ста прозрачными голубыми куполами, торг в падении, чёрная лагуна, 'лицо, наполовину стариковское', объявление с наградой], caption: Сто человек сбросили с корабля. У одного не сработала защита, est_sec: 63}
+id: s1e12
+title: "Последний палец"
+hold_sec: 1.6
+scenes:
+  # 1. LOOK: Общий, изнутри корабля. Ли Яо по центру стоит на закрытом люке. Дин Линдан справа обеими руками дёргает рычаг. На слове «там» пол исчезает, и Ли Яо вместе со всеми проваливается вниз.
+  - text: "Сейчас узнаем, сколько вас там!"
+    speaker: ding
+    pause_after: 0.4
+    kind: screen
+    place: airship
+    visual:
+      template: stage2
+      shot: s1
+      params:
+        place: airship_hatch
+        season: {lines: ["В НЕМ ЖИВЕТ МЕРТВЕЦ", "ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА"], icon: {k: palm, dead: [1, 1, 1, 1, 0], text: "ОСТАЛОСЬ 59 ДНЕЙ"}}
+        cam: [[0, {x: 129, y: 230, z: 1.13}], [{word: там, shift: -0.4}, {x: 130, y: 265, z: 1.2}, 0.56]]
+        cast:
+          - {id: sc_a, as: a, x: 138, way: [[0, 138, 295], [0.06, 138, 295], [0.14, 138, 298.67], [0.24, 138, 294], [0.32, 138, 295], [0.76, 138, 295], [0.84, 138, 298.67], [0.94, 138, 294], [1.02, 138, 295], [{word: вас, shift: -0.19}, 138, 295], [{word: вас, shift: -0.11}, 138, 298.67], [{word: вас, shift: -0.01}, 138, 294], [{word: вас, shift: 0.07}, 138, 295], [{word: там, shift: 0.02}, 138, 295], [{word: там, shift: 0.12}, 138, 317], [{word: там, shift: 0.22}, 138, 367], [{word: там, shift: 0.32}, 138, 445], [{word: там, shift: 0.42}, 138, 555], [{word: там, shift: 0.54}, 138, 715]], gait: fly, s: 0.19, dir: -1, pose: stand, emo: worry, poses: [[{word: там, shift: -0.05}, dropA, 0.16]], emos: [[{word: там, shift: -0.1}, shock, 0.1]], clip: [-20, -100, 310, 455], gest: 0, look: ding, acts: [[0.1, flinch], [{word: вас, shift: -0.18}, flinch]]}
+          - {id: sc_c, as: c, x: 154, way: [[0, 154, 298], [0.06, 154, 298], [0.14, 154, 301.11], [0.24, 154, 297], [0.32, 154, 298], [0.76, 154, 298], [0.84, 154, 301.11], [0.94, 154, 297], [1.02, 154, 298], [{word: вас, shift: -0.19}, 154, 298], [{word: вас, shift: -0.11}, 154, 301.11], [{word: вас, shift: -0.01}, 154, 297], [{word: вас, shift: 0.07}, 154, 298], [{word: там, shift: 0.04}, 154, 298], [{word: там, shift: 0.14}, 154, 320], [{word: там, shift: 0.24}, 154, 370], [{word: там, shift: 0.34}, 154, 448], [{word: там, shift: 0.44}, 154, 558], [{word: там, shift: 0.56}, 154, 718]], gait: fly, s: 0.196, dir: -1, pose: cross2, emo: calm, poses: [[{word: там, shift: -0.05}, dropA, 0.16]], emos: [[0.8, worry], [{word: там, shift: -0.1}, shock, 0.1]], clip: [-20, -100, 310, 455], gest: 0, acts: [[0.78, flinch]]}
+          - {id: pupil_b, as: pb, x: 68, way: [[0, 68, 320], [0.06, 68, 320], [0.14, 68, 323.88], [0.24, 68, 319], [0.32, 68, 320], [0.76, 68, 320], [0.84, 68, 323.88], [0.94, 68, 319], [1.02, 68, 320], [{word: вас, shift: -0.19}, 68, 320], [{word: вас, shift: -0.11}, 68, 323.88], [{word: вас, shift: -0.01}, 68, 319], [{word: вас, shift: 0.07}, 68, 320], [{word: там, shift: 0.04}, 68, 320], [{word: там, shift: 0.14}, 68, 342], [{word: там, shift: 0.24}, 68, 392], [{word: там, shift: 0.34}, 68, 470], [{word: там, shift: 0.44}, 68, 580], [{word: там, shift: 0.56}, 68, 740]], gait: fly, s: 0.258, dir: 1, pose: snipback, emo: sly, poses: [[{word: там, shift: -0.05}, dropA, 0.16]], emos: [[{word: там, shift: -0.1}, shock, 0.1]], clip: [-20, -100, 310, 455], gest: 0, hold: scissors12c, look: ly, nosword: 1, ord: 336}
+          - {id: liyao, as: ly, x: 114, way: [[0, 114, 334], [0.06, 114, 334], [0.14, 114, 338.51], [0.24, 114, 333], [0.32, 114, 334], [0.76, 114, 334], [0.84, 114, 338.51], [0.94, 114, 333], [1.02, 114, 334], [{word: вас, shift: -0.19}, 114, 334], [{word: вас, shift: -0.11}, 114, 338.51], [{word: вас, shift: -0.01}, 114, 333], [{word: вас, shift: 0.07}, 114, 334], [{word: там, shift: 0.02}, 114, 334], [{word: там, shift: 0.12}, 114, 356], [{word: там, shift: 0.22}, 114, 406], [{word: там, shift: 0.32}, 114, 484], [{word: там, shift: 0.42}, 114, 594], [{word: там, shift: 0.54}, 114, 754]], gait: fly, s: 0.27, dir: 1, pose: stand, emo: suspect, poses: [[0.3, stop2, 0.25], [{word: сколько, shift: -0.1}, wide, 0.3], [{word: там, shift: -0.05}, dropA, 0.16]], emos: [[0.3, worry], [{word: сколько, shift: -0.1}, fear], [{word: там, shift: -0.1}, shock, 0.1]], clip: [-20, -100, 310, 455], gest: 0, look: [[0, down], [0.3, ding], [{word: узнаем, shift: 0.3}, down], [{word: вас}, ding]]}
+          - {id: ding_lingdang, as: ding, x: 210, gy: 324, dir: -1, pose: lever2, emo: laugh, talk: 1, poses: [[0.05, lever0, 0.2], [0.45, lever2, 0.2], [0.75, lever0, 0.25], [1.2, lever2, 0.2], [{word: вас, shift: -0.2}, lever0, 0.2], [{word: там, shift: -0.1}, lever1, 0.2], [{word: там, shift: 0.35}, wave, 0.25]], emos: [[0.05, grin], [0.45, grit], [0.8, grin], [{word: там, shift: -0.1}, laugh, 0.1]]}
+        props:
+          - {k: box12, x: 201, y: 283, ord: 1, open: {word: там, shift: -0.1}}
+          - {k: lever12, x: 181, y: 321, s: 0.27, ord: 330, let: {word: там, shift: 0.37}, ang: [[0, -0.22], [0.05, -0.36, 0.2], [0.45, -0.22, 0.2], [0.75, -0.36, 0.25], [1.2, -0.22, 0.2], [{word: вас, shift: -0.2}, -0.36, 0.2], [{word: там, shift: -0.1}, 0.42, 0.2]]}
+          - {k: pend12, at: ly.chest, dx: 9, dy: 17, s: 0.2, "on": 1, ord: 337, untilT: 0.48}
+          - {k: pend12, at: ly.chest, dx: 9, dy: 17, s: 0.2, ord: 337, fromT: 0.48, untilT: {word: там, shift: -0.1}}
+        fx:
+          - {k: hatch, img: island_sky, z: back, open: {word: там, shift: -0.1}, gap: [[0, 2.2], [0.05, 2.9, 0.08], [0.22, 0.6, 0.25], [0.75, 2.8, 0.08], [0.95, 0.7, 0.25], [{word: вас, shift: -0.2}, 3.4, 0.08], [{word: вас}, 1.4, 0.2]], sag: [[0, 0], [0.06, 0.13, 0.08], [0.15, 0, 0.12], [0.76, 0.15, 0.08], [0.85, 0, 0.12], [{word: вас, shift: -0.19}, 0.18, 0.08], [{word: вас, shift: -0.1}, 0.04, 0.12]]}
+          - {k: gustup, a: 0.5}
+          - {k: gustup, t: {word: там, shift: -0.05}}
+          - {k: impact, at: ly.chest, dx: 9, dy: 9, t: 0.46, r: 9}
+    sfx:
+      - {sound: "cold metal crystal gripped, small clink", at: 0.05, level: 9}
+      - {sound: "heavy lever, a huge hatch opens, wind roars in", at: {word: там, shift: -0.1}, level: 8}
+      - {sound: "scissors snip twice, small and sharp", at: 0.4, level: 12, dur: 0.6}
+  # 2. LOOK: Общий. Небо, облака. Далеко внизу остров полумесяцем. Сто фигурок падают сверху вниз, и вокруг каждой, как мыльный пузырь, раскрывается прозрачный голубой купол.
+  - text: "Сто из всех школ. Пройдут десять."
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s2
+      params:
+        place: sky
+        cam: wide
+        cast:
+          - {id: liyao_air, as: ly, way: [[0, 133, 156, 0.115], [0.45, 136, 218, 0.125], [1.2, 132, 264, 0.135], [2.2, 139, 286, 0.145], [3.23, 136, 300, 0.155]], gait: fly, dir: 1, pose: dropA, poses: [[0.5, dropB, 0.3], [{word: школ}, dropA, 0.35], [{word: Пройдут}, dropC, 0.35], [{word: десять, shift: 0.05}, dropA, 0.3]], lean: [[0, -0.35], [0.1, 0.25, 0.6], [{word: школ}, -0.2, 0.6], [{word: Пройдут}, 0.2, 0.5], [{word: десять}, -0.15, 0.4]], emo: shout, talk: 0, air: 1, noshadow: 1}
+        motes: 0
+        fx:
+          - {k: isle, img: island_sky, z: sky, scr: 1, s: 1}
+          - {k: shipover, z: back}
+          - {k: hundred, mark: {word: десять, shift: -0.05}, z: back}
+          - {k: wake, at: ly.hip, z: back, r: 66, w: 46, n: 14}
+        updraft: 9000
+    sfx:
+      - {sound: "many soft bubble pops, wind", level: 10}
+      - {sound: "crystal chime glissando, magic writing in the air", at: {word: десять, shift: -0.05}, level: 11}
+      - {sound: "falling body, wind whistles louder", at: 0, level: 13}
+  # 3. LOOK: Общий, главный кадр. Сто голубых пузырей плавно висят в небе. Между ними камнем летит вниз один парень без пузыря, волосы и куртка вверх.
+  - text: "У одного не сработала защита."
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s3
+      params:
+        place: sky
+        updraft: 9000
+        cam: wide
+        cast:
+          - {id: liyao_air, as: ly, s: 0.33, way: [[0, 146, 314], [0.35, 152, 340], [0.7, 158, 348], [1.5, 152, 338], [2.7, 147, 344]], gait: fly, dir: 1, pose: dropA, poses: [[0.12, dropB, 0.3], [{word: не}, dropC, 0.45], [{word: защита}, dropA, 0.4]], lean: [[0, -0.3], [0.1, 0.1, 0.5], [{word: не}, -0.15, 0.5], [{word: защита}, 0.35, 0.5]], emo: shout, air: 1, noshadow: 1, talk: 0}
+        fx:
+          - {k: isle, img: island_sky, z: sky, scr: 1, s: 1.15}
+          - {k: drift, ks: [0, 1], z: back}
+          - {k: wake, at: ly.hip, z: back}
+          - {k: drift, ks: [2], stare: 1}
+    sfx:
+      - {sound: "falling body, wind whistles louder", level: 9}
+  # 4. LOOK: Средний, в падении. Ли Яо обеими руками трясёт кулон на шее, стучит им о лоб. Кулон мёртвый.
+  - text: "Кнопка! Где у него кнопка?!"
+    speaker: li_yao
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s4
+      params:
+        place: sky
+        updraft: 9000
+        cam: [[0, {x: 150, y: 166, z: 4.2}], [0.05, {x: 151, y: 165, z: 4.5}, 2.3]]
+        cast:
+          - {id: liyao_air_np, as: ly, x: 135, gy: 330, dir: 1, pose: shake12, poses: [[{word: Где, shift: -0.12}, bonk0, 0.14], [{word: Где, shift: 0.06}, bonk1, 0.1], [{word: него, shift: -0.25}, bonk0, 0.12], [{word: него, shift: -0.07}, bonk1, 0.1], [{word: кнопка, nth: 2, shift: -0.05}, shake12, 0.2]], lean: [[0, -0.2], [0.1, 0.1, 0.7], [{word: у}, -0.12, 0.6]], emo: fear, emos: [[{word: Где, shift: -0.1}, grit], [{word: него, shift: 0.05}, fear], [{word: кнопка, nth: 2, shift: -0.02}, shock]], air: 1, noshadow: 1, hold: pend12, holdHand: N}
+        fx:
+          - {k: isle, img: island_sky, z: sky, scr: 1, s: 1.3, soft: 0.8}
+          - {k: drift, ks: [0, 1], z: back, v: 1.6, scr: 1}
+          - {k: cord, neck: ly, to: ly.handN, sag: 4}
+          - {k: rush, dir: [0, -1500], clouds: 0, n: 24}
+          - {k: impact, at: ly.eyes, dx: 12, dy: -14, t: {word: Где, shift: 0.15}, r: 4}
+          - {k: impact, at: ly.eyes, dx: 12, dy: -14, t: {word: него, shift: 0.03}, r: 6}
+    sfx:
+      - {sound: "broken gadget clicks, no power, comic", at: 0.05, level: 10, dur: 0.8}
+      - {sound: "wooden stool bonk, comic", at: {word: Где, shift: 0.15}, level: 9, dur: 0.35}
+      - {sound: "wooden stool bonk, comic", at: {word: него, shift: 0.03}, level: 8, dur: 0.6}
+  # 5. LOOK: Деталь: на кулоне перерезан тонкий провод, срез блестит.
+  - text: "Перерезали?!"
+    speaker: li_yao
+    pause_after: 0.25
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s5
+      params:
+        place: sky
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        motes: 0
+        fx:
+          - {k: isle, img: island_sky, z: sky, scr: 1, s: 1.45, soft: 1.6, dark: 0.25}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 46, z: back}
+        props:
+          - {k: pendbig, t: {word: Перерезали}}
+    sfx:
+      - {sound: "single deep dramatic hit, low boom", at: {word: Перерезали}, level: 11}
+  # 6. LOOK: Общий. Выше, в своём голубом пузыре, парень в красно-белой форме машет ножницами. Он остаётся наверху и становится точкой.
+  - text: "Привет от Хэлиана!"
+    speaker: gang
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s6
+      params:
+        place: sky
+        cam: {x: 135, y: 221, z: 1}
+        motes: 0
+        cast:
+          - {id: pupil_b, as: pb, way: [[0, 186, 322, 0.31], [0.5, 182, 302, 0.275], [{word: Хэлиана, shift: 0.02}, 174, 262, 0.21], [{word: Хэлиана, shift: 0.4}, 160, 206, 0.135], [{word: Хэлиана, shift: 0.7}, 146, 154, 0.055], [{word: Хэлиана, shift: 1}, 136, 121, 0.012]], gait: fly, dir: 1, pose: laugh12, poses: [[0.12, laugh13, 0.2], [0.36, laugh12, 0.18], [0.6, laugh13, 0.18], [0.84, laugh12, 0.18], [1.1, laugh13, 0.2], [1.34, laugh12, 0.2]], lean: [[0, 0.12], [0.1, -0.16, 0.6], [0.7, 0.14, 0.6], [1.3, -0.12, 0.6]], emo: laugh, air: 1, noshadow: 1, talk: 1, hold: scissors12d, holdHand: F, nosword: 1}
+        fx:
+          - {k: upsky, z: sky, img: island_sky, s: 0.8}
+          - {k: bub, who: pb, at: pb.hip, r: 355, w3: 0}
+          - {k: glow12, x: 136, y: 119, t: {word: Хэлиана, shift: 0.93}, r: 14}
+        props:
+          - {k: reach13, shut: {word: Хэлиана, shift: -0.05}, pump: [{word: Хэлиана, shift: 0.16}, {word: Хэлиана, shift: 0.44}], open: {word: Хэлиана, shift: 0.74}, away: {word: Хэлиана, shift: 0.88}, x: 42, y: 486, ln: 0.06, size: 190}
+    sfx:
+      - {sound: "scissors snip twice, small and sharp", at: 0.1, level: 11, dur: 0.6}
+      - {sound: "boys laugh mockingly, far echo of memory", at: {word: Хэлиана, shift: 0.1}, level: 12, dur: 1.2}
+  # 7. LOOK: Общий. Дин Линдан рвётся в открытый люк, четверо в форме держат её за руки, за ноги и за куртку. Пятый едет следом по полу.
+  - text: "Где его купол?! Пустите! Пустите!"
+    speaker: ding
+    kind: screen
+    place: airship
+    visual:
+      template: stage2
+      shot: s7
+      params:
+        place: airship_hatch
+        wind: 1
+        cam: [[0, {x: 150, y: 250, z: 1.14}], [{word: Где, shift: 0.12}, {x: 139, y: 206, z: 1.95}, 1.35, io]]
+        cast:
+          - {id: crew_b, as: crew_b, x: 203, way: [[0, 203, 300], [{word: Где, shift: -0.02}, 203, 300], [{word: Где, shift: 0.12}, 195, 300], [{word: Где, shift: 0.36}, 199, 300], [{word: Где, shift: 0.84}, 199, 300], [{word: Где, shift: 0.98}, 190, 300], [{word: Где, shift: 1.22}, 195, 300], [{word: купол, shift: -0.12}, 195, 300], [{word: купол, shift: 0.02}, 186, 300], [{word: купол, shift: 0.26}, 191, 300], [{word: Пустите, shift: -0.08}, 191, 300], [{word: Пустите, shift: 0.06}, 179, 300], [{word: Пустите, shift: 0.3}, 184, 300], [{word: Пустите, nth: 2, shift: -0.08}, 184, 300], [{word: Пустите, nth: 2, shift: 0.06}, 168, 300], [{word: Пустите, nth: 2, shift: 0.3}, 173, 300]], gait: fly, s: 0.24, dir: -1, pose: heave0+gWrN+gWrF, poses: [[{word: Где, shift: 0}, heave1+gWrN+gWrF, 0.12], [{word: Где, shift: 0.26}, heave0+gWrN+gWrF, 0.22], [{word: Где, shift: 0.86}, heave1+gWrN+gWrF, 0.12], [{word: Где, shift: 1.12}, heave0+gWrN+gWrF, 0.22], [{word: купол, shift: -0.1}, heave1+gWrN+gWrF, 0.12], [{word: купол, shift: 0.16}, heave0+gWrN+gWrF, 0.22], [{word: Пустите, shift: -0.06}, heave1+gWrN+gWrF, 0.12], [{word: Пустите, shift: 0.2}, heave0+gWrN+gWrF, 0.22], [{word: Пустите, nth: 2, shift: -0.06}, heave1+gWrN+gWrF, 0.12], [{word: Пустите, nth: 2, shift: 0.2}, heave0+gWrN+gWrF, 0.22]], emo: grit, look: ding, gest: 0, nosword: 1}
+          - {id: crew_c, as: crew_c, x: 230, way: [[0, 230, 306], [{word: Где, shift: -0.02}, 230, 306], [{word: Где, shift: 0.12}, 222, 306], [{word: Где, shift: 0.36}, 226, 306], [{word: Где, shift: 0.84}, 226, 306], [{word: Где, shift: 0.98}, 217, 306], [{word: Где, shift: 1.22}, 222, 306], [{word: купол, shift: -0.12}, 222, 306], [{word: купол, shift: 0.02}, 213, 306], [{word: купол, shift: 0.26}, 218, 306], [{word: Пустите, shift: -0.08}, 218, 306], [{word: Пустите, shift: 0.06}, 206, 306], [{word: Пустите, shift: 0.3}, 211, 306], [{word: Пустите, nth: 2, shift: -0.08}, 211, 306], [{word: Пустите, nth: 2, shift: 0.06}, 195, 306], [{word: Пустите, nth: 2, shift: 0.3}, 200, 306]], gait: fly, s: 0.24, dir: -1, pose: heave0+gBkN+gBkF, poses: [[{word: Где, shift: 0}, heave1+gBkN+gBkF, 0.12], [{word: Где, shift: 0.26}, heave0+gBkN+gBkF, 0.22], [{word: Где, shift: 0.86}, heave1+gBkN+gBkF, 0.12], [{word: Где, shift: 1.12}, heave0+gBkN+gBkF, 0.22], [{word: купол, shift: -0.1}, heave1+gBkN+gBkF, 0.12], [{word: купол, shift: 0.16}, heave0+gBkN+gBkF, 0.22], [{word: Пустите, shift: -0.06}, heave1+gBkN+gBkF, 0.12], [{word: Пустите, shift: 0.2}, heave0+gBkN+gBkF, 0.22], [{word: Пустите, nth: 2, shift: -0.06}, heave1+gBkN+gBkF, 0.12], [{word: Пустите, nth: 2, shift: 0.2}, heave0+gBkN+gBkF, 0.22]], emo: shock, look: ding, gest: 0, nosword: 1}
+          - {id: ding_lingdang, as: ding, x: 180, way: [[0, 180, 318], [{word: Где, shift: -0.02}, 180, 318], [{word: Где, shift: 0.12}, 172, 318], [{word: Где, shift: 0.36}, 176, 318], [{word: Где, shift: 0.84}, 176, 318], [{word: Где, shift: 0.98}, 167, 318], [{word: Где, shift: 1.22}, 172, 318], [{word: купол, shift: -0.12}, 172, 318], [{word: купол, shift: 0.02}, 163, 318], [{word: купол, shift: 0.26}, 168, 318], [{word: Пустите, shift: -0.08}, 168, 318], [{word: Пустите, shift: 0.06}, 156, 318], [{word: Пустите, shift: 0.3}, 161, 318], [{word: Пустите, nth: 2, shift: -0.08}, 161, 318], [{word: Пустите, nth: 2, shift: 0.06}, 145, 318], [{word: Пустите, nth: 2, shift: 0.3}, 150, 318]], gait: fly, dir: -1, pose: tugA, poses: [[{word: Где, shift: 0}, tugB, 0.12], [{word: Где, shift: 0.26}, tugA, 0.22], [{word: Где, shift: 0.86}, tugB, 0.12], [{word: Где, shift: 1.12}, tugA, 0.22], [{word: купол, shift: -0.1}, tugB, 0.12], [{word: купол, shift: 0.16}, tugA, 0.22], [{word: Пустите, shift: -0.06}, tugB, 0.12], [{word: Пустите, shift: 0.2}, tugA, 0.22], [{word: Пустите, nth: 2, shift: -0.06}, tugB, 0.12], [{word: Пустите, nth: 2, shift: 0.2}, tugA, 0.22]], emo: rage, emos: [[{word: Где, shift: -0.1}, shock], [{word: Где, shift: 0.6}, fear], [{word: его}, rage], [{word: Пустите, shift: -0.1}, shout]], look: down, talk: 1, ord: 326}
+          - {id: crew_a, as: crew_a, x: 222, way: [[0, 222, 322], [{word: Где, shift: -0.02}, 222, 322], [{word: Где, shift: 0.12}, 214, 322], [{word: Где, shift: 0.36}, 218, 322], [{word: Где, shift: 0.84}, 218, 322], [{word: Где, shift: 0.98}, 209, 322], [{word: Где, shift: 1.22}, 214, 322], [{word: купол, shift: -0.12}, 214, 322], [{word: купол, shift: 0.02}, 205, 322], [{word: купол, shift: 0.26}, 210, 322], [{word: Пустите, shift: -0.08}, 210, 322], [{word: Пустите, shift: 0.06}, 198, 322], [{word: Пустите, shift: 0.3}, 203, 322], [{word: Пустите, nth: 2, shift: -0.08}, 203, 322], [{word: Пустите, nth: 2, shift: 0.06}, 187, 322], [{word: Пустите, nth: 2, shift: 0.3}, 192, 322]], gait: fly, s: 0.25, dir: -1, pose: heave2+gHpN+gHpF, poses: [[{word: Где, shift: 0}, heave3+gHpN+gHpF, 0.12], [{word: Где, shift: 0.26}, heave2+gHpN+gHpF, 0.22], [{word: Где, shift: 0.86}, heave3+gHpN+gHpF, 0.12], [{word: Где, shift: 1.12}, heave2+gHpN+gHpF, 0.22], [{word: купол, shift: -0.1}, heave3+gHpN+gHpF, 0.12], [{word: купол, shift: 0.16}, heave2+gHpN+gHpF, 0.22], [{word: Пустите, shift: -0.06}, heave3+gHpN+gHpF, 0.12], [{word: Пустите, shift: 0.2}, heave2+gHpN+gHpF, 0.22], [{word: Пустите, nth: 2, shift: -0.06}, heave3+gHpN+gHpF, 0.12], [{word: Пустите, nth: 2, shift: 0.2}, heave2+gHpN+gHpF, 0.22]], emo: pain, look: ding, gest: 0, nosword: 1, ord: 330}
+          - {id: crew_d, as: crew_d, x: 240, way: [[0, 240, 327], [{word: Где, shift: -0.02}, 240, 327], [{word: Где, shift: 0.12}, 232, 327], [{word: Где, shift: 0.36}, 236, 327], [{word: Где, shift: 0.84}, 236, 327], [{word: Где, shift: 0.98}, 227, 327], [{word: Где, shift: 1.22}, 232, 327], [{word: купол, shift: -0.12}, 232, 327], [{word: купол, shift: 0.02}, 223, 327], [{word: купол, shift: 0.26}, 228, 327], [{word: Пустите, shift: -0.08}, 228, 327], [{word: Пустите, shift: 0.06}, 216, 327], [{word: Пустите, shift: 0.3}, 221, 327], [{word: Пустите, nth: 2, shift: -0.08}, 221, 327], [{word: Пустите, nth: 2, shift: 0.06}, 205, 327], [{word: Пустите, nth: 2, shift: 0.3}, 210, 327]], gait: fly, s: 0.25, dir: -1, pose: "heave2+gLgN+gLgF+ph=176", poses: [[{word: Где, shift: 0}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: Где, shift: 0.26}, "heave2+gLgN+gLgF+ph=176", 0.22], [{word: Где, shift: 0.86}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: Где, shift: 1.12}, "heave2+gLgN+gLgF+ph=176", 0.22], [{word: купол, shift: -0.1}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: купол, shift: 0.16}, "heave2+gLgN+gLgF+ph=176", 0.22], [{word: Пустите, shift: -0.06}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: Пустите, shift: 0.2}, "heave2+gLgN+gLgF+ph=176", 0.22], [{word: Пустите, nth: 2, shift: -0.06}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: Пустите, nth: 2, shift: 0.2}, "heave2+gLgN+gLgF+ph=176", 0.22]], emo: fear, look: ding, gest: 0, nosword: 1, ord: 332}
+          - {id: crew_e, as: ce, way: [[0, 284, 330], [{word: Где, shift: 0.8}, 272, 330], [{word: Где, shift: 1}, 262, 330], [{word: Пустите, nth: 2, shift: -0.1}, 250, 330], [{word: Пустите, nth: 2, shift: 0.5}, 214, 330]], gait: fly, s: 0.25, dir: -1, pose: prone+gFtN+gFtF, emo: sad, gest: 0, nosword: 1, ord: 340}
+        fx:
+          - {k: hatch, img: island_sky, z: back, open: -1}
+          - {k: gustup, a: 0.9}
+        props:
+          - {k: box12, x: 256, y: 283, ord: 1, open: -1}
+        then:
+          - at: {word: его, shift: -0.05}
+            place: sky
+            updraft: 9000
+            cam: {x: 135, y: 221, z: 1}
+            cast:
+              - {id: liyao_air, as: ly, way: [[0, 122, 270, 0.13], [{word: его, shift: -0.05}, 122, 270, 0.13], [{word: купол}, 121, 254, 0.105], [{word: Пустите}, 120, 244, 0.08]], gait: fly, dir: 1, pose: dropA, poses: [[{word: его, shift: 0.2}, dropB, 0.3], [{word: купол, shift: 0.1}, dropA, 0.3]], lean: [[0, -0.3], [{word: его}, 0.3, 0.5], [{word: купол}, -0.2, 0.5]], emo: shout, look: cam, talk: 0, air: 1, noshadow: 1}
+            fx:
+              - {k: isle, img: island_sky, z: sky, scr: 1, s: 1.02, v: 0.02}
+              - {k: drift, ks: [0, 1], z: back, v: 0.25}
+              - {k: wake, at: ly.hip, z: back, r: 52, w: 34, n: 10}
+              - {k: rim12, scr: 1}
+            props:
+              - {k: dingarm12, t: {word: его, shift: -0.02}, back: [{word: купол, shift: 0.1}], scr: 1, x: 186, y: 372, size: 140}
+          - at: {word: Пустите, shift: -0.1}
+            place: airship_hatch
+            wind: 1
+            cam: [[0, {x: 127.5, y: 193.5, z: 3.3}], [{word: Пустите, shift: -0.1}, {x: 126.5, y: 194.5, z: 3.5}, 0.8]]
+            cast:
+              - {id: crew_b, as: crew_b, x: 203, way: [[0, 203, 300], [{word: Где, shift: -0.02}, 203, 300], [{word: Где, shift: 0.12}, 195, 300], [{word: Где, shift: 0.36}, 199, 300], [{word: Где, shift: 0.84}, 199, 300], [{word: Где, shift: 0.98}, 190, 300], [{word: Где, shift: 1.22}, 195, 300], [{word: купол, shift: -0.12}, 195, 300], [{word: купол, shift: 0.02}, 186, 300], [{word: купол, shift: 0.26}, 191, 300], [{word: Пустите, shift: -0.08}, 191, 300], [{word: Пустите, shift: 0.06}, 179, 300], [{word: Пустите, shift: 0.3}, 184, 300], [{word: Пустите, nth: 2, shift: -0.08}, 184, 300], [{word: Пустите, nth: 2, shift: 0.06}, 168, 300], [{word: Пустите, nth: 2, shift: 0.3}, 173, 300]], gait: fly, s: 0.24, dir: -1, pose: heave0+gWrN+gWrF, poses: [[{word: Где, shift: 0}, heave1+gWrN+gWrF, 0.12], [{word: Где, shift: 0.26}, heave0+gWrN+gWrF, 0.22], [{word: Где, shift: 0.86}, heave1+gWrN+gWrF, 0.12], [{word: Где, shift: 1.12}, heave0+gWrN+gWrF, 0.22], [{word: купол, shift: -0.1}, heave1+gWrN+gWrF, 0.12], [{word: купол, shift: 0.16}, heave0+gWrN+gWrF, 0.22], [{word: Пустите, shift: -0.06}, heave1+gWrN+gWrF, 0.12], [{word: Пустите, shift: 0.2}, heave0+gWrN+gWrF, 0.22], [{word: Пустите, nth: 2, shift: -0.06}, heave1+gWrN+gWrF, 0.12], [{word: Пустите, nth: 2, shift: 0.2}, heave0+gWrN+gWrF, 0.22]], emo: grit, look: ding, gest: 0, nosword: 1}
+              - {id: crew_c, as: crew_c, x: 230, way: [[0, 230, 306], [{word: Где, shift: -0.02}, 230, 306], [{word: Где, shift: 0.12}, 222, 306], [{word: Где, shift: 0.36}, 226, 306], [{word: Где, shift: 0.84}, 226, 306], [{word: Где, shift: 0.98}, 217, 306], [{word: Где, shift: 1.22}, 222, 306], [{word: купол, shift: -0.12}, 222, 306], [{word: купол, shift: 0.02}, 213, 306], [{word: купол, shift: 0.26}, 218, 306], [{word: Пустите, shift: -0.08}, 218, 306], [{word: Пустите, shift: 0.06}, 206, 306], [{word: Пустите, shift: 0.3}, 211, 306], [{word: Пустите, nth: 2, shift: -0.08}, 211, 306], [{word: Пустите, nth: 2, shift: 0.06}, 195, 306], [{word: Пустите, nth: 2, shift: 0.3}, 200, 306]], gait: fly, s: 0.24, dir: -1, pose: heave0+gBkN+gBkF, poses: [[{word: Где, shift: 0}, heave1+gBkN+gBkF, 0.12], [{word: Где, shift: 0.26}, heave0+gBkN+gBkF, 0.22], [{word: Где, shift: 0.86}, heave1+gBkN+gBkF, 0.12], [{word: Где, shift: 1.12}, heave0+gBkN+gBkF, 0.22], [{word: купол, shift: -0.1}, heave1+gBkN+gBkF, 0.12], [{word: купол, shift: 0.16}, heave0+gBkN+gBkF, 0.22], [{word: Пустите, shift: -0.06}, heave1+gBkN+gBkF, 0.12], [{word: Пустите, shift: 0.2}, heave0+gBkN+gBkF, 0.22], [{word: Пустите, nth: 2, shift: -0.06}, heave1+gBkN+gBkF, 0.12], [{word: Пустите, nth: 2, shift: 0.2}, heave0+gBkN+gBkF, 0.22]], emo: shock, look: ding, gest: 0, nosword: 1}
+              - {id: ding_lingdang, as: ding, x: 180, way: [[0, 180, 318], [{word: Где, shift: -0.02}, 180, 318], [{word: Где, shift: 0.12}, 172, 318], [{word: Где, shift: 0.36}, 176, 318], [{word: Где, shift: 0.84}, 176, 318], [{word: Где, shift: 0.98}, 167, 318], [{word: Где, shift: 1.22}, 172, 318], [{word: купол, shift: -0.12}, 172, 318], [{word: купол, shift: 0.02}, 163, 318], [{word: купол, shift: 0.26}, 168, 318], [{word: Пустите, shift: -0.08}, 168, 318], [{word: Пустите, shift: 0.06}, 156, 318], [{word: Пустите, shift: 0.3}, 161, 318], [{word: Пустите, nth: 2, shift: -0.08}, 161, 318], [{word: Пустите, nth: 2, shift: 0.06}, 145, 318], [{word: Пустите, nth: 2, shift: 0.3}, 150, 318]], gait: fly, dir: -1, pose: tugA, poses: [[{word: Где, shift: 0}, tugB, 0.12], [{word: Где, shift: 0.26}, tugA, 0.22], [{word: Где, shift: 0.86}, tugB, 0.12], [{word: Где, shift: 1.12}, tugA, 0.22], [{word: купол, shift: -0.1}, tugB, 0.12], [{word: купол, shift: 0.16}, tugA, 0.22], [{word: Пустите, shift: -0.06}, tugB, 0.12], [{word: Пустите, shift: 0.2}, tugA, 0.22], [{word: Пустите, nth: 2, shift: -0.06}, tugB, 0.12], [{word: Пустите, nth: 2, shift: 0.2}, tugA, 0.22]], emo: rage, emos: [[{word: Пустите, shift: -0.06}, shout], [{word: Пустите, edge: end, shift: 0}, pain]], look: fwd, talk: 1, ord: 326, light: face}
+              - {id: crew_a, as: crew_a, x: 222, way: [[0, 222, 322], [{word: Где, shift: -0.02}, 222, 322], [{word: Где, shift: 0.12}, 214, 322], [{word: Где, shift: 0.36}, 218, 322], [{word: Где, shift: 0.84}, 218, 322], [{word: Где, shift: 0.98}, 209, 322], [{word: Где, shift: 1.22}, 214, 322], [{word: купол, shift: -0.12}, 214, 322], [{word: купол, shift: 0.02}, 205, 322], [{word: купол, shift: 0.26}, 210, 322], [{word: Пустите, shift: -0.08}, 210, 322], [{word: Пустите, shift: 0.06}, 198, 322], [{word: Пустите, shift: 0.3}, 203, 322], [{word: Пустите, nth: 2, shift: -0.08}, 203, 322], [{word: Пустите, nth: 2, shift: 0.06}, 187, 322], [{word: Пустите, nth: 2, shift: 0.3}, 192, 322]], gait: fly, s: 0.25, dir: -1, pose: heave2+gHpN+gHpF, poses: [[{word: Где, shift: 0}, heave3+gHpN+gHpF, 0.12], [{word: Где, shift: 0.26}, heave2+gHpN+gHpF, 0.22], [{word: Где, shift: 0.86}, heave3+gHpN+gHpF, 0.12], [{word: Где, shift: 1.12}, heave2+gHpN+gHpF, 0.22], [{word: купол, shift: -0.1}, heave3+gHpN+gHpF, 0.12], [{word: купол, shift: 0.16}, heave2+gHpN+gHpF, 0.22], [{word: Пустите, shift: -0.06}, heave3+gHpN+gHpF, 0.12], [{word: Пустите, shift: 0.2}, heave2+gHpN+gHpF, 0.22], [{word: Пустите, nth: 2, shift: -0.06}, heave3+gHpN+gHpF, 0.12], [{word: Пустите, nth: 2, shift: 0.2}, heave2+gHpN+gHpF, 0.22]], emo: pain, look: ding, gest: 0, nosword: 1, ord: 330}
+              - {id: crew_d, as: crew_d, x: 240, way: [[0, 240, 327], [{word: Где, shift: -0.02}, 240, 327], [{word: Где, shift: 0.12}, 232, 327], [{word: Где, shift: 0.36}, 236, 327], [{word: Где, shift: 0.84}, 236, 327], [{word: Где, shift: 0.98}, 227, 327], [{word: Где, shift: 1.22}, 232, 327], [{word: купол, shift: -0.12}, 232, 327], [{word: купол, shift: 0.02}, 223, 327], [{word: купол, shift: 0.26}, 228, 327], [{word: Пустите, shift: -0.08}, 228, 327], [{word: Пустите, shift: 0.06}, 216, 327], [{word: Пустите, shift: 0.3}, 221, 327], [{word: Пустите, nth: 2, shift: -0.08}, 221, 327], [{word: Пустите, nth: 2, shift: 0.06}, 205, 327], [{word: Пустите, nth: 2, shift: 0.3}, 210, 327]], gait: fly, s: 0.25, dir: -1, pose: "heave2+gLgN+gLgF+ph=176", poses: [[{word: Где, shift: 0}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: Где, shift: 0.26}, "heave2+gLgN+gLgF+ph=176", 0.22], [{word: Где, shift: 0.86}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: Где, shift: 1.12}, "heave2+gLgN+gLgF+ph=176", 0.22], [{word: купол, shift: -0.1}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: купол, shift: 0.16}, "heave2+gLgN+gLgF+ph=176", 0.22], [{word: Пустите, shift: -0.06}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: Пустите, shift: 0.2}, "heave2+gLgN+gLgF+ph=176", 0.22], [{word: Пустите, nth: 2, shift: -0.06}, "heave3+gLgN+gLgF+ph=160", 0.12], [{word: Пустите, nth: 2, shift: 0.2}, "heave2+gLgN+gLgF+ph=176", 0.22]], emo: fear, look: ding, gest: 0, nosword: 1, ord: 332}
+              - {id: crew_e, as: ce, way: [[0, 284, 330], [{word: Где, shift: 0.8}, 272, 330], [{word: Где, shift: 1}, 262, 330], [{word: Пустите, nth: 2, shift: -0.1}, 250, 330], [{word: Пустите, nth: 2, shift: 0.5}, 214, 330]], gait: fly, s: 0.25, dir: -1, pose: prone+gFtN+gFtF, emo: sad, gest: 0, nosword: 1, ord: 340}
+            fx:
+              - {k: hatch, img: island_sky, z: back, open: -1}
+              - {k: gustup, a: 0.9}
+            props:
+              - {k: box12, x: 256, y: 283, ord: 1, open: -1}
+          - at: {word: Пустите, nth: 2, shift: -0.12}
+            place: sky
+            cam: [[0, {x: 135, y: 221, z: 1}], [{word: Пустите, nth: 2, shift: -0.12}, {x: 135, y: 216, z: 1.08}, 1.1]]
+            cast:
+              - {id: crew_b, as: cb, x: 123, gy: -66, s: 0.25, dir: 1, pose: hold1, lean: {a: [[0, 3], [{word: Пустите, nth: 2, shift: 0}, 3.06, 0.2], [{word: Пустите, nth: 2, shift: 0.5}, 2.98, 0.5]], at: -380}, emo: pain, emos: [[{word: Пустите, nth: 2, shift: 0.02}, shock]], look: fwd, talk: 0, gest: 0, nosword: 1, ord: 300, clip: [0, 84, 270, 408], air: 1, noshadow: 1}
+              - {id: crew_a, as: ca, x: 148, gy: -68, s: 0.25, dir: -1, pose: hold1, lean: {a: [[0, 3.26], [{word: Пустите, nth: 2, shift: 0}, 3.2, 0.2], [{word: Пустите, nth: 2, shift: 0.5}, 3.28, 0.5]], at: -380}, emo: grit, emos: [[{word: Пустите, nth: 2, shift: 0.02}, shout]], look: fwd, talk: 0, gest: 0, nosword: 1, ord: 301, clip: [0, 84, 270, 408], air: 1, noshadow: 1}
+              - {id: ding_lingdang, as: ding, way: [[0, 135, 130], [{word: Пустите, nth: 2, shift: -0.02}, 135, 130], [{word: Пустите, nth: 2, shift: 0.1}, 135, 142], [{word: Пустите, nth: 2, shift: 0.3}, 135, 139]], gait: fly, s: 0.228, dir: -1, pose: swim1, poses: [[{word: Пустите, nth: 2, shift: -0.08}, swim2, 0.16], [{word: Пустите, nth: 2, shift: 0.14}, swim1, 0.2], [{word: Пустите, nth: 2, shift: 0.4}, swim2, 0.16], [{word: Пустите, nth: 2, shift: 0.64}, swim1, 0.2]], lean: {a: [[0, 3.1], [{word: Пустите, nth: 2, shift: -0.1}, 3.22, 0.4], [{word: Пустите, nth: 2, shift: 0.3}, 3.06, 0.5]], at: -380}, emo: shout, look: fwd, talk: 1, gest: 0, ord: 310, air: 1, noshadow: 1}
+            fx:
+              - {k: isle, img: island_sky, z: sky, scr: 1, s: 1, v: 0, y: 478}
+              - {k: shipover, y: 56, z: back}
+              - {k: gustup, a: 0.5, x: 135, w: 240, y: 470, h: 420}
+    sfx:
+      - {sound: "shoes drag over wet stones, faster and faster", level: 12}
+  # 8. LOOK: Двое, в падении. Призрак деда летит рядом с Ли Яо вниз головой, скрестив руки, борода вверх.
+  - text: "Попроси. Я умею летать."
+    speaker: master
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s8
+      params:
+        place: sky
+        updraft: 9000
+        cam: {x: 135, y: 205, z: 1.3}
+        cast:
+          - {id: liyao_air, as: ly, x: 84, gy: 386, s: 0.31, dir: 1, pose: dropA, poses: [[{word: Попроси, shift: 0.35}, keep12, 0.25], [{word: летать, shift: -0.1}, shake12, 0.2], [{word: летать, shift: 0.4}, keep12, 0.25]], lean: [[0, -0.12], [0.1, 0.08, 0.6], [0.8, -0.1, 0.6]], emo: shock, emos: [[{word: Попроси, shift: 0.3}, suspect], [{word: летать, shift: -0.1}, shock], [{word: летать, shift: 0.42}, angry]], look: gh, air: 1, noshadow: 1}
+          - {id: master, as: gh, ghost: {melt: 900}, way: [[0, 198, 284], [{word: летать, shift: -0.3}, 198, 284], [{word: летать, shift: -0.06}, 222, 276], [{word: летать, shift: 0.2}, 222, 280], [{word: летать, shift: 0.6}, 200, 284]], gait: fly, s: 0.25, dir: 1, pose: float12, lean: {a: [[0, 3.05], [0.2, 3.25, 0.7], [{word: летать, shift: -0.18}, 9.42, 0.66]], at: 0}, emo: calm, emos: [[{word: Я}, smirk], [{word: летать, shift: 0.1}, grin]], look: fwd, talk: 1, ord: 300, air: 1, noshadow: 1, x: 196}
+        fx:
+          - {k: clouds12, z: sky, scr: 1, moon: [150, 150, 30], sea: [[0, 352], [0.1, 326, 2.6]], v: 0.9, n: 7}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 30}
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", at: 0, level: 12, dur: 2.2}
+  # 9. LOOK: Крупно. Ли Яо суёт ему под нос ладонь: 59, четыре чёрных пальца, белый только мизинец.
+  - text: "Нет! Остался последний палец!"
+    speaker: li_yao
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s9
+      params:
+        place: sky
+        updraft: 9000
+        cam: "close:ly"
+        cast:
+          - {id: liyao_air, as: ly, x: 135, gy: 330, s: 0.3, dir: 1, pose: dropA, emo: shout, acts: [[{word: Нет, shift: 0.12}, shake]], look: cam, talk: 1, air: 1, noshadow: 1}
+        fx:
+          - {k: clouds12, z: sky, scr: 1, moon: [222, 120, 30], sea: [[0, 300], [0.1, 270, 0.7]], v: 1.1, n: 5}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 30}
+        then:
+          - at: {word: Остался, shift: -0.12}
+            place: sky
+            updraft: 7000
+            cam: {x: 135, y: 221, z: 1}
+            cast:
+              - {id: master, as: gh, ghost: {melt: 900}, x: 186, gy: 276, s: 0.62, dir: 1, pose: float12, lean: [[0, 3], [{word: последний}, 3.2, 0.8]], emo: suspect, emos: [[{word: палец}, greedy]], look: away, talk: 0, air: 1, noshadow: 1}
+            fx:
+              - {k: clouds12, z: sky, scr: 1, moon: [60, 226, 0], sea: [[0, 330], [0.1, 250, 2.2]], v: 1, n: 5}
+              - {k: rush, dir: [0, -1700], clouds: 0, n: 30}
+            props:
+              - {k: palm12, x: 102, y: 322, s0: 0.86, days: 59, dead: [1, 1, 1, 1, 0], rise: [{word: Остался, shift: -0.12}, 0.2], wag: [{word: последний}, {word: палец, shift: 0.35}]}
+    sfx:
+      - {sound: "sword hilt caught in a hand, quick whoosh rising", at: {word: Остался, shift: -0.12}, level: 12}
+      - {sound: "hologram electronic hum, soft and steady", at: {word: палец}, level: 13, dur: 1}
+  # 10. LOOK: Двое. Они орут друг на друга нос к носу, оба вниз головой, облака летят вверх. Остров вырос вдвое.
+  - text: "Вот именно! Последний! Чего его жалеть?!"
+    speaker: master
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s10
+      params:
+        place: sky
+        updraft: 7000
+        cam: [[0, {x: 139, y: 214, z: 2.45}], [0.1, {x: 139, y: 214, z: 2.75}, 1.4]]
+        cast:
+          - {id: liyao, as: ly, crack: 700, way: [[0, 114, 411], [0.2, 114, 411], [0.32, 109, 412], [0.6, 113, 411], [{word: именно, shift: 0.1}, 114, 411], [{word: именно, shift: 0.24}, 118, 409], [{word: именно, shift: 0.5}, 115, 411]], gait: fly, s: 0.3, dir: 1, pose: "keep12+hr=-0.05", lean: [[0, -0.04], [0.18, -0.12, 0.14], [{word: именно, shift: 0.1}, 0.1, 0.16], [{word: именно, shift: 0.5}, 0.02, 0.3]], emo: grit, emos: [[0.55, shout], [{word: именно, shift: 0.45}, grit]], look: fwd, light: face, talk: 0, ord: 500, air: 1, noshadow: 1}
+          - {id: master, as: gh, ghost: {melt: 900}, way: [[0, 172, 242], [0.14, 173, 242], [0.26, 166, 243], [0.55, 171, 242], [{word: именно}, 173, 242], [{word: именно, shift: 0.12}, 165, 243], [{word: именно, shift: 0.5}, 171, 242]], gait: fly, s: 0.3, dir: 1, pose: "float12+hr=-0.1", lean: [[0, 3.14], [0.14, 3.24, 0.14], [0.5, 3.12, 0.3], [{word: именно}, 3.24, 0.12], [{word: именно, shift: 0.4}, 3.12, 0.3]], emo: angry, emos: [[0.1, shout], [{word: именно, shift: 0.5}, smirk]], look: fwd, talk: 1, ord: 510, air: 1, noshadow: 1}
+        fx:
+          - {k: clouds12, z: sky, scr: 1, moon: [135, 110, 0], sea: 480, v: 1.5, n: 8}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 18}
+        then:
+          - at: {word: Последний, shift: -0.12}
+            place: sky
+            updraft: 7000
+            cam: [[0, {x: 135, y: 221, z: 1}], [{word: Последний}, {x: 140, y: 212, z: 1.08}, 2]]
+            cast:
+              - {id: master, as: gh, ghost: {melt: 900}, way: [[0, 226, 300], [{word: Чего}, 224, 300], [{word: жалеть, shift: 0.44}, 224, 300], [{word: жалеть, shift: 0.6}, 232, 292]], gait: fly, s: 0.5, dir: 1, pose: hung12, lean: [[0, 3], [{word: Последний}, 3.16, 0.4], [{word: Чего}, 3.04, 0.4], [{word: жалеть}, 3.2, 0.4]], emo: greedy, emos: [[{word: Чего}, shout], [{word: жалеть, shift: 0.46}, shock]], look: fwd, talk: 1, ord: 200, air: 1, noshadow: 1}
+            fx:
+              - {k: clouds12, z: sky, scr: 1, moon: [60, 190, 0], sea: 480, v: 1.3, n: 6}
+              - {k: rush, dir: [0, -1700], clouds: 0, n: 18}
+            props:
+              - {k: pull12, x: 98, y: 366, t: {word: Последний, shift: -0.1}, tug: [{word: Последний, shift: 0.42}, {word: Чего, shift: 0.24}, {word: его, shift: 0.12}, {word: жалеть, shift: 0.08}], slip: {word: жалеть, shift: 0.46}}
+    sfx:
+      - {sound: "angry gust with a deep thump", at: {word: Последний, shift: -0.1}, level: 13}
+      - {sound: "wooden xylophone, two notes on ribs, comic", at: {word: Чего, shift: 0.22}, level: 13}
+      - {sound: "knuckles crack, electric snap of a fist", at: {word: жалеть, shift: 0.46}, level: 12}
+  # 11. LOOK: Общий. Ли Яо гребёт по воздуху лягушкой вправо, к одному из пузырей. В нём Чжэн Дунмин лежит на спине и пьёт чай.
+  - text: "Чжэн! Стой! Страховка!"
+    speaker: li_yao
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s11
+      params:
+        place: sky
+        updraft: 7000
+        cam: {x: 135, y: 221, z: 1}
+        cast:
+          - {id: liyao, as: ly, crack: 4200, way: [[0, 40, 250], [0.3, 42, 252], [{word: Чжэн, shift: 0.6}, 52, 258]], gait: fly, s: 0.17, dir: 1, pose: frogA, poses: [[0.06, frogB, 0.13], [0.19, frogC, 0.13], [0.35, frogA, 0.17], [0.56, frogB, 0.13], [0.69, frogC, 0.13], [0.85, frogA, 0.17]], lean: [[0, 0.9], [0.1, 1.1, 0.4]], emo: shout, look: zh, talk: 1, ord: 100, air: 1, noshadow: 1}
+          - {id: zheng_dongming, as: zh, way: [[0, 184, 566, 0.27], [0.04, 184, 566, 0.27], [0.3, 184, 354, 0.27], [0.46, 184, 362, 0.27], [1, 184, 356, 0.27]], gait: fly, dir: -1, pose: sofa, poses: [[{word: Чжэн, shift: 0.2}, sofa1, 0.3]], lean: [[0, 0.62], [0.1, 0.72, 1.2]], emo: calm, bend: {n: 0, f: 0}, crack: 0, hold: cup12, holdHand: N, talk: 0, ord: 700, air: 1, noshadow: 1}
+        fx:
+          - {k: isle, img: island_sky, z: sky, scr: 1, s: 2, v: 0.1}
+          - {k: drift, ks: [0, 1], z: back, v: 1.6, a: 0.45}
+          - {k: bigbub, x: 173, y: [[0, 438], [0.04, 226, 0.26], [0.3, 234, 0.16], [0.5, 228, 0.5]], r: 82}
+          - {k: flow12, x: 173, y: 228, r: 82, n: 24}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 30}
+          - {k: mist12, t: -0.08, dur: 0.42}
+        then:
+          - at: {word: Стой, shift: -0.12}
+            place: sky
+            updraft: 7000
+            cam: {x: 135, y: 221, z: 1}
+            cast:
+              - {id: liyao, as: ly, crack: 2400, way: [[0, 10, 375], [{word: Стой, shift: -0.1}, 10, 375], [{word: Стой, shift: 0.2}, 22, 373], [{word: Стой, shift: 0.45}, 16, 375], [{word: Страховка, shift: -0.05}, 17, 375], [{word: Страховка, shift: 0.2}, 30, 372], [{word: Страховка, shift: 0.45}, 24, 374], [{word: Страховка, shift: 0.62}, 25, 374], [{word: Страховка, shift: 0.86}, 38, 371], [{word: Страховка, shift: 1.05}, 36, 372]], gait: fly, s: 0.44, dir: 1, pose: frogA, poses: [[{word: Стой, shift: -0.08}, frogB, 0.14], [{word: Стой, shift: 0.12}, frogC, 0.16], [{word: Стой, shift: 0.38}, frogA, 0.2], [{word: Страховка, shift: -0.02}, frogB, 0.14], [{word: Страховка, shift: 0.14}, frogC, 0.16], [{word: Страховка, shift: 0.4}, frogA, 0.2], [{word: Страховка, shift: 0.66}, frogB, 0.14], [{word: Страховка, shift: 0.82}, grabair12, 0.16]], lean: [[0, 1.02], [{word: Стой}, 1.1, 0.4], [{word: Страховка}, 1, 0.5]], emo: shout, emos: [[{word: Страховка}, fear], [{word: Страховка, shift: 0.5}, shout]], look: zh, talk: 1, ord: 500, air: 1, noshadow: 1}
+              - {id: zheng_dongming, as: zh, way: [[0, 330, 392], [{word: Стой, shift: -0.1}, 330, 392], [{word: Страховка, shift: 0.1}, 318, 392], [{word: Страховка, shift: 0.9}, 306, 392]], gait: fly, s: 0.33, dir: -1, pose: sofa, lean: [[0, 0.62], [{word: Страховка}, 0.72, 1]], emo: calm, bend: {n: 0, f: 0}, crack: 0, hold: cup12, holdHand: N, talk: 0, ord: 700, air: 1, noshadow: 1}
+            fx:
+              - {k: isle, img: island_sky, z: sky, scr: 1, s: 2.5, v: 0.1}
+              - {k: drift, ks: [0], z: back, v: 1.8, a: 0.45}
+              - {k: bigbub, x: [[0, 324], [{word: Стой, shift: 0.1}, 300, 1.4]], y: 240, r: 102}
+              - {k: rush, dir: [0, -1700], clouds: 0, n: 30}
+    sfx:
+      - {sound: "swimming in the air, comic splashes of wind", level: 11}
+  # 12. LOOK: Двое. Ли Яо с разгона шлёпается щекой и ладонями о голубой пузырь снаружи, и пузырь под его весом несётся вниз, а чай из чашки летит вверх. Чжэн внутри приподнимает одно веко.
+  - text: "Ты же в прошлый раз не купил."
+    speaker: zheng
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s12
+      params:
+        place: sky
+        updraft: 8000
+        cam: [[0, {x: 143, y: 208, z: 1.26}], [0.05, {x: 143, y: 211, z: 1.42}, 2.3]]
+        cast:
+          - {id: liyao_air_np, as: ly, way: [[0, 74, 290], [0.16, 102, 462], [0.34, 101, 448], [0.6, 102, 453], [2.6, 104, 463]], gait: fly, s: 0.42, dir: front, pose: dropA, poses: [[0.06, glass12, 0.1]], lean: [[0, -0.5], [0.02, -0.08, 0.16], [{word: прошлый}, -0.02, 0.5], [{word: купил}, -0.1, 0.4]], emo: shout, emos: [[0.16, pain], [{word: прошлый, shift: -0.1}, fear], [{word: купил, shift: 0.1}, shock]], look: cam, light: face, talk: 0, ord: 100, air: 1, noshadow: 1}
+          - {id: zheng_dongming, as: zh, x: 167, gy: 407, s: 0.332, dir: -1, pose: sofa1, lean: [[0, 0.62], [0.18, 0.8, 0.16], [0.4, 0.62, 0.4]], emo: calm, bend: {n: 0, f: [[0, 0], [{word: прошлый, shift: -0.2}, 1, 0.25]]}, crack: 0, hold: cup12, holdHand: N, talk: 1, air: 1, noshadow: 1, poses: [[{word: прошлый, shift: -0.2}, sofa, 0.35]], look: fwd, ord: 700}
+        props:
+          - {k: squash, who: ly, t: 0.17, ord: 901, k1: 0.98}
+        fx:
+          - {k: isle, img: island_sky, z: sky, scr: 1, s: 2.9, v: 0.12}
+          - {k: drift, ks: [0], z: back, v: 3.2, a: 0.5}
+          - {k: bigbub, x: 162, y: [[0, 244], [0.18, 255, 0.2], [0.5, 250, 0.5]], r: 100, dent: [[-2.2, [[0, 0], [0.18, 14, 0.06], [0.5, 6, 0.3]], 0.42]], hit: [0.18, -2.2], win: 0, z: back}
+          - {k: bigbub, x: 162, y: [[0, 244], [0.18, 255, 0.2], [0.5, 250, 0.5]], r: 100, dent: [[-2.2, [[0, 0], [0.18, 14, 0.06], [0.5, 6, 0.3]], 0.42]], hit: [0.18, -2.2], win: 0, a: 0.45}
+          - {k: flow12, x: 162, y: 250, r: 100, n: 26}
+          - {k: teaup, at: zh.handN, t: 0.22, dur: 0.8}
+          - {k: impact, at: ly.face, dx: 42, dy: -16, t: 0.17, r: 11}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 30}
+    sfx:
+      - {sound: "body bumps into a glass dome and slides down, squeak, comic", at: 0.16, level: 11}
+  # 13. LOOK: Крупно. Лицо Ли Яо на стекле, нос пятачком. За ним быстро растёт зелёный остров.
+  - text: "Покупаю! Сколько?!"
+    speaker: li_yao
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s13
+      params:
+        place: sky
+        updraft: 9000
+        cam: [[0, {x: 133.2, y: 136.6, z: 6.45}], [0.05, {x: 133.2, y: 136.2, z: 6.95}, 1.5]]
+        cast:
+          - {id: liyao_air_np, as: ly, x: 135, gy: 330, s: 0.3, dir: front, pose: dropA, emo: fear, emos: [[{word: Сколько, shift: -0.05}, shock]], look: cam, talk: 1, air: 1, noshadow: 1}
+        props:
+          - {k: palms12, t: -1, ord: 900, x0: 44, y0: 288, x1: 246, y1: 318, size: 128, bang: [{word: Сколько}, {word: Сколько, shift: 0.24}]}
+          - {k: squash, who: ly, t: -1, ord: 901}
+        fx:
+          - {k: isle, img: island_sky, z: sky, scr: 1, s: 1.25, soft: 0.8, v: 0.85, y: 205}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 30}
+          - {k: pane12, scr: 1, fog: [184, 268], fr: 46}
+    sfx:
+      - {sound: "knuckles knock on thick glass, fast, comic", at: {word: Сколько}, level: 11, dur: 0.6}
+  # 14. LOOK: Крупно. Чжэн достаёт из рукава бланк и не спеша ищет ручку.
+  - text: "Она подорожала."
+    speaker: zheng
+    pause_after: 0.2
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s14
+      params:
+        place: sky
+        updraft: 8000
+        cam: {x: 135, y: 221, z: 1}
+        cast:
+          - {id: liyao_air, as: ly, x: 38, gy: 440, s: 0.5, dir: 1, pose: lie12, poses: [[0.12, lie13, 0.12], [0.5, lie14, 0.14], [0.8, lie13, 0.12], [1.2, lie12, 0.14], [1.45, lie13, 0.12]], lean: 0.8, emo: fear, emos: [[{word: подорожала, shift: 0.45}, shock]], look: fwd, talk: 0, ord: 100, air: 1, noshadow: 1}
+          - {id: zheng_dongming, as: zh, x: 206, gy: 532, s: 0.5, dir: -1, pose: form0, poses: [[0.08, formc1, 0.22], [{word: Она, shift: 0.28}, formc2, 0.18], [{word: подорожала, shift: 0.18}, formc1+earF, 0.2], [{word: подорожала, shift: 0.62}, formc1+penUpF, 0.2]], lean: 0.34, emo: calm, bend: {n: [[0, 0], [0.3, 0.62, 0.2]], f: [[0, 0], [0.3, 0.62, 0.2]]}, look: [[0, down], [{word: подорожала, shift: 0.12}, up], [{word: подорожала, shift: 0.66}, fwd]], emos: [[{word: подорожала, shift: 0.6}, smile]], crack: 0, holds: [[{word: подорожала, shift: 0.4}, pen12, F]], talk: 1, ord: 700, air: 1, noshadow: 1}
+        props:
+          - {k: formin12, t: 0.12, s: 0.42, ord: 690}
+        fx:
+          - {k: isle, img: island_sky, z: sky, scr: 1, s: 4.2, soft: 1.2, v: 0.2}
+          - {k: bigbub, x: 222, y: 338, r: 186, dent: [[-2.3, 7, 0.2]], win: 0}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 30, z: back}
+    sfx:
+      - {sound: "paper unfolds, a stamp hits, comic", at: 0.1, level: 13}
+  # 15. LOOK: Общий. Внизу уже видны волны и птицы.
+  - text: "Когда?!"
+    speaker: li_yao
+    pause_after: 0.3
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s15
+      params:
+        place: sky
+        updraft: 8000
+        cam: [[0, {x: 135, y: 214, z: 2.5}], [0.05, {x: 134, y: 213, z: 2.75}, 1]]
+        cast:
+          - {id: liyao_air_np, as: ly, way: [[0, 112, 412], [{word: Когда, shift: -0.06}, 112, 412], [{word: Когда, shift: 0.06}, 117, 408], [{word: Когда, shift: 0.3}, 115, 410]], gait: fly, s: 0.3, dir: 1, pose: over12, poses: [[{word: Когда, shift: -0.06}, over13, 0.12], [{word: Когда, shift: 0.36}, over12, 0.2]], lean: [[0, 0.16], [{word: Когда, shift: -0.05}, 0.3, 0.14], [{word: Когда, shift: 0.35}, 0.2, 0.3]], emo: shock, emos: [[{word: Когда, shift: 0.42}, fear]], look: fwd, light: face, talk: 1, ord: 500, air: 1, noshadow: 1}
+        fx:
+          - {k: upsky, z: sky, img: island_sky, s: 0.42, v: 0.1, scr: 1}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 20, z: back}
+          - {k: arcglass12, scr: 1, x: 176, y: 520, r: 250}
+    sfx:
+      - {sound: "seagulls cry, waves roar closer below", at: 0, level: 11, dur: 1.4}
+  # 16. LOOK: Двое. Чжэн не спеша вписывает в бланк «40 %» и прижимает его изнутри к стенке пузыря, прямо Ли Яо под нос.
+  - text: "Только что. Сорок процентов. Со всего."
+    speaker: zheng
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s16
+      params:
+        place: sky
+        updraft: 8000
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+          - {k: write12, cross: {word: Только, shift: 0.12}, t: {word: Сорок, shift: -0.06}, dur: 0.56, t2: {word: процентов, shift: -0.06}, dur2: 0.2, x: 159, y: 206}
+        fx:
+          - {k: sea12, z: sky, y0: -60, alt: [[0, 120], [0.05, 72, 2.2]], mx: 214, v: 40}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 30, z: back}
+        then:
+          - at: {word: процентов, shift: 0.24}
+            place: sky
+            updraft: 8000
+            cam: {x: 135, y: 221, z: 1}
+            cast:
+              - {id: zheng_dongming, as: zh, x: 152, gy: 404, s: 0.43, dir: front, pose: show16, emo: smile, bend: {n: 0.62, f: 0.62}, look: cam, crack: 0, talk: 1, ord: 700, acts: [[{word: процентов, shift: 0.35}, nod], [{word: Со, shift: 0.1}, nod]], lean: [[0, -0.05], [{word: процентов, shift: 0.1}, 0.06, 0.9], [{word: Со}, -0.04, 0.9]], air: 1, noshadow: 1}
+              - {id: liyao_air_np, as: ly, way: [[0, 60, 716, 0.62], [{word: процентов, shift: 0.2}, 60, 716, 0.62], [{word: процентов, shift: 0.5}, 68, 704, 0.62], [{word: процентов, shift: 1.1}, 62, 714, 0.62], [{word: всего}, 62, 714, 0.62], [{word: всего, shift: 0.12}, 52, 728, 0.62], [{word: всего, shift: 0.6}, 58, 718, 0.62]], gait: fly, dir: back, pose: splat, emo: shock, acts: [[{word: процентов, shift: 0.2}, shake], [{word: всего, shift: 0.02}, flinch]], talk: 0, ord: 1000, air: 1, noshadow: 1}
+            props:
+              - {k: sheet12, t: {word: процентов, shift: 0.3}, ord: 800, x: 152, y: 218, w: 136, h: 96, ny: 6}
+            fx:
+              - {k: sea12, z: sky, y0: -60, alt: [[0, 90], [{word: Сорок}, 70], [{word: процентов}, 58, 0.6], [{word: всего, shift: 0.5}, 20, 2.6]], mx: 214, v: 40}
+              - {k: bigbub, x: 152, y: 212, r: 128, win: 0}
+              - {k: rush, dir: [0, -1700], clouds: 0, n: 30, z: back}
+          - at: {word: Со, shift: -0.08}
+            place: sky
+            updraft: 8000
+            cam: [[0, {x: 152, y: 196, z: 1.36}], [{word: Со}, {x: 152, y: 199, z: 1.44}, 1.4]]
+            cast:
+              - {id: zheng_dongming, as: zh, x: 152, gy: 411, s: 0.43, dir: front, pose: show16, emo: smile, bend: {n: 0.62, f: 0.62}, look: cam, crack: 0, talk: 1, ord: 700, acts: [[{word: процентов, shift: 0.35}, nod], [{word: Со, shift: 0.1}, nod]], lean: [[0, -0.05], [{word: процентов, shift: 0.1}, 0.06, 0.9], [{word: Со}, -0.04, 0.9]], air: 1, noshadow: 1}
+              - {id: liyao_air_np, as: ly, way: [[0, 60, 716, 0.62], [{word: процентов, shift: 0.2}, 60, 716, 0.62], [{word: процентов, shift: 0.5}, 68, 704, 0.62], [{word: процентов, shift: 1.1}, 62, 714, 0.62], [{word: всего}, 62, 714, 0.62], [{word: всего, shift: 0.12}, 52, 728, 0.62], [{word: всего, shift: 0.6}, 58, 718, 0.62]], gait: fly, dir: back, pose: splat, emo: shock, acts: [[{word: процентов, shift: 0.2}, shake], [{word: всего, shift: 0.02}, flinch]], talk: 0, ord: 1000, air: 1, noshadow: 1}
+            props:
+              - {k: sheet12, t: -1, ord: 800, x: 155, y: 222, w: 192, h: 138, ny: -8, npx: 54, stamp: {word: всего}, sz: 1.9, sy: 33}
+            fx:
+              - {k: sea12, z: sky, y0: -60, alt: [[0, 90], [{word: Сорок}, 70], [{word: процентов}, 58, 0.6], [{word: всего, shift: 0.5}, 20, 2.6]], mx: 214, v: 40}
+              - {k: bigbub, x: 152, y: 218, r: 118, win: 0}
+              - {k: rush, dir: [0, -1700], clouds: 0, n: 30, z: back}
+    sfx:
+      - {sound: "pencil scratches paper", at: {word: Только, shift: 0.12}, level: 12, dur: 0.45}
+      - {sound: "pencil scratches paper", at: {word: Сорок, shift: -0.06}, level: 12, dur: 0.8}
+      - {sound: "heavy comic slap punch hit", at: {word: процентов, shift: 0.3}, level: 11}
+      - {sound: "wooden stool bonk, comic", at: {word: всего}, level: 9}
+  # 17. LOOK: Общий. До воды рукой подать, на ней растёт тень пузыря.
+  - text: "Двадцать!"
+    speaker: li_yao
+    pause_after: 0.3
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s17
+      params:
+        place: sky
+        updraft: 9000
+        cam: [[0, {x: 135, y: 180, z: 3.35}], [0.04, {x: 135, y: 180, z: 3.55}, 0.95]]
+        cast:
+          - {id: liyao_air_np, as: ly, way: [[0, 130, 376], [{word: Двадцать, shift: -0.1}, 130, 377], [{word: Двадцать, shift: 0.04}, 131.5, 373], [{word: Двадцать, shift: 0.4}, 131, 375]], gait: fly, s: 0.3, dir: front, pose: hung12, crack: 3200, lean: [[0, 0.04], [{word: Двадцать}, -0.07, 0.12], [{word: Двадцать, shift: 0.4}, -0.03, 0.3]], emo: grit, emos: [[{word: Двадцать, shift: -0.05}, shout], [{word: Двадцать, edge: end, shift: 0.02}, grit]], look: cam, light: face, talk: 1, air: 1, noshadow: 1}
+        props:
+          - {k: two12, ord: 900, t: {word: Двадцать, shift: 0.02}, x: 203, y: 332, size: 170}
+        fx:
+          - {k: sea12, z: sky, scr: 1, y0: 168, alt: [[0, 20], [0.02, 8, 1.05]]}
+          - {k: shore12, z: sky, scr: 1, y: 168, kk: 1.3}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 30}
+          - {k: pane12, scr: 1}
+          - {k: impact, scr: 1, x: 192, y: 196, t: {word: Двадцать, shift: 0.02}, r: 15}
+    sfx:
+      - {sound: "tension rises and breaks off", at: 0, level: 12, dur: 1.2}
+  # 18. LOOK: Общий. Чжэн вдвое быстрее, чем обычно, хватает его за шиворот левой рукой. Купол вспыхивает и раздувается на двоих, полсекунды видно, как они вдвоём висят в нём над самой водой. Второй кадр: столб воды до неба.
+  - text: "Идёт."
+    speaker: zheng
+    pause_after: 1.2
+    cuts: 1
+    kind: screen
+    place: island_sky
+    visual:
+      template: stage2
+      shot: s18
+      params:
+        place: sky
+        updraft: 7000
+        cam: [[0, {x: 135, y: 221, z: 1.02}], [0.05, {x: 138, y: 214, z: 1.1}, 0.45]]
+        cast:
+          - {id: zheng_ns, as: zh, way: [[0, 194, 498], [0.1, 190, 498], [0.17, 192, 498], [0.4, 193, 498], [0.5, 206, 496]], gait: fly, s: 0.46, dir: -1, pose: sofa1, poses: [[0, collar12, 0.13], [0.38, collar13, 0.12]], lean: [[0, 0.34], [0.02, 0.12, 0.12], [0.38, 0.36, 0.12]], emo: smile, emos: [[0.12, smirk]], bend: {n: [[0, 0.4], [0.06, 1, 0.08]], f: [[0, 0.4], [0.06, 1, 0.08]]}, look: ly, crack: 0, talk: 1, ord: 650, air: 1, noshadow: 1}
+          - {id: liyao_air_np, as: ly, way: [[0, 94, 512], [0.12, 92, 513], [0.2, 102, 507], [0.38, 100, 509], [0.5, 126, 501]], gait: fly, s: 0.5, dir: 1, pose: bang12, poses: [[0.12, keep12, 0.12]], lean: [[0, 0.1], [0.12, 0.2, 0.08], [0.24, 0.12, 0.14], [0.4, 0.34, 0.12]], emo: grit, emos: [[0.13, shock]], look: zh, light: face, talk: 0, ord: 600, air: 1, noshadow: 1}
+        fx:
+          - {k: sea12, z: sky, y0: 150, alt: [[0, 9], [0.05, 6, 0.5]]}
+          - {k: shore12, z: sky, y: 150, kk: 1.3}
+          - {k: arcglass12, scr: 1, x: 304, y: 268, r: 172}
+          - {k: impact, at: ly.chin, dx: 2, dy: 6, t: 0.14, r: 11}
+          - {k: rush, dir: [0, -1700], clouds: 0, n: 30}
+        then:
+          - at: 0.5
+            place: sky
+            updraft: 5000
+            cam: {x: 135, y: 221, z: 1}
+            cast:
+              - {id: zheng_ns, as: zh, way: [[0, 194, 326, 0.275], [0.62, 194, 326, 0.275], [1.2, 192, 330, 0.275]], gait: fly, dir: -1, pose: collar13, poses: [[0.6, collar13, 0.1]], lean: [[0, 0.1]], emo: calm, emos: [[0.9, smile]], bend: {n: 0.6, f: 0.6}, look: ly, crack: 0, talk: 1, ord: 650, air: 1, noshadow: 1}
+              - {id: liyao_air, as: ly, way: [[0, 126, 312, 0.255], [0.64, 121, 317, 0.255], [1.2, 119, 321, 0.255]], gait: fly, dir: 1, pose: yank12, poses: [[0.78, keep12, 0.22]], lean: [[0, 0.5], [0.52, -0.1, 0.3]], emo: shock, emos: [[0.86, fear]], look: [[0, fwd], [0.84, down]], talk: 0, ord: 600, air: 1, noshadow: 1}
+            fx:
+              - {k: sea12, z: sky, y0: 98, alt: [[0, 7]], shadow: [152, 324, [[0, 96], [0.5, 108, 0.2], [0.7, 116, 0.5]]], sp: 0.5}
+              - {k: shore12, z: sky, y: 98}
+              - {k: bigbub, x: 152, y: [[0, 205], [0.72, 214, 0.45]], r: [[0, 122], [0.5, 122], [0.62, 105, 0.14]], hit: [0.52, 0, 0.06], flash: 0.5, glow: [[0, 0.5], [0.56, 0.5], [0.76, 0.18, 0.3]]}
+          - at: 1.2
+            place: sky
+            cam: [[0, {x: 135, y: 221, z: 1}], [1.2, {x: 135, y: 226, z: 1.06}, 0.6]]
+            cast: []
+            fx:
+              - {k: sea12, z: sky, y0: 236, alt: 26}
+              - {k: shore12, z: sky, y: 236, kk: 1.5}
+              - {k: splash12, t: 1.16, x: 135, y: 312, h: 216}
+    sfx:
+      - {sound: "cloth grabbed, quick whoosh", at: 0.1, level: 11}
+      - {sound: "bubble grows with a deep elastic pop", at: 0.5, level: 9}
+      - {sound: "giant splash into the sea, water column", at: 1.2, level: 6}
+  # 19. LOOK: Средний. Чёрная вода лагуны, гладкая, как зеркало. Ли Яо стоит на четвереньках и смотрит вниз. В отражении правая половина лица стариковская: морщины, полбороды, голубой глаз.
+  - text: "Живой… А это кто?"
+    speaker: li_yao
+    pause_after: 0.2
+    kind: screen
+    place: lagoon
+    visual:
+      template: stage2
+      shot: s19
+      params:
+        place: sky
+        cam: [[0, {x: 135, y: 226, z: 1.06}]]
+        cast: []
+        fx:
+          - {k: sea12, z: sky, y0: 236, alt: 26}
+          - {k: shore12, z: sky, y: 236, kk: 1.5}
+          - {k: splash12, t: -0.37, x: 135, y: 312, h: 216}
+          - {k: rain12, t: -0.1, n: 26, dur: 0.5}
+        then:
+          - at: 0.56
+            place: lagoon
+            cam: [[0, {x: 135, y: 221, z: 1}]]
+            cast:
+              - {id: liyao, as: ly, x: 99, gy: 240, s: 0.42, dir: 1, pose: four14, poses: [[0.61, four12, 0.3]], emo: tired, emos: [[{word: Живой, shift: 0.1}, shock, 0.2]], look: down, talk: 1, noshadow: 1}
+              - {id: master, as: om, x: 99, gy: 240, s: 0.42, dir: 1, pose: four14, poses: [[0.61, four12, 0.3]], emo: smirk, look: down, a: 0, talk: 0, noshadow: 1, emos: [[{word: Живой, shift: 0.1}, shock, 0.2]]}
+            fx:
+              - {k: rain12, t: 0.21, n: 34, dur: 0.7}
+              - {k: drip12, at: ly.chest, n: 26, w: 90, floor: 240}
+              - {k: mirror12, scr: 1, who: ly, old: om, y: 240, sq: 1.46, clear: 1, olda: 0, rings: [[0.56, 190, 258], [0.72, 120, 268]]}
+          - at: 1.51
+            place: lagoon
+            fg: false
+            cam: [[0, {x: 136.7, y: 148, z: 3.25}], [1.53, {x: 136.7, y: 147, z: 3.42}, 0.6], [2, {x: 136.74, y: 145.44, z: 4.54}, 0.66]]
+            cast:
+              - {id: liyao, as: ly, x: 135, gy: 330, s: 0.3, dir: front, pose: stand, emo: tired, emos: [[1.73, shock, 0.1]], look: cam, talk: 1, gest: 0, nosword: 1}
+              - {id: master, as: om, x: 135, gy: 330, s: 0.3, dir: front, pose: stand, emo: smirk, look: cam, talk: 0, a: 0, gest: 0}
+            props:
+              - {k: half12, who: ly, old: om, ord: 900, olda: [[0, 0], [1.73, 1, 0.14]]}
+            fx:
+              - {k: water12, scr: 1, rk: 0.3, rings: [[1.71, 150, 214]]}
+              - {k: povh12, scr: 1, t: 1.21, "off": 2.02}
+    sfx:
+      - {sound: "water drops, silence", at: 0.56, level: 12}
+      - {sound: "cold breath behind the ear, ice creaks", at: 1.73, level: 10}
+  # 20. LOOK: Крупно, само отражение. Говорит только стариковская половина рта. По воде идёт круг, лицо собирается обратно, такое же.
+  - text: "Это я. Почти весь."
+    speaker: master
+    pause_after: 0.2
+    kind: screen
+    place: lagoon
+    visual:
+      template: stage2
+      shot: s20
+      params:
+        place: lagoon
+        fg: false
+        cam: [[0, "close:ly", 0, io, {dx: 6, dy: -6}]]
+        cast:
+          - {id: liyao, as: ly, x: 135, gy: 330, s: 0.3, dir: front, pose: stand, emo: fear, look: cam, talk: 0, gest: 0, nosword: 1, a: 0}
+          - {id: master, as: om, x: 135, gy: 330, s: 0.3, dir: front, pose: stand, emo: smirk, emos: [[{word: весь, shift: 0.05}, grin]], look: cam, talk: 1, a: 0, gest: 0}
+        props:
+          - {k: half12, who: ly, old: om, ord: 900, both: 1}
+        fx:
+          - {k: water12, scr: 1, rings: [[{word: я, shift: 0.12}, 130, 236]]}
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", at: 0.05, level: 12}
+  # 21. LOOK: Деталь: левая рука Ли Яо сжимает правую с белым мизинцем в кулак, под водой.
+  - text: "Всё. Больше ни одной просьбы."
+    speaker: li_yao
+    kind: screen
+    place: lagoon
+    visual:
+      template: stage2
+      shot: s21
+      params:
+        place: sky
+        cam: [[0, {x: 135, y: 221, z: 1}], [{word: Больше, shift: 0.35}, {x: 140, y: 212, z: 1.16}, 1.35]]
+        motes: 0
+        cast: []
+        props:
+          - {k: fists12, curl: {word: Всё, shift: 0.1}, t: {word: Больше, shift: 0.02}, sq: [{word: ни}, {word: просьбы, shift: 0.4}], pop: [{word: просьбы, shift: -0.06}, {word: просьбы, shift: 0.3}], ord: 10}
+        fx:
+          - {k: under12, scr: 1, z: back}
+          - {k: air12, scr: 1, z: back, n: 10}
+          - {k: dive12, scr: 1, z: back, t: 0, dur: 0.36, y0: 330, x: 160}
+          - {k: tint12, scr: 1}
+          - {k: air12, scr: 1, n: 6, burst: [[0.16, 150, 230, 34], [{word: Больше, shift: 0.05}, 140, 220, 22], [{word: ни}, 130, 200, 12], [{word: просьбы, shift: 0.38}, 150, 200, 28]]}
+    sfx:
+      - {sound: "hands plunge into water, bubbles", at: 0, level: 9}
+      - {sound: "heartbeat, twice, very close", at: {word: ни, shift: -0.05}, level: 11}
+  # 22. LOOK: Общий. Над джунглями загорается огромная голубая голограмма: лицо Ли Яо и рядом лицо Хэлиана. Птицы взлетают.
+  - text: "Билет я себе купил. Куплю и Ли Яо."
+    speaker: helian
+    kind: screen
+    place: lagoon
+    visual:
+      template: stage2
+      shot: s22
+      params:
+        place: lagoon
+        fg: false
+        cam: [[0, {x: 135, y: 221, z: 1}], [0.1, {x: 139, y: 212, z: 1.07}, 2.1]]
+        cast:
+          - {id: helian, as: hel, portrait: [126, 82, 128, 160], pk: 2.05, dir: front, emo: smirk, look: cam, talk: 1, gest: 0, in: [0.1, 0.16]}
+          - {id: liyao, as: a1, portrait: [75, 90, 50, 62], pk: 0.86, dir: front, emo: angry, look: cam, talk: 0, gest: 0, nosword: 1, in: [0.1, 0.16]}
+          - {id: liyao_np, as: ly, x: 78, gy: 478, s: 0.31, dir: back, pose: slump, poses: [[0.26, gasp, 0.22], [{word: себе}, stand, 0.3], [{word: купил, shift: 0.05}, wide, 0.2]], emo: shock, talk: 0}
+          - {id: zheng_ns, as: zh, x: 188, gy: 482, s: 0.31, dir: back, pose: sleeves, poses: [[{word: Билет, shift: -0.02}, sleeves+tossN, 0.16], [{word: Билет, shift: 0.5}, sleeves+hipN, 0.22], [{word: себе}, sleeves+chinRestN, 0.3], [{word: купил, shift: 0.35}, sleeves, 0.3]], emo: calm, look: fwd, talk: 0}
+        fx:
+          - {k: birds12, t: 0.02, z: back, n: 34, w: 300, cx: 160, y: 260, life: 1, c: ["#a9cdf6", "#7fa8e0", "#cfe6ff"]}
+          - {k: holo0, z: back, "on": -0.14, box: [70, 80, 186, 164], jy: 330, jx: 135}
+          - {k: holo1, z: mid, "on": -0.14, box: [70, 80, 186, 164], names: [[НАГРАДА, 100, 9, 86], [ХЭЛИАН, 190, 15, 21]]}
+          - {k: ticket12, x: 104, y: 212, from: [186, 300], t: {word: Билет, shift: 0.16}, z: mid, untilT: {word: Куплю, shift: -0.1}}
+        then:
+          - at: {word: Куплю, shift: -0.1}
+            place: lagoon
+            fg: false
+            cam: [[0, {x: 135, y: 221, z: 1}], [{word: Куплю}, {x: 138, y: 214, z: 1.06}, 1.2]]
+            cast:
+              - {id: liyao, as: a1, portrait: [72, 82, 172, 222], pk: 2.1, dir: front, emo: angry, look: cam, talk: 0, gest: 0, nosword: 1, in: [-1, 0.1]}
+              - {id: helian, as: hel, portrait: [190, 84, 54, 58], pk: 0.88, dir: front, emo: smirk, look: cam, talk: 1, gest: 0}
+            fx:
+              - {k: holo0, z: back, "on": {word: Куплю, shift: -0.1}, box: [70, 80, 176, 226], jy: 430, jx: 150}
+              - {k: holo1, z: mid, "on": {word: Куплю, shift: -0.1}, box: [70, 80, 176, 226], text: НАГРАДА, fs: 22, ty: 30}
+              - {k: frame12, z: mid, box: [190, 84, 54, 58]}
+              - {k: aim12, t: {word: и, shift: -0.1}, box: [96, 138, 112, 104]}
+          - at: {word: Яо, shift: -0.08}
+            place: lagoon
+            fg: false
+            cam: [[0, {x: 135, y: 221, z: 1}], [{word: Яо}, {x: 138, y: 217, z: 1.06}, 1.1]]
+            cast:
+              - {id: helian, as: hel, portrait: [112, 80, 142, 112], pk: 1.55, dir: front, emo: smirk, look: cam, talk: 1, gest: 0}
+              - {id: liyao, as: ly, x: 74, gy: 510, s: 0.46, dir: 1, pose: gasp12, emo: shock, emos: [[4.5, fear]], look: [[0, up], [4.52, zh]], talk: 0, gest: 0}
+              - {id: zheng_ns, as: zh, x: 192, gy: 516, s: 0.46, dir: back, pose: sleeves, poses: [[{word: Яо, shift: 0.25}, sleeves+chinRestN, 0.3]], emo: calm, look: fwd, talk: 0, gest: 0}
+            fx:
+              - {k: holo0, z: back, "on": 3.2, box: [72, 78, 184, 116], jy: 330, jx: 150}
+              - {k: holo1, z: mid, "on": 3.2, box: [72, 78, 184, 116], names: [[ХЭЛИАН, 108, 10, 97]]}
+    sfx:
+      - {sound: "hologram power up, rising electronic tone", at: 0.04, level: 10}
+      - {sound: "swarm of paper wings fluttering, tiny chimes", at: 0.2, level: 13, dur: 1.6}
+      - {sound: "power counter runs and an error buzz", at: {word: Ли, shift: -0.05}, level: 14, dur: 0.8}
+      - {sound: "sword hilt caught in a hand, quick whoosh rising", at: {word: Билет, shift: 0.14}, level: 12}
+  # 23. LOOK: Общий. Берег, сто мокрых учеников вылезают на песок. На слове «университете» все головы разом поворачиваются к Ли Яо.
+  - text: "Кто приведёт — получит место в университете."
+    speaker: helian
+    kind: screen
+    place: lagoon
+    visual:
+      template: stage2
+      shot: s23
+      params:
+        place: lagoon
+        fg: false
+        cam: [[0, {x: 135, y: 221, z: 1}], [{word: университете, shift: 0.35}, {x: 122, y: 236, z: 1.18}, 0.5]]
+        cast:
+          - {id: liyao, as: a1, portrait: [78, 84, 86, 112], pk: 1.25, dir: front, emo: angry, look: cam, talk: 0, gest: 0, nosword: 1, in: [-1, 0.1], out: [{word: университете, shift: 0.3}, 0.25]}
+          - {id: helian, as: hel, portrait: [166, 84, 86, 112], pk: 1.25, dir: front, emo: smirk, look: cam, talk: 1, gest: 0, in: [-1, 0.1], out: [{word: университете, shift: 0.3}, 0.25]}
+          - {id: liyao_np, as: ly, x: 212, gy: 764, s: 0.75, dir: back, pose: stand, poses: [[{word: университете, shift: 0.15}, gasp, 0.2]], emo: shock, talk: 0}
+        fx:
+          - {k: holo0, z: back, "on": -1, "off": {word: университете, shift: 0.3}}
+          - {k: holo1, z: mid, "on": -1, "off": {word: университете, shift: 0.3}, names: [[НАГРАДА, 118, 12, 18], [ХЭЛИАН, 212, 12, 18]]}
+          - {k: shore12c, turn: {word: университете, shift: -0.03}, climb: 1, z: mid}
+    sfx:
+      - {sound: "slow footsteps on wet sand from all sides", at: 0, level: 13, dur: 1.8}
+      - {sound: "wet clothes rustle, many heads turn at once", at: {word: университете, shift: -0.03}, level: 11}
+  # 24. LOOK: Крупно. Сзади на плечо Ли Яо ложится мягкая рука. Чжэн улыбается, на щеках ямочки, глаза впервые совсем не сонные. Звук обрывается.
+  - text: "Ничего личного…"
+    speaker: zheng
+    pause_after: 0.4
+    kind: screen
+    place: lagoon
+    visual:
+      template: stage2
+      shot: s24
+      params:
+        place: lagoon
+        fg: false
+        cam: [[0, {x: 122, y: 214, z: 1.2}]]
+        cast:
+          - {id: zheng_dongming, as: zh, way: [[0, 54, 634, 0.7], [0.5, 76, 622, 0.7]], gait: fly, dir: 1, pose: stand, emo: smile, bend: {n: [[0, 0.35], [{word: личного, shift: -0.12}, 1.35, 0.18]], f: [[0, 0.35], [{word: личного, shift: -0.12}, 1.35, 0.18]]}, look: [[0, ly], [{word: личного, shift: 0.3}, cam]], talk: 1, ord: 1}
+          - {id: liyao, as: ly, x: 170, gy: 640, s: 0.7, dir: 1, pose: stand, emo: worry, emos: [[0.16, shock], [{word: личного}, fear]], look: [[0, fwd], [0.35, back]], talk: 0, gest: 0, ord: 2}
+        props:
+          - {k: shoulder12, t: 0.15, ord: 900, dy: -5}
+        fx: []
+    sfx:
+      - {sound: "single deep dramatic hit, low boom", at: {word: личного, edge: end, shift: -0.05}, level: 8, music_stop: true}
+  # 25. LOOK: Общий, сверху. Мокрая толпа кольцом сходится вокруг двоих, на воде дрожит лицо, наполовину стариковское. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  - text: "Цена хорошая. Подумаю до следующей серии."
+    speaker: zheng
+    kind: screen
+    place: lagoon
+    visual:
+      template: stage2
+      shot: s25
+      params:
+        place: lagoon
+        fg: false
+        cam: [[0, {x: 131, y: 243, z: 1.3}], [0.1, {x: 131, y: 240, z: 1.42}, 2]]
+        cast:
+          - {id: zheng_ns, as: zh, x: 88, gy: 486, s: 0.46, dir: 1, pose: sleeves+chinRestN, poses: [[{word: Цена, shift: -0.14}, sleeves+openN, 0.25], [{word: хорошая, shift: 0.45}, sleeves+pickN, 0.25]], emo: think, emos: [[{word: хорошая, shift: 0.05}, smile]], bend: {n: [[0, 0.5], [{word: хорошая, shift: 0.1}, 1, 0.2]], f: [[0, 0.5], [{word: хорошая, shift: 0.1}, 1, 0.2]]}, look: [[0, up], [{word: хорошая, shift: 0.55}, ly]], talk: 1, gest: 0}
+          - {id: liyao, as: ly, x: 186, gy: 480, s: 0.46, dir: -1, pose: guard, poses: [[{word: хорошая}, stop2, 0.25]], emo: worry, emos: [[{word: Цена, shift: 0.2}, suspect], [{word: хорошая, shift: 0.2}, shock]], look: zh, talk: 0, gest: 0}
+        fx:
+          - {k: close12, z: back, close: [[0, 0.05], [0.1, 0.2, 0.3], [0.55, 0.38, 0.3], [1, 0.56, 0.3], [1.45, 0.74, 0.3], [1.85, 0.9, 0.3]]}
+        then:
+          - at: {word: Подумаю, shift: -0.1}
+            place: sky
+            cam: [[0, {x: 135, y: 221, z: 1.02}], [{word: Подумаю}, {x: 135, y: 232, z: 1.1}, 3.6]]
+            motes: 0
+            cast:
+              - {id: zheng_ns, as: zh, x: 98, gy: 305, s: 0.25, dir: 1, pose: sleeves, poses: [[{word: Подумаю, shift: -0.05}, sleeves+chinRestN, 0.3], [{word: следующей, shift: -0.1}, sleeves+openN, 0.25]], emo: smile, look: ly, talk: 1, ord: 300}
+              - {id: liyao, as: ly, x: 172, gy: 305, s: 0.25, dir: -1, pose: guard, poses: [[{word: до, shift: -0.1}, stop2, 0.25], [4.7, guard, 0.2]], emo: worry, emos: [[{word: до}, fear], [4.7, shock]], look: [[0, zh], [4.62, down]], talk: 0, ord: 300}
+              - {id: liyao, as: m1, x: 135, gy: 638, s: 0.48, dir: front, pose: stand, emo: fear, look: cam, talk: 0, a: 0, gest: 0, nosword: 1}
+              - {id: master, as: m2, x: 135, gy: 638, s: 0.48, dir: front, pose: stand, emo: smirk, look: cam, talk: 0, a: 0, gest: 0, wink: 5.15}
+            props:
+              - {k: poolface, who: m1, old: m2, ord: 1, steps: [2.6, 3.1, 3.6, 4.1, 4.6, 5.1], show: {word: серии, edge: end, shift: 0.08}}
+            fx:
+              - {k: sand12, z: sky, scr: 1}
+              - {k: ring12, half: back, z: back, shine: 1, far: 1.9, close1: 0.98, s0: 0.84, s1: 1.14, close: [[0, 0.1], [2.46, 0.315, 0.24], [2.96, 0.51, 0.24], [3.46, 0.682, 0.24], [3.96, 0.827, 0.24], [4.46, 0.939, 0.24], [4.96, 1, 0.24]]}
+              - {k: palms25, z: back, scr: 1}
+              - {k: ring12, half: front, shine: 1, far: 1.9, close1: 1, heads: [720, 566], close: [[0, 0.1], [2.46, 0.315, 0.24], [2.96, 0.51, 0.24], [3.46, 0.682, 0.24], [3.96, 0.827, 0.24], [4.46, 0.939, 0.24], [4.96, 1, 0.24]]}
+            plates: [{t: {word: следующей}, y: 50, lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ], size: 48}]
+    sfx:
+      - {sound: "slow footsteps on wet sand from all sides", level: 11}
+      - {sound: "tension rises and breaks off", at: 0.6, level: 11}
+      - {sound: "cold breath behind the ear, ice creaks", at: {word: серии, edge: end, shift: 0.06}, level: 7, dur: 1.6}
