@@ -1,0 +1,638 @@
+# s1e31 «Там было на сорок!». season of the script: {day: '0', top_line: Телом Ли Яо управляет мертвец, corner: 'ладонь, под ней «ОСТАЛОСЬ 0 ДНЕЙ», четыре чёрных пальца, белый только мизинец', cover_scene: 1, new_art: ['Ли Яо, которого ведёт мертвец, на сцене', Хэлиан на носилках с кислородной маской, стариковская тень на стене, 'крыша, салют', Ли Яо под обломками двери «ДРУЗЬЯ»], caption: Город встречает Ли Яо. Это не он, est_sec: 61, note: Вслух мертвец притворяется и говорит голосом Ли Яо. Только слова внутрь себя идут его собственным голосом.}
+id: s1e31
+title: "Там было на сорок!"
+hold_sec: 1.6
+scenes:
+  # 1. LOOK: Общий, главный кадр. Ночная площадь, салют. На сцене Ли Яо в прожжённой куртке машет толпе. На стене дома за ним огромная тень: старик с бородой машет той же рукой.
+  - text: "Город встречает Ли Яо. Это не он."
+    kind: screen
+    place: square
+    visual:
+      template: stage2
+      shot: cover
+      params:
+        season: {lines: ["ТЕЛОМ ЛИ ЯО", "УПРАВЛЯЕТ МЕРТВЕЦ"], icon: {k: palm, dead: [1, 1, 1, 1, 0], text: "ОСТАЛОСЬ 0 ДНЕЙ"}}
+        place: square
+        bgzoom: 1
+        cam: [[0, {x: 135, y: 151, z: 1.34}], [0.02, {x: 135, y: 150, z: 1.46}, 1.8], [{word: "Яо", edge: end, shift: -0.04}, {x: 128, y: 104, z: 2.7}, 0.42]]
+        cast:
+          - {id: master, as: sh, x: 128, gy: 259, s: 0.27, dir: 1, silh: 1, clip: screen, under: wall, noshadow: 1, ord: 5, look: side, pose: wave, poses: [[0.6, "stand+hipN+hipF+hr=0.12", 0.26], [{word: "Яо", edge: end, shift: -0.1}, sleeves, 0.3]], dirs: [[{word: "Яо", edge: end, shift: 0.08}, front, 0.26]], acts: [[{word: "Яо", shift: 0.1}, nod]]}
+          - {id: liyao_burnt, as: ly, x: 140, gy: 232, s: 0.18, dir: 1, pose: wave, emo: smile, look: cam, talk: 0, acts: [[{word: "Яо", shift: 0.1}, nod]]}
+        props: [{k: screen, box: screen, text: "", bg: "#86a6d4", bga: 0.95}]
+        fx:
+          - {k: salute, x: 34, y: 78, t: 0.1, r: 34, every: 1.0, w: 20, h: 60, z: back}
+          - {k: salute, x: 238, y: 66, t: 0.45, r: 36, every: 1.1, w: 20, h: 70, seed: 3, z: back}
+          - {k: boards, z: mid, y: 196}
+          - {k: beard31, at: sh.chin, s: 0.27, z: mid, box: [54, 36, 162, 109]}
+          - {k: topshade31, box: [54, 36, 162, 34], a: 0.6, z: mid}
+          - {k: fount, x: 58, y: 214, h: 60}
+          - {k: fount, x: 212, y: 214, h: 60}
+          - {k: eyedot, at: sh.eyeN, r: 6, t: {word: "не"}, z: mid}
+          - {k: eyedot, at: sh.eyeF, r: 6, t: {word: "не"}, z: mid}
+          - {k: hands31, y: 358, h: 74, n: 10}
+          - {k: tint, t: [0.1, 0.45, 1.1, 1.55, 2.1], c: ["#8fd8ff", "#ff5f86", "#c9b8ff"], y: 120, a: 0.24}
+    sfx:
+      - {sound: arena crowd roars, level: 9.0}
+      - {sound: "distant heavy explosion, dull boom", at: 0.1, level: 13.0, dur: 1.6}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: "не"}, level: 9.0}
+  # 2. LOOK: Средний. Ржавый меч прижался к доскам сцены, скулит и пятится от Ли Яо. Ведущий показывает на него микрофоном.
+  - text: "Меч в восторге! Смотрите, как радуется!"
+    speaker: anchor
+    kind: screen
+    place: square
+    visual:
+      template: stage2
+      shot: sword
+      params:
+        place: square
+        cam: [[0, {x: 150, y: 272, z: 1.46}], [0.05, {x: 154, y: 273, z: 1.5}, 1.2], [{word: "Смотрите", shift: -0.06}, {x: 156, y: 265, z: 1.6}, 0.3], [{word: "Смотрите", shift: 0.4}, {x: 157, y: 264, z: 1.68}, 1.8]]
+        cast:
+          - {id: liyao_burnt, as: ly, nosword: 1, x: 100, gy: 314, dir: 1, pose: "squat+openN+backHandF+cr=0.6+hr=0.05", emo: smile, look: down, talk: 0, poses: [[0.06, "squat+pat31N+backHandF+cr=0.95+hr=-0.1", 0.34], [0.66, "squat+pat31bN+backHandF+cr=1.05+hr=-0.15", 0.24], [{word: "Смотрите", shift: 0.12}, "squat+reach31N+backHandF+cr=0.5+hr=0", 0.3], [{word: "радуется", shift: -0.25}, "squat+reach31bN+backHandF+cr=0.66+hr=-0.05", 0.3], [{word: "радуется", shift: 0.45}, "squat+reach31N+backHandF+cr=0.58+hr=0", 0.2]]}
+          - {id: anchor, as: an, x: 206, dir: -1, pose: "kneel1+mic_say+kneeF", emo: delight, look: [[0, down], [{word: "Смотрите", shift: 0}, cam], [{word: "радуется", shift: 0.55}, down]], talk: 1, poses: [[{word: "Смотрите", shift: -0.05}, "kneel1+mic_say+tellF", 0.2]], emos: [[{word: "радуется", shift: 0.6}, worry]]}
+        props:
+          - {k: dog31, s: 0.36, ord: 340, fear: 1, fold: [[0, -0.1], [0.4, -0.4, 0.1]], sweat: [[0, 236], [{word: "Смотрите", shift: -0.02}, -34, 0.1]], side: 0, sweatT: 0.3, way: [[0, 172, 313, 3.14], [0.46, 172, 313, 3.14], [0.56, 179, 313, 3.10], [0.64, 179, 313, 3.14], [0.92, 179, 313, 3.14], [1.02, 187, 313, 3.10], [1.1, 187, 313, 3.14], [{word: "Смотрите", shift: -0.08}, 187, 313, 3.14], [{word: "Смотрите", shift: 0.05}, 196, 248, 2.7], [{word: "Смотрите", shift: 0.18}, 191, 266, 2.34], [{word: "радуется", shift: -0.08}, 191, 266, 2.34], [{word: "радуется", shift: 0.06}, 196, 264, 2.18], [{word: "радуется", shift: 0.9}, 196, 264, 2.18]]}
+        fx:
+          - {k: boards, z: mid}
+          - {k: pool31, x: [[0, 172], [1.1, 180], [1.6, 176]], y: 317, w: 88, a: 0.5, z: mid}
+          - {k: scratch31, x0: 102, x1: 128, y: 319, t: 0.46, dur: 0.6, z: mid, untilT: 1.5}
+          - {k: dust, x: 236, y: 320, t: 0.92, w: 34}
+          - {k: dust, x: 180, y: 320, t: {word: "Смотрите", shift: 0.18}, w: 40, z: mid}
+    sfx:
+      - {sound: 'small metal dog whines and backs away, claws on wood', level: 8.0}
+      - {sound: "metal pieces falling and clattering on the ground", at: {word: "Смотрите", shift: 0.16}, level: 13.0, dur: 0.8}
+  # 3. LOOK: Общий. Громила из худшей школы лезет обниматься. Ли Яо церемонно жмёт ему два пальца и кланяется.
+  - text: "Благодарю вас, юноша."
+    speaker: li_yao
+    kind: screen
+    place: square
+    visual:
+      template: stage2
+      shot: hug
+      params:
+        place: square
+        cam: [[0, {x: 138, y: 226, z: 1.22}], [0.3, {x: 127, y: 222, z: 1.58}, 0.5], [{word: "юноша", shift: 0.2}, {x: 129, y: 224, z: 1.5}, 0.5]]
+        cast:
+          - {id: master, as: sh, x: 134, gy: 236, s: 0.2, dir: 1, silh: 1, a: 0.92, clip: screen, under: wall, noshadow: 1, ord: 5, look: side, pose: proud, armR: [[0, backHandN], [0.34, shake31N, 0.14], [{word: "юноша", shift: 0.2}, chestN, 0.2]], acts: [[{word: "юноша", shift: 0.46}, bow, {dur: 0.4}]], talk: 0}
+          - {id: liyao_burnt, as: ly, nosword: 1, x: 96, dir: 1, pose: "stand+backHandN+backHandF", emo: smile, look: th, talk: 1, armR: [[0, backHandN], [0.34, shake31N, 0.14], [{word: "юноша", shift: 0.2}, chestN, 0.2]], acts: [[{word: "юноша", shift: 0.46}, bow, {dur: 0.4}]]}
+          - {id: gang_b, as: th, gait: run, way: [[0, 256, 322], [0.34, 180, 322], [{word: "юноша", shift: 0.2}, 180, 322], [{word: "юноша", shift: 0.46}, 200, 322]], dir: -1, pose: "stand+hangF+cr=0.1", armL: [[0, wideN], [0.36, two31N, 0.14], [{word: "юноша", shift: 0.2}, look2_31N, 0.24]], armR: [[0, wideUpF], [0.4, wideF, 0.2], [0.6, hangF, 0.3]], emo: laugh, look: [[0, ly], [0.62, ly.handR], [{word: "юноша", shift: 0.24}, ly]], emos: [[0.52, shock]]}
+        props: [{k: screen, box: screen, text: "", bg: "#6c8bc0", bga: 0.9}]
+        fx:
+          - {k: boards, z: mid}
+          - {k: beard31, at: sh.chin, s: 0.2, z: mid, box: [54, 36, 162, 109]}
+          - {k: dust, x: 190, y: 320, t: 0.32, w: 50, z: mid}
+          - {k: hands31, y: 462, h: 84, n: 11, x0: 20, x1: 250}
+    sfx:
+      - {sound: "running footsteps on scrap metal", level: 10.0, dur: 0.4}
+      - {sound: "wooden xylophone, two notes on ribs, comic", at: 0.66, level: 11.0}
+  # 4. LOOK: Крупно. Громила смотрит на свои два пальца, потом на зрителя.
+  - text: "Юноша?.."
+    speaker: thug
+    kind: screen
+    place: square
+    visual:
+      template: stage2
+      shot: two
+      params:
+        place: square
+        cam: [[0, "close:th", 0, io, {dx: 20}], [{word: "Юноша", shift: 0.35}, "close:th", 0.25, io, {k: 1.24, dx: 18}]]
+        cast:
+          - {id: gang_b, as: th, x: 135, dir: -1, pose: "stand+look2_31N", emo: shock, look: [[0, [-0.5, 0.2, -0.7, 0.35]], [{word: "Юноша", shift: 0.35}, cam]], emos: [[{word: "Юноша", shift: 0.4}, worry]]}
+        fx: [{k: boards, z: mid}, {k: tint, t: [0.2, 0.9], c: ["#8fd8ff", "#c9b8ff"], a: 0.2}]
+    sfx:
+      - {sound: 'wooden stool bonk, comic', at: {word: "Юноша", shift: 0.4}, level: 9.0}
+  # 5. LOOK: Общий. За сценой врачи увозят Хэлиана на носилках, он дышит через маску. Второй кадр: на сцену выкатывают сундук монет.
+  - text: "Спас Хэлиана Ли! Приз — сто тысяч монет!"
+    speaker: anchor
+    cuts: 1
+    kind: screen
+    place: square
+    visual:
+      template: stage2
+      shot: medics
+      params:
+        place: square
+        cam: [[0, {x: 146, y: 232, z: 1.2}], [0.01, {x: 128, y: 232, z: 1.24}, 1.8, l]]
+        crowd: {k: people, mode: gasp, y0: 252, y1: 262, rows: 2, s0: 0.17, s1: 0.19, dark: 0.62, x0: -60, x1: 330}
+        cast:
+          - {id: anchor, as: an, way: [[0, 199, 300, 0.27], [1.95, 137, 300, 0.27]], ord: 300, dir: -1, pose: mic_say, emo: worry, look: hel, talk: 1, emos: [[1.2, delight, 0.2]], poses: [[1.2, mic_up, 0.25]]}
+          - {id: helian, as: hel, way: [[0, 196, 243, 0.25], [1.95, 133, 243, 0.25]], gait: fly, dir: 1, pose: lie, emo: pain, noshadow: 1, ord: 330}
+          - {id: medic31, as: m1, way: [[0, 158, 322], [1.95, 95, 322]], gait: run, dir: -1, pose: "stand+cr=0.16", armL: mask31N, armR: rail31F, ord: 318, emo: worry, look: hel}
+          - {id: medic31, as: m2, seed: 7, way: [[0, 242, 322], [1.95, 179, 322]], gait: run, dir: -1, pose: "stand+cr=0.2", armL: rail31N, armR: rail31F, ord: 317, emo: worry, look: hel}
+        props:
+          - {k: gurney31, s: 0.27, ord: 325, shadow: 1, roll: -12, way: [[0, 196, 322], [1.95, 133, 322]], ease: l}
+          - {k: oxymask31, at: hel.mouth, s: 0.17, ord: 335}
+        fx: [{k: boards, z: mid}, {k: salute, x: 196, y: 84, t: 0.3, r: 30, z: back}]
+        then:
+          - at: {word: "Приз", shift: -0.08}
+            place: square
+            cam: [[0, {x: 135, y: 236, z: 1.16}], [{word: "тысяч", shift: -0.1}, {x: 142, y: 244, z: 1.36}, 0.35]]
+            cast:
+              - {id: liyao_burnt, as: ly, nosword: 1, x: 108, gy: 306, s: 0.25, ord: 290, dir: 1, pose: "stand+backHandN+backHandF", emo: smile, look: cam, stare: 1, talk: 0, acts: [[{word: "монет", shift: 0}, nod]]}
+              - {id: anchor, as: an, x: 200, dir: -1, pose: mic_say, emo: delight, look: cam, poses: [[{word: "тысяч", shift: -0.05}, mic_up, 0.2]], acts: [[{word: "монет", shift: 0.1}, laugh, {dur: 0.6}]]}
+            props:
+              - {k: chest31, s: 0.32, open: {word: "тысяч", shift: 0.02}, shadow: 1, roll: 9, way: [[{word: "Приз", shift: -0.08}, 10, 322], [{word: "сто", shift: 0.1}, 114, 322]], ord: 330}
+            fx:
+              - {k: boards, z: mid}
+              - {k: rise, x: 114, y: 250, w: 90, h: 90, n: 30, fromT: {word: "тысяч", shift: 0.1}}
+              - {k: coins31, n: 22, x: 114, y: 244, w: 90, vx: [-70, 70], vy: [-300, -150], floor: 324, r: 5.2, t: {word: "тысяч", shift: 0.06}}
+              - {k: hands31, y: 446, h: 74, n: 11, x0: 26, x1: 244, fromT: {word: "тысяч", shift: 0.1}}
+              - {k: glint, x: 114, y: 246, w: 84, h: 26, n: 6, fromT: {word: "тысяч", shift: 0.1}}
+    sfx:
+      - {sound: "shoes drag over wet stones, faster and faster", level: 12.0, dur: 1.6}
+      - {sound: 'heavy chest of coins opens, coins ring', at: {word: "тысяч"}, level: 9.0}
+  # 6. LOOK: Крупно. Ли Яо улыбается, глаза обычные, но блестят, как стекло. Правый моргает чуть раньше левого.
+  - text: "Раздайте людям. Мне не нужно."
+    speaker: li_yao
+    kind: screen
+    place: square
+    visual:
+      template: stage2
+      shot: glass
+      params:
+        place: square
+        cam: [[0, {x: 125, y: 199, z: 1.6}], [0.02, {x: 126, y: 198, z: 1.68}, 1.2], [{word: "Мне", shift: -0.12}, "face:ly", 0, io, {dx: 36, k: 0.74}], [{word: "Мне", shift: 0}, "face:ly", 1.0, io, {dx: 36, k: 0.81}]]
+        cast:
+          - {id: liyao_burnt, as: ly, nosword: 1, x: 104, dir: 1, pose: "stand+openN+backHandF", emo: smile, look: [[0, fwd], [{word: "Мне", shift: -0.12}, cam]], talk: 1, acts: [[{word: "людям", shift: -0.3}, throw]], halves: [{word: "нужно", shift: -0.02}, 3]}
+        props: [{k: chest31, s: 0.32, open: -9, shadow: 1, x: 56, y: 318, ord: 300}]
+        fx:
+          - {k: boards, z: mid}
+          - {k: coins31, n: 15, x: 152, y: 196, w: 8, vx: [0, 72], vy: [-200, -90], floor: 420, r: 4.6, t: {word: "людям", shift: -0.28}, untilT: {word: "Мне", shift: -0.12}}
+          - {k: hands31, x0: 144, x1: 204, n: 5, y: 372, h: 128, catch: {word: "людям", shift: 0.2}, got: [0, 1, 3], untilT: {word: "Мне", shift: -0.12}}
+          - {k: star31, at: ly.eyeN, dx: -0.9, dy: -1.4, t: {word: "Мне", shift: 0.1}, r: 3, every: 1.1}
+          - {k: star31, at: ly.eyeF, dx: 0.1, dy: -1.4, t: {word: "Мне", shift: 0.2}, r: 2.4, every: 1.1}
+    sfx:
+      - {sound: "one can crushed flat in one blow, coin rings and rolls", at: {word: "людям", shift: 0.12}, level: 12.0, dur: 0.7}
+      - {sound: 'two tiny blinks, one after another, comic', at: {word: нужно, shift: 0.12}, level: 10.0}
+  # 7. LOOK: Крупно, в толпе. Дин Линдан перестаёт хлопать и прищуривается.
+  - text: "Ли Яо… отдал деньги?.."
+    speaker: ding
+    kind: screen
+    place: square
+    visual:
+      template: stage2
+      shot: crowd
+      params:
+        place: square
+        cam: [[0, "mid:ding", 0, io, {dx: 14, dy: -26}], [{word: "отдал", shift: -0.1}, "close:ding", 0, io, {dx: 16}], [{word: "отдал", shift: 0}, "close:ding", 1.2, io, {dx: 16, k: 1.08}]]
+        crowd: {k: people, mode: cheer, y0: 286, y1: 306, rows: 2, s0: 0.22, s1: 0.25, dark: 0.35}
+        cast:
+          - {id: ding_lingdang, as: ding, x: 135, dir: -1, seed: 4, pose: "stand+dA31N+dA31F", emo: happy, look: fwd, poses: [[0.1, "stand+dC31N+dC31F", 0.1], [0.22, "stand+dA31N+dA31F", 0.12], [0.36, "stand+dC31N+dC31F", 0.1], [0.48, "stand+dA31N+dA31F", 0.12], [0.6, "stand+dS31N+dS31F", 0.12], [{word: "отдал", shift: 0.12}, "stand+dS31N+dS31F+cr=-0.07+hr=-0.1", 0.25], [{word: "деньги", edge: end, shift: -0.16}, "stand+chinRestN+hangF+hr=-0.05", 0.3]], emos: [[{word: "отдал", shift: -0.2}, suspect, 0.3]]}
+    sfx:
+      - {sound: "arena crowd roars", level: 14.0, dur: 1.2}
+      - {sound: 'heartbeat, twice, very close', at: {word: деньги}, level: 10.0}
+  # 8. LOOK: Деталь: рука за спиной у Ли Яо. Четыре чёрных пальца, белый мизинец, число 0. На часах за сценой 23:50.
+  - text: "Ещё палец — и навсегда."
+    speaker: master
+    kind: screen
+    place: square
+    visual:
+      template: stage2
+      shot: back
+      params:
+        place: square
+        cam: [[0, "on:ly.back", 0, io, {z: 4.2, y: 120}], [0.05, "on:ly.back", 1.4, io, {z: 4.5, y: 116}]]
+        cast:
+          - {id: liyao_burnt, as: ly, nosword: 1, x: 135, dir: back, pose: sleeves, talk: 0}
+        props:
+          - {k: backhand31, x: 228, size: 240, num: 0, ord: 950, pinky: [[0, 0], [0.25, 1, 0.16], [0.5, 0, 0.16], [{word: "палец", shift: 0}, 1, 0.14], [{word: "палец", shift: 0.2}, 0, 0.14], [{word: "палец", shift: 0.4}, 1, 0.14], [{word: "палец", shift: 0.6}, 0, 0.2]]}
+        then:
+          - at: {word: "навсегда", shift: -0.1}
+            place: square
+            cam: [[0, {x: 135, y: 186, z: 1.5}], [{word: "навсегда", shift: 0}, {x: 135, y: 184, z: 1.62}, 1.2]]
+            cast:
+              - {id: liyao_burnt, as: ly, nosword: 1, x: 135, dir: back, pose: "stand+behind31N+hangF", talk: 0, look: up, poses: [[{word: "навсегда", shift: 0.3}, "stand+behind31N+hangF+hr=-0.16", 0.4]]}
+            props: [{k: screen, box: screen, text: "", bg: "#0c1650", bga: 0.8}, {k: screen, box: [86, 84, 98, 52], text: "23:50", c: "#dff4ff"}]
+            fx: [{k: boards, z: mid}]
+    sfx:
+      - {sound: 'clock ticking, tense, close', level: 9.0}
+      - {sound: "deep calm low swell, held breath", at: {word: "навсегда"}, level: 10.0}
+  # 9. LOOK: Двое. Ли Яо церемонно, по-стариковски подставляет Дин Линдан локоть. Она медленно берёт его под руку и не улыбается.
+  - text: "Пойдём на крышу. Салют посмотрим."
+    speaker: li_yao
+    kind: screen
+    place: square
+    visual:
+      template: stage2
+      shot: elbow
+      params:
+        place: square
+        cam: [[0, {x: 130, y: 200, z: 1.3}], [{word: "Пойдём", shift: 0.1}, {x: 126, y: 188, z: 1.75}, 1.5]]
+        crowd: {k: people, mode: cheer, y0: 252, y1: 262, rows: 2, s0: 0.17, s1: 0.19, dark: 0.66}
+        fx: [{k: salute, x: 188, y: 84, t: {word: "Салют", shift: -0.05}, r: 26, z: back}, {k: tint, t: [{word: "Салют"}], c: ["#8fd8ff"], a: 0.3}]
+        cast:
+          - {id: liyao_burnt, as: ly, nosword: 1, x: 98, dir: 1, pose: proud, emo: smile, look: ding, talk: 1, poses: [[0.15, "stand+offer31F+backHandN", 0.35]], acts: [[0.5, nod]]}
+          - {id: ding_lingdang, as: ding, way: [[0, 184, 322], [{word: "Пойдём", shift: 0.25}, 184, 322], [{word: "крышу", shift: 0.4}, 155, 322]], dir: -1, pose: stand, emo: suspect, look: ly, poses: [[{word: "крышу", shift: -0.05}, "stand+take31N", 0.7]]}
+        then:
+          - at: {word: "посмотрим", shift: 0.02}
+            place: square
+            cam: [[0, "on:ding.footR", 0, io, {z: 6.6, y: 262, dx: 10}]]
+            cast:
+              - {id: ding_bell31, as: ding, x: 135, dir: -1, pose: stand}
+            fx: [{k: bells31, z: back, t: {word: "посмотрим", shift: 0.12}}, {k: boards, z: mid}, {k: ding31, at: ding.footR, dy: -6, t: {word: "посмотрим", shift: 0.14}, r: 7, lw: 0.3}]
+          - at: {word: "посмотрим", shift: 0.56}
+            place: square
+            cam: [[0, "close:ding", 0, io, {dx: 18}], [{word: "посмотрим", shift: 0.56}, "close:ding", 0.8, io, {dx: 18, k: 1.06}]]
+            crowd: {k: people, mode: cheer, y0: 286, y1: 306, rows: 2, s0: 0.22, s1: 0.25, dark: 0.45}
+            cast:
+              - {id: ding_lingdang, as: ding, x: 135, dir: -1, pose: stand, emo: suspect, look: [[0, down], [{word: "посмотрим", shift: 0.82}, [0, 0, -1, 0.1]]], talk: 0, emos: [[{word: "посмотрим", shift: 0.8}, cold, 0.2]]}
+    sfx:
+      - {sound: 'cold breath behind the ear, ice creaks', level: 11.0}
+      - {sound: "three tiny ankle bells ring once by themselves, thin and cold", at: {word: "посмотрим", shift: 0.12}, level: 9.0}
+  # 10. LOOK: Общий. Крыша, далеко внизу огни. Дин Линдан стоит у самого края, лицом к салюту. За её спиной Ли Яо, губы не двигаются. Тень на трубе стариковская, с поднятой рукой.
+  - text: "Просыпайся, мальчик. Сейчас будешь просить."
+    speaker: master
+    pause_after: 0.8
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: edge
+      params:
+        place: roof
+        cam: [[0, {x: 118, y: 114, z: 2.5}], [{word: "мальчик", shift: -0.45}, {x: 135, y: 221, z: 1}, 0.75]]
+        wind: 1
+        cast:
+          - {id: master, as: sh, x: 208, gy: 262, s: 0.24, dir: -1, silh: 1, clip: [164, 78, 84, 150], under: wall, noshadow: 1, ord: 5, look: side, pose: sleeves, talk: 0}
+          - {id: liyao_burnt, as: ly, nosword: 1, x: 146, gy: 224, s: 0.185, dir: -1, pose: proud, emo: smile, look: ding, talk: 0, poses: [[0.5, "proud+cr=0.1+hr=0.08", 0.8]], lead: [[0, ""], [0.4, eyes]]}
+          - {id: ding_lingdang, as: ding, x: 100, gy: 233, s: 0.2, dir: -1, pose: "stand+hipN+hr=-0.22", emo: hope, look: [[0, up]], talk: 0, poses: [[0.7, "stand+hipN+hr=-0.3", 0.5], [{word: "мальчик", shift: -0.1}, "stand+hipN+hipF+hr=-0.2", 0.4]]}
+        fx:
+          - {k: roofback31, z: back, chim: [164, 78, 84, 150]}
+          - {k: abyss31, z: back, full: 1, ey: 232, vx: 135, vy: 352, top: 226}
+          - {k: salute, x: 110, y: 70, t: 0.05, r: 14, every: 1.0, w: 10, h: 6, z: back}
+          - {k: salute, x: 34, y: 170, t: 1.3, r: 26, every: 1.2, w: 14, h: 14, seed: 4, z: back}
+          - {k: beard31, at: sh.chin, s: 0.24, d: -1, z: mid, box: [164, 78, 84, 150]}
+          - {k: crumble31, x: 100, y: 236, vx: 135, vy: 352, t: {word: "мальчик", shift: 0.15}, n: 12, s: 0.5}
+          - {k: tint, t: [0.1, 0.6, 1.4], c: ["#8fd8ff", "#ff5f86", "#c9b8ff"], x: 100, y: 110, a: 0.3}
+        then:
+          - at: {word: "Сейчас", shift: -0.12}
+            place: roof
+            wind: 1
+            cam: [[0, {x: 175, y: 148, z: 1.56}], [{word: "Сейчас"}, {x: 177, y: 140, z: 1.8}, 1.0], [{word: "просить", shift: -0.2}, {x: 178, y: 133, z: 1.96}, 1.1]]
+            cast:
+              - {id: master, as: sh, x: 234, gy: 266, s: 0.27, a: 0.9, dir: -1, silh: 1, clip: [168, 40, 110, 190], under: wall, noshadow: 1, ord: 5, look: side, pose: sleeves, talk: 0, poses: [[{word: "будешь", shift: -0.2}, "stand+up31N+cr=0.1", 0.45]]}
+              - {id: liyao_burnt, as: ly, nosword: 1, x: 174, gy: 231, s: 0.185, dir: -1, ord: 240, pose: "stand+backHandN+backHandF", emo: smile, look: ding, talk: 0, poses: [[{word: "Сейчас"}, "stand+backHandN+backHandF+cr=0.12+hr=0.1", 0.8], [{word: "просить", shift: -0.1}, "stand+backHandN+backHandF+cr=0.2+hr=0.02", 0.6]], armR: [[0, null], [{word: "просить", shift: -0.15}, creep31F, 0.55], [{word: "просить", shift: 0.6}, creep31bF, 0.5]], lead: [[0, ""], [{word: "просить", shift: -0.05}, arm]], leadA: 0.5, eyesGlow: "#58e6ff"}
+              - {id: ding_lingdang, as: ding, x: 133, gy: 231, s: 0.185, dir: -1, pose: "stand+hipN+hipF+hr=-0.2", emo: hope, look: up, talk: 0, poses: [[{word: "Сейчас", shift: 0.2}, "stand+cross2+hr=-0.2", 0.5], [{word: "просить", shift: 0.3}, "stand+cross2+hr=-0.27+cr=-0.03", 0.5]]}
+            fx:
+              - {k: roofback31, z: back, chim: [168, 40, 110, 190], ex: 124, y: 231}
+              - {k: abyss31, z: back, mir: 1, ex: 146, ey: 231}
+              - {k: salute, x: 147, y: 84, t: 2.3, r: 15, every: 1.1, w: 6, h: 6, z: back}
+              - {k: beard31, at: sh.chin, s: 0.17, d: -1, z: mid, box: [168, 40, 110, 190]}
+              - {k: claw31, at: sh.handN, dx: 2, dy: 1, s: [[0, 0.5], [{word: "будешь", shift: -0.1}, 0.5], [{word: "будешь", shift: 0.3}, 1.0, 0.3]], an: [[0, 2.95], [{word: "просить", shift: 0}, 2.6, 0.5]], grab: [[0, 0], [{word: "просить", shift: 0.05}, 1, 0.55]], fromT: {word: "будешь", shift: -0.05}, clip: [168, 40, 110, 190], z: mid}
+              - {k: tint, t: [2.3, 3.0, 3.8], c: ["#ff5f86", "#8fd8ff", "#c9b8ff"], x: 130, y: 110, a: 0.3}
+    sfx:
+      - {sound: 'wind of a great height, fireworks far away', level: 9.0}
+      - {sound: "ghost appears, hollow airy whoosh", at: {word: "будешь", shift: -0.1}, level: 10.0}
+  # 11. LOOK: Общий. Коридор в голове, двери вповалку. Под сорванной дверью «ДРУЗЬЯ» лежит настоящий Ли Яо, видно только руку. Рука не шевелится.
+  - text: "Попроси — и она не упадёт."
+    speaker: master
+    kind: screen
+    place: corridor
+    visual:
+      template: stage2
+      shot: under
+      params:
+        place: corridor_broken
+        bgzoom: 1
+        cam: [[0, {x: 135, y: 230, z: 1.08}], [0.1, {x: 136, y: 278, z: 1.42}, 0.7], [0.84, {x: 136, y: 281, z: 1.5}, 2.1]]
+        cast:
+          - {id: master, as: sh, x: 134, gy: 286, s: 0.15, dir: 1, silh: 1, a: 0.92, clip: [70, 140, 130, 124], under: wall, noshadow: 1, ord: 5, look: side, pose: "stand+tellN", poses: [[{word: "Попроси", shift: -0.05}, "stand+backHandN+cr=0.3+hr=0.3", 0.3], [{word: "она", shift: -0.05}, spread, 0.3], [{word: "упадёт", shift: 0.2}, "stand+hipN+hipF+hr=-0.1", 0.3]]}
+        props:
+          - {k: rubble31, x: 135, y: 316, s: 0.27, ord: 5}
+          - {k: door31, x: 135, y: 286, s: 0.27, ord: 3}
+          - {k: hand31, x: 132, y: 319, size: 44, shape: soft, shape2: fist, mix: [[0, 0], [{word: "она", shift: 0}, 0], [{word: "не", shift: 0}, 0.8, 0.14], [{word: "упадёт", shift: 0.3}, 0.25, 0.3]], sleeve: 10, rc: 7.5, d: [0.55, 0.45, 0.6], m: [0.1, 0.9, 0.1], ord: 2}
+        fx:
+          - {k: floor31, x: 135, y: 318, rx: 74, ry: 14, z: mid}
+          - {k: beard31, at: sh.chin, s: 0.15, z: mid, box: [103, 151, 64, 112]}
+          - {k: eyedot, at: sh.eyeN, r: 3, t: 0, z: mid}
+          - {k: eyedot, at: sh.eyeF, r: 3, t: 0, z: mid}
+          - {k: eyedot, at: sh.eyeN, r: 6, t: {word: "Попроси", shift: 0}, z: mid}
+          - {k: eyedot, at: sh.eyeF, r: 6, t: {word: "Попроси", shift: 0}, z: mid}
+          - {k: steam, x: 135, y: 300, w: 100, h: 30}
+    sfx:
+      - {sound: echo of a deep voice in a long corridor, level: 11.0}
+  # 12. LOOK: Крупно. Дин Линдан смотрит на салют, в руке у неё куриная косточка.
+  - text: "Ты чего такой тихий?"
+    speaker: ding
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: bone
+      params:
+        place: roof
+        cam: [[0, {x: 112, y: 116, z: 2.6}], [0.05, {x: 109, y: 115, z: 2.9}, 1.5]]
+        wind: 1
+        cast:
+          - {id: liyao_burnt, as: ly, nosword: 1, way: [[0, 146, 226, 0.19], [0.5, 146, 226, 0.19], [1.35, 138, 228, 0.195]], dir: -1, pose: "stand+backHandN+backHandF", armR: creep31bF, emo: smile, look: ding, talk: 0, soft: 0.6, noshadow: 1, lead: [[0, ""], [{word: "тихий", shift: 0.1}, eyes]], poses: [[{word: "такой"}, "stand+backHandN+backHandF+cr=0.18+hr=0.12", 0.6]]}
+          - {id: ding_lingdang, as: ding, x: 100, gy: 233, s: 0.2, dir: -1, pose: "stand+eatN", emo: calm, talk: 1, look: up, hold: bone, holdHand: N, poses: [[{word: "Ты", shift: -0.05}, "stand+elbowFistN", 0.22]]}
+        fx:
+          - {k: roofback31, z: back, chim: [164, 78, 84, 150]}
+          - {k: salute, x: 124, y: 82, t: 0.05, r: 14, every: 0.9, w: 24, h: 10, z: back}
+          - {k: tint, t: [0.05, 0.5, 1.2, 1.7], c: ["#ff5f86", "#8fd8ff", "#c9b8ff"], x: 100, y: 120, r: 160, a: 0.32}
+    sfx:
+      - {sound: "distant heavy explosion, dull boom", at: 0.05, level: 13.0, dur: 1.4}
+  # 13. LOOK: Двое. Чёрная ладонь ложится ей на спину. Под ногой у неё осыпается край.
+  - text: "Всё хорошо. Это же я."
+    speaker: li_yao
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: palm
+      params:
+        place: roof
+        cam: [[0, {x: 140, y: 246, z: 1.2}], [0.04, {x: 140, y: 245, z: 1.24}, 0.5, l], [{word: "хорошо", shift: 0}, {x: 142, y: 198, z: 2.1}, 0.6], [{word: "хорошо", edge: end}, {x: 143, y: 196, z: 2.2}, 1.0]]
+        wind: 1
+        cast:
+          - {id: ding_lingdang, as: ding, x: 168, dir: back, pose: stand, talk: 0, acts: [[{word: "хорошо", shift: 0.2}, flinch]]}
+          - {id: liyao_burnt, as: ly, nosword: 1, x: 114, ord: 330, dir: back, pose: stand, talk: 1, armR: [[0, backHandN], [{word: "Всё", shift: 0}, palm31N, 0.45]], look: [[0, fwd], [{word: "Это", shift: 0}, ding]]}
+        fx:
+          - {k: roofback31, z: back, chim: 0, deep: 1, ex: -99}
+          - {k: ledge31, z: back, y: 309}
+          - {k: salute, x: 142, y: 126, t: 0.1, r: 26, every: 1.0, w: 40, h: 16, z: back}
+          - {k: tint, t: [0.15, 1.1], c: ["#8fd8ff", "#ff5f86"], a: 0.26}
+        then:
+          - at: {word: "я", shift: -0.12}
+            place: roof
+            cam: [[0, {x: 151, y: 236, z: 3.2}], [{word: "я"}, {x: 152, y: 240, z: 3.5}, 1.0]]
+            cast:
+              - {id: ding_lingdang, as: ding, x: 134, gy: 231, s: 0.185, dir: 1, pose: stand, talk: 0, acts: [[{word: "я", shift: 0.12}, stumble, {by: 4}]]}
+            fx: [{k: abyss31, z: back, ex: 140, ey: 231, vx: 178, vy: 262, k0: 0.1, top: 100}, {k: crumble31, x: 143, y: 231, vx: 178, vy: 262, t: {word: "я", shift: 0}, s: 0.45, n: 22}]
+    sfx:
+      - {sound: "cold breath behind the ear, ice creaks", at: {word: "Всё", shift: 0.2}, level: 12.0, dur: 1.4}
+      - {sound: small stones fall from a great height, at: {word: я}, level: 9.0}
+  # 14. LOOK: Крупно. Её глаза косятся назад.
+  - text: "С тебя сто монет. За курицу."
+    speaker: ding
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: eyes
+      params:
+        place: roof
+        cam: [[0, "close:ding", 0, io, {dx: 20}], [{word: "монет", shift: 0.2}, "face:ding", 0.45, io, {dx: 34, k: 0.74}]]
+        wind: 1
+        cast:
+          - {id: ding_lingdang, as: ding, x: 135, dir: -1, pose: "stand+hangN", emo: calm, look: [[0, up], [0.25, [0, 0, -1, 0.1]], [{word: "курицу", shift: -0.2}, [0, 0, -0.9, 0.15]]], poses: [[{word: "За", shift: -0.2}, "stand+bone31N", 0.24], [{word: "курицу", shift: 0.1}, "stand+bone31N+hr=0.05", 0.12], [{word: "курицу", shift: 0.3}, "stand+bone31N", 0.14]], hold: bone, holdHand: N, emos: [[{word: "сто"}, cold]]}
+        props: [{k: fing31, ord: 940, x: 254, y: 288, size: 112, t: {word: "сто", shift: -0.1}, tap: {word: "За", shift: -0.1}}]
+        fx: [{k: tint, t: [0.4, 1.3, 2.2], c: ["#8fd8ff", "#c9b8ff", "#ff5f86"], a: 0.26}]
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 12.0}
+  # 15. LOOK: Крупно. Стеклянная улыбка Ли Яо.
+  - text: "Держи тысячу."
+    speaker: li_yao
+    pause_after: 0.6
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: smile
+      params:
+        place: roof
+        cam: [[0, {x: 130, y: 172, z: 3.2}], [{word: "Держи", shift: 0}, {x: 130, y: 171, z: 3.42}, 1.3]]
+        wind: 0.4
+        cast:
+          - {id: ding_lingdang, as: ding, x: 90, gy: 394, s: 0.33, dir: away, ord: 900, soft: 1.2, pose: stand, emo: calm, look: fwd, talk: 0, noshadow: 1}
+          - {id: liyao_burnt, as: ly, nosword: 1, x: 153, dir: -1, pose: stand, emo: smile, look: [[0, ding], [{word: "тысячу", shift: 0.3}, cam]], talk: 1, lead: [[0, ""], [{word: "тысячу", edge: end, shift: 0.08}, eyes], [{word: "тысячу", edge: end, shift: 0.42}, ""]], halves: [{word: "тысячу", shift: 0.1}, 3], hold: coinh31, holdHand: F, holdS: 0.52, poses: [[{word: "Держи", shift: -0.1}, "stand+coin31bF", 0.25], [{word: "тысячу", shift: 0.35}, "stand+coin31bF+hr=0.1+cr=0.06", 0.4]]}
+        fx:
+          - {k: roofback31, z: back, chim: [164, 78, 84, 150]}
+          - {k: star31, at: ly.eyeN, dx: -0.6, dy: -1.6, t: 0.2, r: 2.6, every: 1.5}
+          - {k: star31, at: ly.eyeF, dx: 0, dy: -1.6, t: 0.3, r: 2, every: 1.5}
+          - {k: tint, t: [0.2, 1.3], c: ["#ff5f86", "#8fd8ff"], x: 176, y: 120, a: 0.26}
+    sfx:
+      - {sound: "two tiny blinks, one after another, comic", at: {word: "тысячу", shift: 0.25}, level: 11.0}
+      - {sound: "ghost appears, hollow airy whoosh", at: {word: "тысячу", edge: end, shift: 0.08}, level: 9.0, dur: 0.5}
+  # 16. LOOK: Крупно. Дин Линдан оборачивается, она улыбается, и это страшно. Лоб у неё идёт назад для замаха.
+  - text: "Настоящий бы удавился."
+    speaker: ding
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: turn
+      params:
+        place: roof
+        cam: [[0, "close:ding", 0, io, {dx: 22}], [0.12, "close:ding", 0.35, io, {dx: -12}], [{word: "удавился", shift: -0.05}, "close:ding", 0.5, io, {k: 1.02, dx: -16, dy: 34}]]
+        wind: 1
+        cast:
+          - {id: ding_lingdang, as: ding, x: 120, dir: -1, dirs: [[0.12, 1, 0.35]], pose: stand, emo: calm, look: fwd, emos: [[0.3, evil, 0.3]], poses: [[{word: "удавился", shift: 0.1}, "stand+fistN+fistF+cr=-0.3+hr=-0.45", 0.5]]}
+        fx: [{k: tint, t: [0.5, 1.4], c: ["#ff5f86", "#ff5f86"], a: 0.34}]
+    sfx:
+      - {sound: 'knuckles crack, electric snap of a fist', at: {word: удавился}, level: 10.0}
+  # 17. LOOK: Двое. Белая вспышка на стыке двух лбов. Второй кадр: Ли Яо отлетает от края на середину крыши, Дин Линдан трёт лоб.
+  - text: "Отдай его!"
+    speaker: ding
+    pause_after: 0.9
+    cuts: 1
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: bang
+      params:
+        place: roof
+        cam: [[0, {x: 160, y: 170, z: 1.6}], [0.05, {x: 161, y: 164, z: 1.8}, 0.6], [{word: "Отдай", shift: 0.2}, {x: 155, y: 116, z: 4.3}, 0]]
+        wind: 1
+        flash: {word: "его", shift: -0.1}
+        cast:
+          - {id: ding_lingdang, as: ding, x: 138, gy: 231, s: 0.185, dir: 1, pose: "stand+fistN+fistF", emo: rage, look: ly, talk: 1, poses: [[0.04, "stand+collar31N+collar31F", 0.16], [0.3, "stand+collar31N+collar31F+cr=0.12", 0.14], [{word: "Отдай", shift: 0.12}, "stand+collar31N+collar31F+cr=-0.26+hr=-0.35", 0.24]], acts: [[{word: "его", shift: -0.1}, headbutt, {"on": ly, react: hurt2, star: 0}]]}
+          - {id: liyao_burnt, as: ly, nosword: 1, way: [[0, 179, 231], [{word: "его", shift: -0.26}, 179, 231], [{word: "его", shift: -0.1}, 168, 231]], gait: fly, s: 0.185, dir: -1, pose: stand, emo: smile, look: ding, talk: 0, emos: [[{word: "его", shift: -0.1}, shock, 0.05]], poses: [[0.17, "stand+cr=0.24+hr=-0.3", 0.1], [0.32, "stand+cr=-0.08+hr=0.12", 0.16], [0.5, "stand+cr=0.2+hr=-0.25", 0.12], [{word: "Отдай", shift: 0.08}, "stand+cr=-0.16+hr=0.25", 0.14], [{word: "Отдай", shift: 0.3}, "stand+cr=0.04", 0.14]]}
+        fx: [{k: roofback31, z: back, chim: 0, ex: 124, y: 231}, {k: abyss31, z: back, mir: 1, ex: 146, ey: 231}, {k: salute, x: 206, y: 96, t: 0.1, r: 26, z: back}, {k: impact, x: 160, y: 109, t: {word: "его", shift: -0.1}, r: 15}, {k: sparks, x: 160, y: 109, t: {word: "его", shift: -0.1}, n: 16}]
+        then:
+          - at: {word: "его", shift: 0.01}
+            place: roof
+            wind: 1
+            cam: [[0, {x: 147, y: 178, z: 1.24}], [{word: "его", shift: 0.1}, {x: 150, y: 170, z: 1.31}, 1.1]]
+            cast:
+              - {id: ding_lingdang, as: ding, x: 93, gy: 248, s: 0.185, dir: 1, pose: "wide+fistN+fistF+cr=0.62+hr=0.3", emo: rage, look: ly, talk: 1, poses: [[{word: "его", shift: 0.16}, "wide+fistN+fistF+cr=0.1", 0.22], [{word: "его", shift: 0.44}, "stand+rub31N+hr=0.12", 0.2]], emos: [[{word: "его", shift: 0.42}, pain]]}
+              - {id: liyao_burnt, as: ly, nosword: 1, x: 122, gy: 245, s: 0.185, dir: -1, emo: pain, talk: 0, ord: 340, acts: [[{word: "его", shift: -0.07}, fly, {dist: 178, h: 110, dur: 0.34, push: 1}]]}
+              - {id: liyao_burnt, as: rim, nosword: 1, silh: "#cfeaff", x: 122.6, gy: 243, s: 0.185, dir: -1, emo: pain, talk: 0, noshadow: 1, ord: 339, fromT: {word: "его", shift: 0.28}, acts: [[{word: "его", shift: -0.07}, fly, {dist: 178, h: 110, dur: 0.34, push: 1}]]}
+            fx: [{k: roofback31, z: back, chim: 0, ex: 74, y: 248}, {k: abyss31, z: back, mir: 1, ex: 196, ey: 248}, {k: dust, x: 160, y: 250, t: {word: "его", shift: 0.3}, w: 70, z: mid}]
+    sfx:
+      - {sound: 'single deep dramatic hit, low boom', at: {word: его, shift: -0.1}, level: 8.0}
+      - {sound: "heavy bag and body fall flat, apples roll, comic", at: {word: его, shift: 0.3}, level: 7.0}
+      - {sound: 'ringing in the ears, a bell far away', at: {word: его, shift: 0.3}, level: 11.0}
+  # 18. LOOK: Общий. Слово катится по коридору, как монета, и упирается в дверь «ДРУЗЬЯ». Из-под двери торчит рука. Мизинец вздрагивает.
+  - text: "…Тысячу… тысячу… тысячу…"
+    speaker: master
+    kind: screen
+    place: corridor
+    visual:
+      template: stage2
+      shot: coin
+      params:
+        place: corridor_broken
+        bgzoom: 1
+        blur: 0.5
+        cam: [[0, {x: 136, y: 256, z: 3.1}], [0.05, {x: 143, y: 268, z: 2.8}, 1.7]]
+        cast: []
+        props:
+          - {k: roll31, ord: 330, way: [[0, 128, 265.5, 0.035, -1.6], [{word: "Тысячу", shift: 0}, 137, 268, 0.06, 1.0], [{word: "Тысячу", shift: 0.5}, 149, 279, 0.12, 6.28, o2], [{word: "Тысячу", shift: 1.2}, 157, 291, 0.17, 9.6]]}
+        fx:
+          - {k: tiles31, z: mid, r: 40, way: [[0, 128, 265.5, 0.035, -1.6], [{word: "Тысячу", shift: 0}, 137, 268, 0.06, 1.0], [{word: "Тысячу", shift: 0.5}, 149, 279, 0.12, 6.28, o2], [{word: "Тысячу", shift: 1.2}, 157, 291, 0.17, 9.6]]}
+        then:
+          - at: {word: "тысячу", nth: 2, shift: -0.12}
+            place: corridor_broken
+            bgzoom: 1
+            blur: 0.5
+            cam: [[0, {x: 184, y: 292, z: 2.2}], [{word: "тысячу", nth: 2, shift: -0.1}, {x: 190, y: 298, z: 2.4}, 1.1]]
+            cast: []
+            props:
+              - {k: rubble31, x: 135, y: 316, s: 0.27, ord: 5}
+              - {k: door31, x: 135, y: 286, s: 0.27, ord: 3}
+              - {k: roll31, ord: 330, way: [[{word: "тысячу", nth: 2, shift: -0.12}, 198, 273, 0.12, 0], [{word: "тысячу", nth: 2, shift: 0.5}, 211, 296, 0.185, 6.28, o2], [{word: "тысячу", nth: 2, shift: 1.1}, 217, 308, 0.215, 9.0]]}
+            fx:
+              - {k: floor31, x: 135, y: 318, rx: 74, ry: 14, z: mid}
+              - {k: tiles31, z: mid, r: 54, way: [[{word: "тысячу", nth: 2, shift: -0.12}, 198, 273, 0.12, 0], [{word: "тысячу", nth: 2, shift: 0.5}, 211, 296, 0.185, 6.28, o2], [{word: "тысячу", nth: 2, shift: 1.1}, 217, 308, 0.215, 9.0]]}
+          - at: {word: "тысячу", nth: 3, shift: -0.12}
+            place: corridor_broken
+            bgzoom: 1
+            blur: 0.5
+            cam: [[0, {x: 156, y: 299, z: 1.9}], [{word: "тысячу", nth: 3, shift: -0.1}, {x: 153, y: 304, z: 2.08}, 0.9]]
+            cast: []
+            props:
+              - {k: rubble31, x: 135, y: 316, s: 0.27, ord: 5}
+              - {k: door31, s: 0.27, ord: 3, way: [[0, 135, 286, 0], [{word: "тысячу", nth: 3, shift: 0.27}, 135, 286, 0], [{word: "тысячу", nth: 3, shift: 0.31}, 133.4, 285, 0], [{word: "тысячу", nth: 3, shift: 0.42}, 135, 286, 0]]}
+              - {k: hand31, x: 128, y: 319, size: 44, shape: soft, sleeve: 10, rc: 7.5, d: [0.55, 0.45, 0.6], m: [0.1, 0.9, 0.1], ord: 2, pinky: [[0, 0], [{word: "тысячу", nth: 3, shift: 0.42}, 1, 0.1], [{word: "тысячу", nth: 3, shift: 0.56}, 0, 0.12], [{word: "тысячу", nth: 3, shift: 0.72}, 1, 0.1], [{word: "тысячу", nth: 3, shift: 0.86}, 0, 0.12]]}
+              - {k: roll31, ord: 330, way: [[{word: "тысячу", nth: 3, shift: -0.12}, 224, 312, 0.24, 6.0], [{word: "тысячу", nth: 3, shift: 0.27}, 192, 320, 0.265, 0.2, i2], [{word: "тысячу", nth: 3, shift: 0.42}, 198, 321, 0.265, 0.6, o2], [{word: "тысячу", nth: 3, shift: 0.7}, 193.5, 321, 0.265, 0.12, io], [{word: "тысячу", nth: 3, shift: 1.05}, 194, 321, 0.265, 0.16]]}
+            fx:
+              - {k: floor31, x: 135, y: 318, rx: 74, ry: 14, z: mid}
+              - {k: tiles31, z: mid, r: 60, way: [[{word: "тысячу", nth: 3, shift: -0.12}, 224, 312, 0.24, 6.0], [{word: "тысячу", nth: 3, shift: 0.27}, 192, 320, 0.265, 0.2, i2], [{word: "тысячу", nth: 3, shift: 0.42}, 198, 321, 0.265, 0.6, o2], [{word: "тысячу", nth: 3, shift: 0.7}, 193.5, 321, 0.265, 0.12, io], [{word: "тысячу", nth: 3, shift: 1.05}, 194, 321, 0.265, 0.16]]}
+              - {k: impact, x: 176, y: 300, t: {word: "тысячу", nth: 3, shift: 0.27}, r: 9}
+    sfx:
+      - {sound: a coin rolls down a long corridor and falls, level: 8.0}
+      - {sound: "wooden stool bonk, comic", at: {word: "тысячу", nth: 3, shift: 0.27}, level: 10.0, dur: 0.5}
+  # 19. LOOK: Крупно. В щели под дверью открывается один карий глаз.
+  - text: "Сколько?!"
+    speaker: li_yao
+    kind: screen
+    place: corridor
+    visual:
+      template: stage2
+      shot: gap
+      params:
+        place: corridor_broken
+        cam: [[0, "on:ly.eyeN", 0, io, {z: 15, y: 214, dx: 6}]]
+        cast:
+          - {id: liyao_burnt, as: ly, seed: 8, x: 135, dir: 1, pose: stand, emo: sleep, look: fwd, talk: 1, emos: [[{word: "Сколько", shift: -0.08}, shock, 0.12]]}
+        props:
+          - {k: gap31, scr: 1, ord: 900, lift: [[0, 0], [{word: "Сколько", shift: 0.3}, 0.12, 0.3]]}
+          - {k: coin31, scr: 1, x: 230, y: 240, s: 0.62, rot: 0.3, ord: 901}
+    sfx:
+      - {sound: 'heartbeat, twice, very close', level: 8.0}
+  # 20. LOOK: Общий. Дверь «ДРУЗЬЯ» взлетает к потолку. Под ней во весь рост настоящий Ли Яо, волосы дыбом.
+  - text: "Там было на сорок!!"
+    speaker: li_yao
+    pause_after: 0.4
+    kind: screen
+    place: corridor
+    visual:
+      template: stage2
+      shot: up
+      params:
+        place: corridor_broken
+        cam: [[0, {x: 135, y: 240, z: 1.2}], [{word: "Там", shift: -0.02}, {x: 135, y: 212, z: 1.08}, 0.2], [{word: "сорок", shift: -0.08}, "close:ly", 0.18, io, {dx: 26, k: 0.9}]]
+        cast:
+          - {id: liyao_up31, as: ly, x: 135, gy: 320, dir: 1, fromT: {word: "Там", shift: -0.02}, pose: "kneel+upN2+upF2", emo: rage, look: up, talk: 1, poses: [[{word: "Там", shift: 0.04}, up2, 0.16], [{word: "сорок", shift: -0.12}, "wide+wideN+four31F", 0.15], [{word: "сорок", shift: 0.12}, "wide+wideN+four31bF+cr=0.08+hr=0.06", 0.12], [{word: "сорок", edge: end, shift: 0.05}, "wide+headN+headF+cr=0.1", 0.2]], emos: [[{word: "сорок", shift: -0.1}, shout]]}
+        props:
+          - {k: rubble31, x: 135, y: 316, s: 0.27, ord: 5}
+          - {k: hand31, x: 128, y: 319, size: 44, shape: soft, shape2: fist, mix: [[0, 0], [{word: "Там", shift: -0.2}, 0], [{word: "Там", shift: -0.06}, 1]], sleeve: 10, rc: 7.5, d: [0.55, 0.45, 0.6], m: [0.1, 0.9, 0.1], ord: 2, untilT: {word: "Там", shift: -0.02}}
+          - {k: door31, flyT: {word: "Там", shift: -0.02}, ord: 700, way: [[{word: "Там", shift: -0.02}, 135, 286, 0, 0.27], [{word: "Там", shift: 0.18}, 122, 70, -0.45, 0.4], [{word: "Там", shift: 0.44}, 90, -130, -1.1, 0.4]]}
+          - {k: coin31, s: 0.265, way: [[{word: "Там", shift: -0.02}, 194, 301.4, 0.16, 0.265], [{word: "Там", shift: 0.45}, 316, 120, 9, 0.6]], ord: 720}
+        fx:
+          - {k: floor31, x: 135, y: 318, rx: 74, ry: 14, z: mid}
+          - {k: shards, x: 135, y: 88, t: {word: "Там", shift: 0.18}, n: 20}
+          - {k: dust, x: 135, y: 316, t: {word: "Там", shift: 0}, w: 150}
+          - {k: impact, x: 128, y: 62, t: {word: "Там", shift: 0.18}, r: 30}
+    sfx:
+      - {sound: 'heavy door thrown up, splinters fly', at: {word: "Там", shift: -0.02}, level: 8.0}
+      - {sound: "glass and metal cracking, sharp crack", at: {word: "Там", shift: 0.18}, level: 11.0}
+  # 21. LOOK: Крупно. Дин Линдан держит обмякшее тело за воротник. Один глаз у него голубой, другой карий. Второй кадр, во весь экран: башенные часы, 23:59.
+  - text: "Вылезай! Я тебя держу!"
+    speaker: ding
+    pause_after: 0.8
+    cuts: 1
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: collar
+      params:
+        place: roof
+        cam: [[0, {x: 114, y: 182, z: 1.9}], [{word: "Я", shift: -0.1}, {x: 112, y: 168, z: 2.3}, 0.5]]
+        wind: 1
+        cast:
+          - {id: ding_lingdang, as: ding, x: 100, dir: 1, pose: "wide+collar31N+collar31F+cr=0.3", emo: laugh, tears: 1, look: ly, talk: 1, poses: [[0.1, "wide+collar31N+collar31F+cr=-0.1", 0.24], [0.6, "wide+collar31N+collar31F+cr=0.16", 0.2], [0.86, "wide+collar31N+collar31F+cr=-0.2+hr=-0.1", 0.26], [{word: "Я", shift: 0}, "wide+collar31N+collar31F+cr=0.06", 0.3], [{word: "держу", shift: -0.05}, "wide+collar31N+collar31F+cr=0.2+hr=0.05", 0.25]]}
+          - {id: liyao_half31, as: ly, nosword: 1, way: [[0, 164, 356], [0.12, 164, 356], [0.36, 160, 338], [0.6, 160, 343], [0.88, 160, 343], [1.14, 158, 322]], gait: fly, dir: -1, pose: limpA31, emo: tired, talk: 0, poses: [[0.3, limpB31, 0.16], [0.56, limpA31, 0.18], [0.8, limpB31, 0.16], [1.06, limpA31, 0.2]], look: [[0, down], [{word: "держу", shift: -0.1}, ding]], emos: [[{word: "держу", shift: -0.1}, worry]]}
+        fx: [{k: tint, t: [0.1, 0.9, 1.7], c: ["#8fd8ff", "#ff5f86", "#c9b8ff"], a: 0.3}]
+        then:
+          - at: {word: "держу", edge: end, shift: -0.14}
+            place: roof
+            cam: [[0, {x: 135, y: 221, z: 1}]]
+            cast: []
+            props: [{k: night31, T: {word: "держу", edge: end, shift: 0.1}, s: [[2.2, 0.76], [3.6, 0.82]]}]
+    sfx:
+      - {sound: big clock mechanism clicks, at: {word: держу, edge: end, shift: 0.1}, level: 6.0}
+  # 22. LOOK: Общий. На одном конце коридора Ли Яо, на другом мертвец с лампой. Лампы между ними гаснут одна за другой. Звук обрывается.
+  - text: "Минута, мальчик."
+    speaker: master
+    pause_after: 0.4
+    kind: screen
+    place: corridor
+    visual:
+      template: stage2
+      shot: end
+      params:
+        place: corridor_broken
+        cam: [[0, {x: 142, y: 183, z: 1.24}], [0.42, {x: 142, y: 180, z: 1.32}, 2.0]]
+        cast:
+          - {id: liyao_burnt, as: ly, fromT: 0.42, x: 84, dir: 1, pose: stand, emo: worry, look: [[0, m], [0.68, up], [{word: "мальчик", shift: 0.3}, m]], talk: 0, way: [[0, 84, 320], [1.5, 84, 320], [1.85, 76, 320]], poses: [[0.72, "stand+cr=-0.08+hr=-0.12", 0.2], [1.8, "stand+fistN+fistF+cr=0.06", 0.25]], emos: [[0.72, shock], [1.9, grit]]}
+          - {id: master, as: m, ghost: true, fromT: 0.42, x: 214, dir: -1, hold: lamp, holdHand: F, pose: "stand+lamp31F", emo: smirk, look: ly, talk: 1, poses: [[{word: "Минута", shift: 0.05}, "stand+lampUp31F+hr=0.06", 0.4], [{word: "мальчик", shift: -0.1}, "stand+lamp31F+cr=0.1+hr=0.12", 0.4]]}
+        props: [{k: night31, T: -0.54, t0: 3.08, s: [[0, 0.798], [0.52, 0.82]], ord: 990, untilT: 0.42}]
+        fx:
+          - {k: lamps31, xs: [92, 113, 135, 157], y: 112, outs: [{word: "Минута", shift: 0.14}, {word: "Минута", edge: end, shift: -0.23}, {word: "мальчик", shift: 0.28}, {word: "мальчик", shift: -0.06}], own: {word: "мальчик", shift: 0.28}, z: back}
+          - {k: dark31, mul: 1, a: [[0, 0], [{word: "Минута", shift: 0.14}, 0.1, 0.04], [{word: "Минута", edge: end, shift: -0.23}, 0.2, 0.04], [{word: "мальчик", shift: -0.06}, 0.3, 0.04], [{word: "мальчик", shift: 0.28}, 0.45, 0.04]], holes: [[190, 210, 120, 1], [80, 200, 88, 0.8]]}
+    sfx:
+      - {sound: "cold metal crystal gripped, small clink", at: {word: Минута, shift: 0.14}, level: 10.0, dur: 0.25}
+      - {sound: "cold metal crystal gripped, small clink", at: {word: Минута, edge: end, shift: -0.23}, level: 10.0, dur: 0.25}
+      - {sound: "cold metal crystal gripped, small clink", at: {word: мальчик, shift: -0.06}, level: 10.0, dur: 0.25}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: мальчик, shift: 0.28}, level: 8.0, music_stop: true}
+  # 23. LOOK: Общий, тот же коридор. Над железной дверью в самом конце загорается таймер 1:00. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  - text: "Следующая серия идёт ровно минуту."
+    kind: screen
+    place: corridor
+    visual:
+      template: stage2
+      shot: end
+      params:
+        cam: [[0.12, {x: 135, y: 168, z: 1.48}, 0.45]]
+        cast:
+          - {id: liyao_burnt, as: ly, talk: 0, look: [[0.32, up]], poses: [[0.35, "stand+wideF+cr=-0.12", 0.2]], emos: [[0.4, shock]]}
+          - {id: master, as: m, talk: 0, look: [[0.45, up]], poses: [[0.9, "stand+lamp31F+cr=0.05", 0.4]]}
+        fx: [{k: timer31, box: [101, 117, 68, 30], text: "1:00", t: 0.25}]
+        then:
+          - at: {word: "идёт", shift: -0.06}
+            place: corridor_broken
+            cam: [[0, "face:ly", 0, io, {dx: 46, k: 0.62, y: 246}], [{word: "идёт"}, "face:ly", 1.0, io, {k: 0.68, dx: 47, y: 252}]]
+            cast:
+              - {id: liyao_lens31, as: ly, seed: 8, x: 135, dir: 1, pose: "stand+hr=-0.1", emo: shock, look: [[0, up], [{word: "ровно", shift: 0.2}, fwd]], talk: 0, emos: [[{word: "ровно", shift: 0.12}, grit, 0.15]], poses: [[{word: "ровно", shift: 0.1}, "stand+cr=0.05+hr=0.06", 0.25]]}
+            fx: [{k: red31, a: 0.5}]
+          - at: {word: "минуту", shift: 0.02}
+            place: corridor_broken
+            cam: [[0, {x: 138, y: 184, z: 1.2}], [{word: "минуту", shift: 0.1}, {x: 140, y: 183, z: 1.3}, 1.3], [{word: "минуту", edge: end, shift: 0.7}, {x: 135, y: 184, z: 1.45}, 0.8]]
+            cast:
+              - {id: liyao_burnt, as: ly, way: [[0, 80, 320], [{word: "минуту", edge: end, shift: 0.1}, 80, 320], [{word: "минуту", edge: end, shift: 0.5}, 72, 320]], dir: 1, pose: "stand+wideF+cr=-0.08", emo: grit, look: [[0, m], [{word: "минуту", edge: end, shift: 0.92}, [0.4, 0.5]]], talk: 0, poses: [[{word: "минуту", shift: 0.12}, guard, 0.25], [{word: "минуту", edge: end, shift: 0.7}, guardlow, 0.35]]}
+              - {id: master, as: m, ghost: true, way: [[0, 214, 320], [{word: "минуту", shift: 0.3}, 214, 320], [4.5, 192, 320]], dir: -1, hold: lamp, holdHand: F, pose: "stand+hangN+lamp31F", emo: smirk, look: [[0, ly], [{word: "минуту", edge: end, shift: 0.95}, [-0.5, 0.8]]], talk: 0, poses: [[{word: "минуту", shift: 0.35}, "stand+hangN+lampUp31F", 0.6]], emos: [[{word: "минуту", edge: end, shift: 0.95}, fear, 0.15]]}
+            fx:
+              - {k: lamps31, xs: [92, 113, 135, 157], y: 112, outs: [-9, -9, -9, -9], own: -9, z: back}
+              - {k: dark31, mul: 1, a: [[0, 0.45]], holes: [[200, 206, 124, 1], [80, 200, 90, 0.85]]}
+              - {k: pulse31, x: 135, y: 263, w: 62, per: 1.0, t: 0.26, a: 0.8, untilT: {word: "минуту", edge: end, shift: 0.5}}
+              - {k: timer31, box: [101, 117, 68, 30], text: "1:00", t: -2}
+              - {k: slot, x: 135, y: 264, w: 62, h: 5, z: mid, stand: 3, standT: {word: "минуту", edge: end, shift: 0.62}}
+            plates: [{t: {word: "минуту", shift: 0.1}, y: 62, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48}]
+    sfx:
+      - {sound: "hologram power up, rising electronic tone", at: 0.25, level: 10.0}
+      - {sound: 'heartbeat, twice, very close', at: {word: "идёт"}, level: 9.0}
+      - {sound: 'clock ticking, tense, close', at: {word: "минуту"}, level: 9.0}
+      - {sound: "two slow knocks on an iron door, long echo", at: {word: "минуту", edge: end, shift: 0.86}, level: 6.0}
