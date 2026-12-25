@@ -91,9 +91,23 @@ def to_variant(sb: dict) -> dict:
             **({"rules": sb["_rules"]} if sb.get("_rules") else {})}
 
 
+def _voiced_hook(variant: dict) -> float | None:
+    """The second at which the first line ends in EP/voice/timeline.json, when that voice says the lines of this storyboard."""
+    if not variant.get("project_dir") or not variant.get("episode"):
+        return None
+    f = Path(variant["project_dir"]) / "episodes" / variant["episode"] / "voice" / "timeline.json"
+    t = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    said = [s.get("text") for s in t.get("voice_spans") or []]
+    return t["beats"][0]["speech_end"] if said and said[0] == (variant["beats"][0].get("voice_text") or variant["beats"][0]["text"]) else None
+
+
 def lint(variant: dict, sb: dict) -> dict:
     facts = {"facts": sb.get("facts", [])}
     result = script.lint(variant, facts)
+    first = _voiced_hook(variant)
+    if first is not None:                # the episode has its voice: the real length of the first line, not an estimate
+        limit = {**library("rules"), **(variant.get("rules") or {})}["hook_max_sec"]
+        result["issues"] = [x for x in result["issues"] if not x.startswith("хук ~")] + ([f"хук {first:.1f}с > {limit}с"] if first > limit else [])
     # On-screen text obeys the same rule as the voice-over: every number must be a stated fact.
     known = script._numbers_in_brief(facts)
     for beat in variant["beats"]:

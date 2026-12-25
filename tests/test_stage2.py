@@ -29,3 +29,32 @@ def test_lint_does_not_take_names_of_poses_for_numbers_on_the_screen():
         v["beats"][0]["visual"]["template"] = template
         return [x for x in storyboard.lint(v, {"scenes": [{"text": "Раз."}]})["issues"] if "екрані" in x]
     assert issues("kino") and not issues("stage2")
+
+
+def test_the_same_sounds_written_otherwise_are_not_another_word():
+    from factory.qa import sound_alike
+    assert all(sound_alike(a, b) for a, b in [("м м", "ммм"), ("тс", "с с"), ("выжал", "выжил"), ("ета", "ето"), ("чжен", "чен")])
+    assert not any(sound_alike(a, b) for a, b in [("мы", "вы"), ("рука", "нога"), ("десять", ""), ("да", "ну"), ("сдал", "сдам")])
+
+
+def test_the_length_of_the_first_line_is_taken_from_the_voice(tmp_path):
+    import json
+    d = tmp_path / "episodes" / "s1e09" / "voice"
+    d.mkdir(parents=True)
+    (d / "timeline.json").write_text(json.dumps({"voice_spans": [{"text": "Раз."}], "beats": [{"speech_end": 5.0}]}), encoding="utf-8")
+    v = {"id": "v01", "hook_title": False, "beats": [_beat("Раз.", {})], "project_dir": str(tmp_path), "episode": "s1e09"}
+    assert any(x.startswith("хук 5.0") for x in storyboard.lint(v, {"scenes": [{"text": "Раз."}]})["issues"])
+    assert storyboard._voiced_hook({**v, "beats": [_beat("Два.", {})]}) is None
+
+
+def test_sounds_that_add_up_are_turned_down_and_the_quiet_ones_stay():
+    import numpy as np
+    from factory import loudness, sfx, splice
+    sr = splice.SR
+    x = np.random.default_rng(1).normal(0, 0.01, sr * 6).astype(np.float32)
+    x[sr * 2:sr * 3] *= 6
+    voice_db = loudness.active_db(x[:sr], sr) + 10                  # the quiet part is 10 dB under the voice, the loud one is over it
+    y = sfx.held(x, voice_db, 6.0)
+    worst = max(loudness.active_db(y[a:a + sr], sr) for a in range(0, len(y) - sr // 2, sr // 2))
+    assert worst <= voice_db - 6.0
+    assert np.array_equal(y[:sr], x[:sr]) and np.array_equal(y[-sr:], x[-sr:])

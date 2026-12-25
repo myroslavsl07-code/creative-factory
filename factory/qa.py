@@ -2,6 +2,7 @@
 pipeline believes it wrote: the video is opened and every frame decoded."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import av
@@ -71,13 +72,29 @@ def voice_loudness(variant: dict, timeline: dict, vdir: Path, rules: dict) -> di
     return loudness.check(splice.decode(audio), splice.SR, spans, lo, hi, rules["voice_level_spread_db"])
 
 
+def sound_alike(a: str, b: str) -> bool:
+    """Whisper wrote another word for the same sounds: a hum («м-м», «ммм», «тс-с») or an unstressed Russian vowel («выжал» / «выжил»,
+    «эта» / «это»), «чж» of a Chinese name."""
+    def said(w):
+        w = re.sub(r"[\W_]+", "", w or "").lower()
+        return re.sub(r"(\w)\1+", r"\1", w.replace("чж", "ч").translate(str.maketrans("оэеяиыё", "аииииии")))
+    x, y = said(a), said(b)
+    vowels = set("аиую")
+    if x == y:
+        return bool(x)
+    if x and y and not (set(x) | set(y)) & vowels:
+        return True
+    return len(x) == len(y) > 4 and sum(p != q for p, q in zip(x, y)) == 1 and all(p == q or {p, q} <= vowels for p, q in zip(x, y))
+
+
 def captions_vs_voice(timeline: dict, heard: dict | None, script_text: str) -> list[tuple[str, str]] | None:
     """Words the captions show that the voice does not say (or the other way round), as Whisper heard the
     voice: line by line when the takes were heard one by one, else the whole track. None: nothing was heard."""
     from .translit import word_diff
     spans = [s for s in timeline.get("voice_spans") or [] if s.get("heard") is not None and s.get("text")]
     if spans:
-        return [d for s in spans for d in word_diff(s["text"], s["heard"])]
+        return [(a, b) for s in spans for a, b in word_diff(s["text"], s["heard"]) if not sound_alike(a, b)
+                and not (re.search(r"\d-\w", s["heard"]) and a[:3] == b[:3] and b[-2:-1] == " ")]     # «пятая» heard as «5-е»
     if heard and heard.get("heard"):
         return word_diff(script_text, heard["heard"])
     return None
