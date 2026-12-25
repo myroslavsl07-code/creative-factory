@@ -2,7 +2,7 @@ id: s1e03
 title: Десять костей
 goal: ''
 hook_title: false
-hold_sec: 1.6
+hold_sec: 1.0
 hero_name: Ли Яо
 facts: ['98', '10', '60']
 season:
@@ -38,40 +38,65 @@ scenes:
       place: gym
       cam:
       - - 0
-        - {x: 132, y: 200, z: 1.02}
+        - {x: 133, y: 182, z: 1.24}
       - - 0.05
-        - {x: 136, y: 188, z: 1.12}
-        - 3.2
+        - {x: 133, y: 181, z: 1.3}
+        - 1.1
+      - - {word: десять, shift: -0.15}
+        - {x: 130, y: 173, z: 1.5}
+        - 0.4
       cast:
       - id: wei_te
         as: wt
-        x: 184
+        x: 186
         dir: -1
         emo: smile
         look: ly
-        pose: stand
+        pose: choke
         poses:
-        - - {word: десять, shift: -0.2}
-          - note
+        - - {word: десять, shift: -0.25}
+          - choke+noteF
           - 0.35
         holds:
         - - {word: десять, shift: -0.12}
-          - note_wei
-          - R
+          - notebook
+          - F
+        holdS: 1.7
+        emos:
+        - - {word: пожалуйста}
+          - happy
       - id: liyao
         as: ly
-        x: 74
+        x: 94
+        gy: 282
+        air: 1
         dir: 1
         emo: shock
         look: wt
-        pose: stand
-        shiver:
-        - [0, 0.4]
-        acts:
+        pose: kickA
+        poses:
+        - [0.1, kickB, 0.22]
+        - [0.4, kickA, 0.22]
+        - [0.7, kickB, 0.22]
+        - [1.0, kickA, 0.22]
+        - [1.35, hung, 0.3]
+        - - {word: костей, shift: 0.12}
+          - kickB
+          - 0.16
+        - - {word: костей, shift: 0.36}
+          - kickA
+          - 0.2
+        - - {word: костей, shift: 0.62}
+          - kickB
+          - 0.2
+        - - {word: пожалуйста, shift: 0.2}
+          - hung
+          - 0.3
+        emos:
         - - {word: костей, shift: 0.1}
-          - flinch
+          - fear
       props:
-      - {k: crableg, at: ly.mouth, dx: 4, dy: 1, s: 0.16, rot: 1.2, ord: 400}
+      - {k: claw, at: ly.mouth, dx: 6, dy: 3, s: 0.38, rot: 0.2, ord: 400}
 - kind: screen
   place: gym
   speaker: wei_te
@@ -85,11 +110,12 @@ scenes:
     shot: page
     params:
       place: gym
-      cam: {x: 135, y: 221, z: 1}
-      blur: 1
-      cast: []
+      cam: &id001 {x: 135, y: 221, z: 1}
+      blur: 2.5
+      cast: &id002 []
       props:
-      - {k: page}
+      - k: page
+        ticks: [0.52, 0.8]
 - kind: screen
   place: gym
   speaker: li_yao
@@ -105,12 +131,13 @@ scenes:
     shot: run
     params:
       place: gym
+      bgzoom: 1
       cam:
       - - 0
-        - {x: 100, y: 236, z: 1.25}
-      - - 0.1
-        - {x: 78, y: 236, z: 1.5}
-        - 0.9
+        - {x: 112, y: 236, z: 1.22}
+      - - 0.12
+        - {x: 70, y: 224, z: 1.85}
+        - 0.75
       cast:
       - id: pupil_a
         as: p1
@@ -140,17 +167,25 @@ scenes:
       - id: liyao
         as: ly
         way:
-        - [0, 182, 312, 0.25]
-        - [1.0, 98, 288, 0.21]
+        - [0, 186, 312, 0.25]
+        - [0.86, 86, 276, 0.165]
         dir: -1
         emo: shout
-        pose: grab
+        pose: stand
+        poses:
+        - [1.0, stand+pushN+pushF, 0.12]
         acts:
-        - [1.12, flinch]
+        - [0.88, flinch]
+        - [1.24, knock]
+        - [1.5, knock]
+        - [1.76, knock]
+        - [2.0, knock]
+      props:
+      - {k: gymdoor, x: 47, y: 262, s: 0.25, fromT: 0.8, ord: 5}
       fx:
       - {k: doorway, shut: 0.8, z: back}
       - {k: dust, x: 60, y: 262, t: 0.86, w: 50}
-      - {k: impact, x: 47, y: 214, t: 0.86, r: 26}
+      - {k: impact, x: 62, y: 214, t: 0.86, r: 20}
 - kind: screen
   place: gym
   speaker: wei_te
@@ -158,9 +193,9 @@ scenes:
   voice_direct: Kind and businesslike, sincerely wants to help the customer.
   look: 'Средний. Вэй Те разминается: легонько бьёт в стальную плиту силомера у правой стены. На плите остаётся вмятина от кулака, на приборе «СИЛА 60 %». Он дует на костяшки.'
   sfx:
-  - {sound: 'fist breaks a stone pillar, heavy blast, rubble', at: 0.1, level: 11.0}
+  - {sound: 'fist breaks a stone pillar, heavy blast, rubble', at: 0.5, level: 11.0}
   - sound: power counter runs and an error buzz
-    at: {word: скидка}
+    at: {word: сегодня, shift: 0.05}
     level: 12.0
   visual:
     template: stage2
@@ -169,48 +204,39 @@ scenes:
       place: gym
       cam:
       - - 0
-        - {x: 150, y: 186, z: 1.12}
-      - - {word: скидка, shift: -0.1}
-        - {x: 168, y: 176, z: 1.24}
+        - {x: 140, y: 186, z: 1.12}
+      - - 0.56
+        - {x: 152, y: 180, z: 1.3}
         - 0.3
       cast:
       - id: wei_te
         as: wt
-        x: 128
+        x: 132
         dir: 1
         emo: smile
         look: cam
-        pose: stand
+        pose: stand+loadN+guardF
         acts:
-        - - {word: сегодня, shift: 0.1}
-          - jab
-          - at: [214, 214]
+        - - 0.52
+          - cross
+          - at: [226, 212]
+            star: 0
         poses:
-        - - {word: скидка, shift: -0.05}
+        - [0.9, stand, 0.2]
+        - - {word: скидка, shift: -0.1}
           - stand+sipN
           - 0.25
       fx:
-      - k: dent
-        x: 214
-        y: 214
-        t: {word: сегодня, shift: 0.1}
-        z: back
-      - k: impact
-        x: 208
-        y: 212
-        t: {word: сегодня, shift: 0.1}
-        r: 30
+      - {k: dent, x: 228, y: 212, r: 14, t: 0.52, z: back}
+      - {k: impact, x: 222, y: 211, t: 0.52, r: 34}
       - k: power
         x: 230.8
         y: 133.1
         r: 22
-        t: {word: сегодня, shift: 0.12}
+        t: 0.54
         v:
-        - - {word: сегодня, shift: 0.12}
-          - 0
-        - - {word: скидка, shift: 0.1}
-          - 0.6
-          - o
+        - [0.54, 0]
+        - [1.3, 0.6, o]
         text: 60 %
         z: back
       - k: breath
@@ -225,15 +251,23 @@ scenes:
   pause_after: 0.4
   look: 'Средний. Ли Яо вжался спиной в дверь и выставляет вперёд правую руку. Рука отворачивается от громилы и трёт большим пальцем об указательный: плати.'
   sfx:
-  - {sound: 'cash register rings, comic', at: 1.0, level: 11.0}
+  - {sound: 'cash register rings, comic', at: 0.62, level: 11.0}
   visual:
     template: stage2
     shot: hand
     params:
       place: gym
       cam:
-      - [0, 'knee:ly']
-      - [0.05, 'mid:ly', 1.4]
+      - - 0
+        - mid:ly
+        - 0
+        - io
+        - {dx: 26}
+      - - 0.05
+        - mid:ly
+        - 0.5
+        - io
+        - {dx: 30, k: 1.05}
       cast:
       - id: liyao
         as: ly
@@ -242,28 +276,56 @@ scenes:
         emo: fear
         look:
         - [0, fwd]
-        - - {word: фас, shift: 0.1}
-          - [0.2, 0.5]
         pose: brace+hangN
         lead: arm
         armR:
         - [0, fistN]
-        - - {word: фас, shift: -0.1}
-          - grabN
-          - 0.14
-        - - {word: фас, shift: 0.35}
-          - backN
-          - 0.2
+        - [0.08, grabN, 0.14]
       props:
       - {k: gymdoor, x: 108, y: 326, s: 0.6, ord: 10}
       then:
-      - at: {word: Фас, nth: 2, shift: 0.05}
+      - at: {word: Рука, shift: 0.3}
         place: gym
-        cam: {x: 135, y: 221, z: 1}
-        blur: 1
-        cast: []
+        blur: 2.5
+        cam:
+        - - 0
+          - close:ly
+          - 0
+          - io
+          - {dx: -44}
+        - - 0.55
+          - close:ly
+          - 1.5
+          - io
+          - {dx: -44, k: 1.06}
+        cast:
+        - id: liyao
+          as: ly
+          x: 128
+          dir: 1
+          emo: shout
+          gest: 0
+          look:
+          - - 0
+            - [0.75, 0.45]
+          pose: stand
+          emos:
+          - - {word: фас, shift: 0.36}
+            - shock
+            - 0.1
+          - - {word: Фас, shift: -0.04, nth: 2}
+            - rage
+            - 0.1
         props:
-        - {k: payhand}
+        - {k: gymdoor, x: 100, y: 326, s: 0.6, ord: 10}
+        - k: payhand
+          x: 214
+          y: 330
+          s0: 0.86
+          d: [-0.72, -0.6, 0.34]
+          m: [-0.3, -0.5, 0.8]
+          hurry: {word: Фас, shift: 0.1, nth: 2}
+          ord: 950
 - kind: screen
   place: gym
   speaker: master
@@ -274,63 +336,79 @@ scenes:
   look: Двое. Слева у уха Ли Яо призрак деда, на обоих наползает тень громилы.
   sfx:
   - {sound: 'ghost appears, hollow airy whoosh', level: 13.0}
+  - sound: ghost appears, hollow airy whoosh
+    at: {word: когда, shift: 0.0}
+    level: 14.0
   visual:
     template: stage2
     shot: ask
     params:
       place: gym
       cam:
-      - [0, 'two:ghost,ly']
+      - - 0
+        - {x: 146, y: 200, z: 1.18}
       - - 0.05
-        - two:ghost,ly
+        - {x: 152, y: 196, z: 1.28}
         - 2.4
-        - io
-        - {k: 1.08}
+      - - {word: Попроси, shift: -0.16}
+        - {x: 198, y: 168, z: 2.3}
+        - 0.3
       cast:
       - id: master
         as: ghost
         ghost: true
-        x: 84
-        dir: 1
+        air: 1
+        ord: 300
+        way:
+        - [0, 96, 322]
+        - - {word: когда, shift: -0.1}
+          - 100
+          - 322
+        - - {word: когда, shift: 0.62}
+          - 232
+          - 318
+        dirs:
+        - [0, 1]
+        - - {word: когда, shift: 0.45}
+          - -1
+          - 0.24
         emo: smirk
         look: ly
-        pose: sleeves
+        pose: float03
         poses:
         - - {word: Попроси, shift: -0.15}
-          - sleeves+tellN
+          - float03+tellN
           - 0.25
       - id: liyao
         as: ly
-        x: 182
+        x: 176
         dir: -1
         emo: worry
+        ord: 330
         look:
-        - [0, back]
-        - - {word: когда}
-          - ghost
+        - [0, ghost]
+        - - {word: хочу, shift: 0.2}
+          - back
         pose: brace
         acts:
         - - {word: Попроси, shift: 0.1}
-          - recoil
-          - {by: 20}
+          - flinch
       - id: wei_te
         as: shadow
-        silh: '#070a2c'
-        a: 0.62
-        soft: 1.6
+        silh: '#050720'
+        a: 0.82
+        soft: 1
         noshadow: 1
-        s: 0.34
-        gy: 372
-        dir: -1
-        pose: swing
-        way:
-        - [0, 330, 372]
-        - [2.4, 236, 372]
+        dir: 1
+        pose: wide+upFistN
         ord: 12
+        way:
+        - [0, -50, 424, 0.42]
+        - [2.6, 120, 420, 0.42]
+        - [3.8, 136, 420, 0.43]
+        gait: sneak
       props:
-      - {k: gymdoor, x: 204, y: 326, s: 0.6, ord: 10}
-      fx:
-      - {k: shade, side: 1, t: 0.2, dur: 2.2, x: 150, a: 0.5}
+      - {k: gymdoor, x: 196, y: 326, s: 0.6, ord: 10, c: '#6f93e8'}
 - kind: screen
   place: gym
   speaker: li_yao
@@ -344,7 +422,13 @@ scenes:
     shot: ask2
     params:
       place: gym
-      cam: close:ly
+      cam:
+      - [0, 'close:ly']
+      - - 0.05
+        - close:ly
+        - 1.6
+        - io
+        - {k: 1.05}
       cast:
       - id: liyao
         as: ly
@@ -354,19 +438,22 @@ scenes:
         look:
         - - 0
           - [-0.7, 0.1]
-        - - {word: раз, shift: 0}
+        - - {word: этот, shift: 0.05}
           - down
+        - - {word: раз, shift: 0.1}
+          - [0.2, -0.3]
         pose: stand
+        emos:
+        - - {word: этот, shift: 0.05}
+          - worry
       props:
-      - {k: gymdoor, x: 128, y: 326, s: 0.6, ord: 10}
+      - {k: gymdoor, x: 128, y: 326, s: 0.6, ord: 10, c: '#6f93e8'}
+      - k: measure
+        t: {word: кусок, shift: 0.02}
+        y: 298
+        ord: 950
       fx:
       - {k: shade, side: 1, t: 0, dur: 0.1, x: 206, a: 0.6}
-      - k: tape
-        from: ly.shoulderN
-        to: ly.shoulderF
-        sag: 4
-        w: 2.6
-        fromT: {word: кусок, shift: 0}
 - kind: screen
   place: gym
   speaker: master
@@ -384,45 +471,67 @@ scenes:
       place: gym
       cam:
       - - 0
-        - {x: 106, y: 254, z: 1.75}
+        - {x: 140, y: 292, z: 2.6}
       - - 0.05
-        - {x: 110, y: 262, z: 2.0}
-        - 2.2
+        - {x: 142, y: 296, z: 2.9}
+        - 3.0
       cast:
-      - {id: liyao, as: ly, x: 152, dir: -1, emo: worry, pose: stand, look: down}
+      - id: liyao
+        as: ly
+        way:
+        - [0, 160, 326]
+        - - {word: Насовсем, shift: 0.3}
+          - 160
+          - 326
+        - - {word: Насовсем, shift: 0.75}
+          - 171
+          - 326
+        dir: -1
+        emo: worry
+        pose: stand
+        acts:
+        - - {word: Гулять, shift: 0.75}
+          - stamp
       - id: master
         as: ghost
         ghost: true
-        x: 76
+        x: 70
         dir: 1
         emo: hope
         look:
         - - 0
-          - [0.7, 0.7]
-        pose: squatlook
+          - [0.8, 0.3]
+        pose: dustoff
         emos:
+        - - {word: Насовсем, shift: -0.05}
+          - smirk
         - - {word: Гулять}
           - delight
         poses:
-        - - {word: Насовсем, shift: 0.05}
-          - squatlook+pickN
+        - - {word: Гулять, shift: -0.1}
+          - dustoff+pickN
           - 0.3
-        acts:
-        - - {word: Гулять, shift: 0.1}
-          - nod
       fx:
+      - k: breath
+        at: ghost.mouth
+        t: {word: Ноги, shift: 0.62}
       - k: dust
-        x: 134
-        y: 316
-        t: {word: Насовсем, shift: 0.1}
-        w: 34
+        x: 150
+        y: 318
+        t: {word: Ноги, shift: 0.7}
+        w: 44
+      - k: dust
+        x: 170
+        y: 320
+        t: {word: Ноги, shift: 0.8}
+        w: 40
       - k: glint
-        x: 142
+        x: 156
         y: 312
-        w: 24
-        h: 12
-        n: 4
-        fromT: {word: Гулять}
+        w: 34
+        h: 14
+        n: 5
+        fromT: {word: Гулять, shift: -0.2}
 - kind: screen
   place: gym
   speaker: li_yao
@@ -438,7 +547,18 @@ scenes:
     shot: sly
     params:
       place: gym
-      cam: close:ly
+      blur: 2
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {dx: -2}
+      - - 0.05
+        - close:ly
+        - 2.6
+        - io
+        - {dx: -2, k: 1.04}
       cast:
       - id: liyao
         as: ly
@@ -448,20 +568,18 @@ scenes:
         look: cam
         pose: stand
         poses:
-        - - {word: только, shift: -0.1}
-          - stand+oneF
+        - - {word: только, shift: -0.15}
+          - stand+oneupN
           - 0.25
-        wink: {word: сплю}
+        wink: {word: сплю, shift: 0.1}
       props:
-      - k: bigfist
-        who: wei_te
-        side: 1
-        ang: -0.9
+      - k: fistback
         ord: 5
+        m: [0.1, 0.1, 1]
         way:
-        - [0, 262, 420, 0.8]
-        - [1.2, 232, 250, 0.9]
-        - [2.6, 214, 176, 1.0]
+        - [0, 250, 520, 1.5]
+        - [0.7, 244, 330, 1.55]
+        - [2.5, 230, 158, 1.75]
 - kind: screen
   place: gym
   speaker: master
@@ -470,34 +588,53 @@ scenes:
   look: 'Деталь: правая рука Ли Яо сама хватает его левую и крепко её пожимает.'
   sfx:
   - sound: knuckles crack, electric snap of a fist
-    at: {word: рукам}
+    at: {word: рукам, shift: -0.02}
     level: 11.0
   visual:
     template: stage2
     shot: shake
     params:
       place: gym
-      cam:
-      - - 0
-        - {x: 146, y: 198, z: 2.2}
-      - - 0.05
-        - {x: 148, y: 196, z: 2.4}
-        - 1.6
-      cast:
-      - id: liyao
-        as: ly
-        x: 135
-        dir: 1
-        emo: shock
-        look: down
-        lead: arm
-        pose: stand
-        armL: selfF
-        armR:
-        - [0, hangN]
-        - [0.1, selfN, 0.16]
-      fx:
-      - {k: arcs, at: ly.handR, r: 10, n: 4}
+      cam: *id001
+      blur: 2.5
+      cast: *id002
+      props:
+      - {k: selfshake, t: 0.24, n: 2, ord: 950}
+      then:
+      - at: {word: примерю, shift: -0.1}
+        place: gym
+        cam:
+        - - 0
+          - {x: 136, y: 284, z: 2.3}
+        - - 0.1
+          - {x: 136, y: 284, z: 2.5}
+          - 1.0
+        cast:
+        - id: liyao
+          as: ly
+          x: 132
+          dir: 1
+          emo: shock
+          look: down
+          pose: stand
+          lead: legs
+          acts:
+          - - {word: примерю, shift: 0.42}
+            - stamp
+          - - {word: примерю, shift: 0.76}
+            - stamp
+        fx:
+        - k: legglow
+          who: ly
+          t: {word: примерю, shift: -0.06}
+          dur: 0.3
+        - k: ring
+          x: 146
+          y: 318
+          t: {word: примерю, shift: 0.42}
+          r: 22
+          dur: 0.4
+          w: 1
 - kind: screen
   place: gym
   speaker: wei_te
@@ -510,10 +647,10 @@ scenes:
   sfx:
   - {sound: 'energy charges in the wrist, rising hum', level: 11.0}
   - sound: a kick cuts the air next to an ear, whoosh
-    at: {word: ключицы, edge: end, shift: 0.1}
+    at: {word: ключицы, shift: -0.02, edge: end}
     level: 9.0
   - sound: steel plate folds in half with a giant clang, long ringing
-    at: {word: ключицы, edge: end, shift: 0.6}
+    at: {word: ключицы, shift: 0.47, edge: end}
     level: 6.0
   visual:
     template: stage2
@@ -522,26 +659,30 @@ scenes:
       place: gym
       cam:
       - - 0
-        - {x: 138, y: 190, z: 1.12}
-      - - {word: ключицы, shift: 0.1}
-        - {x: 126, y: 206, z: 1.3}
-        - 0.4
+        - {x: 138, y: 196, z: 1.16}
+      - - {word: ключицы, shift: 0.02}
+        - {x: 128, y: 208, z: 1.34}
+        - 0.35
       cast:
       - id: wei_te
         as: wt
-        x: 192
+        x: 206
+        gy: 316
         dir: -1
         emo: calm
         look: ly
-        pose: stand
+        pose: stand+loadN+guardF
         poses:
-        - [0.05, stand+loadN+guardF, 0.4]
+        - [0.05, bend03, 0.5]
       - id: liyao
         as: ly
-        x: 86
+        x: 96
         dir: 1
         emo: fear
-        look: wt
+        look:
+        - [0, wt]
+        - - {word: ключицы, shift: 0.1}
+          - down
         pose: block
         lead:
         - - {word: ключицы}
@@ -549,67 +690,129 @@ scenes:
         emos:
         - - {word: ключицы, shift: 0.1}
           - shock
+        ord: 330
       fx:
       - k: ring
         at: ly.footR
         t: {word: ключицы}
         r: 30
         dur: 0.5
-      - k: arcs
-        at: ly.kneeR
-        r: 22
-        fromT: {word: ключицы}
+      - k: legglow
+        who: ly
+        t: {word: ключицы, shift: -0.02}
+        dur: 0.3
       then:
-      - at: {word: ключицы, edge: end, shift: 0.1}
+      - at: {word: ключицы, shift: -0.12, edge: end}
         place: gym
         cam:
-        - - 0
-          - {x: 152, y: 194, z: 1.2}
+        - [0, 'close:wt']
         cast:
-        - id: wei_te
+        - id: wei_blown
           as: wt
-          x: 200
-          gy: 316
+          x: 140
           dir: -1
-          emo: shock
-          look: ly
-          pose: stand+loadN+guardF
-          ord: 300
-          acts:
-          - - {word: ключицы, edge: end, shift: 0.46}
-            - leanback
-        - id: liyao
-          as: ly
-          x: 112
-          dir: 1
-          emo: shock
-          look: wt
-          lead: legs
-          acts:
-          - - {word: ключицы, edge: end, shift: 0.5}
-            - spin
-            - {star: 0}
-      - at: {word: ключицы, edge: end, shift: 0.6}
-        place: gym
-        cam: mid:wt
-        flash: {word: ключицы, edge: end, shift: 0.6}
-        cast:
-        - id: wei_te
-          as: wt
-          x: 120
-          dir: 1
-          emo: freeze
-          look: cam
+          emo: calm
+          look:
+          - [0, fwd]
+          - - {word: ключицы, shift: 0.16, edge: end}
+            - [0.6, 0.0]
           pose: stand
           emos:
-          - - {word: ключицы, edge: end, shift: 0.9}
+          - - {word: ключицы, shift: 0.14, edge: end}
             - shock
+            - 0.1
+        props:
+        - k: legby
+          scr: 1
+          ord: 900
+          way:
+          - - {word: ключицы, shift: -0.1, edge: end}
+            - -155
+            - 384
+            - 0.52
+            - 0.85
+          - - {word: ключицы, shift: 0.08, edge: end}
+            - -155
+            - 384
+            - -0.39
+            - 0.85
+          - - {word: ключицы, shift: 0.18, edge: end}
+            - -155
+            - 384
+            - -0.33
+            - 0.85
+        gusts:
+        - - {word: ключицы, shift: 0.08, edge: end}
+          - 5
+          - 0.15
+        wind: 0.6
+      - at: {word: ключицы, shift: 0.42, edge: end}
+        place: gym_after
+        bgzoom: 1
+        cam:
+        - - 0
+          - {x: 220, y: 214, z: 2.0}
+        - - {word: ключицы, shift: 0.44, edge: end}
+          - {x: 222, y: 216, z: 2.3}
+          - 0.3
+        flash: {word: ключицы, shift: 0.43, edge: end}
+        cast:
+        - {id: liyao, as: ly, x: 146, dir: 1, emo: shock, pose: legup, lead: legs, ord: 330}
+        props:
+        - k: foldb
+          x: 238
+          y: 226
+          s: 0.33
+          ord: 329
+          fold: {word: ключицы, shift: 0.47, edge: end}
+        - k: foldf
+          x: 238
+          y: 226
+          s: 0.33
+          ord: 331
+          fold: {word: ключицы, shift: 0.47, edge: end}
+        fx:
+        - k: impact
+          x: 236
+          y: 224
+          t: {word: ключицы, shift: 0.47, edge: end}
+          r: 44
+        - k: sparks
+          x: 236
+          y: 224
+          t: {word: ключицы, shift: 0.47, edge: end}
+      - at: {word: ключицы, shift: 0.8, edge: end}
+        place: gym_after
+        cam:
+        - [0, 'close:wt']
+        - - {word: ключицы, shift: 0.82, edge: end}
+          - close:wt
+          - 0.6
+          - io
+          - {k: 1.06}
+        cast:
+        - id: wei_blown
+          as: wt
+          x: 140
+          dir: -1
+          emo: shock
+          look:
+          - - 0
+            - [0.6, 0.0]
+          - - {word: ключицы, shift: 1.05, edge: end}
+            - cam
+          pose: stand
         wind: 1
         gusts:
-        - - {word: ключицы, edge: end, shift: 0.6}
-          - 1.6
+        - - {word: ключицы, shift: 0.8, edge: end}
+          - -9
+          - 0.35
         fx:
-        - {k: glint, x: 200, y: 160, w: 60, h: 60, n: 5}
+        - k: lines
+          kind: side
+          n: 16
+          fromT: {word: ключицы, shift: 0.8, edge: end}
+          untilT: {word: ключицы, shift: 1.05, edge: end}
 - kind: screen
   place: gym
   speaker: li_yao
@@ -619,50 +822,78 @@ scenes:
     голову.
   sfx:
   - {sound: 'dust falls, a screw rolls on the floor', level: 12.0}
+  - sound: heaps of scrap metal collapsing, rolling clatter
+    at: {word: размялся, shift: 0.9}
+    level: 10.0
   visual:
     template: stage2
     shot: fold
     params:
-      place: gym
+      place: gym_after
       cam:
       - - 0
-        - {x: 142, y: 196, z: 1.12}
+        - {x: 148, y: 200, z: 1.16}
       - - 0.05
-        - {x: 150, y: 196, z: 1.24}
-        - 2.4
+        - {x: 152, y: 205, z: 1.32}
+        - 3.0
       cast:
       - id: wei_te
         as: wt
-        x: 86
-        dir: 1
-        gy: 312
+        x: 170
+        gy: 310
+        s: 0.27
+        dir: -1
+        ord: 300
         emo: shock
         look:
         - [0, ly]
-        - - {word: размялся, shift: -0.1}
-          - [0.95, -0.1]
+        - - {word: я, shift: 0.1}
+          - cam
+        - - {word: размялся, shift: -0.15}
+          - [0.9, 0.6]
+        dirs:
+        - [0, -1]
+        - - {word: размялся, shift: -0.15}
+          - front
+          - 0.6
         pose: stand
       - id: liyao
         as: ly
-        x: 146
+        x: 112
         dir: 1
         emo: grin
         look:
         - [0, cam]
+        - - {word: размялся, shift: 0.62}
+          - [0.7, 0.7]
         pose: legup
         lead: legs
         ord: 330
         shiver:
         - [0, 0.5]
-        armL: wideF
-        armR: wideN
       props:
-      - {k: foldb, x: 238, y: 226, s: 0.33, ord: 329}
-      - {k: foldf, x: 238, y: 226, s: 0.33, ord: 331}
+      - k: foldb
+        x: 204
+        y: 226
+        s: 0.33
+        ord: 329
+        drop:
+        - {word: размялся, shift: 0.62}
+        - 312
+        - 0.25
+      - k: foldf
+        x: 204
+        y: 226
+        s: 0.33
+        ord: 331
+        drop:
+        - {word: размялся, shift: 0.62}
+        - 312
+        - 0.25
       fx:
-      - {k: gone, z: back}
+      - {k: legglow, who: ly}
       - {k: power, x: 230.8, y: 133.1, r: 22, v: 1, text: '???', z: back}
-      - {k: steam, x: 230, y: 214, w: 40, h: 40, n: 8, s: 0.7}
+      - {k: steam, x: 200, y: 214, w: 40, h: 40, n: 8, s: 0.7}
 - kind: screen
   place: gym
   speaker: wei_te
@@ -673,18 +904,15 @@ scenes:
   look: 'Крупно. Вэй Те смотрит на плиту, в тетрадку, снова на плиту и аккуратно вычёркивает страницу. Второй кадр, общий: он уходит сквозь запертую дверь, и дверь вместе с косяком уезжает у него на спине,
     как рюкзак.'
   sfx:
-  - {sound: pencil scratches paper, at: 0.1, level: 12.0}
-  - sound: wooden door torn out with its frame, comic
-    at: {word: аппендицит, edge: end, shift: 0.4}
-    level: 8.0
+  - {sound: pencil scratches paper, at: 0.5, level: 12.0}
+  - {sound: 'wooden door torn out with its frame, comic', at: 1.62, level: 8.0}
   visual:
     template: stage2
     shot: leave
     params:
-      place: gym
+      place: gym_after
       cam:
-      - - 0
-        - {x: 134, y: 136, z: 1.7}
+      - [0, 'close:wt']
       cast:
       - id: wei_te
         as: wt
@@ -696,60 +924,77 @@ scenes:
         holdHand: R
         look:
         - - 0
-          - [0.95, -0.1]
-        - [0.35, down]
-        - - 0.8
-          - [0.95, -0.1]
-        - [1.1, down]
-        emos:
-        - [0.8, fear]
-      fx:
-      - {k: gone, z: back}
+          - [0.95, 0.3]
+        - [0.26, down]
       then:
-      - at: {word: аппендицит, shift: 0}
-        place: gym
-        cam: {x: 135, y: 221, z: 1}
-        blur: 1
-        cast: []
+      - at: 0.5
+        place: gym_after
+        cam: *id001
+        blur: 2.5
+        cast: *id002
         props:
         - k: page
-          strike: {word: аппендицит, shift: 0.2}
-      - at: {word: аппендицит, edge: end, shift: 0.4}
-        place: gym
+          ticks: [-2, -1.8]
+          strike: 0.6
+      - at: {word: аппендицит, shift: 0.04}
+        place: gym_after
+        cam:
+        - [0, 'mid:wt']
+        cast:
+        - id: wei_te
+          as: wt
+          x: 126
+          dir: 1
+          emo: worry
+          pose: belly
+          look: cam
+          shiver:
+          - [0, 0.4]
+          emos:
+          - - {word: аппендицит, shift: -0.3, edge: end}
+            - grin
+        fx: []
+      - at: 1.68
+        place: gym_after
         cam:
         - - 0
-          - {x: 74, y: 222, z: 1.42}
+          - {x: 78, y: 222, z: 1.5}
+        - - 1.7
+          - {x: 74, y: 218, z: 1.62}
+          - 2.0
         cast:
         - id: wei_te
           as: wt
           dir: back
           way:
-          - [0, 47, 266, 0.155]
-          - [4.5, 47, 256, 0.1]
+          - [0, 47, 268, 0.155]
+          - [4.5, 47, 254, 0.095]
           emo: calm
           noshadow: 1
           ord: 20
-        - {id: liyao, as: ly, x: 128, dir: -1, emo: awe, pose: stand+scratchF, look: wt}
+        - {id: liyao, as: ly, x: 123, dir: -1, emo: awe, pose: stand+scratchF, look: wt}
         props:
         - k: gymdoor
           torn: 1
           way:
-          - [0, 47, 256, 0, 0.165]
-          - [4.5, 47, 250, 0, 0.11]
+          - [0, 47, 257, 0, 0.165]
+          - [4.5, 47, 247, 0, 0.1]
           bob: 1
           ord: 21
         fx:
         - {k: doorway, torn: 1, z: back}
-        - k: dust
-          x: 50
-          y: 262
-          t: {word: аппендицит, edge: end, shift: 0.4}
-          w: 80
-        - k: dust
-          x: 90
-          y: 268
-          t: {word: аппендицит, edge: end, shift: 0.6}
-          w: 60
+        - {k: dust, x: 50, y: 262, t: 1.7, w: 90}
+        - {k: dust, x: 90, y: 268, t: 1.85, w: 70}
+        - k: spill
+          item: rock
+          n: 7
+          x: 70
+          y: 180
+          t: 1.66
+          vx: [-30, 90]
+          vy: [-90, -20]
+          s: 0.05
+          floor: 270
 - kind: screen
   place: palm
   speaker: master
@@ -760,14 +1005,40 @@ scenes:
   - sound: a finger turns to black stone, dull thud and a thin glass ring
     at: {word: мои}
     level: 8.0
+  - sound: thin glass ring, three soft notes
+    at: {word: три, shift: -0.02}
+    level: 13.0
   visual:
     template: stage2
     shot: palm
     params:
-      place: gym
-      cam: {x: 135, y: 221, z: 1}
-      blur: 1
-      cast: []
+      place: gym_after
+      cam:
+      - - 0
+        - {x: 75.4, y: 219.4, z: 1.574}
+      cast:
+      - id: wei_te
+        as: wt
+        dir: back
+        way:
+        - [-2.87, 47, 268, 0.155]
+        - [1.63, 47, 254, 0.095]
+        emo: calm
+        noshadow: 1
+        ord: 20
+      - {id: liyao, as: ly, x: 123, dir: -1, emo: awe, pose: stand+scratchF, look: wt}
+      props:
+      - k: gymdoor
+        torn: 1
+        way:
+        - [-2.87, 47, 257, 0, 0.165]
+        - [1.63, 47, 247, 0, 0.1]
+        bob: 1
+        ord: 21
+      fx:
+      - {k: doorway, torn: 1, z: back}
+      - {k: dust, x: 50, y: 262, t: -1.17, w: 90}
+      - {k: dust, x: 90, y: 268, t: -1.02, w: 70}
       season:
         icon:
           dead:
@@ -776,16 +1047,39 @@ scenes:
           - - {word: мои}
             - [1, 1, 0, 0, 0]
             - 0.5
-      props:
-      - k: palm
-        days: 98
-        rise: [0, 0.3]
-        dead:
-        - - 0
-          - [1, 0, 0, 0, 0]
-        - - {word: мои}
-          - [1, 1, 0, 0, 0]
-          - 0.5
+      then:
+      - at: 0.52
+        place: gym_after
+        cam: *id001
+        blur: 2.5
+        cast: *id002
+        props:
+        - k: palm
+          rise: [0.5, 0.3]
+          dead:
+          - - 0
+            - [1, 0, 0, 0, 0]
+          - - {word: мои}
+            - [1, 1, 0, 0, 0]
+            - 0.5
+        fx:
+        - k: tips
+          at:
+          - - {word: три, shift: 0.0}
+            - 164
+            - 84
+            - 158
+            - 194
+          - - {word: три, shift: 0.2}
+            - 117
+            - 95
+            - 129
+            - 200
+          - - {word: три, shift: 0.4}
+            - 75
+            - 134
+            - 104
+            - 211
 - kind: screen
   place: room
   speaker: li_yao
@@ -800,33 +1094,43 @@ scenes:
       place: room
       cam:
       - - 0
-        - {x: 58, y: 250, z: 1.9}
+        - {x: 132, y: 238, z: 1.26}
       - - 0.05
-        - {x: 58, y: 252, z: 2.05}
-        - 2.6
+        - {x: 133, y: 240, z: 1.34}
+        - 2.8
       cast:
-      - id: liyao_home
+      - id: liyao
         as: ly
-        x: 50
+        x: 130
         gy: 300
-        s: 0.135
         dir: 1
-        pose: legsA
+        pose: bed
         emo: laugh
         noshadow: 1
-        look: cam
-        poses:
-        - [0.25, legsB, 0.24]
-        - [0.5, legsA, 0.24]
-        - [0.75, legsB, 0.24]
-        - [1.0, legsA, 0.24]
-        - [1.25, legsB, 0.24]
-        - [1.5, legsA, 0.24]
-        - [1.75, legsB, 0.24]
-        - [2.0, legsA, 0.24]
-        - [2.25, legsB, 0.24]
-        - [2.5, legsA, 0.24]
-      - {id: master, as: ghost, ghost: true, x: 98, gy: 292, s: 0.155, dir: -1, emo: sly, pose: proud, look: ly}
+        nosword: 1
+        look:
+        - [0, cam]
+        - - {word: Надул, shift: -0.1}
+          - ghost
+        acts:
+        - - 0.0
+          - paddle
+          - {dur: 3.3}
+        ord: 200
+      - id: master
+        as: ghost
+        ghost: true
+        x: 210
+        gy: 308
+        s: 0.215
+        dir: -1
+        emo: sly
+        pose: proud
+        look:
+        - - 0
+          - [-0.8, 0.1]
+      props:
+      - {k: mattress, x: 134, y: 318, w: 800, ord: 100}
 - kind: screen
   place: room
   speaker: master
@@ -843,30 +1147,59 @@ scenes:
     params:
       cam:
       - - 0.02
-        - {x: 60, y: 258, z: 2.4}
-        - 0.4
+        - {x: 126, y: 244, z: 1.46}
+        - 0.5
       cast:
-      - id: liyao_home
+      - id: liyao
         as: ly
-        poses:
-        - [0.1, bed, 0.3]
         emos:
-        - - {word: Спи, shift: 0.1}
+        - - {word: Спи, shift: -0.1}
           - sleep
           - 0.12
+        look:
+        - [0, ghost]
       - id: master
         as: ghost
+        way:
+        - [0, 210, 308, 0.215]
+        - [0.45, 192, 346, 0.25]
+        - - {word: Спи, shift: -0.12}
+          - 192
+          - 346
+          - 0.25
+        - - {word: Спи, shift: 0.4}
+          - 186
+          - 318
+          - 0.235
+        gait: fly
         poses:
-        - [0.1, bow, 0.4]
+        - [0.05, bow+blankN+blankF, 0.35]
+        - - {word: надул, shift: 0.0, nth: 2}
+          - bow+floorN+floorF
+          - 0.3
         - - {word: Спи, shift: -0.1}
           - proud
           - 0.4
+        look:
+        - [0, ly]
+        emos:
+        - - {word: Спи, shift: -0.1}
+          - smirk
       props:
-      - {k: blanket, x: 62, y: 303, s: 0.135, w: 420, h: 110, ord: 400}
+      - k: blanket
+        x: 150
+        y: 304
+        w: 420
+        h: 150
+        ord: 400
+        fromT: 0.12
+        untilT: {word: давай, shift: 0.63}
       fx:
+      - {k: ring, at: ghost.handL, t: 0.62, r: 24, dur: 0.5, w: 1.4}
+      - {k: ring, at: ghost.handR, t: 1.05, r: 24, dur: 0.5, w: 1.4}
       - k: zz
         at: ly.head
-        fromT: {word: Спи, shift: 0.35}
+        fromT: {word: Спи, shift: 0.3}
 - kind: screen
   place: room
   text: Он уснул. А ноги встали.
@@ -874,66 +1207,48 @@ scenes:
   pause_after: 0.4
   look: Общий. На слове «ноги» ноги под одеялом загораются голубым, садятся, спускаются на пол и встают. Верх тела висит на них, как пальто, и храпит.
   sfx:
-  - sound: glowing hands magic shimmer, rising sparkles
-    at: {word: ноги}
-    level: 12.0
+  - {sound: 'soft snoring, comic', at: 0.0, level: 13.0}
+  - {sound: 'glowing hands magic shimmer, rising sparkles', at: 1.05, level: 12.0}
   visual:
     template: stage2
-    shot: rise
+    shot: bed
     params:
-      place: room
       cam:
       - - 0
-        - {x: 74, y: 262, z: 2.2}
-      - - {word: встали, shift: -0.2}
-        - {x: 100, y: 232, z: 1.5}
-        - 0.7
+        - {x: 84, y: 262, z: 2.4}
+      - - 0.5
+        - {x: 196, y: 268, z: 2.3}
+        - 0.36
+      - - 1.62
+        - {x: 152, y: 242, z: 1.36}
+        - 0.45
       cast:
-      - id: liyao_home
+      - id: liyao
         as: ly
-        x: 50
-        gy: 300
-        s: 0.135
-        dir: 1
-        pose: bed
         emo: sleep
-        noshadow: 1
         lead:
-        - - {word: ноги, shift: -0.1}
-          - legs
-        untilT: {word: встали, shift: 0}
-      - id: liyao_home
-        as: ly2
-        x: 112
-        gy: 318
-        s: 0.24
-        dir: 1
-        pose: sitchair+limpN+limpF
+        - [1.0, legs]
+        acts:
+        - - 1.42
+          - legswake
+          - {dur: 0.72}
         poses:
-        - - {word: встали, shift: 0.05}
-          - coat
-          - 0.45
-        emo: sleep
-        lead: legs
-        fromT: {word: встали, shift: 0}
+        - [2.05, sitedge, 0.26]
+        - [2.4, hangback, 0.26]
+        - [2.86, coat, 0.3]
+        way:
+        - [0, 130, 300]
+        - [2.0, 130, 300]
+        - [2.42, 178, 320]
+        gait: fly
+        ord: 410
+      - {id: master, as: ghost, untilT: 0.02}
       props:
-      - k: blanket
-        x: 62
-        y: 303
-        s: 0.135
-        w: 420
-        h: 110
-        ord: 400
-        flat: {word: встали, shift: 0}
-      flash: {word: встали, shift: 0}
+      - {k: blanket03, x: 150, y: 304, w: 420, h: 150, ord: 400, fromT: 0.0, t: 1.66}
       fx:
-      - k: ring
-        x: 84
-        y: 290
-        t: {word: ноги}
-        r: 22
-        dur: 0.45
-        w: 1
+      - {k: zz, at: ly.head, untilT: 1.3}
+      - {k: legglow, who: ly, t: 1.0, dur: 0.5}
+      - {k: ring, x: 208, y: 290, t: 1.02, r: 26, dur: 0.45, w: 1.2}
 - kind: screen
   place: room
   speaker: li_yao
@@ -951,32 +1266,42 @@ scenes:
       place: room
       cam:
       - - 0
-        - {x: 120, y: 228, z: 1.4}
+        - {x: 136, y: 262, z: 1.24}
       - - 0.1
-        - {x: 150, y: 232, z: 1.4}
-        - 1.6
+        - {x: 196, y: 264, z: 1.32}
+        - 1.2
+      - - 1.5
+        - {x: 214, y: 262, z: 1.34}
+        - 0.9
       cast:
-      - id: liyao_home
+      - id: liyao
         as: ly
         way:
-        - [0, 70, 322]
-        - [1.9, 196, 322]
+        - [0, 96, 330]
+        - [1.12, 188, 330]
         dir: 1
         pose: coat
         emo: sleep
         lead: legs
+        nosword: 1
+        acts:
+        - - 1.26
+          - overstep
+          - {by: 190}
+        ord: 330
       props:
       - k: sword
         name: sword
         way:
-        - [0, 168, 306, -0.12]
-        - [1.0, 172, 306, -0.2]
-        - [1.5, 186, 306, 0.1]
-        - [3, 188, 306, 0.05]
+        - [0, 232, 340, 0.68]
+        - [0.7, 232, 338, 0.6]
+        - [1.1, 232, 336, 0.72]
+        - [3, 232, 338, 0.66]
         growl: 1
-        ord: 400
+        ord: 325
       fx:
-      - {k: steps, who: ly}
+      - {k: roomdoor, z: back}
+      - {k: legglow, who: ly}
       - {k: zz, at: ly.head}
 - kind: screen
   place: street
@@ -987,6 +1312,7 @@ scenes:
   look: Общий. Ночь, лужи, вывески. Голубые ноги скачут по лужам и пританцовывают, спящее тело мотается сверху. За его плечами призрак деда раскинул руки и смеётся. Прохожий с зонтом снова садится на землю.
   sfx:
   - {sound: 'splashes, happy running steps in puddles', level: 9.0}
+  - {sound: 'huge splash, comic', at: 1.72, dur: 0.8, level: 10.0}
   visual:
     template: stage2
     shot: walk
@@ -994,46 +1320,60 @@ scenes:
       place: street
       cam:
       - - 0
-        - {x: 60, y: 220, z: 1.15}
+        - {x: 78, y: 252, z: 1.2}
       - - 0.05
-        - {x: 130, y: 220, z: 1.15}
-        - 2.4
+        - {x: 148, y: 252, z: 1.2}
+        - 2.5
       cast:
       - id: master
         as: ghost
         ghost: true
+        air: 1
         way:
-        - [0, -42, 318]
-        - [2.6, 76, 318]
+        - [0, 36, 312, 0.222]
+        - [1.7, 108, 312, 0.222]
+        - [2.6, 128, 312, 0.222]
         dir: 1
         emo: delight
-        pose: spread
+        pose: hung+wideN+wideUpF
         look: up
-      - id: liyao_home
+        ord: 300
+      - id: liyao
         as: ly
         way:
-        - [0, 40, 322]
-        - [2.6, 164, 322]
+        - [0, 76, 322]
+        - [1.7, 148, 322]
+        - [2.6, 168, 322]
         gait: hop
+        legUp: alt
+        hopV: 2.6
+        hopH: 60
         dir: 1
-        pose: coatback
+        pose: coat
         emo: sleep
         lead: legs
+        nosword: 1
+        acts:
+        - - {word: не, shift: -0.05}
+          - twirl
+          - {dur: 0.55}
       - id: umbrella
         as: man
-        x: 224
+        x: 212
         dir: -1
         emo: shock
         look: ly
-        acts:
-        - - 1.4
-          - faint
-          - {back: 1}
+        poses:
+        - [1.45, sitback, 0.3]
       fx:
-      - {k: splash, x: 80, y: 322, t: 0.7}
-      - {k: splash, x: 118, y: 322, t: 1.3}
-      - {k: splash, x: 150, y: 322, t: 1.9}
-      - {k: steps, who: ly}
+      - {k: splash, x: 92, y: 324, t: 0.38}
+      - {k: splash, x: 110, y: 324, t: 0.77}
+      - {k: splash, x: 126, y: 324, t: 1.15}
+      - {k: splash, x: 142, y: 324, t: 1.54}
+      - {k: splash, x: 156, y: 324, t: 1.92}
+      - {k: splash, x: 212, y: 326, t: 1.72}
+      - {k: splash, x: 166, y: 324, t: 2.3}
+      - {k: legglow, who: ly}
 - kind: screen
   place: ring
   speaker: anchor
@@ -1048,17 +1388,25 @@ scenes:
     shot: ring
     params:
       place: ring
-      crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+      crowd: &id003
+        k: ring
+        ids: [gang_b, aunt_mei, waiter, umbrella, old_man, pupil_a, gang_c]
+        mode: [cheer, cheer, point, gasp]
+        y0: 214
+        y1: 246
+        rows: 3
+        s0: 0.1
+        s1: 0.16
       cam:
       - - 0
-        - {x: 126, y: 214, z: 1.15}
+        - {x: 146, y: 236, z: 1.12}
       - - {word: новичок, shift: -0.1}
-        - {x: 146, y: 216, z: 1.3}
+        - {x: 152, y: 236, z: 1.26}
         - 0.5
       cast:
       - id: anchor_mask
         as: host
-        x: 74
+        x: 106
         dir: 1
         emo: grin
         pose: mic
@@ -1066,19 +1414,29 @@ scenes:
         - - {word: углу, shift: -0.1}
           - mic_say
           - 0.25
-        look: ly
-      - id: liyao_home
+        look:
+        - [0, cam]
+        - - {word: углу, shift: -0.1}
+          - ly
+      - id: liyao
         as: ly
-        x: 194
+        x: 204
         dir: -1
+        acts:
+        - - {word: Яо, shift: -0.12}
+          - twirl
+          - {dur: 0.5}
         pose: coat
         emo: sleep
         lead: legs
-        acts:
-        - [0.4, hop]
-        - [0.9, hop]
-        - [1.4, hop]
-        - [1.9, hop]
+        nosword: 1
+        gait: hop
+        legUp: alt
+        hopV: 2.4
+        hopH: 70
+      fx:
+      - {k: legglow, who: ly}
+      - {k: zz, at: ly.head}
 - kind: screen
   place: ring
   speaker: li_yao
@@ -1093,22 +1451,23 @@ scenes:
     shot: wake
     params:
       place: ring
-      crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+      crowd: *id003
       cam:
-      - [0, 'face:ly']
-      - [0.6, 'close:ly', 0.5]
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {k: 1.12}
+      - [0.72, 'close:ly', 0.35]
       cast:
-      - id: liyao_home
+      - id: liyao
         as: ly
         x: 140
         dir: 1
         pose: stand
-        emo: sleep
-        emos:
-        - - {word: Дед, shift: 0.12}
-          - shock
-          - 0.1
-        halves: [0, 1.0]
+        emo: shock
+        nosword: 1
+        openAt: [0.1, 0.58]
         look:
         - [0, fwd]
         - - {word: Дед, nth: 2}
@@ -1125,53 +1484,58 @@ scenes:
   sfx:
   - sound: huge fist whistles through the air
     at: {word: гулял, shift: -0.1}
-    level: 11
+    level: 8.0
   - sound: single deep dramatic hit, low boom
-    at: {word: гулял, edge: end, shift: 0.05}
-    level: 10
+    at: {word: гулял, shift: 0.36}
+    level: 7.0
     music_stop: true
   visual:
     template: stage2
     shot: glove
     params:
       place: ring
-      crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+      crowd: *id003
       cam:
-      - [0, 'two:ghost,ly']
+      - - 0
+        - {x: 118, y: 212, z: 1.36}
+      - - 0.05
+        - {x: 122, y: 205, z: 1.5}
+        - 2.0
       cast:
       - id: master
         as: ghost
         ghost: true
-        x: 74
+        x: 90
         dir: 1
         emo: smirk
         look: ly
         acts:
         - - {word: спал, shift: 0.1}
           - shrug
-      - id: liyao_home
+      - id: liyao
         as: ly
-        x: 176
+        x: 148
         dir: -1
+        dirs:
+        - [0, -1]
+        - - {word: Я, shift: 0.0}
+          - 1
+          - 0.24
         emo: shock
-        look: ghost
+        nosword: 1
+        look:
+        - [0, ghost]
+        - - {word: Я, shift: 0.0}
+          - [0.7, 0.0]
         emos:
-        - - {word: гулял, shift: 0.1}
+        - - {word: гулял, shift: 0.05}
           - fear
       props:
-      - k: bigfist
-        who: clown
-        side: 1
-        way:
-        - - {word: гулял, shift: 0}
-          - 350
-          - 176
-          - 0.7
-        - - {word: гулял, shift: 0.35}
-          - 260
-          - 172
-          - 0.95
-        fromT: {word: гулял, shift: 0}
+      - k: glove03
+        ord: 900
+        hit: {word: гулял, shift: 0.35}
+        gap: 17
+        fromT: {word: гулял, shift: 0.0}
       freeze: {word: гулял, shift: 0.36}
 - kind: screen
   place: ring
@@ -1186,43 +1550,74 @@ scenes:
     shot: last
     params:
       place: ring
-      crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+      crowd: *id003
       cam:
-      - [0, 'close:ly']
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {dx: 6, dy: 10}
       - - 0.05
         - close:ly
-        - 3.4
+        - 1.9
         - io
-        - {k: 1.08}
+        - {dx: 6, dy: 10, k: 1.05}
+      - - {word: Не, shift: -0.12}
+        - {x: 108, y: 186, z: 1.75}
+        - 0.35
+      - - {word: Не, shift: 0.4}
+        - {x: 108, y: 186, z: 1.86}
+        - 2.4
       cast:
-      - id: liyao_home
+      - id: liyao
         as: ly
         x: 124
         dir: 1
         emo: shock
         look:
         - - 0
-          - [0.6, 0]
+          - [0.7, 0.0]
         shiver:
-        - [0, 0.7]
+        - [0, 0.5]
+        nosword: 1
+        ord: 320
+      - id: anchor_mask
+        as: host
+        s: 0.36
+        dir: 1
+        emo: grin
+        pose: mic
+        way:
+        - - {word: Не, shift: -0.2}
+          - -20
+          - 398
+        - - {word: Не, shift: 0.3}
+          - 66
+          - 398
+        fromT: {word: Не, shift: -0.2}
+        look: cam
+        ord: 640
+        gait: fly
+        wink: {word: переключайтесь, shift: 0.5}
       props:
-      - k: bigfist
-        who: clown
-        side: 1
-        way:
-        - [0, 238, 206, 1.05]
-        - [4, 234, 206, 1.05]
-      - k: mic_anchor
-        scr: 1
-        s: 0.8
+      - {k: glove03, ord: 600, gap: 17}
+      - k: hostmic
         ord: 900
+        size: 150
+        ms: 0.86
         way:
-        - [0, -70, 350, 0.9]
-        - [0.9, 14, 316, 0.8]
-        - [3.5, 20, 312, 0.8]
+        - [0.1, -60, 470]
+        - [0.7, 4, 396]
+        - - {word: Не, shift: -0.2}
+          - 6
+          - 396
+        - - {word: Не, shift: 0.05}
+          - -110
+          - 500
+        untilT: {word: Не, shift: 0.05}
       wind: 0.6
       plates:
-      - t: {word: следующей, shift: 0}
+      - t: {word: Не, shift: -0.05}
         y: 72
         lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
         size: 48
