@@ -345,6 +345,24 @@ def bed(placed: list[tuple[dict, np.ndarray]], voice_db: float, total: int, unde
     return out
 
 
+def held(sounds: np.ndarray, voice_db: float, need: float) -> np.ndarray:
+    """The sounds with the places where they add up too loud turned down softly, so that `check` (1 s windows) finds none nearer
+    to the voice than `need` dB."""
+    n, step, x = splice.SR, splice.SR // 2, sounds
+    cell = splice.SR // 20                                # the volume changes in steps of 50 ms, joined by straight lines
+    for _ in range(3):
+        g = np.zeros(len(x) // cell + 2, np.float32)
+        for a in range(0, max(len(x) - step, 1), step):
+            db = loudness.active_db(x[a:a + n], splice.SR)
+            if db is not None and db > voice_db - need - 0.3:
+                i, j = a // cell, (a + n) // cell + 1
+                g[max(0, i - 1):j + 1] = np.minimum(g[max(0, i - 1):j + 1], voice_db - need - 0.5 - db)
+        if not g.any():
+            break
+        x = x * (10 ** (np.interp(np.arange(len(x)), np.arange(len(g)) * cell, g) / 20)).astype(np.float32)
+    return x
+
+
 def mixed(voice: np.ndarray, sounds: np.ndarray, peak: float = 0.97) -> np.ndarray:
     """The voice plus the sounds; the voice keeps its level, the sum is only scaled down if it would clip."""
     n = max(len(voice), len(sounds))
@@ -370,6 +388,7 @@ def mix_for(variant: dict, timeline: dict, vdir: Path, total_sec: float, rules: 
     files = [resolve(Path(project_dir), cue) for cue in found]
     placed = [(cue, splice.decode(f)) for cue, f in zip(found, files)]
     sounds = bed(placed, voice_db, total, float(rules.get("sfx_under_voice_db", DEFAULT_UNDER_DB)))
+    sounds = held(sounds, voice_db, float(rules.get("sfx_min_under_voice_db", 6.0)))
     splice.write_wav(vdir / "sfx.wav", sounds)
     stop = min((c["t"] for c in found if c.get("music_stop")), default=None)
     if music:                       # the project's music under the whole video, its own level, faded in and out
