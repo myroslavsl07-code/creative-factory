@@ -15,17 +15,17 @@ function forest(off, ybase) { // flat parallax silhouettes, tinted deep blue-gre
   tinted("bg2", -off * 0.6 - 300, ybase - 692 + 260, 2, "#070f22", 0.85);
 }
 function gravel(y0) {
-  vgrad(0, y0, FW, FH - y0, [[0, "#2a2d40"], [0.3, "#1a1c2b"], [1, "#0d0e18"]]);
-  for (let i = 0; i < 140; i++) { const x = hash(i * 3.3) * FW, y = y0 + 12 + hash(i * 7.1) * (FH - y0 - 30); blk(Math.round(x / 6) * 6, Math.round(y / 6) * 6, 6 + (i % 3) * 6, 6, i % 2 ? "#3a3d54" : "#171826"); }
+  vgrad(0, y0, FW, WH - y0, [[0, "#2a2d40"], [0.3, "#1a1c2b"], [1, "#0d0e18"]]);
+  for (let i = 0; i < 140; i++) { const x = hash(i * 3.3) * FW, y = y0 + 12 + hash(i * 7.1) * (WH - y0 - 30); blk(Math.round(x / 6) * 6, Math.round(y / 6) * 6, 6 + (i % 3) * 6, 6, i % 2 ? "#3a3d54" : "#171826"); }
 }
 function brickWall(x0, y0, w, h, base, lines) { // procedural interior/outer brick, blocks of 12 px
   blk(x0, y0, w, h, base);
   for (let y = 0; y < h; y += 24) { blk(x0, y0 + y, w, 3, lines); const off = (y / 24) % 2 ? 36 : 0; for (let x = -off; x < w; x += 72) blk(x0 + x, y0 + y, 3, 24, lines); }
 }
 function woodFloor(y0, c1, c2, line) {
-  vgrad(0, y0, FW, FH - y0, [[0, c1], [1, c2]]);
-  for (let y = y0 + 54, i = 0; y < FH; y += 54 + i * 8, i++) blk(0, y, FW, 3, line);
-  for (let y = y0, i = 0, k = 0; y < FH; y += 54 + k * 8, k++) for (let x = (k % 2) * 90; x < FW; x += 180) blk(x, y, 3, 54 + k * 8, line);
+  vgrad(0, y0, FW, WH - y0, [[0, c1], [1, c2]]);
+  for (let y = y0 + 54, i = 0; y < WH; y += 54 + i * 8, i++) blk(0, y, FW, 3, line);
+  for (let y = y0, i = 0, k = 0; y < WH; y += 54 + k * 8, k++) for (let x = (k % 2) * 90; x < FW; x += 180) blk(x, y, 3, 54 + k * 8, line);
 }
 
 function stBg(t, P, Q) {
@@ -87,8 +87,8 @@ function bgCorridor(t, Q, P) {
   blk(0, wb - 170, FW, 170, "#2c2123"); blk(0, wb - 170, FW, 10, "#4a3836");
   blk(0, wb - 12, FW, 12, "#1a1315");
   // floor + runner carpet
-  vgrad(0, wb, FW, FH - wb, [[0, "#241b1c"], [1, "#0b0809"]]);
-  blk(0, wb + 40, FW, FH - wb, "#3a1820"); vgrad(0, wb + 40, FW, FH - wb - 40, [[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.6)"]]);
+  vgrad(0, wb, FW, WH - wb, [[0, "#241b1c"], [1, "#0b0809"]]);
+  blk(0, wb + 40, FW, WH - wb, "#3a1820"); vgrad(0, wb + 40, FW, WH - wb - 40, [[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.6)"]]);
   blk(0, wb + 40, FW, 12, "#5c2a30"); blk(0, wb + 70, FW, 6, "#25100f");
   for (let x = 0; x < FW; x += 72) blk(x, wb + 100, 36, 36, "#4a2028"), blk(x + 36, wb + 136, 36, 36, "#4a2028");
 }
@@ -102,7 +102,7 @@ function bgRoad(t, Q) {
   for (let k = -1; k < 5; k++) { const x = ((k * 420 - off * 1.1) % 1680 + 1680) % 1680 - 400; pineTree(x, RY + 40, 5, "#060a18", 0.9); }
   vgrad(0, RY - 20, FW, 80, [[0, "#050810"], [1, "#0a0d18"]]);
   blk(0, RY + 50, FW, 6, "#1d2236"); // verge line
-  vgrad(0, RY + 56, FW, FH - RY - 56, [[0, "#1d2030"], [0.35, "#14151f"], [1, "#0b0b12"]]); // asphalt
+  vgrad(0, RY + 56, FW, WH - RY - 56, [[0, "#1d2030"], [0.35, "#14151f"], [1, "#0b0b12"]]); // asphalt
   for (let k = -1; k < 8; k++) blk(((k * 300 - off * 1.2) % 2400 + 2400) % 2400 - 300, RY + 330, 150, 12, "#6d6a58"); // dashes
   blk(0, RY + 640, FW, 6, "#1d2236");
 }

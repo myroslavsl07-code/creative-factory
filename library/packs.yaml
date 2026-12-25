@@ -1,0 +1,15 @@
+# Паки графики для сцен: бесплатные, коммерческое использование разрешено автором. Качает `python -m factory.packs` в
+# D:/creative-factory/packs (вне git: часть авторов запрещает раздавать исходники). Что именно разрешено — license + страница.
+packs:
+  xianxia:          {url: https://willyee.itch.io/xianxia-pixel-pack, license: CC0, note: "культиваторы, монстры, мечи, эффекты, небесный дворец (сделано с ИИ — автор пишет сам)"}
+  warped_city:      {url: https://ansimuz.itch.io/warped-city, license: CC0, note: "ночной киберпанк-город, машины, персонаж"}
+  industrial:       {url: https://ansimuz.itch.io/industrial-parallax-background, license: see page, note: "ночной завод, параллакс"}
+  trashville:       {url: https://grimygraphix.itch.io/trashville, license: "commercial ok, no redistribution", note: "свалка: тайлы 32x32, фон, 2 анимированных существа"}
+  postapoc_bg:      {url: https://littlesmith.itch.io/post-apocalyptic-background, license: "commercial ok, no redistribution", note: "руины, 5 слоёв"}
+  city_parallax:    {url: https://karsiori.itch.io/free-pixel-art-city-background-pack, license: CC0, note: "город, слои"}
+  space:            {url: https://theseusinteractivestudio.itch.io/memoryblock-galactic-pack-first-release, license: CC0, note: "корабли вид сбоку, фоны"}
+  mech:             {url: https://aralepixel.itch.io/mech-robot-pixel-art, license: "commercial ok", note: "шагающий мех 200x150"}
+  vfx_hoakit:       {url: https://hoakit.itch.io/pixel-vfx-pack, license: CC0, note: "огонь, магия, удары, дым"}
+  vfx_cs5475:       {url: https://cs5475.itch.io/free-pixel-effects, license: CC0, note: "12 взрывов, искры, магия"}
+  cyberpunk_people: {url: https://free-game-assets.itch.io/free-3-cyberpunk-sprites-pixel-art, license: craftpix free, note: "3 персонажа, анимации"}
+  cyberpunk_bg:     {url: https://free-game-assets.itch.io/free-cyberpunk-backgrounds, license: craftpix free, note: "ночной город"}

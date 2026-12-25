@@ -136,21 +136,18 @@ function interiorRoom(Q, d) { // the dark room seen through the opened door, in 
   g.save(); g.beginPath(); g.moveTo(X(140), FL); g.lineTo(X(178), FL); g.lineTo(X(206), BOT); g.lineTo(X(52), BOT); g.closePath(); g.clip();
   [["rgba(222,242,244,0.75)", 0, 40], ["rgba(200,228,232,0.58)", 40, 80], ["rgba(170,205,214,0.45)", 80, 120], ["rgba(150,190,200,0.36)", 120, 200]].forEach(([c, a0, a1]) => { g.fillStyle = c; g.fillRect(X(40), FL + a0 * (BOT - FL) / 161, 180, (a1 - a0) * (BOT - FL) / 161 + 1); });
   g.restore();
-  // hard shadow of the boot inside that strip
-  g.save(); g.fillStyle = "rgba(8,5,12,0.88)"; g.beginPath(); g.moveTo(X(84), FL + 2); g.lineTo(X(200), FL + 2); g.lineTo(X(214), FL + 80); g.lineTo(X(64), FL + 80); g.closePath(); g.fill(); g.restore();
-  // the WARM-BROWN work boot, toe to the left, shaft behind the bathroom door: 2.2x, sole + heel + toe cap + shaft + laces, lit rim
-  g.save(); g.translate(X(200), FL + 6); g.scale(2.2, 2.2); g.translate(-64, -44);
-  blk(38, 0, 24, 30, "#7a4a28"); blk(38, 0, 24, 4, "#24120a"); blk(38, 4, 4, 26, "#5e3a1e"); // shaft + dark opening
-  blk(14, 22, 34, 16, "#8a5530"); // vamp
-  blk(5, 26, 14, 12, "#a06a38"); blk(8, 24, 8, 2, "#a06a38"); blk(2, 30, 4, 8, "#a06a38"); // rounded toe cap
-  blk(0, 37, 64, 3, "#c4904f"); // welt
-  blk(0, 40, 64, 5, "#1c120a"); blk(46, 44, 18, 3, "#1c120a"); // sole + heel
-  blk(22, 24, 8, 2, "#e0cd9c"); blk(28, 28, 8, 2, "#e0cd9c"); blk(34, 24, 8, 2, "#e0cd9c"); // laces
-  blk(14, 30, 6, 4, "#5a3a1e"); blk(40, 32, 10, 4, "#5a3a1e"); blk(30, 33, 8, 3, "#6e4a28"); blk(50, 12, 6, 5, "#6e4a28"); // mud
-  blk(58, 2, 4, 28, "#d6ecee"); blk(8, 22, 10, 2, "#c4dfe0"); blk(60, 30, 4, 10, "#a9c4c6"); blk(38, 0, 22, 2, "#c4dfe0"); // rim light
-  g.restore();
+  // a work boot STANDS on the floor in front of the bathroom light, toe to the left: a drawn pixel sprite (u = 3.4 local px), shaft going up into the dark, laces on the front, thick sole + heel, rim light on the
+  // edge facing the bathroom; its long shadow falls toward the viewer inside the lit strip
+  g.save(); g.fillStyle = "rgba(8,5,12,0.8)"; g.beginPath(); g.moveTo(X(108), FL + 147); g.lineTo(X(192), FL + 147); g.lineTo(X(206), FL + 161); g.lineTo(X(96), FL + 161); g.closePath(); g.fill(); g.restore();
+  const BOOT = [ // 31 x 33 px, toe at the left. o outline, b leather, B lit leather, d dark, s sole, l laces, c welt, r rim light, m mud
+    "..................oooooooooooo.", ".................oddddddddddddo.", ".................obbbbbbbbbbbbro", ".................obbBBbbbbbbbbrr", ".................oblbbbbbbbbbbbr", ".................obbllbbbbbbbbbr", ".................oblbbbbbbbbbbbr",
+    ".................obbllbbbbbbbbbr", ".................oblbbbbbbbbbbbr", "................obbbllbbbbbbbbbr", "................obbblbbbbbbbbbbr", "...............obbbbllbbbbbbbbbr", "...............obBbbbbbbbbbbbbbr", "..............obBBbbbbbbbbbbbbbr",
+    ".............obBBBbbbbbbbbbbbbbr", "............obBBBBbbbbbbbbbbbbbbr", "..........ooobBBBbbbbbbbmbbbbbbbr", ".........obBBBbbbbbbbbbbbbbbbbbbr", "........obBBBBbbbbbbbbbbbbbbbbbbr", ".......obBBBBbbbbbbbbbbbbbbbbbmbr", "......obBBBBbbbbbbbbbbbbbbbbbbbbr", "......obBBBbbbbbbbbbbbbbbbbbbbbbr",
+    "......obBbbbbbbmmbbbbbbbbbbbbbbr", "......obbbbbbbbbbbbbbbbbbbbbbbbbr", "......occccccccccccccccccccccccr", "......osssssssssssssssssssssssor", "......ossssssssssssssssssssssssr", "......oooooooooooosssssssssssoor", "..................ossssssssssor", "...................oooooooooooo."];
+  const BC = { o: "#14100c", b: "#7a4a28", B: "#a8703c", d: "#2a160a", s: "#241810", l: "#e6d4a0", c: "#c4904f", r: "#cfe6e8", m: "#4e321a" }, ub = 2.8, bx = X(100), by = FL + 147 - 29 * ub; // soles on the floor line (BOT - 14 local = the heroes' soles, world y ~1416-1450)
+  BOOT.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const ch = row[i]; if (ch === ".") continue; blk(bx + i * ub, by + j * ub, ub + 1.2, ub + 1.2, BC[ch]); } });
   // the beer bottle lies on its side in front of the boot, GREEN glass with a pale label, neck to the left
-  g.save(); g.translate(X(52), FL + 34); g.scale(1.1, 1.1);
+  g.save(); g.translate(X(34), FL + 152); g.scale(0.95, 0.95);
   blk(0, -12, 18, 7, "#2f7a45"); blk(14, -18, 56, 18, "#2f7a45"); blk(64, -16, 6, 14, "#27623a"); // neck, body, base
   blk(18, -16, 4, 14, "#6fd08a"); blk(30, -14, 22, 10, "#d8cfa0"); blk(34, -11, 12, 3, "#8a2a2a"); blk(14, -4, 56, 3, "#17402a"); // highlight, label, shadow side
   blk(-2, -13, 4, 9, "#7a7a66"); blk(14, -18, 56, 2, "#b6f0c6"); // cap, top rim light
@@ -176,6 +173,7 @@ function objRoomDoor(t, Q, layer) {
 }
 
 function stObj(t, P, Q, layer) {
+  if (layer === "back" && (P === "corridor" || P === "room_door" || P === "lobby")) { blk(0, FY - 4, FW, 3, "rgba(170,160,215,0.16)"); blk(0, FY - 1, FW, 40, "rgba(120,110,170,0.11)"); } // a lighter skirting line and a floor strip at the feet line: legs and boots read on the dark floor
   if (P === "motel_out") objMotel(t, Q, layer);
   else if (P === "lobby") objLobby(t, Q, layer);
   else if (P === "corridor") objCorridor(t, Q, layer, P);
@@ -207,16 +205,17 @@ function stLights(t, P, Q, A) {
   if (P === "corridor") [200, 560, 900].forEach((x, i) => out.push({ x, y: 540, r: 700, k: KREF * LIGHT.lamp * kk(3 + i), col: "255,205,130", cone: 1, dust: 1 }));
   if (P === "room_door") { const d = doorRect(Q); [d.x - 140, d.x + d.w + 220].forEach((x, i) => out.push({ x, y: 540, r: 760, k: KREF * LIGHT.lamp * kk(3 + i), col: "255,205,130", cone: 1, dust: 1 })); const ls = lockState(t, Q); if (ls.c !== "off") out.push({ x: d.x + d.w + 87, y: d.y + 237, r: 170, k: KREF * LIGHT.card * 3 * (0.7 + 0.3 * ls.pulse), col: ls.c === "red" ? "255,60,50" : "90,255,120", lock: 1, z: LIGHT.depth.card }); }
   if (P === "road_night") { out.push({ x: carX(Q) + 840, y: 1420, r: 760, k: KREF * LIGHT.headlight, col: "255,236,170" }); out.push({ x: 300, y: 300, r: 1400, k: KREF * LIGHT.moon * 0.8, col: "110,140,255", moon: 1 }); }
+  if (P === "room_door" && Q.clue_light && doorOpenAt(t, Q) > 0.3) { const d = doorRect(Q); out.push({ x: d.x + 165, y: d.y + 0.87 * d.h, r: 230, k: KREF * 0.95 * Q.clue_light, col: "200,226,236", z: "back" }); } // light on the clue: it comes from the bathroom behind the boot
   const L = Q.lights || {};
   if (L.spot) out.push({ x: L.spot.x, y: L.spot.y, r: L.spot.r || 420, k: L.spot.k === undefined ? LIGHT.spot : L.spot.k, col: "255,215,150" });
-  if (L.lantern && A) { const a = A.find((o) => o.who === L.lantern); if (a) { const h = handPos(a); out.push({ x: h.x, y: h.y - 30, r: 520, k: KREF * LIGHT.torch / 0.7 * 0.7, col: "255,170,80" }); } }
+  if (L.lantern && A) { const a = A.find((o) => o.who === L.lantern); if (a) { const h = torchHead(a); out.push({ x: h.x, y: h.y, r: 520, k: KREF * LIGHT.torch / 0.7 * 0.7, col: "255,170,80" }); } }
   stPools(t, P, Q).forEach((p) => out.push(p));
   out.forEach((l) => { l.rgb = l.col.split(",").map(Number); if (!l.z) l.z = LIGHT.depth.lamp; });
   return out;
 }
 // trapezoid pools of light on the floor before a lit opening: narrow at the threshold, widening toward the viewer
 function trapPool(x0, x1, ytop, len, spread, s) { // s = the pool's strength (never above its source), len / spread = its reach; it fades with distance from the threshold
-  return (x, y) => { if (y < ytop || y > ytop + len) return 0; const tz = (y - ytop) / len, sp = spread * Math.sqrt(tz), l = x0 - sp, r = x1 + sp, u = (x - l) / (r - l); if (u < 0 || u > 1) return 0; return s * Math.pow(1 - tz, 1.4) * clamp(Math.min(u, 1 - u) * (r - l) / 50); };
+  return (x, y) => { if (y < ytop || y > ytop + len) return 0; const tz = (y - ytop) / len, sp = spread * Math.sqrt(tz), l = x0 - sp, r = x1 + sp, u = (x - l) / (r - l); if (u < 0 || u > 1) return 0; return s * Math.pow(1 - tz, 1.9) * Math.pow(clamp(Math.min(u, 1 - u) * (r - l) / 120), 0.9); };
 }
 function stPools(t, P, Q) {
   const out = [];
@@ -225,7 +224,21 @@ function stPools(t, P, Q) {
   if (P === "lobby") out.push({ pool: 1, z: LIGHT.depth.lobbyDoor, cx: 135, k: 1, col: "130,160,255", f: trapPool(80, 190, FY - 30, 150, 110, KREF * LIGHT.lobbyDoor) });
   return out;
 }
-function handPos(a) { const dir = a.flip ? -1 : 1; return { x: a.x + dir * 13 * a.scale, y: a.y - 22 * a.scale }; }
+// the fist of an actor, found in the sprite itself (the skin-coloured pixels of the front arm, below the chest): the torch sits IN it and moves with the walk
+let _TNOW = 0; const _fist = {};
+function handPos(a) {
+  const S = window.SPRITE_SHEET, [cw, ch] = S.cell, key = a.who + a.anim + a.fr + (a.flip ? "f" : "");
+  let f = _fist[key];
+  if (!f) {
+    const c = lowCanvas(cw, ch), q = c.getContext("2d", { willReadFrequently: true }); q.imageSmoothingEnabled = false; drawCell(q, a);
+    const D = q.getImageData(0, 0, cw, ch).data, dir = a.flip ? -1 : 1; let yt = 999, yb = -1; for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) if (D[(j * cw + i) * 4 + 3] > 128) { yt = Math.min(yt, j); yb = Math.max(yb, j); }
+    const sk = []; for (let j = Math.floor(yt + 0.45 * (yb - yt)); j <= yb - 0.25 * (yb - yt); j++) for (let i = 0; i < cw; i++) { const u = (j * cw + i) * 4, R = D[u], G = D[u + 1], B = D[u + 2]; if (D[u + 3] > 128 && R > 190 && G > 140 && G < 205 && B > 105 && B < 175 && R - B > 40) sk.push([i, j]); }
+    if (sk.length) { const mx = Math.max(...sk.map((p) => (p[0] - cw / 2) * dir)), fr = sk.filter((p) => (p[0] - cw / 2) * dir >= mx - 5); f = [fr.reduce((s, p) => s + p[0], 0) / fr.length - cw / 2, fr.reduce((s, p) => s + p[1], 0) / fr.length - (S.foot || ch)]; } else f = [dir * 4, -17];
+    _fist[key] = f;
+  }
+  return { x: a.x + f[0] * a.scale, y: a.y + f[1] * a.scale };
+}
+const torchHead = (a) => { const h = handPos(a), dir = a.flip ? -1 : 1; return { x: h.x + dir * 10, y: h.y - 70 }; }; // the flame of the torch, above the fist
 function lampP(l, x, y) {
   if (l.f) return l.f(x, y) * l.k;
   const dx = x - l.x, dy = y - l.y;
@@ -244,7 +257,7 @@ function lowCanvas(W, H) { const c = document.createElement("canvas"); c.width =
 function stNight(t, P, Q, A, L) {
   const dk = darkness(t, Q), exterior = P === "motel_out" || P === "road_night";
   const base = clamp((exterior ? 0.80 : 0.72) + 0.12 * dk, 0, 0.97); _BASE = base;
-  const W = Math.ceil(FW / LP), H = Math.ceil(FH / LP);
+  const W = Math.ceil(FW / LP), H = Math.ceil(WH / LP);
   if (!_VL || _VL.width !== W) { _VL = lowCanvas(W, H); _CL = lowCanvas(W, H); }
   const vc = _VL.getContext("2d"), cc = _CL.getContext("2d"), vi = vc.createImageData(W, H), ci = cc.createImageData(W, H), V = vi.data, C = ci.data;
   for (let cy = 0; cy < H; cy++) for (let cx = 0; cx < W; cx++) {
@@ -271,29 +284,36 @@ function stDust(t, P, Q, L) {
 }
 // ---- characters in the light: drawn at SPRITE resolution (alpha of the sprite -> rim, reflex, occlusion), then scaled nearest-neighbour
 
-// Artem's arm on the door lever, drawn INTO the sprite-resolution cell (so it is lit, shaded and veiled like the rest of his body): square pixels, no strokes
+// Artem's arm on the door lever, drawn INTO the sprite-resolution cell (so it is lit, shaded and veiled like the rest of his body): square pixels, no strokes.
+// A real two-bone arm (upper arm 6.5 px, forearm 6 px) solved by inverse kinematics from his right shoulder (cell 44.5, 35.5 on the back_arm pose) to the lever: the ELBOW is always bent and drops below the line
+// shoulder-hand, the hand closes round the lever; it rises from his side (hand_t, 0.5 s). Sleeve in the shirt's colours, dark outline, orange cuff, skin fist with a thumb (the pack's palette).
 function pxLine(c, x0, y0, x1, y1, w, col) { c.fillStyle = col; const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2) + 1; for (let k = 0; k <= n; k++) { const u = k / n; c.fillRect(Math.round(lerp(x0, x1, u) - w / 2), Math.round(lerp(y0, y1, u) - w / 2), w, w); } }
+function armPose(a, t, Q) { // -> {S, E, H} in cell px
+  const hp = handlePos(t, Q), S = [44.5, 35.5], LU = 6.5, LF = 6, k = smooth((t - Q.hand_t) / 0.5);
+  const H0 = [47.5, 46.5], T = [Math.max(50.5, 40 + (hp.x - a.x) / a.scale - 0.5), 64 + (hp.y - a.y) / a.scale], H = [lerp(H0[0], T[0], k), lerp(H0[1], T[1], k)]; // lever in cell px (feet = row 64)
+  let dx = H[0] - S[0], dy = H[1] - S[1], d = Math.hypot(dx, dy); const mx = LU + LF - 0.4, mn = Math.abs(LU - LF) + 0.8; const dc = Math.min(mx, Math.max(mn, d)), u = [dx / d, dy / d];
+  const Hc = [S[0] + u[0] * dc, S[1] + u[1] * dc], p = (LU * LU - LF * LF + dc * dc) / (2 * dc), h = Math.sqrt(Math.max(0, LU * LU - p * p)), n = [-u[1], u[0]];
+  const bend = k < 0.001 ? 1 : 1; // the elbow always falls to the side of gravity (down in the picture)
+  return { S, H: Hc, E: [S[0] + u[0] * p + n[0] * h * bend, S[1] + u[1] * p + n[1] * h * bend] };
+}
 function armPx(c, a, t, Q, dx, dy) {
-  const s = a.scale, dir = a.flip ? -1 : 1, cx = (v) => (v - dx) / s, cy = (v) => (v - dy) / s;
-  const x0 = a.x + dir * 3.9 * s, x1 = a.x + dir * 9.5 * s; c.clearRect(Math.floor(cx(Math.min(x0, x1))), Math.floor(cy(a.y - 33 * s)), Math.ceil(Math.abs(x1 - x0) / s) + 1, 19); // the resting arm goes
-  const hp = handlePos(t, Q), sx = cx(a.x + dir * 4.6 * s), sy = cy(a.y - 31.5 * s), k = smooth((t - Q.hand_t) / 0.4);
-  const ex = lerp(sx + dir * 2, cx(hp.x) - dir * 0.4, k), ey = lerp(sy + 14, cy(hp.y), k), L = Math.hypot(ex - sx, ey - sy);
-  const elx = lerp(sx, ex, 0.46) + dir * 0.02 * L, ely = lerp(sy, ey, 0.46) + 0.34 * L * k + 0.1 * L * (1 - k);
-  pxLine(c, sx, sy, elx, ely, 5, "#2a2430"); pxLine(c, elx, ely, ex, ey, 4, "#2a2430");           // dark edge
-  pxLine(c, sx, sy, elx, ely, 3, "#b9b2b4"); pxLine(c, elx, ely, ex, ey, 3, "#b9b2b4");           // shirt sleeve, a touch under the torso's light
-  pxLine(c, sx, sy + 1, elx, ely + 1, 1, "#7c7680"); pxLine(c, elx, ely + 1, ex, ey + 1, 1, "#7c7680"); // darker underside
-  pxLine(c, lerp(ex, elx, 0.25), lerp(ey, ely, 0.25), ex, ey, 3, "#b4580f");                      // orange cuff
-  const hx = Math.round(ex), hy = Math.round(ey); // fist round the lever, skin tone, thumb on top
-  c.fillStyle = "#2a2430"; c.fillRect(hx - 3, hy - 3, 6, 6); c.fillStyle = "#e3b494"; c.fillRect(hx - 2, hy - 2, 4, 4); c.fillStyle = "#b8805f"; c.fillRect(hx - 2, hy, 4, 1); c.fillRect(hx - 2, hy + 1, 4, 1); c.fillStyle = "#e3b494"; c.fillRect(hx - 2, hy - 3, 2, 1);
+  const P = armPose(a, t, Q), S = P.S, E = P.E, H = P.H, O = "#13131c";
+  pxLine(c, S[0], S[1], E[0], E[1], 5, O); pxLine(c, E[0], E[1], H[0], H[1], 5, O);            // dark outline
+  pxLine(c, S[0], S[1], E[0], E[1], 3, "#e5dad1"); pxLine(c, E[0], E[1], H[0], H[1], 3, "#e5dad1"); // sleeve (the shirt's light tone)
+  pxLine(c, S[0] + 0.5, S[1] + 1, E[0] + 0.5, E[1] + 1, 1, "#a38982"); pxLine(c, E[0] + 0.5, E[1] + 1, H[0], H[1] + 1, 1, "#a38982"); // shaded underside
+  pxLine(c, E[0], E[1], E[0] + 0.5, E[1] + 0.5, 1, "#bfb0a8");                                   // the crease of the elbow
+  pxLine(c, lerp(H[0], E[0], 0.3), lerp(H[1], E[1], 0.3), lerp(H[0], E[0], 0.12), lerp(H[1], E[1], 0.12), 3, "#cf5a00"); // orange cuff
+  const hx = Math.round(H[0]), hy = Math.round(H[1]); // fist round the lever: skin, outline, thumb on top
+  c.fillStyle = O; c.fillRect(hx - 3, hy - 3, 6, 6); c.fillStyle = "#f4cfa9"; c.fillRect(hx - 2, hy - 2, 4, 4); c.fillStyle = "#cc8b7e"; c.fillRect(hx - 2, hy, 4, 1); c.fillRect(hx - 2, hy + 1, 4, 1); c.fillStyle = "#f4cfa9"; c.fillRect(hx - 2, hy - 3, 2, 1);
 }
 const _cells = [], mkc = (w, h) => lowCanvas(w, h);
 function litCell(a, idx, t, L, P, Q) {
   const S = window.SPRITE_SHEET, [cw, ch] = S.cell, s = a.scale;
   const e = _cells[idx] || (_cells[idx] = { b: mkc(cw, ch), o: mkc(cw, ch), z: mkc(cw, ch) });
   const bc = e.b.getContext("2d", { willReadFrequently: true }); bc.clearRect(0, 0, cw, ch); bc.imageSmoothingEnabled = false;
-  (a.mouth === "flat" ? actorFlat : actor)(bc, a.who, a.anim, t, cw / 2, S.foot || ch, 1, a.flip, a.fps);
+  drawCell(bc, a);
   const dx = a.x - (cw / 2) * s, dy = a.y - (S.foot || ch) * s;
-  if (Q.hand_t !== undefined && a.who === "artem" && P === "room_door" && t >= Q.hand_t) armPx(bc, a, t, Q, dx, dy);
+  if (Q.hand_t !== undefined && a.who === "artem" && P === "room_door" && t >= Q.hand_t && a.anim === "back_arm") armPx(bc, a, t, Q, dx, dy);
   const d = bc.getImageData(0, 0, cw, ch), D = d.data;
   const al = (i, j) => i >= 0 && j >= 0 && i < cw && j < ch && D[(j * cw + i) * 4 + 3] > 128;
   let yb = -1, yt = 999; for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) if (al(i, j)) { yb = Math.max(yb, j); yt = Math.min(yt, j); }
@@ -311,7 +331,10 @@ function litCell(a, idx, t, L, P, Q) {
   for (let j = yt; j <= yb; j++) for (let i = 0; i < cw; i++) {
     if (!al(i, j)) continue; const k = (j * cw + i) * 4, up = !al(i, j - 1), rel = (j - yt) / Math.max(1, hgt), rowsUp = yb - j;
     // ambient occlusion: the lower legs darker (stepped, cold)
-    const m = rowsUp < 3 ? 0.5 : rowsUp < 6 ? 0.68 : rowsUp < 10 ? 0.84 : 1; if (m < 1) { D[k] *= m; D[k + 1] *= m; D[k + 2] *= Math.min(1, m + 0.12); }
+    const m = rowsUp < 3 ? 0.8 : rowsUp < 6 ? 0.88 : rowsUp < 10 ? 0.95 : 1; if (m < 1) { D[k] *= m; D[k + 1] *= m; D[k + 2] *= Math.min(1, m + 0.1); }
+    if (rowsUp === 0) { D[k] = Math.min(255, D[k] + 22); D[k + 1] = Math.min(255, D[k + 1] + 20); D[k + 2] = Math.min(255, D[k + 2] + 26); } // a lighter pixel row at the soles
+    if (rowsUp < 9 && D[k] + D[k + 1] + D[k + 2] < 230) { const lf = 1 + 0.55 * (1 - rowsUp / 9); D[k] = Math.min(255, D[k] * lf + 14); D[k + 1] = Math.min(255, D[k + 1] * lf + 10); D[k + 2] = Math.min(255, D[k + 2] * lf + 12); } // legs and boots read on the dark floor: the dark pixels of the lowest rows are lifted a step
+    if ((a.anim === "back" || a.anim === "back_arm") && rel < 0.3 && ((up && (i + j) % 2 === 0) || (!al(i + 1, j) && j % 2 === 0 && rel < 0.22))) put(i, j, [Math.min(255, D[k] * 0.6 + 90), Math.min(255, D[k + 1] * 0.6 + 100), Math.min(255, D[k + 2] * 0.6 + 140)], 0.35); // a few cool rim pixels on the top and on the doorway side of a back-view head (never an outline)
     if (best && I > 0.05) { // rim: the sprite's own colour warmed and lifted, 1 px, only on edges facing the lamp (top of hair/shoulders; the lamp side)
       const pr = [D[k], D[k + 1], D[k + 2]], wr = best.moon ? [140, 170, 255] : best.rgb, rc = pr.map((v, n) => Math.min(255, (v * 0.5 + wr[n] * 0.5) * 1.15));
       const away = side && (i - hcx) * side < -2;
@@ -354,6 +377,12 @@ function floorShadow(a, side) {
     for (let j = 0; j < 4; j++) { const dn = (j - 1.5) / 2, half = Math.round(rx * f * Math.sqrt(Math.max(0, 1 - dn * dn)) / s) * s; g.fillRect(Math.round(a.x + ox - half), Math.round(a.y - 2 * s + j * s), half * 2, s); } }
   g.restore();
 }
+// the CONTACT shadow right under the soles: a tight, dark stepped ellipse (drawn after the night layer so it stays crisp), apart from the longer cast shadow of floorShadow
+function contactShadow(a) {
+  const s = a.scale; g.save();
+  for (const [hw, al] of [[12, 0.3], [9, 0.3], [6, 0.3]]) { g.fillStyle = `rgba(2,1,10,${al * a.alpha})`; for (let j = -1; j <= 1; j++) { const w = (j === 0 ? hw : hw - 3) * s; g.fillRect(Math.round(a.x - w), Math.round(a.y + j * s), Math.round(w * 2), s); } }
+  g.restore();
+}
 // fog drifting low over the ground (pure sin of t), stepped
 function stFog(t, P, Q) {
   const ext = P === "motel_out" || P === "road_night", a = ext ? 0.09 : 0.04;
@@ -383,7 +412,7 @@ function stEmit(t, P, Q, A) {
   if (P === "road_night" && Q.far_light_t !== undefined) { const k = smooth((t - Q.far_light_t) / 1.2) * flick(t, 5, 0.1); blk(924, 1204, 12, 12, `rgba(255,220,140,${k})`); pglow(930, 1210, 70, 70, "255,200,110", 0.55 * k, "screen"); }
   // hand torch
   const Lt = Q.lights || {};
-  if (Lt.lantern && A) { const a = A.find((o) => o.who === Lt.lantern); if (a) { const h = handPos(a), fl = flick(t, 9, 0.15); pglow(h.x, h.y - 30, 150, 150, "255,200,110", 0.5 * fl, "screen"); } }
+  if (Lt.lantern && A) { const a = A.find((o) => o.who === Lt.lantern); if (a) { const h = torchHead(a), fl = flick(t, 9, 0.15); pglow(h.x, h.y, 150, 150, "255,200,110", 0.5 * fl, "screen"); } }
 }
 function roomEmit(t, Q) {
   const d = doorRect(Q), f = doorOpenAt(t, Q), sw = d.w * (1 - f), ls = lockState(t, Q);
@@ -391,14 +420,11 @@ function roomEmit(t, Q) {
   const px = d.x + d.w + 54, lx = px + 21, ly = d.y + 150 + 72;
   if (ls.c !== "off") { const col = ls.c === "red" ? "255,60,50" : "90,255,120"; const a = 0.7 + 0.3 * ls.pulse; blk(lx + 3, ly + 3, 24, 24, `rgba(${col},${a})`); pglow(lx + 15, ly + 15, 110, 110, col, 0.45 * a, "screen"); }
   else blk(lx + 3, ly + 3, 24, 24, "#242030");
-  if (ls.c !== "off") { // the indicator throws its own stepped pixel highlight on the door jamb next to it (and the wall beside the reader)
-    const col = ls.c === "red" ? "255,60,50" : "90,255,120", a = 0.7 + 0.3 * ls.pulse; g.save(); g.beginPath(); g.rect(d.x + d.w, d.y - 24, 24, d.h + 24); g.clip(); pglow(lx + 15, ly + 15, 150, 150, col, 0.7 * a, "screen", 4); g.restore();
-  }
   // strip of light under the closed door; shadow of feet crosses it on a twitch
   if (f < 0.02) {
     let s = Q.strip === undefined ? 0.9 : Q.strip; const y = d.y + d.h - 2, x0 = d.x + 6, w = d.w - 12;
     let sh = null; for (const tw of tlist(Q.twitch)) { const k = (t - tw) / 0.6; if (k >= 0 && k <= 1) { s *= 0.55 + 0.45 * Math.abs(k - 0.5) * 2; sh = lerp(0.1, 0.85, k); } }
-    blk(x0, y - 3, w, 9, `rgba(230,225,170,${s})`);
+    blk(x0, y - 3, w, 3, `rgba(230,225,170,${s * 0.55})`); blk(x0, y, w, 6, `rgba(230,225,170,${s * 0.9})`); // soft: a fading core, no hard slab
     pglow(d.x + d.w / 2, y + 6, 160, 70, "230,220,150", 0.35 * s, "screen");
     if (sh !== null) blk(x0 + sh * w - 21, y - 1, 42, 8, "#0a0a0f");
     for (let i = 0; i < 3; i++) blk(x0, y + 6 + i * LP, w, LP, `rgba(230,220,150,${0.2 * s * (1 - i / 3)})`); // light spilled on the floor: 3 flat rows

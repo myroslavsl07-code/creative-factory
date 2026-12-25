@@ -1,5 +1,9 @@
 // stage_util.js — shared helpers of stage.html (canvas, maths, pixel blocks, flicker, tiny digit font). Pure functions.
 const FW = 1080, FH = 1920;
+// CAMERA LIFT (rule «Text sits in the 9:16 safe zone», library/shorts_checklist.md B3): stage.html draws the world higher on screen (SHIFT, per view) so the
+// feet land at screen y FEET_Y = 1310 and the captions (theme margin_v 0.23: y 1344..1498) lie on the floor below them, inside the safe zone (bottom 78% = 1498).
+// World coordinates do not change; the floor is drawn down to WH so the bottom of the frame is floor, never empty.
+const FEET_Y = 1310, WH = FH + 420;
 const g = document.getElementById("c").getContext("2d");
 const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
 const hash = (n) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
@@ -61,8 +65,8 @@ const tlist = (v) => v === undefined || v === null ? [] : Array.isArray(v) ? v :
 
 // like actor(), but the grin is closed: the pack's white teeth (pure white pixels in the face rows) become a flat dark mouth line
 const _flat = {};
-function actorFlat(gg, name, anim, t, x, y, scale, flip, fps) {
-  const S = window.SPRITE_SHEET, r = S.rows[anim] || S.rows.idle, [cw, ch] = S.cell, n = r[1], k = Math.floor(t * fps) % n, key = name + anim + k;
+function actorFlat(gg, name, anim, t, x, y, scale, flip, fps, frame) {
+  const S = window.SPRITE_SHEET, r = S.rows[anim] || S.rows.idle, [cw, ch] = S.cell, n = r[1], k = frame === undefined ? Math.floor(t * fps) % n : frame % n, key = name + anim + k;
   let c = _flat[key];
   if (!c) {
     const im = spriteImg(name); if (!im || !im.naturalWidth) return;
@@ -95,4 +99,27 @@ function roadOffset(t, Q) {
   const n = Math.max(1, Math.ceil(t / 0.05)), dt = t / n; let off = 0;
   for (let i = 0; i < n; i++) off += lerp(s0, s1, smooth(((i + 0.5) * dt - ts) / td)) * dt;
   return off;
+}
+
+// ---- poses of the characters. The pack has ONE view (three-quarter, facing right: idle / walk / run ...); the other views are DRAWN (assets/sprites/make_views.py, sheet `<who>_v`, same 80x64 cell):
+//   front (faces the camera, breathes) | front_talk (mouth moves) | back (back to the camera: looking at a door / into a room) | back_arm (back, right arm left out: the reach arm is drawn over it) |
+//   profile (head turned to the other person, mouth shut; faces right, `flip` faces left) | profile_talk (same, the mouth moves)
+const VIEW_ANIMS = { front: ["front", 2], front_talk: ["front_talk", 2], back: ["back", 2], back_arm: ["back_arm", 2], profile: ["profile", 1], profile_talk: ["profile", 2] };
+const STRIDE = { walk: 22, run: 34 }; // sprite px of ground one full cycle (two steps) of the pack's walk / run covers: a walk's frame follows the DISTANCE walked, so the feet are always in step with the ground
+const frameCount = (anim) => VIEW_ANIMS[anim] ? VIEW_ANIMS[anim][1] : (window.SPRITE_SHEET.rows[anim] || window.SPRITE_SHEET.rows.idle)[1];
+function frameOf(anim, t, dist, scale, fps) { // the frame number of a pose at second t (a pure function): by distance for walk / run, by time for the rest
+  const n = frameCount(anim);
+  if (anim === "walk" || anim === "run") return Math.floor(((dist / (STRIDE[anim] * scale)) % 1 + 1) % 1 * n) % n;
+  if (anim === "front" || anim === "back" || anim === "back_arm") return Math.floor(t * 1.1) % n; // slow breathing
+  if (anim === "front_talk" || anim === "profile_talk") return (Math.floor(t * 5.5 + 1.3 * Math.sin(t * 2.1)) + (Math.floor(t * 1.7) % 2)) % 2; // a talking mouth: open / shut, uneven
+  if (anim === "profile") return 0;
+  return fps === 0 ? 0 : Math.floor(t * (fps || 8)) % n;
+}
+// one frame of an actor drawn into a sprite-resolution canvas (cell 80x64, feet on the bottom row, flipped when it faces left)
+function drawCell(gg, a) { // the face of a standing / walking figure is drawn (make_views.py): `_v` = drawn views, `_w` = the pack's idle / walk / run with a redrawn head; suffix by expression
+  const S = window.SPRITE_SHEET, [cw, ch] = S.cell, v = VIEW_ANIMS[a.anim], sx = a.face || "";
+  if (v) { const k = a.fr % v[1]; sprite(gg, a.who + "_v" + sx, 0, 0, 1, a.flip, k * cw, S.views[v[0]][0] * ch, cw, ch); return; }
+  const r = S.rows[a.anim] || S.rows.idle;
+  if (a.anim === "idle" || a.anim === "walk" || a.anim === "run") { sprite(gg, a.who + "_w" + sx, 0, 0, 1, a.flip, (a.fr % r[1]) * cw, r[0] * ch, cw, ch); return; }
+  (a.mouth === "flat" ? actorFlat : actor)(gg, a.who, a.anim, 0, cw / 2, S.foot || ch, 1, a.flip, 0, a.fr);
 }

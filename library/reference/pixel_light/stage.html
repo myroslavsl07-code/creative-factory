@@ -6,7 +6,7 @@
 // One place = one framing: the camera never moves. renderAt(t) is a pure function of t. Shell: params, actors, draw order, sceneBoxes.
 // Layers: stage_util.js (helpers)  stage_bg.js stBg (place backgrounds)  stage_obj.js stObj/stNight/stEmit (props, lights, night).
 // THE CONTRACT (frame 1080 x 1920 px; y down; every layer obeys it):
-//   Floor line (feet) FY = 1450 in every place; actors at scale 8 are ~370 px tall (46 sprite px), room_door scale 10 (~460 px). Upper third (y < 640) is
+//   Floor line (feet) FY = 1450 in every place, in WORLD y; the camera lift (SHIFT per view, FEET_Y in stage_util.js) shows it at screen y 1310, above the captions; actors at scale 8 are ~370 px tall (46 sprite px), room_door scale 10 (~460 px). Upper third (y < 640) is
 //   sky / ceiling and holds nothing important. The bottom ~22% (y > 1500) is floor / ground only, no faces.
 //   Light: night. Deep blue-black veil (rgb 4,6,22, alpha .80 outside, .86 inside) with soft radial holes at every lamp; warm lamp cast (255,190,100),
 //   cold moon (110,140,255) in the exterior places; gradients only, never dither. A lamp flickers by flick(); darkness 1 = lights out.
@@ -20,8 +20,8 @@
 //     unless flip:true); y = feet line (default FY; the clerk in the lobby FY-40, z "back" = behind the counter).
 //   lights: {flicker, darkness, darkness_to, darkness_t, darkness_dur, lantern: "artem"}; door_open, door_t, door_dur, lock, lock_red_t, lock_green_t, strip,
 //   twitch, number, numbers, car, car_x, keys_missing, speed: see the header of stage_obj.js. tOff: time offset.
-//   view: "wide" (default) | "close": the ONE fixed close framing of the place (VIEWS below); never a third framing. riders / appear_t / speed*: road_night; hand_t: Artem's arm on the door handle;
-//   mouth: "flat" (default: the pack's grin is closed) | "smile".
+//   view: "wide" (default) | "close" | room_door: "lock" | "inside": fixed framings of the place (VIEWS below), inserts for details; clue_light 0..1 (room_door "inside": the light on the bottle and the boot). riders / appear_t / speed*: road_night; hand_t: Artem's arm on the door handle;
+//   face: "tense" (default) | "calm" | "scared": the expression of an actor (or of the whole scene as a param); mouth: "flat" (default: the pack's grin is closed) | "smile".
 //   zoom (1), px, py (pivot, default 540,1450): a fixed punch-in of the shot about the pivot (a different framing of the same place); flip_t on an actor: turns round at that second;
 //   fade_t, fade_dur (0.8): fade to black; far_light_t (road_night): a far warm light in the trees fades in.
 //   only: "bg" | "obj" | "hero" (comma list): DEBUG, just those layers over mid-grey, no night.
@@ -29,26 +29,42 @@ let _LT = [];
 const Q = PARAMS, PL = Q.place || "motel_out";
 const ONLY = Q.only ? (Array.isArray(Q.only) ? Q.only : String(Q.only).split(",")).map((s) => s.trim()) : null;
 const ON = (l) => !ONLY || ONLY.includes(l);
-// ONE wide view (zoom 1) and at most ONE fixed close framing per place: view: "wide" (default) | "close"
-const VIEWS = { road_night: { zoom: 1.4, px: 700, py: 1400 }, motel_out: { zoom: 1.4, px: 480, py: 1450 }, lobby: { zoom: 1.5, px: 850, py: 1450 }, corridor: { zoom: 1.4, px: 330, py: 1200 }, room_door: { zoom: 1.5, px: 450, py: 1300 } };
-const CAM = Q.view === "close" ? VIEWS[PL] : { zoom: 1, px: 540, py: FY };
-const defScale = PL === "room_door" ? 10 : 8, LP = defScale; // LP: the light grid = the sprite pixel
+// ONE wide view (zoom 1) and fixed framings of the place, named by `view`: "wide" (default) | "close" (the standard two-shot) | room_door only: "lock" (an INSERT on the card reader and the lever, no actors) and
+// "inside" (an INSERT on the opened doorway: the bottle and the boot, lit). A framing is fixed (zoom about the pivot px,py), the camera never moves inside a shot.
+const VIEWS = {
+  road_night: { close: { zoom: 1.4, px: 700, py: 1400 } }, motel_out: { close: { zoom: 1.4, px: 480, py: 1450 } }, lobby: { close: { zoom: 1.5, px: 850, py: 1450 } }, corridor: { close: { zoom: 1.4, px: 330, py: 1200 } },
+  room_door: { close: { zoom: 1.4, px: 890, py: 1350 }, lock: { zoom: 2.6, px: 950, py: 1351 }, inside: { zoom: 3.0, px: 711, py: 1353 } },
+};
+const CAM = (VIEWS[PL] && VIEWS[PL][Q.view]) || { zoom: 1, px: 540, py: FY };
+const defScale = PL === "room_door" ? 10 : 8, LP = defScale;
+// the camera lift: the floor of this place (road_night: 1480) lands at screen FEET_Y in every view that has people in it; an insert without actors (lock, inside)
+// keeps the plain lift of the wide view, so its detail stays where the framing put it
+const FLOOR_W = PL === "road_night" ? 1480 : FY, INSERT = Q.view === "lock" || Q.view === "inside";
+const SHIFT = (Z, PY) => INSERT ? FY - FEET_Y : Math.round((FLOOR_W - PY) * Z + PY - FEET_Y); // LP: the light grid = the sprite pixel
 
+const STAND = (an) => an !== "walk" && an !== "run";
+// FACING AND STEPS (the user's rule «Characters face what they do»): a figure that moves (x1) always faces the way it moves and its walk frame follows the DISTANCE covered (STRIDE), so it never
+// moonwalks or slides; whatever it stood facing before, it turns THROUGH the front view (0.24 s) and then sets off; it ends in `end` (default: the pose it started in). A step back = a turn, then a walk.
+// A change of facing without moving (flip_t) is the same turn through the front. Poses: see VIEW_ANIMS in stage_util.js. facing: "left"|"right" (or flip:true) = where a standing profile / the pack's idle looks.
 function actorState(a, t) {
-  const sc = a.scale || (a.who === "clerk" ? defScale + 1 : defScale), moving = a.x1 !== undefined;
-  let x = a.x, anim = a.anim || "idle", dir = a.flip ? -1 : 1, f = null;
-  if (a.flip_t !== undefined && t >= a.flip_t) dir = -dir; // turns round at flip_t
+  const sc = a.scale || (a.who === "clerk" ? defScale + 1 : defScale), moving = a.x1 !== undefined && a.x1 !== a.x, TD = a.turn_dur || 0.24;
+  const stand = a.anim && STAND(a.anim) ? a.anim : "idle", pre = a.pre || stand, end = a.end || pre;
+  let x = a.x, anim = pre, dir = (a.facing ? a.facing === "left" : a.flip) ? -1 : 1, dist = 0;
+  if (a.flip_t !== undefined) { if (t >= a.flip_t + TD / 2) dir = -dir; if (Math.abs(t - a.flip_t) < TD / 2) anim = "front"; } // turns round through the front view
   if (moving) {
-    const t0 = a.t0 || 0, t1 = a.t1 === undefined ? t0 + Math.abs(a.x1 - a.x) / 160 : a.t1;
-    const k = clamp((t - t0) / Math.max(0.01, t1 - t0));
-    x = lerp(a.x, a.x1, k);
-    if (t >= t0 && t < t1) anim = a.anim || "walk"; else anim = "idle";
-    if (a.x1 !== a.x && t >= t0) dir = a.x1 < a.x ? -1 : 1;
+    const t0 = a.t0 || 0, dd = Math.abs(a.x1 - a.x), t1 = a.t1 === undefined ? t0 + dd / (a.speed || 160) : a.t1, spd = dd / Math.max(0.01, t1 - t0), md = a.x1 < a.x ? -1 : 1;
+    const k = clamp((t - t0) / Math.max(0.01, t1 - t0)); x = lerp(a.x, a.x1, k); dist = Math.abs(x - a.x);
+    const gait = a.anim === "run" || a.anim === "walk" ? a.anim : spd > 230 ? "run" : "walk";
+    if (t < t0) { if (dir !== md) { if (t >= t0 - TD) { anim = "front"; if (t >= t0 - TD / 2) dir = md; } } } // facing the wrong way: a turn through the front, then off
+    else if (t < t1) { anim = gait; dir = md; }
+    else { anim = end; dir = md; }
   }
+  if (Q.hand_t !== undefined && a.who === "artem" && PL === "room_door" && t >= Q.hand_t && anim === "back") anim = "back_arm"; // the reach arm is drawn over the back pose without its right arm
   const y = a.y !== undefined ? a.y : (PL === "lobby" && a.who === "clerk" ? FY - 25 : PL === "road_night" ? 1480 : FY);
   const z = a.z || (PL === "lobby" && a.who === "clerk" ? "back" : "front");
   const al = a.appear_t === undefined ? 1 : smooth((t - a.appear_t) / 0.5); // steps out of the car: a short fade at the car door
-  return { who: a.who, anim, x, y, flip: dir < 0, scale: sc, z, fps: a.fps !== undefined ? a.fps : a.who === "clerk" ? 0 : (anim === "run" ? 12 : 8), alpha: al, mouth: a.mouth || "flat" };
+  const fps = a.fps !== undefined ? a.fps : a.who === "clerk" ? 0 : 8;
+  return { who: a.who, anim, x, y, flip: dir < 0, scale: sc, z, fps, fr: frameOf(anim, t, dist, sc, fps), alpha: al, mouth: a.mouth || "flat", face: { calm: "c", scared: "s", tense: "" }[a.face || Q.face || "tense"] || "" };
 }
 function drawShade(a, t, idx) { // BEFORE the night layer (veiled with the world): the floor shadow and the faint shade on the wall behind
   const lc = litCell(a, idx, t, _LT, PL, Q), interior = PL === "lobby" || PL === "corridor" || PL === "room_door";
@@ -57,25 +73,34 @@ function drawShade(a, t, idx) { // BEFORE the night layer (veiled with the world
 }
 function drawActor(a, t, idx) { // AFTER the night layer: the sprite is veiled and lit by itself at sprite resolution (litCell), so light from behind it never lies over it
   if (a.alpha <= 0) return;
-  const lc = litCell(a, idx, t, _LT, PL, Q);
+  const lc = litCell(a, idx, t, _LT, PL, Q); contactShadow(a);
   g.save(); if (a.z === "back" && PL === "lobby") { g.beginPath(); g.rect(0, 0, FW, FY - 170); g.clip(); } g.globalAlpha = a.alpha;
   g.imageSmoothingEnabled = false; g.drawImage(lc.e.b, lc.dx, lc.dy, lc.w, lc.h); // the lit sprite cell, scaled nearest-neighbour
   g.restore();
   _OV.push({ c: lc.e.o, dx: lc.dx, dy: lc.dy, w: lc.w, h: lc.h, alpha: a.alpha, clipY: a.z === "back" && PL === "lobby" ? FY - 170 : undefined });
   const L = Q.lights || {};
-  if (L.lantern === a.who) { // hand torch (held-torch row of the torch sheet), grip at the hand
+  if (L.lantern === a.who) { // hand torch (held-torch row of the torch sheet): its grip IS the fist (handPos finds it in the sprite), it moves with the walk
     const h = handPos(a), k = Math.floor(t * 10) % 6, s = 4;
     sprite(g, "torch", a.flip ? h.x - (32 - 4) * s : h.x - 4 * s, h.y - 28 * s, s, a.flip, k * 32, 96, 32, 32);
   }
 }
+// minimum spacing: two bodies keep a hand's width of air between them (body 12 sprite px + hand 2.5 px = 14.5 x scale between centres). Two figures that both stand still closer than that are pushed
+// apart symmetrically (constant, so no jitter) and warned about; walking figures are not touched (fix the storyboard positions: see PARAMS.md «safe spacing»).
+const MIN_GAP = (sc) => 14.5 * sc;
+function spaceActors(A) {
+  for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) {
+    const a = A[i], b = A[j]; if (a.alpha < 0.5 || b.alpha < 0.5) continue; const need = MIN_GAP(Math.max(a.scale, b.scale)), d = Math.abs(a.x - b.x);
+    if (d < need) { if (!window._spaceWarned) { window._spaceWarned = 1; console.warn(`stage: ${a.who} and ${b.who} are ${Math.round(d)} px apart, need >= ${Math.round(need)}`); } if (STAND(a.anim) && STAND(b.anim)) { const push = (need - d) / 2, sg = a.x <= b.x ? -1 : 1; a.x += sg * push; b.x -= sg * push; } }
+  }
+}
 window.renderAt = (t) => {
-  t = t + (Q.tOff || 0);
-  const A = (Q.actors || []).map((a) => actorState(a, t));
+  t = t + (Q.tOff || 0); _TNOW = t;
+  const A = (Q.actors || []).map((a) => actorState(a, t)); spaceActors(A);
   _LT = stLights(t, PL, Q, A);
   g.clearRect(0, 0, FW, FH);
   if (ONLY) blk(0, 0, FW, FH, "#808080");
   const Z = Q.zoom || CAM.zoom, PX = Q.px === undefined ? CAM.px : Q.px, PY = Q.py === undefined ? CAM.py : Q.py;
-  g.save(); if (Z !== 1) { g.translate(PX, PY); g.scale(Z, Z); g.translate(-PX, -PY); } // still camera: a fixed zoom about (px, py) when a shot asks for it
+  g.save(); g.translate(0, -SHIFT(Z, PY)); if (Z !== 1) { g.translate(PX, PY); g.scale(Z, Z); g.translate(-PX, -PY); } // still camera: a fixed zoom about (px, py) when a shot asks for it
   if (ON("bg")) stBg(t, PL, Q);
   if (ON("obj")) stObj(t, PL, Q, "back");
   if (ON("hero")) A.forEach((a, i) => drawShade(a, t, i));
@@ -93,9 +118,9 @@ window.sceneBoxes = (t) => {
   t = t + (Q.tOff || 0);
   const A = (Q.actors || []).map((a) => actorState(a, t));
   const Z = Q.zoom || CAM.zoom, PX = Q.px === undefined ? CAM.px : Q.px, PY = Q.py === undefined ? CAM.py : Q.py;
-  const heroes = A.filter((a) => a.alpha > 0.5).map((a) => [PX + (a.x - 14 * a.scale - PX) * Z, PY + (a.y - 47 * a.scale - PY) * Z, 28 * a.scale * Z, 47 * a.scale * Z]);
-  const o = { hero: heroes.length === 1 ? heroes[0] : heroes.length ? heroes : undefined, text: [], heroCrop: Q.view === "close" };
-  if (A.length) { o.heroFeetY = PY + (A[0].y - PY) * Z; o.floorY = o.heroFeetY; }
+  const heroes = A.filter((a) => a.alpha > 0.5).map((a) => [PX + (a.x - 14 * a.scale - PX) * Z, PY + (a.y - 47 * a.scale - PY) * Z - SHIFT(Z, PY), 28 * a.scale * Z, 47 * a.scale * Z]);
+  const o = { hero: heroes.length === 1 ? heroes[0] : heroes.length ? heroes : undefined, text: [], heroCrop: !!Q.view && Q.view !== "wide" };
+  if (A.length) { o.heroFeetY = PY + (A[0].y - PY) * Z - SHIFT(Z, PY); o.floorY = o.heroFeetY; }
   return o;
 };
 window.renderAt(0);
