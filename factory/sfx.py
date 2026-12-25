@@ -279,7 +279,7 @@ def cues(variant: dict, timeline: dict) -> list[dict]:
                         "t": round(t["start"] + float(cue.get("at", 0.0)), 3),
                         "dur": float(cue["dur"]) if cue.get("dur") else (round(t["end"] - t["start"] - float(cue.get("at", 0.0)), 3) if cue.get("loop") else None),
                         "level": float(cue["level"]) if cue.get("level") is not None else None,
-                        "loop": bool(cue.get("loop")), "scene": i + 1})
+                        "loop": bool(cue.get("loop")), "scene": i + 1, "music_stop": bool(cue.get("music_stop"))})
     return out
 
 
@@ -371,11 +371,13 @@ def mix_for(variant: dict, timeline: dict, vdir: Path, total_sec: float, rules: 
     placed = [(cue, splice.decode(f)) for cue, f in zip(found, files)]
     sounds = bed(placed, voice_db, total, float(rules.get("sfx_under_voice_db", DEFAULT_UNDER_DB)))
     splice.write_wav(vdir / "sfx.wav", sounds)
+    stop = min((c["t"] for c in found if c.get("music_stop")), default=None)
     if music:                       # the project's music under the whole video, its own level, faded in and out
-        sounds = sounds + music_bed(music, voice_db, total)
+        sounds = sounds + music_cut(music_bed(music, voice_db, total), stop)
     splice.write_wav(vdir / "mix.wav", mixed(voice, sounds))
     info = {"audio": "mix.wav", "bed": "sfx.wav", "voice_db": round(voice_db, 1),
             **({"music": {"file": str(music["file"]), "under_voice_db": music["under"]}} if music else {}),
+            **({"music_stop": stop} if stop is not None else {}),
             "cues": [dict({k: c[k] for k in ("scene", "sound", "source", "t", "loop")}, file=str(f),
                           played=round(min(c["dur"] or len(x) / splice.SR, total_sec - c["t"]), 2))
                      for (c, x), f in zip(placed, files)]}
@@ -396,6 +398,20 @@ def music_of(project_dir: Path) -> dict | None:
     if not f.exists():
         raise RuntimeError(f"music: {f} not found (project.yaml music.file)")
     return {"file": f, "under": max(float(m.get("under_voice_db", MUSIC_UNDER_DB)), MUSIC_MIN_UNDER_DB)}
+
+
+def music_cut(x: np.ndarray, at: float | None) -> np.ndarray:
+    """The music stops dead at `at` seconds (a 30 ms fade, no click): the sharp stop before the final reveal."""
+    if at is None:
+        return x
+    a = max(0, int(round(at * splice.SR)))
+    if a >= len(x):
+        return x
+    x = x.copy()
+    f = min(int(0.03 * splice.SR), len(x) - a)
+    x[a:a + f] *= np.linspace(1.0, 0.0, f, dtype=np.float32)
+    x[a + f:] = 0.0
+    return x
 
 
 def music_bed(music: dict, voice_db: float, total: int) -> np.ndarray:

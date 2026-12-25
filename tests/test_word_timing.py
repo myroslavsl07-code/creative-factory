@@ -225,7 +225,7 @@ def test_lint_fails_on_a_word_that_is_not_in_the_line_and_hints_at_hand_tuned_ti
     assert any("params.flashT: word «ракету»" in i for i in issues) and any("sfx[0].at: word «гром»" in i for i in issues)
     assert any("sheet_t: word «марс»" in i for i in issues)
     # hand-tuned numbers: a hint, not an error; -9 / 0 («never», «from the start») are not hinted
-    res = _lint([hook, _scene("СССР взорвал первую бомбу.", {"flashT": 2.4, "eyeT": -9, "planeT": 0.0, "zoom": 1.15, "darkT": 9,
+    res = _lint([hook, _scene("СССР взорвал первую бомбу.", {"flashT": 2.4, "eyeT": -9, "planeT": 0.0, "darkT": 9,
                                                             "trace": {"t": 0.4}, "plates": [{"lines": ["A"], "y": 30, "t": 0.6}]},
                               sfx=[{"sound": "boom", "at": 2.4}, "wind"])])
     assert res["ok"]

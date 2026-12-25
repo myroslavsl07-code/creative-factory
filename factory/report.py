@@ -42,6 +42,8 @@ def _mode_title(results: dict) -> str:
     modes = {r.get("mode") for r in results.values()}
     if "paid" in modes:
         return "платний"
+    if "qwen" in modes:
+        return "локальний ($0: голоси Qwen3-TTS, придумані під героїв)"
     if "espeech" in modes:
         return "локальний ($0: клонований голос ESpeech)"
     if "local" in modes:

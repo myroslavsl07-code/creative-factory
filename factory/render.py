@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import threading
 from pathlib import Path
 
 from PIL import Image
@@ -21,6 +22,17 @@ DEFAULT_CAPTIONS = {"text": "#ffffff", "highlight": "#ffe500", "outline": "#0000
                     # a theme may bring its own font: font_file (path from the repo root) + font (its family name)
                     "font": "Arial", "size": 86, "hook_size": 64, "outline_px": 7, "bold": True,
                     "margin_v": 0.27}   # margin_v: caption baseline height as a fraction of the frame height
+
+
+def caption_band(captions: dict | None) -> list[float] | None:
+    """The caption band (shares of the frame height) of a theme that moves its captions with `margin_v`,
+    in the same place around the baseline as the default band [0.66, 0.74] sits around margin_v 0.27.
+    None when the theme keeps the default height (library/rules.yaml `caption_band` applies)."""
+    mv = (captions or {}).get("margin_v")
+    if mv is None:
+        return None
+    base = 1.0 - float(mv)
+    return [round(max(0.0, base - 0.07), 3), round(min(1.0, base + 0.01), 3)]
 
 
 def ass_color(hex_rgb: str) -> str:
@@ -94,6 +106,11 @@ def captions_ass(timeline: dict, hook_text: str, hook_end: float, w: int, h: int
     txt, hil, out = ass_color(c["text"]), ass_color(c["highlight"]), ass_color(c["outline"])
     box, htxt = ass_color(c["hook_box"]), ass_color(c["hook_text"])
     b = -1 if c["bold"] else 0
+    # a thin frame round the hook plate in the theme's colour (`hook_frame`), so the plate is a banner of the
+    # video's own style and not a bright template box; the side margins keep text out of the platform's button column
+    frame = ass_color(c.get("hook_frame") or c["hook_box"])
+    fpx = int(c.get("hook_frame_px", 4)) if c.get("hook_frame") else 0
+    side = int(w * 0.14)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -102,13 +119,16 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{c["font"]},{c["size"]},{txt},{txt},{out},{out},{b},0,0,0,100,100,0,0,1,{c["outline_px"]},0,2,60,60,{int(h * float(c["margin_v"]))},1
-Style: Hook,{c["font"]},{c["hook_size"]},{htxt},{htxt},{box},{box},{b},0,0,0,100,100,0,0,4,22,0,8,90,90,{int(h * 0.12)},1
+Style: Cap,{c["font"]},{c["size"]},{txt},{txt},{out},{out},{b},0,0,0,100,100,0,0,1,{c["outline_px"]},0,2,{side},{side},{int(h * float(c["margin_v"]))},1
+Style: Hook,{c["font"]},{c["hook_size"]},{htxt},{htxt},{box},{box},{b},0,0,0,100,100,0,0,4,22,0,8,{side},{side},{int(h * 0.12)},1
+Style: HookFrame,{c["font"]},{c["hook_size"]},&HFF000000,&HFF000000,{frame},{frame},{b},0,0,0,100,100,0,0,4,{22 + fpx},0,8,{side},{side},{int(h * 0.12)},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     events = [f"Dialogue: 1,{_ts(0)},{_ts(hook_end)},Hook,,0,0,0,,{_esc(hook_text.rstrip('.'))}"] if hook_text else []
+    if hook_text and fpx:
+        events.insert(0, f"Dialogue: 0,{_ts(0)},{_ts(hook_end)},HookFrame,,0,0,0,,{_esc(hook_text.rstrip('.'))}")
     chunks = chunk_words(timeline["words"])
     for n, chunk in enumerate(chunks):
         # A caption stays a beat after its last word but never overlaps the next one:
@@ -182,6 +202,15 @@ def segment_still(still: Path, out: Path, dur: float, w: int, h: int, fps: int) 
                 *X264, "-an", str(out)])
 
 
+def hook_plate_end(first_scene_end: float, rules: dict) -> float:
+    """The opening plate leaves after 1.5–2 s (rules `hook_plate_sec`), never held over the whole first scene."""
+    lo, hi = rules.get("hook_plate_sec") or (1.5, 2.0)
+    return round(min(max(first_scene_end, lo), hi), 3)
+
+
+SCENE_LOCK = threading.Lock()
+
+
 def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict, rules: dict,
              avatar_video: Path | None, avatar_segments: list[dict],
              reuse: dict[int, tuple[Path, str]] | None = None) -> dict:
@@ -197,6 +226,13 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
     variant, events = word_timing.resolve_variant(variant, timeline)
     for e in events:
         print(f"  event scene {e['scene']} {e['path']}: «{e['matched']}» -> {e['t']:.2f} s ({e['at']:.2f} s of the video, {e['source']})", flush=True)
+    # scenes of one `visual.shot` run on one clock: a fly-over or a held shot without restarts (factory/shots.py)
+    from . import shots
+    _tail = rules["endcard_sec"] if variant.get("endcard", True) else float(variant.get("hold_sec", 0.0))
+    _durs = [(round(t["end"] * fps) - round(t["start"] * fps)) / fps for t in timeline["beats"]]
+    if _durs and not variant.get("endcard", True):
+        _durs[-1] += round(_tail * fps) / fps
+    variant = shots.link(variant, _durs)
     work = vdir / "_work"
     work.mkdir(exist_ok=True)
     theme = load_theme(variant.get("theme"))
@@ -210,6 +246,7 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
     tail = rules["endcard_sec"] if use_endcard else float(variant.get("hold_sec", 0.0))
     import time
     t_start = time.monotonic()
+    t_wait = 0.0
     scene_jobs = []              # drawn scenes are collected here and rendered together, on many cores
     last = len(variant["beats"]) - 1
     for i, (beat, t) in enumerate(zip(variant["beats"], timeline["beats"])):
@@ -235,7 +272,13 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
                 segment_still(placeholder, out, dur, w, h, fps)
         elif kind == "screen":
             vis = beat["visual"]
-            scene_jobs.append({"template": vis["template"], "params": vis.get("params", {}), "out": out, "dur": dur})
+            params = vis.get("params", {})
+            from . import scenes as _sc
+            man = _sc.manifest(vis["template"], [Path(d) for d in variant.get("scene_dirs", [])])
+            if man and man.get("voice"):         # the lips follow the voice: how loud it is, a digit per frame
+                loud = loudness(vdir / timeline["audio"], t["start"], dur, fps)
+                params = {**params, "_mouth": "".join(str(int(round(9 * min(1.0, max(0.0, x))))) for x in loud)}
+            scene_jobs.append({"template": vis["template"], "params": params, "out": out, "dur": dur})
         elif kind == "product":
             if clips:
                 segment_from_video(Path(clips[product_n % len(clips)]), out, 0.0, dur, w, h, fps)
@@ -258,7 +301,12 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
     if scene_jobs:
         from . import scenes
         workers = scenes.render_workers(cfg)
-        scenes.render_many(scene_jobs, w, h, fps, theme, [Path(d) for d in variant.get("scene_dirs", [])], workers)
+        # all the segments are drawn scenes and the final pass encodes them again: cheap near-lossless segments, kept in the cache
+        only_scenes = not use_endcard and not reuse and len(scene_jobs) == len(variant["beats"])
+        with SCENE_LOCK:                     # `factory batch`: one episode draws while another one is encoded and checked
+            t_wait = time.monotonic() - t_start
+            scenes.render_many(scene_jobs, w, h, fps, theme, [Path(d) for d in variant.get("scene_dirs", [])], workers,
+                               codec=scenes.DRAFT264 if only_scenes else None, cache=only_scenes)
     t_scenes = time.monotonic()
 
     if use_endcard:
@@ -279,7 +327,7 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
     hook_end = timeline["beats"][0]["speech_end"]
     hook_title = variant["beats"][0]["text"] if variant.get("hook_title", True) else ""
     (work / "captions.ass").write_text(
-        captions_ass(timeline, hook_title, timeline["beats"][0]["end"], w, h, theme.get("captions")),
+        captions_ass(timeline, hook_title, hook_plate_end(timeline["beats"][0]["end"], rules), w, h, theme.get("captions")),
         encoding="utf-8")
     subs = "subtitles=captions.ass"
     font_file = (theme.get("captions") or {}).get("font_file")
@@ -291,7 +339,7 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
     if style.get("pixel") and style.get("palette_snap"):
         pixelate(work / "video.mp4", work / "video_px.mp4", theme["palette"], int(style.get("pixel_scale", 2)), w, h)
         (work / "video_px.mp4").replace(work / "video.mp4")
-    elif style.get("pixel"):
+    elif style.get("pixel") and not style.get("smooth_motion"):      # smooth_motion: the scenes draw their own pixels and move between them
         # the pixel look without a palette snap is two scales: done in the final pass, one encode less
         scale = int(style.get("pixel_scale", 2))
         subs = f"scale={w // scale}:{h // scale}:flags=area,scale={w}:{h}:flags=neighbor," + subs
@@ -313,7 +361,7 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
             outputs[name] = out.name
     return {"outputs": outputs, "duration": round(total, 3), "hook_end": round(hook_end, 3), "shots": shots,
             **({"sfx": sounds} if sounds else {}), **({"events": events} if events else {}),
-            "timings": {"scenes": round(t_scenes - t_start, 1), "encode": round(time.monotonic() - t_scenes, 1),
+            "timings": {"scenes": round(t_scenes - t_start - t_wait, 1), "encode": round(time.monotonic() - t_scenes, 1),
                         "render_workers": workers}}
 
 

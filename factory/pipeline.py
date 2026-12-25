@@ -7,7 +7,7 @@ import shutil
 import time
 from pathlib import Path
 
-from . import avatar, costs, espeech_voice, local_voice, matrix, qa, render, report, script, splice, voice
+from . import avatar, costs, espeech_voice, local_voice, matrix, qa, qwen_voice, render, report, script, splice, voice
 from .common import RUNS, library, load_config, load_product, read_json, write_json
 
 
@@ -45,7 +45,8 @@ def render_run(run_dir: Path, spend: bool = False, only: list[str] | None = None
     for v in data["variants"]:
         if only and v["id"] not in only:
             continue
-        vmode = "espeech" if not spend and (v.get("voice") or {}).get("engine") == "espeech" else mode
+        engine = (v.get("voice") or {}).get("engine")
+        vmode = engine if not spend and engine in ("espeech", "qwen") else mode
         prev = results.get(v["id"])
         if prev and prev.get("qa", {}).get("ok") and prev.get("mode") == vmode:
             continue
@@ -87,6 +88,8 @@ def _render_variant(v, product, vdir, run_dir, cfg, rules, mode) -> dict:
                      f"{timeline['chars']} chars" + (" (cached take, $0)" if cached else ""))
     elif mode == "espeech":
         timeline = espeech_voice.synthesize(v["beats"], vdir, v["voice"])
+    elif mode == "qwen":
+        timeline = qwen_voice.synthesize(v["beats"], vdir, v["voice"])
     elif mode == "local":
         timeline = local_voice.synthesize(v["beats"], vdir, cfg)
     else:
