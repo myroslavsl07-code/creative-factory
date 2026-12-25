@@ -144,16 +144,16 @@ def _syllables(w: str) -> int:
 
 
 def _estimated(scene: dict) -> tuple[list[dict], float]:
-    """The words of a line and the length of the scene before a voice exists (by syllables and full stops)."""
+    """The words of a line and the length of the scene before a voice exists (by syllables and full stops, measured on 12 voiced episodes)."""
     from . import word_timing as wt
-    t, words = 0.06, []
+    t, words = 0.22, []
     for w in wt.spoken_of(scene).replace("+", "").split():
-        d = _syllables(w) * 0.128 + 0.05 + 0.02 * max(0, len(w) - 2 * _syllables(w))
+        d = _syllables(w) * 0.155 + 0.095 + 0.01 * max(0, len(w) - 2 * _syllables(w))
         words.append({"text": w, "start": round(t, 3), "end": round(t + d, 3)})
-        t += d + 0.03
-        t += 0.24 if w[-1] in ".!?…" else 0.12 if w[-1] in ",:;—–" else 0.0
+        t += d + 0.006
+        t += 0.28 if w[-1] in ".!?…" else 0.07 if w[-1] in ",:;—–" else 0.0
     end = words[-1]["end"] if words else 0.0
-    return words, round(end + 0.18 + float(scene.get("pause_after") or 0.0), 3)
+    return words, round(end + 0.15 + float(scene.get("pause_after") or 0.0), 3)
 
 
 def _mouth(words: list[dict], dur: float, fps: int = 30) -> str:
@@ -388,7 +388,7 @@ _NAMES_JS = """() => ({ cast: Object.keys(CAST), poses: Object.keys(P2), arms: O
   props: Object.keys(PROPS), fx: Object.keys(FX), places: Object.keys(PLACES), light: Object.keys(LIGHT), hands: Object.keys(HSH), crowds: Object.keys(CRSET), modes: Object.keys(CRMODE), pictures: Object.keys(IM) })"""
 _CAST_KEYS = set("id as x gy s dir dirs pose poses emo emos keys way gait legUp hopV hopH acts look talk hold holds holdHand holdT holdRot holdS dead lead ghost in out fromT untilT wink halves gloom "
                  "tears tearsFrom tearsUntil blush soft light eyesGlow shiver idle with gest beat gog gogglesOn nosword noshadow air seed armR armL flesh ord under a silh clip inside k halo edge mouth sway "
-                 "open bend run v lean headk note portrait pk px py".split())
+                 "open bend run v lean headk note portrait pk px py armsOff armsGone fall crack wall skew blur".split())
 _PART = re.compile(r"^(hand|fist|palm|elbow|foot|shoulder|knee)[RLNF]$|^(head|face|mouth|eyes|eyeN|eyeF|crown|chin|ear|chest|back|belly|hip|feet|over|side)$")
 _FRAMES = {"wide", "full", "knee", "mid", "close", "face", "two", "group", "on"}
 
@@ -485,6 +485,68 @@ def _check_view(p: dict, N: dict, who: dict[str, str], say) -> None:
                 say(f"plate «{s}» is wider than the frame")
 
 
+_EYES_JS = """({ shows, asks }) => asks.map(([k, ts]) => { try { SHOW = buildShow(shows[k].map((z) => ({ ...z }))); return ts.map((t) => headsAt(SHOW, t)); } catch (e) { console.log("ERROR shot " + (k + 1) + ": " + e.message); return ts.map(() => null); } })"""
+_STEP = 0.25
+
+
+def _look(ep: dict, folder: Path, say) -> None:
+    """What the eye would see: faces behind the line of the season, the icon, the captions, a plate; the speaker out of the frame; seconds in which nothing moves."""
+    asks = []
+    for k, s in enumerate(ep["shots"]):
+        asks.append([k, [[i, j * _STEP + 0.04] for i in s["scenes"] for j in range(int((ep["durs"][i] - 0.04) / _STEP) + 1)]])
+    with Page(_page_params(ep), folder) as p:
+        got = p.eval(_EYES_JS, {"shows": [s["params"]["_parts"] for s in ep["shots"]],
+                                "asks": [[k, [round(ep["starts"][i] - ep["shots"][k]["T"] + t, 3) for i, t in L]] for k, L in asks]})
+        for e in p.report():
+            if "ERROR" in e:
+                say(-1, e)
+    for (k, L), seen in zip(asks, got):
+        season = {i: part.get("season") or {} for i, part in zip(ep["shots"][k]["scenes"], ep["shots"][k]["params"]["_parts"])}
+        found: dict[tuple, list[float]] = {}
+        last, still = None, 0.0
+        for (i, t), v in zip(L, seen):
+            if not v:
+                continue
+            rows = 0 if any(y < 96 for y, _ in v["plate"]) else sum(1 for _ in season[i].get("lines") or []) and 3
+            spk = [m for m in (ep["words"][i] if i < len(ep["words"]) else []) if m["start"] <= t <= m["end"]]
+            for h in v["heads"]:
+                (x, y), r = h["face"], h["r"]
+                if r < 5 or h["silh"]:
+                    continue
+
+                def over(x0, y0, x1, y1, k_=0.45):
+                    return abs(x - min(max(x, x0), x1)) < k_ * r and abs(y - min(max(y, y0), y1)) < k_ * r
+                if rows and over(44, 46, 226, 76):
+                    found.setdefault((i, f"the head of {h['n']} is under the line on top"), []).append(t)
+                if season[i].get("icon") and over(14, 85, 66, 146, 0.35) and r < 34:
+                    found.setdefault((i, f"the face of {h['n']} is behind the icon"), []).append(t)
+                if over(30, 327, 240, 351, 0.3):
+                    found.setdefault((i, f"the face of {h['n']} is under the captions"), []).append(t)
+                for py, n in v["plate"]:
+                    if over(50, py - 8, 220, py + 22 * n + 4, 0.4):
+                        found.setdefault((i, f"the face of {h['n']} is under the plate"), []).append(t)
+                if h["talk"] and spk and not (4 < x < 266 and 4 < y < 470):
+                    found.setdefault((i, f"{h['n']} speaks out of the frame"), []).append(t)
+            hs = [h for h in v["heads"] if h["r"] >= 5 and not h["silh"]]
+            for a in range(len(hs)):
+                for b in range(a + 1, len(hs)):
+                    d = ((hs[a]["face"][0] - hs[b]["face"][0]) ** 2 + (hs[a]["face"][1] - hs[b]["face"][1]) ** 2) ** 0.5
+                    if d < 0.75 * max(hs[a]["r"], hs[b]["r"]):
+                        found.setdefault((i, f"the faces of {hs[a]['n']} and {hs[b]['n']} lie one on the other"), []).append(t)
+            if last and last[0] == i and not v["other"] and v["heads"]:
+                was = {h["n"]: h["pts"] for h in last[1]["heads"]}
+                go = max([abs(p[0] - q[0]) + abs(p[1] - q[1]) for h in v["heads"] for p, q in zip(h["pts"], was.get(h["n"], [])) if -20 < p[0] < 290 and -20 < p[1] < 500] or [99])
+                still = still + _STEP if go < 2.4 and {h["n"] for h in v["heads"]} == set(was) else 0.0
+                if still >= 1.5:
+                    found.setdefault((i, "nobody moves for a second and a half"), []).append(t)
+            else:
+                still = 0.0
+            last = (i, v)
+        for (i, m), ts in found.items():
+            if len(ts) >= 2 or ep["durs"][i] < 0.8 or "moves" in m:
+                say(i, f"{m} ({ts[0]:.1f}" + (f"-{ts[-1]:.1f} s)" if len(ts) > 1 else " s)"))
+
+
 def check(src: str) -> int:
     """Everything that can be found without eyes. Returns the number of errors."""
     ep, folder = load(src), scenes_dir(src)
@@ -521,6 +583,8 @@ def check(src: str) -> int:
     for i, b in enumerate(ep["beats"]):
         if not is_ours(b):
             hints.append(f"scene {i + 1}: is not a stage2 scene")
+    if not bad:
+        _look(ep, folder, lambda i, m: (bad if i < 0 else hints).append(m if i < 0 else f"scene {i + 1}: {m}"))
     total = sum(ep["durs"])
     print(f"{ep['id']}: {len(ep['scenes'])} scenes, {len(ep['shots'])} shots, {total:.1f} s ({ep['source']} times)")
     if not 60 <= total <= 90:
