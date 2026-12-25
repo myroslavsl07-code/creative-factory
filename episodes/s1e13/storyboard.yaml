@@ -84,6 +84,7 @@ scenes:
   place: lagoon
   text: Туман тут ест железо. А чинить больше не у кого.
   voice_direct: Explains the trick, conspiratorial.
+  pause_after: 0.5
   look: 'Средний. Все стоят с обломками. Ли Яо, пойманный за шиворот тремя руками, медленно поднимает палец: у него идея.'
   sfx:
   - sound: bright hopeful chord swell

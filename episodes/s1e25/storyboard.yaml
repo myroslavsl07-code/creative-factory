@@ -1,0 +1,339 @@
+# Серия 25 «Лицо клоуна». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e25
+title: Лицо клоуна
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '29'
+- '3'
+- '7'
+season:
+  day: '29'
+  top_line: Его выгнали из школы за семь процентов
+  corner: серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛОСЬ 29 ДНЕЙ»
+  cover_scene: 1
+  new_art:
+  - клоун в директорском кресле
+  - парик, летящий через двор
+  - снятая маска и портрет
+  - ворота худшей школы
+  - столетний силомер
+  caption: Он пришёл в маске. Маску пришлось снять
+  est_sec: 64
+scenes:
+- kind: screen
+  place: office
+  speaker: clown
+  text: Тук-тук. Я за своим учеником.
+  voice_direct: Playful, sing-song, too cheerful to be harmless.
+  look: Общий, главный кадр. Тёмный кабинет. В директорском кресле сидит клоун в маске, красные башмаки на столе. Над ним на стене портрет героя города.
+    В дверях слева застыл директор с чашкой.
+  sfx:
+  - sound: a chair spins with a squeak, comic
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: Уберите это из моего кабинета!
+  voice_direct: Squeals, spills his coffee.
+  voice_level: 2.0
+  look: Общий. Двое охранников делают шаг вперёд, видят башмаки, трескающие столешницу, и делают два шага назад.
+  sfx:
+  - sound: wooden table cracks
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: clown
+  text: Вы выгнали Ли Яо. Почему?
+  voice_direct: Still playful, but listens carefully.
+  look: Крупно. Маска наклоняется набок. Клоун скручивает из шарика собачку.
+  sfx:
+  - sound: balloon squeaks and twists
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: У него семь процентов. Он калека.
+  voice_direct: Official again, finds support in numbers.
+  talk: true
+  look: Крупно. Директор поправляет парик.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: clown
+  text: Он простоял против меня минуту.
+  voice_direct: Quiet pride, no play.
+  look: 'Короткая вспышка: ринг из серии 4, белый кулак в сантиметре от носа Ли Яо, таймер 0:01.'
+  sfx:
+  - sound: boxing gong, once
+    at:
+      word: минуту
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: clown
+  text: А вы сколько простоите?
+  voice_direct: Sweet curiosity.
+  talk: true
+  look: Двое. Клоун протягивает директору собачку из шарика, как когда-то Ли Яо.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: Я директор! Я под охраной!
+  voice_direct: Backs away, voice trembles.
+  voice_level: 1.0
+  look: Общий. Директор прячется за охранника, охранник прячется за директора.
+  sfx:
+  - sound: cartoon tiptoe steps, plucked strings
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: clown
+  text: Не бойтесь. Всего три процента.
+  voice_direct: A dentist's tender voice.
+  pause_after: 1.3
+  cuts: 1
+  look: 'Деталь: рука в белой перчатке складывает пальцы для щелчка. Второй кадр: щелчок, белая вспышка, окно вылетает вместе с рамой, и парик директора
+    улетает туда же.'
+  sfx:
+  - sound: one finger snap, then a shock wave, window blows out
+    at:
+      word: процента
+      edge: end
+      shift: 0.15
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: clown
+  text: Ой. Сквознячок.
+  voice_direct: Innocent, sorry, a hand over the mouth.
+  look: Общий. Директор стоит, как стоял, с чашкой, лысина блестит, пиджак сдуло набок. За ним в дыре на месте окна медленно кружат листы бумаги.
+  sfx:
+  - sound: papers flutter down, a squeaky hinge, comic
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: gang
+  text: Директор прилетел!
+  voice_direct: Delighted boy, points, bursts out laughing.
+  voice_level: 1.0
+  pause_after: 0.8
+  look: Общий, двор. Ученики задрали головы. Крупнее всего толстый каменный лев у входа, на голову ему садится чёрный парик, и лев становится вылитым директором.
+  sfx:
+  - sound: soft furry thing lands on stone, comic
+    at:
+      word: прилетел
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: Кто… кто вы такой?..
+  voice_direct: Thin, bald, frightened.
+  voice_level: -1.0
+  look: Крупно. Директор закрывает лысину чашкой.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: clown
+  text: Плохо смотрели на стену.
+  voice_direct: The clown's voice falls away, a low tired officer's voice remains.
+  voice_level: -1.0
+  pause_after: 0.4
+  look: Крупно. Клоун берётся за край маски и снимает её. Под ней смуглый молодой мужчина, чёрные глаза. Над его плечом на портрете то же самое лицо.
+  sfx:
+  - sound: mask taken off, soft leather, a held breath
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  text: Пэн Хай. Герой, которого город похоронил.
+  voice_direct: Low, a legend comes back.
+  look: 'Общий. Живой Пэн Хай стоит рядом со своим портретом, на раме чёрная лента. Плашка: «ПЭН ХАЙ. ГЕРОЙ ГОРОДА».'
+  sfx:
+  - sound: epic war drum, gong and a low choir
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: Вернём Ли Яо! Сейчас же вернём!
+  voice_direct: Turns into syrup in half a second, babbles.
+  voice_level: 1.0
+  look: Средний. Директор кланяется так низко, что стукается лысиной о стол.
+  sfx:
+  - sound: wooden stool bonk, comic
+    at:
+      word: вернём
+      edge: end
+      shift: -0.1
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: clown
+  text: Поздно. Я здесь больше не вишу.
+  voice_direct: Dry, no anger.
+  look: Средний. Пэн Хай снимает портрет, под ним светлый квадрат на стене. Он берёт портрет под мышку и уходит влево.
+  sfx:
+  - sound: picture taken off a nail
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: sun_biao
+  text: И я здесь больше не работаю.
+  voice_direct: Flat, has waited ten years to say this.
+  look: Общий. В дверях Сунь Бяо. Кладёт на стол тяжёлую связку ключей с биркой «ШКОЛЬНЫЙ СКЛАД», и стол наконец разваливается.
+  sfx:
+  - sound: heavy keys dropped, a table collapses, comic
+    at:
+      word: работаю
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: А новая школа хорошая?
+  voice_direct: Polite and hopeful, the voice rises on «хорошая».
+  look: 'Общий. Снежная улица, трое идут слева направо: Сунь Бяо, между ними Ли Яо с палкой, справа Пэн Хай с портретом под мышкой, он надевает маску клоуна
+    обратно. Ли Яо косится то на портрет, то на него.'
+  sfx:
+  - sound: footsteps on gravel, walking fast
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: sun_biao
+  text: Худшая. Другие отказали.
+  voice_direct: Honest as always.
+  talk: true
+  look: Тот же план, все трое идут дальше. Сунь Бяо смотрит прямо перед собой, Ли Яо спотыкается.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: thug
+  text: О! Новую грушу привезли.
+  voice_direct: Lazy bully, chews gum.
+  look: Общий. Двор худшей школы, кривые ворота, дымит труба котельной. Крупнее всего посреди двора ржавый силомер, вдвое выше человека. Пятеро хулиганов
+    встают вокруг Ли Яо с палкой.
+  sfx:
+  - sound: chewing gum bubble pops, comic
+    at:
+      word: привезли
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: thug
+  text: Бей! Ставлю обед на ноль!
+  voice_direct: Roars with laughter, bets loudly, claps.
+  voice_level: 1.0
+  look: 'Средний. На ржавом силомере крупно шкала, стрелка стоит на нуле. Громила выдёргивает у Ли Яо палку и сам на неё опирается, остальные кидают в кепку
+    булки и мелочь: спорят на его удар.'
+  sfx:
+  - sound: boys laugh mockingly, far echo of memory
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: headmistress
+  text: Силомеру сто лет. Сломает — вылетит.
+  voice_direct: Yawns, blows on her tea, does not raise her voice.
+  look: Средний, крыльцо. Директриса с карандашом в волосах и огромной кружкой говорит это Сунь Бяо и клоуну. Оба медленно поворачивают к ней головы.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: вылетит
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: li_yao
+  text: Он у вас и так треснул.
+  voice_direct: Quiet, a doctor, looks closely.
+  voice_level: -1.0
+  pause_after: 0.8
+  cuts: 1
+  look: 'Крупно, глаз Ли Яо во весь кадр: в зрачке загорается ледяная белая трещина. Второй кадр: та же трещина идёт по ржавой плите сверху донизу, и Ли
+    Яо подносит к ней один палец левой руки. Звук обрывается.'
+  sfx:
+  - sound: glass ice slowly cracks, thin ringing
+    at: 0.2
+    level: 8.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: треснул
+      edge: end
+      shift: 0.5
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: thug
+  text: Ну бей! Или до следующей серии ждать?
+  voice_direct: Mocks him, chews gum, very sure of himself.
+  voice_level: 1.0
+  look: Крупно. Палец в сантиметре от ржавой плиты. За ним размыто ржущие лица. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: tension rises and breaks off
+    at: 0.5
+    level: 10.0
+  visual:
+    template: kino
+    params: {}

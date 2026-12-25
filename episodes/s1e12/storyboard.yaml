@@ -1,0 +1,358 @@
+# Серия 12 «Последний палец». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e12
+title: Последний палец
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '59'
+- '100'
+- '1'
+- '10'
+- '20'
+- '40'
+season:
+  day: '59'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 59 ДНЕЙ», четыре чёрных пальца, белый только мизинец
+  cover_scene: 3
+  new_art:
+  - корабль с люком
+  - небо со ста прозрачными голубыми куполами
+  - торг в падении
+  - чёрная лагуна
+  - лицо, наполовину стариковское
+  - объявление с наградой
+  caption: Сто человек сбросили с корабля. У одного не сработала защита
+  est_sec: 63
+scenes:
+- kind: screen
+  place: airship
+  speaker: ding
+  text: Сейчас узнаем, сколько вас там!
+  voice_direct: Shouts over the wind with delight and pulls the lever.
+  voice_level: 1.0
+  look: Общий, изнутри корабля. Ли Яо по центру стоит на закрытом люке. Дин Линдан справа обеими руками дёргает рычаг. На слове «там» пол исчезает, и Ли
+    Яо вместе со всеми проваливается вниз.
+  sfx:
+  - sound: heavy lever, a huge hatch opens, wind roars in
+    at:
+      word: там
+      shift: -0.1
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  text: Сто из всех школ. Пройдут десять.
+  voice_direct: Quick, wind in the voice, thrill of a roller coaster, a tiny stop before «Пройдут десять».
+  look: Общий. Небо, облака. Далеко внизу остров полумесяцем. Сто фигурок падают сверху вниз, и вокруг каждой, как мыльный пузырь, раскрывается прозрачный
+    голубой купол.
+  sfx:
+  - sound: many soft bubble pops, wind
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  text: У одного не сработала защита.
+  voice_direct: Slows down, dry, a hard stress on «одного».
+  look: Общий, главный кадр. Сто голубых пузырей плавно висят в небе. Между ними камнем летит вниз один парень без пузыря, волосы и куртка вверх.
+  sfx:
+  - sound: falling body, wind whistles louder
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: li_yao
+  text: Кнопка! Где у него кнопка?!
+  voice_direct: Panics, shakes the thing, quick.
+  voice_level: 1.0
+  look: Средний, в падении. Ли Яо обеими руками трясёт кулон на шее, стучит им о лоб. Кулон мёртвый.
+  sfx:
+  - sound: broken gadget clicks, no power, comic
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: li_yao
+  text: Перерезали?!
+  voice_direct: From panic to understanding to anger inside one word.
+  voice_level: 1.0
+  look: 'Деталь: на кулоне перерезан тонкий провод, срез блестит.'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Перерезали
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: gang
+  text: Привет от Хэлиана!
+  voice_direct: Mocking, sing-song, waves goodbye.
+  voice_level: 1.0
+  look: Общий. Выше, в своём голубом пузыре, парень в красно-белой форме машет ножницами. Он остаётся наверху и становится точкой.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: airship
+  speaker: ding
+  text: Где его купол?! Пустите! Пустите!
+  voice_direct: The smile is gone at once, roars, fights.
+  voice_level: 2.0
+  look: Общий. Дин Линдан рвётся в открытый люк, четверо в форме держат её за руки, за ноги и за куртку. Пятый едет следом по полу.
+  sfx:
+  - sound: shoes drag over wet stones, faster and faster
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: master
+  text: Попроси. Я умею летать.
+  voice_direct: Persuasive, a bit too light, hides that he is worried as well.
+  look: Двое, в падении. Призрак деда летит рядом с Ли Яо вниз головой, скрестив руки, борода вверх.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: li_yao
+  text: Нет! Остался последний палец!
+  voice_direct: Shouts through the wind, stubborn.
+  voice_level: 1.0
+  look: 'Крупно. Ли Яо суёт ему под нос ладонь: 59, четыре чёрных пальца, белый только мизинец.'
+  sfx:
+  - sound: hologram electronic hum, soft and steady
+    at:
+      word: палец
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: master
+  text: Вот именно! Последний! Чего его жалеть?!
+  voice_direct: Shouts back, honest logic of a gambler.
+  voice_level: 1.0
+  look: Двое. Они орут друг на друга нос к носу, оба вниз головой, облака летят вверх. Остров вырос вдвое.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: li_yao
+  text: Чжэн! Стой! Страховка!
+  voice_direct: Yells to someone below, sees the last chance, swims.
+  voice_level: 1.0
+  look: Общий. Ли Яо гребёт по воздуху лягушкой вправо, к одному из пузырей. В нём Чжэн Дунмин лежит на спине и пьёт чай.
+  sfx:
+  - sound: swimming in the air, comic splashes of wind
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: zheng
+  text: Ты же в прошлый раз не купил.
+  voice_direct: Sleepy, mild reproach, stirs his tea.
+  look: Двое. Ли Яо с разгона шлёпается щекой и ладонями о голубой пузырь снаружи, и пузырь под его весом несётся вниз, а чай из чашки летит вверх. Чжэн
+    внутри приподнимает одно веко.
+  sfx:
+  - sound: body bumps into a glass dome and slides down, squeak, comic
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: li_yao
+  text: Покупаю! Сколько?!
+  voice_direct: Voice squashed by the glass, desperate.
+  voice_level: 1.0
+  look: Крупно. Лицо Ли Яо на стекле, нос пятачком. За ним быстро растёт зелёный остров.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: zheng
+  text: Она подорожала.
+  voice_direct: Regretful, professional.
+  look: Крупно. Чжэн достаёт из рукава бланк и не спеша ищет ручку.
+  sfx:
+  - sound: paper unfolds, a stamp hits, comic
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: li_yao
+  text: Когда?!
+  voice_direct: A cry of the soul.
+  voice_level: 2.0
+  look: Общий. Внизу уже видны волны и птицы.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: zheng
+  text: Только что. Сорок процентов. Со всего.
+  voice_direct: Calm and sleepy, names the price as if it were the weather; a tiny smile on the last words.
+  look: Двое. Чжэн не спеша вписывает в бланк «40 %» и прижимает его изнутри к стенке пузыря, прямо Ли Яо под нос.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: li_yao
+  text: Двадцать!
+  voice_direct: Haggling is stronger than fear, instantly.
+  voice_level: 2.0
+  look: Общий. До воды рукой подать, на ней растёт тень пузыря.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: island_sky
+  speaker: zheng
+  text: Идёт.
+  voice_direct: Satisfied, one word, clicks his pen.
+  pause_after: 1.2
+  cuts: 1
+  look: 'Общий. Чжэн вдвое быстрее, чем обычно, хватает его за шиворот левой рукой. Купол вспыхивает и раздувается на двоих, полсекунды видно, как они вдвоём
+    висят в нём над самой водой. Второй кадр: столб воды до неба.'
+  sfx:
+  - sound: bubble grows with a deep elastic pop
+    level: 9.0
+  - sound: giant splash into the sea, water column
+    at:
+      word: Идёт
+      edge: end
+      shift: 0.7
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: lagoon
+  speaker: li_yao
+  text: Живой… А это кто?
+  voice_direct: Coughs, laughs with relief, then freezes on the last question.
+  voice_level: -1.0
+  look: 'Средний. Чёрная вода лагуны, гладкая, как зеркало. Ли Яо стоит на четвереньках и смотрит вниз. В отражении правая половина лица стариковская: морщины,
+    полбороды, голубой глаз.'
+  sfx:
+  - sound: water drops, silence
+    level: 12.0
+  - sound: cold breath behind the ear, ice creaks
+    at:
+      word: Это
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: lagoon
+  speaker: master
+  text: Это я. Почти весь.
+  voice_direct: Quiet, no boasting, as if he himself sees it for the first time.
+  voice_level: -1.0
+  look: Крупно, само отражение. Говорит только стариковская половина рта. По воде идёт круг, лицо собирается обратно, такое же.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: lagoon
+  speaker: li_yao
+  text: Всё. Больше ни одной просьбы.
+  voice_direct: Firm, an oath, through chattering teeth.
+  voice_level: -1.0
+  look: 'Деталь: левая рука Ли Яо сжимает правую с белым мизинцем в кулак, под водой.'
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: lagoon
+  speaker: helian
+  text: Билет я себе купил. Куплю и Ли Яо.
+  voice_direct: Loudspeaker over the jungle, polite and cold, like a stock exchange.
+  voice_level: 1.0
+  look: 'Общий. Над джунглями загорается огромная голубая голограмма: лицо Ли Яо и рядом лицо Хэлиана. Птицы взлетают.'
+  sfx:
+  - sound: hologram power up, rising electronic tone
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: lagoon
+  speaker: helian
+  text: Кто приведёт — получит место в университете.
+  voice_direct: Slow and clear, throws a bone to the dogs.
+  voice_level: 1.0
+  look: Общий. Берег, сто мокрых учеников вылезают на песок. На слове «университете» все головы разом поворачиваются к Ли Яо.
+  sfx:
+  - sound: wet clothes rustle, many heads turn at once
+    at:
+      word: университете
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: lagoon
+  speaker: zheng
+  text: Ничего личного…
+  voice_direct: Soft, almost apologising, the smile is audible.
+  voice_level: -1.0
+  pause_after: 0.4
+  look: Крупно. Сзади на плечо Ли Яо ложится мягкая рука. Чжэн улыбается, на щеках ямочки, глаза впервые совсем не сонные. Звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: личного
+      edge: end
+      shift: -0.05
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: lagoon
+  speaker: zheng
+  text: Цена хорошая. Подумаю до следующей серии.
+  voice_direct: Soft and sleepy again, weighs his friend like goods, not a joke at all.
+  look: Общий, сверху. Мокрая толпа кольцом сходится вокруг двоих, на воде дрожит лицо, наполовину стариковское. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: slow footsteps on wet sand from all sides
+    level: 11.0
+  - sound: tension rises and breaks off
+    at: 0.6
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

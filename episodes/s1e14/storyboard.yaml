@@ -313,6 +313,7 @@ scenes:
   speaker: zheng
   text: Ли Яо… А холмы дышат?
   voice_direct: Sleepy, then the last word wakes him up.
+  pause_after: 0.6
   look: Двое. Чжэн справа перестаёт жевать. Оба смотрят в одну точку. Булочка падает.
   sfx:
   - sound: slow deep breathing of something huge under the ground
