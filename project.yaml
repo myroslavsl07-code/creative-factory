@@ -81,6 +81,20 @@ voice:
     master: {}                                                                    # Оу Ецзы, призрак в голове Ли Яо (с серии 1, 25.12.2026): assets/voices/master.wav; old_man выше — дед из флешбэка
     helian: {}                                                                    # Хэлиан Ли, школьный король: assets/voices/helian.wav
     lu_yinxi: {ref: ../../library/voices_local/ru/f262_5397.wav, speed: 1.4}       # певица Лу Иньси (заговорит в следующих сериях)
+    # голоса сезона 1 (25.12.2026), образцы assets/voices/<имя>.wav; все варианты — _season-1-voices
+    wei_te: {}
+    sun_biao: {}
+    clown: {}
+    ding: {}
+    zheng: {}
+    se: {}
+    director: {}
+    father: {}
+    headmistress: {}
+    guide: {}
+    child: {}
+    veteran: {}
+    thug: {}
 budget_usd: 0        # ep01: 0, пока пользователь не скажет делать финал; на конвейере — по числу символов серии
 automation:
   ask_user: [plot, sheet, draft, final]  # только ep01; после ep01 — [] (если пользователь не скажет иначе)

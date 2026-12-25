@@ -1,0 +1,4 @@
+# профессор Се: восторженный, скачущий, быстрый, вежливо-хищный. Голос придуман моделью Qwen3-TTS VoiceDesign по описанию, живого прототипа нет.
+text: "Восхитительно! Просто восхитительно! Коллеги, никому не подходить, я его первый увидел!"
+describe: "An excitable 60-year-old professor with a light, nasal, educated tenor. Speaks very fast, gasps with delight, rolls his words, theatrical and greedy for talent; the moment he loses interest the voice becomes dry, polite and cold. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo."
+pitch: [110, 275]   # Гц, где должен лежать голос

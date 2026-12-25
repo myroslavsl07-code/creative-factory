@@ -1,0 +1,5 @@
+# Вэй Те, громила с тетрадкой: очень низкий, медленный, вежливый, как бухгалтер. Голос придуман моделью Qwen3-TTS VoiceDesign по описанию, живого прототипа нет.
+text: "Мне очень неловко, но у меня тут всё записано. Два ребра, ключица и мизинец. Распишитесь, пожалуйста, вот здесь."
+describe: "A gigantic young man of 19 with an extremely deep, slow, rumbling bass, thick and heavy like a rolling boulder. Comic contrast: a monster who is polite, methodical and a little dim, like an accountant reading a bill. Calm, unhurried, sincere, every word placed carefully. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo."
+pitch: [55, 118]   # Гц, где должен лежать голос
+near: 0.55

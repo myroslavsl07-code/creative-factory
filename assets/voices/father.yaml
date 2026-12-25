@@ -1,0 +1,4 @@
+# отец Хэлиана: тяжёлый, тихий, железный бас, пугает спокойствием. Голос придуман моделью Qwen3-TTS VoiceDesign по описанию, живого прототипа нет.
+text: "Я не повторяю дважды. Сядь. Ешь. И объясни мне, за что я плачу столько денег."
+describe: "A powerful man of 50 with a heavy, cold, controlled bass. Speaks quietly and slowly, each word falls like a stone; the calmer he is, the more frightening. No shouting, only pressure and contempt. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo."
+pitch: [55, 110]   # Гц, где должен лежать голос

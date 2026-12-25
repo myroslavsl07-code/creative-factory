@@ -1,0 +1,4 @@
+# хулиганы, охотники, грабители: грубый, наглый, молодой. Голос придуман моделью Qwen3-TTS VoiceDesign по описанию, живого прототипа нет.
+text: "Слышь, ты, иди сюда! Чего вылупился? Давай, вытряхивай карманы, пока я добрый!"
+describe: "A rough 20-year-old street bully with a loud, hoarse, insolent mid-low voice. Lazy threats, chewing the words, mocking laughter; the moment he is scared the voice jumps up and gets quick. Male voice. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo."
+pitch: [95, 290]   # Гц, где должен лежать голос
