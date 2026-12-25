@@ -415,13 +415,18 @@ def _zoomed(params) -> bool:
     return False
 
 
-def scene_jobs(sb: dict, theme: dict, fps: int, only: set[int] | None = None) -> list[dict]:
-    """What to open for every scene, with the same estimated length and key moment as the sheet."""
+def scene_jobs(sb: dict, theme: dict, fps: int, only: set[int] | None = None, whole: dict | None = None) -> list[dict]:
+    """What to open for every scene, with the same estimated length and key moment as the sheet. `whole`: shots.drawn."""
     pixel_host = (theme.get("style") or {}).get("host") == "pixel_character"
     wps = (sb.get("_rules") or {}).get("words_per_sec") or WORDS_PER_SEC
     jobs = []
     for i, sc in enumerate(sb["scenes"]):
         if only and i + 1 not in only:
+            continue
+        if whole and i in whole:
+            z = whole[i]
+            jobs.append({"n": i + 1, "dur": z["dur"], "cuts": int(sc.get("cuts") or 0), "sheet_t": z["sheet_t"] or z["dur"] * 0.7,
+                         "template": sc["visual"]["template"], "params": z["params"]})
             continue
         dur = max(len(sc["text"].split()) / WORDS_PER_SEC / float(sc.get("voice_speed", 1.0)), 1.0) + float(sc.get("pause_after", 0))
         try:                                       # an event tied to a spoken word, as the sheet places it
@@ -558,7 +563,8 @@ def run(path: Path | str, scenes: set[int] | None = None, mode: str = "all", lin
     known = {}
     for f in from_lint:
         known[f["scene"]] = known.get(f["scene"], "") + " " + f["what"]
-    jobs = scene_jobs(sb, theme, fps, scenes)
+    from .shots import drawn
+    jobs = scene_jobs(sb, theme, fps, scenes, drawn(path, sb))
     todo: queue.Queue = queue.Queue()
     for job in jobs:
         todo.put(job)

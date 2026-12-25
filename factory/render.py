@@ -251,6 +251,14 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
     if _durs and not variant.get("endcard", True):
         _durs[-1] += round(_tail * fps) / fps
     variant = shots.link(variant, _durs)
+    # a page that draws a whole shot itself gets all its phrases, each with its own mouth (factory/stage2.py)
+    from . import stage2
+    if any(stage2.is_ours(b) for b in variant["beats"]):
+        for b, t, d in zip(variant["beats"], timeline["beats"], _durs):
+            if stage2.is_ours(b):
+                b["visual"]["params"] = {**(b["visual"].get("params") or {}), "_mouth": mouth(vdir / timeline["audio"], t["start"], d, fps)}
+        _eps = next((Path(d) / "eps" for d in variant.get("scene_dirs", [])), None)
+        variant = {**variant, "beats": stage2.expand(variant["beats"], _durs, _eps, variant.get("episode"))}
     work = vdir / "_work"
     work.mkdir(exist_ok=True)
     theme = load_theme(variant.get("theme"))
@@ -293,9 +301,8 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
             params = vis.get("params", {})
             from . import scenes as _sc
             man = _sc.manifest(vis["template"], [Path(d) for d in variant.get("scene_dirs", [])])
-            if man and man.get("voice"):         # the lips follow the voice: how loud it is, a digit per frame
-                loud = loudness(vdir / timeline["audio"], t["start"], dur, fps)
-                params = {**params, "_mouth": "".join(str(int(round(9 * min(1.0, max(0.0, x))))) for x in loud)}
+            if man and man.get("voice") and not stage2.is_ours(beat):
+                params = {**params, "_mouth": mouth(vdir / timeline["audio"], t["start"], dur, fps)}
             scene_jobs.append({"template": vis["template"], "params": params, "out": out, "dur": dur})
         elif kind == "product":
             if clips:
@@ -399,6 +406,11 @@ def loudness(audio: Path, start: float, dur: float, fps: int) -> list[float]:
         seg = pcm[a:a + int(hop)]
         out.append(round(min(float(np.sqrt((seg ** 2).mean())) / peak, 1.0), 3) if len(seg) else 0.0)
     return out
+
+
+def mouth(audio: Path, start: float, dur: float, fps: int) -> str:
+    """The lips follow the voice: how loud it is, a digit per frame."""
+    return "".join(str(int(round(9 * min(1.0, max(0.0, x))))) for x in loudness(audio, start, dur, fps))
 
 
 def pixelate_image(img, theme: dict):

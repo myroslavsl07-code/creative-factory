@@ -478,8 +478,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  ! {warning}")
         for issue in res["issues"]:
             print(f"  ✗ {issue}")
-        print("lint: ok" if res["ok"] else "lint: FAILED")
-        return 0 if res["ok"] else 1
+        from . import stage2
+        ok = res["ok"]
+        if any(stage2.is_ours(sc) for sc in sb["scenes"]):          # names, targets and word references of the engine
+            ok = stage2.check(a.storyboard) == 0 and ok
+        print("lint: ok" if ok else "lint: FAILED")
+        return 0 if ok else 1
     if a.cmd == "sheet":
         from . import sheets
         for page in sheets.pages(sheets.storyboard_sheet(a.storyboard, Path(a.out) if a.out else None, a.at, sheets.scene_set(a.scenes))):

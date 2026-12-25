@@ -12,7 +12,7 @@ import json
 import re
 from pathlib import Path
 
-from . import costs, loudness, project, report, script, sfx, word_timing
+from . import costs, loudness, project, report, script, sfx, stage2, word_timing
 from .common import library, load_config, load_yaml, write_json
 from .scenes import templates
 
@@ -85,7 +85,7 @@ def to_variant(sb: dict) -> dict:
             "format": sb.get("format", "storyboard"), "beats": beats, "avatar": sb.get("hero", "default"),
             "cta_id": "storyboard", "cta_card": "", "endcard": False, "hold_sec": sb.get("hold_sec", 1.5),
             "hook_title": sb.get("hook_title", True), "theme": sb.get("theme"),
-            "scene_dirs": sb.get("_scene_dirs", []),
+            "scene_dirs": sb.get("_scene_dirs", []), "episode": str(sb.get("id", "")),
             **({"project_dir": sb["_project"]} if sb.get("_project") else {}),
             **({"voice": sb["_voice"]} if sb.get("_voice") else {}),
             **({"rules": sb["_rules"]} if sb.get("_rules") else {})}
@@ -97,6 +97,8 @@ def lint(variant: dict, sb: dict) -> dict:
     # On-screen text obeys the same rule as the voice-over: every number must be a stated fact.
     known = script._numbers_in_brief(facts)
     for beat in variant["beats"]:
+        if stage2.is_ours(beat):          # the params of stage2 are a language of its own (names, counters): stage2.check reads them
+            continue
         for s in _strings(beat.get("visual", {}).get("params", {})):
             for num in re.findall(r"\d+(?:[.,]\d+)?", s):
                 if num not in known:

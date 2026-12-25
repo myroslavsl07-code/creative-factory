@@ -6,10 +6,14 @@ still rendered as its own segment, but on the shot's clock. The scene gets `_sho
 before it; the page adds it to t), every event time in its params moves by the same amount, what was
 already on screen in the previous scene stays there (no second entrance), and a `move` written on the
 first scene spans the whole shot at an even speed (`lin`), so the camera never stops at a cut.
+
+Templates in stage2.OWN_CLOCK are left alone: their page draws the whole shot itself (factory/stage2.py).
 """
 from __future__ import annotations
 
 import copy
+
+from . import stage2
 
 # event times in scene params: these keys, and any key ending in «T» (the factory's convention, see word_timing)
 TIME_KEYS = {"t0", "t", "t1", "at"}
@@ -67,7 +71,7 @@ def groups(beats: list[dict]) -> list[list[int]]:
     out, cur, key = [], [], None
     for i, b in enumerate(beats):
         vis = b.get("visual") or {}
-        k = (vis.get("template"), vis.get("shot")) if b.get("kind") == "screen" and vis.get("shot") else None
+        k = (vis.get("template"), vis.get("shot")) if b.get("kind") == "screen" and vis.get("shot") and not stage2.is_ours(b) else None
         if k is not None and k == key:
             cur.append(i)
         else:
@@ -87,7 +91,7 @@ def link(variant: dict, durations: list[float]) -> dict:
     inside = {i for g in gs for i in g}
     for i, b in enumerate(beats):             # a one-scene fly-over also runs to the cut at an even speed
         mv = ((b.get("visual") or {}).get("params") or {}).get("move")
-        if b.get("kind") == "screen" and mv and i not in inside and i < len(durations):
+        if b.get("kind") == "screen" and mv and not stage2.is_ours(b) and i not in inside and i < len(durations):
             b["visual"]["params"]["move"] = {**mv, "t0": 0.0, "dur": round(durations[i], 4), "lin": True}
     if not gs:
         return {**variant, "beats": beats}
@@ -113,3 +117,17 @@ def link(variant: dict, durations: list[float]) -> dict:
             prev = beats[i]["visual"]["params"]
             s += durations[i]
     return {**variant, "beats": beats}
+
+
+def drawn(path, sb: dict) -> dict[int, dict]:
+    """{scene index: {params, dur, sheet_t}} of the scenes that draw a whole shot themselves, for a still or a check of one scene:
+    with the times of the voice when the episode has one (EP/voice/timeline.json)."""
+    if not any(stage2.is_ours(sc) for sc in sb["scenes"]):
+        return {}
+    ep, out = stage2.load(path), {}
+    for shot in ep["shots"]:
+        for n, i in enumerate(shot["scenes"]):
+            t = ep["beats"][i].get("sheet_t")
+            out[i] = {"params": {**shot["params"], "_shotT": round(ep["starts"][i] - shot["T"], 4), "_shot": {**shot["params"]["_shot"], "i": n}},
+                      "dur": ep["durs"][i], "sheet_t": min(float(t), ep["durs"][i]) if isinstance(t, (int, float)) else None}
+    return out

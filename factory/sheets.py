@@ -112,6 +112,8 @@ def storyboard_sheet(path: Path | str, out: Path | None = None, at: float = 0.7,
     w, h, fps = cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"]
     pixel_host = (theme.get("style") or {}).get("host") == "pixel_character"
     tiles = []
+    from .shots import drawn
+    whole = drawn(path, sb)
     with SceneRenderer(w, h, fps, theme, project.scene_dirs(pdir)[:-1] if pdir else []) as r:
         for i, sc in enumerate(sb["scenes"]):
             if scenes and i + 1 not in scenes:
@@ -121,6 +123,9 @@ def storyboard_sheet(path: Path | str, out: Path | None = None, at: float = 0.7,
             # no voice yet: an event tied to a word sits at the word's place in the line, at the project's tempo
             sc, _ = word_timing.resolve_estimated(sc, (sb.get("_rules") or {}).get("words_per_sec") or WORDS_PER_SEC, dur)
             t = float(sc.get("sheet_t", dur * at))
+            if i in whole:
+                dur = whole[i]["dur"]
+                t, sc = whole[i]["sheet_t"] or dur * at, {**sc, "visual": {**sc["visual"], "params": whole[i]["params"]}}
             kind = sc["kind"]
             if kind == "screen":
                 vis = sc["visual"]
