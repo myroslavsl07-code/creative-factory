@@ -1,0 +1,111 @@
+# Проект: Сорок тысяч лет культивации
+# Один проект = один тип роликов и один стиль. Все ключи и умолчания: docs/project_settings.md
+# Пиксельная мульт-экранизация ранобэ «Сорок тысяч лет культивации» (The Enlightened Master Crouching Cow):
+# одна глава = одна серия, один том = один сезон. Журнал глав и правила конвейера — series.md.
+name: "Сорок тысяч лет культивации"
+slug: forty-millennia
+created: "2026-12-18"
+format: пиксель-арт 9:16, анимированная экранизация одной главы ранобэ; без ведущего, герои действуют и говорят в кадре, рассказчик связывает
+genre: фэнтези-культивация (боевые искусства) + научная фантастика, экшен, приключения, комедия
+tone: динамично и с юмором героя; бои и полёты эпично, быт и перепалки весело; места и сцены берутся из главы
+goal: ""             # цели нет: красивая экранизация сюжета главы
+audience: 18–24, зрители TikTok и YouTube Shorts
+platforms: [tiktok, youtube]
+language: ru
+cta: ""              # призыва нет; хук на следующую серию — только если он есть в самой главе
+hook: false          # без хук-плашки; первая сцена — заставка с номером (см. intro)
+intro:               # первая сцена каждой серии, пара секунд, голос рассказчика:
+  voice: "Сорок тысяч лет культивации. Сезон {season}, эпизод {episode}."
+  sec: 3
+series:
+  topic: экранизация ранобэ «Сорок тысяч лет культивации», по главе на серию; сезон = том
+  file: series.md    # журнал глав (что уже анимировано), правила конвейера, факты к серии = пересказ главы
+  source: https://novelrare.com/novel/forty-millenniums-of-cultivation/
+  fact_sources: [novelrare.com (английский перевод ранобэ)]
+  fact_check: true   # перед планом глава читается заново, числа и имена — только из главы
+  next_hook: false   # только если хук есть в самой главе; серия кончается там, где логично кончается глава
+  story_parts_min: 1 # одна глава — одна серия; конец серии = конец главы, никогда посреди диалога
+  adaptation: drama  # герои говорят сами, рассказчик — мосты и пояснения мира
+  episode_sec: [60, 180]  # длину задаёт глава
+  names: keep        # имена только из ранобэ, по-русски: Ли Яо, Толстяк Лян
+  season: 1
+  episodes: []       # порядок — по главам, см. series.md
+rules:
+  max_duration_sec: 180  # потолок 3 мин; ориентир — объём главы
+  min_duration_sec: 12
+  hook_max_sec: 4.0
+  forbidden_phrases: []
+look:
+  style: pixel
+  palette: assets/ref_palette.png   # + концепты ref_concept_*.webp: ночное индиго, сталь, голубое свечение глифов, фиолет, золото
+  host_share: 0      # ведущего нет
+  locations: []      # из главы; одно место — один ракурс и фон
+  numbers_on_plates: words
+hero:
+  kind: pixel_character
+  name: Ли Яо
+  description: >-
+    Ли Яо, парень лет 17, школьник-мусорщик по прозвищу «Стервятник». Тёмные растрёпанные волосы, ясные глаза,
+    обветренные губы; пыльная бело-стальная ветровка (в ранобэ грязно-жёлтая; жёлтый убран из палитры по слову пользователя), очки-гогглы на пол-лица (на лбу или на шее), на левом запястье
+    потёртые часы-эссенции. Ловкий, прыгает как обезьяна; на мече «Малыш Чёрный» (чёрный, ржавый, зазубренный,
+    гарда — два раскрытых чёрных крыла).
+  side: left
+style_refs: [assets/ref_concept_world.webp, assets/ref_concept_props.webp, assets/ref_palette.png]
+music:               # спокойный эмбиент под всем роликом (пользователь 18.12.2026: «эмбиент и музыку на фон, спокойную»)
+  file: assets/music/calm_pad.wav   # сделан earshot локально, без автора
+  under_voice_db: 18
+voice:
+  engine: elevenlabs # финал — ElevenLabs; для ep01 только после слова пользователя (budget_usd: 0)
+  voice_id: 8jZuc16g7EAxSX50j836   # рассказчик: Artemiy, архетип 12 «невозмутимый ироничный рассказчик»
+  model_id: eleven_v4
+  language_code: ru
+  settings:
+    stability: 0.6
+    similarity_boost: 0.8
+    speed: 1.0
+  role: рассказчик экранизации, живо и с лёгкой иронией, в экшене быстрее
+  draft:
+    engine: qwen                   # с 25.12.2026: голоса с живой интонацией (Qwen3-TTS, локально, $0). Образцы героев — assets/voices/<имя>.wav + .yaml, игра реплики — voice_direct сцены
+    home: F:/qwen-tts              # venv, VoiceDesign, Base
+    narrator: narrator
+    gap_sec: 0.32
+    level_db: -17                  # громкость речи, dBFS: в ленте телефона −20 звучал тише соседних роликов
+    ref: assets/voice_ref.wav      # прежний движок (engine: espeech), взят из night-tales-new
+    speaker: mykyta
+  speakers:                         # черновик: у каждого свой НАСТОЯЩИЙ голос из library/voices_local (без сдвига высоты, 21.12.2026); speed = темп рассказчика / cloned_wps голоса; финал — свой voice_id
+    li_yao: {ref: ../../library/voices_local/ru/m142_lv9682.wav, speed: 1.13, voice_id: kwajW3Xh5svCeKU5ky2S}    # Dmitry, архетип 7: молодой, быстрый
+    leung: {ref: ../../library/voices_local/ru/m137_2826.wav, speed: 1.15, voice_id: drOVtcvHhJKNEXv5h1l5}    # Vladislav, архетип 11: на взводе
+    old_man: {ref: ../../library/voices_local/ru/m109_13587.wav, speed: 1.15}      # Старик (флешбэк): самый низкий голос, неспешно; voice_id для финала — из пула
+    anchor: {ref: ../../library/voices_local/ru/m135_295.wav, speed: 1.3}         # ведущий новостей в голограмме (m130_lv11905 давал «Покрытие…» в начале фраз)
+    gang: {}                                                                      # парни из банды Ляна: один испуганный тонкий голос на всех (assets/voices/gang.wav)
+    master: {}                                                                    # Оу Ецзы, призрак в голове Ли Яо (с серии 1, 25.12.2026): assets/voices/master.wav; old_man выше — дед из флешбэка
+    helian: {}                                                                    # Хэлиан Ли, школьный король: assets/voices/helian.wav
+    lu_yinxi: {ref: ../../library/voices_local/ru/f262_5397.wav, speed: 1.4}       # певица Лу Иньси (заговорит в следующих сериях)
+budget_usd: 0        # ep01: 0, пока пользователь не скажет делать финал; на конвейере — по числу символов серии
+automation:
+  ask_user: [plot, sheet, draft, final]  # только ep01; после ep01 — [] (если пользователь не скажет иначе)
+  debate_rounds: 2   # если после 2 раундов остались блокер/важно — ещё раунд, до 5; после 5 решаю сам
+  debate_rounds_max: 5
+  review_returns: 1
+  qa_tries: 2
+  on_limit: decide
+  paid_final: false  # ep01: финал ElevenLabs только по слову пользователя; на конвейере — true
+  max_paid_chars: 3500   # ~3 мин голоса
+  promo: true        # ep01: промо после того как серия закончена; дальше сразу и публикация
+promo:
+  series_tag: "#сороктысячлеткультивации"
+  topic_tags: ["#ранобэ", "#культивация"]
+  cover_pattern: "Сорок тысяч лет культивации · сезон {season} серия {episode}: {title}"   # title — максимум 4 слова; дальше теги
+publish:
+  manual: true       # ep01 не публикуем; со ep02 — автопубликация в TikTok и YouTube (снять manual)
+  youtube: {visibility: public, made_for_kids: false, altered_content: false}
+  tiktok: {visibility: public, ai_label: false}
+  schedule: ""
+
+novel:               # `factory novel`: книга целиком → серии по 1–3 мин (factory/novel.py)
+  source: D:/creative-factory/novel_ru.zip   # полная русская книга от пользователя (24.12.2026), импортирована в novel/
+  episode_sec: [60, 180]   # 20.12.2026, слово пользователя: серии по 1–3 минуты
+  compression: 9           # русская книга (24.12.2026): глава 1 = 2025 слов → 217 слов голоса, глава 2 = 2297 → 266
+  mode: auto               # auto: лучший разрез в окне 1–3 мин (конец главы > смена сцены > абзац вне диалога)
+  seasons:
+    - {season: 1, chapters: [1, 438]}   # том 1 (librebook)

@@ -1,0 +1,50 @@
+# Кто из каста играет каким спрайтом из паков (library/packs.yaml → D:/creative-factory/packs). Печёт: python -m factory.packactors forty-millennia
+# Решение 22.12.2026: сериал переведён на анимированных персонажей пака (пользователь: «да, делаем все на новых»).
+actors:
+  liyao:  {sit: true, hero: saber, recolor: liyao, disarm: true, dress: liyao, mouth: [4, -59, 3, 2]}  # Ли Яо; клинок убран из рук: Малыш Чёрный летает сам
+  leung:  {hero: monk,  recolor: leung, wider: 10, neck: 17, dress: leung, mouth: [2, -64, 6, 3]}     # Толстяк Лян: шире на 12 px
+  gang:   {hero: staffbeggar, recolor: gang}           # мусорщик с шестом
+  wolf:   {hero: spearman_v_brown, smooth: spearman, recolor: wolf}   # банда Дикого Волка
+  old_man:  {hero: fanscholar, recolor: old_man, dress: old_man, mouth: [0, -61, 2, 2]}   # Старик
+  anchor:   {hero: fanscholar, recolor: anchor, mouth: [4, -62, 2, 2]}                    # ведущий новостей
+  lu_yinxi: {hero: heroine, recolor: singer, disarm: true}         # Лу Иньси
+  liyao_child: {hero: saber, recolor: child, disarm: true, scale: 0.72}   # маленький Ли Яо
+  # ---- главы 3–40: школа, город, сон о древних кузнецах (вид по тексту книги, см. cast.yaml) ----
+  liyao_school: {sit: true, set: school, anims: [idle, walk, cast, combo1], hero: saber, disarm: true, mouth: [4, -59, 3, 2],
+    outfit: {cloth: ["#33415e", "#7d8fb0", "#c9d6ea", "#eef3fa"], trim: ["#1d2a4a", "#33415e"], dark: ["#141a2c", "#26304a"], sleeves: true, lo: 20, span: 75, neck: 19, band: ["#1d2a4a", "#3d5288"]}}
+  meng_jiang: {set: school, anims: [idle, walk], hero: swordsman_v_black, smooth: swordsman, disarm: true, wider: 4, mouth: [5, -59, 3, 2],
+    outfit: {cloth: ["#33415e", "#7d8fb0", "#c9d6ea", "#eef3fa"], trim: ["#1d2a4a", "#33415e"], dark: ["#141a2c", "#26304a"], lo: 25, span: 90, hair: ["#2b1f22", "#4a3532", "#6b4d44"], neck: 14, no_knot: true}}
+  peng_hai: {set: school, anims: [idle, walk, combo1, cast], hero: swordsman_v_black, smooth: swordsman, scale: 1.1, mouth: [4, -65, 3, 1],
+    outfit: {cloth: ["#0e1019", "#1c2233", "#33405e"], trim: ["#7a1f2b", "#c23a4c"], dark: ["#0e1019", "#1a1e2e"], coat: true, lo: 25, span: 110, skin: tan, eyes: "#65d9f5", neck: 14, no_knot: true}}
+  wang: {set: school, anims: [idle, walk], hero: staffbeggar, unstaff: true, mouth: [2, -58, 3, 2],
+    outfit: {cloth: ["#2a2036", "#574266", "#8a6f98"], trim: ["#574266"], rough: true, lo: 25, span: 105, head: {hair: bald, old: true, beard: goatee, hair_color: "#aab4c6", grin: true}}}
+  xi_jiaxue: {set: school, anims: [idle, walk, combo1], hero: heroine, disarm: true, mouth: [3, -57, 2, 1],
+    outfit: {cloth: ["#7f97c0", "#c9d8f0", "#ffffff"], trim: ["#8aa4d0", "#dfe9fa", "#ffffff"], dark: ["#26345a", "#3d5288"], lo: 25, span: 110, skin: pale}}
+  helian_li: {set: school, anims: [idle, walk, combo1], hero: swordsman_v_red, smooth: swordsman, disarm: true, mouth: [4, -59, 3, 1],
+    outfit: {cloth: ["#5e1f33", "#a83a50", "#e6e9f4", "#ffffff"], trim: ["#e0566a"], dark: ["#1a1626", "#332a44"], lo: 22, span: 100, hair: ["#2a1418", "#5a2a30", "#8a4648"], eyes: "#7a1f2b", neck: 14, no_knot: true}}
+  zheng_dongming: {set: school, anims: [idle, walk, cast], hero: fanscholar, mouth: [4, -62, 3, 1],
+    outfit: {cloth: ["#2c1c4a", "#5a3f8c", "#9a7bd0"], trim: ["#c3a8dd"], lo: 70, span: 150, hair: ["#1a1228", "#3a2a58", "#5a4480"], neck: 14, no_knot: true}}
+  wei_te: {set: school, anims: [idle, walk, attack], hero: monk, unstaff: true, scale: 1.2, wider: 10, mouth: [3, -80, 5, 2],
+    outfit: {cloth: ["#1a2030", "#46546e", "#8b9cb8", "#d6e2f2"], trim: ["#46546e"], plates: true, clad: true, lo: 30, span: 130, head: {hair: crew, hair_color: "#1b1c26", brows: thick, skin: tan, fat: true, ears: big}}}
+  sun_biao: {set: school, anims: [idle, walk, combo1], hero: staffbeggar, scale: 0.92,
+    outfit: {cloth: ["#20242e", "#4a5262", "#848d9e"], trim: ["#4a5262"], rough: true, lo: 25, span: 105, head: {hair: sparse, hair_color: "#c9d2e0", brow_color: "#c9d2e0", old: true, beard: goatee, eyes: "#9fb0c8", dy: 3}}}
+  ou_yezi: {set: school, anims: [idle, walk, cast], hero: fanscholar, scale: 1.08,
+    outfit: {cloth: ["#33261f", "#6b5140", "#a58a70"], trim: ["#8a4a30"], lo: 70, span: 150, head: {skin: tan, hair: long, hair_color: "#dfe6f2", brow_color: "#dfe6f2", brows: thick, beard: long, old: true, eyes: "#e0566a"}}}
+  forge_titan: {set: school, anims: [idle, walk, attack], hero: monk, scale: 1.35, wider: 8, 
+    outfit: {hammer: true, cloth: ["#241a20", "#4a3238", "#7a5450"], trim: ["#4a3238"], lo: 30, span: 130, head: {skin: bronze, hair: bald, beard: full, hair_color: "#15131a", brows: thick, eyes: "#ff7a5c"}}}
+  # ---- главы 41–75: линкор и остров Дракона Дьявольского Потока ----
+  liyao_camo: {set: island, anims: [idle, walk, cast, combo1, combo2, jump, dash], hero: saber, mouth: [4, -59, 3, 2],
+    outfit: {cloth: ["#1b2f33", "#3b5c58", "#6f948a"], trim: ["#25403f"], dark: ["#10181c", "#1f2c30"], camo: ["#24403c", "#5a7a62"], blade: ["#46546e", "#a9c9e8", "#eef6ff"], sleeves: true, lo: 20, span: 80, neck: 19, band: ["#7a1f2b", "#e0566a"]}}
+  ding_lingdang: {set: island, anims: [idle, walk, combo1, combo2, attack], hero: heroine, disarm: true, mouth: [4, -57, 3, 2],
+    outfit: {cloth: ["#5e1f2b", "#a83244", "#e0566a"], trim: ["#7a1f2b", "#c23a4c", "#f07a86"], dark: ["#1d1a26", "#3a3346"], bare: true, bells: true, skin: honey, lo: 22, span: 100, hair: ["#2a1016", "#5a1f2a", "#8f3a44"], short: true, neck: 16, cx: 4}}
+  xie_tingxian: {set: island, anims: [idle, walk, cast], hero: fanscholar, mouth: [4, -62, 3, 1],
+    outfit: {cloth: ["#0f2a3a", "#1f6a74", "#65b8c0"], trim: ["#a5dccb"], lo: 70, span: 150, hair: ["#3f4a5e", "#7f8da6", "#b9c5d8"], glasses: true, goatee: "#8b98ae", neck: 14, no_knot: true}}
+  gao_ye: {set: island, anims: [idle, walk, attack], hero: swordsman_v_green, smooth: swordsman, scale: 0.94, mouth: [4, -56, 3, 2],
+    outfit: {cloth: ["#1d2f5a", "#3d5fa8", "#7fa4e0"], trim: ["#7fa4e0"], camo: ["#24407a", "#5a7ec0"], blade: ["#46546e", "#a9c9e8", "#eef6ff"], lo: 28, span: 95, hair: ["#15161f", "#2b3042"], neck: 14, no_knot: true}}
+  ape_three: {set: island, mob: xf_mob_golem, scale: 0.9, beast: {fur: ["#17131f", "#3a2f45", "#6a5870", "#9a86a0"], vein: "#3a2f45", face: three, big: 2, eye: "#a9a86a"}}
+  ape_bigeye: {set: island, mob: xf_mob_golem, scale: 1.5, beast: {fur: ["#120f18", "#2c2236", "#54425e", "#86708c"], vein: "#7a1f2b", face: big, big: 2, eye: "#c2bb72"}}
+  demon_wolf: {set: island, mob: xf_mob_wolf, scale: 1, beast: {fur: ["#0e1019", "#252b3b", "#456685", "#7394b4"], vein: "#e0566a"}}
+fx:
+  boom: vfx_hoakit/**/frames/explosions/explosion_large
+  smoke: vfx_hoakit/**/frames/explosions/explosion_cartoon
+essence: [boom, smoke]
