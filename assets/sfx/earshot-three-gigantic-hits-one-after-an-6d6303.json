@@ -1,0 +1,11 @@
+{
+  "sound": "three gigantic hits one after another",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-three-gigantic-hits-one-after-an-6d6303.wav: hit/drop (0.23 s, peak at 0.07 s, -14 LUFS, clean) [hits]",
+    "also: hit/crit, hit/metal, hit/punch",
+    "not understood: gigantic, another"
+  ]
+}

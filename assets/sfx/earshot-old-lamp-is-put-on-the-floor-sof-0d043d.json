@@ -1,0 +1,12 @@
+{
+  "sound": "old lamp is put on the floor, soft click",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-old-lamp-is-put-on-the-floor-sof-0d043d.wav: recipe/old_lamp_is_put_on_the_floor_soft_click (0.99 s, peak at 0.12 s, -15 LUFS, clean) [built]",
+    "built from: switch/small; book/place; dumbbell/place (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.99 s, hit at 0.12 s, 2.9 kHz bright, 6.5 onsets/s; the nearest real design click/soft: 0.09 s, hit at 0.00 s, 5.1 kHz, 0 onsets/s"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "flowers pulled out of a vase, water drips, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-flowers-pulled-out-of-a-vase-wat-b5c0bd.wav: recipe/flowers_pulled_out_of_a_vase_water_drips (2.34 s, peak at 0.33 s, -14 LUFS, clean) [built]",
+    "built from: water/sizzle; bee/buzz; impact/suck (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 2.34 s, hit at 0.33 s, 7.5 kHz bright, 1.1 onsets/s; the nearest real design water/pour: 2.36 s, hit at 0.81 s, 3.3 kHz, 9.4 onsets/s"
+  ]
+}

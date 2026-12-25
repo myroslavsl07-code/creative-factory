@@ -1,0 +1,11 @@
+{
+  "sound": "claws scrape on stone, rubble",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-claws-scrape-on-stone-rubble-790e14.wav: delete/snip (0.66 s, peak at 0.39 s, -14 LUFS, clean) [scrape]",
+    "also: delete/sweep, break/rock, paper/crumple",
+    "not understood: claws, stone, rubble"
+  ]
+}

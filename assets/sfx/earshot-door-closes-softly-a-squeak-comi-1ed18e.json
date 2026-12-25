@@ -1,0 +1,11 @@
+{
+  "sound": "door closes softly, a squeak, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-door-closes-softly-a-squeak-comi-1ed18e.wav: door/shut (2.15 s, peak at 1.00 s, -20 LUFS, clean) [door closes]",
+    "also: door/close, door/opening, door/creak",
+    "not understood: squeak, comic"
+  ]
+}

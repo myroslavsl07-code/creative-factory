@@ -1,0 +1,11 @@
+{
+  "sound": "one light touch, a tiny glass click, then silence",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-one-light-touch-a-tiny-glass-cli-0a2c0a.wav: tick/glass (0.52 s, peak at 0.00 s, D6, -15 LUFS, clean) [touch, click]",
+    "not in this sound: silence",
+    "also: click/soft, tap/soft, tap/tone"
+  ]
+}

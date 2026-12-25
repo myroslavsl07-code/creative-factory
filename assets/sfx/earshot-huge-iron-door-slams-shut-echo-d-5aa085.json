@@ -1,0 +1,12 @@
+{
+  "sound": "huge iron door slams shut, echo dies in the dark",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-iron-door-slams-shut-echo-d-5aa085.wav: recipe/door_slam_hall (3.06 s, peak at 0.08 s, -20 LUFS, clean) [recipe]",
+    "built from: door/slam (under 3000 Hz); lock/latch (under 3000 Hz); boom/heavy (-3 semitones, under 250 Hz)",
+    "built from parts by the cookbook recipe door_slam_hall: no design of the catalogue is this sound; `earshot recipe door_slam_hall` prints the recipe to change; the nearest designs: boom/door, door/close, door/shut (sound=<id>)",
+    "as asked: far away (in a cathedral, duller and 6 dB softer)"
+  ]
+}

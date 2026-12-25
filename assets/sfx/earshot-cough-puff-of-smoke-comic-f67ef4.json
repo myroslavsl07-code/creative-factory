@@ -1,0 +1,11 @@
+{
+  "sound": "cough, puff of smoke, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-cough-puff-of-smoke-comic-f67ef4.wav: cough/person (1.98 s, peak at 0.32 s, -14 LUFS, clean) [cough]",
+    "also: hit/drop, jump/soft, cat/meow",
+    "not understood: puff, smoke, comic"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "one finger joint clicks, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-one-finger-joint-clicks-comic-d34de2.wav: recipe/one_finger_joint_clicks_comic (0.70 s, peak at 0.01 s, -18 LUFS, clean) [built]",
+    "built from: click/cursor; switch/small; fingers/drumming (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.70 s, hit at 0.01 s, 1.5 kHz bright, 8.9 onsets/s; the nearest real design snap/finger: 0.18 s, hit at 0.02 s, 5.7 kHz, 4 onsets/s"
+  ]
+}

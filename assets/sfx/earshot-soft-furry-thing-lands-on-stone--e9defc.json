@@ -1,0 +1,11 @@
+{
+  "sound": "soft furry thing lands on stone, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-soft-furry-thing-lands-on-stone--e9defc.wav: land/soft (0.30 s, peak at 0.03 s, -14 LUFS, clean) [lands on]",
+    "also: land/heavy, land/grass, tap/soft",
+    "not understood: furry, stone, comic"
+  ]
+}

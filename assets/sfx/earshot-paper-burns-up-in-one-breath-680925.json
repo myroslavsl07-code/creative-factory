@@ -1,0 +1,12 @@
+{
+  "sound": "paper burns up in one breath",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-paper-burns-up-in-one-breath-680925.wav: paper/ball (1.89 s, peak at 0.37 s, -16 LUFS, clean) [paper]",
+    "not in this sound: burns",
+    "also: paper/rip, paper/card, paper/crumple",
+    "not understood: breath"
+  ]
+}

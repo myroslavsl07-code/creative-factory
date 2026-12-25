@@ -1,0 +1,11 @@
+{
+  "sound": "wind roars in an open hatch",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wind-roars-in-an-open-hatch-601a99.wav: wind/open (12.00 s, peak at 4.49 s, -22 LUFS, seamless loop, clean) [open, wind]",
+    "also: wind/mountain, wind/gale, wind/trees",
+    "not understood: roars"
+  ]
+}

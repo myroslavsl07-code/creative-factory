@@ -1,0 +1,10 @@
+{
+  "sound": "crowd laughs loudly",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-crowd-laughs-loudly-08de83.wav: laugh/crowd (3.05 s, peak at 0.73 s, -14 LUFS, clean) [crowd laughs]",
+    "also: laugh/person, crowd/cheer, clap/group"
+  ]
+}

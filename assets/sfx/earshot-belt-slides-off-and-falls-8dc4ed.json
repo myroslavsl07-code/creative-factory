@@ -1,0 +1,11 @@
+{
+  "sound": "belt slides off and falls",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-belt-slides-off-and-falls-8dc4ed.wav: whoosh/pass (1.47 s, peak at 0.66 s, -14 LUFS, clean) [slides off]",
+    "also: whoosh_fast/whip, whoosh/soft, belt/buckle",
+    "not understood: belt"
+  ]
+}

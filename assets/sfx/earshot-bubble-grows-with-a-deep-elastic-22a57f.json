@@ -1,0 +1,12 @@
+{
+  "sound": "bubble grows with a deep elastic pop",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-bubble-grows-with-a-deep-elastic-22a57f.wav: pop/bubble (0.33 s, peak at 0.01 s, -14 LUFS, clean) [pop, bubble]",
+    "not in this sound: grows",
+    "also: pop/soft, underwater/deep, bubble/rise",
+    "not understood: elastic"
+  ]
+}

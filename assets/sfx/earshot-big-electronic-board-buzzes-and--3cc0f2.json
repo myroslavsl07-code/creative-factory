@@ -1,0 +1,12 @@
+{
+  "sound": "big electronic board buzzes and dies",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-big-electronic-board-buzzes-and--3cc0f2.wav: lose/descend (2.07 s, peak at 0.58 s, C5, glass_pluck, -14 LUFS, clean) [dies]",
+    "not in this sound: buzzes",
+    "also: ui/error_buzz, glitch/short, laser/beam",
+    "not understood: board"
+  ]
+}

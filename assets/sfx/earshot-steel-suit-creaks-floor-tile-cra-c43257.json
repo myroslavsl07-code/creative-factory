@@ -1,0 +1,11 @@
+{
+  "sound": "steel suit creaks, floor tile cracks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-steel-suit-creaks-floor-tile-cra-c43257.wav: floor/creak (1.35 s, peak at 0.73 s, -14 LUFS, clean) [floor, creaks]",
+    "also: door/open, door/creak, door/opening",
+    "not understood: suit, tile, cracks"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "steam boiler hisses and whistles",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-steam-boiler-hisses-and-whistles-e3c18f.wav: whistle/person (1.03 s, peak at 0.56 s, -14 LUFS, clean) [whistles]",
+    "also: whistle/referee, whoosh_fast/whistle, fall/air",
+    "not understood: steam, boiler, hisses"
+  ]
+}

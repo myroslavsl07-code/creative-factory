@@ -1,0 +1,11 @@
+{
+  "sound": "low growl of a giant beast, very close",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-low-growl-of-a-giant-beast-very--f7328a.wav: recipe/monster_growl (3.37 s, peak at 0.24 s, -14 LUFS, clean) [recipe]",
+    "built from: lion/roar (-9 semitones, under 3000 Hz); snore/person (-10 semitones); pig/oink (-15 semitones)",
+    "built from parts by the cookbook recipe monster_growl: no design of the catalogue is this sound; `earshot recipe monster_growl` prints the recipe to change; the nearest designs: close/drawer, close/door, book/close (sound=<id>)"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "train thunders past very close, wheels and wind",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-train-thunders-past-very-close-w-0575a6.wav: thunder/crack (7.00 s, peak at 0.45 s, -14 LUFS, clean) [thunders]",
+    "not in this sound: wind",
+    "also: thunder/roll, train/pass, thunder/clap",
+    "not understood: train, past, wheels"
+  ]
+}

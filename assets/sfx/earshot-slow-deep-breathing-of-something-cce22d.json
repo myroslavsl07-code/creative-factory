@@ -1,0 +1,12 @@
+{
+  "sound": "slow deep breathing of something huge under the ground",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-slow-deep-breathing-of-something-cce22d.wav: breath/pant (8.46 s, peak at 2.17 s, -14 LUFS, clean) [breathing]",
+    "also: explosion/huge, rumble/quake, reverse_swell/breath",
+    "not followed: \"slow\"; this sound has no control of its speed or ring and plays as designed",
+    "not understood: ground"
+  ]
+}

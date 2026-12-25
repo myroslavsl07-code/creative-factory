@@ -1,0 +1,11 @@
+{
+  "sound": "cricket chirps once, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-cricket-chirps-once-comic-d565f3.wav: night/crickets (20.00 s, peak at 6.51 s, -22 LUFS, seamless loop, clean) [cricket, chirps]",
+    "also: chirp/robin, jungle/night, glitch/chirp",
+    "not understood: comic"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "slow footsteps, each step hisses",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-slow-footsteps-each-step-hisses-59929c.wav: step/floorboard (3.96 s, peak at 3.25 s, -18 LUFS, clean) [footsteps]",
+    "played: a recording of the whole action (6 events); one event: events=1 or \"a single ...\"",
+    "also: step/heels, step/lawn, step/leaves",
+    "not understood: hisses"
+  ]
+}

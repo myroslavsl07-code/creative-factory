@@ -1,0 +1,10 @@
+{
+  "sound": "heavy chest of coins opens, coins ring",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-chest-of-coins-opens-coins-fd05fe.wav: chest/open (1.68 s, peak at 0.92 s, -14 LUFS, clean) [chest, opens, coins]",
+    "also: coin/flip, coin/drop, coins/handful"
+  ]
+}

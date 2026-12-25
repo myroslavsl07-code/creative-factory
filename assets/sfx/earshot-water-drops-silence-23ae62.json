@@ -1,0 +1,11 @@
+{
+  "sound": "water drops, silence",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-water-drops-silence-23ae62.wav: splash/small (0.64 s, peak at 0.00 s, -14 LUFS, clean) [water drops]",
+    "not in this sound: silence",
+    "also: room_tone/quiet, water/drop, water/pour"
+  ]
+}

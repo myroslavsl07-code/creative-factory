@@ -1,0 +1,11 @@
+{
+  "sound": "steam hisses on hot skin",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-steam-hisses-on-hot-skin-e8beb9.wav: steam_engine/chuff (6.07 s, peak at 2.58 s, -14 LUFS, clean) [steam hisses]",
+    "also: hit/slap, fall/air, bottle/open",
+    "not understood: hot, skin"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "deep first breath after a very long time",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-deep-first-breath-after-a-very-l-709909.wav: breath/pant (7.42 s, peak at 1.90 s, -14 LUFS, clean) [breath]",
+    "also: rise/air, reverse_swell/breath, rise/breath",
+    "not followed: \"long\"; say the length in seconds instead (\"0.3 seconds\")",
+    "not understood: first, time"
+  ]
+}

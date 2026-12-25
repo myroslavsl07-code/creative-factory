@@ -1,0 +1,12 @@
+{
+  "sound": "heavy metal badge put down",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-metal-badge-put-down-107082.wav: recipe/heavy_metal_badge_put_down (0.99 s, peak at 0.01 s, -15 LUFS, clean) [built]",
+    "built from: notify/knock; book/place; dumbbell/place (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.99 s, hit at 0.01 s, 1.1 kHz bright, 8.8 onsets/s; the nearest real design notify/knock: 0.44 s, hit at 0.01 s, 0.9 kHz, 8 onsets/s"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "candles go out one by one, heavy steps",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-candles-go-out-one-by-one-heavy--bcb92e.wav: send/swoosh (0.34 s, peak at 0.04 s, -17 LUFS, clean) [go out]",
+    "not in this sound: steps",
+    "also: step/metal, step/mud, step/floorboard",
+    "not understood: candles"
+  ]
+}

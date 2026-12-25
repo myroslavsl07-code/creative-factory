@@ -1,0 +1,11 @@
+{
+  "sound": "water drop hisses on hot metal",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-water-drop-hisses-on-hot-metal-70a279.wav: water/sizzle (1.19 s, peak at 0.11 s, -14 LUFS, clean) [hisses, hot, water drop]",
+    "also: splash/small, water/drop, water/pour",
+    "not followed: material metal; this sound has no material to set and plays as designed"
+  ]
+}

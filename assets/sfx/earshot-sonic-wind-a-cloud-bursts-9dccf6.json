@@ -1,0 +1,12 @@
+{
+  "sound": "sonic wind, a cloud bursts",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-sonic-wind-a-cloud-bursts-9dccf6.wav: wind/gale (20.00 s, peak at 12.95 s, -22 LUFS, seamless loop, clean) [wind]",
+    "not in this sound: bursts",
+    "also: wind/mountain, wind/open, wind/trees",
+    "not understood: sonic, cloud"
+  ]
+}

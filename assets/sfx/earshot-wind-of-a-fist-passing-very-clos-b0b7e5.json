@@ -1,0 +1,12 @@
+{
+  "sound": "wind of a fist passing very close",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wind-of-a-fist-passing-very-clos-b0b7e5.wav: recipe/wind_of_a_fist_passing_very_close (3.38 s, peak at 1.75 s, -14 LUFS, clean) [built]",
+    "built from: wind/gale (passing at 25 m/s); fall/air",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 3.38 s, hit at 1.75 s, 2.1 kHz bright, 2.5 onsets/s; the nearest real design whoosh_big/gust: 1.93 s, hit at 0.54 s, 2.2 kHz, 7.6 onsets/s"
+  ]
+}

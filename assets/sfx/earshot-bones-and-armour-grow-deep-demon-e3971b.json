@@ -1,0 +1,12 @@
+{
+  "sound": "bones and armour grow, deep demonic breath",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-bones-and-armour-grow-deep-demon-e3971b.wav: recipe/bones_and_armour_grow_deep_demonic_breat (6.09 s, peak at 1.55 s, -14 LUFS, clean) [built]",
+    "built from: breath/pant; explosion/huge; boom/deep (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 6.09 s, hit at 4.33 s, 3.7 kHz bright, 3 onsets/s; the nearest real design shield/block: 0.84 s, hit at 0.00 s, 1.8 kHz, 4 onsets/s"
+  ]
+}

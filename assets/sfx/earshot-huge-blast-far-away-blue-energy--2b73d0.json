@@ -1,0 +1,12 @@
+{
+  "sound": "huge blast far away, blue energy, the wave arrives",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-blast-far-away-blue-energy--2b73d0.wav: explosion/huge (4.23 s, peak at 0.04 s, -14 LUFS, clean) [blast]",
+    "not in this sound: wave, arrives",
+    "also: explosion/big, explosion/far, explosion/small",
+    "not understood: blue, energy"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sound": "rails hum softly, a train is far away",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-rails-hum-softly-a-train-is-far--6522ee.wav: train/pass (4.98 s, peak at 2.00 s, -14 LUFS, clean) [rails, train]",
+    "also: train/horn, pro_logo_sting/chirp_hum, city/distant"
+  ]
+}

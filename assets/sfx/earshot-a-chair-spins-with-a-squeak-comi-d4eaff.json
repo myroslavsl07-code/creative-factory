@@ -1,0 +1,12 @@
+{
+  "sound": "a chair spins with a squeak, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-chair-spins-with-a-squeak-comi-d4eaff.wav: recipe/a_chair_spins_with_a_squeak_comic (4.81 s, peak at 3.67 s, -14 LUFS, clean) [built]",
+    "built from: washing_machine/spin (-3 semitones, bent through +0, -2 semitones)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.81 s, hit at 3.83 s, 3.3 kHz bright, 2 onsets/s; the nearest real design washing_machine/spin: 20.00 s, hit at 12.40 s, 4.0 kHz, 3.2 onsets/s"
+  ]
+}

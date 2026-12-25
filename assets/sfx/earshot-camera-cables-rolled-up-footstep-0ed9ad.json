@@ -1,0 +1,12 @@
+{
+  "sound": "camera cables rolled up, footsteps leave",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-camera-cables-rolled-up-footstep-0ed9ad.wav: recipe/camera_cables_rolled_up_footsteps_leave (1.95 s, peak at 0.89 s, -14 LUFS, clean) [built]",
+    "built from: camera/shutter (4 times); step/leaves (4 times)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 1.95 s, hit at 1.22 s, 10.2 kHz bright, 6.6 onsets/s; the nearest real design step/leaves: 4.28 s, hit at 0.07 s, 10.6 kHz, 3.3 onsets/s"
+  ]
+}

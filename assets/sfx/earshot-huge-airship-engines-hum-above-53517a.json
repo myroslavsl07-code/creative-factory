@@ -1,0 +1,11 @@
+{
+  "sound": "huge airship engines hum above",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-airship-engines-hum-above-53517a.wav: impact/car (0.58 s, peak at 0.29 s, -16 LUFS, clean) [engines]",
+    "also: engine/chip, city/street, pro_logo_sting/chirp_hum",
+    "not understood: airship"
+  ]
+}

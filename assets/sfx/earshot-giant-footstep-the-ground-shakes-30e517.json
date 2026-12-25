@@ -1,0 +1,11 @@
+{
+  "sound": "giant footstep, the ground shakes",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-giant-footstep-the-ground-shakes-30e517.wav: recipe/giant_footsteps (4.68 s, peak at 3.34 s, -14 LUFS, clean) [recipe]",
+    "built from: step/concrete (-12 semitones, 4 times); heavy_drop/floor (-7 semitones, 4 times); rumble/quake (-3 semitones, 4 times)",
+    "built from parts by the cookbook recipe giant_footsteps: no design of the catalogue is this sound; `earshot recipe giant_footsteps` prints the recipe to change; the nearest designs: rumble/quake, step/mud, step/floorboard (sound=<id>)"
+  ]
+}

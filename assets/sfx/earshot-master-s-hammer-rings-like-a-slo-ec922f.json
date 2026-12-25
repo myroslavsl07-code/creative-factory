@@ -1,0 +1,11 @@
+{
+  "sound": "master's hammer rings like a slow melody, sparks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-master-s-hammer-rings-like-a-slo-ec922f.wav: coin/bright (0.79 s, peak at 0.09 s, B5, glockenspiel, -14 LUFS, clean) [rings]",
+    "also: note/coin, coin/soft, coin/drop",
+    "not understood: master, hammer, sparks"
+  ]
+}

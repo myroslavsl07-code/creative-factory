@@ -1,0 +1,11 @@
+{
+  "sound": "a spoon falls on the floor and rings",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-spoon-falls-on-the-floor-and-r-369763.wav: coin/drop (0.96 s, peak at 0.00 s, -14 LUFS, clean) [rings]",
+    "also: coin/cup, coin/bright, coin/soft",
+    "not understood: spoon, floor"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "rain falls on leaves, soft",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-rain-falls-on-leaves-soft-f97d41.wav: rain/leaves (12.00 s, peak at 6.71 s, -22 LUFS, seamless loop, clean) [leaves, rain]",
+    "also: rain/street, rain/water, rain/wood",
+    "not followed: \"soft\"; this sound has no control of its hardness and plays as designed"
+  ]
+}

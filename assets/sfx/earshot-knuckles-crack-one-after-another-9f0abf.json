@@ -1,0 +1,12 @@
+{
+  "sound": "knuckles crack one after another, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-knuckles-crack-one-after-another-9f0abf.wav: knuckles/crack (1.81 s, peak at 1.52 s, -21 LUFS, clean) [knuckles crack]",
+    "played: one event; the action: events=<n> or say it (\"footsteps\", \"knocking\", \"three knocks\")",
+    "also: slapstick/crack, thunder/clap, tap/knuckle",
+    "not understood: another, comic"
+  ]
+}

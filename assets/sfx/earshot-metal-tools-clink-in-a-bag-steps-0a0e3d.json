@@ -1,0 +1,12 @@
+{
+  "sound": "metal tools clink in a bag, steps",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-metal-tools-clink-in-a-bag-steps-0a0e3d.wav: recipe/metal_tools_clink_in_a_bag_steps (2.24 s, peak at 0.58 s, -15 LUFS, clean) [built]",
+    "built from: step/floorboard (4 times); bag/drop (4 times)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 2.24 s, hit at 0.06 s, 2.2 kHz bright, 7.2 onsets/s; the nearest real design glass/clink: 0.78 s, hit at 0.00 s, 2.8 kHz, 0 onsets/s"
+  ]
+}

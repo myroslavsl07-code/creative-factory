@@ -1,0 +1,11 @@
+{
+  "sound": "blanket cloth moved gently, soft hiss of burning",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-blanket-cloth-moved-gently-soft--4d81be.wav: fire/whoosh (1.73 s, peak at 0.26 s, -14 LUFS, clean) [burning]",
+    "also: fire/small, fire/camp, fire/large",
+    "not understood: blanket, cloth, moved, hiss"
+  ]
+}

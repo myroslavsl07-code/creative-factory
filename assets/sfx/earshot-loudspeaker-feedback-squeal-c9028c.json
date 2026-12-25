@@ -1,0 +1,12 @@
+{
+  "sound": "loudspeaker feedback squeal",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-loudspeaker-feedback-squeal-c9028c.wav: recipe/loudspeaker_feedback_squeal (2.62 s, peak at 0.47 s, -14 LUFS, clean) [built]",
+    "built from: tyres/screech (-3 semitones, bent through +0, -2 semitones)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 2.62 s, hit at 0.47 s, 1.5 kHz bright, 5.1 onsets/s; the nearest real design tyres/screech: 2.08 s, hit at 0.39 s, 2.0 kHz, 4.8 onsets/s"
+  ]
+}

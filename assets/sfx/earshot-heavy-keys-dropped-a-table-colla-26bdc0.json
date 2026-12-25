@@ -1,0 +1,12 @@
+{
+  "sound": "heavy keys dropped, a table collapses, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-keys-dropped-a-table-colla-26bdc0.wav: recipe/heavy_keys_dropped_a_table_collapses_com (5.34 s, peak at 0.11 s, -14 LUFS, clean) [built]",
+    "built from: key/table; fall/air; keys/bunch (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 5.34 s, hit at 0.11 s, 2.8 kHz bright, 2.6 onsets/s; the nearest real design key/table: 1.14 s, hit at 0.14 s, 7.5 kHz, 9.6 onsets/s"
+  ]
+}

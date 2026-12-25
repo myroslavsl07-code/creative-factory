@@ -1,0 +1,12 @@
+{
+  "sound": "heart monitor beeps slow down",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heart-monitor-beeps-slow-down-526f82.wav: recipe/heart_monitor_beeps_slow_down (8.10 s, peak at 2.16 s, -14 LUFS, clean) [built]",
+    "built from: heart/beat (-3 semitones, stretched 2 times); whoosh/deep (-3 semitones)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 8.10 s, hit at 2.15 s, 0.6 kHz bright, 9.9 onsets/s; the nearest real design heart/beat: 3.45 s, hit at 0.96 s, 0.8 kHz, 12.6 onsets/s"
+  ]
+}

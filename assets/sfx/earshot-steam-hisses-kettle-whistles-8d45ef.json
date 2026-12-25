@@ -1,0 +1,11 @@
+{
+  "sound": "steam hisses, kettle whistles",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-steam-hisses-kettle-whistles-8d45ef.wav: kettle/whistle (5.96 s, peak at 5.60 s, -14 LUFS, clean) [steam, kettle whistles]",
+    "also: steam_engine/chuff, kettle/boil, whistle/person",
+    "not understood: hisses"
+  ]
+}

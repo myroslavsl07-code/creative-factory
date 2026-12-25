@@ -1,0 +1,11 @@
+{
+  "sound": "a stamp hits paper",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-stamp-hits-paper-7fe1cb.wav: stamp/press (0.36 s, peak at 0.00 s, -18 LUFS, clean) [stamp, paper]",
+    "not in this sound: hits",
+    "also: paper/card, book/close, paper/ball"
+  ]
+}

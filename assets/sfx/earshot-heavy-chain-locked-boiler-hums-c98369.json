@@ -1,0 +1,11 @@
+{
+  "sound": "heavy chain locked, boiler hums",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-chain-locked-boiler-hums-c98369.wav: lock/key (0.89 s, peak at 0.58 s, -14 LUFS, clean) [locked]",
+    "also: chain/rattle, lock/latch, keys/jingle",
+    "not understood: chain, boiler"
+  ]
+}

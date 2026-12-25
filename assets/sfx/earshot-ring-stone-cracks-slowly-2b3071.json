@@ -1,0 +1,12 @@
+{
+  "sound": "ring stone cracks slowly",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-ring-stone-cracks-slowly-2b3071.wav: recipe/ring_stone_cracks_slowly (3.96 s, peak at 0.92 s, -14 LUFS, clean) [built]",
+    "built from: whoosh/deep (-3 semitones, stretched 2 times); stop/roll (-3 semitones)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 3.96 s, hit at 0.69 s, 0.7 kHz bright, 10.4 onsets/s; the nearest real design slapstick/crack: 0.57 s, hit at 0.01 s, 5.2 kHz, 0 onsets/s"
+  ]
+}

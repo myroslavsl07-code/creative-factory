@@ -1,0 +1,12 @@
+{
+  "sound": "huge glass roof shatters, a heavy landing",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-glass-roof-shatters-a-heavy-788856.wav: recipe/huge_glass_roof_shatters_a_heavy_landing (0.78 s, peak at 0.07 s, -15 LUFS, clean) [built]",
+    "built from: glass/break; hit/drop; boom/deep (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.78 s, hit at 0.07 s, 5.0 kHz bright, 15.6 onsets/s; the nearest real design land/heavy: 1.19 s, hit at 0.02 s, 0.6 kHz, 9 onsets/s"
+  ]
+}

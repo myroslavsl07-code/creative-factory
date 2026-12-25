@@ -1,0 +1,12 @@
+{
+  "sound": "swinging metal creaks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-swinging-metal-creaks-3524f7.wav: swing/creak (6.09 s, peak at 0.38 s, -14 LUFS, clean) [swinging, creaks]",
+    "played: one event; the action: events=<n> or say it (\"footsteps\", \"knocking\", \"three knocks\")",
+    "also: swing/blade, swing/heavy, door/opening",
+    "not followed: material metal; this sound has no material to set and plays as designed"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "shovel of soot, soft puff, cough",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-shovel-of-soot-soft-puff-cough-2f68b8.wav: recipe/shovel_of_soot_soft_puff_cough (1.98 s, peak at 0.32 s, -14 LUFS, clean) [built]",
+    "built from: cough/person; hit/drop; thump/appear (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 1.98 s, hit at 0.32 s, 3.9 kHz bright, 5.5 onsets/s; the nearest real design cough/person: 1.99 s, hit at 0.32 s, 3.9 kHz, 5 onsets/s"
+  ]
+}

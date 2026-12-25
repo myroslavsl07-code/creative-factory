@@ -1,0 +1,12 @@
+{
+  "sound": "glass rain on stone",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-glass-rain-on-stone-ea610a.wav: rain/window (12.00 s, peak at 8.98 s, -22 LUFS, seamless loop, clean) [rain]",
+    "no glass rain on stone: rain/window is the nearest surface; also: rain/street (summer rain falling on a terrace), rain/leaves (soft rain falling on leaves), rain/roof (rain drumming on a roof). Name one with sound=<id>",
+    "not followed: material glass; this sound has no material to set and plays as designed",
+    "not understood: stone"
+  ]
+}

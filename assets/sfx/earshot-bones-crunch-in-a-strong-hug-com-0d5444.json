@@ -1,0 +1,12 @@
+{
+  "sound": "bones crunch in a strong hug, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-bones-crunch-in-a-strong-hug-com-0d5444.wav: recipe/bones_crunch_in_a_strong_hug_comic (5.24 s, peak at 0.01 s, -14 LUFS, clean) [built]",
+    "built from: explosion/huge; apple/bite; wind/gale (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 5.24 s, hit at 0.01 s, 1.3 kHz bright, 5.3 onsets/s; the nearest real design explosion/huge: 3.96 s, hit at 0.01 s, 1.7 kHz, 12.5 onsets/s"
+  ]
+}

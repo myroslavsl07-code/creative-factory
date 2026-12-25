@@ -1,0 +1,12 @@
+{
+  "sound": "stone fingers bend with a creak, snap back",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-stone-fingers-bend-with-a-creak--00b48e.wav: recipe/stone_fingers_bend_with_a_creak_snap_bac (7.01 s, peak at 3.75 s, -15 LUFS, clean) [built]",
+    "built from: door/creak (-3 semitones, stretched 2 times); fingers/drumming (-3 semitones)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 7.01 s, hit at 3.73 s, 1.3 kHz bright, 3.1 onsets/s; the nearest real design door/creak: 3.02 s, hit at 1.66 s, 1.6 kHz, 4.5 onsets/s"
+  ]
+}

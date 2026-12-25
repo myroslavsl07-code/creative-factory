@@ -1,0 +1,11 @@
+{
+  "sound": "cheerful broadcast jingle",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-cheerful-broadcast-jingle-fad062.wav: bed/playful (15.56 s, peak at 1.00 s, C3, muted_guitar, -17 LUFS, seamless loop, clean) [jingle]",
+    "also: bed/warm, bed/creak, bed/8bit",
+    "not understood: broadcast"
+  ]
+}

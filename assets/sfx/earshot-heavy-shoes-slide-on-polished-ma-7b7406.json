@@ -1,0 +1,11 @@
+{
+  "sound": "heavy shoes slide on polished marble, squeak",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-shoes-slide-on-polished-ma-7b7406.wav: slide/panel (0.63 s, peak at 0.17 s, -14 LUFS, clean) [slide]",
+    "also: swipe/cloth, swipe/flick, swipe/glide",
+    "not understood: shoes, polished, marble, squeak"
+  ]
+}

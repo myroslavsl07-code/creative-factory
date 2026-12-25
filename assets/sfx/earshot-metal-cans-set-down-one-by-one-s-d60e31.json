@@ -1,0 +1,12 @@
+{
+  "sound": "metal cans set down one by one, soft clinks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-metal-cans-set-down-one-by-one-s-d60e31.wav: glass/set (0.34 s, peak at 0.00 s, -15 LUFS, clean) [set, clinks]",
+    "also: glass/clink, note/wine_glass, cup/set",
+    "not followed: material metal; this sound has no material to set and plays as designed",
+    "not understood: cans"
+  ]
+}

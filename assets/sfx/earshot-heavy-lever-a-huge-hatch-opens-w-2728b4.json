@@ -1,0 +1,12 @@
+{
+  "sound": "heavy lever, a huge hatch opens, wind roars in",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-lever-a-huge-hatch-opens-w-2728b4.wav: recipe/heavy_lever_a_huge_hatch_opens_wind_roar (5.25 s, peak at 0.13 s, -22 LUFS, clean) [built]",
+    "built from: door/opening; fire/camp; underwater/deep (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 5.25 s, hit at 0.12 s, 2.2 kHz bright, 5.9 onsets/s; the nearest real design door/opening: 3.05 s, hit at 0.18 s, 2.1 kHz, 6.7 onsets/s"
+  ]
+}

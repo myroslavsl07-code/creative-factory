@@ -1,0 +1,12 @@
+{
+  "sound": "slow war drum starts a race",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-slow-war-drum-starts-a-race-2ce799.wav: sticks/count (0.16 s, peak at 0.00 s, -21 LUFS, clean) [starts, drum]",
+    "also: kick/soft, tom/mid, kick/deep",
+    "not followed: \"slow\"; this sound has no control of its speed and plays as designed",
+    "not understood: war"
+  ]
+}

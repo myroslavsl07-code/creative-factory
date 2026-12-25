@@ -1,0 +1,12 @@
+{
+  "sound": "huge old machine falls apart piece by piece",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-old-machine-falls-apart-pie-cdf063.wav: space_hum/ship (12.00 s, peak at 8.42 s, -22 LUFS, seamless loop, clean) [machine]",
+    "not in this sound: falls apart",
+    "also: washing_machine/spin, break/crate, break/glass",
+    "not followed: \"huge\"; this sound has no control of its strength and plays as designed"
+  ]
+}

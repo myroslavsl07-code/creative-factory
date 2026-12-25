@@ -1,0 +1,11 @@
+{
+  "sound": "old film projector clicks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-old-film-projector-clicks-c34696.wav: recipe/film_projector (3.05 s, peak at 0.74 s, -14 LUFS, clean) [recipe]",
+    "built from: clock/mechanical (+5 semitones, 48 times); drill/electric (-12 semitones, under 1500 Hz)",
+    "built from parts by the cookbook recipe film_projector: no design of the catalogue is this sound; `earshot recipe film_projector` prints the recipe to change; the nearest designs: switch/small, click/cursor, pen/click (sound=<id>)"
+  ]
+}

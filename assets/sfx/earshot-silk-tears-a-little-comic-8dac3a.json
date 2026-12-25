@@ -1,0 +1,11 @@
+{
+  "sound": "silk tears a little, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-silk-tears-a-little-comic-8dac3a.wav: baby/cry (2.95 s, peak at 0.23 s, -14 LUFS, clean) [tears]",
+    "also: paper/tear, sofa/sit, train/horn",
+    "not understood: silk, comic"
+  ]
+}

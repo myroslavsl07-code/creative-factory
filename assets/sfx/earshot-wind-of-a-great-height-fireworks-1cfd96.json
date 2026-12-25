@@ -1,0 +1,12 @@
+{
+  "sound": "wind of a great height, fireworks far away",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wind-of-a-great-height-fireworks-1cfd96.wav: wind/gale (20.00 s, peak at 4.46 s, -22 LUFS, seamless loop, clean) [wind]",
+    "not in this sound: fireworks",
+    "also: wind/mountain, wind/open, wind/trees",
+    "a start from parts: earshot make --recipe fireworks (a sketch of fireworks bursting in the sky; `earshot recipe fireworks` prints it to change)"
+  ]
+}

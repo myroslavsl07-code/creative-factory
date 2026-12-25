@@ -1,0 +1,12 @@
+{
+  "sound": "metal handle breaks off, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-metal-handle-breaks-off-comic-4cf66e.wav: break/crate (0.55 s, peak at 0.02 s, -14 LUFS, clean) [breaks]",
+    "also: break/glass, break/rock, hit/crit",
+    "not followed: material metal; this sound has no material to set and plays as designed",
+    "not understood: handle, comic"
+  ]
+}

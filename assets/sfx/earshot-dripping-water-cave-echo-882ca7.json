@@ -1,0 +1,11 @@
+{
+  "sound": "dripping water, cave echo",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-dripping-water-cave-echo-882ca7.wav: water/drop (0.42 s, peak at 0.01 s, -15 LUFS, clean) [dripping]",
+    "also: water/pour, drip/bloop, drip/bubble",
+    "not understood: cave"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "giant splash into the sea, water column",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-giant-splash-into-the-sea-water--1876c6.wav: splash/plunge (0.89 s, peak at 0.16 s, -17 LUFS, audit: 125 ms of build before the hit (a lead-in stacked onto it)) [water, splash]",
+    "also: splash/small, splash/big, underwater/deep",
+    "not understood: column"
+  ]
+}

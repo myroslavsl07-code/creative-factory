@@ -1,0 +1,12 @@
+{
+  "sound": "the giant falls, long rumble, mud splash",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-the-giant-falls-long-rumble-mud--5c3040.wav: rumble/quake (2.00 s, peak at 0.77 s, -18 LUFS, seamless loop, clean) [rumble]",
+    "not in this sound: splash",
+    "also: splash/plunge, splash/big, splash/small",
+    "not understood: mud"
+  ]
+}

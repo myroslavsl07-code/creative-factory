@@ -1,0 +1,12 @@
+{
+  "sound": "one crutch knocks on stone, then complete silence",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-one-crutch-knocks-on-stone-then--6f4cdd.wav: room_tone/quiet (20.00 s, peak at 11.06 s, -22 LUFS, seamless loop, clean) [silence]",
+    "not in this sound: knocks, complete",
+    "also: complete/shutter, success/shutter, knock/door",
+    "not understood: crutch, stone"
+  ]
+}

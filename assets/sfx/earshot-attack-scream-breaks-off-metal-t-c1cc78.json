@@ -1,0 +1,12 @@
+{
+  "sound": "attack scream breaks off, metal turns to sand",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-attack-scream-breaks-off-metal-t-c1cc78.wav: hit/crit (0.59 s, peak at 0.02 s, -14 LUFS, clean) [attack, breaks]",
+    "also: scream/person, break/crate, break/glass",
+    "not followed: material metal; this sound has no material to set and plays as designed",
+    "not understood: scream, turns, sand"
+  ]
+}

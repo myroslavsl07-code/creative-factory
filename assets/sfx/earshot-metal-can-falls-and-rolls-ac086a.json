@@ -1,0 +1,11 @@
+{
+  "sound": "metal can falls and rolls",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-metal-can-falls-and-rolls-ac086a.wav: stop/roll (1.26 s, peak at 0.15 s, -14 LUFS, clean) [rolls, downlifter]",
+    "also: fall/air, dice/roll, downlifter/air_fall",
+    "not followed: material metal; this sound has no material to set and plays as designed"
+  ]
+}

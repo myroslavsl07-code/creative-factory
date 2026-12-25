@@ -1,0 +1,11 @@
+{
+  "sound": "swimming in the air, comic splashes of wind",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-swimming-in-the-air-comic-splash-c6d363.wav: splash/big (1.34 s, peak at 0.00 s, -18 LUFS, clean) [swimming]",
+    "also: splash/plunge, splash/small, underwater/deep",
+    "not understood: air, comic"
+  ]
+}

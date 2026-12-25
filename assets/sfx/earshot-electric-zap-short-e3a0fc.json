@@ -1,0 +1,12 @@
+{
+  "sound": "electric zap, short",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-electric-zap-short-e3a0fc.wav: recipe/electric_zap_short (0.29 s, peak at 0.06 s, -14 LUFS, clean) [built]",
+    "built from: hit/drop; thump/appear; flick/thin (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.29 s, hit at 0.07 s, 1.8 kHz bright, 4 onsets/s; the nearest real design zap/laser: 0.51 s, hit at 0.01 s, 0.9 kHz, 0 onsets/s"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "wooden door waved in the air, comic wobble",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wooden-door-waved-in-the-air-com-0c0be9.wav: door/creak (3.02 s, peak at 1.67 s, -15 LUFS, clean) [door]",
+    "also: door/shut, door/close, door/open",
+    "not understood: air, comic, wobble"
+  ]
+}

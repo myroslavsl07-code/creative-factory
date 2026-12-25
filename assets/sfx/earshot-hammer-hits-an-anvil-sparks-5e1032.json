@@ -1,0 +1,12 @@
+{
+  "sound": "hammer hits an anvil, sparks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-hammer-hits-an-anvil-sparks-5e1032.wav: hammer/nail (2.17 s, peak at 1.13 s, -23 LUFS, clean) [hammer, hits]",
+    "played: one event; the action: events=<n> or say it (\"footsteps\", \"knocking\", \"three knocks\")",
+    "also: swing/heavy, hammer/drop, anvil/strike",
+    "not understood: sparks"
+  ]
+}

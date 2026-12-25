@@ -1,0 +1,12 @@
+{
+  "sound": "fast series of fist blocks, metal sparks",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-fast-series-of-fist-blocks-metal-37da06.wav: recipe/fast_series_of_fist_blocks_metal_sparks (0.38 s, peak at 0.06 s, -15 LUFS, clean) [built]",
+    "built from: shine/match; hit/drop; whoosh/fast (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.38 s, hit at 0.06 s, 5.9 kHz bright, 4 onsets/s; the nearest real design hit/metal: 0.82 s, hit at 0.01 s, 1.6 kHz, 1.4 onsets/s"
+  ]
+}

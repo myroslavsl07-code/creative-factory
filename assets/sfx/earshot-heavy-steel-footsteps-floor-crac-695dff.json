@@ -1,0 +1,11 @@
+{
+  "sound": "heavy steel footsteps, floor cracks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-steel-footsteps-floor-crac-695dff.wav: step/metal (0.44 s, peak at 0.01 s, -14 LUFS, clean) [floor, footsteps]",
+    "also: step/floorboard, step/heels, step/tile",
+    "not understood: cracks"
+  ]
+}

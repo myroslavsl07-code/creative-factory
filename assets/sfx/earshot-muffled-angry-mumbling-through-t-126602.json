@@ -1,0 +1,12 @@
+{
+  "sound": "muffled angry mumbling through tape, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-muffled-angry-mumbling-through-t-126602.wav: recipe/muffled_angry_mumbling_through_tape_comi (5.83 s, peak at 1.42 s, -14 LUFS, clean) [built]",
+    "built from: tape/roll; bear/growl; cat/hiss (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 5.83 s, hit at 1.57 s, 4.3 kHz bright, 3.7 onsets/s; the nearest real design tape/roll: 3.03 s, hit at 1.57 s, 6.2 kHz, 5 onsets/s"
+  ]
+}

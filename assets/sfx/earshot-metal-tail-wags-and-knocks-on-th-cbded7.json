@@ -1,0 +1,12 @@
+{
+  "sound": "metal tail wags and knocks on the floor, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-metal-tail-wags-and-knocks-on-th-cbded7.wav: recipe/metal_tail_wags_and_knocks_on_the_floor (4.79 s, peak at 0.03 s, -14 LUFS, clean) [built]",
+    "built from: door/knock (4 times); explosion/huge (4 times)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.79 s, hit at 0.37 s, 1.5 kHz bright, 7.5 onsets/s; the nearest real design door/knock: 0.95 s, hit at 0.52 s, 1.1 kHz, 6.6 onsets/s"
+  ]
+}

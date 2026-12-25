@@ -1,0 +1,12 @@
+{
+  "sound": "broken gadget clicks, no power, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-broken-gadget-clicks-no-power-co-7fc5b0.wav: recipe/broken_gadget_clicks_no_power_comic (1.65 s, peak at 0.12 s, -17 LUFS, clean) [built]",
+    "built from: switch/small; glass/break; plate/break (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 1.65 s, hit at 0.12 s, 4.4 kHz bright, 8 onsets/s; the nearest real design switch/small: 0.40 s, hit at 0.12 s, 5.0 kHz, 8 onsets/s"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "eerie low beam hum, sharp stab",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-eerie-low-beam-hum-sharp-stab-84bb52.wav: laser/beam (1.00 s, peak at 0.19 s, -14 LUFS, seamless loop, clean) [beam, hum]",
+    "also: laser/pulse, zap/laser, stab/chord",
+    "not understood: stab"
+  ]
+}

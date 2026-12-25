@@ -1,0 +1,12 @@
+{
+  "sound": "bare feet run in a long empty corridor, echo",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-bare-feet-run-in-a-long-empty-co-13168f.wav: cafe/busy (20.00 s, peak at 12.05 s, -22 LUFS, seamless loop, clean) [bare]",
+    "not in this sound: run",
+    "also: step/gravel, step/mud, step/puddle",
+    "not followed: \"long\"; say the length in seconds instead (\"0.3 seconds\")"
+  ]
+}

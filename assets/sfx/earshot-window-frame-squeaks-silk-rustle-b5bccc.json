@@ -1,0 +1,11 @@
+{
+  "sound": "window frame squeaks, silk rustles, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-window-frame-squeaks-silk-rustle-b5bccc.wav: paper/ball (1.89 s, peak at 0.37 s, -16 LUFS, clean) [rustles]",
+    "also: paper/rip, paper/card, paper/crumple",
+    "not understood: window, frame, squeaks, silk, comic"
+  ]
+}

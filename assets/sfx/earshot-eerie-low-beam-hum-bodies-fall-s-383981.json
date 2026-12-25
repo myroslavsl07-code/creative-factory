@@ -1,0 +1,11 @@
+{
+  "sound": "eerie low beam hum, bodies fall softly in mud",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-eerie-low-beam-hum-bodies-fall-s-383981.wav: zap/laser (0.58 s, peak at 0.00 s, A4, -14 LUFS, clean) [bodies, beam]",
+    "also: laser/beam, laser/pulse, pro_logo_sting/zap_bloom",
+    "not understood: mud"
+  ]
+}

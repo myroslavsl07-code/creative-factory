@@ -1,0 +1,12 @@
+{
+  "sound": "heavy slow drag, floor beams creak",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-slow-drag-floor-beams-crea-c1b31a.wav: floor/creak (1.69 s, peak at 0.92 s, -14 LUFS, clean) [floor, creak]",
+    "not in this sound: drag, beams",
+    "also: door/slide, laser/beam, slide/panel",
+    "not followed: \"slow\"; this sound has no control of its speed or ring and plays as designed"
+  ]
+}

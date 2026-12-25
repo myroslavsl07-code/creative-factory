@@ -1,0 +1,11 @@
+{
+  "sound": "water drops in an empty locker room",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-water-drops-in-an-empty-locker-r-273f31.wav: splash/small (0.64 s, peak at 0.00 s, -14 LUFS, clean) [water drops]",
+    "also: water/drop, water/pour, drip/bloop",
+    "not understood: empty, locker"
+  ]
+}

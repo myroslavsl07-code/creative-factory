@@ -1,0 +1,12 @@
+{
+  "sound": "running through mud and branches",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-running-through-mud-and-branches-a84bfc.wav: step/mud (2.98 s, peak at 1.44 s, -15 LUFS, clean) [mud, running]",
+    "played: a recording of the whole action (5 events); one event: events=1 or \"a single ...\"",
+    "also: step/grass, step/gravel, step/metal",
+    "not understood: branches"
+  ]
+}

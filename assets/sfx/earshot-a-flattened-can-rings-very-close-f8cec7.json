@@ -1,0 +1,12 @@
+{
+  "sound": "a flattened can rings very close, then silence",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-flattened-can-rings-very-close-f8cec7.wav: coin/bright (0.69 s, peak at 0.07 s, B5, glockenspiel, -14 LUFS, clean) [rings]",
+    "not in this sound: silence",
+    "also: coin/soft, room_tone/quiet, coin/drop",
+    "not understood: flattened"
+  ]
+}

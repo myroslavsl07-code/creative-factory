@@ -1,0 +1,12 @@
+{
+  "sound": "a photo card falls into a metal bin",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-photo-card-falls-into-a-metal--e164de.wav: paper/ball (1.89 s, peak at 0.37 s, -16 LUFS, clean) [bin, card]",
+    "also: paper/rip, paper/crumple, paper/tear",
+    "not followed: material metal; this sound has no material to set and plays as designed",
+    "not understood: photo"
+  ]
+}

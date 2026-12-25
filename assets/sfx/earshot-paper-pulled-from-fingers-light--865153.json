@@ -1,0 +1,12 @@
+{
+  "sound": "paper pulled from fingers, light whoosh, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-paper-pulled-from-fingers-light--865153.wav: paper/ball (1.69 s, peak at 0.33 s, -15 LUFS, clean) [paper]",
+    "not in this sound: whoosh",
+    "also: paper/rip, paper/card, paper/crumple",
+    "not understood: pulled, fingers, comic"
+  ]
+}
