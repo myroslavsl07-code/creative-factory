@@ -1,25 +1,16 @@
-# Серия 14 «Чей это рюкзак?». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
 id: s1e14
 title: Чей это рюкзак?
 goal: ''
 hook_title: false
-hold_sec: 1.2
+hold_sec: 1.6
 hero_name: Ли Яо
-facts:
-- '58'
-- '90'
+facts: ['58', '90']
 season:
   day: '58'
   top_line: В нём живёт мертвец. За помощь забирает по куску тела
   corner: ладонь, под ней «ОСТАЛОСЬ 58 ДНЕЙ», четыре чёрных пальца
   cover_scene: 4
-  new_art:
-  - девяносто человек с мечами
-  - стальной шар из мечей с хозяевами
-  - холм со штабом
-  - бомба в рюкзаке
-  - рубка корабля с экранами
-  - шерсть под травой
+  new_art: [девяносто человек с мечами, стальной шар из мечей с хозяевами, холм со штабом, бомба в рюкзаке, рубка корабля с экранами, шерсть под травой]
   caption: Он сам починил им эти мечи
   est_sec: 60
 scenes:
@@ -27,14 +18,71 @@ scenes:
   place: forge
   text: Он сам починил им эти мечи.
   voice_direct: Fast, breathless, a disaster is running at us.
-  look: Общий. Из джунглей стеной бегут девяносто человек с поднятыми мечами. Крупнее всего спина Ли Яо на переднем плане, он стоит один и в левой руке
-    держит пульт.
+  look: Общий. Из джунглей стеной бегут девяносто человек с поднятыми мечами. Крупнее всего спина Ли Яо на переднем плане, он стоит один и в левой руке держит пульт.
   sfx:
-  - sound: big crowd runs and yells, blades ring
-    level: 8.0
+  - {sound: 'night jungle, steady crickets, soft wind', at: 0, level: 20, dur: 13.7, loop: true}
+  - {sound: 'big crowd runs and yells, blades ring', at: 0, level: 8.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: army
+    params:
+      season:
+        lines: [В НЕМ ЖИВЕТ МЕРТВЕЦ, ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА]
+        icon:
+          k: palm
+          dead: [1, 1, 1, 1, 0]
+          text: ОСТАЛОСЬ 58 ДНЕЙ
+      place: jungle_night
+      fg: false
+      cam:
+      - - 0
+        - {x: 122, y: 204, z: 1.38}
+      - - 0.04
+        - {x: 132, y: 219, z: 1.08}
+        - 2.4
+      wind: 1.3
+      gusts:
+      - [0.9, -1.2, 0.8]
+      cast:
+      - id: liyao_packb
+        as: ly
+        x: 103
+        gy: 494
+        s: 0.5
+        dir: back
+        dirs:
+        - [0.98, away, 0.34]
+        emo: calm
+        emos:
+        - [1.14, hope, 0.16]
+        look:
+        - [0, fwd]
+        - - 1.0
+          - [1.18, 0.0]
+          - 0.34
+        - - 1.66
+          - [1.02, 0.08]
+          - 0.3
+        talk: 0
+        pose: stand
+        hold: remote
+        holdHand: L
+        holdS: 1.6
+        poses:
+        - [0.08, stand+hideup14, 0.4]
+      fx:
+      - k: army
+        z: back
+        cut: [0, 0.1]
+        near: 3.5
+        n: 100
+        v: 1.3
+      - k: army
+        z: mid
+        cut: [0.1, 1]
+        near: 3.5
+        n: 100
+        v: 1.3
 - kind: screen
   place: forge
   speaker: li_yao
@@ -43,14 +91,60 @@ scenes:
   look: Крупно. Ли Яо кланяется и большим пальцем левой руки жмёт кнопку.
   sfx:
   - sound: big button click, power surge
-    at:
-      word: качество
-      edge: end
-      shift: -0.05
-    level: 8.0
+    at: {word: качество, edge: end, shift: -0.05}
+    level: 6.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: sorry
+    params:
+      place: forge
+      fg: false
+      cam:
+      - - 0
+        - {x: 153, y: 189, z: 2.2}
+      - - 0.05
+        - {x: 150, y: 189, z: 2.36}
+        - 1.2
+      cast:
+      - id: liyao_pack
+        as: ly
+        x: 158
+        dir: -1
+        hold: remote
+        holdHand: L
+        emo: worry
+        look:
+        - - 0
+          - [-0.9, 0.1]
+        - - {word: за, shift: -0.1}
+          - [-0.5, 0.5]
+        pose: stand+remN14+chestF
+        poses:
+        - [0.08, sorry14+remN14+chestF, 0.26]
+        - - {word: за, shift: -0.2}
+          - stand+phoneN+chestF
+          - 0.26
+        emos:
+        - - {word: за, shift: 0.02}
+          - sly
+          - 0.12
+      fx:
+      - {k: sign14, z: back, poster: 0.6}
+      then:
+      - at: {word: качество, shift: 0.06}
+        place: forge
+        fg: false
+        cam:
+        - - 0
+          - {x: 207, y: 214, z: 2.1}
+        - - {word: качество, shift: 0.06}
+          - {x: 207, y: 214, z: 2.2}
+          - 0.9
+        cast: []
+        props:
+        - k: press14
+          t: {word: качество, edge: end, shift: -0.05}
+          ord: 900
 - kind: screen
   place: forge
   speaker: gang
@@ -59,11 +153,178 @@ scenes:
   voice_level: 2.0
   look: Общий. Мечи дёргаются все в одну сторону. Парень едет за своим клинком пятками по земле, как за огромной собакой, за ним второй, третий.
   sfx:
-  - sound: magnetic hum, metal starts to fly together
+  - {sound: 'magnetic hum, metal starts to fly together', at: 0, level: 9.0}
+  - {sound: 'shoes drag over wet stones, faster and faster', at: 0.1, level: 12.0, dur: 1.5}
+  - sound: sword hilt caught in a hand, quick whoosh rising
+    at: {word: Стоять, shift: 0.1}
     level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: drag
+    params:
+      place: jungle_night
+      fg: false
+      cam:
+      - - 0
+        - {x: 101, y: 206, z: 1.34}
+      - - 0.05
+        - {x: 118, y: 206, z: 1.3}
+        - 0.9
+      - - {word: Фу, shift: -0.02}
+        - {x: 150, y: 205, z: 1.24}
+        - 0.72
+      cast:
+      - id: gang_c
+        as: g1
+        way:
+        - [0, 104, 318, 0.29]
+        - [0.13, 104, 318, 0.29]
+        - [0.42, 122, 318, 0.29]
+        - [0.7, 126, 318, 0.29]
+        - [1.13, 126, 318, 0.29]
+        - [1.32, 154, 318, 0.29]
+        - [1.86, 178, 318, 0.29]
+        gait: fly
+        dir: 1
+        pose: leash
+        poses:
+        - - {word: Меч, shift: -0.07}
+          - leashB
+          - 0.1
+        - [0.56, leash, 0.14]
+        - [0.74, scold14, 0.16]
+        - [1.12, leashB, 0.09]
+        hold: blade14
+        emo: shock
+        emos:
+        - [0.7, rage, 0.1]
+        - [1.18, fear, 0.08]
+        look:
+        - [0, fwd]
+        - - 0.72
+          - [0.8, 0.35]
+        - [1.18, fwd]
+        ord: 330
+      - id: gang_b
+        as: g2
+        way:
+        - [0, -70, 306, 0.25]
+        - [0.5, -50, 306, 0.25]
+        - [1.86, 52, 306, 0.25]
+        gait: fly
+        dir: 1
+        pose: leash
+        hold: blade14
+        emo: shout
+        look: fwd
+        ord: 306
+      - id: gang_a
+        as: g3
+        way:
+        - [0, 168, 288, 0.2]
+        - [0.3, 170, 288, 0.2]
+        - [0.75, 190, 286, 0.2]
+        - [1.2, 226, 246, 0.2]
+        - [1.86, 282, 204, 0.2]
+        gait: fly
+        dir: 1
+        pose: leash
+        poses:
+        - [0.74, leashair, 0.2]
+        holds:
+        - [0, blade14]
+        - [0.8, bladeup]
+        emo: shock
+        look: fwd
+        ord: 300
+      fx:
+      - {k: drag14, z: mid, y0: 246, y1: 286, s0: 0.085, s1: 0.14, n: 20, ax: 150}
+      - k: plough14
+        z: mid
+        who: g1
+        t: [0.13, 1.86]
+      - {k: dust, x: 122, y: 320, t: 0.2, w: 40}
+      - {k: dust, x: 158, y: 320, t: 1.18, w: 50}
+      - {k: dust, x: 186, y: 320, t: 1.5, w: 46}
+      then:
+      - at: {word: Стоять, shift: -0.05}
+        place: jungle_night
+        fg: false
+        cam:
+        - - 0
+          - {x: 134, y: 212, z: 1.16}
+        - - {word: Стоять, shift: -0.05}
+          - {x: 154, y: 202, z: 1.28}
+          - 1.0
+        wind: 1.4
+        gusts:
+        - [2.4, -1.6, 0.6]
+        cast:
+        - id: gang_c
+          as: g1
+          way:
+          - [0, 82, 388, 0.34]
+          - [1.86, 82, 388, 0.34]
+          - [2.35, 116, 356, 0.34]
+          - [2.87, 134, 336, 0.34]
+          gait: fly
+          dir: 1
+          emo: fear
+          look:
+          - [0, fwd]
+          - [2.05, cam, 0.12]
+          hold: bladeup
+          pose: leashup14A
+          poses:
+          - [1.98, leashup14B, 0.14]
+          - [2.12, leashup14A, 0.14]
+          - [2.26, leashup14B, 0.14]
+          - [2.4, leashup14A, 0.14]
+          - [2.54, leashup14B, 0.14]
+          - [2.68, leashup14A, 0.14]
+          noshadow: 1
+          ord: 400
+        - id: gang_b
+          as: g2
+          way:
+          - [0, 214, 262, 0.15]
+          - [1.86, 214, 262, 0.15]
+          - [2.87, 262, 214, 0.15]
+          gait: fly
+          dir: 1
+          emo: shout
+          look: fwd
+          hold: bladeup
+          pose: leashup14B
+          poses:
+          - [2.05, leashup14A, 0.14]
+          - [2.2, leashup14B, 0.14]
+          - [2.35, leashup14A, 0.14]
+          - [2.5, leashup14B, 0.14]
+          noshadow: 1
+          ord: 300
+        - id: gang_a
+          as: g3
+          way:
+          - [0, 44, 312, 0.13]
+          - [1.86, 44, 312, 0.13]
+          - [2.87, 92, 268, 0.13]
+          gait: fly
+          dir: 1
+          emo: shock
+          look: fwd
+          hold: bladeup
+          pose: leashup14A
+          poses:
+          - [2.0, leashup14B, 0.14]
+          - [2.15, leashup14A, 0.14]
+          - [2.3, leashup14B, 0.14]
+          - [2.45, leashup14A, 0.14]
+          noshadow: 1
+          ord: 299
+        fx:
+        - {k: drag14, z: back, y0: 240, y1: 262, s0: 0.07, s1: 0.1, n: 12, t: 0.9, ax: 140}
+        - {k: past14, z: front, t: 1.86}
 - kind: screen
   place: forge
   speaker: thug
@@ -71,15 +332,62 @@ scenes:
   voice_direct: A huge man who is afraid of heights, squeals.
   voice_level: 1.0
   pause_after: 0.4
-  look: Общий, главный кадр. Над поляной висит стальной шар из девяноста мечей размером с дом. На нём, как игрушки на ёлке, болтаются хозяева, каждый держится
-    за свою рукоятку.
+  look: Общий, главный кадр. Над поляной висит стальной шар из девяноста мечей размером с дом. На нём, как игрушки на ёлке, болтаются хозяева, каждый держится за свою рукоятку.
   sfx:
-  - sound: ninety swords clang together into one ball
-    at: 0.02
-    level: 7.0
+  - {sound: ninety swords clang together into one ball, at: 0.02, level: 7.0}
+  - {sound: electric arcs crackle around a fist, at: 0.3, level: 14.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: ball
+    params:
+      place: jungle_night
+      fg: false
+      cam:
+      - - 0
+        - {x: 138, y: 186, z: 1.42}
+      - - 0.05
+        - {x: 136, y: 204, z: 1.14}
+        - 2.0
+      flash: 0.02
+      cast:
+      - {id: liyao_pack, as: ly, x: 58, gy: 306, s: 0.085, dir: 1, pose: phone, hold: remote, holdHand: L, look: up, emo: grin, noshadow: 1}
+      - id: gang_b
+        as: tg
+        way:
+        - [0, 146, 310, 0.19]
+        - [0.5, 151, 309, 0.19]
+        - [1.0, 145, 310, 0.19]
+        - [1.5, 151, 309, 0.19]
+        - [2.0, 145, 310, 0.19]
+        - [2.5, 150, 309, 0.19]
+        gait: fly
+        dir: 1
+        pose: hilt14A
+        hold: bladeup
+        emo: shout
+        emos:
+        - - {word: отсюда}
+          - fear
+        look:
+        - [0, cam]
+        - - {word: меня, shift: 0.1}
+          - down
+        - - {word: отсюда, shift: 0.2}
+          - cam
+        noshadow: 1
+        ord: 400
+        poses:
+        - [0.2, hilt14B, 0.26]
+        - [0.55, hilt14A, 0.26]
+        - [0.9, hilt14B, 0.24]
+        - [1.25, hilt14A, 0.24]
+        - [1.6, hilt14B, 0.26]
+        - [2.0, hilt14A, 0.28]
+        - [2.4, hilt14B, 0.28]
+      fx:
+      - {k: swordball, z: mid, x: 138, y: 150, r: 90, men: 28, sm: 0.082, floor: 318, t0: 0.02}
+      - {k: under14, z: mid, at: tg.chest, floor: 336, rx: 30, ry: 7, a: 0.95}
+      - {k: ring, x: 138, y: 150, t: 0.02, r: 130, dur: 0.6}
 - kind: screen
   place: forge
   speaker: thug
@@ -88,11 +396,93 @@ scenes:
   voice_level: 1.0
   look: Средний. Громила висит вниз головой на рукояти своего двуручника и трясёт чеком.
   sfx:
-  - sound: swinging metal creaks
-    level: 12.0
+  - {sound: swinging metal creaks, at: 0.1, level: 12.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: receipt
+    params:
+      place: jungle_night
+      fg: false
+      cam:
+      - - 0
+        - {x: 137, y: 219, z: 1.02}
+      - - 0.02
+        - {x: 142, y: 215, z: 1.1}
+        - 0.42
+      cast:
+      - id: gang_b
+        as: tg
+        x: 176
+        gy: 328
+        s: 0.32
+        dir: 1
+        pose: knee14A+upInsN+upInsF2
+        poses:
+        - [0.1, knee14B+upInsN2+upInsF2, 0.3]
+        acts:
+        - [0, knees14]
+        hold: receipt14
+        emo: rage
+        noshadow: 1
+        look: cam
+        ord: 400
+      - {id: liyao_packb, as: ly, x: 70, gy: 474, s: 0.3, dir: back, pose: stand, noshadow: 1, ord: 500}
+      props:
+      - {k: blade14, x: 177, y: 128, s: 0.54, rot: -1.2, ord: 5}
+      fx:
+      - {k: swordball, z: mid, x: 152, y: 40, r: 84, men: 12, sm: 0.085, floor: 332, rot0: 1.0}
+      then:
+      - at: 0.42
+        place: jungle_night
+        fg: false
+        cam:
+        - - 0
+          - {x: 108, y: 232, z: 1.36}
+        - - 0.42
+          - {x: 107, y: 234, z: 1.5}
+          - 1.9
+        cast:
+        - id: gang_b
+          as: tg2
+          x: 156
+          gy: 371
+          s: 0.5
+          dir: 1
+          pose: upA+upInsN+upInsF2
+          hold: receipt14
+          emo: rage
+          noshadow: 1
+          look:
+          - [0, cam]
+          - - 1.0
+            - [-0.8, 0.5]
+            - 0.12
+          - [1.72, cam, 0.12]
+          poses:
+          - [0.5, upB+upInsN2+upInsF2, 0.42]
+          - [0.92, upA+upInsN+upInsF2, 0.42]
+          - [1.38, upB+upInsN2+upInsF2, 0.38]
+          - [1.8, upA+upInsN+upInsF2, 0.34]
+          - [2.2, upB+upInsN2+upInsF2, 0.36]
+          emos:
+          - - {word: платил}
+            - shout
+        - id: liyao_packb
+          as: ly2
+          x: 60
+          gy: 560
+          s: 0.33
+          dir: back
+          pose: stand
+          noshadow: 1
+          ord: 500
+          acts:
+          - [0.75, nod]
+          - [2.15, shrug]
+        props:
+        - {k: blade14, x: 152, y: 84, s: 0.62, rot: 0.06, sway: 0.03, ord: 5}
+        fx:
+        - {k: swordball, z: mid, x: 150, y: -34, r: 150, men: 16, sm: 0.14, rot0: 1.0}
 - kind: screen
   place: forge
   speaker: li_yao
@@ -101,8 +491,54 @@ scenes:
   talk: true
   look: Крупно. Ли Яо разводит руками.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: day
+    params:
+      place: jungle_night
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 216, z: 1.0}
+      - - 0.05
+        - {x: 137, y: 214, z: 1.09}
+        - 1.9
+      cast:
+      - id: liyao_pack
+        as: ly
+        x: 152
+        gy: 322
+        s: 0.3
+        dir: -1
+        a: 0
+        noshadow: 1
+        emo: grin
+        look:
+        - - 0
+          - [0.5, -0.5]
+        - - {word: Гарантия, shift: 0.3}
+          - cam
+        pose: up14
+        poses:
+        - [0.05, up14+spread14N+spread14F, 0.24]
+        - - {word: один, shift: -0.12}
+          - up14+spread14N+one14F
+          - 0.2
+        acts:
+        - [0.32, shrug]
+        - - {word: день, shift: 0.05}
+          - nod
+        emos:
+        - - {word: один}
+          - smirk
+      fx:
+      - {k: ground14, z: mid, x: 154, y: 300}
+      - {k: above14, z: front, who: ly, x: 150, y: 186, s: 0.57, r: 0.38, c: 0.95}
+      - {k: shake14, z: front, x: 247, y: 84, s: 0.92}
+  sfx:
+  - sound: cartoon tiptoe steps, plucked strings
+    at: {word: один}
+    level: 14.0
+    dur: 0.8
 - kind: screen
   place: forge
   speaker: master
@@ -111,27 +547,393 @@ scenes:
   voice_level: 1.0
   look: Двое. Призрак деда аплодирует. Ли Яо сдувает с пульта дымок.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: clap
+    params:
+      place: forge
+      cam:
+      - - 0
+        - {x: 131, y: 188, z: 1.62}
+      - - 0.05
+        - {x: 133, y: 187, z: 1.72}
+        - 1.5
+      cast:
+      - id: master14
+        as: gh
+        ghost: true
+        x: 104
+        dir: 1
+        emo: suspect
+        look: ly
+        pose: stand
+        poses:
+        - [0.08, stand+aimN, 0.16]
+        - - {word: Жулик, shift: -0.24}
+          - stand+loadN
+          - 0.16
+        - - {word: Жулик, shift: -0.02}
+          - stand+aimN+pointF
+          - 0.12
+      - id: liyao_blow14
+        as: ly
+        x: 176
+        dir: -1
+        emo: calm
+        look:
+        - - 0
+          - [-0.7, 0.35]
+        - [1.12, gh, 0.14]
+        pose: stand+phoneN+hipF
+        poses:
+        - [0.04, stand+blow14N+hipF, 0.2]
+        - [1.08, stand+phoneN+hipF, 0.24]
+        hold: remote
+        holdHand: L
+        emos:
+        - [0.14, puff14, 0.14]
+        - [0.44, blow14, 0.07]
+        - [1.0, smirk, 0.12]
+      fx:
+      - {k: sign14, z: back, poster: 0.5}
+      - k: barrel14
+        at: ly.handL
+        z: front
+        dx: -8
+        dy: -13
+        blow: [0.44, 0.96]
+        mx: 16
+        my: 0
+      then:
+      - at: {word: Молодец, shift: -0.14}
+        place: forge
+        cam:
+        - - 0
+          - {x: 107, y: 188, z: 2.1}
+        - - {word: Молодец, shift: -0.14}
+          - {x: 107, y: 185, z: 2.26}
+          - 1.2
+        cast:
+        - id: master14
+          as: gh2
+          ghost: true
+          x: 100
+          dir: 1
+          emo: suspect
+          emos:
+          - - {word: Молодец, shift: -0.1}
+            - delight
+            - 0.1
+          look: [0.5, 0.05]
+          pose: stand+clapA14N+clapA14F
+          poses:
+          - [1.83, stand+clapB14N+clapB14F, 0.07]
+          - [1.96, stand+clapA14N+clapA14F, 0.11]
+          - [2.11, stand+clapB14N+clapB14F, 0.07]
+          - [2.24, stand+clapA14N+clapA14F, 0.11]
+          - [2.39, stand+clapB14N+clapB14F, 0.07]
+          - [2.52, stand+clapA14N+clapA14F, 0.11]
+          - [2.67, stand+clapB14N+clapB14F, 0.07]
+          - [2.8, stand+clapA14N+clapA14F, 0.11]
+        fx:
+        - {k: sign14, z: back, poster: 0.5}
+  sfx:
+  - {sound: 'ghost appears, hollow airy whoosh', at: 0, level: 14.0, dur: 1.2}
 - kind: screen
   place: hill
   speaker: helian
   text: Бросайте железо! Руками его, идиоты!
   voice_direct: Yells through a loudspeaker, loses his cold manners.
   voice_level: 2.0
-  look: Общий. Круглый зелёный холм, на макушке палатка и стол с картой. Хэлиан с рупором, вокруг свита. Холм под ними чуть-чуть поднимается и опускается,
-    никто не замечает.
+  look: Общий. Круглый зелёный холм, на макушке палатка и стол с картой. Хэлиан с рупором, вокруг свита. Холм под ними чуть-чуть поднимается и опускается, никто не замечает.
   sfx:
-  - sound: loudspeaker feedback squeal
-    at: 0.02
-    level: 12.0
+  - {sound: 'night jungle, steady crickets, soft wind', at: 0, level: 20, dur: 26.7, loop: true}
+  - {sound: loudspeaker feedback squeal, at: 0.02, level: 12.0}
   - sound: slow deep breathing of something huge under the ground
-    at:
-      word: идиоты
-    level: 14.0
+    at: {word: его, shift: -0.05}
+    level: 11.0
+    dur: 1.2
+  - {sound: 'giant footstep, the ground shakes', at: 3.38, level: 10.0, dur: 0.9}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: horn
+    params:
+      place: hill_top
+      fg: false
+      cam:
+      - - 0
+        - {x: 118, y: 173, z: 2.0}
+      - - 0.05
+        - {x: 128, y: 195, z: 1.32}
+        - 0.8
+      cast:
+      - id: helian
+        as: hl
+        x: 146
+        dir: -1
+        emo: rage
+        look: [-0.9, 0.35]
+        pose: wide+hornN+pointF
+        hold: horn
+        poses:
+        - - {word: железо, shift: -0.1}
+          - wide+hornN+wideF
+          - 0.2
+        acts:
+        - [0.3, stamp]
+        - - {word: железо, shift: 0.1}
+          - stamp
+      - id: pupil_a
+        as: p1
+        x: 214
+        dir: -1
+        emo: fear
+        look: hl
+        pose: stand
+        acts:
+        - [0.32, flinch]
+        - - {word: железо, shift: 0.1}
+          - flinch
+      - {id: pupil_b, as: p2, x: 66, dir: 1, emo: worry, look: hl, pose: cheeks}
+      then:
+      - at: {word: железо, shift: -0.02}
+        place: hill_top
+        fg: false
+        cam:
+        - - 0
+          - {x: 138, y: 164, z: 3.4}
+        - - {word: железо, shift: -0.02}
+          - {x: 138, y: 163, z: 3.75}
+          - 1.0
+        - - {word: Руками, shift: -0.1}
+          - {x: 137, y: 163, z: 4.2}
+          - 0.7
+        wind: 1.2
+        cast:
+        - {id: helian, as: hl2, x: 146, dir: -1, emo: rage, look: cam, pose: stand+cone14N, ord: 300}
+        props:
+        - k: bell14
+          x: 112
+          y: 262
+          r: 68
+          m: [140, 196]
+          w: [194, 280]
+          hits: [0.96, 1.24, 1.52, 2.2, 2.42, 2.62]
+          ord: 700
+      - at: {word: его, shift: -0.06}
+        place: hill
+        fg: false
+        cam:
+        - - 0
+          - {x: 133, y: 152, z: 1.62}
+        - - {word: его, shift: -0.05}
+          - {x: 134, y: 163, z: 1.36}
+          - 0.7
+        cast:
+        - id: helian
+          as: hl
+          way:
+          - [0, 136, 131.272, 0.062]
+          - [2.07, 136, 131.3, 0.062]
+          - [2.16, 136, 130.9, 0.062]
+          - [2.25, 136, 129.9, 0.062]
+          - [2.34, 136, 128.5, 0.062]
+          - [2.43, 136, 126.8, 0.062]
+          - [2.52, 136, 125.0, 0.062]
+          - [2.61, 136, 123.2, 0.062]
+          - [2.7, 136, 121.6, 0.062]
+          - [2.79, 136, 120.4, 0.062]
+          - [2.88, 136, 119.8, 0.062]
+          - [2.97, 136, 119.8, 0.062]
+          - [3.06, 136, 122.1, 0.062]
+          - [3.15, 136, 126.3, 0.062]
+          - [3.24, 136, 130.7, 0.062]
+          - [3.33, 136, 133.6, 0.062]
+          - [3.42, 136, 132.5, 0.062]
+          - [3.46, 136, 122.4, 0.062]
+          - [3.51, 136, 112.3, 0.062]
+          - [3.574, 136, 104.3, 0.062]
+          - [3.618, 136, 99.7, 0.062]
+          - [3.662, 136, 96.9, 0.062]
+          - [3.705, 136, 96.0, 0.062]
+          - [3.759, 136, 98.0, 0.062]
+          - [3.813, 136, 104.0, 0.062]
+          - [3.866, 136, 114.0, 0.062]
+          - [3.92, 136, 127.9, 0.062]
+          - [4.02, 136, 125.6, 0.062]
+          - [4.12, 136, 123.0, 0.062]
+          - [4.22, 136, 121.0, 0.062]
+          - [4.32, 136, 120.4, 0.062]
+          gait: fly
+          dir: -1
+          dirs:
+          - [0, -1]
+          - [4.0, 1]
+          emo: rage
+          emos:
+          - [3.46, shock, 0.08]
+          look:
+          - [0, fwd]
+          - [3.9, down]
+          pose: wideair+hornN+pointF
+          hold: horn
+          noshadow: 1
+          acts:
+          - [2.3, stamp]
+          - [3.3, stamp]
+          poses:
+          - [3.46, fall14, 0.1]
+          - [3.86, wideair, 0.12]
+        - id: pupil_a
+          as: p1
+          way:
+          - [0, 164, 131.272, 0.06]
+          - [2.07, 164, 131.3, 0.06]
+          - [2.16, 164, 130.9, 0.06]
+          - [2.25, 164, 129.9, 0.06]
+          - [2.34, 164, 128.5, 0.06]
+          - [2.43, 164, 126.8, 0.06]
+          - [2.52, 164, 125.0, 0.06]
+          - [2.61, 164, 123.2, 0.06]
+          - [2.7, 164, 121.6, 0.06]
+          - [2.79, 164, 120.4, 0.06]
+          - [2.88, 164, 119.8, 0.06]
+          - [2.97, 164, 119.8, 0.06]
+          - [3.06, 164, 122.1, 0.06]
+          - [3.15, 164, 126.3, 0.06]
+          - [3.24, 164, 130.7, 0.06]
+          - [3.33, 164, 133.6, 0.06]
+          - [3.42, 164, 132.5, 0.06]
+          - [3.46, 164, 122.4, 0.06]
+          - [3.51, 164, 112.3, 0.06]
+          - [3.569, 164, 106.1, 0.06]
+          - [3.609, 164, 102.7, 0.06]
+          - [3.648, 164, 100.7, 0.06]
+          - [3.688, 164, 100.0, 0.06]
+          - [3.736, 164, 101.8, 0.06]
+          - [3.784, 164, 107.2, 0.06]
+          - [3.832, 164, 116.1, 0.06]
+          - [3.88, 164, 128.6, 0.06]
+          - [3.98, 164, 126.6, 0.06]
+          - [4.08, 164, 124.0, 0.06]
+          - [4.18, 164, 121.6, 0.06]
+          - [4.28, 164, 120.4, 0.06]
+          - [4.38, 164, 120.4, 0.06]
+          gait: fly
+          dir: -1
+          emo: fear
+          look:
+          - [0, hl]
+          - [3.9, down]
+          pose: standair
+          noshadow: 1
+          poses:
+          - [3.48, fall14, 0.1]
+          - [3.86, slumpair, 0.12]
+        - id: pupil_b
+          as: p2
+          way:
+          - [0, 92, 133.272, 0.06]
+          - [2.07, 92, 133.3, 0.06]
+          - [2.16, 92, 132.9, 0.06]
+          - [2.25, 92, 131.9, 0.06]
+          - [2.34, 92, 130.5, 0.06]
+          - [2.43, 92, 128.8, 0.06]
+          - [2.52, 92, 127.0, 0.06]
+          - [2.61, 92, 125.2, 0.06]
+          - [2.7, 92, 123.6, 0.06]
+          - [2.79, 92, 122.4, 0.06]
+          - [2.88, 92, 121.8, 0.06]
+          - [2.97, 92, 121.8, 0.06]
+          - [3.06, 92, 124.1, 0.06]
+          - [3.15, 92, 128.3, 0.06]
+          - [3.24, 92, 132.7, 0.06]
+          - [3.33, 92, 135.6, 0.06]
+          - [3.42, 92, 134.5, 0.06]
+          - [3.46, 92, 124.4, 0.06]
+          - [3.51, 92, 114.3, 0.06]
+          - [3.567, 92, 106.8, 0.06]
+          - [3.604, 92, 102.5, 0.06]
+          - [3.641, 92, 99.9, 0.06]
+          - [3.678, 92, 99.0, 0.06]
+          - [3.724, 92, 101.0, 0.06]
+          - [3.769, 92, 107.0, 0.06]
+          - [3.815, 92, 116.9, 0.06]
+          - [3.86, 92, 130.9, 0.06]
+          - [3.96, 92, 129.1, 0.06]
+          - [4.06, 92, 126.5, 0.06]
+          - [4.16, 92, 124.1, 0.06]
+          - [4.26, 92, 122.5, 0.06]
+          - [4.36, 92, 122.4, 0.06]
+          gait: fly
+          dir: 1
+          emo: worry
+          look:
+          - [0, hl]
+          - [3.9, down]
+          pose: cheeksair
+          noshadow: 1
+          poses:
+          - [3.45, fall14, 0.1]
+          - [3.84, cheeksair, 0.12]
+        - id: gang_b
+          as: p3
+          way:
+          - [0, 184, 133.272, 0.06]
+          - [2.07, 184, 133.3, 0.06]
+          - [2.16, 184, 132.9, 0.06]
+          - [2.25, 184, 131.9, 0.06]
+          - [2.34, 184, 130.5, 0.06]
+          - [2.43, 184, 128.8, 0.06]
+          - [2.52, 184, 127.0, 0.06]
+          - [2.61, 184, 125.2, 0.06]
+          - [2.7, 184, 123.6, 0.06]
+          - [2.79, 184, 122.4, 0.06]
+          - [2.88, 184, 121.8, 0.06]
+          - [2.97, 184, 121.8, 0.06]
+          - [3.06, 184, 124.1, 0.06]
+          - [3.15, 184, 128.3, 0.06]
+          - [3.24, 184, 132.7, 0.06]
+          - [3.33, 184, 135.6, 0.06]
+          - [3.42, 184, 134.5, 0.06]
+          - [3.46, 184, 124.4, 0.06]
+          - [3.51, 184, 114.3, 0.06]
+          - [3.577, 184, 103.7, 0.06]
+          - [3.624, 184, 97.2, 0.06]
+          - [3.672, 184, 93.3, 0.06]
+          - [3.719, 184, 92.0, 0.06]
+          - [3.777, 184, 94.3, 0.06]
+          - [3.835, 184, 101.3, 0.06]
+          - [3.892, 184, 113.0, 0.06]
+          - [3.95, 184, 129.3, 0.06]
+          - [4.05, 184, 126.8, 0.06]
+          - [4.15, 184, 124.3, 0.06]
+          - [4.25, 184, 122.6, 0.06]
+          - [4.35, 184, 122.4, 0.06]
+          gait: fly
+          dir: -1
+          emo: worry
+          look:
+          - [0, hl]
+          - [3.9, down]
+          pose: standair
+          noshadow: 1
+          poses:
+          - [3.5, fall14, 0.1]
+          - [3.9, standair, 0.12]
+        fx:
+        - k: hill14
+          z: back
+          swell:
+          - [0, 0.02, 1]
+          - [2.07, 0.105, 0.85]
+          - [2.95, 0, 0.42]
+          - [3.4, 0.17, 0.13]
+          - [3.55, 0.035, 0.22]
+          - [3.8, 0.1, 0.5]
+          dy: 45
+        - {k: jets14, z: front, x: 134, y: 198, w: 9, t: 3.38, dur: 0.95, s: 1.1}
+        - {k: dust, x: 90, y: 138, t: 3.86, w: 34}
+        - {k: dust, x: 160, y: 136, t: 3.9, w: 44}
 - kind: screen
   place: forge
   speaker: master
@@ -139,11 +941,113 @@ scenes:
   voice_direct: Suddenly practical.
   look: Общий. Хозяева уже бегут на Ли Яо с голыми руками, у них за спиной висит пустой шар из мечей.
   sfx:
-  - sound: big crowd runs and yells
-    level: 10.0
+  - {sound: big crowd runs and yells, at: 0, level: 10.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: bare
+    params:
+      place: jungle_night
+      fg: false
+      cam:
+      - - 0
+        - {x: 148, y: 201, z: 1.26}
+      - - 0.05
+        - {x: 151, y: 199, z: 1.38}
+        - 1.6
+      wind: 1.2
+      cast:
+      - id: master14
+        as: gh
+        ghost: {a: 1}
+        way:
+        - [0, 212, 470, 0.41]
+        - [0.14, 212, 470, 0.41]
+        - [0.4, 215, 433, 0.41]
+        - [0.9, 215, 431, 0.41]
+        - [1.1, 216, 426, 0.41]
+        - [1.72, 215, 429, 0.41]
+        gait: fly
+        dir: -1
+        emo: fear
+        look:
+        - [0, ly]
+        - - 0.5
+          - [-0.7, 0.5]
+        - - {word: кнопка, shift: 0.12}
+          - ly
+        pose: stand+askN
+        acts:
+        - - {word: кнопка, shift: 0.06}
+          - nod
+        emos:
+        - [0.44, shock, 0.08]
+        - [0.74, worry]
+        - - {word: кнопка, shift: 0.1}
+          - hope
+        ord: 400
+      - id: liyao_pack
+        as: ly
+        x: 152
+        gy: 452
+        s: 0.42
+        dir: -1
+        emo: grit
+        look:
+        - - 0
+          - [-0.5, 0.6]
+        - [0.95, gh, 0.14]
+        - - 1.36
+          - [-0.5, 0.6]
+          - 0.12
+        pose: stand+hamR14N+hamA14F
+        poses:
+        - [0.03, stand+hamR14N+hamB14F, 0.06]
+        - [0.11, stand+hamR14N+hamA14F, 0.1]
+        - [0.23, stand+hamR14N+hamB14F, 0.05]
+        - [0.3, stand+hamR14N+hamA14F, 0.09]
+        - [0.41, stand+hamR14N+hamB14F, 0.05]
+        - [0.48, stand+hamR14N+hamC14F, 0.14]
+        hold: remote14
+        holdS: 1.3
+        holdHand: L
+        emos:
+        - [0.45, shock, 0.06]
+        - [1.0, worry]
+        ord: 401
+      fx:
+      - {k: swordball, z: back, x: 132, y: 142, r: 23, men: 0}
+      - k: army
+        z: back
+        bare: 1
+        press: 1
+        cut: [0, 0.1]
+        n: 64
+        near: 6.0
+        far: 17
+        stop: 2.5
+        v: 2.2
+        spread: 420
+        x: 100
+        dk: 0.45
+      - k: army
+        z: mid
+        bare: 1
+        press: 1
+        cut: [0.1, 1]
+        n: 64
+        near: 6.0
+        far: 17
+        stop: 2.5
+        v: 2.2
+        spread: 420
+        x: 100
+        dk: 0.45
+      - k: bang14
+        at: ly.handL
+        dx: -9
+        dy: -17
+        t: [0.07, 0.27, 0.45]
+        follow: 1
 - kind: screen
   place: forge
   speaker: li_yao
@@ -151,8 +1055,120 @@ scenes:
   voice_direct: Calm, one eyebrow up.
   look: Средний. Ли Яо снимает со спины пухлый рюкзак и подмигивает деду.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: pack
+    params:
+      place: jungle_night
+      fg: false
+      cam:
+      - - 0
+        - {x: 146, y: 224, z: 1.42}
+      - - 0.05
+        - {x: 143, y: 225, z: 1.52}
+        - 1.6
+      wind: 1.2
+      cast:
+      - id: master14
+        as: gh
+        ghost: {a: 1}
+        x: 224
+        gy: 468
+        s: 0.41
+        dir: -1
+        emo: worry
+        look:
+        - [0, ly]
+        - - {word: Есть, shift: 0.1}
+          - [-0.9, 0.3]
+        pose: stand+askN
+        poses:
+        - - {word: рюкзак, shift: 0}
+          - stand+clapA14N+clapA14F
+          - 0.2
+        emos:
+        - - {word: рюкзак, shift: 0.0}
+          - delight
+        ord: 400
+      - id: liyao_off14
+        as: ly
+        x: 158
+        gy: 470
+        s: 0.42
+        dir: -1
+        emo: calm
+        look:
+        - [0, gh]
+        - - 0.56
+          - [-0.7, 0.2]
+          - 0.12
+        - - {word: рюкзак, shift: 0.02}
+          - gh
+          - 0.12
+        pose: stand+hamR14N+hipF
+        poses:
+        - [0.12, stand+toss14N+hipF, 0.14]
+        - [0.44, stand+loadN+hipF, 0.14]
+        - [0.64, stand+hoist14N+hipF, 0.2]
+        acts:
+        - [0.18, shake]
+        holds:
+        - [0, remoteb14, L]
+        - [0.24, null]
+        - [0.64, packswing14, L]
+        holdS: 1.22
+        emos:
+        - - {word: Есть, shift: 0}
+          - sly
+        wink: {word: рюкзак, shift: 0.14}
+        ord: 401
+      props:
+      - k: remoteb14
+        s: 0.46
+        ord: 900
+        fromT: 0.24
+        untilT: 0.7
+        way:
+        - [0.24, 184, 190, 0.4, 0.46]
+        - [0.38, 214, 140, 3.4, 0.42]
+        - [0.56, 262, 150, 7.4, 0.38]
+        - [0.7, 300, 200, 10, 0.36]
+      fx:
+      - {k: swordball, z: back, x: 132, y: 158, r: 23, men: 0}
+      - k: army
+        z: back
+        bare: 1
+        press: 1
+        t0: 1.72
+        cut: [0, 0.1]
+        n: 64
+        near: 6.0
+        far: 17
+        stop: 2.1
+        v: 2.2
+        spread: 420
+        x: 100
+        yh: 190
+        dk: 0.45
+      - k: army
+        z: mid
+        bare: 1
+        press: 1
+        t0: 1.72
+        cut: [0.1, 1]
+        n: 64
+        near: 6.0
+        far: 17
+        stop: 2.1
+        v: 2.2
+        spread: 420
+        x: 100
+        yh: 190
+        dk: 0.45
+  sfx:
+  - sound: dark whoosh and a heavy drop
+    at: {word: Есть, shift: -0.1}
+    level: 13.0
+    dur: 0.9
 - kind: screen
   place: forge
   speaker: li_yao
@@ -161,13 +1177,150 @@ scenes:
   voice_level: 2.0
   look: Общий. Ли Яо красиво спотыкается, рюкзак летит влево, в толпу. Он тянет к нему руки и рыдает.
   sfx:
-  - sound: coins and a heavy bag tumble
-    at:
-      word: рюкзак
+  - sound: heavy bag falls and tumbles, loose paper receipts flutter
+    at: {word: рюкзак, shift: 0}
     level: 10.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: throw
+    params:
+      place: jungle_night
+      fg: false
+      crowd:
+        k: ring
+        ids: [gang_a, gang_d14, gang_c, gang_b, gang_e14]
+        mode: cheer
+        rows: 2
+        y0: 292
+        y1: 318
+        s0: 0.2
+        s1: 0.25
+        xs: [-4, 26, 52]
+        dir: 1
+        dark: 0.1
+        under: front
+      cam:
+      - - 0
+        - {x: 152, y: 204, z: 1.24}
+      - - {word: не, shift: -0.05}
+        - {x: 126, y: 204, z: 1.12}
+        - 0.4
+      cast:
+      - id: liyao
+        as: ly
+        x: 182
+        dir: -1
+        emo: shock
+        look: [-0.8, -0.2]
+        pose: stand+stretchN+stretchF
+        acts:
+        - [0.12, stumble]
+        holds:
+        - [0, backpack, N]
+        - - {word: не, shift: -0.17}
+          - null
+        holdS: 1.35
+      props:
+      - k: backpack
+        s: 0.37
+        fromT: {word: не, shift: -0.17}
+        arc: 14
+        spin: -0.9
+        spinT: {word: не, shift: -0.17}
+        way:
+        - - {word: не, shift: -0.17}
+          - 170
+          - 149
+          - 0
+          - 0.37
+        - - {word: рюкзак, shift: 0.38}
+          - 32
+          - 208
+          - 0
+          - 0.36
+        ord: 500
+        untilT: {word: рюкзак, shift: 0.42}
+      fx:
+      - k: army
+        z: back
+        bare: 1
+        press: 1
+        t0: 3.4
+        cut: [0, 0.17]
+        n: 64
+        near: 6.0
+        far: 17
+        stop: 2.6
+        v: 2.2
+        spread: 420
+        x: 96
+        dk: 0.6
+      - k: cash14
+        z: front
+        t: [0.46, 0.92]
+        way: [124, 156, 38, 204, 5]
+        vx: -40
+        kx: 30
+        n: 12
+        s: 0.8
+        floor: 322
+      - {k: dust, x: 150, y: 320, t: 0.45, w: 40}
+      then:
+      - at: {word: Там, shift: -0.12}
+        place: jungle_night
+        fg: false
+        cam:
+        - - 0
+          - {x: 120, y: 222, z: 2.5}
+        - - {word: вся, shift: 0}
+          - {x: 132, y: 212, z: 3.2}
+          - 1.1
+        cast:
+        - id: liyao
+          as: ly2
+          x: 146
+          dir: -1
+          emo: pain
+          look:
+          - - 0
+            - [-0.9, -0.1]
+          - - {word: выручка, edge: end, shift: -0.12}
+            - cam
+            - 0.12
+          pose: beg+stretchN+stretchF
+          poses:
+          - - {word: вся, shift: 0}
+            - beg+grabN+stretchF
+            - 0.22
+          - - {word: выручка, shift: -0.05}
+            - beg+stretchN+stretchF
+            - 0.22
+          emos:
+          - - {word: вся, shift: 0}
+            - fear
+          - - {word: выручка, shift: 0.1}
+            - pain
+          - - {word: выручка, edge: end, shift: -0.1}
+            - sly
+            - 0.1
+          tears: 1
+        fx:
+        - k: cash14
+          z: back
+          t: [0.96, 2.3]
+          way: [84, 190, 84, 218, 0]
+          n: 6
+          s: 0.6
+          up: 10
+          kx: 6
+          vx: 80
+          vy: 24
+          spin: 0.55
+        - k: tears14
+          at: ly2.face
+          z: front
+          from: {word: Там, shift: -0.6}
+          until: {word: выручка, edge: end, shift: -0.2}
 - kind: screen
   place: forge
   speaker: gang
@@ -178,16 +1331,183 @@ scenes:
   look: Общий. Слева куча-мала над рюкзаком. Крупнее всего справа, прямо на нас, из неё на четвереньках выползает Ли Яо и уходит на цыпочках.
   sfx:
   - sound: heavy comic slap punch hit
-    at:
-      word: Отдай
+    at: {word: Отдай}
     level: 11.0
+  - {sound: 'wooden stool bonk, comic', at: 1.85, level: 11.0, dur: 0.5}
   - sound: cartoon tiptoe steps, plucked strings
-    at:
-      word: первый
-    level: 12.0
+    at: {word: первый, shift: 0.1}
+    level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: heap
+    params:
+      place: jungle_night
+      fg: false
+      cam:
+      - - 0
+        - {x: 112, y: 254, z: 1.52}
+      - - 0.45
+        - {x: 124, y: 254, z: 1.42}
+        - 0.5
+      - - 1.06
+        - {x: 117, y: 238, z: 1.17}
+        - 0.26
+      - - 2.3
+        - {x: 138, y: 231, z: 1.1}
+        - 0.4
+      - - {word: первый, shift: 0.05}
+        - {x: 142, y: 231, z: 1.12}
+        - 0.8
+      light: face
+      cast:
+      - id: liyao
+        as: ly
+        way:
+        - [0, 72, 319, 0.29]
+        - [0.5, 76, 319, 0.29]
+        - [1.14, 140, 320, 0.29]
+        - [1.26, 143, 320, 0.29]
+        - [1.42, 134, 320, 0.29]
+        - [1.6, 141, 320, 0.29]
+        - [1.76, 135, 320, 0.29]
+        - [1.9, 144, 320, 0.29]
+        - [2.4, 150, 320, 0.285]
+        - [2.9, 160, 320, 0.28]
+        - [3.45, 163, 320, 0.28]
+        - [4.47, 214, 320, 0.28]
+        gait: sneak
+        dir: 1
+        fromT: 0.5
+        pose: crawl
+        poses:
+        - [1.14, crawlheld14, 0.08]
+        - [1.78, crawlboot14, 0.09]
+        - [2.0, crawl, 0.16]
+        - [2.42, stand+wipeN, 0.3]
+        - [2.95, stand+hushN, 0.2]
+        - - {word: первый, shift: 0.05}
+          - sneak14
+          - 0.3
+        emo: grin
+        look:
+        - [0, cam]
+        - - 1.2
+          - [-0.95, 0.22]
+          - 0.12
+        - [2.0, cam]
+        - [3.9, back]
+        - [4.2, cam]
+        ord: 420
+        emos:
+        - [1.18, shock, 0.08]
+        - [1.5, grit, 0.08]
+        - [2.02, grin]
+        - [2.9, sly]
+      - id: gang_b
+        as: g1
+        way:
+        - [1.02, 22, 432, 0.28]
+        - [1.14, 24, 372, 0.28]
+        - [1.26, 27, 374, 0.28]
+        - [1.42, 18, 374, 0.28]
+        - [1.6, 25, 374, 0.28]
+        - [1.76, 19, 374, 0.28]
+        - [1.86, 20, 372, 0.28]
+        - [2.04, 0, 392, 0.28]
+        - [2.2, -12, 430, 0.28]
+        gait: fly
+        dir: 1
+        pose: tug14A
+        poses:
+        - [1.3, tug14B, 0.12]
+        - [1.48, tug14A, 0.12]
+        - [1.64, tug14B, 0.12]
+        - [1.86, burstup14, 0.08]
+        emo: rage
+        emos:
+        - [1.85, shock, 0.05]
+        look: ly
+        fromT: 1.02
+        untilT: 2.2
+        noshadow: 1
+        ord: 430
+      - id: gang_e14
+        as: g2
+        way:
+        - [3.04, 92, 400, 0.27]
+        - [3.2, 92, 334, 0.27]
+        - [3.34, 92, 346, 0.27]
+        - [3.62, 92, 339, 0.27]
+        - [3.9, 91, 344, 0.27]
+        - [4.2, 91, 339, 0.27]
+        - [4.48, 90, 343, 0.27]
+        gait: fly
+        dir: 1
+        fromT: 3.04
+        pose: burst14
+        emo: shout
+        look: cam
+        hold: backpack
+        holdS: 1.25
+        noshadow: 1
+        ord: 410
+        talk: 1
+      fx:
+      - k: brawl14
+        z: mid
+        x:
+        - [0, 90]
+        - [2.3, 90]
+        - [2.34, 76, 0.4]
+        y: 258
+        r: 52
+        t: -0.2
+        n: 14
+        sm: 0.155
+        pack: 1
+        arc: [1.34, 2.02]
+        py: 0.62
+        px: 22
+        untilT: 3.05
+      - k: brawl14
+        z: mid
+        x: 76
+        y: 258
+        r: 52
+        t: -0.2
+        n: 14
+        sm: 0.155
+        arc: [1.2, 2.0]
+        fromT: 3.05
+      - k: cloud14
+        z: front
+        x: 54
+        y: 300
+        r: 25
+        t: [-1, 0.95]
+      - k: cloud14
+        z: front
+        x: 18
+        y: 298
+        r: 27
+        t: [0.94, 2.2]
+      - k: cloud14
+        z: front
+        x: 90
+        y: 270
+        r: 30
+        t: [2.92, 6]
+      - k: impact
+        x: 78
+        y: 230
+        t: {word: Моё}
+        r: 26
+      - k: impact
+        x: 108
+        y: 230
+        t: {word: Отдай}
+        r: 30
+      - {k: impact, x: 34, y: 216, t: 1.85, r: 20}
 - kind: screen
   place: hill
   speaker: helian
@@ -195,8 +1515,168 @@ scenes:
   voice_direct: Snaps like a greedy child, hugs it.
   look: Общий. Хэлиан выхватывает рюкзак у свиты, ставит на стол поверх карты и обнимает. Вся свита наклоняется.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: mine
+    params:
+      place: hill_top
+      fg: false
+      cam:
+      - - 0
+        - {x: 144, y: 189, z: 1.28}
+      - - {word: Рюкзак, shift: -0.1}
+        - {x: 158, y: 189, z: 1.38}
+        - 0.35
+      cast:
+      - id: helian
+        as: hl
+        way:
+        - [0, 188]
+        - [0.12, 188]
+        - - {word: Дай, shift: -0.08}
+          - 176
+        - - {word: Дай, shift: 0.06}
+          - 176
+        - - {word: сюда, shift: 0}
+          - 182
+        - [1.0, 176]
+        - - {word: Рюкзак, shift: 0}
+          - 168
+        gait: sneak
+        dir: -1
+        emo: greedy
+        look:
+        - [0, p2]
+        - [1.02, down]
+        - - {word: мой, shift: -0.06}
+          - p2
+          - 0.1
+        dirs:
+        - [0, -1]
+        - [1.02, 1]
+        pose: stand+askN+tugF14
+        poses:
+        - - {word: Дай, shift: -0.18}
+          - stand+tugN14+tugF14
+          - 0.18
+        - - {word: Дай, shift: 0.1}
+          - pull+tugN14+tugF14
+          - 0.2
+        - - {word: сюда, shift: 0}
+          - yank14
+          - 0.24
+        - [1.24, slam14, 0.24]
+        - - {word: Рюкзак, shift: 0.04}
+          - hug14
+          - 0.2
+        emos:
+        - - {word: сюда, shift: 0}
+          - grit
+        - [1.24, rage]
+        - - {word: Рюкзак, shift: 0.16}
+          - delight
+        - - {word: мой, shift: -0.04}
+          - rage
+          - 0.1
+        ord: 330
+        holds:
+        - [0, null]
+        - - {word: сюда, shift: 0}
+          - packloop14
+          - N
+        - - {word: Рюкзак, shift: 0}
+          - null
+        - - {word: Рюкзак, shift: 0.24}
+          - packhug14
+          - F
+        holdS: 1.35
+      - id: pupil_b
+        as: p2
+        ord: 325
+        dir: 1
+        emo: hope
+        look: hl
+        pose: carry
+        holds:
+        - [0, backpack, N]
+        - - {word: сюда, shift: 0}
+          - null
+        holdS: 1.35
+        acts:
+        - - {word: сюда, shift: 0.06}
+          - recoil
+        way:
+        - [0, 118]
+        - - {word: Дай, shift: 0.06}
+          - 118
+        - - {word: сюда, shift: 0}
+          - 124
+        - [1.0, 118]
+        - [1.6, 118]
+        - [1.9, 134]
+        poses:
+        - - {word: Дай, shift: 0.12}
+          - brace+grabN+carryF
+          - 0.16
+        - - {word: сюда, shift: 0.02}
+          - stand+openN+openF
+          - 0.16
+        - [1.62, peek14+grabN, 0.26]
+        - - {word: мой, shift: 0.12}
+          - stand+chestN+openF
+          - 0.14
+        emos:
+        - - {word: Дай, shift: 0.12}
+          - grit
+        - - {word: сюда}
+          - shock
+        - [1.6, hope]
+        - - {word: мой, shift: 0.1}
+          - fear
+          - 0.1
+      - id: pupil_a
+        as: p1
+        way:
+        - [0, 64, 312, 0.25]
+        - [1.6, 64, 312, 0.25]
+        - [1.95, 80, 312, 0.25]
+        - [2.05, 80, 312, 0.25]
+        - [2.25, 66, 312, 0.25]
+        dir: 1
+        emo: suspect
+        look: hl
+        pose: stand
+        poses:
+        - [1.7, peek14, 0.3]
+        emos:
+        - [1.6, greedy]
+        - - {word: мой, shift: 0.14}
+          - shock
+          - 0.1
+      props:
+      - k: backpack
+        s: 0.365
+        fromT: {word: Рюкзак, shift: 0}
+        untilT: {word: Рюкзак, shift: 0.24}
+        x: 202
+        y: 241
+        ord: 300
+      fx:
+      - k: dust
+        x: 202
+        y: 240
+        t: {word: Рюкзак, shift: 0}
+        w: 60
+      - k: impact
+        z: back
+        x: 204
+        y: 236
+        t: {word: Рюкзак, shift: -0.01}
+        r: 34
+  sfx:
+  - sound: dark whoosh and a heavy drop
+    at: {word: Рюкзак, shift: -0.3}
+    level: 11.0
+    dur: 1.0
 - kind: screen
   place: hill
   speaker: helian
@@ -204,17 +1684,153 @@ scenes:
   voice_direct: Tastes the victory, slow.
   look: 'Деталь: пальцы Хэлиана ведут молнию. Внутри темно, потом голубой свет на его лице. Там не деньги.'
   sfx:
-  - sound: zipper opens slowly
-    level: 10.0
+  - {sound: zipper opens slowly, at: 0.04, level: 10.0, dur: 1.0}
   - sound: clock ticking, tense, close
-    at:
-      word: наторговал
-      edge: end
-      shift: -0.1
-    level: 10.0
+    at: {word: наторговал, shift: 0.02}
+    level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: zip
+    params:
+      place: hill_top
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1}
+      - - 0.05
+        - {x: 135, y: 226, z: 1.08}
+        - 1.1
+      blur: 1
+      cast: []
+      props:
+      - k: zip14
+        t: [0.06, 0.92]
+      then:
+      - at: {word: сколько, shift: 0.08}
+        place: hill_top
+        fg: false
+        cam:
+        - - 0
+          - {x: 137, y: 164, z: 2.75}
+        - - {word: сколько, shift: 0.08}
+          - {x: 137, y: 163, z: 3.1}
+          - 1.4
+        cast:
+        - id: helian
+          as: hl
+          x: 135
+          dir: 1
+          emo: greedy
+          look: [0.1, 0.5]
+          pose: rub14
+          poses:
+          - [1.38, stand, 0.1]
+          ord: 400
+        - id: pupil_a
+          as: p1
+          way:
+          - [0, 78, 318, 0.265]
+          - [1.2, 78, 318, 0.265]
+          - [1.5, 95, 318, 0.265]
+          dir: 1
+          emo: greedy
+          look: [0.2, 0.6]
+          pose: peek14
+          ord: 390
+        - id: pupil_b
+          as: p2
+          way:
+          - [0, 200, 306, 0.265]
+          - [1.2, 200, 306, 0.265]
+          - [1.55, 177, 306, 0.265]
+          dir: -1
+          emo: hope
+          look: [-0.2, 0.6]
+          pose: peek14
+          ord: 391
+        props:
+        - k: inside14
+          open:
+          - [0, 0.25]
+          - [1.12, 1, 0.4]
+          hand:
+          - [1.4, 106, 254, 0.4, 46]
+          - [1.68, 138, 246, 0.9, 90]
+          - [1.92, 127, 249, 0.1, 90]
+          - [2.14, 146, 245, 0.9, 90]
+          - [2.38, 130, 249, 0.1, 90]
+          - [2.6, 138, 247, 0.6, 90]
+          ord: 900
+      - at: {word: наторговал, shift: 0.0}
+        place: hill_top
+        fg: false
+        light: under
+        cam:
+        - - 0
+          - {x: 137, y: 163, z: 3.1}
+        - - {word: наторговал, shift: 0.0}
+          - {x: 137, y: 163, z: 3.3}
+          - 1.0
+        cast:
+        - id: helian
+          as: hl
+          x: 135
+          dir: 1
+          emo: greedy
+          look:
+          - - 0
+            - [0.1, 0.5]
+          - [3.05, cam, 0.1]
+          pose: stand
+          poses:
+          - [2.74, stand+chestN, 0.1]
+          emos:
+          - [2.96, shock, 0.12]
+          acts:
+          - [3.12, flinch]
+          ord: 400
+        - id: pupil_a
+          as: p1
+          way:
+          - [0, 95, 318, 0.265]
+          - [3.05, 95, 318, 0.265]
+          - [3.3, 108, 318, 0.265]
+          dir: 1
+          emo: greedy
+          look:
+          - - 0
+            - [0.2, 0.6]
+          - [3.2, hl]
+          pose: peek14
+          poses:
+          - [3.1, cheeks, 0.2]
+          emos:
+          - [3.04, fear, 0.12]
+          ord: 390
+        - id: pupil_b
+          as: p2
+          x: 177
+          gy: 306
+          dir: -1
+          emo: hope
+          look:
+          - - 0
+            - [-0.2, 0.6]
+          - [3.26, hl]
+          pose: peek14
+          emos:
+          - [3.1, shock, 0.12]
+          ord: 391
+        props:
+        - k: inside14
+          open: 1
+          glow: {word: наторговал, shift: 0.02}
+          hand:
+          - [2.38, 130, 249, 0.1, 90]
+          - [2.56, 136, 247, 0.5, 90]
+          - [2.62, 138, 238, 1.0, 92]
+          - [2.8, 106, 254, 0.9, 46]
+          ord: 900
 - kind: screen
   place: hill
   speaker: gang
@@ -223,11 +1839,93 @@ scenes:
   voice_level: -1.0
   look: 'Деталь: рука парня вынимает из рюкзака листок. Кривым почерком: «Спасибо за покупку! Лавка Ли Яо». Под листком провода и голубые цифры 0:09.'
   sfx:
-  - sound: clock ticking, tense, close
-    level: 9.0
+  - {sound: 'a page of memory turns, soft magic whoosh', at: 0.02, level: 14.0, dur: 0.8}
+  - {sound: 'clock ticking, tense, close', at: 0, level: 9.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: note
+    params:
+      place: hill_top
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 216, z: 1.04}
+      blur: 1
+      cast: []
+      props:
+      - k: note14
+        who: pupil_b
+        ny:
+        - [0, 284]
+        - [0.0, 226, 0.3]
+        - [0.78, 172, 0.34]
+        fold: [-9, -8]
+        from: 9
+        tick: [1.6, 2.25, 3.25]
+      then:
+      - at: {word: Спасибо, shift: -0.1}
+        place: hill_top
+        fg: false
+        light: under
+        cam:
+        - - 0
+          - {x: 146, y: 174.4, z: 2.6}
+        - - {word: Спасибо, shift: -0.1}
+          - {x: 146, y: 174.4, z: 2.85}
+          - 1.3
+        cast:
+        - id: pupil_b
+          as: p2
+          x: 116
+          dir: 1
+          emo: focus
+          look: [0.4, 0.7]
+          pose: stand+cardN14+cardF14
+          hold: shopcard14
+          holdS: 0.94
+          talk: 1
+          emos:
+          - - {word: за, shift: 0.05}
+            - worry
+            - 0.15
+          - - {word: покупку, shift: 0.05}
+            - fear
+            - 0.15
+          ord: 400
+        - id: helian
+          as: hl
+          x: 172
+          dir: -1
+          emo: suspect
+          look:
+          - - 0
+            - [-0.6, 0.6]
+          - - 2.72
+            - [-0.3, 0.9]
+          pose: stand
+          talk: 0
+          emos:
+          - [2.66, shock, 0.12]
+          ord: 390
+        fx:
+        - {k: glow14, x: 146, y: 236, r: 84, c: '#2f78ff', a: 0.9, tick: 1, z: front}
+      - at: {word: покупку, shift: 0.24}
+        place: hill_top
+        fg: false
+        blur: 1
+        cam:
+        - - 0
+          - {x: 135, y: 221, z: 1.0}
+        cast: []
+        props:
+        - k: note14
+          nonote: 1
+          zoom:
+          - [0, 1.45]
+          - [3.0, 1.75, 0.8]
+          cy: 226
+          from: 9
+          tick: [1.6, 2.25, 3.25]
 - kind: screen
   place: hill
   speaker: helian
@@ -236,27 +1934,274 @@ scenes:
   voice_level: 2.0
   look: Общий. Тикает всё быстрее. Свита перекидывает рюкзак по кругу, как горячую картошку, и он снова прилетает к Хэлиану.
   sfx:
-  - sound: clock ticking, tense, close
-    level: 8.0
+  - {sound: 'clock ticking, tense, close', at: 0, level: 8.0}
+  - {sound: dark whoosh and a heavy drop, at: 0.05, level: 14.0, dur: 0.9}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: potato
+    params:
+      place: hill_top
+      fg: false
+      cam:
+      - - 0
+        - {x: 139, y: 203, z: 1.16}
+      - - {word: рюкзак, shift: 0.0}
+        - mid:hl
+        - 0.35
+        - io
+        - {k: 0.8, dx: -14}
+      cast:
+      - id: helian
+        as: hl
+        x: 148
+        gy: 318
+        dir: 1
+        dirs:
+        - [0, 1]
+        - [0.42, -1]
+        emo: fear
+        look:
+        - [0, p2]
+        - [0.42, p1]
+        - - {word: рюкзак, shift: 0.1}
+          - down
+        pose: up2
+        poses:
+        - [0.2, stand+stopN+stopF, 0.14]
+        - - {word: рюкзак, shift: -0.12}
+          - hug
+          - 0.14
+        emos:
+        - - {word: рюкзак, shift: 0}
+          - shock
+          - 0.1
+        holds:
+        - [0, null]
+        - - {word: рюкзак, shift: 0.02}
+          - bombpack
+          - N
+        holdS: 1.3
+      - id: pupil_b
+        as: p2
+        way:
+        - [0, 202, 316]
+        - [0.94, 202, 316]
+        - [1.22, 252, 316]
+        dir: -1
+        emo: shock
+        look: hl
+        pose: stand+stopN+stopF
+        poses:
+        - [0.12, grab, 0.12]
+        - [0.34, up2, 0.12]
+        - [0.6, cheeks, 0.2]
+      - id: pupil_a
+        as: p1
+        way:
+        - [0, 100, 316]
+        - [0.92, 100, 316]
+        - [1.2, 58, 316]
+        dir: 1
+        emo: shock
+        look: hl
+        pose: stand+stopN+stopF
+        poses:
+        - [0.44, grab, 0.12]
+        - [0.68, up2, 0.12]
+        - [0.95, cheeks, 0.2]
+      props:
+      - k: bombpack
+        s: 0.34
+        ord: 600
+        arc: 34
+        spin: 1.1
+        spinT: 0
+        untilT: {word: рюкзак, shift: 0.02}
+        way:
+        - [0.02, 150, 190, 0, 0.34]
+        - [0.26, 192, 224, 0, 0.34]
+        - [0.36, 192, 206, 0, 0.34]
+        - [0.6, 112, 222, 0, 0.34]
+        - [0.7, 112, 206, 0, 0.34]
+        - - {word: рюкзак, shift: 0.02}
+          - 142
+          - 232
+          - 0
+          - 0.35
 - kind: screen
   place: airship
   speaker: se
   text: Беру его! Он мой! Мой!
   voice_direct: A respectable professor turned football fan, hoarse with joy.
   voice_level: 2.0
-  look: Общий. Рубка корабля. На самом большом экране крупно хитрое лицо Ли Яо. Профессор Се обнимает этот экран, очки набекрень, остальные профессора оттаскивают
-    его за мантию.
+  look: Общий. Рубка корабля. На самом большом экране крупно хитрое лицо Ли Яо. Профессор Се обнимает этот экран, очки набекрень, остальные профессора оттаскивают его за мантию.
   sfx:
-  - sound: small crowd of professors shouts and quarrels
-    level: 11.0
-  - sound: clock ticking, tense, close
-    level: 12.0
+  - {sound: small crowd of professors shouts and quarrels, at: 0, level: 11.0}
+  - {sound: 'clock ticking, tense, close', at: 0, level: 12.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: screen
+    params:
+      place: airship_deck
+      fg: false
+      cam:
+      - - 0
+        - {x: 149, y: 150, z: 1.16}
+      - - 0.05
+        - {x: 149, y: 152, z: 1.2}
+        - 0.9
+      - - {word: мой, shift: -0.1}
+        - {x: 150, y: 155, z: 1.25}
+        - 0.5
+      - - {word: Мой, nth: 2, shift: -0.1}
+        - {x: 151, y: 157, z: 1.3}
+        - 0.4
+      cast:
+      - id: liyao
+        as: scr
+        portrait: screens.0
+        pk: 1.2
+        px: -20
+        py: 0.64
+        emo: sly
+        look: cam
+        x: 135
+        dir: 1
+        pose: stand
+        wink: {word: Мой, nth: 2, shift: 0.14}
+      - id: xie14
+        as: se
+        x: 166
+        gy: 262
+        gait: fly
+        dir: -1
+        emo: delight
+        look:
+        - [0, cam]
+        - [0.6, scr]
+        - - {word: мой, shift: 0}
+          - cam
+        - - {word: Мой, nth: 2, shift: -0.1}
+          - scr
+        - - {word: Мой, nth: 2, shift: 0.16}
+          - cam
+        emos:
+        - - {word: мой, shift: 0}
+          - shout
+        - - {word: мой, shift: 0.3}
+          - delight
+        - - {word: Мой, nth: 2, shift: 0}
+          - shout
+        pose: pend14C
+        poses:
+        - [0.24, pend14L1, 0.28]
+        - [0.6, pend14R1, 0.32]
+        - [0.98, pend14C, 0.24]
+        - - {word: мой, shift: 0.02}
+          - pend14L2
+          - 0.26
+        - - {word: мой, shift: 0.38}
+          - pend14R2
+          - 0.32
+        - - {word: мой, shift: 0.74}
+          - pend14C
+          - 0.2
+        - - {word: Мой, nth: 2, shift: 0}
+          - pend14L3
+          - 0.26
+        - - {word: Мой, nth: 2, shift: 0.36}
+          - pend14R3
+          - 0.32
+        ord: 250
+        noshadow: 1
+      - id: director_bald
+        as: p1
+        way:
+        - [0, 214, 330]
+        - [0.24, 214, 330]
+        - [0.5, 208, 330]
+        - [0.94, 218, 330]
+        - [1.26, 218, 330]
+        - [1.56, 204, 330]
+        - [2.0, 220, 330]
+        - [2.1, 220, 330]
+        - [2.38, 202, 330]
+        - [2.8, 222, 330]
+        gait: sneak
+        dir: -1
+        emo: grit
+        look: se
+        pose: tugA14b
+        poses:
+        - [0.24, tugB14b, 0.28]
+        - [0.6, tugA14b, 0.32]
+        - - {word: мой, shift: 0.02}
+          - tugB14b
+          - 0.26
+        - - {word: мой, shift: 0.38}
+          - tugA14b
+          - 0.32
+        - - {word: Мой, nth: 2, shift: 0}
+          - tugB14b
+          - 0.26
+        - - {word: Мой, nth: 2, shift: 0.36}
+          - tugA14b
+          - 0.32
+        emos:
+        - [0.24, shock]
+        - [0.6, grit]
+        - - {word: мой, shift: 0.02}
+          - shock
+        - - {word: мой, shift: 0.38}
+          - grit
+        - - {word: Мой, nth: 2, shift: 0}
+          - shock
+        - - {word: Мой, nth: 2, shift: 0.36}
+          - grit
+        ord: 320
+      - id: veteran
+        as: p2
+        with: {crutch: null, whole: 1}
+        way:
+        - [0, 106, 332]
+        - [0.24, 106, 332]
+        - [0.5, 100, 332]
+        - [0.94, 108, 332]
+        - [1.26, 108, 332]
+        - [1.56, 98, 332]
+        - [2.0, 112, 332]
+        - [2.1, 112, 332]
+        - [2.38, 96, 332]
+        - [2.8, 112, 332]
+        gait: sneak
+        dir: 1
+        emo: rage
+        look: se
+        pose: tugB14
+        poses:
+        - [0.24, tugA14, 0.28]
+        - [0.6, tugB14, 0.32]
+        - - {word: мой, shift: 0.02}
+          - tugA14
+          - 0.26
+        - - {word: мой, shift: 0.38}
+          - tugB14
+          - 0.32
+        - - {word: Мой, nth: 2, shift: 0}
+          - tugA14
+          - 0.26
+        - - {word: Мой, nth: 2, shift: 0.36}
+          - tugB14
+          - 0.32
+        ord: 321
+      props:
+      - k: timer14
+        x: 111
+        y: 132
+        from: 5
+        tick:
+        - {word: мой, shift: 0.05}
+        ord: 5
 - kind: screen
   place: airship
   speaker: ding
@@ -265,11 +2210,125 @@ scenes:
   voice_level: 1.0
   look: Средний. Дин Линдан вылезает снизу между двумя бородами и отпихивает профессора. Тиканье бомбы не прекращается.
   sfx:
-  - sound: clock ticking, tense, close
+  - {sound: 'clock ticking, tense, close', at: 0, level: 11.0}
+  - sound: heavy comic slap punch hit
+    at: {word: первая, shift: 0.1}
     level: 11.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: first
+    params:
+      place: airship_deck
+      fg: false
+      cam:
+      - - 0
+        - {x: 130, y: 172, z: 1.8}
+      - - 0.05
+        - {x: 131, y: 170, z: 1.88}
+        - 0.5
+      - - {word: первая, shift: -0.06}
+        - {x: 145, y: 170, z: 1.88}
+        - 0.35
+        - io
+      bgzoom: 1
+      cast:
+      - id: liyao
+        as: scr
+        portrait: screens.0
+        pk: 1.1
+        px: 0
+        py: 0.62
+        emo: sly
+        look: cam
+        x: 135
+        dir: -1
+        pose: stand
+        wink: {word: нашла, shift: 0.2}
+      - id: veteran
+        as: p2
+        with: {crutch: null, whole: 1}
+        way:
+        - [0, 72]
+        - [0.18, 72]
+        - [0.34, 70]
+        - [0.8, 74]
+        - [1.2, 88]
+        gait: sneak
+        dir: 1
+        emo: rage
+        look:
+        - [0, se]
+        - [0.26, dg]
+        - [1.1, scr]
+        pose: lean14+grabN
+        poses:
+        - [0.18, stand+openN+openF, 0.14]
+        emos:
+        - [0.18, shock]
+        - [0.6, rage]
+        ord: 300
+      - id: xie_tingxian
+        as: se
+        x: 180
+        dir: -1
+        emo: rage
+        look:
+        - [0, p2]
+        - [0.28, dg]
+        pose: lean14+fistN
+        poses:
+        - [0.24, stand+openN+openF, 0.2]
+        acts:
+        - - {word: первая, shift: 0.12}
+          - shoved
+          - {pow: 0.8}
+        emos:
+        - [0.28, suspect]
+        - - {word: первая, shift: 0.1}
+          - shock
+        ord: 301
+      - id: ding_lingdang
+        as: dg
+        way:
+        - [0, 122, 424, 0.285]
+        - [0.05, 122, 412, 0.285]
+        - [0.25, 128, 336, 0.285]
+        - [0.36, 134, 322, 0.285]
+        - [0.42, 134, 322, 0.285]
+        - [0.6, 142, 322, 0.285]
+        gait: fly
+        dir: 1
+        emo: grit
+        look:
+        - [0, cam]
+        - - {word: первая, shift: -0.12}
+          - se
+        - - {word: нашла, shift: 0.02}
+          - cam
+        pose: wedge14
+        poses:
+        - [0.24, wedge14b, 0.16]
+        - - {word: первая, shift: -0.08}
+          - shove14
+          - 0.14
+        - - {word: первая, shift: 0.08}
+          - shove14b
+          - 0.12
+        - - {word: нашла, shift: 0.0}
+          - standair+mineN14+chestF
+          - 0.2
+        emos:
+        - [0.2, shout]
+        - - {word: нашла}
+          - grin
+        ord: 400
+      props:
+      - k: timer14
+        x: 181
+        y: 107
+        from: 4
+        tick: [0.42]
+        ord: 5
 - kind: screen
   place: forge
   speaker: li_yao
@@ -277,24 +2336,170 @@ scenes:
   voice_direct: Cosy and quiet, a man at the cinema.
   pause_after: 1.1
   cuts: 1
-  look: 'Общий. Пустая лавка. Трое сидят рядком на прилавке спиной к нам и смотрят на далёкий холм: Чжэн с булочкой, Ли Яо и призрак деда. На слове «уши»
-    все трое затыкают уши. Далеко на холме синяя вспышка, верх холма сдувает, как пену.'
+  look: 'Общий. Пустая лавка. Трое сидят рядком на прилавке спиной к нам и смотрят на далёкий холм: Чжэн с булочкой, Ли Яо и призрак деда. На слове «уши» все трое затыкают уши. Далеко на холме синяя вспышка,
+    верх холма сдувает, как пену.'
   sfx:
   - sound: huge blast far away, blue energy, the wave arrives
-    at:
-      word: уши
-      edge: end
-      shift: 0.25
+    at: {word: уши, edge: end, shift: -0.02}
     level: 6.0
   - sound: rocks and rubble avalanche, falling stones
-    at:
-      word: уши
-      edge: end
-      shift: 0.7
+    at: {word: уши, edge: end, shift: 0.5}
     level: 13.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: ears
+    params:
+      place: forge
+      fg: false
+      cam:
+      - - 0
+        - {x: 129, y: 240, z: 1.28}
+      - - 0.05
+        - {x: 129, y: 242, z: 1.36}
+        - 0.8
+      cast:
+      - id: master
+        as: gh
+        ghost: true
+        x: 94
+        gy: 322
+        dir: 1
+        emo: smile
+        look: ly
+        pose: sitchair+sleeveN+sleeveF
+        poses:
+        - [0.24, sitchair+earN+earF, 0.2]
+        emos:
+        - [0.4, delight]
+        ord: 930
+      - id: liyao
+        as: ly
+        x: 148
+        gy: 322
+        dir: 1
+        emo: calm
+        look:
+        - [0, zh]
+        - [0.3, cam]
+        pose: sitchair
+        poses:
+        - [0.14, sitchair+earN+earF, 0.2]
+        emos:
+        - - {word: уши, shift: -0.1}
+          - grin
+        ord: 931
+      - id: zheng_dongming
+        as: zh
+        x: 202
+        gy: 322
+        dir: -1
+        emo: happy
+        look:
+        - [0, down]
+        - [0.22, ly]
+        - - {word: уши, shift: 0}
+          - cam
+        pose: sitchair+nib14N
+        holds:
+        - [0, bunbit14, N]
+        - [0.34, null]
+        holdS: 0.8
+        poses:
+        - [0.34, sitchair+earN+earF, 0.2]
+        emos:
+        - [0.34, worry]
+        ord: 932
+      props:
+      - {k: counter14, x: 148, y: 324, s: 0.27, text: ВСЕ|ПРОДАНО, tx: 6, fs: 30, ord: 940}
+      fx:
+      - {k: sold14, z: back}
+      - k: teeth14
+        who: zh
+        item: bunbit14
+        t: [0.34, 9]
+        s: 0.15
+        dx: -1
+        dy: 3
+        rot: 0.1
+      then:
+      - at: {word: уши, shift: 0.24}
+        place: hill
+        fg: false
+        cam:
+        - - 0
+          - {x: 135, y: 182, z: 1.06}
+        - - {word: уши, shift: 0.24}
+          - {x: 134, y: 172, z: 1.14}
+          - 0.9
+        wind: 0.6
+        gusts:
+        - - {word: уши, edge: end, shift: 0.32}
+          - 3.0
+          - 0.7
+        cast:
+        - id: master
+          as: gh
+          ghost: true
+          x: 78
+          gy: 440
+          s: 0.33
+          dir: back
+          emo: smile
+          pose: sitchair+earN+earF
+          poses:
+          - - {word: уши, edge: end, shift: 0.32}
+            - duck14
+            - 0.1
+          - - {word: уши, edge: end, shift: 0.62}
+            - sitchair+earN+earF
+            - 0.4
+          ord: 330
+        - id: liyao
+          as: ly
+          x: 134
+          gy: 440
+          s: 0.33
+          dir: back
+          emo: calm
+          pose: sitchair+earN+earF
+          poses:
+          - - {word: уши, edge: end, shift: 0.35}
+            - duck14
+            - 0.1
+          - - {word: уши, edge: end, shift: 0.66}
+            - sitchair+earN+earF
+            - 0.4
+          ord: 331
+        - id: zheng_dongming
+          as: zh
+          x: 190
+          gy: 440
+          s: 0.33
+          dir: back
+          emo: happy
+          pose: sitchair+earN+earF
+          poses:
+          - - {word: уши, edge: end, shift: 0.3}
+            - duck14
+            - 0.1
+          - - {word: уши, edge: end, shift: 0.72}
+            - sitchair+earN+earF
+            - 0.4
+          ord: 332
+        props:
+        - {k: counter14, x: 135, y: 444, s: 0.33, ord: 500}
+        fx:
+        - k: hill14
+          z: back
+          dy: 100
+          burnt: {word: уши, edge: end, shift: 0.06}
+        - k: boom14
+          z: back
+          y: 186
+          sz: 0.94
+          t: {word: уши, edge: end, shift: -0.02}
+          pics:
+          - {img: beast_up_tent}
 - kind: screen
   place: hill
   speaker: helian
@@ -303,11 +2508,154 @@ scenes:
   voice_level: -2.0
   look: Крупно. Хэлиан чёрный от копоти, волосы дыбом, видны только глаза. Изо рта выходит колечко дыма. За ним вся свита такая же.
   sfx:
-  - sound: cough, puff of smoke, comic
-    level: 10.0
+  - {sound: low steady wind over bare ground, at: 0, level: 20, dur: 3.2, loop: true}
+  - {sound: 'cough, puff of smoke, comic', at: 0.42, level: 9.0}
+  - sound: last small stones fall, dust settles
+    at: {word: Яо, shift: 0.5}
+    level: 12.0
+    dur: 1.0
+  - sound: heavy bag and body fall flat, apples roll, comic
+    at: {word: Яо, shift: 1.28}
+    level: 8.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: soot
+    params:
+      place: hill_burnt
+      fg: false
+      cam:
+      - - 0
+        - {x: 134, y: 172, z: 2.05}
+      - - 0.05
+        - {x: 134, y: 172, z: 2.3}
+        - 1.4
+      cast:
+      - {id: helian_soot, as: hl, x: 132, dir: 1, emo: shock, look: cam, pose: stand, ord: 400}
+      - id: pupil_a_soot
+        as: p1
+        x: 88
+        gy: 318
+        s: 0.26
+        dir: 1
+        emo: shock
+        look:
+        - [0, cam]
+        - [0.95, hl]
+        pose: slump
+        seed: 5
+        ord: 300
+      - id: gang_b_soot
+        as: p3
+        x: 184
+        gy: 316
+        s: 0.26
+        dir: -1
+        emo: shock
+        look:
+        - [0, cam]
+        - [1.05, hl]
+        pose: slump
+        seed: 8
+        ord: 301
+      fx:
+      - k: smoke14
+        z: front
+        t: [0.46, 0.5]
+        who: [hl, p1, p3]
+        'on': [-1, 0.14, 0.28]
+      - {k: haze14, z: back, x: 138, y: 170, r: 90, a: 0.55}
+      - k: oring14
+        at: hl.mouth
+        t: {word: Ли, edge: end, shift: -0.12}
+        dx: 3
+        vx: 21
+        vy: -40
+        s: 0.9
+        dur: 0.95
+      - {k: steam, at: hl.head, dy: -26, w: 26, h: 40, n: 7, s: 0.5}
+      then:
+      - at: {word: Яо, shift: -0.1}
+        place: hill_burnt
+        fg: false
+        cam:
+        - - 0
+          - {x: 134, y: 190, z: 1.6}
+        - - {word: Яо, shift: -0.1}
+          - {x: 134, y: 192, z: 1.74}
+          - 1.7
+        cast:
+        - id: helian_soot
+          as: hl
+          x: 142
+          dir: -1
+          emo: rage
+          look:
+          - - 0
+            - [-0.8, -0.3]
+          - - {word: Яо, shift: 0.62}
+            - down
+          pose: stand+hornN+cr=-0.14+hr=-0.24
+          hold: horn14
+          holds:
+          - [0, horn14, N]
+          - - {word: Яо, shift: 0.5}
+            - null
+          poses:
+          - - {word: Яо, shift: 0.86}
+            - stand+dropN
+            - 0.3
+          emos:
+          - - {word: Яо, shift: 0.62}
+            - shock
+            - 0.12
+          ord: 400
+        - id: pupil_a_soot
+          as: p1
+          x: 80
+          gy: 330
+          s: 0.25
+          dir: 1
+          emo: shock
+          look:
+          - [0, hl]
+          - - {word: Яо, shift: 0.95}
+            - p3
+          pose: slump
+          seed: 5
+          ord: 300
+        - id: gang_b_soot
+          as: p3
+          x: 194
+          gy: 328
+          s: 0.26
+          dir: -1
+          emo: shock
+          look:
+          - [0, cam]
+          - - {word: Яо, shift: 0.56}
+            - hl
+          pose: slump
+          seed: 8
+          ord: 410
+          acts:
+          - - {word: Яо, shift: 0.8}
+            - faint
+        - {id: pupil_b_soot, as: p5, x: 176, gy: 308, s: 0.23, dir: -1, emo: fear, look: cam, pose: cheeks, seed: 14, ord: 199}
+        fx:
+        - {k: haze14, z: back, x: 142, y: 200, r: 120, a: 0.6}
+        - k: ash14
+          at: hl.mouth
+          dx: -21
+          dy: 2
+          t: {word: Яо, shift: 0.5}
+          floor: 318
+        - {k: steam, at: hl.head, dy: -26, w: 26, h: 40, n: 7, s: 0.5}
+        - {k: steam, at: p1.head, dy: -20, w: 16, h: 30, n: 5, s: 0.4, z: back}
+        - k: dust
+          x: 128
+          y: 326
+          t: {word: Яо, shift: 1.34}
+          w: 80
 - kind: screen
   place: forge
   speaker: zheng
@@ -316,13 +2664,172 @@ scenes:
   pause_after: 0.6
   look: Двое. Чжэн справа перестаёт жевать. Оба смотрят в одну точку. Булочка падает.
   sfx:
-  - sound: slow deep breathing of something huge under the ground
-    at:
-      word: дышат
-    level: 9.0
+  - {sound: slow deep breathing of something huge under the ground, at: 1.36, level: 8.0}
+  - sound: wooden stool bonk, comic
+    at: {word: дышат, shift: 0.62}
+    level: 14.0
+    dur: 0.5
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: breathe
+    params:
+      place: forge
+      fg: false
+      cam:
+      - - 0
+        - {x: 144, y: 214, z: 1.55}
+      - - 0.05
+        - {x: 145, y: 209, z: 1.72}
+        - 1.3
+      cast:
+      - id: liyao
+        as: ly
+        x: 120
+        gy: 322
+        dir: 1
+        emo: grin
+        look:
+        - [0, cam]
+        - [0.55, zh]
+        pose: sitchair+earN+earF
+        poses:
+        - [0.14, sitchair, 0.36]
+        acts:
+        - [0.62, nod]
+        emos:
+        - [1.0, suspect]
+        ord: 931
+      - id: zheng_dongming
+        as: zh
+        x: 188
+        gy: 322
+        dir: -1
+        emo: happy
+        look:
+        - [0, down]
+        - - {word: Яо, shift: -0.02}
+          - [-0.8, -0.5]
+          - 0.14
+        pose: sitchair+nib14N
+        hold: bunbit14
+        holdS: 0.95
+        emos:
+        - - {word: Яо, shift: 0.06}
+          - shock
+          - 0.14
+        ord: 932
+      props:
+      - {k: counter14, x: 148, y: 324, s: 0.27, ord: 940}
+      fx:
+      - {k: sold14, z: back}
+      then:
+      - at: {word: А, shift: -0.1}
+        place: hill
+        fg: false
+        cam:
+        - - 0
+          - {x: 134, y: 212, z: 1.08}
+        - - {word: А, shift: -0.1}
+          - {x: 134, y: 207, z: 1.2}
+          - 1.1
+        wind: 0.6
+        gusts:
+        - [2.0, 2.4, 0.4]
+        cast:
+        - {id: master, as: gh, ghost: true, x: 78, gy: 440, s: 0.33, dir: back, emo: suspect, pose: sitchair, ord: 330}
+        - id: liyao
+          as: ly
+          x: 134
+          gy: 440
+          s: 0.33
+          dir: back
+          emo: calm
+          pose: sitchair
+          acts:
+          - [1.95, flinch]
+          ord: 331
+        - id: zheng_dongming
+          as: zh
+          x: 190
+          gy: 440
+          s: 0.33
+          dir: back
+          emo: shock
+          pose: sitchair
+          poses:
+          - [1.5, sitchair+pointF, 0.2]
+          ord: 332
+        props:
+        - {k: counter14, x: 135, y: 444, s: 0.33, ord: 500}
+        fx:
+        - k: hill14
+          z: back
+          dy: 116
+          burnt: -9
+          moon: [152, 172, 44]
+          breath: [0.17, 1.0, 1.36]
+          rim: 1.9
+        - {k: jets14, z: back, x: 128, y: 226, w: 9, t: 1.7, dur: 0.9, s: 1.15}
+      - at: {word: дышат, shift: -0.1}
+        place: forge
+        fg: false
+        cam:
+        - - 0
+          - {x: 145, y: 196, z: 2.45}
+        - - {word: дышат, shift: -0.1}
+          - {x: 144, y: 197, z: 2.7}
+          - 1.2
+        gusts:
+        - [2.5, 1.3, 0.35]
+        - [3.1, -1.3, 0.35]
+        cast:
+        - id: liyao
+          as: ly
+          x: 134
+          gy: 322
+          dir: -1
+          emo: suspect
+          look: [-0.75, -0.45]
+          pose: sitchair
+          emos:
+          - [2.72, shock, 0.14]
+          acts:
+          - [2.95, flinch]
+          ord: 931
+        - id: zheng_dongming
+          as: zh
+          x: 182
+          gy: 322
+          dir: -1
+          emo: shock
+          look: [-0.75, -0.45]
+          pose: sitchair+nib14N
+          hold: bunbit14
+          holdS: 0.8
+          holds:
+          - [0, bunbit14, N]
+          - - {word: дышат, shift: 0.2}
+            - null
+          poses:
+          - - {word: дышат, shift: 0.12}
+            - sitchair+openN
+            - 0.2
+          ord: 932
+        props:
+        - {k: counter14, x: 148, y: 324, s: 0.27, ord: 940}
+        fx:
+        - {k: sold14, z: back}
+        - k: drop14
+          item: bunbit14
+          from: zh.handN
+          t: {word: дышат, shift: 0.2}
+          dx: -2
+          dy: -4
+          vx: -10
+          vy: -46
+          g: 300
+          s: 0.216
+          spin: -3.4
 - kind: screen
   place: hill
   speaker: gang
@@ -331,50 +2838,593 @@ scenes:
   voice_level: -2.0
   look: 'Деталь: взрыв сорвал дёрн. Ладонь парня в копоти раздвигает траву. Под ней густая бурая шерсть, она поднимается и опускается.'
   sfx:
+  - {sound: low steady wind over bare ground, at: 0, level: 20, dur: 11.6, loop: true}
   - sound: heartbeat, twice, very close
-    at:
-      word: шерсть
-    level: 9.0
+    at: {word: шерсть}
+    level: 8.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: fur
+    params:
+      place: hill_burnt
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1.0}
+      - - 0.05
+        - {x: 135, y: 218, z: 1.12}
+        - 2.2
+      blur: 1
+      cast: []
+      props:
+      - k: fur14
+        part: [0.04, 0.9]
+        who: gang_c_soot
+        breath: [1, 1.7]
+        t0: 1.45
+        palm: [0.98, 0.46]
+      then:
+      - at: {word: Тут, nth: 2, shift: -0.1}
+        place: hill_burnt
+        fg: false
+        cam:
+        - - 0
+          - {x: 147, y: 240, z: 1.95}
+        - - {word: Тут, nth: 2, shift: -0.1}
+          - {x: 147, y: 237, z: 2.08}
+          - 1.2
+        cast:
+        - id: gang_c_soot
+          as: gc
+          way:
+          - [0.0, 122, 322.0, 0.27]
+          - [2.57, 122, 322.0, 0.27]
+          - [2.668, 122, 312.0, 0.27]
+          - [2.87, 122, 322.0, 0.27]
+          - [2.95, 122, 322.0, 0.27]
+          - [3.048, 122, 312.0, 0.27]
+          - [3.25, 122, 322.0, 0.27]
+          gait: fly
+          dir: 1
+          emo: grit
+          look:
+          - [0, down]
+          - - 2.46
+            - [0.7, -0.1]
+            - 0.12
+          - [2.98, cam, 0.1]
+          pose: pick14
+          poses:
+          - [2.38, tuft14, 0.16]
+          hold: furtuft14
+          holdS: 1
+          emos:
+          - [2.48, focus, 0.1]
+          - [2.61, shock, 0.06]
+          noshadow: 1
+          ord: 420
+        - id: helian_soot
+          as: hl
+          way:
+          - [0.0, 203, 322.0, 0.27]
+          - [2.59, 203, 322.0, 0.27]
+          - [2.688, 203, 313.0, 0.27]
+          - [2.89, 203, 322.0, 0.27]
+          - [2.97, 203, 322.0, 0.27]
+          - [3.068, 203, 313.0, 0.27]
+          - [3.27, 203, 322.0, 0.27]
+          gait: fly
+          dir: -1
+          emo: suspect
+          look:
+          - [0, gc]
+          - [3.02, cam, 0.1]
+          pose: squat
+          talk: 0
+          emos:
+          - [2.64, shock, 0.06]
+          noshadow: 1
+          ord: 400
+        fx:
+        - k: swell14
+          z: back
+          A: 8
+          beats: [2.57, 2.95]
+          cx: 150
+          w: 90
+        - {k: haze14, z: back, x: 160, y: 250, r: 90, a: 0.6}
+        - k: thump14
+          z: back
+          x: 150
+          y: 324
+          beats: [2.57, 2.95]
+          r: 80
+        - k: tuft14
+          z: front
+          x0: 60
+          x1: 230
+          y: 330
+          n: 190
+          l: 11
+          A: 8
+          beats: [2.57, 2.95]
+          cx: 150
+          w: 90
 - kind: screen
   place: hill
   speaker: helian
   text: Все. С холма. Быстро.
-  voice_stress: "Вс+е. С холм+а. Б+ыстро."
+  voice_stress: Вс+е. С холм+а. Б+ыстро.
   voice_direct: 'Quiet, no king in the voice: he has just understood what they are standing on.'
   voice_level: -1.0
   pause_after: 0.6
   look: Общий, издалека. Маленькие фигурки на холме замерли. Холм приподнимает край, как одеяло, и из-под него выходит лапа. Звук обрывается.
   sfx:
-  - sound: ground cracks open, trees fall
-    at:
-      word: Быстро
-    level: 8.0
+  - {sound: slow deep breathing of something huge under the ground, at: 0, level: 13.0, dur: 1.6}
+  - {sound: 'ground cracks open, trees fall', at: 1.8, level: 8.0}
   - sound: single deep dramatic hit, low boom
-    at:
-      word: Быстро
-      edge: end
-      shift: 0.2
-    level: 8.0
+    at: {word: Быстро, edge: end, shift: 0.2}
+    level: 6.0
     music_stop: true
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: blanket
+    params:
+      place: hill_burnt
+      fg: false
+      cam:
+      - - 0
+        - {x: 142, y: 192, z: 1.5}
+      - - 0.05
+        - {x: 143, y: 188, z: 1.62}
+        - 1.6
+      cast:
+      - id: helian_soot
+        as: hl
+        way:
+        - [0, 120, 336, 0.3]
+        - [0.87, 120, 326, 0.3]
+        - [1.74, 120, 336, 0.3]
+        gait: fly
+        dir: 1
+        emo: shock
+        look:
+        - [0, cam]
+        - - {word: С, shift: -0.12}
+          - down
+          - 0.08
+        - - {word: холма, shift: 0.0}
+          - cam
+          - 0.08
+        pose: stand+stopN+stopF
+        noshadow: 1
+        ord: 400
+        poses:
+        - - {word: С, shift: -0.06}
+          - away14
+          - 0.18
+        emos:
+        - - {word: холма, shift: 0.0}
+          - rage
+          - 0.12
+      - id: pupil_a_soot
+        as: p1
+        way:
+        - [0, 76, 350, 0.255]
+        - [0.87, 76, 342, 0.255]
+        - [1.5, 76, 348, 0.255]
+        - [1.78, 82, 350, 0.255]
+        gait: fly
+        dir: 1
+        emo: shock
+        look:
+        - [0, hl]
+        - [0.4, down]
+        - - 1.3
+          - [0.9, -0.1]
+        pose: slump
+        noshadow: 1
+        ord: 390
+        poses:
+        - [0.5, cheeks, 0.2]
+        - [1.46, stand+grabN, 0.16]
+      - id: gang_b_soot
+        as: p3
+        way:
+        - [0, 194, 358, 0.255]
+        - [0.87, 194, 349, 0.255]
+        - [1.5, 194, 355, 0.255]
+        - [1.78, 210, 358, 0.255]
+        gait: fly
+        dir: -1
+        dirs:
+        - [0, -1]
+        - [1.42, 1]
+        emo: shock
+        look:
+        - [0, hl]
+        - [0.7, down]
+        - - 1.36
+          - [0.9, -0.1]
+        pose: slump
+        noshadow: 1
+        ord: 410
+        poses:
+        - [0.62, stand+openN+openF, 0.2]
+      fx:
+      - {k: swell14, z: back, A: 11, T: 1.74, cx: 140, w: 130}
+      - {k: haze14, z: back, x: 142, y: 200, r: 120, a: 0.6}
+      - {k: steam, at: hl.head, dy: -30, w: 26, h: 40, n: 7, s: 0.5}
+      then:
+      - at: 1.76
+        place: hill
+        fg: false
+        cam:
+        - - 0
+          - {x: 134, y: 219, z: 1.06}
+        - - 1.76
+          - {x: 135, y: 221, z: 1.0}
+          - 0.5
+        cast:
+        - id: helian_soot
+          as: hl
+          way:
+          - [0, 168, 171.0, 0.068]
+          - [1.8, 168, 171.0, 0.068]
+          - [1.9, 169, 170.4, 0.068]
+          - [1.99, 171.6, 168.9, 0.068]
+          - [2.08, 175.5, 166.7, 0.068]
+          - [2.18, 180.3, 164.1, 0.068]
+          - [2.27, 185.6, 161.6, 0.068]
+          - [2.37, 191, 159.2, 0.068]
+          - [2.46, 196.1, 157.2, 0.068]
+          - [2.56, 200.3, 155.7, 0.068]
+          - [2.65, 203.2, 154.8, 0.068]
+          - [2.75, 204.3, 154.4, 0.068]
+          gait: fly
+          dir: 1
+          emo: shock
+          look: down
+          pose: standair
+          noshadow: 1
+          ord: 400
+          poses:
+          - [1.94, fall14, 0.25]
+        - id: pupil_a_soot
+          as: p1
+          way:
+          - [0, 146, 172.0, 0.066]
+          - [1.8, 146, 172.0, 0.066]
+          - [1.9, 146.9, 171.3, 0.066]
+          - [1.99, 149.5, 169.3, 0.066]
+          - [2.08, 153.4, 166.5, 0.066]
+          - [2.18, 158.3, 163.2, 0.066]
+          - [2.27, 163.7, 159.8, 0.066]
+          - [2.37, 169.2, 156.7, 0.066]
+          - [2.46, 174.3, 153.9, 0.066]
+          - [2.56, 178.6, 151.8, 0.066]
+          - [2.65, 181.6, 150.5, 0.066]
+          - [2.75, 182.7, 150.0, 0.066]
+          gait: fly
+          dir: 1
+          emo: shock
+          look: down
+          pose: standair
+          noshadow: 1
+          ord: 399
+          poses:
+          - [1.98, fall14, 0.2]
+        - id: gang_b_soot
+          as: p3
+          way:
+          - [0, 191, 174.0, 0.066]
+          - [1.8, 191, 174.0, 0.066]
+          - [1.9, 191.9, 173.6, 0.066]
+          - [1.99, 194.5, 172.5, 0.066]
+          - [2.08, 198.3, 170.9, 0.066]
+          - [2.18, 202.9, 169.2, 0.066]
+          - [2.27, 208.1, 167.4, 0.066]
+          - [2.37, 213.3, 165.9, 0.066]
+          - [2.46, 218.1, 164.7, 0.066]
+          - [2.56, 222.1, 163.8, 0.066]
+          - [2.65, 224.8, 163.2, 0.066]
+          - [2.75, 225.8, 163.0, 0.066]
+          gait: fly
+          dir: 1
+          dirs:
+          - [0, 1]
+          emo: shock
+          look: down
+          pose: standair
+          noshadow: 1
+          ord: 398
+          poses:
+          - [2.02, fall14, 0.2]
+        props:
+        - k: paw14
+          fromT: 2.36
+          way:
+          - [2.34, 104, 244, -0.55, 0.32]
+          - [2.66, 86, 264, -0.2, 0.44]
+          - [2.79, 84, 255, -0.14, 0.46]
+          - [2.95, 88, 288, 0.02, 0.54]
+          - [3.3, 87, 292, 0.03, 0.54]
+          ease: i2
+          claws: 96
+          tap: 3.0
+          lift:
+          - [0, 0]
+          - [1.8, 0.25, 0.95]
+          dy: 80
+          ord: 700
+        fx:
+        - k: hill14
+          z: back
+          dy: 80
+          burnt: -9
+          moon: [168, 118, 40]
+          lift:
+          - [0, 0]
+          - [1.8, 0.25, 0.95]
+          eyes: 2.12
+          pics:
+          - {img: beast_hand}
+        - {k: slam14, z: back, x: 92, y: 360, t: 2.95, s: 1.7, h: 2.2, cold: 1}
+        - k: redrise14
+          z: front
+          t: [2.86, 0.44]
+          y: 260
 - kind: screen
   place: hill
   speaker: master
   text: Это не холм. Это следующая серия.
   voice_direct: Slowly, impressed, almost respectful, the last words land like a verdict.
-  look: Общий. Холм встаёт на четыре лапы на фоне багрового неба, на макушке у него качается дымящаяся палатка штаба, в ней мечется фонарь. Плашка «ПРОДОЛЖЕНИЕ
-    СЛЕДУЕТ».
+  look: Общий. Холм встаёт на четыре лапы на фоне багрового неба, на макушке у него качается дымящаяся палатка штаба, в ней мечется фонарь. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
   sfx:
-  - sound: giant footstep, the ground shakes
-    level: 9.0
-  - sound: tension rises and breaks off
-    at: 0.6
-    level: 11.0
+  - {sound: 'giant footstep, the ground shakes', at: 0.05, level: 9.0}
+  - {sound: tension rises and breaks off, at: 0.6, level: 11.0}
+  - {sound: 'giant footstep, the ground shakes', at: 4.05, level: 5.0}
+  - {sound: 'giant ape beast roars very close, deep and long', at: 4.42, level: 4.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: rise
+    params:
+      place: hill
+      fg: false
+      light: crimb14
+      cam:
+      - - 0
+        - {x: 135, y: 214, z: 1.06}
+      - - 0.05
+        - {x: 135, y: 221, z: 1.0}
+        - 1.5
+      wind: 1.4
+      gusts:
+      - [0.4, 1.8, 0.7]
+      cast:
+      - id: liyao
+        as: ly
+        x: 128
+        gy: 486
+        s: 0.3
+        dir: back
+        pose: stand
+        acts:
+        - [0.45, recoil]
+        ord: 401
+      - id: zheng_dongming
+        as: zh
+        x: 204
+        gy: 490
+        s: 0.3
+        dir: back
+        pose: stand
+        acts:
+        - [0.6, recoil]
+        ord: 402
+      - id: master
+        as: gh
+        ghost: true
+        x: 54
+        gy: 488
+        s: 0.3
+        dir: 1
+        emo: awe
+        look: [0.6, -0.8]
+        pose: stand+openN+openF
+        ord: 403
+      fx:
+      - {k: crimson14, z: back}
+      - {k: grass14, z: back, y: 292}
+      - k: titan14
+        z: back
+        walk:
+        - [0, 0.62, 520]
+        - [0.95, 0.62, 396]
+        eyes: 0.98
+        pics:
+        - {img: beast_up}
+        - {img: beast_up_em}
+        - {img: beast_up_tent}
+      - {k: grass14, z: back, y: 318, sd: 3, src: 296}
+      - k: risedust14
+        z: back
+        y: 322
+        t: [0.0, 1.0]
+      then:
+      - at: {word: Это, nth: 2, shift: -0.06}
+        place: hill
+        fg: false
+        light: crim14
+        cam:
+        - - 0
+          - {x: 156, y: 166, z: 1.7}
+        - - {word: Это, nth: 2, shift: 0}
+          - {x: 157, y: 163, z: 1.82}
+          - 1.7
+        wind: 1.2
+        gusts:
+        - [2.0, -1.6, 0.8]
+        - [2.9, -2.2, 0.9]
+        cast:
+        - id: liyao
+          as: ly
+          x: 158
+          gy: 324
+          s: 0.27
+          dir: 1
+          emo: shock
+          look:
+          - - 0
+            - [0.1, -0.7]
+          - [2.36, zh]
+          - - 2.7
+            - [0.1, -0.7]
+          pose: stand
+          poses:
+          - [2.1, stand+heldF14, 0.2]
+          acts:
+          - [2.62, hop]
+          ord: 300
+        - id: zheng_dongming
+          as: zh
+          x: 208
+          gy: 326
+          s: 0.27
+          dir: -1
+          emo: fear
+          look:
+          - - 0
+            - [-0.1, -0.7]
+          - [2.9, ly]
+          - - 3.2
+            - [-0.1, -0.7]
+          pose: stand
+          poses:
+          - [2.14, sleeve14, 0.18]
+          emos:
+          - [2.6, shock, 0.1]
+          - [3.05, fear, 0.2]
+          ord: 301
+        - id: master
+          as: gh
+          ghost: true
+          x: 120
+          gy: 328
+          s: 0.27
+          dir: 1
+          emo: awe
+          look:
+          - - 0
+            - [0.1, -0.7]
+          - - {word: следующая, shift: -0.1}
+            - cam
+          pose: stand
+          poses:
+          - - {word: следующая, shift: -0.12}
+            - stand+lessonN14
+            - 0.25
+          emos:
+          - - {word: следующая, shift: -0.05}
+            - sly
+            - 0.2
+          ord: 400
+        fx:
+        - {k: crimson14, z: back, y1: 330, mx: 420, my: 200, mr: 40, v: -5}
+        - {k: grass14, z: back, y: 262, sd: 5}
+        - k: over14
+          t: [2.95, 0.7]
+          a: 0.5
+        plates:
+        - t: {word: следующая, shift: 0}
+          y: 72
+          lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+          size: 48
+      - at: {word: серия, edge: end, shift: -0.04}
+        place: hill
+        fg: false
+        light: crimb14
+        cam:
+        - - 0
+          - {x: 135, y: 221, z: 1.0}
+        wind: 1.4
+        gusts:
+        - [4.42, -2.6, 0.9]
+        cast:
+        - id: liyao
+          as: ly
+          x: 136
+          gy: 450
+          s: 0.2
+          dir: back
+          pose: stand
+          acts:
+          - [4.08, hop]
+          - [4.5, recoil]
+          ord: 401
+        - id: zheng_dongming
+          as: zh
+          x: 182
+          gy: 452
+          s: 0.2
+          dir: back
+          pose: stand
+          acts:
+          - [4.1, hop]
+          - [4.52, recoil]
+          ord: 402
+        - id: master
+          as: gh
+          ghost:
+            out: [4.8, 0.3]
+          way:
+          - [0, 92, 450, 0.2]
+          - [4.46, 92, 450, 0.2]
+          - [4.6, 82, 446, 0.2]
+          - [4.78, 48, 436, 0.2]
+          - [5.0, -6, 426, 0.2]
+          - [5.2, -60, 420, 0.2]
+          gait: fly
+          dir: back
+          pose: stand
+          poses:
+          - [4.44, wideair+cr=-0.5+pr=-0.4, 0.16]
+          ord: 403
+        fx:
+        - {k: crimson14, z: back}
+        - {k: grass14, z: back, y: 300}
+        - k: titan14
+          z: back
+          x: 148
+          walk:
+          - [3.56, 0.62, 404]
+          - [4.05, 0.74, 434]
+          - [4.4, 0.74, 434]
+          - [5.35, 0.88, 467]
+          steps:
+          - [3.57, 4.05, 0, 72]
+          roar: 4.42
+          eyes: 0
+          pics:
+          - {img: beast_up}
+          - {img: beast_up_em}
+          - {img: beast_up_tent}
+        - k: grass14
+          z: back
+          y:
+          - [0, 400]
+          - [3.56, 430, 0.49]
+          sd: 3
+          src: 300
+        - {k: slam14, z: back, x: 26, y: 436, t: 4.05, s: 1.4}
+        - k: blown14
+          z: front
+          who: gh
+          t: [4.52, 0.55]
+          vx: -1
+        - {k: roar14, z: front, x: 148, y: 258, t: 4.44}
+        plates:
+        - t: {word: следующая, shift: 0}
+          y: 72
+          lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+          size: 48
