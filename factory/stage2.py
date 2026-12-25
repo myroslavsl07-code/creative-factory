@@ -143,17 +143,19 @@ def _syllables(w: str) -> int:
     return len(re.findall(r"[аеёиоуыэюяaeiouy]", w.lower())) or 1
 
 
-def _estimated(scene: dict) -> tuple[list[dict], float]:
-    """The words of a line and the length of the scene before a voice exists (by syllables and full stops, measured on 12 voiced episodes)."""
+def _estimated(scene: dict, before: float | None = None) -> tuple[list[dict], float]:
+    """The words of a line and the length of the scene before a voice exists (by syllables and full stops, measured on 24 voiced
+    episodes). The voice is cut in the middle of the silence between two lines, so a pause is shared: half of `pause_after` stays
+    in its own scene, the other half opens the next one. `before`: the pause of the scene before (None: the first scene)."""
     from . import word_timing as wt
-    t, words = 0.22, []
+    t, words = 0.02 if before is None else 0.18 + before / 2, []
     for w in wt.spoken_of(scene).replace("+", "").split():
         d = _syllables(w) * 0.155 + 0.095 + 0.01 * max(0, len(w) - 2 * _syllables(w))
         words.append({"text": w, "start": round(t, 3), "end": round(t + d, 3)})
         t += d + 0.006
         t += 0.28 if w[-1] in ".!?…" else 0.07 if w[-1] in ",:;—–" else 0.0
     end = words[-1]["end"] if words else 0.0
-    return words, round(end + 0.15 + float(scene.get("pause_after") or 0.0), 3)
+    return words, round(end + 0.24 + float(scene.get("pause_after") or 0.0) / 2, 3)
 
 
 def _mouth(words: list[dict], dur: float, fps: int = 30) -> str:
@@ -185,6 +187,7 @@ def load(src: Path | str) -> dict:
         timeline = None
     beats, durs, words, errors = [], [], [], []
     for i, sc in enumerate(scenes):
+        before = float(scenes[i - 1].get("pause_after") or 0.0) if i else None
         if timeline:
             b = timeline["beats"]
             dur = (b[i + 1]["start"] - b[i]["start"]) if i + 1 < len(b) else b[i]["end"] - b[i]["start"] + float(sb.get("hold_sec") or 1.5)
@@ -192,9 +195,9 @@ def load(src: Path | str) -> dict:
                 ws, _ = wt.scene_words(scenes, timeline, i)
             except wt.WordError as e:
                 errors.append(f"scene {i + 1}: {e}")
-                ws, _ = _estimated(sc)
+                ws, _ = _estimated(sc, before)
         else:
-            ws, dur = _estimated(sc)
+            ws, dur = _estimated(sc, before)
         dur = round(round(dur * 30) / 30, 4)
         bad: list[str] = []
         sc, _ = wt.resolve_scene(sc, ws, dur, "voice" if timeline else "estimate", bad)
@@ -218,9 +221,9 @@ def load(src: Path | str) -> dict:
 CAP_COLOURS = {"master": "#7fd8ff", "double": "#a9b2c8"}
 
 
-def caption_lines(words: list[dict], limit: int = 14) -> list[list[dict]]:
-    """The words of a phrase cut into captions. A new sentence begins a new caption (two short ones may share it when both
-    fit whole), and a short word (не, а, я, за) goes with the word after it, never with the one before."""
+def caption_lines(words: list[dict], limit: int = 18) -> list[list[dict]]:
+    """The words of a phrase cut into captions. Every sentence has captions of its own, so an answer is never read before it is
+    heard, and a short word (не, а, я, за) goes with the word after it, never with the one before."""
     def size(line: list[dict]) -> int:
         return len(" ".join(w["text"] for w in line))
 
@@ -237,9 +240,6 @@ def caption_lines(words: list[dict], limit: int = 14) -> list[list[dict]]:
             sentences.append([])
     out: list[list[dict]] = []
     for sentence in filter(None, sentences):
-        if out and size(out[-1] + sentence) <= limit:
-            out[-1] = out[-1] + sentence
-            continue
         line: list[dict] = []
         for w in sentence:
             if line and size(line + [w]) > limit and not (len(line) == 1 and short(line[0]) and size(line + [w]) <= limit + 4):
@@ -252,10 +252,27 @@ def caption_lines(words: list[dict], limit: int = 14) -> list[list[dict]]:
 
 
 def captions(ep: dict, i: int) -> list[list]:
-    """The words of scene `i` as captions: [from, to, text, colour] in seconds of the video."""
+    """The words of scene `i` as captions: [from, to, text, colour] in seconds of the video, cut as the finished video cuts them:
+    a lone dash belongs to the word before it, and a caption that would live less than 0.3 s joins its neighbour."""
     colour = CAP_COLOURS.get(ep["scenes"][i].get("speaker"), "#ffffff")
+    words: list[dict] = []
+    for w in ep["words"][i]:
+        if words and re.fullmatch(r"[—–-]+", w["text"]):
+            words[-1] = {**words[-1], "text": words[-1]["text"] + " " + w["text"], "end": w["end"]}
+        else:
+            words.append(w)
+    lines = caption_lines(words)
+    k = 0
+    while len(lines) > 1 and k < len(lines):
+        until = lines[k + 1][0]["start"] if k + 1 < len(lines) else lines[k][-1]["end"] + 0.12
+        if until - lines[k][0]["start"] < 0.3:
+            a = k if k + 1 < len(lines) else k - 1
+            lines[a:a + 2] = [lines[a] + lines[a + 1]]
+            k = a
+        else:
+            k += 1
     return [[ep["starts"][i] + line[0]["start"], ep["starts"][i] + line[-1]["end"] + 0.12,
-             " ".join(w["text"] for w in line).upper().replace("Ё", "Е"), colour] for line in caption_lines(ep["words"][i])]
+             " ".join(w["text"] for w in line).upper().replace("Ё", "Е"), colour] for line in lines]
 
 
 # --- the page -----------------------------------------------------------------------------------
@@ -409,7 +426,7 @@ def video(src: str, out: str, rng: str | None = None, w: int = 540, fps: int = 3
 
 _NAMES_JS = """() => ({ cast: Object.keys(CAST), poses: Object.keys(P2), arms: Object.keys(ARMS), acts: Object.keys(MOVES), moods: Object.keys(EMO), items: Object.keys(HOLD),
   props: Object.keys(PROPS), fx: Object.keys(FX), places: Object.keys(PLACES), light: Object.keys(LIGHT), hands: Object.keys(HSH), crowds: Object.keys(CRSET), modes: Object.keys(CRMODE), pictures: Object.keys(IM) })"""
-_CAST_KEYS = set("id as x gy s dir dirs pose poses emo emos keys way gait legUp hopV hopH acts look talk hold holds holdHand holdT holdRot holdS dead lead ghost in out fromT untilT wink halves gloom "
+_CAST_KEYS = set("leadA id as x gy s dir dirs pose poses emo emos keys way gait legUp hopV hopH acts look talk hold holds holdHand holdT holdRot holdS dead lead ghost in out fromT untilT wink halves gloom "
                  "tears tearsFrom tearsUntil blush soft light eyesGlow shiver idle with gest beat gog gogglesOn nosword noshadow air seed armR armL flesh ord under a silh clip inside k halo edge mouth sway "
                  "open bend run v lean headk note portrait pk px py armsOff armsGone fall crack wall skew blur stare".split())
 _PART = re.compile(r"^(hand|fist|palm|elbow|foot|shoulder|knee)[RLNF]$|^(head|face|mouth|eyes|eyeN|eyeF|crown|chin|ear|chest|back|belly|hip|feet|over|side)$")
@@ -589,6 +606,10 @@ def check(src: str) -> int:
                 _check_view(v, N, w2, lambda m, i=i, v=v: bad.append(f"scene {i + 1}, picture at {v.get('at'):.2f}: {m}"))
                 if not 0 < float(v.get("at") or 0) < ep["durs"][i]:
                     bad.append(f"scene {i + 1}: the picture at {v.get('at')} is outside the scene ({ep['durs'][i]} s)")
+            ats = [0.0] + [float(v.get("at") or 0) for v in p.get("then") or []] + [ep["durs"][i]]
+            for a, b in zip(ats, ats[1:]):
+                if len(ats) > 2 and 0 <= b - a < 0.35:
+                    hints.append(f"scene {i + 1}: the picture at {a:.2f} is seen only {b - a:.2f} s (after the last word a scene lives 0.24 + half of its pause)")
             if i == s["scenes"][0] and not p.get("place"):
                 bad.append(f"scene {i + 1}: the first scene of a shot needs a place")
             place = p.get("place") or last_place
