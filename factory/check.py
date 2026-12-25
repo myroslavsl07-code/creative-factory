@@ -390,14 +390,14 @@ def box_findings(boxes: dict | None, w: int, h: int, band: tuple[float, float]) 
     return out
 
 
-def text_findings(texts: list[str], language: str | None, numbers: str | None, known: str = "") -> list[tuple[str, str]]:
+def text_findings(texts: list[str], language: str | None, numbers: str | None, known: str = "", allowed: str | None = None) -> list[tuple[str, str]]:
     """Digits and Latin on the plates and texts a scene drew. `known`: what lint already said about this
-    scene, so a plate lint named is not named twice."""
+    scene, so a plate lint named is not named twice. `allowed`: a counter that keeps its digits (look.plate_numbers_allowed)."""
     out = []
     for s in dict.fromkeys(t.strip() for t in texts if t and t.strip()):
         if s in known:
             continue
-        if numbers == "words" and re.search(r"\d", s):
+        if numbers == "words" and re.search(r"\d", s) and not (allowed and re.fullmatch(allowed, s)):
             out.append(("plate_digits", f"digits on the screen text «{s}»: the project writes numbers as words (look.numbers_on_plates: words)"))
         latin = sorted(set(re.findall(r"[A-Za-z][A-Za-z'’-]*", s)))
         if language in CYRILLIC and latin:
@@ -512,7 +512,7 @@ def analyse(job: dict, raw: dict, ctx: dict) -> list[dict]:
         if snap.get("err"):
             found.append(("hook_error", f"window.sceneBoxes(t) threw: {snap['err']}"))
         texts += [p["s"] for p in plates] + [str(x.get("s", "")) for x in ((snap.get("boxes") or {}).get("text") or []) if isinstance(x, dict)]
-    found += text_findings(texts, ctx.get("language"), ctx.get("numbers"), ctx.get("known", ""))
+    found += text_findings(texts, ctx.get("language"), ctx.get("numbers"), ctx.get("known", ""), ctx.get("allowed"))
     out, seen = [], set()
     for code, what in found:
         key = (code, re.sub(r" \(at [\d.]+ s\)$", "", what))      # the same thing at three moments is one finding
@@ -582,7 +582,7 @@ def run(path: Path | str, scenes: set[int] | None = None, mode: str = "all", lin
                     except queue.Empty:
                         return
                     ctx = {"w": w, "h": h, "band": band, "language": info.get("language"), "zone": zone,
-                           "numbers": info.get("numbers_on_plates"), "known": known.get(job["n"], "")}
+                           "numbers": info.get("numbers_on_plates"), "allowed": info.get("plate_numbers_allowed"), "known": known.get(job["n"], "")}
                     got = analyse(job, probe(r._browser, job, w, h, theme, dirs, mode), ctx)
                     with lock:
                         findings.extend(got)

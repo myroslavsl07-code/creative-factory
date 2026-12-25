@@ -352,6 +352,11 @@ def test_lint_plates_digits_caption_band_and_latin_voice():
     res = _lint_sb([hook, digits, tail], numbers_on_plates="words")
     assert not res["ok"] and any("цифры на плашке" in i and "scene2" in i for i in res["issues"])
     assert _lint_sb([hook, digits, tail])["ok"], "without the project setting a fact on a plate is fine"
+    # a counter named in the project keeps its digits, and nothing else does
+    rule = {"numbers_on_plates": "words", "plate_numbers_allowed": r"ДЕНЬ \d{1,3}"}
+    plate = lambda text, **info: any("цифры на плашке" in i for i in _lint_sb([hook, _scene("Месяц.", {"plates": [{"lines": [text], "y": 30}]}), tail], **info)["issues"])
+    assert plate("ДЕНЬ 18", numbers_on_plates="words") and not plate("ДЕНЬ 18", **rule)
+    assert plate("ОБОРОТ · 243", **rule) and plate("ДЕНЬ 18 ИЗ 100", **rule)
     # a 9 in a pixel font reads as «З»: a warning, not a failure
     nine = _scene("Это было давно.", {"plates": [{"lines": ["УЛАМ · 1946"], "y": 30}]})
     res = _lint_sb([hook, nine, tail])

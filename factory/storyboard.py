@@ -48,6 +48,7 @@ def load(path: Path | str) -> dict:
     style = (theme or {}).get("style") or {}
     height = load_config()["video"]["height"]
     sb["_lint"] = {"language": proj.get("language"), "numbers_on_plates": (proj.get("look") or {}).get("numbers_on_plates"),
+                   "plate_numbers_allowed": (proj.get("look") or {}).get("plate_numbers_allowed"),
                    "pixel": bool(style.get("pixel")), "frame_h": height,
                    "hero_name": sb.get("hero_name") or (proj.get("hero") or {}).get("name"),
                    "grid_h": round(height / (style.get("pixel_scale") or 1)) if style.get("pixel") else height,
@@ -258,7 +259,9 @@ def _look_warnings(variant: dict, sb: dict, result: dict) -> list[str]:
         role = beat["role"]
         for pl in _plates((beat.get("visual") or {}).get("params", {}), grid_h, frame_h):
             text = " ".join(pl["texts"])
-            if info.get("numbers_on_plates") == "words" and re.search(r"\d", text):
+            # a counter the project shows in digits (look.plate_numbers_allowed)
+            counter = info.get("plate_numbers_allowed") and all(re.fullmatch(info["plate_numbers_allowed"], x.strip()) for x in pl["texts"])
+            if not counter and info.get("numbers_on_plates") == "words" and re.search(r"\d", text):
                 result["issues"].append(f"{role}: цифры на плашке «{text}» — в проекте числа на плашках пишутся словами "
                                         f"(look.numbers_on_plates: words)")
             elif info.get("pixel") and "9" in text:

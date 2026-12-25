@@ -66,6 +66,7 @@ The user's rule: the story is not cut to fit a length. If the story is whole, ra
 | `look.host_share` | share of the time the presenter is in the frame (the rest is animated scenes) | `0.3` | planner |
 | `look.locations` | the places; every return to a location keeps its framing and backdrop | `[]` (the planner invents them) | planner, storyboarder |
 | `look.numbers_on_plates` | `words`: numbers on plates as words (the pixel font confuses 9 and «З») | `words` | storyboarder, reviewer |
+| `look.plate_numbers_allowed` | a pattern (regular expression) for a counter that keeps its digits on a plate, e.g. `ДЕНЬ \d{1,3}` | – | `lint`, `check` |
 | `hero.kind` | `pixel_character` or `none` | `pixel_character` | storyboarder |
 | `hero.description` | how the hero looks and where it stands | from the user's idea | storyboarder, qa |
 | `hero.name` | the main hero's name, said in every episode (`lint` warns if it was not said). Empty: the planner names the hero of each story and writes the name into `series.md` | empty | planner, storyboarder, code (`lint`) |
