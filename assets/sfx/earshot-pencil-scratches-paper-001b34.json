@@ -1,0 +1,11 @@
+{
+  "sound": "pencil scratches paper",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-pencil-scratches-paper-001b34.wav: pencil/write (3.05 s, peak at 2.67 s, -14 LUFS, clean) [pencil, paper]",
+    "not in this sound: scratches",
+    "also: hurt/thud, paper/ball, paper/rip"
+  ]
+}

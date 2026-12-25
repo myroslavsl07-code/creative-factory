@@ -1,0 +1,11 @@
+{
+  "sound": "one can crushed flat in one blow, coin rings and rolls",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-one-can-crushed-flat-in-one-blow-a4f47b.wav: coin/drop (0.96 s, peak at 0.00 s, -14 LUFS, clean) [flat, coin]",
+    "also: coin/bright, coin/soft, coin/flip",
+    "not understood: crushed, blow, rolls"
+  ]
+}

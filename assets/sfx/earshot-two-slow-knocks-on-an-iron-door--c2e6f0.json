@@ -1,0 +1,11 @@
+{
+  "sound": "two slow knocks on an iron door, long echo",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-two-slow-knocks-on-an-iron-door--c2e6f0.wav: door/knock (0.68 s, peak at 0.02 s, -14 LUFS, clean) [knocks, door]",
+    "played: 2 events as a knock at 5.4 a second; one event: events=1 or \"a single ...\"",
+    "also: knock/door, door/creak, knock/soft"
+  ]
+}

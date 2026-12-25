@@ -1,0 +1,11 @@
+{
+  "sound": "heavy bag and body fall flat, apples roll, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-bag-and-body-fall-flat-app-331bc9.wav: bag/drop (0.70 s, peak at 0.34 s, -14 LUFS, clean) [bag]",
+    "also: stop/roll, apple/drop, logo/bag",
+    "not understood: body, flat, apples, roll, comic"
+  ]
+}
