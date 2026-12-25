@@ -71,6 +71,72 @@ def voice_loudness(variant: dict, timeline: dict, vdir: Path, rules: dict) -> di
     return loudness.check(splice.decode(audio), splice.SR, spans, lo, hi, rules["voice_level_spread_db"])
 
 
+def captions_vs_voice(timeline: dict, heard: dict | None, script_text: str) -> list[tuple[str, str]] | None:
+    """Words the captions show that the voice does not say (or the other way round), as Whisper heard the
+    voice: line by line when the takes were heard one by one, else the whole track. None: nothing was heard."""
+    from .translit import word_diff
+    spans = [s for s in timeline.get("voice_spans") or [] if s.get("heard") is not None and s.get("text")]
+    if spans:
+        return [d for s in spans for d in word_diff(s["text"], s["heard"])]
+    if heard and heard.get("heard"):
+        return word_diff(script_text, heard["heard"])
+    return None
+
+
+def voice_gaps(variant: dict, timeline: dict, rules: dict) -> dict | None:
+    """Pauses between the lines: none longer than `max_line_gap_sec` (plus the scene's own `pause_after`),
+    and two different speakers never back to back (`speaker_change_gap_sec`): it must be heard who speaks."""
+    spans = timeline.get("voice_spans") or []
+    if len(spans) < 2:
+        return None
+    long_gap, turn = float(rules.get("max_line_gap_sec", 1.2)), float(rules.get("speaker_change_gap_sec", 0.25))
+    ends = [(b["end"], float(src.get("pause_after") or 0)) for b, src in zip(timeline.get("beats") or [], variant["beats"])]
+    bad = []
+    for n, (a, b) in enumerate(zip(spans, spans[1:]), start=1):
+        gap = b["start"] - a["end"]
+        # the beat this line belongs to = the first beat ending at or after the line; its `pause_after` silence may
+        # be split between its own tail and the next beat's lead-in, so the beat end is not matched exactly
+        pause = next((p for e, p in ends if e >= a["end"] - 0.25), 0.0)
+        if gap > long_gap + pause:
+            bad.append(f"{gap:.1f} s of no voice after line {n} ({a['end']:.1f} s)")
+        if a.get("speaker") != b.get("speaker") and gap < turn:
+            bad.append(f"lines {n}–{n + 1}: «{a.get('speaker') or 'narrator'}» and «{b.get('speaker') or 'narrator'}» "
+                       f"only {max(gap, 0):.2f} s apart")
+    return {"ok": not bad, "detail": "; ".join(bad[:6]) + (f" (+{len(bad) - 6})" if len(bad) > 6 else "")
+            if bad else f"{len(spans) - 1} gaps within {long_gap:g} s, speaker turns ≥ {turn:g} s"}
+
+
+def dead_air(video: Path, timeline: dict, rules: dict, stop: float | None) -> dict:
+    """No silent stretch longer than `dead_air_sec` in the finished soundtrack (voice, sounds, music), except
+    after a deliberate stop of the sound before the end (`music_stop`) and the hold after the last word."""
+    import numpy as np
+    from . import splice
+    x = splice.decode(video)
+    win = int(0.1 * splice.SR)
+    n = len(x) // win
+    if not n:
+        return {"ok": True, "detail": "no audio"}
+    rms = np.sqrt(np.mean(x[:n * win].reshape(n, win) ** 2, axis=1) + 1e-12)
+    quiet = 20 * np.log10(rms) < -50.0
+    words = timeline.get("words") or []
+    last = (words[-1]["end"] + 0.3) if words else n * 0.1
+    until = min(last, stop) if stop is not None else last
+    limit = float(rules.get("dead_air_sec", 1.0))
+    runs, start = [], None
+    for i in range(n + 1):
+        q = i < n and quiet[i] and i * 0.1 < until
+        if q and start is None:
+            start = i
+        elif not q and start is not None:
+            if (i - start) * 0.1 > limit and start * 0.1 > 0.2:
+                runs.append((start * 0.1, i * 0.1))
+            start = None
+    if runs:
+        return {"ok": False, "detail": "dead silence " + ", ".join(f"{a:.1f}–{b:.1f} s" for a, b in runs[:6])
+                + " — add the place's distinct sounds (steps, a door, a lock) or the project's music bed"}
+    return {"ok": True, "detail": f"no silence over {limit:g} s"}
+
+
 def check(variant: dict, timeline: dict, result: dict, vdir: Path, cfg: dict, rules: dict) -> dict:
     checks = []
 
@@ -97,6 +163,7 @@ def check(variant: dict, timeline: dict, result: dict, vdir: Path, cfg: dict, ru
     jit = motion_jitter(vdir / result["outputs"]["9x16"], moves if "shots" in result else None)
     add("motion_smooth", jit["worst"] <= rules["max_motion_jitter"], f"worst shot judder {jit['worst']:.3f}")
     add("script_lint", variant["lint"]["ok"], "; ".join(variant["lint"]["issues"]) or "clean")
+    script_text = timeline.get("spoken_text") or " ".join(b.get("voice_text") or b["text"] for b in variant["beats"])
     if timeline.get("mode") == "local":
         from . import local_voice
         heard = local_voice.listen(vdir / timeline["audio"], timeline["spoken_text"], cfg)
@@ -110,10 +177,15 @@ def check(variant: dict, timeline: dict, result: dict, vdir: Path, cfg: dict, ru
         result["heard"] = heard
         add("voice_intelligible", heard["similarity"] >= rules["min_voice_similarity"],
             f"{heard['similarity']:.0%} of the script heard back by Whisper ({lang})")
-    if timeline.get("mode") == "espeech":     # every take was heard back by Whisper while voicing
+    if timeline.get("mode") in ("espeech", "qwen"):     # every take was heard back by Whisper while voicing
         worst = min(timeline["matches"]) if timeline.get("matches") else 0
         add("voice_intelligible", worst >= rules["min_voice_similarity"],
             f"worst scene {worst:.0%} of the words heard back by Whisper")
+    said = captions_vs_voice(timeline, result.get("heard"), script_text)
+    if said is not None:
+        # the preview voice (piper) is misheard by Whisper itself: its differences are listed, not failed
+        add("captions_match_voice", not said or timeline.get("mode") == "local", "; ".join(f"caption «{a or '—'}» / voice «{b or '—'}»" for a, b in said[:6])
+            + (f" (+{len(said) - 6})" if len(said) > 6 else "") if said else "every caption word is heard in the voice")
     loud = voice_loudness(variant, timeline, vdir, rules)
     if loud:
         result["voice_levels"] = loud["levels"]
@@ -124,6 +196,12 @@ def check(variant: dict, timeline: dict, result: dict, vdir: Path, cfg: dict, ru
         noise = loudness.noise_check(splice.decode(audio), splice.SR, rules["voice_noise_db"])
         if noise:
             add("voice_noise", noise["ok"], noise["detail"])
+    gaps = voice_gaps(variant, timeline, rules)
+    if gaps:
+        add("voice_gaps", gaps["ok"], gaps["detail"])
+    if "dead_air_sec" in rules:
+        air = dead_air(vdir / result["outputs"]["9x16"], timeline, rules, (result.get("sfx") or {}).get("music_stop"))
+        add("dead_air", air["ok"], air["detail"])
     if result.get("sfx"):
         from . import sfx
         level = sfx.check(vdir, result["sfx"], rules)

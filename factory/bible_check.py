@@ -55,6 +55,8 @@ def check(storyboard: Path | str, episode: int) -> dict:
     pdir = project.for_path(storyboard)
     rows = bible_table(pdir / "bible.md", episode)
     scenes = load_yaml(storyboard)["scenes"]
+    from . import cast
+    names = {**NAMES, **cast.bible_names(pdir)}   # the project's cast.yaml, when it has one
     issues, notes = [], []
     if len(rows) != len(scenes):
         issues.append(f"сцен в раскадровке {len(scenes)}, в библии {len(rows)}")
@@ -67,9 +69,9 @@ def check(storyboard: Path | str, episode: int) -> dict:
             if _norm(label) not in params:
                 issues.append(f"сц.{i} на экране: «{label}» нет в params")
         who = row["who"].split(",")[0].strip().upper()
-        if who not in ("РАССКАЗЧИК", "") and who in NAMES:
+        if who not in ("РАССКАЗЧИК", "") and who in names:
             tokens = set(re.findall(r"\w+", params))
-            if not tokens & set(NAMES[who]):
+            if not tokens & set(names[who]):
                 issues.append(f"сц.{i} говорит {row['who']}: в params нет плашки с именем")
         notes.append(f"сц.{i} [{row['where']}] {row['frame']}")
     return {"ok": not issues, "issues": issues, "frames": notes, "scenes": len(scenes), "bible_scenes": len(rows)}

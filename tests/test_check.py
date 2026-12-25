@@ -199,3 +199,16 @@ def test_check_finds_the_known_defects_on_live_scenes(episode, capsys):
     assert main(["check", str(episode), "--scenes", "1,3-5"]) == 0
     assert main(["check", str(episode), "--scenes", "1,3-5", "--strict"]) == 1
     assert (episode.parent / "check_fix.md").exists()
+
+
+def test_caption_band_follows_theme_margin():
+    from factory.render import caption_band
+    assert caption_band(None) is None and caption_band({}) is None
+    assert caption_band({"margin_v": 0.27}) == [0.66, 0.74]     # the default height gives the default band
+    assert caption_band({"margin_v": 0.09}) == [0.84, 0.92]     # captions moved down: the band moves with them
+
+
+def test_project_hook_false_turns_off_the_hook_plate():
+    from factory import storyboard
+    sb = storyboard.load("projects/lights-on/episodes/lighttest/storyboard.yaml")
+    assert sb.get("hook_title") is False

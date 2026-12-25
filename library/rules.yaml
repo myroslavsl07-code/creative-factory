@@ -6,6 +6,7 @@ words_per_sec: 2.6          # estimated tempo of the Ukrainian voice-over, for p
 max_words_per_sec: 3.4      # faster: the viewer cannot keep up with the captions
 hook_max_words: 7           # 7 words ≈ 2.7 s at 2.6 words/s, matches hook_max_sec
 hook_max_sec: 3.0           # the hook must end before the 3rd second
+hook_plate_sec: [1.5, 2.0]  # the opening plate (hook title) is on screen this long: from 1.5 s, gone by 2 s (render)
 min_duration_sec: 12
 max_duration_sec: 45
 endcard_sec: 2.0
@@ -14,6 +15,16 @@ max_motion_jitter: 0.08      # jerks in motion. The threshold sits between what 
 max_shot_sec: 4.5           # a shot without a change (angle, shot size, place) is no longer than this; the hook is counted separately (lint warns)
 min_places: 3               # a video of 30 s or more has at least this many different places (`place` of a scene; lint warns)
 caption_band: [0.66, 0.74]  # the caption band, shares of the frame height: a scene plate must not enter it (lint warns)
+safe_zone: {top: 0.10, bottom: 0.78, left: 0.05, right: 0.86}
+                            # 9:16 safe zone, shares of the frame: above `top` sit the status bar and the platform's tabs,
+                            # below `bottom` the description, music line and the Reels/Shorts/TikTok bottom bar, right of
+                            # `right` the like/comment/share column. Captions, plates and the hook stay inside it
+                            # (lint: captions outside = error, a plate outside = warning; check: plates)
+max_line_gap_sec: 1.2       # QA `voice_gaps`: no longer pause between two lines unless the scene asks for it (`pause_after`)
+speaker_change_gap_sec: 0.25  # QA `voice_gaps`: two different speakers are at least this far apart, so it is heard who speaks
+min_speaker_pitch_gap: 2    # lint: two characters on the one draft voice differ by at least 2 semitones (or in speed by 0.1)
+dead_air_sec: 1.0           # QA `dead_air`: no stretch of the soundtrack this long is silent (no voice, sound or music),
+                            # except after a deliberate stop of the sound (`music_stop` of a scene sound) before the end
 draft_max_share: 0.93       # the draft is ≤ 93% of max_duration_sec: the paid voice comes out up to ~6% longer (lint warns)
 voice_level_db: [-24, -16]  # speech level (RMS without pauses, dBFS): quieter is not heard on a phone, louder clips.
                             # The voice is leveled to -20 (factory/loudness.py)

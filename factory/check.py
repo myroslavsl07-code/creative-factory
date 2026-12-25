@@ -49,6 +49,7 @@ T = {
     "black_p99": 28,
     "empty_spread": 10,         # p95 - p5 under this (any brightness) and nothing standing out: an empty frame
     "blank_spread": 3,          # ... under this: one flat colour, a blocker
+    "blank_standout": 0.001,    # ... and fewer pixels than this share stand out (a one-word title is small, not blank)
     "bad_share": 0.8,           # a scene is dark / empty when this share of its frames is
     # frozen: over the whole scene almost no pixel ever leaves its first value
     "frozen_min_sec": 2.0,      # only scenes longer than this
@@ -87,7 +88,7 @@ SEVERITY = {
     "no_render": "blocker", "black_frame": "blocker", "blank_frame": "blocker", "lint_issue": "blocker",
     "dark_frame": "important", "empty_frame": "important", "frozen": "important", "glitch": "important",
     "shake": "important", "jump": "important", "cuts_missing": "note", "world_edge": "important",
-    "plate_off_frame": "important", "plate_in_captions": "important", "plates_overlap": "important",
+    "plate_off_frame": "important", "plate_in_captions": "important", "plate_unsafe": "important", "plates_overlap": "important",
     "text_outside": "important", "plate_digits": "blocker", "plate_latin": "important",
     "hero_cropped": "important", "feet_off_floor": "important", "hero_in_captions": "important",
     "lint_warning": "important", "feet_in_captions": "note", "hook_error": "note",
@@ -163,7 +164,7 @@ def light_findings(stats: list[dict]) -> list[tuple[str, str]]:
     quiet = [s["standout"] < T["standout_share"] for s in stats]
     if all(s["mean"] < T["black_mean"] and s["p99"] < T["black_p99"] for s in stats):
         return [("black_frame", f"a black frame for the whole scene (mean luminance {mean:.0f} of 255)")]
-    if all(s["spread"] < T["blank_spread"] and q for s, q in zip(stats, quiet)):
+    if all(s["spread"] < T["blank_spread"] and s["standout"] < T["blank_standout"] for s in stats):
         return [("blank_frame", f"a blank frame: one flat colour for the whole scene (luminance {mean:.0f}, spread {spread:.0f})")]
     out = []
     dark = sum(s["mean"] < T["dark_mean"] and q for s, q in zip(stats, quiet)) / n
@@ -323,7 +324,8 @@ def snapshot_plates(snap: dict, w: int, h: int) -> list[dict]:
     return out
 
 
-def plate_findings(plates: list[dict], w: int, h: int, band: tuple[float, float]) -> list[tuple[str, str]]:
+def plate_findings(plates: list[dict], w: int, h: int, band: tuple[float, float],
+                   zone: dict | None = None) -> list[tuple[str, str]]:
     """Plates of one moment of a scene, in frame pixels: out of the frame, in the caption band, one over
     another, a text wider than its plate."""
     out = []
@@ -335,6 +337,11 @@ def plate_findings(plates: list[dict], w: int, h: int, band: tuple[float, float]
         if r[1] < band[1] * h and r[1] + r[3] > band[0] * h:
             out.append(("plate_in_captions", f"{name} is in the caption band, {_where(r)}; the captions take "
                                              f"y {band[0] * h:.0f}..{band[1] * h:.0f}"))
+        if zone and _inside(r, frame, T["box_slack"]) and not _inside(
+                r, (zone["left"] * w, zone["top"] * h, (zone["right"] - zone["left"]) * w, (zone["bottom"] - zone["top"]) * h),
+                T["box_slack"]):
+            out.append(("plate_unsafe", f"{name} is outside the 9:16 safe zone, {_where(r)}: the platform's buttons, "
+                                        f"description or tabs cover it there (rules safe_zone)"))
         if p.get("text") and not _inside(p["text"], r, T["box_slack"]):
             out.append(("text_outside", f"the text of {name} is wider than its plate: text {_where(p['text'])}, plate {_where(r)}"))
     for i, a in enumerate(plates):
@@ -495,7 +502,7 @@ def analyse(job: dict, raw: dict, ctx: dict) -> list[dict]:
         if _zoomed(job["params"]):
             found += [(c, what + at) for c, what in edge_findings(gray)]
         plates = snapshot_plates(snap, w, h)
-        found += [(c, what + at) for c, what in plate_findings(plates, w, h, band)]
+        found += [(c, what + at) for c, what in plate_findings(plates, w, h, band, ctx.get("zone"))]
         found += [(c, what + at) for c, what in box_findings(snap.get("boxes"), w, h, band)]
         if snap.get("err"):
             found.append(("hook_error", f"window.sceneBoxes(t) threw: {snap['err']}"))
@@ -546,6 +553,7 @@ def run(path: Path | str, scenes: set[int] | None = None, mode: str = "all", lin
     dirs = project.scene_dirs(pdir)[:-1] if pdir else []
     rules = {**library("rules"), **(sb.get("_rules") or {})}
     band = tuple(rules.get("caption_band") or (0.66, 0.74))
+    zone = {"top": 0.10, "bottom": 0.78, "left": 0.05, "right": 0.86, **(rules.get("safe_zone") or {})}
     from_lint = lint_findings(sb, scenes)
     known = {}
     for f in from_lint:
@@ -567,7 +575,7 @@ def run(path: Path | str, scenes: set[int] | None = None, mode: str = "all", lin
                         job = todo.get_nowait()
                     except queue.Empty:
                         return
-                    ctx = {"w": w, "h": h, "band": band, "language": info.get("language"),
+                    ctx = {"w": w, "h": h, "band": band, "language": info.get("language"), "zone": zone,
                            "numbers": info.get("numbers_on_plates"), "known": known.get(job["n"], "")}
                     got = analyse(job, probe(r._browser, job, w, h, theme, dirs, mode), ctx)
                     with lock:

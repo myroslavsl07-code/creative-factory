@@ -65,6 +65,8 @@ By default one voice, the narrator, reads the whole video. To give a line to a c
   or `level` in a `says` phrase — `whisper` (−8 dB), `quiet` (−4), `loud` (+2) or a number in dB:
   `says: [{speaker: boss, text: "Только никому.", level: whisper}]`. QA's `voice_loudness` check expects exactly this difference;
   a line more than 3 dB off the others without a mark fails the check.
+- **How a line is played** (draft voice `qwen` only): `voice_direct` on the scene, one English sentence: the mood, the tempo, the word that
+  is stressed, a laugh or a sigh: `voice_direct: "Stunned and guilty, a long awkward pause after «Ой», a comic mumble."`
 - Draft (`espeech`): a character speaks with the project's voice with its `pitch` and `speed` (or its own sample `ref`).
 - Paid final (ElevenLabs): a character has its own `voice_id`; every segment of one speaker is a separate request
   with the neighbouring text as context, an already bought segment comes from the cache ($0). A character without `voice_id` is read by the narrator.
@@ -95,10 +97,20 @@ So that code can check a plate, a scene takes it in params in one of two ways:
 `lint` on these fields:
 
 - **error**: digits on a plate when `project.yaml` has `look.numbers_on_plates: words`;
-- **warning `!`**: a plate enters the caption band (`caption_band` in `library/rules.yaml`, 66–74% of the height);
+- **warning `!`**: a plate enters the caption band (`caption_band` in `library/rules.yaml`, 66–74% of the height; a theme that moves its captions with `captions.margin_v` moves the band with them, for `lint` and `check`);
 - **warning `!`**: the digit 9 on a plate in a pixel theme (reads as «З»);
 - **warning `!`**: Latin in what the voice reads (`voice_text`, or `text` without it), for `language: ru | uk`;
-- **warning `!`**: the length estimate is above 93% of `max_duration_sec` (the paid voice is longer than the draft).
+- **warning `!`**: the length estimate is above 93% of `max_duration_sec` (the paid voice is longer than the draft);
+- **error**: the captions (`caption_band`) are outside the 9:16 safe zone (`safe_zone` in `library/rules.yaml`,
+  10–78% of the height): under the platform's description and buttons;
+- **warning `!`**: a plate outside the safe zone (`check` reports it as `plate_unsafe` from the live page);
+- **error**: `text` and `voice_text` of a scene say other words (the captions show `text`, the voice says
+  `voice_text`; it may only spell numbers and acronyms; with digits or Latin in `text` it is a warning);
+- **warning `!`**: a bright hook plate (`captions.hook_box` lighter than mid-grey): the plate keeps the video's
+  palette; a dark banner gets a thin frame with `captions.hook_frame` (and `hook_frame_px`, 4 by default). The
+  plate is on screen 1.5–2 s (`hook_plate_sec`);
+- **warning `!`**: two characters of this video sound the same on the draft voice (pitch less than 2 semitones
+  apart and the same speed in `voice.speakers`).
 
 `lint` counts the length from the project's tempo: the median `speech_pace` of the last five runs in `runs/*/results.json`.
 While there are no runs, `words_per_sec` from the rules is used. Warnings do not fail `lint`, but the storyboarder
@@ -182,6 +194,7 @@ A scene may carry sounds that play under the voice:
 | `loop` | repeat the sound to fill `dur` (a bed with a clear source: fire, rain, an engine; never wind or another noise bed) |
 | `level` | dB under the voice: 12 by default (`sfx_under_voice_db`), 18–24 for a bed, never less than 6 |
 | `source` | `earshot` (default: rendered on this machine, nothing to credit) or `openverse` (a downloaded CC0 / CC BY file) |
+| `music_stop` | `true`: the project's music stops dead on this sound (a 30 ms fade): the accent before the final reveal (`library/shorts_checklist.md`, C2). The silence after it is not dead air |
 
 `factory sfx PROJECT "..."` makes or fetches a sound into `PROJECT/assets/sfx/` (a `.wav` and a `.json` with where
 it came from); `make` renders a missing earshot sound itself and stops on a missing Openverse one. When earshot's
@@ -189,7 +202,10 @@ catalogue has no such sound it says so and builds it from recorded parts; if tha
 its parts or take it from Openverse. `sfx` prints how the new file is heard (`ok` / `weak` / `NOT THIS SOUND`); `factory hear RUN --sounds` hears
 every sound inside the finished video and `hear FILE --timeline` lists a track second by second. The mix is written to
 `RUN/v01/mix.wav` (voice + sounds) and `sfx.wav` (sounds only); the voice checks still run on the voice alone, and
-`sfx_level` fails a sound that comes closer than 6 dB to the voice.
+`sfx_level` fails a sound that comes closer than 6 dB to the voice. QA `dead_air` fails a stretch of the finished
+soundtrack over 1 s with nothing in it (no voice, sound or music; after a `music_stop` and after the last word it is
+allowed), and `voice_gaps` a pause over 1.2 s between lines (unless the scene's `pause_after` asks for it) or two
+speakers less than 0.25 s apart.
 
 ## Code instead of an agent: `voice --draft`, `assemble`, `check`
 
