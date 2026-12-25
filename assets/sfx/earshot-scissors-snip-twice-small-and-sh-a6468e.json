@@ -1,0 +1,11 @@
+{
+  "sound": "scissors snip twice, small and sharp",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-scissors-snip-twice-small-and-sh-a6468e.wav: scissors/cut (1.46 s, peak at 0.83 s, -14 LUFS, clean) [scissors]",
+    "played: 2 events as a row at 3.0 a second; one event: events=1 or \"a single ...\"",
+    "also: scissors/snip, delete/snip, keyboard/space"
+  ]
+}

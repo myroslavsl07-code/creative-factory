@@ -1,0 +1,10 @@
+{
+  "sound": "whoosh",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-whoosh-19c57d.wav: whoosh/soft (0.39 s, peak at 0.24 s, -14 LUFS, clean) [whoosh]",
+    "also: whoosh/fast, whoosh/deep, whoosh/long"
+  ]
+}

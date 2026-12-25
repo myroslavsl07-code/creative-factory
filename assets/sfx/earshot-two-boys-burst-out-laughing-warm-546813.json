@@ -1,0 +1,11 @@
+{
+  "sound": "two boys burst out laughing, warm, close",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-two-boys-burst-out-laughing-warm-546813.wav: laugh/person (1.82 s, peak at 0.16 s, -14 LUFS, clean) [laughing, burst]",
+    "also: explosion/far, explosion/near, explosion/huge",
+    "not understood: boys"
+  ]
+}

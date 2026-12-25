@@ -1,0 +1,12 @@
+{
+  "sound": "single water drop falls into a cave puddle, echo",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-single-water-drop-falls-into-a-c-9431d3.wav: recipe/waterfall (7.72 s, peak at 5.70 s, -28 LUFS, clean) [recipe]",
+    "built from: stream/brook (-4 semitones, under 3000 Hz); faucet/run (-9 semitones, 3 times, under 3000 Hz); pink noise (under 3000 Hz, over 250 Hz); splash/plunge (-5 semitones, 4 times, under 3000 Hz)",
+    "built from parts by the cookbook recipe waterfall: no design of the catalogue is this sound; `earshot recipe waterfall` prints the recipe to change; the nearest designs: splash/small, water/drop, drip/bloop (sound=<id>)",
+    "as asked: far away (in a hall, duller and 6 dB softer)"
+  ]
+}

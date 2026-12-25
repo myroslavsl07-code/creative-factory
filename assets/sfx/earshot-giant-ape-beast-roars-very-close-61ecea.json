@@ -1,0 +1,12 @@
+{
+  "sound": "giant ape beast roars very close, deep and long",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-giant-ape-beast-roars-very-close-61ecea.wav: close/drawer (0.63 s, peak at 0.31 s, -17 LUFS, clean) [close]",
+    "also: close/door, book/close, door/close",
+    "not followed: \"long\"; say the length in seconds instead (\"0.3 seconds\")",
+    "not understood: ape, beast, roars"
+  ]
+}
