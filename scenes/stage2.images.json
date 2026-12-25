@@ -351,6 +351,14 @@
    "ward_fg",
    "ward_2x_fg"
   ],
+  "ward_r": [
+   "sky_dusk",
+   "ward_r",
+   "ward_r_2x",
+   "ward_r_em",
+   "ward_r_fg",
+   "ward_r_2x_fg"
+  ],
   "hill_top": [
    "sky_dusk",
    "cl_far",
@@ -1500,6 +1508,19 @@
   "ward_fg": [
    "ward_fg"
   ],
+  "ward_r": [
+   "ward_r",
+   "ward_r_2x"
+  ],
+  "ward_r_2x_fg": [
+   "ward_r_2x_fg"
+  ],
+  "ward_r_em": [
+   "ward_r_em"
+  ],
+  "ward_r_fg": [
+   "ward_r_fg"
+  ],
   "ward_sick": [
    "ward_sick",
    "ward_sick_2x"
@@ -1900,6 +1921,14 @@
    "ward_em",
    "ward_fg",
    "ward_2x_fg"
+  ],
+  "ward_r": [
+   "sky_dusk",
+   "ward_r",
+   "ward_r_2x",
+   "ward_r_em",
+   "ward_r_fg",
+   "ward_r_2x_fg"
   ],
   "hill_top": [
    "sky_dusk",
