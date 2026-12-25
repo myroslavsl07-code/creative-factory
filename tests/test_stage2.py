@@ -33,7 +33,7 @@ def test_lint_does_not_take_names_of_poses_for_numbers_on_the_screen():
 
 def test_the_same_sounds_written_otherwise_are_not_another_word():
     from factory.qa import sound_alike
-    assert all(sound_alike(a, b) for a, b in [("м м", "ммм"), ("тс", "с с"), ("выжал", "выжил"), ("ета", "ето"), ("чжен", "чен")])
+    assert all(sound_alike(a, b) for a, b in [("м м", "ммм"), ("тс", "с с"), ("выжал", "выжил"), ("ета", "ето"), ("чжен", "чен"), ("худшая", "худшее")])
     assert not any(sound_alike(a, b) for a, b in [("мы", "вы"), ("рука", "нога"), ("десять", ""), ("да", "ну"), ("сдал", "сдам")])
 
 

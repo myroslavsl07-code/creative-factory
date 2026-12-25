@@ -77,7 +77,7 @@ def sound_alike(a: str, b: str) -> bool:
     «эта» / «это»), «чж» of a Chinese name."""
     def said(w):
         w = re.sub(r"[\W_]+", "", w or "").lower()
-        return re.sub(r"(\w)\1+", r"\1", w.replace("чж", "ч").translate(str.maketrans("оэеяиыё", "аииииии")))
+        return re.sub(r"(\w)\1+", r"\1", w.replace("чж", "ч")).translate(str.maketrans("оэеяиыё", "аииииии"))
     x, y = said(a), said(b)
     vowels = set("аиую")
     if x == y:
