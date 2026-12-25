@@ -71,6 +71,7 @@ scenes:
   place: square
   speaker: thug
   text: Юноша?..
+  pause_after: 0.7
   voice_direct: Completely lost.
   look: Крупно. Громила смотрит на свои два пальца, потом на зрителя.
   sfx:
@@ -113,6 +114,7 @@ scenes:
   place: square
   speaker: ding
   text: Ли Яо… отдал деньги?..
+  pause_after: 0.8
   voice_direct: Mutters to herself, the first worm of doubt.
   voice_level: -1.0
   look: Крупно, в толпе. Дин Линдан перестаёт хлопать и прищуривается.
@@ -155,7 +157,7 @@ scenes:
   text: Просыпайся, мальчик. Сейчас будешь просить.
   voice_direct: Inside, almost tender, the voice of an executioner who wakes you up on time.
   voice_level: -2.0
-  pause_after: 0.8
+  pause_after: 1.1
   look: Общий. Крыша, далеко внизу огни. Дин Линдан стоит у самого края, лицом к салюту. За её спиной Ли Яо, губы не двигаются. Тень на трубе стариковская,
     с поднятой рукой.
   sfx:
@@ -191,6 +193,7 @@ scenes:
   place: roof
   speaker: li_yao
   text: Всё хорошо. Это же я.
+  pause_after: 0.8
   voice_direct: Smooth, false, like a greeting card.
   look: Двое. Чёрная ладонь ложится ей на спину. Под ногой у неё осыпается край.
   sfx:
@@ -224,6 +227,7 @@ scenes:
   place: roof
   speaker: ding
   text: Настоящий бы удавился.
+  pause_after: 0.8
   voice_direct: Quiet, sure, and turns around.
   voice_level: -1.0
   look: Крупно. Дин Линдан оборачивается, она улыбается, и это страшно. Лоб у неё идёт назад для замаха.
@@ -241,7 +245,7 @@ scenes:
   text: Отдай его!
   voice_direct: Screams and strikes, forehead into forehead.
   voice_level: 2.0
-  pause_after: 0.9
+  pause_after: 1.1
   cuts: 1
   look: 'Двое. Белая вспышка на стыке двух лбов. Второй кадр: Ли Яо отлетает от края на середину крыши, Дин Линдан трёт лоб.'
   sfx:
