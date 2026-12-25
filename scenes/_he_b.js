@@ -705,7 +705,7 @@ Object.assign(HEB, {
   },
   // the bag at her left hip; x: where, k: how wide it is drawn; arms: two steel arms stick out of it
   bag: (c, x, y, a, k, t, sw, far) => wat(x, y, a, () => {
-    const r = far ? { ...c.bag, b: mixc(c.bag.b, c.bag.s, 0.3) } : c.bag, M = ramp("#b8c8e4", { sh: "#3a4488" }), s = sw(6, 1.2); if (c.arms && HEB.steelArm) { at(-14, 6, -0.30, () => HEB.steelArm(1, 0.62)); at(18, 6, 0.24, () => HEB.steelArm(0, 0.56)); }
+    const r = far ? { ...c.bag, b: mixc(c.bag.b, c.bag.s, 0.3) } : c.bag, M = ramp("#b8c8e4", { sh: "#3a4488" }), s = sw(6, 1.2); if (c.arms) { const o = x < 0 ? -1 : 1, q = Math.sin(t * 2.3) * 0.02 + s * 0.004; at(o * -8, 26, o * 0.20 + q, () => HEB.steelArm(1, 0.80)); at(o * 22, 22, o * 0.50 + q * 1.6, () => HEB.steelArm(0, 0.84)); }
     // the tape of tickets
     const q = [[-24, 40], [-27 + s * 0.6, 62], [-23 + s * 1.4, 84], [-29 + s * 2.6, 108]], n = q.map(([X, Y]) => [X + 13, Y - 2]); cel(cut([...q, ...n.reverse()]), ramp("#e6edfb", { sh: "#44509a" }), { sh: 2, line: 1.5 }); if (S > 0.3) for (const [X, Y] of q.slice(1, 3)) line(seg(X, Y, X + 13, Y - 2), "#7f8fc0", 1.6, 0.9, 0.7);
     cel(cut([[-42, -14], [42, -14], [46, 46, -3], [38, 58, -4], [-38, 58, 0], [-46, 46, -4]]), r, { sh: 12, dsh: 5, hl: 4, line: 2 });
@@ -720,8 +720,9 @@ Object.assign(HEB, {
   },
 });
 HOLD.punch = (w, an, t, q) => { const u = (t * 0.9) % 1, k = u < 0.16 ? Math.sin(u / 0.16 * Math.PI) : 0; g.save(); g.translate(w[0], w[1]); g.rotate(an + 0.35); HEB.punch(k); g.restore(); };
-P2.punch = pz("mugN", "hangF", { ...LGS.stand, cr: 0.02, cu: 0.03, hr: 0.06, hp: 0.25, L: ["hangN", "mugLF"] });
-WEAR.kepi = (c, w, t, sway, o) => HEB.kepi(w.r, w.band, 0);
+P2.punch = pz("mugN", "hangF", { ...LGS.stand, cr: 0.02, cu: 0.03, hr: 0.06, hp: 0.25, L: ["hangN", "punchF"] });
+ARMS.punchF = A_([104, 66, 62], [0.6, 1, -0.2], "grip", [0.55, -0.75, 0.34], [-0.72, -0.1, 0.65], FR_);
+WEAR.kepi_conductor = (c, w, t, sway, o) => HEB.kepi(w.r, w.band, 0);
 HEB.kepi = (r, D, back) => at(0, 0, back ? 0 : -0.05, () => {
   const M = ramp("#b8c8e4", { sh: "#3a4488" }); cel(spl([[-47, -24, 1], [-45, -46], [-42, -66], [-28, -77], [-3, -80], [23, -77], [34, -67], [38, -50], [41, -32, 1], [22, -22], [-3, -17], [-28, -18]]), r, { sh: 10, dsh: 4, hl: 5, line: 2, in: () => { const e = new Path2D(); e.ellipse(-4, -71, 33, 7, -0.03, 0, TAU); g.fillStyle = r.l; g.fill(e); line(e, r.d, 1.8, 0.9, 0.8); line(spl([[-52, -32], [-28, -26], [-3, -25], [22, -30], [46, -40]], false), D.b, 14, 1, 1); line(spl([[-52, -40], [-28, -34], [-3, -33], [22, -38], [46, -48]], false), "#dfe8fa", 2.6, 1, 0.8); } });
   if (back) return; cel(spl([[1, -20, 1], [22, -26], [41, -34, 1], [52, -28], [56, -20], [46, -14], [30, -15], [13, -12.5]]), D, { sh: 4, hl: 4, line: 1.9 });
@@ -739,7 +740,7 @@ Object.assign(HAIR2, {
       bangs: [{ p: [[4, -32], [-10, -24], [-20, -10], [-20, 8]], w: 13, b: 0.5, h: 0.6 }, { p: [[12, -33], [4, -22], [-6, -14], [-13, -4]], w: 13, b: 0.45, h: 0.7 }, { p: [[20, -33], [15, -21], [8, -13], [1, -7]], w: 12, b: 0.4, h: 0.7 }, { p: [[27, -31], [27, -19], [22, -11], [16, -7]], w: 11, b: 0.4, h: 0.6 }, { p: [[31, -30], [35, -18], [33, -9], [29, -5]], w: 9, b: 0.35, h: 0.5 }],
     },
     feel: { back: [6, 2.3, 0.46, 0.16], low: [6, 2.4, 0.46, 0.15], side: [6, 2.4, 0.46, 0.15], bangs: [8, 3.2, 0.5, 0.09] },
-    behind: (c, H_, N, q) => { const pal = H_.pal; HEB.mane(c, { back: N.back, low: N.low, crown: N.crown }, pal, { cx: -3, skull: [[-48, -10], [-38, -40], [-4, -52], [31, -40], [42, -10], [44, 20], [34, 44], [18, 52], [-3, 53], [-24, 52], [-40, 44], [-50, 20]], mid: [[-22, -34, -40, 0, -24, 54, 24, 0.4], [16, -34, 34, 0, 18, 54, 24, -0.4], [-10, -40, -18, 0, -12, 56, 22, 0.3], [4, -40, 12, 0, 7, 56, 22, -0.3]] }); const w = (c.wear || []).find((x) => x.k === "kepi"); if (w) at(-3, 0, 0, () => { g.scale(-1, 1); HEB.kepi(w.r, w.band, 1); }); },
+    behind: (c, H_, N, q) => { const pal = H_.pal; HEB.mane(c, { back: N.back, low: N.low, crown: N.crown }, pal, { cx: -3, skull: [[-48, -10], [-38, -40], [-4, -52], [31, -40], [42, -10], [44, 20], [34, 44], [18, 52], [-3, 53], [-24, 52], [-40, 44], [-50, 20]], mid: [[-22, -34, -40, 0, -24, 54, 24, 0.4], [16, -34, 34, 0, 18, 54, 24, -0.4], [-10, -40, -18, 0, -12, 56, 22, 0.3], [4, -40, 12, 0, 7, 56, 22, -0.3]] }); const w = (c.wear || []).find((x) => x.k === "kepi_conductor"); if (w) at(-3, 0, 0, () => { g.scale(-1, 1); HEB.kepi(w.r, w.band, 1); }); },
   },
 });
 Object.assign(TOP, {
@@ -763,7 +764,7 @@ Object.assign(TOP, {
 Object.assign(CAST, {
   conductor: {
     name: "ПРОВОДНИЦА", fem: 1, size: 0.99, B: { ...BUILD.slim, shN: -47, shF: 38, shY: -198, waN: -31, waF: 27, waY: -88, hiN: -41, hiF: 36, neckW: 11, head: [12, -268], th: 170, sn: 162, aw: [18, 15, 12], lw: [30, 21, 14], hs: 0.92 }, skin: SKIN("#ecc4b2"), seed: 61, jaw: -0.2, chin: 0.9, nose: 0.9, hair2: "conductor", hair: { style: "none", r: ramp("#2d6680") },
-    eyes: { iris: "#5fc6d8", size: 1.0, tilt: 0.02 }, brows: { thick: 1.0, c: "#16303f", y: -8.6 }, lips: "#b3587a", blush: 0.2, temper: HEB.temper(0.86, 1), wear: [{ k: "kepi", r: ramp("#4c6cb0", { sh: "#141a52", sk: 0.42 }), band: ramp("#23284a", { lk: 0.4 }) }], glove: ramp("#e9effb", { sh: "#44509a", sk: 0.32 }),
+    eyes: { iris: "#5fc6d8", size: 1.0, tilt: 0.02 }, brows: { thick: 1.0, c: "#16303f", y: -8.6 }, lips: "#b3587a", blush: 0.2, temper: HEB.temper(0.86, 1), wear: [{ k: "kepi_conductor", r: ramp("#4c6cb0", { sh: "#141a52", sk: 0.42 }), band: ramp("#23284a", { lk: 0.4 }) }], glove: ramp("#e9effb", { sh: "#44509a", sk: 0.32 }),
     top: { k: "conductor", hem: 128, long: 1, r: ramp("#4c6cb0", { sh: "#141a52", sk: 0.42, dk: 0.62 }), skirt: ramp("#41609f", { sh: "#121748", sk: 0.42 }), collar: ramp("#5c7fc4", { sh: "#1a2260" }), cuff: ramp("#e4ebfa", { sh: "#44509a" }), white: ramp("#e4ebfa", { sh: "#44509a" }), scarf: ramp("#5fd0d8", { sh: "#14407a" }), strap: ramp("#5a4668", { sh: "#1a1238" }), metal: ramp("#b8c8e4", { sh: "#3a4488" }), loose: 1.04, back2: HEB.condBack }, bag: ramp("#6d5578", { sh: "#1f1540", sk: 0.42 }),
     backItem: (t, sw) => { if (FLIP > 0 && !HEB.q.back) HEB.bag(HEB.who, 57, 22, -0.06, 0.8, t, sw, 1); }, chest: (B, br, t, sw) => { if (FLIP < 0) HEB.bag(HEB.who, -46, 16, 0.05, 0.92, t, sw); },
     bottom: { r: ramp("#343a5e"), loose: 0.66 }, shoes: { k: "boot", r: ramp("#2b2d4e", { lk: 0.4 }), sole: ramp("#10132e") },
@@ -780,7 +781,7 @@ Object.assign(HEB, {
     const P_ = (k, w) => { const L = []; for (let i = 0; i < 11; i++) { const a = i * TAU / 11, q = R * k * (1 + w * 0.62 * (hash(i * 3.7 + s) - 0.5)); L.push([x + Math.cos(a) * q, y + Math.sin(a) * q]); } return L; };
     g.fillStyle = "rgba(38,28,66,.42)"; g.fill(wspl(P_(1.55, 0.3))); g.fillStyle = "#17122b"; g.fill(wspl(P_(1.12, 0.34))); g.fillStyle = fill; g.fill(wspl(P_(0.70, 0.3))); if (S > 0.4) { g.fillStyle = "rgba(255,255,255,.16)"; g.fill(wspl([[x - R * 0.4, y + R * 0.30], [x, y + R * 0.52], [x + R * 0.42, y + R * 0.26], [x, y + R * 0.36]])); }
   },
-  // smoke over a hero (field smoke: 1): drawn after him in the light of the scene, rises straight up on the screen however he stands; the point HEB.smk is left by his drawing
+  // smoke over a hero (called from his field after): drawn after him in the light of the scene, rises straight up on the screen however he stands; the point HEB.smk is left by his drawing
   smoke: (A, q, t, s) => {
     const X = wX(q.X + q.d * HEB.smk[0] * q.s), Y = wY(q.gy + HEB.smk[1] * q.s), sg = X < wX(A.part("head", q)[0]) ? -1 : 1, n = 34, o = HEB.smk[2] ? 1 : 0, C = (u) => [X + (sg * ((o ? 16 : 0) + (o ? 40 : 6) * u + 46 * u * u) + Math.sin(u * 9 - t * 2.1) * 15 * u + Math.sin(u * 3.1 - t * 0.8) * 8 * u) * s, Y - 190 * Math.pow(u, 0.92) * s];
     for (const [k, col, al] of [[1, "#7c8cd8", 0.34], [0.64, "#e4ebff", 0.40]]) for (let i = 0; i < n; i++) { const u = (t * 0.26 + i / n) % 1, [x, y] = C(u), a = Math.pow(1 - u, 1.15), r = (4.2 + 17 * Math.pow(u, 0.8)) * (0.7 + 0.6 * hash(i * 3.3)); puff(x + (hash(i * 1.7) - 0.5) * 20 * u * s, y, Math.max(k > 0.9 ? 0.9 : 0.6, r * k * s), rgba(col, al * a)); }
@@ -798,7 +799,7 @@ Object.assign(HEB, {
   },
   engBelt: (c, B, back) => { const T = c.top, w0 = -26; cel(wcut([[B.hiN - 6, w0], [B.hiF + 6, w0 - 1, back ? 3 : -4], [B.hiF + 8, w0 + 17, 0], [B.hiN - 8, w0 + 18, back ? -3 : 5]]), T.belt, { sh: 5, dsh: 2, hl: 2, line: 1.7 }); },
 });
-{ const f0 = figure2; let on = 0; figure2 = function (c, q, o) { const p = HEB.t; HEB.t = o.t; if (c.smoke && !on) { on = 1; const a0 = actorGlow; actorGlow = function (A, q, t, lead, s) { a0(A, q, t, lead, s); if (A.c.smoke && HEB.smk) HEB.smoke(A, q, t, s); }; } f0(c, q, o); HEB.t = p; }; }
+{ const f0 = figure2; let on = 0; figure2 = function (c, q, o) { const p = HEB.t; HEB.t = o.t; if (c.after && !on) { on = 1; const a0 = actorGlow; actorGlow = function (A, q, t, lead, s) { a0(A, q, t, lead, s); A.c.after?.(A, q, t, s); }; } f0(c, q, o); HEB.t = p; }; }
 Object.assign(HAIR2, {
   engineer: {
     pal: { out: "#12101f", line: "#2a2538", deep: "#433d58", dark: "#645d7a", base: "#968ea6", mid: "#c0b9cc", hi: "#efeaf6", spec: "#ffffff" },
@@ -834,7 +835,7 @@ Object.assign(TOP, {
 });
 Object.assign(CAST, {
   engineer: {
-    name: "ИНЖЕНЕР", size: 0.967, B: { ...BUILD.lean, shN: -47, shF: 38, shY: -206, waN: -28, waF: 25, waY: -90, hiN: -34, hiF: 30, neckW: 9.5, head: [15, -284], th: 180, sn: 174, up: 126, fo: 112, aw: [16, 13.5, 10], lw: [26, 19, 14], hs: 0.98 }, skin: SKIN("#e8c0aa"), seed: 71, jaw: -0.8, chin: 1.5, nose: 2.0, hair2: "engineer", smoke: 1, hair: { style: "none", r: ramp("#8a7daa") },
+    name: "ИНЖЕНЕР", size: 0.967, B: { ...BUILD.lean, shN: -47, shF: 38, shY: -206, waN: -28, waF: 25, waY: -90, hiN: -34, hiF: 30, neckW: 9.5, head: [15, -284], th: 180, sn: 174, up: 126, fo: 112, aw: [16, 13.5, 10], lw: [26, 19, 14], hs: 0.98 }, skin: SKIN("#e8c0aa"), seed: 71, jaw: -0.8, chin: 1.5, nose: 2.0, hair2: "engineer", after: (A, q, t, s) => { if (HEB.smk) HEB.smoke(A, q, t, s); }, hair: { style: "none", r: ramp("#8a7daa") },
     eyes: { iris: "#4fd0c4", size: 1.1, tilt: 0 }, brows: { thick: 1.0, c: "#1c1630", y: -13 }, bounce: 0.35, temper: HEB.temper(1.18, 0.8), armItem: HEB.engArm, legItem: HEB.engLeg, glove: ramp("#4a4c70", { sh: "#12143a", lk: 0.24 }),
     top: { k: "engineer", hem: 20, r: ramp("#8cb0ba", { sh: "#1c3060", sk: 0.42, dk: 0.62 }), collar: ramp("#7a9ea9", { sh: "#182a58" }), cuff: ramp("#6d8f9c", { sh: "#182a58" }), under: ramp("#d9e2f2", { sh: "#5a66a0" }), belt: ramp("#4b4264", { sh: "#150f30", lk: 0.24 }), metal: ramp("#b8c8e4", { sh: "#3a4488" }), loose: 1.24, back2: HEB.engBack },
     bottom: { r: ramp("#8cb0ba", { sh: "#1c3060", sk: 0.42, dk: 0.62 }), tuck: 1, loose: 1.16 }, shoes: { k: "boot", r: ramp("#37385c", { lk: 0.3 }), sole: ramp("#10132e"), w: 1.06 },
@@ -847,3 +848,206 @@ Object.assign(CAST, {
     },
   },
 });
+
+// ==================== доспех ====================
+// An empty suit put together from plates of different suits. Nobody is inside: dark tubes between the plates, a black hole in the helmet.
+// In the cast: armsOff: [t of the right arm, t of the left one] (null: stays), armsGone: [t, t] (somebody took the arm from the floor), fall: t (the whole suit goes to pieces). A time below zero: it happened before the shot.
+Object.assign(HEB, {
+  mt: (() => { const M = (b, sh = "#151a50") => ramp(b, { sh, sk: 0.44, dk: 0.66, lk: 0.46, hk: 0.85 }); return { steel: M("#9db0d4"), blue: M("#567ac0"), violet: M("#8377b8"), plum: M("#8e5880", "#1c1244"), dark: M("#49548a"), hole: { ...ramp("#15132f", { sh: "#05051a" }), ink: "#04040f" } }; })(),
+  big: (near) => near !== (FLIP > 0),                                   // his left arm and left leg are the big ones
+  pl: (p, r, o = {}) => cel(p, r, { sh: o.sh ?? 8, dsh: o.dsh ?? 4, hl: o.hl ?? 3.5, line: o.line ?? 2.2, in: () => { if (o.gl) line(o.gl, r.h, o.gw ?? 4, 0.7, 0.8); if (S > 0.2) o.in?.(r); } }),
+  rv: (L, r, k = 2.6) => { if (S < 0.28) return; for (const [x, y] of L) { g.fillStyle = r.ink; g.fill(wcirc(x, y, k)); g.fillStyle = r.h; g.fill(wcirc(x - k * 0.25, y - k * 0.3, k * 0.5)); } },
+  // the parts of an arm; each one hangs down from its joint at 0, 0
+  arU: (b, L, R) => {
+    const m = HEB.mt, k = b ? 1.5 : 1, w = 10.5 * k, r = R(b ? m.blue : m.violet), a = L * 0.26, z = L * 0.84; cel(tube([[0, -6, w], [0, L * 0.5, w * 0.96], [0, L + 2, w * 0.9]]), m.hole, { sh: 4, line: 2, in: () => { if (S > 0.25) for (let i = 0; i < 10; i++) line(seg(-w, L * i * 0.1, w, L * i * 0.1, 0, 5), "#37346e", 2, 0.9, 0.7); } });
+    HEB.pl(cut([[-15 * k, a], [15 * k, a, 3], [13.5 * k, z, 2], [-13.5 * k, z, 3]]), r, { gl: seg(-7 * k, a + 7, -6.5 * k, z - 9), in: () => line(seg(-15 * k, z - 7, 15 * k, z - 7, 0, 5), r.d, 2, 0.9, 0.8) }); HEB.rv([[-9 * k, a + 7], [9 * k, a + 7]], r);
+  },
+  arF: (b, L, R) => {
+    const m = HEB.mt, w = b ? 14 : 9.6; cel(tube([[0, 0, w], [0, L * 0.86, w * 0.8]]), m.hole, { sh: 4, line: 2 });
+    if (b) {
+      const r = R(m.steel), d = R(m.dark); HEB.pl(cut([[-21, L * 0.12], [21, L * 0.12, 4], [30, L * 0.42, 3], [25, L * 0.84, 2], [32, L * 1.03, -1], [-31, L * 1.03, 5], [-24, L * 0.84, -1], [-29, L * 0.42, 2]]), r, { sh: 11, dsh: 5, gl: seg(-14, L * 0.24, -13, L * 0.80, -4, 0), gw: 5, in: () => line(seg(-32, L * 0.92, 33, L * 0.92, 0, 7), r.d, 2.4, 0.9, 0.8) });
+      HEB.pl(cut([[-31, L * 0.36], [32, L * 0.36, 5], [30.5, L * 0.56, 1], [-30.5, L * 0.56, 5]]), d, { sh: 9 }); HEB.rv([[-20, L * 0.485], [-4, L * 0.51], [13, L * 0.50], [25, L * 0.475]], d, 3);
+    } else { const r = R(m.blue); HEB.pl(cut([[-13, L * 0.14], [13, L * 0.14, 2], [14, L * 0.40, 2], [10.4, L * 0.80, 1], [16, L * 0.99, -1], [-15, L * 0.99, 3], [-10.4, L * 0.80, -1], [-14, L * 0.40, 1]]), r, { sh: 7, gl: seg(-6, L * 0.24, -5, L * 0.76, -2, 0), gw: 3, in: () => line(seg(-15, L * 0.86, 15, L * 0.86, 0, 4), r.d, 2, 0.9, 0.8) }); }
+    HEB.arE(b, R);
+  },
+  arE: (b, R) => { const m = HEB.mt, e = R(b ? m.plum : m.steel), q = b ? 20 : 13.5; HEB.pl(circP(0, 0, q), e, { sh: b ? 7 : 5, hl: 3 }); HEB.rv([[0, 0]], e, b ? 4 : 3); },
+  arP: (b, R) => {
+    const m = HEB.mt; if (b) {
+      const d = R(m.dark), v = R(m.violet), r = R(m.plum); HEB.pl(cut([[-37, 26], [36, 24, 5], [30, 56, 2], [-32, 58, 7]]), d, { sh: 9 }); HEB.pl(cut([[-44, 6], [43, 4, 5], [38, 38, 3], [-40, 40, 8]]), v, { sh: 10, gl: seg(-32, 26, -18, 32, 0, 2), gw: 3 });
+      HEB.pl(spl([[-51, 14], [-48, -14], [-28, -37], [4, -44], [34, -33], [49, -8], [48, 13], [26, 23], [-6, 27], [-34, 23]]), r, { sh: 14, dsh: 7, hl: 5, gl: seg(-33, -8, -8, -29, -5, -5), gw: 6, in: () => { line(spl([[-52, 4], [-32, 12], [-6, 16], [26, 12], [50, 3]], false), r.d, 2.4, 0.95, 0.9); line(spl([[-52, 7], [-32, 15], [-6, 19], [26, 15], [50, 6]], false), r.l, 1.6, 0.8, 0.7); } }); HEB.rv([[-36, 3], [-14, 8], [10, 8], [33, 2]], r, 3);
+    } else { const d = R(m.dark), r = R(m.steel); HEB.pl(cut([[-20, 12], [20, 11, 3], [17, 35, 2], [-17, 36, 5]]), d, { sh: 6 }); HEB.pl(spl([[-27, 12], [-26, -8], [-12, -24], [8, -26], [24, -13], [28, 10], [14, 18], [-12, 20]]), r, { sh: 9, dsh: 4, gl: seg(-16, -4, -3, -15, -3, -3), gw: 4 }); HEB.rv([[-17, 8], [17, 7]], r); }
+  },
+  // a hand of steel, open, fingers down
+  arH: (b, R) => { const m = HEB.mt, r = R(b ? m.steel : m.dark), k = b ? 1.55 : 1.06, sg = (x, y, w, h, a, f) => at(x, y, a, () => { HEB.pl(cut([[-w, 0], [w, 0, 1], [w * 0.9, h, 1], [-w * 0.9, h, 2]]), r, { sh: 2.4, dsh: 0, hl: 1.2, line: 1.5 }); f?.(h); }); g.save(); g.scale(k, k); sg(-14, 7, 4, 14, 0.62, (h) => sg(0, h - 1, 3.7, 12, -0.34)); for (let i = 0; i < 4; i++) sg(-11 + i * 7.4, 21 - Math.abs(i - 1.4), 3.7, 14, 0.13 - i * 0.09, (h) => sg(0, h - 1, 3.5, 13, 0.14)); HEB.pl(cut([[-13, -6], [13, -6, 2], [15.5, 22, 2], [-15.5, 22, 3]]), r, { sh: 5, dsh: 2, hl: 2, line: 1.9, in: () => line(seg(-16, 13, 16, 13, 0, 4), r.d, 1.8, 0.9, 0.7) }); g.restore(); },
+  // an arm on its own: the shoulder end at 0, 0, the hand up; big: the left one
+  steelArm: (big, k = 1) => at(0, 0, Math.PI, () => { const R = (r) => r, m = HEB.mt, q = big ? 1.5 : 1, L1 = 92, L2 = 98, bend = big ? 0.30 : -0.34; cel(wellP(0, -9, 13 * q, 6 * q), m.dark, { sh: 2, line: 2 }); HEB.arU(big, L1, R); at(0, L1, bend, () => { at(0, L2, bend * 0.3, () => HEB.arH(big, R)); HEB.arF(big, L2, R); }); HEB.arP(big, R); }, k, k),
+  // the hole where an arm was
+arHole: (b, R, far) => { const m = HEB.mt, r = R(b ? m.plum : m.steel), k = b ? 1.22 : 1, w = (far ? 11 : 19) * k, h = 24 * k, x = far ? 3 : 0, o = far ? -4 : 5; HEB.pl(wellP(x, 4, w + 8, h + 8), r, { sh: 6, dsh: 3, hl: 3 }); g.save(); g.clip(wellP(x, 4, w, h)); g.fillStyle = "#4b4a8e"; g.fillRect(-80, -80, 160, 160); g.fillStyle = "#1d1b45"; g.fill(wellP(x + o * 0.7, 1.5, w, h)); g.fillStyle = "#05040f"; g.fill(wellP(x + o * 1.5, -1, w, h)); g.restore(); line(wellP(x, 4, w, h), r.ink, 2, 1, 0.9); const L = []; for (let i = 0; i < 8; i++) { const a = (i + 0.5) * TAU / 8; L.push([x + Math.cos(a) * (w + 4), 4 + Math.sin(a) * (h + 4)]); } HEB.rv(far ? L.filter((_, i) => i % 2) : L, r, 2.4); },
+});
+const wellP = (x, y, a, b) => { const p = new Path2D(); p.ellipse(x, y, a, b, 0, 0, TAU); return p; };
+Object.assign(HEB, {
+  // the helmet: two halves of two helmets, the visor up, a black hole instead of a face
+  helm: (Y, Q, t, back, vis = 0) => {
+    const m = HEB.mt, R_ = FLIP > 0, x = Y * 5, y = Q * 4;
+    if (back) {
+      const L = m.steel, D = m.dark; HEB.pl(cut([[-50, 24], [-40, 14, 2], [36, 14, 4], [45, 24, 2], [52, 50, -3], [30, 60, 3], [-34, 60, 4], [-58, 50, 3]]), m.violet, { sh: 8, in: () => line(seg(-56, 40, 50, 40, 0, 9), m.violet.d, 2.2, 0.9, 0.8) });
+      const p = spl([[-49, 26], [-53, -8], [-40, -42], [-4, -62], [32, -42], [45, -8], [41, 26], [20, 34], [-28, 34]]); HEB.pl(p, R_ ? L : D, { sh: 14, dsh: 7, hl: 5, in: (r) => { g.save(); g.beginPath(); g.rect(-3, -80, 80, 160); g.clip(); cel(p, R_ ? D : L, { sh: 14, dsh: 7, hl: 0, line: 0 }); g.restore(); line(seg(-3, -66, -3, 40), r.ink, 2.4, 1, 1); } }); HEB.rv([[-11, -30], [-12, -8], [-11, 14], [5, -30], [6, -8], [5, 14]], m.dark, 2.8);
+      HEB.pl(cut([[-9, -44], [-8, -74, 0], [-3, -86, 1], [3, -73, 1], [4, -44, 0]]), m.plum, { sh: 4 }); return;
+    }
+    // the comb: a piece of it is broken off
+    HEB.pl(cut([[-48, -22], [-61, -42, 2], [-53, -62, 2], [-38, -77, 2], [-24, -80, 0], [-21, -70, 0], [-13, -70, 0], [-9, -82, 0], [10, -82, 2], [27, -72, 2], [30, -56, 0], [0, -56, -3], [-30, -46, -2]]), m.plum, { sh: 7, dsh: 3, hl: 3, in: (r) => { for (const q of [[-62, -34, -44, -26], [-58, -56, -38, -38], [-42, -76, -28, -46], [2, -84, 0, -54], [16, -80, 13, -54]]) line(seg(...q), r.d, 2.2, 0.9, 0.8); } });
+    // the plate over the nape
+    HEB.pl(cut([[-44, 8], [-24, 14, 0], [-14, 52, 0], [-34, 62, 2], [-66, 50, 4], [-54, 28, -3]]), m.violet, { sh: 8, dsh: 4, in: (r) => line(seg(-60, 38, -16, 40, 0, 6), r.d, 2.2, 0.9, 0.8) });
+    const bowl = spl([[-34, 48], [-49, 30], [-54, 0], [-48, -32], [-26, -56], [6, -63], [34, -52], [48, -24], [50, 8], [47, 36], [36, 58, 1], [14, 64], [-12, 58]]), N = R_ ? m.dark : m.steel, F = R_ ? m.steel : m.dark, sx = 19 + x * 1.5;
+    HEB.pl(bowl, N, { sh: 14, dsh: 7, hl: 5, gl: seg(-38, -20, -22, -42, -4, -4), gw: 6, in: () => { g.save(); g.beginPath(); g.rect(sx, -90, 90, 180); g.clip(); cel(bowl, F, { sh: 14, dsh: 7, hl: 0, line: 0 }); g.restore(); line(seg(sx, -70, sx, -20, 2, 0), N.ink, 2.4, 1, 1); } });
+    HEB.rv([[sx - 9, -50], [sx + 8, -48], [-42, 18], [-38, 34], [-22, 50]], N, 2.8);
+    // the darkness
+    const hole = spl([[-15 + x, -14 + y], [8 + x, -24 + y], [36 + x * 0.7, -20 + y], [45 + x * 0.4, -4 + y], [44 + x * 0.4, 24 + y], [36 + x * 0.6, 46 + y], [16 + x, 52 + y], [-3 + x, 43 + y], [-13 + x, 20 + y]]);
+    g.save(); g.clip(bowl); line(hole, N.ink, 6.5, 1, 1.4); g.save(); g.clip(hole); g.fillStyle = "#4b4a8e"; g.fillRect(-90, -90, 190, 190); g.fillStyle = "#1d1b45"; g.fill(moved(hole, 5, 4)); g.fillStyle = "#05040f"; g.fill(moved(hole, 9, 8)); g.restore(); g.restore();
+    // the visor, pushed up; it swings when he moves
+    at(-20 + x * 0.6, -8 + y * 0.6, vis, () => { HEB.pl(cut([[-6, -9], [14, -24, 3], [44, -28, 3], [73, -14, 3], [78, -34, 0], [60, -52, 4], [26, -56, 4], [-2, -36, 5]]), m.blue, { sh: 8, dsh: 4, hl: 4, gl: seg(14, -42, 40, -47, 0, -3), gw: 3.5, in: (r) => { for (const [a, b] of [[14, -34], [30, -38], [46, -37], [60, -31]]) { g.fillStyle = "#07061a"; g.fill(cut([[a - 3, b - 6], [a + 4, b - 6, 1], [a + 3, b + 9, 1], [a - 4, b + 9, 1]])); } line(seg(8, -18, 74, -16, 0, -13), r.d, 2.2, 0.9, 0.8); } }); HEB.pl(circP(0, 0, 9), m.steel, { sh: 4, hl: 2 }); HEB.rv([[0, 0]], m.steel, 3); });
+  },
+  // the legs of two suits: the right one thin, the left one like a chimney
+  plLeg: (c, B, I, near, F_, toe, fx) => {
+    const m = HEB.mt, b = HEB.big(near), R = near ? (r) => r : far_, hip = I.H, k = I.E, ft = I.W, D = (p, q) => [Math.hypot(q[0] - p[0], q[1] - p[1]), Math.atan2(q[1] - p[1], q[0] - p[0]) - Math.PI / 2], [L1, a1] = D(hip, k), [L2, a2] = D(k, ft), sg = fx < 0 ? -1 : 1, s_ = b ? "L" : "R", mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], K_ = (n, p, fn) => HEB.pc(n + s_, p, fn);
+    K_("shin", mid(k, ft), () => {
+      cel(tube([[k[0], k[1], b ? 14 : 11], [ft[0], ft[1] - 2, b ? 12 : 9.6]]), m.hole, { sh: 4, line: 2 });
+      at(ft[0], ft[1], F_[2], () => { const F0 = FLIP; FLIP *= sg; const T = (x, y) => ftR(x, y, -(toe || 0), 27, 23), r = R(b ? m.plum : m.steel); HEB.pl(cut([[-17, -28], [16, -28, 3], [21, -9, -1], [33, 3, 2], [...T(48, 14), 4], [...T(49, 24), 2], [27, 25, 0], [-21, 25, 0], [-21, 0, 1]]), r, { sh: 8, dsh: 4, hl: 3, in: () => { for (const [x0, y0, x1] of [[8, -10, 18], [20, -2, 28], [31, 5, 37]]) line(seg(x0 + 8, y0 - 4, x1 - 12, 26, 9, 2), r.d, 2.2, 0.95, 0.8); line(seg(-24, 19, 52, 19), r.d, 2.6, 0.9, 0.9); } }); HEB.rv([[-10, -16], [6, -17]], r); FLIP = F0; }, B.hs * fx * (b ? 1.22 : 1.02), B.hs * (b ? 1.22 : 1.02));
+      at(k[0], k[1], a2, () => {
+        if (b) { const r = R(m.violet), d = R(m.dark); HEB.pl(cut([[-19, L2 * 0.10], [20, L2 * 0.10, 4], [21, L2 * 0.40, 1], [28, L2 * 0.92, -3], [-28, L2 * 0.92, 6], [-22, L2 * 0.40, -3]]), r, { sh: 12, dsh: 6, gl: seg(-11, L2 * 0.24, -14, L2 * 0.72, -1, 0), gw: 5 }); HEB.pl(cut([[-26, L2 * 0.74], [26, L2 * 0.74, 5], [28.5, L2 * 0.94, 0], [-28.5, L2 * 0.94, 6]]), d, { sh: 9 }); HEB.rv([[-17, L2 * 0.865], [0, L2 * 0.885], [17, L2 * 0.865]], d, 3); HEB.rv([[12, L2 * 0.2]], r, 3); }
+        else { const r = R(m.dark); HEB.pl(cut([[-13, L2 * 0.12], [13, L2 * 0.12, 2], [15, L2 * 0.36, 2], [9.5, L2 * 0.88, 0], [-11, L2 * 0.88, 2], [-18, L2 * 0.36, -2]]), r, { sh: 8, gl: seg(3, L2 * 0.24, 1, L2 * 0.74, 2, 0), gw: 3 }); }
+      });
+    });
+    K_("thigh", mid(hip, k), () => {
+      cel(tube([[hip[0], hip[1] - 6, 17], [k[0], k[1], b ? 15 : 12]]), m.hole, { sh: 4, line: 2 });
+      at(hip[0], hip[1], a1, () => {
+        if (b) { const r = R(m.steel); HEB.pl(cut([[-25, L1 * 0.04], [25, L1 * 0.02, 3], [25, L1 * 0.46, 2], [19, L1 * 0.88, 1], [-19, L1 * 0.88, 4], [-25, L1 * 0.44, 2]]), r, { sh: 11, dsh: 5, gl: seg(-13, L1 * 0.2, -11, L1 * 0.76, -2, 0), gw: 5, in: () => line(seg(-26, L1 * 0.76, 26, L1 * 0.76, 0, 6), r.d, 2.2, 0.9, 0.8) }); HEB.rv([[-12, L1 * 0.82], [11, L1 * 0.82]], r, 3); }
+        else { const r = R(m.plum); HEB.pl(cut([[-19, L1 * 0.06], [20, L1 * 0.04, 3], [18, L1 * 0.48, 2], [13, L1 * 0.87, 1], [-13, L1 * 0.87, 3], [-18, L1 * 0.46, 2]]), r, { sh: 9, dsh: 4, gl: seg(-8, L1 * 0.2, -7, L1 * 0.72, -2, 0), gw: 4 }); }
+      });
+      at(k[0], k[1], (a1 + a2) / 2, () => { if (b) { const r = R(m.blue); HEB.pl(cut([[-21, -20], [20, -22, 3], [28, 0, 2], [18, 23, 2], [-17, 22, 3], [-24, 0, 2]]), r, { sh: 8, gl: seg(-10, -9, 8, -11, 0, -2), gw: 4 }); HEB.rv([[0, 4]], r, 4.4); } else { const r = R(m.steel); HEB.pl(spl([[-13, -13], [2, -17], [15, -12], [18, 4], [8, 17], [-9, 16], [-16, 2]]), r, { sh: 6, dsh: 3 }); HEB.rv([[1, 1]], r, 3); } });
+    });
+  },
+  // ---- falling to pieces: every piece knows where it was; a closed formula, so any frame can be drawn by itself
+  // n: the name, p: the middle of the piece in the figure; the floor is y = 0
+  drop: { helm: [0.26, 118, 50, 1.2, 1], collar: [0.20, -96, 14, -2.9, 0], chestR: [0.12, -66, 30, -1.45, 0], chestL: [0.16, 74, 26, 1.52, 0], belly: [0.05, 12, 34, 0.2, 0], hips: [0.02, -30, 22, -0.24, 0], thighR: [0.07, -120, 20, -1.62, 0], thighL: [0.10, 116, 26, 1.44, 0], shinR: [0.13, -34, 24, 1.70, 1], shinL: [0.02, 42, 32, -1.50, 1], armR: [0, 64, 24, 0, 0], armL: [0, 78, 42, 0, 0] },
+  fallOf: (n, p, t, o = {}) => {
+    const [d0, dx, h, r1, over] = HEB.drop[n], u = t - (o.d ?? d0); if (u <= 0) return null; const G = 2500, H = Math.max(1, -h - p[1]), T1 = Math.sqrt(2 * H / G), A = Math.min(64, H * 0.12), v = Math.sqrt(2 * G * A), T2 = 2 * v / G, B_ = A * 0.2, v2 = Math.sqrt(2 * G * B_), T3 = 2 * v2 / G; let y;
+    if (u < T1) y = G * u * u / 2; else if (u < T1 + T2) { const w = u - T1; y = H - (v * w - G * w * w / 2); } else if (u < T1 + T2 + T3) { const w = u - T1 - T2; y = H - (v2 * w - G * w * w / 2); } else y = H;
+    const k = 1 - Math.pow(1 - clamp(u / (T1 + T2 + T3 * 0.6)), 2.2), r = (o.r ?? r1) * k, q = Math.max(0, u - T1 - T2 - T3); return { x: dx * k + (over ? dx * 0.2 * (1 - Math.exp(-q * 3)) : 0), y, r: r + (over ? Math.sin(q * 9) * 0.10 * Math.exp(-q * 3.2) : 0) };
+  },
+  pc: (n, p, fn) => { const s = HEB.pst; if (!s || s.fall == null) return fn(); const T = HEB.fallOf(n, p, s.fall); if (!T) return fn(); const N = g.getTransform(), X = new DOMMatrix().translate(p[0] + T.x, p[1] + T.y).rotate(T.r * 180 / Math.PI).translate(-p[0], -p[1]); g.save(); g.setTransform(s.M.multiply(X).multiply(s.M.inverse()).multiply(N)); fn(); g.restore(); },
+  // an arm that has come off: it turns over and lies on the floor
+  offArm: (z, u, b) => { const sg = z.S[0] < 0 ? -1 : 1, a0 = Math.atan2(z.W[1] - z.S[1], z.W[0] - z.S[0]) + Math.PI / 2, T = HEB.fallOf(b ? "armL" : "armR", z.S, u, { d: 0, r: wrapA(Math.PI / 2 * sg - a0) }); if (!T) return; at(z.S[0] + T.x * sg, z.S[1] + T.y, a0 + T.r, () => HEB.steelArm(b, 1)); },
+});
+{
+  const f0 = figure2, u0 = partU, r0 = partF, h0 = partH, l0 = leg2, d0 = head2, k0 = headBack, V = () => { const v = clamp((HEB.q?.hsw || 0) * 0.012, -0.14, 0.24) + Math.sin((HEB.t || 0) * 1.9) * 0.012; return -Math.abs(v) * 0.6 + v * 0.4; };
+  figure2 = function (c, q, o) {
+    if (!c.plate) return f0(c, q, o); const A = typeof SH !== "undefined" && SH && SH.actors && SH.actors.find((a) => a.c === c), Q = A?.q || {}, T_ = (T) => (T < 0 ? T : SH.tau(T)), sec = (T) => (T == null || o.t < T_(T) ? null : o.t - T_(T)), st = (i) => (c.armless ? 99 : sec(Q.armsOff?.[i])), gone = (i) => c.armless || sec(Q.armsGone?.[i]) != null, p = HEB.pst;
+    HEB.pst = { R: st(0), L: st(1), goneR: gone(0), goneL: gone(1), fall: sec(Q.fall), M: g.getTransform().translate(o.x, o.y).scale(o.s * q.d, o.s) }; f0(HEB.pst.fall == null ? c : { ...c, skin: HEB.none }, q, o); HEB.pst = p;
+  };
+  const side = (z) => (HEB.big(z.near) ? "L" : "R"), off = (z) => HEB.pst?.[side(z)] != null, ang = (l) => Math.atan2(l.d[1], l.d[0]) - Math.PI / 2;
+  HEB.pauldron = (z) => { const b = HEB.big(z.near), R = z.near ? (r) => r : far_; HEB.pc("arm" + side(z), z.S, () => at(z.S[0] + (z.S[0] < 0 ? -1 : 1) * (b ? 11 : 4), z.S[1] - 3, clamp(wrapA(ang(z.U)), -1.9, 1.9) * 0.5, () => HEB.arP(b, R))); };
+  HEB.shoulder = (z) => { if (!off(z)) return HEB.pauldron(z); const b = HEB.big(z.near), R = z.near ? (r) => r : far_; HEB.pc("chest" + side(z), z.S, () => at(z.S[0], z.S[1] + 4, 0, () => HEB.arHole(b, R, !z.near))); };
+  const arm = (z) => { const s = side(z), u = HEB.pst?.[s]; if (u != null && !HEB.pst["gone" + s]) HEB.offArm(z, u, s === "L"); };
+  partU = function (c, B, z, tor, join) { if (!c.plate) return u0(c, B, z, tor, join); const b = HEB.big(z.near), R = z.near ? (r) => r : far_; if (!z.near) HEB.zf = z; if (off(z)) { if (z.near) HEB.shoulder(z); arm(z); return; } HEB.pc("arm" + side(z), z.S, () => { at(z.S[0], z.S[1], ang(z.U), () => HEB.arU(b, z.U.L, R)); if (z.near) at(z.E[0], z.E[1], ang(z.F), () => HEB.arE(b, R)); }); if (z.near) HEB.shoulder(z); };
+  partF = function (c, B, z, tor, over) { if (!c.plate) return r0(c, B, z, tor, over); if (off(z)) return; const b = HEB.big(z.near), R = z.near ? (r) => r : far_; HEB.pc("arm" + side(z), z.S, () => at(z.E[0], z.E[1], ang(z.F), () => HEB.arF(b, z.F.L, R))); };
+  partH = function (c, B, z, clean) { if (!c.plate) return h0(c, B, z, clean); if (off(z)) return; const b = HEB.big(z.near), m = HEB.mt; HEB.pc("arm" + side(z), z.S, () => h0({ ...c, name: c.name + (b ? "L" : "R"), glove: b ? m.steel : m.dark }, B, { ...z, HL: z.HL * (b ? 1.5 : 1.08) }, clean)); };
+  leg2 = function (c, B, I, near, F_, toe, fx) { if (!c.plate) return l0(c, B, I, near, F_, toe, fx); HEB.plLeg(c, B, I, near, F_, toe, fx); };
+  const hp = () => { const f_ = HEB.q.J.head; return [f_.hx, f_.hy]; };
+  head2 = function (c, E, t, o) { if (!c.plate) return d0(c, E, t, o); HEB.pc("helm", hp(), () => HEB.helm(clamp(o.yaw, -1.6, 1.6), clamp(o.pitch, -1.4, 1.4), t, 0, V())); };
+  headBack = function (c, ...a) { if (!c.plate) return k0(c, ...a); HEB.pc("helm", hp(), () => HEB.helm(0, 0, 0, 1)); };
+}
+// draws in the figure's own coordinates from a function of the trunk
+HEB.none = { ink: "rgba(0,0,0,0)", d: "rgba(0,0,0,0)", s: "rgba(0,0,0,0)", b: "rgba(0,0,0,0)", l: "rgba(0,0,0,0)", h: "rgba(0,0,0,0)" };
+HEB.fig = (fn) => { const w = WP; WP = null; fn(); WP = w; };
+Object.assign(HEB, {
+  // the trunk: a hole inside, three rings of the belly, a breastplate of two halves, a collar
+  arBody: (c, B, br, back) => {
+    const m = HEB.mt, y = B.shY - br, a = B.shN, b = B.shF, w = B.waY, R_ = FLIP > 0, mid = (x, y_) => w1([x, y_]), N = R_ ? m.blue : m.steel, F = R_ ? m.steel : m.blue, d = back ? -1 : 1;
+    HEB.pc("belly", mid(0, w + 30), () => { if (HEB.pst?.fall == null) cel(wcut([[-26, y + 12], [30, y + 12], [B.waF - 4, w, 0], [B.hiF - 4, 6, 0], [B.hiN + 4, 8, 4], [B.waN + 4, w, 0]]), m.hole, { sh: 6, line: 2 }); [[w - 14, w + 20, 3, m.dark], [w + 14, w + 50, 5, m.violet], [w + 44, w + 80, 8, m.dark]].forEach(([y0, y1, e, r]) => HEB.pl(wcut([[B.waN - 3 - e, y0], [B.waF + 3 + e, y0, 6], [B.waF + 5 + e, y1, 1], [B.waN - 5 - e, y1, 9]]), r, { sh: 9, dsh: 4 })); });
+    HEB.pc("hips", mid(0, -8), () => { HEB.pl(wcut([[B.hiN - 9, -22], [B.hiF + 9, -22, 6], [B.hiF + 11, -2, 0], [B.hiN - 11, -2, 8]]), m.dark, { sh: 6 }); const T = (x0, x1, y1, r, k) => { HEB.pl(wcut([[x0, -8], [x1, -8, 3], [x1 + k, y1, 1], [(x0 + x1) / 2 + k, y1 + 9, 1], [x0 + k, y1 - 2, 1]]), r, { sh: 7, dsh: 4 }); HEB.rv([[x0 + 7, 0], [x1 - 7, 0]], r); }; T(-6, 14, 34, R_ ? m.steel : m.violet, 0); T(B.hiN - 13, -2, 46, R_ ? m.blue : m.plum, -4); T(10, B.hiF + 13, 42, R_ ? m.plum : m.blue, 4); });
+    const sx = back ? 1 : 14, u = back ? 12 : 0;
+    HEB.pc("chestL", mid(b * 0.6, y + 40), () => HEB.pl(wcut([[sx - 2, y - 6 + u], [28 - u, y - 12 + u * 1.3, 0], [b + 1 - u, y + 4 + u, back ? 1 : 4], [b + 5, y + 34, 2], [b - 3, y + 70, 2], [B.waF + 8, w - 4, 1], [sx - 2, w + 8, 4]]), F, { sh: 10, dsh: 5, hl: 4, gl: wseg(b - 14, y + 18, b - 15, y + 56, 3, 0), gw: 4, in: (r) => line(wseg(sx - 6, w - 14, B.waF + 14, w - 24, 0, 5), r.d, 2.2, 0.9, 0.8) }));
+    HEB.pc("chestR", mid(a * 0.5, y + 40), () => HEB.pl(wcut([[-20, y - 12 + u], [sx, y - 5 + u, -2], [sx + 3, y + 40, 2], [sx, w + 9, 1], [B.waN - 8, w - 4, 5], [a + 4, y + 72, 2], [a - 5, y + 34, 3], [a + 1 + u, y + 4 + u, back ? 1 : 3]]), N, { sh: 15, dsh: 7, hl: 5, gl: wseg(a + 18, y + 20, a + 17, y + 62, -5, 0), gw: 6, in: (r) => line(wseg(B.waN - 14, w - 26, sx + 6, w - 13, 0, 5), r.d, 2.2, 0.9, 0.8) }));
+    HEB.pc("chestR", mid(a * 0.5, y + 40), () => { HEB.rv([[sx - 7, y + 12], [sx - 5, y + 32], [sx - 5, y + 52], [sx - 6, y + 72], [sx - 8, y + 92]], N, 3); if (!back) { const px = R_ ? -20 : -16; wat(px, y + 56, -0.16, () => { HEB.pl(cut([[-15, -13], [14, -13, 0], [15, 13, 0], [-14, 13, 0]]), m.violet, { sh: 5, line: 2 }); HEB.rv([[-10, -8], [9, -8], [10, 8], [-9, 8]], m.violet, 2.4); }); } });
+  },
+  arCollar: (B, br, front) => { const m = HEB.mt, y = B.shY - br; HEB.pc("collar", w1([6, y]), () => { if (!front) { cel(wspl([[-34, y - 8], [-26, y - 24], [4, y - 30], [32, y - 24], [40, y - 10], [28, y + 6], [4, y + 12], [-22, y + 7]]), m.dark, { sh: 5, line: 2 }); g.fillStyle = "#07061a"; g.fill(wspl([[-27, y - 9], [-20, y - 20], [4, y - 25], [28, y - 19], [33, y - 10], [22, y], [4, y + 4], [-18, y]])); } else { HEB.pl(front === 2 ? wcut([[-33, y - 14], [-24, y - 4, -2], [1, y + 2, -3], [26, y - 4, -2], [35, y - 14, -2], [36, y + 6, 2], [22, y + 17, 2], [1, y + 21, 2], [-21, y + 17, 2], [-35, y + 6, 2]]) : wcut([[-35, y - 12], [-26, y - 2, -2], [4, y + 5, -3], [30, y - 3, -2], [41, y - 13, -2], [40, y + 6, 2], [24, y + 18, 2], [2, y + 23, 2], [-24, y + 17, 2], [-37, y + 6, 2]]), m.dark, { sh: 6, dsh: 3, hl: 3 }); HEB.rv([[-24, y + 7], [4, y + 14], [28, y + 6]], m.dark, 2.8); } }); },
+});
+Object.assign(TOP, {
+  armor: (c, B, t, br, sw) => { HEB.arBody(c, B, br, 0); HEB.arCollar(B, br, 0); TORSO = [cut([[B.shN, B.shY], [B.shF, B.shY], [B.waF, B.waY], [B.waN, B.waY]])]; HEB.fig(() => { if (HEB.zf) HEB.shoulder(HEB.zf); }); },
+  armorFront: (c, B, t, br) => HEB.arCollar(B, br, 1),
+});
+{
+  const base = { name: "ДОСПЕХ", plate: 1, size: 1.2, B: { ...BUILD.strong, shN: -62, shF: 50, shY: -208, waN: -30, waF: 28, waY: -92, hiN: -36, hiF: 32, neckW: 12, head: [12, -290], th: 178, sn: 170, up: 122, fo: 108, aw: [18, 16, 12], lw: [26, 20, 16], hs: 1.05 }, skin: { ...ramp("#12102a", { sh: "#05051a" }), ink: "#04040f" }, seed: 5, noear: 1, nonose: 1, noeyes: 1, nomouth: 1, hair: { style: "none", r: ramp("#49548a") }, eyes: { iris: "#4b4a8e", size: 1 }, brows: { thick: 1, c: "#15132f", y: -10 }, bounce: 0.9, temper: HEB.temper(0.9, 0.7),
+    top: { k: "armor", hem: 20, r: HEB.mt.steel, loose: 1, back2: (c, B, t, br, sw) => { HEB.arBody(c, B, br, 1); HEB.arCollar(B, br, 2); TORSO = [cut([[B.shN, B.shY], [B.shF, B.shY], [B.waF, B.waY], [B.waN, B.waY]])]; HEB.fig(() => { if (HEB.zf) HEB.shoulder(HEB.zf); }); } }, bottom: { r: HEB.mt.dark }, shoes: { k: "boot", r: HEB.mt.steel } };
+  CAST.armor = base; CAST.armor_noarms = { ...base, armless: 1 };
+}
+// an arm of the suit as a thing: in a hand (HOLD.steel_arm, the big one: HOLD.steel_arm_big) and on the floor (props: { k: "steel_arm", x, y, big: 1, r: 90, s: 0.33 }; r: which way the hand points, 0 is up)
+HOLD.steel_arm = (w, an, t) => at(w[0], w[1], an, () => { HEB.steelArm(0, 1); }); HOLD.steel_arm_big = (w, an, t) => at(w[0], w[1], an, () => { HEB.steelArm(1, 1); });
+HEB.thing = (q, t, draw) => { const s = (q.s ?? 0.33) * CAM_.z, x = wX(q.x), y = wY(q.y ?? SH.floor), xi = Math.floor(x), yi = Math.floor(y), Lk = q.light || SH.P.light || SH.PL.light, L = LIGHT[Lk] || LIGHT.face, C = once("hebLayer", () => layer()), a2 = C.getContext("2d"); a2.clearRect(0, 0, W, H); if (!q.noshadow) { floorShadow(f, x + (q.sx ?? 0) * s, y, s * (q.sw ?? 160), 0.42, "#04051a"); flushF(); } const S0 = S; lit(() => { const F0 = FLIP; S = s; FLIP = 1; at(xi, yi, (q.r || 0) * Math.PI / 180, () => draw(), s * (q.flip ? -1 : 1), s); FLIP = F0; }, L, a2, { s, x: xi, box: [yi - 300 * s, yi + 40 * s], edge: 1 }); S = S0; O.save(); O.imageSmoothingEnabled = false; O.drawImage(C, R4((x - xi) * K), R4((y - yi) * K), W * K, H * K); O.restore(); };
+PROPS.steel_arm = (q, t) => HEB.thing({ sx: 130 * Math.sin((q.r ?? 90) * Math.PI / 180), ...q, r: q.r ?? 90 }, t, () => HEB.steelArm(q.big ? 1 : 0, 1));
+
+// ==================== отец Хэлиана ====================
+// A huge black figure, seen only from behind or as a shadow on a wall. Wide stiff shoulders, a collar up to the ears, a ring with a red stone on the right fist.
+// In the cast: crack: t (the stone breaks at this moment; without it the stone is broken already, 99: whole). father_shadow lies on the wall behind the furniture (between the place and its mid layer), cut by the field wall of the place.
+Object.assign(ARMS, { loomN: A_([-26, 188, 24], [-1, 0.2, -0.3], "fist", [-0.04, 1, 0.12], [0.78, 0, -0.62]), loomF: A_([34, 186, 14], [1, 0.2, -0.3], "fist", [0.06, 1, 0.12], [-0.72, 0, 0.69]), fatherUpN: A_([-74, -58, 66], [-1, 0.5, 0.1], "fist", [0.10, -0.98, 0.18], [0.66, 0.05, 0.75]), fatherUpF: A_([112, -54, 34], [1, 0.5, -0.1], "fist", [-0.04, -0.98, 0.18], [-0.66, 0.05, 0.75], FR_), fatherSlamN: A_([-46, 128, 84], [-1, 0.4, 0.1], "fist", [0.26, 0.92, 0.3], [0.7, -0.2, -0.68]), fatherSlamF: A_([86, 126, 46], [1, 0.4, -0.1], "fist", [0.2, 0.94, 0.28], [-0.7, -0.2, 0.68], FR_) });
+P2.father = pz("loomN", "loomF", { ...LGS.wide, cr: 0.02, hr: 0.05, hp: 0.2 }); P2.father_up = pz("fatherUpN", "loomF", { ...LGS.wide, cr: -0.04, hr: 0.03, L: ["loomN", "fatherUpF"] }); P2.father_slam = pz("fatherSlamN", "loomF", { ...LGS.wide, cr: 0.10, hr: 0.10, hp: 0.4, L: ["loomN", "fatherSlamF"] });
+Object.assign(HEB, {
+  // where the ring sits on a hand: the middle of the first bone of the ring finger, on its back; x, y in the figure, b: where the stone looks
+  ringAt: (z) => {
+    const sh = z.A.sh, F = FNG[2], a = sh.f[2][0] * D2R, w = sh.f[2][3] * D2R, ex = [Math.cos(w), Math.sin(w), 0], d = [ex[0] * Math.cos(a), ex[1] * Math.cos(a), -Math.sin(a)], b = [ex[0] * Math.sin(a), ex[1] * Math.sin(a), Math.cos(a)], M = z.M, u = z.HL / 100, V = (p) => [M[0][0] * p[0] + M[1][0] * p[1] + M[2][0] * p[2], -(M[0][1] * p[0] + M[1][1] * p[1] + M[2][1] * p[2]), M[0][2] * p[0] + M[1][2] * p[1] + M[2][2] * p[2]], c = v3.add(v3.add(F.o, d, F.l[0] * 0.42), b, F.r[0] * 0.9), p = V(c), B_ = V(b); return { x: z.W[0] + p[0] * u, y: z.W[1] + p[1] * u, b: B_, l: V(v3.x(d, b)) };
+  },
+  gem: ["#ff2f4f", "#ff9aa6", "#a30f3a", "#5c0a30"],
+  // the stone; a: the way across the finger, k: size, cr: 0 whole .. 1 broken, bw: how much of the band is seen (0: a shadow, the stone alone)
+  ring: (x, y, a, k, cr, flat, bw = 0.6) => at(x, y, a, () => {
+    const [b, l, d, i] = HEB.gem, m = bw ? ramp("#a3b2d2", { sh: "#14183c" }) : ramp("#171b48"), w = 11 + 8 * bw; if (bw) cel(cut([[-w, -3.6], [w, -3.6, 1], [w, 4.2, 0], [-w, 4.2, 1]]), m, { sh: 3, hl: 1.4, line: 2 }); cel(spl([[-12, 0], [-9, -9], [0, -11.6], [9, -9], [12, 0], [9, 8.4], [0, 10.6], [-9, 8.4]]), m, { sh: 3, hl: 1.6, line: 2 }); const p = cut([[-8, -4], [-3.4, -8.4], [3.6, -8.4], [8.4, -4], [8.4, 3], [3.6, 7.4], [-3.4, 7.4], [-8, 3]]); g.fillStyle = d; g.fill(p);
+    g.save(); g.clip(p); g.fillStyle = b; g.fill(cut([[-8, -9], [8, -9], [5, 4], [-6, 5]])); g.fillStyle = l; g.fill(cut([[-6, -6], [0.6, -7], [-1.6, -1.6], [-6.4, -0.4]])); g.restore(); line(p, i, 1.6, 1, 0.8);
+    if (cr > 0) { g.save(); g.clip(p); line(cut([[-3, -10], [0.4, -4, 0], [-3, 0.4, 0], [2.4, 4, 0], [0, 10, 0]], false), "#2a0420", 3.2, cr, 1.2); line(cut([[-2, -10], [1.4, -4, 0], [-2, 0.4, 0], [3.4, 4, 0], [1, 10, 0]], false), "#ffd9de", 1.1, 0.9 * cr, 0.7); line(cut([[-3, 0.4], [-9, 3, 0]], false), "#2a0420", 2.4, cr, 1); line(cut([[1, -4], [8, -6, 0]], false), "#2a0420", 2.2, cr, 1); g.restore(); }
+  }, k * (flat ?? 1), k),
+  fatherArm: (c, z, q) => { if (z.near !== q.nearR) return; const R = HEB.ringAt(z), f = Math.max(0, R.b[2]), out = 5 * (1 - f), w = Math.hypot(R.l[0], R.l[1]), a = w > 0.3 ? Math.atan2(R.l[1], R.l[0]) : Math.atan2(R.b[0], -R.b[1]); HEB.rg = [R.x + R.b[0] * out, R.y + R.b[1] * out, Math.abs(a) > Math.PI / 2 ? a - Math.PI * Math.sign(a) : a, 0.78 + 0.22 * f, w]; if (!HEB.flat) HEB.ring(HEB.rg[0], HEB.rg[1], HEB.rg[2], 0.92, HEB.crk ?? 1, HEB.rg[3], w); },
+  fatherGlow: (A, q, t, s) => { if (!HEB.rg) return; const X = wX(q.X + q.d * HEB.rg[0] * q.s), Y = wY(q.gy + HEB.rg[1] * q.s), k = 0.8 + 0.2 * noise1(t * 2.6, 7), T = A.q.crack, u = T == null ? 9 : t - T; glow(X, Y, Math.max(5, 46 * s), "#ff3355", 0.34 * k); if (u >= 0 && u < 0.4) { glow(X, Y, 150 * s, "#ff9aa6", 0.9 * (1 - u / 0.4)); for (let i = 0; i < 16; i++) { const a = wh(i, 41) * TAU, v = (40 + 220 * wh(i, 42)) * s, d = v * (1 - Math.exp(-u * 7)); puff(X + Math.cos(a) * d, Y + Math.sin(a) * d + 160 * s * u * u, Math.max(0.6, (1.6 + 3 * wh(i, 43)) * s * (1 - u / 0.4)), i % 3 ? "#ff5570" : "#ffe3e6"); } flushF(); } },
+  // the coat: back and front
+  fatherCoat: (c, B, br, sw, back) => {
+    const T = c.top, r = T.r, H = T.hem, e = (i, k = 1) => sw(i, 3.2 * k), y = B.shY - br, a = B.shN, b = B.shF, w = B.waY, m = back ? 1 : 10;
+    const p = wcut([[-16, y - 10], [a + 4, y + 2, -6], [a - 2, y + 60, -2], [B.waN - 16, w, 5], [B.hiN - 30, 60, 2], [B.hiN - 54 + e(1, 0.6), 190, 2], [B.hiN - 72 + e(2), H, 2], [B.hiN * 0.4 + e(4), H + 12, -5], [m + e(3), H + 6, -3], [B.hiF * 0.5 + e(5), H + 12, -3], [B.hiF + 66 + e(7), H, -5], [B.hiF + 48 + e(8, 0.6), 190, 2], [B.hiF + 26, 60, 2], [B.waF + 14, w, 2], [b + 2, y + 60, 5], [b - 4, y + 2, -2], [22, y - 10, -6]]); TORSO = [p];
+    cel(p, r, { sh: 24, dsh: 11, hl: 6, line: 2.2, in: () => {
+      if (S < 0.1) return; for (const [x, x1, k, col] of [[-34, -62, 12, r.d], [-18, -30, 8, r.d], [22, 34, -7, r.d], [36, 60, -12, r.d]]) { g.fillStyle = col; g.fill(wcut([[x, 20], [x + 5, 16], [x1 + 16 + e(3, 0.7), H + 16, k], [x1 - 4 + e(3, 0.7), H + 16, 0]])); line(wseg(x, 18, x1 - 4 + e(3, 0.7), H + 14, k * 0.4, 0), r.l, 1.8, 0.7, 0.6); }
+      line(wcut([[m, w + 26], [m + 3, 110, 1], [m + e(3), H + 12, 2]], false), r.ink, back ? 5 : 3.4, 1, 1.1); if (back) line(wseg(m, y + 10, m, w), r.d, 2.4, 0.9, 0.8); wcrease(a + 10, y + 96, -16, w - 6, 8, 9, r.d, 0.75, r.l); wcrease(b - 8, y + 96, 18, w - 6, -7, -8, r.d, 0.75, r.l); } });
+    // a half belt with two steel buttons
+    HEB.pl(wcut([[B.waN - (back ? 6 : 17), w - 2], [B.waF + (back ? 6 : 15), w - 2, 5], [B.waF + (back ? 7 : 16), w + 19, 0], [B.waN - (back ? 7 : 18), w + 19, 7]]), T.belt, { sh: 5, dsh: 2, hl: 2, line: 2 }); for (const x of back ? [B.waN + 6, B.waF - 6] : []) wat(x, w + 11, 0, () => cel(circP(0, 0, 6.4), T.metal, { sh: 2.4, hl: 1.6, line: 1.8 })); if (!back) for (let i = 0; i < 4; i++) for (const x of [m - 15, m + 15]) wat(x, y + 44 + i * 26, 0, () => cel(circP(0, 0, 4.6), T.metal, { sh: 2, hl: 1.2, line: 1.6 }));
+  },
+  // over both arms: the stiff mantle and the collar
+  fatherTop: (c, B, br, sw, back) => {
+    const T = c.top, r = T.mantle, e = (i, k = 1) => sw(i, 1.6 * k), y = B.shY - br, a = B.shN, b = B.shF;
+    HEB.pl(wcut([[-30, y - 6], [a - 4, y - 14, -4], [a - 56, y - 34, 3], [a - 50, y + 8, 3], [a - 34, y + 66, 3], [a - 8 + e(1), y + 122, 3], [back ? 1 : 8, y + 144, 9], [b + 8 + e(2), y + 122, 9], [b + 34, y + 66, 3], [b + 50, y + 8, 3], [b + 56, y - 34, 3], [b + 4, y - 14, 3], [32, y - 6, -4]]), r, { sh: 18, dsh: 9, hl: 6, line: 2.4, in: () => { for (const [x0, y0, x1, y1, k] of [[a - 8, y + 4, a + 2, y + 118, -10], [b + 8, y + 4, b - 4, y + 118, 10], [-26, y + 14, -34, y + 134, -6], [28, y + 14, 36, y + 134, 6]]) wcrease(x0, y0, x1, y1, k, k * 0.8, r.d, 0.8, r.l); line(wcut([[a - 52, y - 24], [a - 44, y + 10, 3], [a - 29, y + 62, 3], [a - 4 + e(1), y + 114, 3], [back ? 1 : 8, y + 135, 9], [b + 4 + e(2), y + 114, 9], [b + 29, y + 62, 3], [b + 44, y + 10, 3], [b + 52, y - 24, 3]], false), T.trim, 2.6, 0.9, 0.9); if (back) line(wseg(1, y + 10, 1, y + 144), r.d, 2.2, 0.9, 0.8); } });
+    if (back) HEB.pl(wspl([[-64, y - 96, 1], [-32, y - 79], [1, y - 74], [34, y - 79], [66, y - 96, 1], [55, y - 44], [45, y - 4], [30, y + 13], [1, y + 19], [-28, y + 13], [-43, y - 4], [-53, y - 44]]), T.collar, { sh: 13, dsh: 6, hl: 5, line: 2.4, in: (k) => { line(wcut([[-60, y - 90], [-33, y - 73, -3], [1, y - 68, -3], [35, y - 73, -3], [62, y - 90, -3]], false), T.trim, 2.8, 0.95, 1); line(wseg(1, y - 70, 1, y + 22), k.d, 2.2, 0.9, 0.8); wcrease(-44, y + 4, -34, y - 60, -5, -6, k.d, 0.7, k.l); wcrease(46, y + 4, 36, y - 60, 5, 6, k.d, 0.7, k.l); } });
+    else { HEB.pl(wcut([[-42, y + 12], [-56, y - 40, -2], [-62, y - 88, -2], [-34, y - 66, 2], [-6, y - 40, 3], [8, y + 6, 3], [6, y + 34, 0], [-24, y + 26, 3]]), T.collar, { sh: 12, dsh: 6, hl: 5, line: 2.4, in: () => line(wcut([[-58, y - 82], [-34, y - 60, 2], [-9, y - 36, 3], [4, y + 8, 3]], false), T.trim, 2.8, 0.95, 1) }); HEB.pl(wcut([[48, y - 72], [54, y - 34, 2], [46, y + 10, 2], [22, y + 28, 3], [8, y + 34, 0], [10, y + 4, 0], [22, y - 34, 3]]), { ...T.collar, b: mixc(T.collar.b, T.collar.s, 0.4) }, { sh: 10, dsh: 5, line: 2.4, in: () => line(wcut([[45, y - 66], [25, y - 32, -3], [13, y + 6, -3]], false), T.trim, 2.8, 0.95, 1) }); }
+  },
+  // the shadow on the wall: the same figure, flat, soft, a little restless like the light of candles; only the stone is alive
+  wall: (A, t) => {
+    const v = A.vis(t); if (v <= 0.01) return; const q = A.at(t), qq = A.q, z = CAM_.z, s = q.s * z, x = wX(q.X), gy = wY(q.gy), C = once("hebWall", () => layer()), X = C.getContext("2d"), D = once("hebWall2", () => layer()), Y = D.getContext("2d"), fl = 0.6 * noise1(t * 3.1, 5) + 0.4 * noise1(t * 8.3, 2), wl = qq.wall || SH.PL.wall, G0 = g, S0 = S;
+    X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = "source-over"; X.clearRect(0, 0, W, H); const k = 1 + 0.012 * fl, sk = (qq.skew ?? 0.04) + 0.012 * fl; X.setTransform(k, 0, -sk, k, x - x * k + sk * gy, gy - gy * k); g = X; HEB.flat = 1; HEB.rg = null; figure2(A.c, q, { x, y: gy, s, t: q.tau, E: A.emo(q.tau), blink: 1, nolegs: 0 }); HEB.flat = 0; g = G0; S = S0; X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = "source-in"; X.fillStyle = qq.color || "#0c1240"; X.fillRect(0, 0, W, H);
+    Y.globalCompositeOperation = "copy"; Y.filter = `blur(${(qq.blur ?? 1.1) * Math.max(1, z * 0.8)}px)`; Y.drawImage(C, 0, 0); Y.filter = "none"; const box = wl && [wX(wl[0]), wY(wl[1]), wl[2] * z, (qq.wall || !SH.PL.chair ? wl[3] : SH.PL.chair.y - wl[1]) * z]; O.save(); if (box) { O.beginPath(); O.rect(box[0] * K, box[1] * K, box[2] * K, box[3] * K); O.clip(); } O.imageSmoothingEnabled = false; O.globalAlpha = v * ((qq.a ?? 0.86) + 0.03 * fl); O.drawImage(D, 0, 0, W * K, H * K);
+    if (HEB.rg) { const [rx, ry, ra, rf] = HEB.rg, px_ = x + q.d * rx * s, py = gy + ry * s, qx = k * px_ - sk * py + (x - x * k + sk * gy), qy = k * py + gy - gy * k, T = qq.crack, u = T == null ? 9 : t - T, L = once("hebWall3", () => layer()), l = L.getContext("2d"); l.clearRect(0, 0, W, H); g = l; S = s; at(qx, qy, 0, () => at(0, 0, ra, () => HEB.ring(0, 0, 0, qq.stone ?? 1.5, clamp(u / 0.06), rf, 0)), s * q.d, s); g = G0; S = S0; O.globalAlpha = v; O.drawImage(L, 0, 0, W * K, H * K); glow(qx, qy, Math.max(7, 74 * s), "#ff3355", (0.5 + 0.12 * fl) * v); if (u >= 0 && u < 0.45) { glow(qx, qy, 190 * s, "#ff9aa6", 0.9 * (1 - u / 0.45)); for (let i = 0; i < 20; i++) { const a = wh(i, 41) * TAU, d = (40 + 260 * wh(i, 42)) * s * (1 - Math.exp(-u * 7)); puff(qx + Math.cos(a) * d, qy + Math.sin(a) * d + 160 * s * u * u, Math.max(0.6, (1.6 + 3 * wh(i, 43)) * s * (1 - u / 0.45)), i % 3 ? "#ff5570" : "#ffe3e6"); } flushF(); } }
+    O.restore();
+  },
+});
+{
+  // the mantle and the collar go over the arms; the stone may break in the middle of a shot
+  const f0 = figure2; figure2 = function (c, q, o) { if (!c.father) return f0(c, q, o); const A = typeof SH !== "undefined" && SH && SH.actors && SH.actors.find((a) => a.c === c), T = A?.q.crack, p = HEB.crk; HEB.crk = T == null ? 1 : clamp((o.t - SH.tau(T)) / 0.06); f0(c, q, { ...o, over: (Z) => { o.over?.(Z); Z.w_(() => HEB.fatherTop(c, c.B, q.br, Z.sw, q.back)); } }); HEB.crk = p; };
+  // shadows are not drawn among the people but on the wall, right after the place
+  const on = () => { const d0 = drawActor2, b0 = placeBack; drawActor2 = function (A, t) { if (!A.c.shadow) d0(A, t); }; placeBack = function (t) { const r = b0(t); for (const A of SH.actors) if (A.c.shadow) HEB.wall(A, t); return r; }; }; if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", on); else on();
+}
+Object.assign(HAIR2, { father: {
+  pal: { out: "#05061a", line: "#0b0d26", deep: "#10132f", dark: "#181c40", base: "#22284f", mid: "#36406f", hi: "#5a689e", spec: "#8f9fd0" },
+  cap: [[31, -26], [33, -38], [24, -50], [4, -56], [-18, -55], [-38, -44], [-49, -24], [-50, 0], [-44, 22], [-36, 30], [-33, 14], [-32, 0], [-28, -14], [-14, -26], [4, -30], [20, -30]],
+  locks: { back: [{ p: [[-36, 0], [-46, 14], [-46, 28], [-40, 40]], w: 18, b: 0.3 }], crown: [{ p: [[24, -40], [4, -54], [-22, -52], [-42, -34]], w: 13, b: 0.3, h: 0.7 }, { p: [[28, -34], [6, -44], [-20, -40], [-42, -18]], w: 12, b: 0.3, h: 0.5 }], side: [{ p: [[-30, -14], [-34, 0], [-36, 12], [-40, 24]], w: 12, b: 0.3 }] }, feel: { back: [9, 4, 0.2, 0.03], crown: [10, 4, 0.1, 0.02], side: [10, 4, 0.2, 0.03] },
+  behind: (c, H_, N) => { const pal = H_.pal, p = spl([[-49, -6], [-42, -40], [-6, -58], [30, -42], [42, -6], [38, 28], [22, 48], [-4, 54], [-30, 48], [-45, 26]]); line(p, pal.out, 3.4, 1, 1.2); g.fillStyle = pal.deep; g.fill(p); g.save(); g.clip(p); g.fillStyle = pal.base; g.fill(moved(p, LX * FLIP * 9, LY * 9)); for (const [x, k] of [[-34, -9], [-21, -6], [-8, -2], [6, 2], [19, 6], [31, 9]]) { line(seg(-4 + x * 0.42, -56, x, 50, k * 1.4, 0), pal.deep, 3, 0.95, 0.9); line(seg(-2 + x * 0.42, -52, x + 4, 30, k * 1.4, 0), pal.mid, 1.6, 0.7, 0.6); } line(spl([[-32, -32], [-12, -44], [10, -43]], false), pal.hi, 4, 0.6, 0.8); g.restore(); },
+} });
+Object.assign(TOP, { father: (c, B, t, br, sw) => HEB.fatherCoat(c, B, br, sw, 0), fatherFront: () => {} });
+{
+  const D = "#070820", f = { name: "ОТЕЦ", father: 1, size: 1.18, B: { ...BUILD.strong, shN: -84, shF: 68, shY: -220, waN: -46, waF: 42, waY: -92, hiN: -44, hiF: 40, neckW: 19, head: [8, -290], th: 180, sn: 172, up: 130, fo: 114, aw: [28, 23, 17], lw: [34, 26, 19], hs: 1.12 }, skin: SKIN("#5a5f8c", { ink: "#070820", d: "#1c2046", s: "#2c3260", l: "#6a70a0", h: "#8a90bc" }), seed: 47, jaw: 3, chin: 2, nose: 2, noeyes: 1, nonose: 1, nomouth: 1, hair2: "father", hair: { style: "none", r: ramp("#22284f") }, eyes: { iris: "#070820", size: 1 }, brows: { thick: 0.6, c: D, y: -10 }, bounce: 0.14, temper: HEB.temper(1.4, 0.95), armItem: HEB.fatherArm, after: HEB.fatherGlow,
+    top: { k: "father", hem: 306, long: 1, r: ramp("#1f2449", { sh: "#04051a", sk: 0.5, dk: 0.75, lk: 0.2, hk: 0.4 }), mantle: ramp("#272d58", { sh: "#05061e", sk: 0.5, dk: 0.72, lk: 0.2, hk: 0.42 }), collar: ramp("#2f3667", { sh: "#070822", sk: 0.5, dk: 0.72, lk: 0.22, hk: 0.45 }), trim: "#8696cc", belt: ramp("#151938", { sh: "#030414", lk: 0.24 }), metal: ramp("#a9b8d6", { sh: "#262c66" }), cuff: ramp("#2f3667", { sh: "#070822" }), loose: 1.3, back2: (c, B, t, br, sw) => HEB.fatherCoat(c, B, br, sw, 1) }, bottom: { r: ramp("#12152f", { sh: "#03040f" }), tuck: 1 }, shoes: { k: "boot", r: ramp("#14172f", { sh: "#03040f", lk: 0.3 }), sole: ramp("#05060f"), w: 1.1 }, glove: ramp("#2a2f55", { sh: "#070822", lk: 0.24 }),
+    face2: (c, E, t, { Y, Q, jaw }) => { E.sweat = E.vein = E.tears = 0; g.fillStyle = D; g.fill(HEB.face(c, Y, Q, jaw)); } };
+  CAST.father = f; CAST.father_shadow = { ...f, shadow: 1, after: null };
+}

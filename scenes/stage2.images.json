@@ -9,38 +9,38 @@
    "cl_far",
    "cl_mid",
    "slab",
-   "slab_fg",
-   "slab_em"
+   "slab_em",
+   "slab_fg"
   ],
   "lake": [
    "sky_dusk",
    "cl_far",
    "cl_mid",
    "lake",
-   "lake_fg",
-   "lake_em"
+   "lake_em",
+   "lake_fg"
   ],
   "canyon": [
    "sky_dusk",
    "canyon",
-   "canyon_fg",
-   "canyon_em"
+   "canyon_em",
+   "canyon_fg"
   ],
   "dump": [
    "sky_dusk",
    "cl_far",
    "cl_mid",
    "dump",
-   "dump_fg",
-   "dump_em"
+   "dump_em",
+   "dump_fg"
   ],
   "road": [
    "sky_dusk",
    "cl_far",
    "cl_mid",
    "road",
-   "road_fg",
-   "road_em"
+   "road_em",
+   "road_fg"
   ],
   "horizon": [
    "sky_dusk",
@@ -53,8 +53,8 @@
    "sky_red",
    "cl_red",
    "ridge",
-   "ridge_fg",
-   "ridge_em"
+   "ridge_em",
+   "ridge_fg"
   ],
   "bridge": [
    "sky_dusk",
@@ -79,15 +79,15 @@
    "cl_dayfar",
    "cl_day",
    "school",
-   "school_fg",
-   "school_em"
+   "school_em",
+   "school_fg"
   ],
   "godfall": [
    "sky_red",
    "cl_red",
    "godfall",
-   "godfall_fg",
-   "godfall_em"
+   "godfall_em",
+   "godfall_fg"
   ],
   "sky": [
    "sky_dusk",
@@ -762,6 +762,15 @@
   "canteen_mid": [
    "canteen_mid"
   ],
+  "canyon": [
+   "canyon"
+  ],
+  "canyon_em": [
+   "canyon_em"
+  ],
+  "canyon_fg": [
+   "canyon_fg"
+  ],
   "cave": [
    "cave",
    "cave_2x"
@@ -775,14 +784,32 @@
   "cave_fg": [
    "cave_fg"
   ],
+  "cl_day": [
+   "cl_day"
+  ],
   "cl_day_c": [
    "cl_day_c"
+  ],
+  "cl_dayfar": [
+   "cl_dayfar"
   ],
   "cl_dayfar_c": [
    "cl_dayfar_c"
   ],
   "cl_far": [
    "cl_far"
+  ],
+  "cl_mid": [
+   "cl_mid"
+  ],
+  "cl_near": [
+   "cl_near"
+  ],
+  "cl_red": [
+   "cl_red"
+  ],
+  "cl_sea": [
+   "cl_sea"
   ],
   "corridor": [
    "corridor",
@@ -830,6 +857,15 @@
   ],
   "corridor_open_em": [
    "corridor_open_em"
+  ],
+  "dump": [
+   "dump"
+  ],
+  "dump_em": [
+   "dump_em"
+  ],
+  "dump_fg": [
+   "dump_fg"
   ],
   "exam": [
    "exam",
@@ -901,6 +937,15 @@
   "glade_mid": [
    "glade_mid"
   ],
+  "godfall": [
+   "godfall"
+  ],
+  "godfall_em": [
+   "godfall_em"
+  ],
+  "godfall_fg": [
+   "godfall_fg"
+  ],
   "gym": [
    "gym",
    "gym_2x"
@@ -967,6 +1012,12 @@
   "hill_top_fg": [
    "hill_top_fg"
   ],
+  "horizon": [
+   "horizon"
+  ],
+  "horizon_em": [
+   "horizon_em"
+  ],
   "island_sky": [
    "island_sky",
    "island_sky_2x"
@@ -1011,6 +1062,15 @@
   ],
   "lagoon_fg": [
    "lagoon_fg"
+  ],
+  "lake": [
+   "lake"
+  ],
+  "lake_em": [
+   "lake_em"
+  ],
+  "lake_fg": [
+   "lake_fg"
   ],
   "locker": [
    "locker",
@@ -1122,6 +1182,15 @@
   "restaurant_fg": [
    "restaurant_fg"
   ],
+  "ridge": [
+   "ridge"
+  ],
+  "ridge_em": [
+   "ridge_em"
+  ],
+  "ridge_fg": [
+   "ridge_fg"
+  ],
   "ring": [
    "ring",
    "ring_2x"
@@ -1140,6 +1209,15 @@
   ],
   "ring_mid": [
    "ring_mid"
+  ],
+  "road": [
+   "road"
+  ],
+  "road_em": [
+   "road_em"
+  ],
+  "road_fg": [
+   "road_fg"
   ],
   "roof": [
    "roof",
@@ -1161,6 +1239,15 @@
   "room_fg": [
    "room_fg"
   ],
+  "school": [
+   "school"
+  ],
+  "school_em": [
+   "school_em"
+  ],
+  "school_fg": [
+   "school_fg"
+  ],
   "school_hall": [
    "school_hall",
    "school_hall_2x"
@@ -1170,6 +1257,9 @@
   ],
   "scrap": [
    "scrap"
+  ],
+  "ship_side": [
+   "ship_side"
   ],
   "shuttle": [
    "shuttle",
@@ -1221,14 +1311,29 @@
   "sky_city_fly_em": [
    "sky_city_fly_em"
   ],
+  "sky_day": [
+   "sky_day"
+  ],
   "sky_day_c": [
    "sky_day_c"
   ],
   "sky_dusk": [
    "sky_dusk"
   ],
+  "sky_red": [
+   "sky_red"
+  ],
   "sky_storm": [
    "sky_storm"
+  ],
+  "slab": [
+   "slab"
+  ],
+  "slab_em": [
+   "slab_em"
+  ],
+  "slab_fg": [
+   "slab_fg"
   ],
   "square": [
    "square",
@@ -1412,38 +1517,38 @@
    "cl_far",
    "cl_mid",
    "slab",
-   "slab_fg",
-   "slab_em"
+   "slab_em",
+   "slab_fg"
   ],
   "lake": [
    "sky_dusk",
    "cl_far",
    "cl_mid",
    "lake",
-   "lake_fg",
-   "lake_em"
+   "lake_em",
+   "lake_fg"
   ],
   "canyon": [
    "sky_dusk",
    "canyon",
-   "canyon_fg",
-   "canyon_em"
+   "canyon_em",
+   "canyon_fg"
   ],
   "dump": [
    "sky_dusk",
    "cl_far",
    "cl_mid",
    "dump",
-   "dump_fg",
-   "dump_em"
+   "dump_em",
+   "dump_fg"
   ],
   "road": [
    "sky_dusk",
    "cl_far",
    "cl_mid",
    "road",
-   "road_fg",
-   "road_em"
+   "road_em",
+   "road_fg"
   ],
   "horizon": [
    "sky_dusk",
@@ -1456,8 +1561,8 @@
    "sky_red",
    "cl_red",
    "ridge",
-   "ridge_fg",
-   "ridge_em"
+   "ridge_em",
+   "ridge_fg"
   ],
   "bridge": [
    "sky_dusk",
@@ -1482,15 +1587,15 @@
    "cl_dayfar",
    "cl_day",
    "school",
-   "school_fg",
-   "school_em"
+   "school_em",
+   "school_fg"
   ],
   "godfall": [
    "sky_red",
    "cl_red",
    "godfall",
-   "godfall_fg",
-   "godfall_em"
+   "godfall_em",
+   "godfall_fg"
   ],
   "sky": [
    "sky_dusk",
