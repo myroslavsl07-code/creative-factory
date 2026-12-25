@@ -1,30 +1,17 @@
-# Серия 29 «Провали экзамен». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
 id: s1e29
 title: Провали экзамен
 goal: ''
 hook_title: false
-hold_sec: 1.2
+hold_sec: 1.6
 hero_name: Ли Яо
-facts:
-- '0'
-- '88'
-- '90'
-- '92'
-- '7'
+facts: ['0', '88', '90', '92', '7']
 season:
   day: '0'
   top_line: Мертвец забыл его. И хочет его тело
   corner: ладонь, под ней «ОСТАЛОСЬ 0 ДНЕЙ», четыре серых пальца
   cover_scene: 14
-  new_art:
-  - экзаменационный зал
-  - дыра с кулак сквозь три стены
-  - сухая экзаменаторша в очках на цепочке
-  - зал с вылетевшей стеной
-  - площадь с табло во весь дом
-  - имена, съезжающие вниз
-  - директор в новом парике
-  - Хэлиан с улыбкой старика
+  new_art: [экзаменационный зал, дыра с кулак сквозь три стены, сухая экзаменаторша в очках на цепочке, зал с вылетевшей стеной, площадь с табло во весь дом, 'имена, съезжающие вниз', директор в новом парике,
+    Хэлиан с улыбкой старика]
   caption: Сдаст — умрёт он. Провалит — умрут двое
   est_sec: 61
   note: Экзаменаторша говорит голосом guide, это не директриса с кружкой.
@@ -33,14 +20,179 @@ scenes:
   place: exam
   text: Сдаст — умрёт он. Провалит — умрут двое.
   voice_direct: Low, two blows of a hammer, no hurry.
-  look: Общий. Огромный пустой зал, ряды стульев. Крупнее всего новенький силомер, табличка «ЭКЗАМЕН». Перед ним Ли Яо, правая рука примотана к ремню, левый
-    кулак занесён.
+  look: Общий. Огромный пустой зал, ряды стульев. Крупнее всего новенький силомер, табличка «ЭКЗАМЕН». Перед ним Ли Яо, правая рука примотана к ремню, левый кулак занесён.
   sfx:
-  - sound: deep calm low swell, held breath
+  - {sound: 'deep calm low swell, held breath', level: 9.0}
+  - sound: heartbeat, twice, very close
+    at: {word: умрёт, shift: 0.2}
     level: 9.0
+  - sound: bones rattle like wooden sticks, comic
+    at: {word: умрут, shift: -0.08}
+    dur: 0.6
+    level: 11.0
+  - sound: paper burns up in one breath
+    at: {word: двое}
+    level: 10.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s1
+    params:
+      season:
+        lines: [МЕРТВЕЦ ЗАБЫЛ ЕГО., И ХОЧЕТ ЕГО ТЕЛО]
+        icon:
+          k: palm
+          dead: [1, 1, 1, 1, 0]
+          deadc: grey
+          text: ОСТАЛОСЬ 0 ДНЕЙ
+      place: exam
+      bgzoom: 1
+      cam:
+      - - 0
+        - {x: 166, y: 196, z: 1.66}
+      - - 0.26
+        - {x: 163, y: 194, z: 1.56}
+        - 0.8
+      flash:
+      - 0.26
+      - {word: умрёт, shift: 0.2}
+      cast:
+      - id: liyao_skel
+        as: sk0
+        x: 146
+        dir: 1
+        pose: swing
+        armR: tiedN
+        shiver:
+        - [0, 1]
+        untilT: 0.26
+      - id: liyao_tied
+        as: ly
+        x: 146
+        dir: 1
+        pose: swing
+        emo: grit
+        look: fwd
+        shiver:
+        - [0, 0.8]
+        fromT: 0.26
+        untilT: {word: умрёт, shift: 0.2}
+      - id: liyao_skel
+        as: sk
+        x: 146
+        dir: 1
+        pose: swing
+        armR: tiedN
+        shiver:
+        - [0, 1]
+        look:
+        - [0, fwd]
+        - - {word: он, shift: -0.06}
+          - down
+        poses:
+        - - {word: он, shift: -0.06}
+          - stand+claw29F
+          - 0.16
+        fromT: {word: умрёт, shift: 0.2}
+        untilT: {word: Провалит, shift: -0.06}
+      props:
+      - {k: hall29, ord: 0, right: 0}
+      - {k: tag29, who: sk0, ord: 400, len: 4, untilT: 0.26}
+      - k: tag29
+        who: ly
+        ord: 400
+        len: 4
+        fromT: 0.26
+        untilT: {word: умрёт, shift: 0.2}
+      - k: tag29
+        who: sk
+        ord: 400
+        len: 4
+        fromT: {word: умрёт, shift: 0.2}
+        untilT: {word: Провалит, shift: -0.06}
+      fx:
+      - k: ring
+        at: sk.chest
+        t: {word: умрёт, shift: 0.2}
+        r: 60
+      then:
+      - at: {word: Провалит, shift: -0.06}
+        place: exam
+        cam:
+        - - 0
+          - {x: 118, y: 172, z: 1.42}
+        - - {word: Провалит, shift: -0.05}
+          - {x: 118, y: 170, z: 1.5}
+          - 1.5
+        flash: {word: умрут, shift: -0.08}
+        cast:
+        - id: helian_glove
+          as: hel
+          x: 82
+          dir: 1
+          pose: cross2
+          emo: smirk
+          lead: eyes
+          look:
+          - [0, cam]
+          - - {word: Провалит, shift: 0.24}
+            - ghost
+          untilT: {word: умрут, shift: -0.08}
+        - id: helian_bones
+          as: hb
+          x: 82
+          dir: 1
+          pose: cross2
+          fromT: {word: умрут, shift: -0.08}
+          out:
+          - {word: двое, shift: 0.08}
+          - 0.4
+          poses:
+          - - {word: умрут, shift: -0.04}
+            - gasp
+            - 0.12
+        - id: master
+          as: ghost
+          ghost:
+            tear:
+            - {word: двое, shift: 0.04}
+            - 0.6
+          x: 152
+          dir: -1
+          pose: proud
+          emo: smirk
+          look: hel
+          poses:
+          - - {word: Провалит, shift: 0.06}
+            - say2
+            - 0.22
+          - - {word: умрут, shift: -0.06}
+            - gasp
+            - 0.12
+          emos:
+          - - {word: умрут, shift: -0.08}
+            - shock
+          out:
+          - {word: двое, shift: 0.12}
+          - 0.45
+        props:
+        - {k: hall29, ord: 0, sign: 0, right: 0}
+        fx:
+        - k: ash29
+          x: 82
+          y: 322
+          h: 184
+          w: 24
+          t: {word: двое, shift: 0.02}
+          dur: 0.4
+          vx: 90
+        - k: ash29
+          x: 152
+          y: 322
+          h: 196
+          w: 24
+          t: {word: двое, shift: 0.1}
+          dur: 0.4
+          vx: 90
 - kind: screen
   place: exam
   speaker: li_yao
@@ -50,8 +202,51 @@ scenes:
   talk: true
   look: Крупно. Ли Яо косится на узел, которым она привязала ему правую руку, и сжимает левый кулак.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s2
+    params:
+      place: exam
+      cam:
+      - - 0
+        - on:ly.handR
+        - 0
+        - io
+        - {z: 4.7, dy: -40, push: 0.08}
+      - - {word: меня, shift: 0.0}
+        - mid:ly
+        - 0
+        - io
+        - {k: 0.98, dx: 24, push: 0.06}
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 120
+        dir: 1
+        pose: stand
+        emo: worry
+        poses:
+        - - {word: меня, shift: -0.14}
+          - stand+claw29F
+          - 0.14
+        - - {word: убьёт, shift: 0.04}
+          - stand+fist29F
+          - 0.12
+        emos:
+        - - {word: меня, shift: 0.0}
+          - worry
+        - - {word: убьёт, shift: 0.1}
+          - grin
+        look:
+        - [0, down]
+        - - {word: убьёт, shift: 0.12}
+          - cam
+      props:
+      - {k: tag29, who: ly, ord: 400, swing: 0.5}
+  sfx:
+  - {sound: 'cold metal crystal gripped, small clink', at: 0.05, level: 13.0}
+  - sound: knuckles crack, electric snap of a fist
+    at: {word: убьёт, shift: 0.04}
+    level: 10.0
 - kind: screen
   place: exam
   text: И он ударил.
@@ -60,14 +255,140 @@ scenes:
   look: 'Общий. Белая вспышка. Потом тот же зал: силомер стоит целый, прибор молчит. Ли Яо дует на кулак. Тишина.'
   sfx:
   - sound: single deep dramatic hit, low boom
-    at:
-      word: ударил
-      edge: end
-      shift: 0.05
+    at: {word: ударил, shift: 0.1}
+    dur: 0.8
     level: 7.0
+  - sound: last small stones fall, dust settles
+    at: {word: ударил, shift: 0.4}
+    level: 13.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s3
+    params:
+      place: exam
+      bgzoom: 1
+      cam:
+      - - 0
+        - mid:ly
+        - 0
+        - io
+        - {k: 0.92, dx: 16, push: 0.1}
+      - - {word: он, shift: -0.02}
+        - {x: 166, y: 180, z: 1.5}
+        - 0.2
+        - i2
+      flash: {word: ударил, shift: 0.1}
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 142
+        dir: 1
+        pose: stand+claw29F
+        emo: focus
+        look: fwd
+        poses:
+        - [0.02, stand+fist29F, 0.12]
+        - [0.2, swing, 0.24]
+        emos:
+        - [0.16, grit]
+        - - {word: ударил, shift: 0.0}
+          - shout
+          - 0.08
+        acts:
+        - - {word: ударил, shift: 0.1}
+          - jab
+          - at: [205, 196]
+            pow: 1.8
+            star: 0
+      props:
+      - k: hall29
+        ord: 0
+        sign: 0
+        right: 0
+        untilT: {word: ударил, shift: -0.05}
+      - k: hall29
+        ord: 0
+        right: 0
+        fromT: {word: ударил, shift: -0.05}
+      - {k: tag29, who: ly, ord: 400, len: 4}
+      fx:
+      - k: impact
+        x: 206
+        y: 196
+        t: {word: ударил, shift: 0.1}
+        r: 60
+      - k: ring
+        x: 206
+        y: 196
+        t: {word: ударил, shift: 0.1}
+        r: 120
+      - k: rise
+        x: 144
+        y: 300
+        w: 90
+        h: 60
+        n: 26
+        c: '#dff4ff'
+        untilT: {word: ударил, shift: 0.1}
+      then:
+      - at: {word: ударил, shift: 0.27}
+        place: exam
+        bgzoom: 1
+        cam:
+        - - 0
+          - {x: 146, y: 206, z: 1.12}
+        - - {word: ударил, shift: 0.5}
+          - {x: 164, y: 160, z: 1.5}
+          - 0.5
+        cast:
+        - id: liyao_tied
+          as: ly
+          x: 146
+          dir: 1
+          pose: guard+jabF
+          emo: grit
+          poses:
+          - - {word: ударил, shift: 0.42}
+            - stand+fist29F
+            - 0.18
+          - - {word: ударил, shift: 0.68}
+            - stand+blowF
+            - 0.14
+          look:
+          - [0, fwd]
+          - - {word: ударил, shift: 0.38}
+            - up
+          - - {word: ударил, shift: 0.66}
+            - fwd
+          - - {word: ударил, shift: 1.12}
+            - cam
+          emos:
+          - - {word: ударил, shift: 0.38}
+            - suspect
+          - - {word: ударил, shift: 0.66}
+            - calm
+          - - {word: ударил, shift: 1.12}
+            - smirk
+        props:
+        - {k: hall29, ord: 0}
+        - {k: tag29, who: ly, ord: 400, len: 4}
+        fx:
+        - k: blow29
+          at: ly.mouth
+          dir: 1
+          s: 0.62
+          t: {word: ударил, shift: 0.8}
+          dur: 0.75
+        - {k: rise, x: 96, y: 60, w: 26, h: -190, n: 34, v: 0.5, c: '#cfdcff'}
+        - {k: rise, x: 212, y: 118, w: 34, h: -170, n: 40, v: 0.6, c: '#cfdcff'}
+        - k: vapor29
+          at: ly.handL
+          w: 6
+          h: 16
+          s: 0.24
+          n: 12
+          a: 0.7
+          untilT: {word: ударил, shift: 0.85}
 - kind: screen
   place: exam
   speaker: guide
@@ -75,15 +396,209 @@ scenes:
   voice_direct: Tired clerk, scribbles, does not look up.
   look: Средний. Сухая экзаменаторша в очках на цепочке стучит по прибору карандашом. Стрелка отваливается и со звоном катится по полу.
   sfx:
+  - {sound: 'cold metal crystal gripped, small clink', at: 0.1, level: 10.0}
+  - {sound: 'cold metal crystal gripped, small clink', at: 0.32, level: 10.0}
+  - {sound: 'cold metal crystal gripped, small clink', at: 0.54, level: 10.0}
   - sound: small metal part falls on the floor and rings, comic
-    at:
-      word: Сломал
-      edge: end
-      shift: 0.1
+    at: {word: Сломал, edge: end, shift: 0.28}
     level: 9.0
+  - sound: heavy comic slap punch hit
+    at: {word: на, shift: 0.02}
+    level: 11.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s4
+    params:
+      place: exam
+      cam:
+      - - 0
+        - {x: 172, y: 140, z: 1.84}
+      - - 0.05
+        - {x: 173, y: 138, z: 1.92}
+        - 0.8
+      cast:
+      - id: examiner
+        as: ex
+        x: 182
+        gy: 294
+        s: 0.262
+        dir: 1
+        pose: stand+tapb29N
+        emo: suspect
+        look: up
+        hold: pencil29
+        holdHand: N
+        poses:
+        - [0.04, stand+tap29N, 0.06]
+        - [0.13, stand+tapb29N, 0.09]
+        - [0.26, stand+tap29N, 0.06]
+        - [0.35, stand+tapb29N, 0.09]
+        - [0.48, stand+tap29N, 0.06]
+        - [0.7, stand+tapb29N, 0.2]
+        emos:
+        - - {word: Сломал, edge: end, shift: -0.1}
+          - shock
+      - id: liyao_tied
+        as: ly
+        x: 127
+        gy: 326
+        dir: 1
+        pose: stand+scratchF
+        emo: worry
+        look: up
+        emos:
+        - - {word: Сломал, edge: end, shift: -0.1}
+          - shock
+      props:
+      - k: hall29
+        ord: 0
+        sign: 0
+        t: {word: Сломал, edge: end, shift: -0.12}
+        hit: [0.1, 0.32, 0.54]
+      - {k: tag29, who: ly, ord: 400, len: 4}
+      fx:
+      - k: tap29
+        at: ex.handR
+        dx: 9
+        dy: -14
+        ts: [0.1, 0.32, 0.54]
+        r: 11
+      then:
+      - at: {word: Сломал, edge: end, shift: 0.22}
+        place: exam
+        bgzoom: 1
+        cam: {x: 160, y: 296, z: 2.9}
+        cast:
+        - id: liyao_tied
+          as: ly
+          x: 128
+          gy: 318
+          dir: 1
+          pose: stand
+          look: down
+          acts:
+          - - {word: Сломал, edge: end, shift: 0.5}
+            - hop
+            - {h: 30}
+        - {id: examiner, as: ex, x: 200, gy: 318, dir: -1, pose: stand, look: down}
+        props:
+        - k: needle29
+          s: 0.27
+          ord: 500
+          way:
+          - - {word: Сломал, edge: end, shift: 0.14}
+            - 192
+            - 230
+            - 0.4
+          - - {word: Сломал, edge: end, shift: 0.28}
+            - 182
+            - 317
+            - 2.6
+          - - {word: Сломал, edge: end, shift: 0.41}
+            - 174
+            - 294
+            - 4.6
+          - - {word: Сломал, edge: end, shift: 0.54}
+            - 167
+            - 318
+            - 6.0
+          - - {word: Сломал, edge: end, shift: 0.62}
+            - 162
+            - 310
+            - 6.6
+          - - {word: Сломал, edge: end, shift: 0.7}
+            - 157
+            - 318
+            - 7.4
+          - - {word: Сломал, edge: end, shift: 0.98}
+            - 146
+            - 318
+            - 9.42
+        fx:
+        - k: impact
+          x: 182
+          y: 319
+          t: {word: Сломал, edge: end, shift: 0.28}
+          r: 9
+        - k: impact
+          x: 167
+          y: 319
+          t: {word: Сломал, edge: end, shift: 0.54}
+          r: 6
+      - at: {word: вечером, shift: 0.18}
+        place: exam
+        bgzoom: 1
+        cam:
+        - - 0
+          - {x: 166, y: 184, z: 1.42}
+        - - {word: на, shift: 0.0}
+          - {x: 168, y: 182, z: 1.52}
+          - 0.2
+          - o2
+        cast:
+        - id: examiner
+          as: ex
+          x: 170
+          gy: 316
+          dir: 1
+          pose: stand+hold29F
+          emo: scorn
+          poses:
+          - - {word: на, shift: -0.05}
+            - stand+pushF
+            - 0.07
+          - - {word: площади, shift: 0.12}
+            - stab
+            - 0.2
+          dirs:
+          - - {word: площади, shift: 0.02}
+            - -1
+            - 0.2
+          look:
+          - [0, fwd]
+          - - {word: площади, shift: 0.05}
+            - ly
+          emos:
+          - - {word: площади}
+            - cold
+        - id: liyao_tied
+          as: ly
+          x: 107
+          gy: 326
+          dir: 1
+          pose: stand
+          emo: hope
+          look: ex
+          emos:
+          - - {word: на, shift: 0.02}
+            - shock
+          - - {word: площади, shift: 0.2}
+            - smile
+          acts:
+          - - {word: площади, shift: 0.35}
+            - nod
+        props:
+        - k: hall29
+          ord: 0
+          right: 0
+          sign: 0
+          sheet:
+            from: {word: на, shift: 0.0}
+            pin: {word: на, shift: -0.3}
+        - {k: tag29, who: ly, ord: 400, len: 4}
+        fx:
+        - k: handsheet29
+          at: ex.handF
+          dy: 5
+          text: ЛИ ЯО
+          sub: СЛОМАН
+          untilT: {word: на, shift: 0.0}
+        - k: impact
+          x: 207
+          y: 186
+          t: {word: на, shift: 0.02}
+          r: 22
+          z: back
 - kind: screen
   place: exam
   speaker: li_yao
@@ -91,59 +606,546 @@ scenes:
   voice_direct: Suddenly practical, picks up his tools.
   look: Общий. Ли Яо закидывает на левое плечо сумку с ключами и уходит вправо. Правая рука под ремнём сама показывает зрителю кулак.
   sfx:
+  - {sound: 'metal tools clink in a bag, steps', at: 0.68, level: 10.0}
+  - sound: electric arcs crackle around a fist
+    at: {word: котёл, shift: -0.06}
+    dur: 0.9
+    level: 12.0
   - sound: metal tools clink in a bag, steps
-    at:
-      word: котёл
-    level: 11.0
+    at: {word: я}
+    level: 12.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s5
+    params:
+      place: exam
+      bgzoom: 1
+      cam:
+      - - 0
+        - knee:ly
+        - 0
+        - io
+        - {k: 0.82, dx: 6, push: 0.04}
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 112
+        dir: 1
+        pose: stand+carry29F
+        emo: smile
+        look: cam
+        lead:
+        - - {word: котёл, shift: -0.1}
+          - arm
+        poses:
+        - [0.24, stand+heave29F, 0.18]
+        - [0.44, stand+strapF, 0.2]
+        acts:
+        - [0.08, nod]
+        - [0.7, nod]
+        emos:
+        - - {word: котёл}
+          - shock
+      props:
+      - {k: tag29, who: ly, ord: 400, swing: 0.2, len: 4}
+      - k: toolbag
+        at: ly.handL
+        s: 0.27
+        ord: 1
+        ease: l
+        way:
+        - [0, 0, 2, 0.04]
+        - [0.12, 0, 2, 0.06]
+        - [0.26, 0, 2, 0.34]
+        - [0.4, 0, 0, -1.2]
+        - [0.5, 0, 0, -2.8]
+        - [0.6, -8, -2, -4.6]
+        - [0.7, -40.6, -4.2, -6.5]
+        - [0.8, -40.6, -4.2, -6.18]
+        - [0.9, -40.6, -4.2, -6.28]
+        untilT: 0.9
+      - {k: toolbag, at: ly.shoulderL, dx: -33, dy: -2, s: 0.27, ord: 1, fromT: 0.9}
+      then:
+      - at: {word: котёл, shift: -0.06}
+        place: exam
+        blur: 1
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - k: tiedfist29
+          ord: 950
+          y: 300
+          t: {word: котёл, shift: -0.06}
+          dead: [1, 1, 1, 1, 0, 0]
+          deadc: grey
+      - at: {word: я, shift: -0.1}
+        place: exam
+        bgzoom: 1
+        cam: {x: 160, y: 190, z: 1.42}
+        cast:
+        - id: liyao_tied
+          as: ly
+          dir: 1
+          pose: stand+strapF
+          emo: grin
+          look:
+          - [0, cam]
+          - - {word: пошёл, shift: 0.05}
+            - fwd
+          way:
+          - - {word: я, shift: -0.1}
+            - 122
+            - 322
+            - 0.27
+          - - {word: пошёл, edge: end, shift: 0.5}
+            - 226
+            - 320
+            - 0.268
+        props:
+        - {k: hall29, ord: 0, right: 0, sheet: 1}
+        - {k: tag29, who: ly, ord: 400, swing: 0.2, len: 4}
+        - {k: toolbag, at: ly.shoulderL, dx: -33, dy: -2, s: 0.27, ord: 1}
 - kind: screen
   place: exam
   speaker: master
   text: Набрал девяносто?
   voice_direct: The old man's voice out of a polite rich boy, low, a creditor in the doorway.
-  look: Двое, в дверях зала. Слева уходит Ли Яо с сумкой, справа входит Хэлиан в белых перчатках, глаза голубые, от плеч пар. Остановились плечом к плечу
-    и не смотрят друг на друга.
+  look: Двое, в дверях зала. Слева уходит Ли Яо с сумкой, справа входит Хэлиан в белых перчатках, глаза голубые, от плеч пар. Остановились плечом к плечу и не смотрят друг на друга.
   sfx:
-  - sound: hologram electronic hum, soft and steady
-    level: 12.0
+  - {sound: 'hologram electronic hum, soft and steady', level: 12.0}
+  - {sound: 'cold breath behind the ear, ice creaks', at: 0.3, dur: 1.2, level: 11.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s6
+    params:
+      place: exam
+      bgzoom: 1
+      blur: 1
+      cam:
+      - - 0
+        - {x: 142, y: 153, z: 2.62}
+      - - 0.05
+        - {x: 142, y: 152, z: 2.74}
+        - 1.6
+      cast:
+      - id: liyao_tied
+        as: ly
+        dir: 1
+        pose: stand+strapF
+        emo: calm
+        talk: 0
+        way:
+        - [0, 161, 322, 0.27]
+        - [0.42, 168, 322, 0.27]
+        look:
+        - [0, fwd]
+        - - {word: девяносто, shift: 0.05}
+          - back
+        - - {word: девяносто, shift: 0.62}
+          - cam
+        emos:
+        - - {word: девяносто}
+          - suspect
+        - - {word: девяносто, shift: 0.62}
+          - smirk
+        acts:
+        - - {word: девяносто, shift: 0.1}
+          - nod
+      - id: helian_glove
+        as: hel
+        dir: -1
+        pose: stand
+        emo: smirk
+        lead: eyes
+        talk: 1
+        way:
+        - [0, 119, 320, 0.268]
+        - [0.42, 113, 320, 0.268]
+        look:
+        - [0, fwd]
+        - - {word: Набрал, shift: 0.1}
+          - back
+        emos:
+        - - {word: девяносто}
+          - sly
+        poses:
+        - - {word: девяносто, shift: -0.05}
+          - stand+thumb6N
+          - 0.22
+      props:
+      - {k: door29, ord: 0, x: 142, w: 34, win: 10, wy: 0.8}
+      - {k: tag29, who: ly, ord: 400, len: 1}
+      - {k: toolbag, at: ly.shoulderL, dx: -30, dy: -2, s: 0.27, ord: 1}
+      fx:
+      - {k: vapor29, x: 113, y: 176, w: 46, h: 52, n: 30, a: 0.34, z: back}
 - kind: screen
   place: exam
   speaker: li_yao
   text: Вечером узнаем.
-  voice_stress: "В+ечером узн+аем."
+  voice_stress: В+ечером узн+аем.
   voice_direct: Calm, does not turn his head, walks on.
   pause_after: 1.3
-  look: 'Общий. Крупнее всего Ли Яо, идёт на нас с сумкой. За его спиной Хэлиан щёлкает одним пальцем по соседнему силомеру: белая вспышка, и вся стена
-    зала вылетает наружу, в дыру летит снег. Ли Яо только поправляет шапку.'
+  look: 'Общий. Крупнее всего Ли Яо, идёт на нас с сумкой. За его спиной Хэлиан щёлкает одним пальцем по соседнему силомеру: белая вспышка, и вся стена зала вылетает наружу, в дыру летит снег. Ли Яо только
+    поправляет шапку.'
   sfx:
   - sound: fist breaks a stone pillar, heavy blast, rubble
-    at:
-      word: узнаем
-      edge: end
-      shift: 0.05
-    level: 7.0
+    at: {word: узнаем, edge: end, shift: 0.07}
+    level: 6.0
+  - sound: angry gust with a deep thump
+    at: {word: узнаем, edge: end, shift: 0.14}
+    level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s7
+    params:
+      place: exam
+      cam: {x: 135, y: 221, z: 1}
+      cast:
+      - id: helian_glove
+        as: hel
+        x: 90
+        gy: 298
+        s: 0.23
+        dir: -1
+        pose: stand
+        emo: smirk
+        look: fwd
+        lead: eyes
+        poses:
+        - - {word: узнаем, shift: -0.05}
+          - stand+flickN
+          - 0.2
+        - - {word: узнаем, edge: end, shift: -0.03}
+          - stand+flick2N
+          - 0.05
+      - id: liyao_tied
+        as: ly
+        dir: front
+        pose: stand
+        armL: strap29F
+        emo: smile
+        look: cam
+        way:
+        - [0, 180, 590, 0.72]
+        - - {word: узнаем, edge: end, shift: 1.9}
+          - 190
+          - 716
+          - 0.9
+        emos:
+        - - {word: узнаем}
+          - grin
+      props:
+      - {k: hall29, ord: 0, right: 0, sign: 0, sheet: 1}
+      - k: toolbag
+        at: ly.shoulderL
+        dx: 12
+        dy: -4
+        ord: 1
+        way:
+        - [0, 0, 0, 0, 0.74]
+        - - {word: узнаем, edge: end, shift: 1.9}
+          - 0
+          - 0
+          - 0
+          - 0.92
+      - {k: tag29, who: ly, ord: 900, len: 2}
+      fx:
+      - k: impact
+        x: 62
+        y: 196
+        t: {word: узнаем, edge: end, shift: -0.02}
+        r: 40
+      - k: white29
+        t: {word: узнаем, edge: end, shift: 0.09}
+        up: 0.08
+      then:
+      - at: {word: узнаем, edge: end, shift: 0.09}
+        place: exam_hit
+        cam: {x: 135, y: 221, z: 1}
+        flash: {word: узнаем, edge: end, shift: 0.09}
+        wind: -6
+        gusts:
+        - - {word: узнаем, edge: end, shift: 0.12}
+          - 3.6
+          - 0.5
+        - - {word: узнаем, edge: end, shift: 0.8}
+          - 2.4
+          - 0.6
+        cast:
+        - id: helian_glove
+          as: hel
+          x: 90
+          gy: 298
+          s: 0.23
+          dir: -1
+          pose: stand+flick2N
+          emo: smirk
+          look:
+          - [0, fwd]
+          - - {word: узнаем, edge: end, shift: 0.9}
+            - cam
+          lead: eyes
+          poses:
+          - - {word: узнаем, edge: end, shift: 0.62}
+            - proud
+            - 0.3
+        - id: liyao_windy29
+          as: ly
+          dir: front
+          pose: stand
+          emo: calm
+          way:
+          - [0, 180, 590, 0.72]
+          - - {word: узнаем, edge: end, shift: 1.9}
+            - 190
+            - 716
+            - 0.9
+          armL:
+          - [0, strap29F]
+          - - {word: узнаем, edge: end, shift: 0.42}
+            - gog29F
+            - 0.22
+          - - {word: узнаем, edge: end, shift: 1.35}
+            - strap29F
+            - 0.25
+          look:
+          - [0, cam]
+          - - {word: узнаем, edge: end, shift: 0.16}
+            - side
+          - - {word: узнаем, edge: end, shift: 0.55}
+            - cam
+          emos:
+          - - {word: узнаем, edge: end, shift: 0.12}
+            - suspect
+          - - {word: узнаем, edge: end, shift: 0.6}
+            - calm
+        props:
+        - k: hall29
+          ord: 0
+          left: 0
+          right: 0
+          sign: 0
+          sheet: {blow: 1.2}
+        - k: toolbag
+          at: ly.shoulderL
+          dx: 12
+          dy: -4
+          ord: 1
+          way:
+          - [0, 0, 0, 0, 0.74]
+          - - {word: узнаем, edge: end, shift: 1.9}
+            - 0
+            - 0
+            - 0
+            - 0.92
+        - k: tag29
+          who: ly
+          ord: 900
+          len: 2
+          tilt:
+          - [0, 0]
+          - - {word: узнаем, edge: end, shift: 0.1}
+            - 0.9
+            - 0.2
+          - - {word: узнаем, edge: end, shift: 0.55}
+            - 0.4
+            - 0.4
+          - - {word: узнаем, edge: end, shift: 0.9}
+            - 0.6
+            - 0.4
+        fx:
+        - k: blast29
+          z: back
+          t: {word: узнаем, edge: end, shift: 0.09}
+        - k: white29
+          t: {word: узнаем, edge: end, shift: 0.09}
+          up: 0.01
+          dur: 0.24
+        - k: drift29
+          t: {word: узнаем, edge: end, shift: 0.16}
+          n: 150
+          z: back
+        - k: drift29
+          t: {word: узнаем, edge: end, shift: 0.16}
+          n: 40
 - kind: screen
   place: square
   speaker: anchor
   text: Восемьдесят восемь! Хэлиан Ли! Рекорд города!
   voice_direct: The showman at the peak of his life, thunder.
   voice_level: 1.0
-  look: 'Общий. Ночь, площадь, море людей. Табло во весь дом: «1. ХЭЛИАН ЛИ 88». На сцене Ведущий с мохнатым микрофоном поднимает руку Хэлиана, рука в белой
-    перчатке по локоть.'
+  look: 'Общий. Ночь, площадь, море людей. Табло во весь дом: «1. ХЭЛИАН ЛИ 88». На сцене Ведущий с мохнатым микрофоном поднимает руку Хэлиана, рука в белой перчатке по локоть.'
   sfx:
+  - {sound: arena crowd roars, level: 9.0}
+  - {sound: power counter runs and an error buzz, at: 0.1, dur: 1.5, level: 14.0}
   - sound: arena crowd roars
+    at: {word: Рекорд, shift: -0.1}
     level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s8
+    params:
+      place: square
+      cam:
+      - - 0
+        - {x: 135, y: 160, z: 1.6}
+      - - 0.05
+        - {x: 135, y: 168, z: 1.95}
+        - 2.1
+      bgzoom: 1
+      cast:
+      - id: anchor
+        as: an
+        x: 114
+        gy: 188
+        s: 0.085
+        under: mid2
+        pose: mic_up
+        emo: shout
+        look: cam
+        poses:
+        - - {word: Восемьдесят, shift: -0.15}
+          - mic_say
+          - 0.2
+        - - {word: восемь, shift: -0.1}
+          - mic_up
+          - 0.2
+      - id: helian_glove
+        as: hel
+        x: 148
+        gy: 188
+        s: 0.085
+        under: mid2
+        pose: cross2
+        emo: smirk
+        look: cam
+        poses:
+        - - {word: Восемьдесят, shift: 0.3}
+          - proud
+          - 0.25
+      props:
+      - k: screen
+        box: [96, 82, 96, 46]
+        text:
+        - [0, 1. ХЭЛИАН ЛИ|0]
+        - [0.12, 1. ХЭЛИАН ЛИ|19]
+        - [0.26, 1. ХЭЛИАН ЛИ|37]
+        - [0.4, 1. ХЭЛИАН ЛИ|52]
+        - [0.56, 1. ХЭЛИАН ЛИ|66]
+        - [0.74, 1. ХЭЛИАН ЛИ|77]
+        - - {word: Восемьдесят, shift: 0.1}
+          - 1. ХЭЛИАН ЛИ|82
+        - - {word: Восемьдесят, shift: 0.42}
+          - 1. ХЭЛИАН ЛИ|85
+        - - {word: восемь, shift: -0.02}
+          - 1. ХЭЛИАН ЛИ|88
+        cs: ['#eaf6ff', '#8fe6ff']
+        scan: 1
+      crowd:
+        k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, umbrella, disciple, vet_b, conductor]
+        seed: 668
+        mode: cheer
+        dir: back
+        y0: 312
+        y1: 344
+        rows: 2
+        s0: 0.15
+        s1: 0.2
+        dark: 0.5
+        under: front
+      fx:
+      - {k: snow, wind: -10}
+      then:
+      - at: {word: Хэлиан, shift: -0.12}
+        place: square
+        cam:
+        - - 0
+          - two:an,hel
+          - 0
+          - io
+          - {k: 0.9, dy: 40, push: 0.04}
+        blur: 1
+        cast:
+        - id: anchor
+          as: an
+          x: 106
+          dir: 1
+          ord: 400
+          pose: mic_say
+          emo: shout
+          look: hel
+          armL:
+          - [0, tellF]
+          - - {word: Хэлиан, shift: 0.0}
+            - wrist29F
+            - 0.2
+        - id: helian_glove
+          as: hel
+          x: 160
+          dir: 1
+          pose: stand
+          emo: smirk
+          look: cam
+          lead: eyes
+          armR:
+          - - {word: Хэлиан, shift: 0.06}
+            - lift29N
+            - 0.28
+          emos:
+          - - {word: Ли, shift: 0.1}
+            - sly
+        crowd:
+          k: people
+          ids: [town_a, town_b, town_c, town_d, town_e, town_f, umbrella, disciple, vet_b, conductor]
+          seed: 638
+          y0: 300
+          y1: 306
+          rows: 1
+          s0: 0.12
+          s1: 0.12
+          mode: cheer
+          dark: 0.6
+        fx:
+        - {k: snow, wind: -10, z: back}
+        - {k: vapor29, x: 160, y: 182, w: 44, h: 50, n: 24, a: 0.3, z: back}
+      - at: {word: Рекорд, shift: -0.1}
+        place: square
+        bgzoom: 1
+        cam:
+        - - 0
+          - {x: 135, y: 184, z: 1.24}
+        - - {word: Рекорд, shift: -0.05}
+          - {x: 135, y: 178, z: 1.42}
+          - 1.3
+        cast:
+        - {id: anchor, as: an, x: 116, gy: 188, s: 0.085, under: mid2, pose: mic_say, armL: wrist29F, emo: shout, look: cam}
+        - {id: helian_glove, as: hel, x: 146, gy: 188, s: 0.085, under: mid2, pose: stand, armR: lift29N, emo: smirk, look: cam}
+        props:
+        - k: screen
+          box: [96, 82, 96, 46]
+          text: 1. ХЭЛИАН ЛИ|88
+          cs: ['#eaf6ff', '#8fe6ff']
+          scan: 1
+        crowd:
+        - k: people
+          ids: [town_a, town_b, town_c, town_d, town_e, town_f, umbrella, vet_b]
+          seed: 743
+          mode: cheer
+          dir: back
+          y0: 338
+          y1: 372
+          rows: 3
+          s0: 0.19
+          s1: 0.27
+          hole: [108, 160]
+          dark: 0.3
+          under: front
+        fx:
+        - k: confetti29
+          t: {word: Рекорд, shift: -0.1}
+          n: 90
+        - {k: snow, wind: -10}
 - kind: screen
   place: square
   speaker: director
@@ -154,10 +1156,78 @@ scenes:
   look: Средний. Директор в новом рыжем парике кланяется до земли огромной чёрной спине с высоким воротником.
   sfx:
   - sound: wooden stool bonk, comic
-    level: 13.0
+    at: {word: Наш, nth: 2, shift: 0.48}
+    level: 10.0
+  - {sound: 'cold metal crystal gripped, small clink', at: 0.22, level: 14.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s9
+    params:
+      place: square
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1}
+      - - 0.05
+        - {x: 128, y: 226, z: 1.06}
+        - 2.6
+      cast:
+      - id: director_red
+        as: dir
+        x: 82
+        gy: 332
+        s: 0.3
+        dir: 1
+        way:
+        - [0, 82, 332, 0.3]
+        - - {word: Наш, nth: 2, shift: -0.12}
+          - 82
+          - 332
+          - 0.3
+        - - {word: Наш, nth: 2, shift: 0.2}
+          - 54
+          - 336
+          - 0.3
+        pose: stand+top29N
+        emo: delight
+        look: up
+        poses:
+        - [0.16, nodbow+top29N, 0.18]
+        - [0.66, stand+top29N, 0.2]
+        - - {word: наш, shift: -0.06}
+          - bow+top29N
+          - 0.2
+        - - {word: ученик, shift: 0.16}
+          - stand+tellF
+          - 0.2
+        - - {word: Наш, nth: 2, shift: 0.24}
+          - bowfloor
+          - 0.24
+        emos:
+        - - {word: ученик}
+          - happy
+        - - {word: Наш, nth: 2, shift: -0.05}
+          - laugh
+      - {id: father, as: fa, x: 238, gy: 500, s: 0.55, dir: back, pose: father}
+      props:
+      - k: screen
+        box: [70, 94, 104, 38]
+        text: 1. ХЭЛИАН ЛИ|88
+        cs: ['#eaf6ff', '#8fe6ff']
+        scan: 1
+      crowd:
+        k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 471
+        place: 1
+        mode: stand
+        dark: 0.6
+      fx:
+      - {k: snow, wind: -10}
+      - k: dust
+        x: 112
+        y: 336
+        w: 40
+        t: {word: Наш, nth: 2, shift: 0.48}
 - kind: screen
   place: square
   speaker: father
@@ -165,11 +1235,24 @@ scenes:
   voice_direct: One cold word, the highest praise he knows.
   look: Крупно. Та же чёрная спина закрывает весь экран, видно только кулак с треснувшим перстнем. Отец не обернулся.
   sfx:
-  - sound: single deep dramatic hit, low boom
+  - sound: knuckles crack, electric snap of a fist
+    at: {word: Приемлемо, shift: 0.06}
     level: 13.0
+  - {sound: 'single deep dramatic hit, low boom', at: 0.3, level: 10.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s10
+    params:
+      place: square
+      cam: {x: 135, y: 221, z: 1}
+      blur: 1
+      cast: []
+      props:
+      - k: fatherfist29
+        ord: 950
+        t: {word: Приемлемо, shift: 0.02}
+      fx:
+      - {k: snow, wind: -10, n: 24}
 - kind: screen
   place: square
   speaker: anchor
@@ -178,10 +1261,158 @@ scenes:
   look: Общий. Толпа смеётся. В углу площади стоят пятеро хулиганов, директриса с кружкой и Сунь Бяо. Они не смеются.
   sfx:
   - sound: crowd laughs loudly
-    level: 11.0
+    at: {word: школа}
+    level: 10.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s11
+    params:
+      place: square
+      cam:
+      - - 0
+        - knee:an
+        - 0
+        - io
+        - {k: 1.0, dx: -16, push: 0.04}
+      cast:
+      - id: anchor
+        as: an
+        x: 128
+        dir: 1
+        pose: mic_say
+        emo: laugh
+        look: cam
+        armL:
+        - - {word: одна, shift: -0.12}
+          - oneF
+          - 0.2
+        - - {word: школа, shift: 0.1}
+          - here29F
+          - 0.2
+        emos:
+        - - {word: школа}
+          - smirk
+        acts:
+        - - {word: школа, shift: 0.2}
+          - nod
+      crowd:
+        k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 68
+        y0: 292
+        y1: 306
+        rows: 2
+        s0: 0.13
+        s1: 0.16
+        mode: point
+        dark: 0.55
+      fx:
+      - {k: snow, wind: -10, z: back}
+      then:
+      - at: {word: Самая, shift: -0.1}
+        place: square
+        cam:
+        - - 0
+          - {x: 135, y: 221, z: 1}
+        - - {word: Самая, shift: -0.05}
+          - {x: 135, y: 214, z: 1.08}
+          - 1.3
+        crowd:
+        - k: people
+          place: 1
+          ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+          seed: 471
+          mode: point
+          dark: 0.7
+        cast:
+        - {id: gang_c, as: g3, x: 96, gy: 288, s: 0.225, dir: 1, pose: pockets, emo: shame, look: down}
+        - id: gang_b
+          as: g2
+          x: 134
+          gy: 284
+          s: 0.225
+          dir: 1
+          pose: pockets
+          emo: sad
+          look: down
+          acts:
+          - - {word: худшая, shift: 0.1}
+            - shake
+        - {id: gang_d, as: g4, x: 172, gy: 286, s: 0.225, dir: -1, pose: slump, emo: sad, look: down}
+        - id: gang_a
+          as: g1
+          x: 84
+          gy: 316
+          s: 0.235
+          dir: 1
+          pose: pockets
+          emo: angry
+          look: side
+          acts:
+          - - {word: худшая, shift: 0.2}
+            - stamp
+        - {id: gang_e, as: g5, x: 196, gy: 316, s: 0.235, dir: -1, pose: slump, emo: cold, look: down}
+        - id: headmistress
+          as: hm
+          x: 122
+          gy: 326
+          s: 0.27
+          dir: 1
+          pose: mug
+          emo: tired
+          look: cam
+          poses:
+          - - {word: худшая, shift: -0.15}
+            - sip
+            - 0.3
+        - id: sun_biao
+          as: sb
+          x: 162
+          gy: 326
+          s: 0.255
+          dir: -1
+          pose: stand
+          emo: worry
+          look: up
+          acts:
+          - - {word: худшая, shift: 0.0}
+            - shake
+        - id: town_b
+          as: l1
+          x: 26
+          gy: 486
+          s: 0.45
+          dir: 1
+          pose: stab
+          emo: laugh
+          look: fwd
+          acts:
+          - - {word: худшая, shift: -0.05}
+            - laugh
+        - id: town_d
+          as: l2
+          x: 246
+          gy: 492
+          s: 0.46
+          dir: -1
+          pose: stab
+          emo: laugh
+          look: fwd
+          poses:
+          - - {word: худшая, shift: -0.1}
+            - stab+oneF
+            - 0.2
+          - - {word: худшая, shift: 0.3}
+            - stab
+            - 0.2
+          acts:
+          - - {word: Самая, shift: 0.1}
+            - nod
+        fx:
+        - {k: spot, x0: 60, y0: -20, x: 136, y: 318, w: 80, a: 0.8, z: back}
+        - {k: pool29, x: 136, y: 316, w: 84, z: back}
+        - {k: spot, x0: 60, y0: -20, x: 136, y: 318, w: 80, a: 0.13}
+        - {k: snow, wind: -10, z: back}
 - kind: screen
   place: exam
   speaker: guide
@@ -189,14 +1420,106 @@ scenes:
   voice_direct: A sleepy clerk who shivers, and then stops breathing.
   voice_level: -1.0
   pause_after: 0.8
-  look: Общий, пустой зал. Экзаменаторша отодвигает сломанный силомер с бумажкой «ЛИ ЯО». За ним в стене дыра размером с кулак, в ней вторая стена с такой
-    же дырой, третья, и далеко видна улица со снегом.
+  look: Общий, пустой зал. Экзаменаторша отодвигает сломанный силомер с бумажкой «ЛИ ЯО». За ним в стене дыра размером с кулак, в ней вторая стена с такой же дырой, третья, и далеко видна улица со снегом.
   sfx:
-  - sound: cold draught whistles through a small hole
+  - {sound: cold draught whistles through a small hole, level: 10.0}
+  - sound: sword wings fluttering, soft whoosh
+    at: {word: здесь, shift: 0.0}
     level: 10.0
+  - sound: cold breath behind the ear, ice creaks
+    at: {word: сквозняк, nth: 2, shift: 0.3}
+    level: 7.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s12
+    params:
+      place: exam_hit
+      bgzoom: 1
+      cam:
+      - - 0
+        - {x: 185, y: 190, z: 1.6}
+      - - {word: Откуда, shift: -0.1}
+        - {x: 186, y: 174, z: 2.1}
+        - 0
+      - - {word: Откуда, shift: 0}
+        - {x: 188, y: 174, z: 2.26}
+        - 1.2
+      wind: 0.8
+      cast:
+      - id: examiner
+        as: ex
+        x: 148
+        gy: 320
+        dir: 1
+        pose: stand
+        emo: suspect
+        look: side
+        dirs:
+        - [0, -1]
+        - [0.45, 1, 0.24]
+        shiver:
+        - [0, 0.8]
+        - [1.2, 0]
+        way:
+        - [0, 148, 320, 0.27]
+        - [0.5, 148, 320, 0.27]
+        - [0.9, 163, 320, 0.27]
+        poses:
+        - [0.05, pray, 0.2]
+        - - {word: Откуда, shift: 0.1}
+          - say4
+          - 0.25
+        - - {word: здесь, shift: -0.18}
+          - stab+pointN
+          - 0.16
+        - - {word: здесь, shift: 0.16}
+          - gasp
+          - 0.12
+        emos:
+        - - {word: Откуда}
+          - think
+        - - {word: здесь, shift: 0.08}
+          - shock
+      props:
+      - {k: hall29, ord: 0, left: 0, right: 0, sign: 0}
+      fx:
+      - k: sheet29
+        x: 207
+        y: 168
+        w: 46
+        h: 57
+        text: ЛИ ЯО
+        sub: СЛОМАН
+        blow:
+        - [0, 0.5]
+        - [0.8, 0.9]
+        - [1.4, 1.4]
+        t: {word: здесь, shift: 0.0}
+        dur: 0.42
+        dx: -116
+        dy: 150
+        grow: 0.5
+      - {k: drift29, t: 0, n: 40, x: 0, z: back}
+      then:
+      - at: {word: сквозняк, nth: 2, shift: 0.28}
+        place: exam_hole
+        cam:
+        - - 0
+          - {x: 113, y: 224, z: 1.2}
+        - - {word: сквозняк, nth: 2, shift: 0.7}
+          - {x: 126, y: 210, z: 1.5}
+          - 1.3
+        bgzoom: 1
+        wind: 2
+        cast: []
+        props:
+        - k: exfist29
+          ord: 950
+          t: {word: сквозняк, nth: 2, shift: 0.4}
+        fx:
+        - {k: nighthole29, z: back}
+        - {k: ring29, z: back}
+        - {k: hole29, z: back, n: 90}
 - kind: screen
   place: square
   speaker: anchor
@@ -206,23 +1529,151 @@ scenes:
   look: Общий. Табло мигает и гаснет. Площадь в темноте, только снег.
   sfx:
   - sound: big electronic board buzzes and dies
+    at: {word: Что}
     level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s13
+    params:
+      place: square
+      cam:
+      - - 0
+        - mid:an
+        - 0
+        - io
+        - {k: 0.9, dx: -14}
+      cast:
+      - id: anchor
+        as: an
+        x: 128
+        dir: 1
+        pose: mic_say
+        emo: worry
+        look:
+        - [0, side]
+        - [0.5, cam]
+        - - {word: Что, shift: -0.3}
+          - up
+        acts:
+        - [0.62, shake]
+        armL:
+        - [0, ear2F]
+        - - {word: Секундочку, shift: -0.05}
+          - sec29F
+          - 0.2
+        emos:
+        - - {word: Секундочку, shift: 0.55}
+          - suspect
+      crowd:
+        k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 471
+        place: 1
+        mode: stand
+        dark: 0.6
+      fx:
+      - k: flicker29
+        x: 70
+        y: 100
+        a: 0.56
+        dk:
+        - [0.0, 0.09]
+        - [0.34, 0.46]
+        - [0.86, 1.02]
+        - [1.32, 1.44]
+      - {k: snow, wind: -10, n: 70, z: back}
+      then:
+      - at: {word: Что, shift: -0.05}
+        place: square
+        cam: {x: 135, y: 221, z: 1}
+        cast:
+        - id: anchor
+          as: an
+          x: 128
+          gy: 520
+          s: 0.42
+          dir: away
+          pose: mic
+          emo: shock
+          look: up
+          acts:
+          - - {word: табло, shift: 0.12}
+            - flinch
+          poses:
+          - - {word: табло, shift: -0.2}
+            - mic+scratchF
+            - 0.2
+        crowd:
+          k: people
+          ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+          seed: 33
+          mode: stand
+          dir: back
+          y0: 506
+          y1: 546
+          rows: 2
+          s0: 0.27
+          s1: 0.34
+          hole: [84, 172]
+          dark: 0.9
+          under: front
+        fx:
+        - k: board29
+          scr: 1
+          z: mid
+          flick:
+          - {word: Что, shift: 0.08}
+          - {word: Что, shift: 0.15}
+          - {word: табло, shift: 0.0}
+          - {word: табло, shift: 0.07}
+          die: {word: табло, shift: 0.18}
+          foot: 330
+        - k: dark29
+          t: {word: табло, shift: 0.18}
+          a: 0.5
+          dur: 0.08
+        - {k: snow, wind: -10, n: 70}
 - kind: screen
   place: square
   text: Наверху освободилось место.
   voice_direct: Slow, hushed, a wonder of the world.
   pause_after: 1.0
-  look: Общий, главный кадр. Табло во всю высоту кадра загорается снова. Все имена одно за другим, снизу доверху, со стуком опускаются на строчку. Верхняя
-    строка пустая.
+  look: Общий, главный кадр. Табло во всю высоту кадра загорается снова. Все имена одно за другим, снизу доверху, со стуком опускаются на строчку. Верхняя строка пустая.
   sfx:
-  - sound: a hundred heavy plates click down one after another
-    level: 7.0
+  - {sound: a hundred heavy plates click down one after another, at: 0.38, level: 7.0}
+  - sound: hologram power up, rising electronic tone
+    at: {word: место, shift: 0.2}
+    level: 10.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s14
+    params:
+      place: square
+      cam: {x: 135, y: 221, z: 1}
+      cast: []
+      crowd:
+        k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 33
+        mode: stand
+        dir: back
+        y0: 506
+        y1: 546
+        rows: 2
+        s0: 0.27
+        s1: 0.34
+        dark: 0.9
+        under: front
+      fx:
+      - k: board29
+        scr: 1
+        z: mid
+        'on': 0.02
+        drop: 0.4
+        step: 0.13
+        last: {word: место, shift: 0.02}
+        zoom: [2.0, 1.8, 1.07]
+      - {k: snow, wind: -10, n: 60}
 - kind: screen
   place: square
   speaker: anchor
@@ -232,19 +1683,172 @@ scenes:
   pause_after: 0.5
   look: 'Крупно, верхняя строка: «ЛИ ЯО 92».'
   sfx:
-  - sound: single deep dramatic hit, low boom
-    at:
-      word: Девяносто
-    level: 7.0
-  - sound: arena crowd roars
-    at:
-      word: два
-      edge: end
-      shift: 0.3
+  - sound: cold metal crystal gripped, small clink
+    at: {word: Ли}
     level: 8.0
+  - sound: cold metal crystal gripped, small clink
+    at: {word: Яо}
+    level: 8.0
+  - sound: single deep dramatic hit, low boom
+    at: {word: два, shift: -0.02}
+    level: 6.0
+  - sound: arena crowd roars
+    at: {word: два, shift: 0.26}
+    level: 8.0
+  - sound: a hundred heavy plates click down one after another
+    at: {word: Девяносто}
+    dur: 0.72
+    level: 10.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s15
+    params:
+      place: square
+      cam:
+      - - 0
+        - close:dr
+        - 0
+        - io
+        - {k: 0.8, dx: 12, dy: 14, push: 0.1}
+      cast:
+      - id: director_red
+        as: dr
+        x: 120
+        dir: 1
+        pose: stand
+        emo: smile
+        look: up
+        emos:
+        - [0.1, shock, 0.12]
+        poses:
+        - [0.12, stand+top29N, 0.18]
+        acts:
+        - [0.14, flinch]
+      crowd:
+        k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 68
+        mode: stand
+        y0: 236
+        y1: 252
+        rows: 2
+        s0: 0.13
+        s1: 0.16
+        dark: 0.7
+      fx:
+      - {k: snow, wind: -10, z: back}
+      then:
+      - at: {word: Ли, shift: -0.17}
+        place: square
+        cam: {x: 135, y: 221, z: 1}
+        cast:
+        - id: anchor
+          as: an
+          x: 128
+          gy: 520
+          s: 0.42
+          dir: away
+          pose: mic
+          emo: awe
+          look: up
+          acts:
+          - - {word: Ли, shift: 0.3}
+            - nod
+          poses:
+          - - {word: Яо, shift: -0.35}
+            - mic+scratchF
+            - 0.3
+          - - {word: Яо, shift: 0.55}
+            - mic
+            - 0.3
+        fx:
+        - k: board29
+          scr: 1
+          z: mid
+          x: 90
+          y: 92
+          w: 158
+          h: 30
+          h0: 44
+          gap: 36
+          done: 1
+          top:
+          - {word: Ли, shift: -0.05}
+          - {word: Яо, shift: -0.05}
+          - {word: Девяносто}
+          zoom: [0, 2.8, 1.05]
+        - {k: snow, wind: -10}
+      - at: {word: Девяносто, shift: -0.06}
+        place: square
+        cam: {x: 135, y: 221, z: 1}
+        flash: {word: два, shift: -0.02}
+        cast:
+        - id: anchor
+          as: an
+          x: 120
+          gy: 606
+          s: 0.5
+          dir: away
+          pose: mic
+          emo: shock
+          look: up
+          acts:
+          - - {word: два, shift: 0.02}
+            - flinch
+          poses:
+          - - {word: два, shift: 0.1}
+            - mic+headF
+            - 0.2
+        crowd:
+          k: people
+          ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+          seed: 33
+          mode: stand
+          dir: back
+          y0: 530
+          y1: 566
+          rows: 2
+          s0: 0.27
+          s1: 0.34
+          hole: [62, 178]
+          dark: 0.86
+          under: front
+        fx:
+        - k: board29
+          scr: 1
+          z: mid
+          x: 33
+          y: 153
+          w: 228
+          h: 48
+          h0: 92
+          gap: 58
+          n: 1
+          done: 1
+          tall: 1.5
+          inn: 18
+          top:
+          - -9
+          - -9
+          - - - {word: Девяносто, shift: -0.02}
+              - '90'
+            - - {word: Девяносто, shift: 0.17}
+              - '95'
+            - - {word: Девяносто, shift: 0.33}
+              - '98'
+            - - {word: Девяносто, shift: 0.48}
+              - '91'
+            - - {word: Девяносто, shift: 0.62}
+              - '97'
+            - - {word: два, shift: -0.05}
+              - '92'
+          zx: 60
+          zoom:
+          - - {word: Девяносто, shift: -0.06}
+            - 1.7
+            - 1.05
+          foot: 306
+        - {k: snow, wind: -10, n: 30}
 - kind: screen
   place: square
   speaker: thug
@@ -253,13 +1857,206 @@ scenes:
   voice_level: 2.0
   look: Общий. Пятеро хулиганов прыгают, обнявшись, один рыдает у Сунь Бяо на плече. Директриса роняет кружку.
   sfx:
-  - sound: a mug breaks
-    at:
-      word: котельщик
-    level: 12.0
+  - {sound: a mug breaks, at: 2.4, level: 9.0}
+  - {sound: arena crowd roars, level: 11.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s16
+    params:
+      place: square
+      cam:
+      - - 0
+        - {x: 148, y: 210, z: 1.16}
+      - - 0.05
+        - {x: 148, y: 206, z: 1.26}
+        - 1.1
+      crowd:
+      - k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 566
+        y0: 262
+        y1: 280
+        rows: 2
+        s0: 0.17
+        s1: 0.2
+        mode: gasp
+        dark: 0.7
+      cast:
+      - id: gang_a
+        as: g1
+        x: 104
+        gy: 326
+        s: 0.255
+        ord: 311
+        dir: 1
+        pose: stand+upFistN+hid29F
+        emo: shout
+        talk: 1
+        acts:
+        - - 0.14
+          - hop
+          - {h: 80}
+        - - 0.62
+          - hop
+          - {h: 80}
+      - id: gang_e
+        as: g5
+        x: 134
+        gy: 326
+        s: 0.255
+        ord: 313
+        dir: 1
+        pose: stand+hid29N+hid29F
+        emo: laugh
+        talk: 1
+        acts:
+        - - 0.14
+          - hop
+          - {h: 80}
+        - - 0.62
+          - hop
+          - {h: 80}
+      - id: gang_c
+        as: g3
+        x: 166
+        gy: 326
+        s: 0.255
+        ord: 314
+        dir: -1
+        pose: stand+hid29N+hid29F
+        emo: shout
+        talk: 1
+        acts:
+        - - 0.14
+          - hop
+          - {h: 80}
+        - - 0.62
+          - hop
+          - {h: 80}
+      - id: gang_d
+        as: g4
+        x: 196
+        gy: 326
+        s: 0.255
+        ord: 312
+        dir: -1
+        pose: stand+upFistN+hid29F
+        emo: laugh
+        talk: 1
+        acts:
+        - - 0.14
+          - hop
+          - {h: 80}
+        - - 0.62
+          - hop
+          - {h: 80}
+      props:
+      - k: screen
+        box: [92, 90, 112, 25]
+        text: 1. ЛИ ЯО   92
+        cs: ['#eaf6ff']
+        scan: 1
+      - k: shand29
+        who: gang_c
+        at: g5.shoulderL
+        side: 1
+        dx: -1
+        dy: -1
+        d: [-0.3, 0.92, 0.22]
+        ord: 315
+      - k: shand29
+        who: gang_a
+        at: g5.shoulderR
+        side: -1
+        dx: 1
+        dy: -3
+        d: [0.12, 0.97, 0.2]
+        ord: 315
+      - k: shand29
+        who: gang_e
+        at: g3.shoulderR
+        side: -1
+        dx: 1
+        dy: 0
+        d: [0.36, 0.9, 0.22]
+        ord: 316
+      - k: shand29
+        who: gang_d
+        at: g3.shoulderL
+        side: 1
+        dx: -1
+        dy: -3
+        d: [-0.14, 0.96, 0.22]
+        ord: 316
+      fx:
+      - {k: spot, x0: 60, y0: -20, x: 146, y: 336, w: 92, a: 0.8, z: back}
+      - {k: pool29, x: 146, y: 334, w: 96, z: back}
+      - {k: spot, x0: 60, y0: -20, x: 146, y: 336, w: 92, a: 0.2}
+      - {k: snow, wind: -10}
+      then:
+      - at: {word: Это, nth: 2, shift: -0.4}
+        place: square
+        cam:
+        - - 0
+          - two:sb,g2
+          - 0
+          - io
+          - {k: 1.0, dy: 8, push: 0.05}
+        cast:
+        - {id: sun_biao, as: sb, x: 112, dir: away, pose: stand, emo: shock, look: up, ord: 320}
+        - id: gang_b
+          as: g2
+          x: 156
+          dir: -1
+          pose: weep29+hugb29N+hugb29F
+          emo: sad
+          talk: 1
+          tears: 1
+          ord: 330
+          acts:
+          - - {word: Это, nth: 2, shift: -0.34}
+            - sob
+          - - {word: Это, nth: 2, shift: 0.12}
+            - sob
+        fx:
+        - {k: snow, wind: -10, z: back}
+      - at: {word: котельщик, shift: -0.08}
+        place: square
+        cam:
+        - - 0
+          - {x: 156, y: 180, z: 2.9}
+        - - 2.05
+          - {x: 146, y: 286, z: 2.4}
+          - 0.32
+          - i2
+        cast:
+        - {id: headmistress, as: hm, x: 166, gy: 318, s: 0.27, dir: -1, pose: mug, emo: shock, look: up, untilT: 1.98}
+        - id: headmistress_nomug
+          as: hn
+          x: 166
+          gy: 318
+          s: 0.27
+          dir: -1
+          pose: stand+let29N+let29F
+          emo: shock
+          look: up
+          fromT: 1.98
+          poses:
+          - [2.5, gasp, 0.2]
+        props:
+        - k: bigmug29
+          x: 143
+          y: 191
+          s: 0.27
+          rot: 0
+          spin: -0.5
+          drop: [1.98, 311, 0]
+          g: 1300
+          vy: 20
+          fromT: 1.98
+          untilT: 2.4
+          ord: 600
+        - {k: mugbreak29, x: 143, y: 317, t: 2.4, s: 0.27, ord: 600}
 - kind: screen
   place: square
   speaker: director
@@ -269,12 +2066,77 @@ scenes:
   look: Средний. Директор хватается за голову и срывает с себя рыжий парик.
   sfx:
   - sound: wig slips, small squeak, comic
-    at:
-      word: Семь
-    level: 11.0
+    at: {word: семь, nth: 2, shift: -0.16}
+    level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s17
+    params:
+      place: square
+      cam:
+      - - 0
+        - knee:dir
+        - 0
+        - io
+        - {k: 0.97, dy: 46, dx: 2, push: 0.05}
+      - - {word: семь, nth: 2, shift: -0.16}
+        - mid:db
+        - 0
+        - io
+        - {k: 0.84, dy: 32, dx: -22, push: 0.05}
+      cast:
+      - id: director_red
+        as: dir
+        x: 135
+        dir: 1
+        pose: say3
+        emo: shock
+        look: up
+        poses:
+        - - {word: же}
+          - stab
+          - 0.2
+        - - {word: семь, shift: -0.1}
+          - headache
+          - 0.2
+        emos:
+        - - {word: семь}
+          - pain
+        untilT: {word: семь, nth: 2, shift: -0.16}
+      - id: director_bald
+        as: db
+        x: 135
+        dir: 1
+        pose: stand+wigF
+        hold: wig29
+        holdHand: F
+        emo: rage
+        look: cam
+        emos:
+        - - {word: семь, nth: 2, shift: 0.42}
+          - shock
+        poses:
+        - - {word: семь, nth: 2, shift: 0.02}
+          - stand+wig29F
+          - 0.16
+        fromT: {word: семь, nth: 2, shift: -0.16}
+      crowd:
+        k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 68
+        y0: 292
+        y1: 306
+        rows: 2
+        s0: 0.13
+        s1: 0.16
+        mode: cheer
+        dark: 0.55
+      fx:
+      - k: seven29
+        z: back
+        t: {word: было, shift: 0.04}
+        untilT: {word: семь, nth: 2, shift: -0.16}
+      - {k: snow, wind: -10, z: back}
 - kind: screen
   place: square
   speaker: father
@@ -283,11 +2145,66 @@ scenes:
   voice_level: -1.0
   look: Общий. Огромная чёрная спина начинает поворачиваться, тень накрывает Хэлиана целиком.
   sfx:
-  - sound: heavy steps, wind dies
-    level: 10.0
+  - {sound: 'heavy steps, wind dies', level: 10.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s18
+    params:
+      place: square
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1}
+      - - 0.05
+        - {x: 132, y: 218, z: 1.05}
+        - 1.4
+      cast:
+      - id: helian_glove
+        as: hel
+        x: 82
+        gy: 446
+        s: 0.42
+        dir: -1
+        pose: proud
+        emo: smirk
+        look: up
+        lead: eyes
+        dirs:
+        - - {word: второй, shift: 0.2}
+          - 1
+          - 0.26
+      - id: father
+        as: fa
+        x: 247
+        gy: 676
+        s: 0.86
+        dir: back
+        pose: father
+        dirs:
+        - [0.2, away, 0.9]
+      props:
+      - k: screen
+        box: [74, 92, 78, 36]
+        text: 1. ЛИ ЯО|92
+        cs: ['#eaf6ff', '#ff7a96']
+        scan: 1
+      - {k: creep29, ord: 600, t: 0.24, dur: 1.0, a: 0.9}
+      crowd:
+        k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 471
+        place: 1
+        mode: stand
+        dark: 0.7
+      fx:
+      - k: eyes29
+        at: hel.eyeN
+        in: [0.7, 0.3]
+        r: 7
+      - k: eyes29
+        at: hel.eyeF
+        in: [0.7, 0.3]
+        r: 7
+      - {k: snow, wind: -10, n: 40, z: back}
 - kind: screen
   place: square
   speaker: master
@@ -296,18 +2213,89 @@ scenes:
   voice_level: -1.0
   pause_after: 0.8
   cuts: 1
-  look: 'Крупно. Хэлиан не смотрит на отца. Он смотрит на верхнюю строку и улыбается улыбкой старика. Второй кадр, деталь: белая перчатка сгорает у него
-    на руке, под ней чёрная ладонь с нулём.'
+  look: 'Крупно. Хэлиан не смотрит на отца. Он смотрит на верхнюю строку и улыбается улыбкой старика. Второй кадр, деталь: белая перчатка сгорает у него на руке, под ней чёрная ладонь с нулём.'
   sfx:
   - sound: paper burns up in one breath
-    at:
-      word: выдержит
-      edge: end
-      shift: 0.1
-    level: 8.0
+    at: {word: выдержит, shift: 0.54}
+    level: 6.0
+  - sound: knuckles crack, electric snap of a fist
+    at: {word: выдержит, shift: 1.28}
+    level: 9.0
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s19
+    params:
+      place: square
+      cam:
+      - - 0
+        - close:hel
+        - 0
+        - io
+        - {k: 0.8, dx: -8, dy: 14, push: 0.08}
+      cast:
+      - id: helian_glove
+        as: hel
+        x: 120
+        dir: 1
+        pose: stand
+        emo: awe
+        look: up
+        lead: eyes
+        talk: 1
+        emos:
+        - [0.2, sly, 0.2]
+        acts:
+        - [0.42, nod]
+      fx:
+      - k: board29
+        scr: 1
+        z: back
+        house: 0
+        foot: 0
+        x: 178
+        y: 98
+        w: 86
+        h: 13
+        h0: 23
+        gap: 16
+        n: 14
+        done: 1
+        inn: 9
+        top: [-9, -9, -9]
+      - {k: vapor29, x: 120, y: 196, w: 52, h: 46, n: 26, s: 0.5, a: 0.3, z: back}
+      - {k: snow, wind: -10, z: back}
+      then:
+      - at: {word: выдержит, shift: 0.52}
+        place: square
+        cam: {x: 135, y: 221, z: 1}
+        blur: 1
+        cast: []
+        props:
+        - k: palm
+          who: barearm29
+          deadc: nail29
+          ord: 950
+          days: 0
+          dead: [1, 1, 1, 1, 1, 1]
+          fromT: {word: выдержит, shift: 0.56}
+          clench: {word: выдержит, shift: 1.24}
+        fx:
+        - k: burnglove29
+          t: {word: выдержит, shift: 0.56}
+          dur: 0.42
+          clench: {word: выдержит, shift: 1.24}
+        - k: vapor29
+          x: 136
+          y: 256
+          w: 104
+          h: 176
+          n: 30
+          s: 1.8
+          a: 0.62
+          fromT: {word: выдержит, shift: 0.7}
+          in:
+          - {word: выдержит, shift: 0.7}
+          - 0.4
 - kind: screen
   place: square
   speaker: anchor
@@ -315,11 +2303,126 @@ scenes:
   voice_direct: Searches the crowd, cheerful.
   look: Общий. Луч прожектора мечется по толпе. Навстречу лучу, против людей, вправо уходит Хэлиан, снег вокруг него превращается в пар.
   sfx:
-  - sound: footsteps on gravel, walking fast
-    level: 12.0
+  - {sound: 'footsteps on gravel, walking fast', at: 1.4, level: 11.0}
+  - {sound: 'coal glows and hisses, steam, comic deflating', at: 1.4, dur: 1.6, level: 14.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s20
+    params:
+      place: square
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1}
+      - - 0.05
+        - {x: 138, y: 224, z: 1.08}
+        - 1.5
+      dim: 0.2
+      crowd:
+      - k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 721
+        y0: 256
+        y1: 270
+        rows: 2
+        s0: 0.16
+        s1: 0.19
+        mode: stand
+        dark: 0.66
+      - k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 733
+        y0: 296
+        y1: 296
+        rows: 1
+        s0: 0.23
+        s1: 0.23
+        mode: stand
+        hole: [104, 236]
+        dark: 0.6
+      cast:
+      - id: anchor
+        as: an
+        x: 84
+        gy: 330
+        s: 0.27
+        dir: 1
+        pose: mic_say
+        emo: delight
+        look: fwd
+        armL:
+        - [0, hangF]
+        - [0.22, pointF, 0.22]
+        emos:
+        - - {word: Яо, shift: 0.18}
+          - shock
+        acts:
+        - - {word: Яо, shift: 0.2}
+          - flinch
+      fx:
+      - k: beam29
+        z: mid
+        x0: 70
+        y0: 10
+        w: 42
+        a: 0.62
+        way:
+        - [0, 186, 300]
+        - [1.45, 186, 300]
+        fromT: 0.12
+      - {k: confetti29, t: 0.12, n: 40}
+      - {k: snow, wind: -10}
+      then:
+      - at: {word: Яо, edge: end, shift: 0.12}
+        place: square
+        cam:
+        - - 0
+          - {x: 140, y: 214, z: 1.34}
+        dim: 0.3
+        crowd:
+        - k: people
+          ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+          seed: 721
+          y0: 262
+          y1: 290
+          rows: 3
+          s0: 0.17
+          s1: 0.23
+          mode: run
+          dir: -1
+          vx: -34
+          dark: 0.7
+        cast:
+        - id: helian_burn
+          as: hel
+          dir: 1
+          pose: stand
+          emo: smirk
+          look: fwd
+          lead: eyes
+          light: dark29
+          way:
+          - - {word: Яо, edge: end, shift: 0.12}
+            - 72
+            - 324
+            - 0.27
+          - [3.05, 226, 324, 0.27]
+          gait: walk
+        fx:
+        - k: beam29
+          z: mid
+          x0: 60
+          y0: 30
+          w: 30
+          way:
+          - [1.4, 190, 280]
+          - [1.72, 96, 272]
+          - [2.05, 214, 284]
+          - [2.4, 118, 276]
+          - [2.75, 226, 286]
+          - [3.05, 150, 276]
+        - {k: vapor29, at: hel.chest, w: 50, h: 84, n: 50, s: 0.9, a: 0.6, dx: -34, z: back}
+        - {k: snow, wind: -10}
+        - {k: melt29, at: hel.chest, r: 42, n: 34}
 - kind: screen
   place: square
   speaker: sun_biao
@@ -328,24 +2431,184 @@ scenes:
   pause_after: 0.4
   look: Крупно. Сунь Бяо в круге света, показывает большим пальцем через плечо. Смотрит вслед Хэлиану, и лицо у него меняется. Звук обрывается.
   sfx:
+  - {sound: 'footsteps on gravel, walking fast', at: 0.8, dur: 1.4, level: 15.0}
   - sound: single deep dramatic hit, low boom
-    at:
-      word: котёл
+    at: {word: котёл}
     level: 8.0
     music_stop: true
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s21
+    params:
+      place: square
+      cam:
+      - - 0
+        - mid:sb
+        - 0
+        - io
+        - {k: 0.92, dx: -14, push: 0.03}
+      - - {word: котёл, shift: -0.05}
+        - close:sb
+        - 0.3
+        - io
+        - {k: 0.9, dx: -14}
+      dim: 0.3
+      cast:
+      - id: helian_burn
+        as: hel
+        dir: away
+        pose: stand
+        light: dusk29
+        ord: 1
+        way:
+        - [0.5, 92, 291, 0.155]
+        - [1.45, 161, 290, 0.155]
+        - [2.62, 171, 285, 0.14]
+        gait: walk
+        fromT: 0.5
+        noshadow: 1
+      - id: sun_biao
+        as: sb
+        x: 135
+        dir: -1
+        pose: stand+scratchF
+        emo: smile
+        look:
+        - [0, cam]
+        - - {word: чинит, shift: 0.18}
+          - back
+        - - {word: котёл, shift: 0.24}
+          - cam
+        - - {word: котёл, shift: 0.62}
+          - back
+        poses:
+        - - {word: чинит, shift: -0.14}
+          - stand+thumb6N
+          - 0.2
+        - - {word: котёл, shift: 0.1}
+          - stand
+          - 0.4
+        emos:
+        - - {word: чинит}
+          - grin
+        - - {word: котёл, shift: 0.02}
+          - fear
+          - 0.25
+      crowd:
+        k: people
+        ids: [town_a, town_b, town_c, town_d, town_e, town_f, waiter, umbrella, disciple, pupil_a, vet_b, conductor]
+        seed: 68
+        mode: stand
+        y0: 240
+        y1: 256
+        rows: 2
+        s0: 0.13
+        s1: 0.16
+        dark: 0.7
+      fx:
+      - {k: spot, x0: 60, y0: -20, x: 135, y: 322, w: 62, a: 0.9, z: back}
+      - {k: vapor29, at: hel.chest, w: 34, h: 50, n: 46, s: 0.55, a: 0.85, dx: -6, dy: -4, z: mid, fromT: 0.5}
+      - {k: snow, wind: -10, z: back}
 - kind: screen
   place: street
   speaker: master
   text: За телом зайду в следующей серии.
   voice_direct: A polite customer, over the shoulder, without stopping.
-  look: Общий, со спины. Хэлиан уходит по пустой заснеженной улице, за ним чёрные босые следы, от каждого идёт пар. Впереди торчит труба котельной. Плашка
-    «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  look: Общий, со спины. Хэлиан уходит по пустой заснеженной улице, за ним чёрные босые следы, от каждого идёт пар. Впереди торчит труба котельной. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
   sfx:
-  - sound: deep calm low swell, held breath
-    level: 11.0
+  - {sound: 'deep calm low swell, held breath', level: 11.0}
+  - {sound: 'footsteps on gravel, walking fast', level: 14.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: s22
+    params:
+      place: street
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1}
+      - - {word: зайду, shift: -0.12}
+        - {x: 160, y: 200, z: 1.25}
+        - 0.55
+        - io
+      - - {word: серии, edge: end, shift: 0.15}
+        - {x: 135, y: 221, z: 1}
+        - 1.5
+        - io
+      bgzoom: 1
+      cast:
+      - id: helian_burn
+        as: hel
+        x: 122
+        dir: back
+        pose: stand
+        talk: 1
+        lead: eyes
+        emo: smirk
+        look:
+        - [0, fwd]
+        - - {word: зайду, shift: 0.0}
+          - cam
+        - - {word: серии, edge: end, shift: 0.1}
+          - fwd
+        dirs:
+        - - {word: зайду, shift: -0.05}
+          - 1
+          - 0.3
+        - - {word: серии, edge: end, shift: 0.1}
+          - back
+          - 0.3
+        emos:
+        - - {word: следующей}
+          - sly
+        way:
+        - [0, 124, 320, 0.266]
+        - - {word: зайду, shift: -0.05}
+          - 132
+          - 311
+          - 0.245
+        - - {word: серии, edge: end, shift: 0.2}
+          - 132
+          - 311
+          - 0.245
+        - [4.7, 158, 281, 0.178]
+        gait: walk
+        armR:
+        - [0, hangN]
+        - - {word: зайду, shift: -0.05}
+          - null
+          - 0.2
+        - - {word: серии, edge: end, shift: 0.1}
+          - hangN
+          - 0.2
+        armL:
+        - [0, hangF]
+        - - {word: зайду, shift: -0.05}
+          - null
+          - 0.2
+        - - {word: серии, edge: end, shift: 0.1}
+          - hangF
+          - 0.2
+      fx:
+      - k: chimney29
+        z: back
+        sign: [230, 172, 6]
+      - k: snowroad29
+        z: back
+        steps:
+        - [154, 478]
+        - [104, 410]
+        - [142, 366]
+        - [112, 340]
+        - [134, 322]
+        - [122, 316, 0.55]
+        - [140, 311, 0.98]
+        - [146, 303, 3.4]
+        - [139, 295, 3.85]
+        - [153, 288, 4.3]
+      - {k: vapor29, at: hel.chest, w: 40, h: 50, n: 26, s: 0.7, a: 0.45}
+      - {k: snow, wind: -14}
+      plates:
+      - t: {word: следующей}
+        y: 72
+        lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+        size: 48
