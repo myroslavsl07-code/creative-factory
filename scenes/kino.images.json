@@ -1,0 +1,160 @@
+{
+ "dir": "bg",
+ "always": [
+  "scrap"
+ ],
+ "place": {
+  "slab": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "slab",
+   "slab_fg",
+   "slab_em"
+  ],
+  "lake": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "lake",
+   "lake_fg",
+   "lake_em"
+  ],
+  "canyon": [
+   "sky_dusk",
+   "canyon",
+   "canyon_fg",
+   "canyon_em"
+  ],
+  "dump": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "dump",
+   "dump_fg",
+   "dump_em"
+  ],
+  "road": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "road",
+   "road_fg",
+   "road_em"
+  ],
+  "horizon": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "horizon",
+   "horizon_em"
+  ],
+  "ridge": [
+   "sky_red",
+   "cl_red",
+   "ridge",
+   "ridge_fg",
+   "ridge_em"
+  ],
+  "sky": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "cl_near",
+   "cl_sea"
+  ],
+  "bridge": [
+   "sky_dusk",
+   "cl_far",
+   "bridge",
+   "bridge_fg",
+   "bridge_em"
+  ],
+  "bridge_hit": [
+   "sky_dusk",
+   "cl_far",
+   "bridge_hit",
+   "bridge_hit_fg",
+   "bridge_hit_em"
+  ],
+  "school": [
+   "sky_day",
+   "cl_day",
+   "cl_dayfar",
+   "school",
+   "school_fg",
+   "school_em"
+  ],
+  "godfall": [
+   "sky_red",
+   "cl_red",
+   "godfall",
+   "godfall_fg",
+   "godfall_em"
+  ]
+ },
+ "scene": {
+  "fly": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   {
+    "seq": "flyp/%04d",
+    "name": "fly%04d",
+    "fps": 30,
+    "from": "frame0",
+    "last": 284
+   }
+  ],
+  "pov": [
+   "sky_dusk",
+   "cl_far",
+   "cl_mid",
+   "cl_near",
+   "ship_side",
+   "ship_low"
+  ],
+  "giant": [
+   "ship_side",
+   "ship_low"
+  ],
+  "hatch": [
+   "ship_shut",
+   "ship_open"
+  ],
+  "ride": [
+   "ship_low"
+  ],
+  "cpuhand": [
+   "cpu"
+  ],
+  "rails": [
+   "sky_dusk",
+   "cl_far",
+   {
+    "seq": "railp/%04d",
+    "name": "rail%04d",
+    "fps": 30,
+    "from": "frame0",
+    "last": 95
+   }
+  ]
+ },
+ "fleet": [
+  "ship_side"
+ ],
+ "hold": {
+  "cpu": [
+   "cpu"
+  ]
+ },
+ "k": {
+  "cpu": [
+   "cpu"
+  ]
+ },
+ "fleetFront": [
+  "ship_side"
+ ],
+ "voice": true
+}

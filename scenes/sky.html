@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE--></head><body>
+<!--INCLUDE:_font.js--><!--INCLUDE:_px.js--><!--INCLUDE:_chars.js--><!--INCLUDE:_world.js--><!--INCLUDE:fx_obj.js--><!--INCLUDE:sky_bg.js--><!--INCLUDE:sky_obj.js--><!--INCLUDE:_vista.js--><!--INCLUDE:_pack.js--><!--INCLUDE:_vista_in.js-->
+<script>
+// CONTRACT (sky.html). The sky over the Artifact Graveyard, the garbage ships and Li Yao on Small Black. Grid 216x384, ×5 nearest, the SAME pixel size and palette as graveyard.html (look at _world.js: sky(), gship(), smoke(), golem()).
+// Frame: the swamp/ridge is only a dark strip at the very bottom (y > 330) or absent; the rest is sky. Light: pale moon upper right (x~170,y~40), violet swamp bounce from below, cyan/violet glyph glow of the ships. Caption band y ~253..284: no face or key detail there.
+// Layers back→front: skyBg (sky gradient, moon, smoke bank on the horizon, far haze, essence waves) → skyObj (ships far→near, glyph shells, hatches, falling junk) → the rider (figure(), pose "ride") → vignette.
+// MODES (P.mode):
+//   "horizon"  beat 7: sky-framed, northern horizon at y~250 with smoke; a dozen black dots (far ships) drift in the smoke, a little buzz of the watch glint; calm, no rider.
+//   "rise"     beat 19b: Li Yao on Small Black rises along the left of the frame (small, ~46 px, rider = mini ride pose), hulls overhead come into the top: camera steady, rider climbs (P.riseT 0..1 by time), ships big at the top.
+//   "glyphs"   beat 20: one hull fills the top half from below: shell with tens of thousands of glyphs, five colours (cyan, violet, blue, ice, rose), pulsing in waves; belly shown.
+//   "rain"     beat 22a: belly hatches of 3 ships open one by one (P.hatchT list), a rain of junk falls; essence field goes wild: bright ripples; ships drift apart.
+//   "weave"    beat 22b: rider on the sword weaves through glow ripple / glyph shimmer waves (not a flat fill), near ship 1327's open hatch at right; rider moves along a smooth path (P.pathT).
+// OTHER PARAMS: ships (count), dir (±1 mirror of the layout), veil (0..1 haze), t0 (time offset for the drift), only: "bg" | "obj" | "hero" (debug: only that layer over mid-grey).
+// Anchors: rider x/y per mode in sky_obj.js; the rider is drawn with figure("liyao", x, gy, {pose:"ride"}) or the mini ride pose (see _chars.js), the sword sprite from fx_obj.js (swordProp).
+const P = PARAMS;
+// Wind past the rider: streaks run against the flight, near ones longer and faster.
+function wind(t) {
+  for (let i = 0; i < 26; i++) {
+    const k = 0.4 + hash(i, 3, 7) * 1.0, L = sp(8 + k * 22), x = sp(PW + 40 - ((t * 190 * k + hash(i, 5, 7) * 400) % (PW + 90))), y = sp(20 + hash(i, 9, 7) * 300);
+    rect(x, y, L, 1, rgba(C.frost, 0.1 + 0.18 * k)); if (k > 1) rect(x + 4, y + 1, L - 8, 1, rgba(C.ice, 0.12));
+  }
+}
+function skyCam() { const m = P.move; if (!m) return 0; const u = Math.max(0, Math.min(1, (window.CAM_T - (m.t0 || 0)) / (m.dur || 5))); return m.from[0] + (m.to[0] - m.from[0]) * u; }
+window.renderAt = (t) => {
+  window.CAM_T = t + (P._shotT || 0); t = window.CAM_T;
+  const only = P.only;
+  if (only) rect(0, 0, PW, PH, "#777788");
+  if (!only || only === "bg") skyBg(t, P);
+  if (!only || only === "obj") { g.save(); g.translate(sp(-skyCam()), 0); skyObj(t, P); g.restore(); }
+  if (!only && P.mode !== "horizon") wind(t);
+  if (!only || only === "hero") skyRider(t, P);
+  if (!only) vignette(P.vig == null ? 0.5 : P.vig);
+};
+window.sceneBoxes = (t) => ({ hero: null, feet: null, floor: null, texts: [] });
+window.renderAt(0);
+</script></body></html>

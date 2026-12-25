@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE--></head><body>
+<!--INCLUDE:_font.js--><!--INCLUDE:_px.js--><!--INCLUDE:_chars.js--><!--INCLUDE:_world.js--><!--INCLUDE:fx_obj.js--><!--INCLUDE:_vista.js--><!--INCLUDE:_pack.js-->
+<script>
+// CONTRACT. Trial: vista backgrounds + pack actors. PARAMS: place, cams [from, to], cast [{id, anim, x, gy, dir, sp, fps, ph}], fly.
+const P = PARAMS;
+window.renderAt = (t) => {
+  const rt = t, c = P.cams || [0, 0], cam = c[0] + (c[1] - c[0]) * Math.min(1, rt / DURATION); t = T12(t);
+  vistaBack(t, P.place, cam);
+  (P.cast || []).forEach((q) => { const x = q.x - cam + rt * (q.sp || 0); contactShadow(Math.round(x), q.gy, 15, C.ink, 0.5); contactShadow(Math.round(x), q.gy, 12, C.ink, 0.5); packActor(g, q.id, q.anim, t + (q.ph || 0), x, q.gy, { dir: q.dir, fps: q.fps }); });
+  if (P.fly) { const u = Math.min(1, rt / DURATION), e = u * u * (3 - 2 * u), x = 50 + 66 * e, y = 214 - 84 * e + Math.sin(t * 3) * 2; for (let k = 16; k >= 1; k--) glowDisc(Math.round(x - 14 - k * 4), Math.round(y + 4 + k), 3, C.glow, (1 - k / 17) * 0.35); swordProp(Math.round(x + 2), Math.round(y + 3), 0, 1.3, { t }); packActor(g, "liyao", "idle", t, x, y, {}); }
+  vistaFront(t, P.place, cam); vignette(0.45);
+};
+window.renderAt(0);
+</script></body></html>
