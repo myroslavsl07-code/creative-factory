@@ -116,7 +116,12 @@ def scene_lines(timeline: dict) -> list[list[dict]]:
         scenes[max((n for n, t in enumerate(starts) if t <= w["start"]), default=0)].append(w)
     out: list[list[dict]] = []
     for scene in scenes:
-        lines = caption_lines(scene, 18)
+        sentences: list[list[dict]] = [[]]
+        for w in scene:                     # every sentence on its own: two together would show the answer before it is said
+            sentences[-1].append(w)
+            if w["text"].rstrip("»\")")[-1:] in tuple(".!?…"):
+                sentences.append([])
+        lines = [line for sentence in sentences if sentence for line in caption_lines(sentence, 18)]
         n = 0
         while n < len(lines) and len(lines) > 1:
             until = lines[n + 1][0]["start"] if n + 1 < len(lines) else lines[n][-1]["end"] + 0.12
