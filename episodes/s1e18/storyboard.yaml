@@ -1,26 +1,16 @@
-# Серия 18 «Успел». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
 id: s1e18
 title: Успел
 goal: ''
 hook_title: false
-hold_sec: 1.2
+hold_sec: 1.6
 hero_name: Ли Яо
-facts:
-- '57'
-- '90'
-- 10 000
+facts: ['57', '90', 10 000]
 season:
   day: '57'
   top_line: В нём живёт мертвец. За помощь забирает по куску тела
   corner: ладонь, под ней «ОСТАЛОСЬ 57 ДНЕЙ», все пять пальцев чёрные; на словах «Сердце забери» мизинец белеет, надпись гаснет, ладонь становится серой
   cover_scene: 18
-  new_art:
-  - тело, которое ведёт мертвец
-  - маленький Ли Яо внутри силуэта
-  - девяносто мечей в небе
-  - чёрная волна в коридоре
-  - старик в дверях с раскинутыми руками
-  - одна бабочка
+  new_art: ['тело, которое ведёт мертвец', маленький Ли Яо внутри силуэта, девяносто мечей в небе, чёрная волна в коридоре, старик в дверях с раскинутыми руками, одна бабочка]
   caption: Мертвец получил тело. И просто ушёл гулять
   est_sec: 62
 scenes:
@@ -28,14 +18,95 @@ scenes:
   place: glade
   text: Мертвец получил тело. И просто ушёл гулять.
   voice_direct: Disbelief, dry and quick.
-  look: Общий. Справа зверь занёс лапу над Дин Линдан. Слева тело Ли Яо спиной к ним спокойно уходит из кадра босиком по лужам, руки за спиной, походка
-    стариковская. Глаза светятся голубым.
+  look: Общий. Справа зверь занёс лапу над Дин Линдан. Слева тело Ли Яо спиной к ним спокойно уходит из кадра босиком по лужам, руки за спиной, походка стариковская. Глаза светятся голубым.
   sfx:
-  - sound: bare feet splash in puddles, slow and happy
-    level: 9.0
+  - {sound: 'rain falls on leaves, soft', at: 0, level: 16, dur: 3.9, loop: true}
+  - {sound: 'bare feet splash in puddles, slow and happy', level: 9, dur: 3.0}
+  - {sound: 'giant paw presses down, ground cracks', at: 2.84, level: 9}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: walkoff
+    params:
+      season:
+        lines: [В НЕМ ЖИВЕТ МЕРТВЕЦ, ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА]
+        icon:
+          k: palm
+          dead: [1, 1, 1, 1, 1]
+          text: ОСТАЛОСЬ 57 ДНЕЙ
+      place: glade_n
+      load: {place: glade}
+      fg: false
+      cam:
+      - - 0
+        - {x: 158, y: 181, z: 1.42}
+      - - 0.15
+        - {x: 127, y: 191, z: 1.25}
+        - 1.35
+      - - 1.6
+        - {x: 134, y: 194, z: 1.07}
+        - 0.75
+        - io
+      - - 2.76
+        - {x: 162, y: 184, z: 1.4}
+        - 0.8
+        - io
+      cast:
+      - id: liyao_b
+        as: ly
+        lead: all
+        leadA: 0
+        dir: -1
+        pose: strollA
+        gait: walk
+        emo: smile
+        way:
+        - [-0.6, 186, 334, 0.28]
+        - [1.2, 86, 350, 0.292]
+        - [3.3, -30, 364, 0.312]
+        look:
+        - [0, cam]
+        - [1.2, fwd]
+        - [1.7, cam]
+        ord: 500
+      - id: ding_top
+        as: d
+        x: 219
+        gy: 320
+        s: 0.215
+        dir: -1
+        pose: holdA
+        emo: grit
+        poses:
+        - [0.42, holdA2, 0.12]
+        - [1.0, holdA, 0.5]
+        - [2.86, holdA2, 0.12]
+        - [3.4, holdA, 0.5]
+        emos:
+        - [2.0, shock, 0.2]
+        - [2.86, grit, 0.1]
+        - [3.2, shock, 0.2]
+        look: ly
+        ord: 332
+      - {id: zheng_dongming, as: zh, x: 240, gy: 342, s: 0.19, dir: 1, pose: lie, emo: sleep, ord: 342}
+      props:
+      - k: beast
+        img: beast_up_open
+        x: 133
+        y: 234
+        s: 0.94
+        under: mid
+        look:
+        - [0, 0.7, 0.7]
+        - [1.3, -0.9, 0.5]
+        - [2.74, 0.8, 0.7]
+      - {k: fistA, img: beast_hand, held: d, s: 0.66, dy: 8, ord: 331}
+      - {k: boot, x: 104, y: 362, s: 0.27, ord: 520}
+      - {k: boot, x: 121, y: 368, s: 0.27, ord: 521, rot: 1.35}
+      fx:
+      - {k: stepsA}
+      - {k: dust, x: 219, y: 322, t: 0.46, w: 70, h: 18, n: 14, z: mid}
+      - {k: dust, x: 219, y: 322, t: 2.88, w: 90, h: 22, n: 20, z: mid}
+      - {k: rainx, splash: 330, n: 170}
 - kind: screen
   place: glade
   speaker: master
@@ -44,11 +115,92 @@ scenes:
   voice_level: 1.0
   look: Средний. Мертвец в теле Ли Яо ловит капли языком. Босые пальцы ног шевелятся в грязи.
   sfx:
-  - sound: rain falls on leaves, soft
-    level: 10.0
+  - {sound: 'rain falls on leaves, soft', level: 10}
+  - {sound: 'wet tentacle slap, comic', at: 1.42, level: 9}
+  - {sound: 'quick turn on wet ground, three steps', at: 2.0, level: 9, dur: 1.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: taste
+    params:
+      place: glade_n
+      load: {place: glade}
+      cam:
+      - - 0
+        - mid:ly
+        - 0
+        - io
+        - {k: 0.94, dx: 6, dy: 14}
+      - - 0.05
+        - mid:ly
+        - 1.0
+        - io
+        - {k: 1.04, dx: 10, dy: 10}
+      cast:
+      - {id: liyao_b, as: ly, lead: all, talk: 1, x: 134, dir: -1, pose: stand+rainN+hangF+hr=-0.45+hp=-0.6+cr=-0.12, emo: happy, ord: 330}
+      props:
+      - k: tongueA
+        ord: 1
+        out:
+        - [0, 1]
+        - [0.12, 0, 0.07]
+        - [0.72, 1, 0.12]
+      fx:
+      - {k: pelt, at: ly.mouth, n: 6}
+      - {k: pelt, at: ly.handN, n: 7, r: 12}
+      - {k: rainx, scr: 1, big: 2, n: 90}
+      then:
+      - at: 0.98
+        place: glade_n
+        load: {place: glade}
+        cam:
+        - - 0
+          - {x: 135, y: 221, z: 1}
+        - - 1.0
+          - {x: 142, y: 226, z: 1.06}
+          - 0.9
+        blur: 1.4
+        fg: false
+        cast: []
+        props:
+        - {k: toesA, w: 13, slap: 1.44, s: 1.5, y: 274}
+      - at: 1.98
+        place: glade_n
+        load: {place: glade}
+        fg: false
+        cam:
+        - - 0
+          - {x: 134, y: 232, z: 1.34}
+        - - 2.44
+          - {x: 134, y: 212, z: 1.62}
+          - 0.55
+          - io
+        - - 3.0
+          - {x: 134, y: 210, z: 1.7}
+          - 0.6
+        cast:
+        - id: liyao_b
+          as: ly
+          lead: all
+          talk: 1
+          x: 134
+          gy: 334
+          s: 0.29
+          dir: -1
+          dirs:
+          - [2.02, away, 0.16]
+          - [2.2, 1, 0.16]
+          - [2.38, front, 0.2]
+          pose: stand+wideN+wideF+cr=-0.06+hr=-0.2
+          poses:
+          - [2.44, spread+hr=-0.1+hp=-0.4, 0.2]
+          - [2.8, spread+hr=-0.3+hp=-0.6+cr=-0.10, 0.3]
+          emo: laugh
+          ord: 330
+        fx:
+        - {k: splashA, x: 134, y: 336, t: 2.06, s: 2.2, dur: 0.7}
+        - {k: splashA, x: 128, y: 336, t: 2.4, s: 1.6, dur: 0.6}
+        - {k: flingA, who: ly, t: 2.0, dur: 0.6}
+        - {k: rainx, splash: 330, big: 1.4, n: 130}
 - kind: screen
   place: glade
   speaker: master
@@ -56,8 +208,42 @@ scenes:
   voice_direct: Blissful sigh, eyes closed.
   look: Крупно. Лицо Ли Яо с улыбкой старика, по щекам дождь. Тень за ним на стволе дерева стариковская, с бородой.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: shadow
+    params:
+      place: glade_b
+      load: {place: glade}
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {k: 0.76, dx: -31, dy: 44}
+      - - 0.05
+        - close:ly
+        - 2.4
+        - io
+        - {k: 0.84, dx: -34, dy: 48}
+      cast:
+      - id: liyao_b
+        as: ly
+        lead: arm
+        talk: 1
+        x: 130
+        dir: 1
+        pose: stand+hr=-0.08+hp=-0.2
+        poses:
+        - [1.4, stand+hr=-0.24+hp=-0.4, 0.8]
+        emo: shutsmile
+        ord: 10
+      props:
+      - {k: cheeksA, ord: 900}
+      fx:
+      - {k: trunkA, x: 112, t: 1.06, z: back, keep: 0.6}
+      - {k: oldA, x: 188, y: 192, s: 1.12, t: 1.06, z: back}
+      - {k: rainx, scr: 1, big: 2, n: 60}
+  sfx:
+  - {sound: 'close lightning strike, sharp thunder crack', at: 1.06, level: 12, dur: 2.2}
 - kind: screen
   place: glade
   speaker: ding
@@ -66,11 +252,82 @@ scenes:
   voice_level: 2.0
   look: Общий. Дин Линдан держит лапу на поднятых руках, ноги по щиколотку ушли в землю. За её спиной в грязи спит Чжэн.
   sfx:
-  - sound: giant paw presses down, ground cracks
-    level: 8.0
+  - {sound: 'giant paw presses down, ground cracks', at: 0.94, level: 8}
+  - {sound: 'single deep dramatic hit, low boom', at: 2.14, level: 11, dur: 1.0}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: holds
+    params:
+      place: glade_n
+      load: {place: glade}
+      fg: false
+      cam:
+      - - 0
+        - {x: 125, y: 178, z: 2.4}
+      - - 0.05
+        - {x: 125, y: 180, z: 2.6}
+        - 1.6
+      - - 1.86
+        - {x: 131, y: 208, z: 1.28}
+      - - 1.88
+        - {x: 129, y: 208, z: 1.36}
+        - 1.3
+      cast:
+      - id: ding_top
+        as: d
+        talk: 1
+        dir: -1
+        pose: holdA
+        way:
+        - [0, 126, 337, 0.27]
+        - [0.92, 126, 337, 0.27]
+        - [1.02, 126, 343, 0.27]
+        - [2.12, 126, 343, 0.27]
+        - [2.24, 126, 351, 0.27]
+        - [3.13, 126, 352, 0.27]
+        clip: [0, 0, 270, 336]
+        air: 1
+        noshadow: 1
+        poses:
+        - [0.94, holdA2, 0.1]
+        - [1.5, holdA, 0.6]
+        - [2.14, holdA2, 0.1]
+        emo: grit
+        emos:
+        - [0.14, shout, 0.1]
+        - [1.95, grit, 0.12]
+        - [2.14, shout, 0.1]
+        look: [-0.9, 0.1]
+        shiver:
+        - [0, 0.5]
+        ord: 330
+      - {id: zheng_dongming, as: zh, x: 226, gy: 326, s: 0.2, dir: 1, pose: lie, emo: sleep, ord: 320}
+      props:
+      - k: sinkA
+        part: back
+        x: 126
+        y: 330
+        w: 46
+        ord: 325
+        d:
+        - [0, 0.5]
+        - [0.94, 0.8, 0.1]
+        - [2.14, 1, 0.1]
+      - k: sinkA
+        part: front
+        x: 126
+        y: 330
+        w: 46
+        ord: 335
+        d:
+        - [0, 0.5]
+        - [0.94, 0.8, 0.1]
+        - [2.14, 1, 0.1]
+      - {k: fistA, img: beast_hand, held: d, s: 0.95, dy: 11, ord: 319}
+      fx:
+      - {k: dust, x: 126, y: 334, t: 0.98, w: 120, h: 26, n: 22, z: mid}
+      - {k: mudburst, x: 126, y: 334, t: 2.18}
+      - {k: rainx, splash: 330, big: 1.4, n: 120}
 - kind: screen
   place: glade
   speaker: master
@@ -78,8 +335,68 @@ scenes:
   voice_direct: Light, a lawyer's smile, does not turn around.
   look: Средний. Мертвец нюхает мокрый цветок. За его спиной, далеко и размыто, девушка под лапой.
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: flower
+    params:
+      place: glade_n
+      load: {place: glade}
+      fg: false
+      blur: 1.2
+      cam:
+      - - 0
+        - {x: 138, y: 224, z: 1.0}
+      - - 0.05
+        - {x: 136, y: 222, z: 1.05}
+        - 1.5
+      - - 1.6
+        - {x: 124, y: 199, z: 1.3}
+        - 0.5
+        - io
+      cast:
+      - id: liyao_b
+        as: ly
+        lead: all
+        leadA: 0
+        talk: 1
+        x: 128
+        gy: 681
+        s: 0.82
+        dir: -1
+        noshadow: 1
+        hold: flowerA
+        pose: stand+pickN+hr=0.14+hp=0.4+backHandF
+        poses:
+        - [0.62, stand+pickN+hr=-0.06+hp=-0.1+cr=-0.05+backHandF, 0.5]
+        - [1.6, stand+pickN+hr=0.06+hp=0.1+backHandF, 0.3]
+        emo: shutsmile
+        emos:
+        - [1.62, sly, 0.24]
+        look:
+        - - 0
+          - [-0.7, 0.6]
+        - [1.62, cam]
+        ord: 500
+      - id: ding_top
+        as: d
+        x: 216
+        gy: 312
+        s: 0.13
+        dir: -1
+        pose: holdA
+        poses:
+        - [0.7, holdA2, 0.2]
+        - [1.3, holdA, 0.4]
+        emo: grit
+        soft: 0.9
+        look: ly
+        ord: 100
+      props:
+      - {k: fistA, img: beast_hand, held: d, s: 0.44, dy: 5, soft: 0.9, ord: 99}
+      fx:
+      - {k: rainx, scr: 1, big: 2, n: 80}
+  sfx:
+  - {sound: 'rain falls on leaves, soft', at: 0, level: 18, dur: 6.9, loop: true}
+  - {sound: 'wooden xylophone, two notes on ribs, comic', at: 1.62, level: 13}
 - kind: screen
   place: glade
   speaker: li_yao
@@ -88,11 +405,91 @@ scenes:
   voice_level: -5.0
   look: Крупно. Силуэт тела. Внутри, в груди, маленький Ли Яо колотит кулаками в стенку, как в стекло.
   sfx:
-  - sound: muffled fists beat on thick glass
-    level: 9.0
+  - {sound: muffled fists beat on thick glass, at: 0.12, level: 9}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: small
+    params:
+      place: glade_n
+      load: {place: glade}
+      fg: false
+      blur: 1
+      cam:
+      - - 0
+        - {x: 135, y: 226, z: 1.08}
+      - - 0.05
+        - {x: 136, y: 228, z: 1.16}
+        - 0.6
+      - - 0.65
+        - {x: 137, y: 243, z: 1.5}
+        - 1.1
+        - io
+      cast:
+      - id: liyao_b
+        as: ly
+        light: void
+        lead: eyes
+        noshadow: 1
+        x: 135
+        gy: 504
+        s: 0.56
+        dir: -1
+        pose: stand+backHandN+backHandF+hr=0.05
+        poses:
+        - [0.3, stand+backHandN+backHandF+hr=-0.10, 0.6]
+        - [1.0, stand+backHandN+backHandF+hr=0.06, 0.6]
+        emo: smile
+        ord: 100
+      - id: liyao_bb
+        as: small
+        talk: 1
+        x: 148
+        gy: 313
+        s: 0.162
+        dir: -1
+        noshadow: 1
+        nosword: 1
+        light: face
+        pose: poundB
+        poses:
+        - [0.1, poundA, 0.06]
+        - [0.32, poundB, 0.06]
+        - [0.54, poundA, 0.06]
+        - [0.78, poundB, 0.06]
+        - [1.02, poundA, 0.06]
+        - [1.22, poundB, 0.06]
+        - [1.44, poundA, 0.06]
+        - [1.64, poundB, 0.06]
+        emo: shout
+        ord: 102
+      props:
+      - k: hollowA
+        x: 139
+        y: 256
+        r: 66
+        ord: 101
+        hits:
+        - [0.16, 119, 230]
+        - [0.38, 118, 227]
+        - [0.6, 120, 231]
+        - [0.84, 118, 227]
+        - [1.08, 119, 230]
+        - [1.28, 118, 227]
+        - [1.5, 119, 230]
+        - [1.7, 118, 227]
+      - k: hitsA
+        ord: 101.5
+        hits:
+        - [0.16, 119, 230]
+        - [0.38, 118, 226]
+        - [0.6, 120, 232]
+        - [0.84, 118, 227]
+        - [1.08, 119, 231]
+        - [1.28, 117, 226]
+        - [1.5, 119, 230]
+        - [1.7, 118, 227]
+      fx:
+      - {k: rainx, n: 120, big: 1.4}
 - kind: screen
   place: glade
   speaker: ding
@@ -101,26 +498,134 @@ scenes:
   voice_level: 1.0
   look: Крупно. Дин Линдан опускается на второе колено. На слове «уходи» молния, и картинка сменяется.
   sfx:
+  - {sound: 'single deep dramatic hit, low boom', at: 1.36, level: 11, dur: 1.0}
   - sound: close lightning strike, sharp thunder crack
-    at:
-      word: уходи
-    level: 9.0
+    at: {word: уходи!}
+    level: 9
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: begs
+    params:
+      place: glade_n
+      load: {place: glade}
+      fg: false
+      cam:
+      - - 0
+        - close:d
+        - 0
+        - io
+        - {k: 0.62, dx: 9, dy: 44}
+      - - 0.05
+        - close:d
+        - 1.1
+        - io
+        - {k: 0.67, dx: 9, dy: 46}
+      cast:
+      - id: ding_top
+        as: d
+        talk: 1
+        x: 140
+        gy: 330
+        dir: -1
+        pose: kneelA1
+        poses:
+        - [0.5, kneelA1+hr=0.2+hp=0.5, 0.4]
+        emo: sad
+        tears: 1
+        look: [-0.9, 0.0]
+        shiver:
+        - [0, 0.5]
+        ord: 330
+      props:
+      - {k: fistA, img: beast_hand, held: d, s: 0.95, dy: 11, ord: 329}
+      fx:
+      - {k: rainx, scr: 1, big: 2, n: 80}
+      then:
+      - at: 1.14
+        place: glade_n
+        load: {place: glade}
+        fg: false
+        cam:
+        - - 0
+          - {x: 134, y: 196, z: 1.12}
+        - - 1.2
+          - {x: 137, y: 200, z: 1.28}
+          - 0.9
+          - io
+        flash: 2.08
+        cast:
+        - id: ding_top
+          as: d
+          talk: 1
+          dir: -1
+          pose: kneelA1
+          poses:
+          - [1.26, kneelA2, 0.12]
+          way:
+          - [1.1, 140, 330, 0.27]
+          - [3, 140, 330, 0.27]
+          emo: shout
+          tears: 1
+          look: [-0.9, 0.0]
+          shiver:
+          - [0, 0.6]
+          ord: 330
+        - {id: zheng_dongming, as: zh, x: 264, gy: 312, s: 0.2, dir: 1, pose: lie, emo: sleep, ord: 320}
+        props:
+        - {k: fistA, img: beast_hand, held: d, s: 0.95, dy: 11, ord: 319}
+        fx:
+        - {k: mudburst, x: 140, y: 332, t: 1.36}
+        - k: bolt
+          x0: 236
+          y0: -30
+          x1: 246
+          y1: 262
+          t: {word: уходи!, shift: 0.02}
+          g: 0.6
+          z: back
+        - {k: rainx, splash: 330, big: 1.4, n: 130}
 - kind: screen
   place: machine
   speaker: child
   text: Учитель, не надо!
   voice_direct: A young pupil begs in the rain, thin and clear, an echo of many voices behind.
-  look: 'Вспышка памяти, общий. Та же ночь, что в серии 6: ливень, круглая машина, десять тысяч учеников на коленях. Крупнее всего ближний, мальчишка в
-    красной шапке, он тянет к нам руки.'
+  look: 'Вспышка памяти, общий. Та же ночь, что в серии 6: ливень, круглая машина, десять тысяч учеников на коленях. Крупнее всего ближний, мальчишка в красной шапке, он тянет к нам руки.'
   sfx:
-  - sound: heavy rain on stone, thousands of voices whisper far away
-    level: 9.0
+  - {sound: 'heavy rain on stone, thousands of voices whisper far away', level: 9}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: ten
+    params:
+      place: machine
+      fg: false
+      flash: 0.0
+      cam:
+      - - 0
+        - {x: 135, y: 258, z: 1.42}
+      - - 0.04
+        - {x: 135, y: 264, z: 1.66}
+        - 1.4
+      cast:
+      - id: redboyA
+        as: b
+        talk: 1
+        x: 135
+        gy: 470
+        s: 0.5
+        dir: front
+        pose: stand+backHandN+backHandF+hp=0.2
+        poses:
+        - [0.5, stand+backHandN+backHandF+hp=0.1+hr=0.06, 0.4]
+        - [1.0, stand+backHandN+backHandF+hp=0.25+hr=-0.05, 0.4]
+        emo: fear
+        tears: 1
+        look: cam
+        ord: 356
+      props:
+      - {k: redhatA, who: b, ord: 357}
+      - {k: reachA, who: b, t: 0.02, dur: 0.45, size: 124, dx: 66, dy: 24, ord: 360}
+      fx:
+      - {k: rainx, splash: 330, big: 1.5, n: 220}
 - kind: screen
   place: machine
   text: В тот раз он обернулся поздно.
@@ -131,12 +636,55 @@ scenes:
   look: 'Крупно. Рука опускает рычаг, белая вспышка. Второй кадр, тоже крупно: та же красная шапка лежит в луже, за ней до горизонта мокрые пустые плащи.'
   sfx:
   - sound: heavy switch thrown, a huge machine starts
-    at:
-      word: раз
-    level: 9.0
+    at: {word: раз}
+    level: 9
+  - sound: single deep dramatic hit, low boom
+    at: {word: поздно.}
+    level: 11
+    dur: 1.4
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: lever
+    params:
+      place: machine
+      fg: false
+      blur: 1.4
+      cam: {x: 135, y: 221, z: 1}
+      flash: 0.58
+      cast: []
+      props:
+      - k: leverA
+        t: {word: раз}
+      fx:
+      - {k: rainx, splash: 330, big: 1.4, n: 180}
+      then:
+      - at: 0.62
+        place: machine_eA
+        load: {place: machine}
+        fg: false
+        cam:
+        - - 0
+          - {x: 174, y: 268, z: 2.1}
+        - - 0.74
+          - {x: 135, y: 228, z: 1.04}
+          - 1.6
+          - io
+        cast: []
+        props:
+        - {k: robeA, x: 105, y: 278, s: 0.95, flat: 0.5, turn: 0.95, ord: 300}
+        - {k: redhatA, x: 196, y: 288, s: 0.62, rot: -0.5, ord: 400}
+        fx:
+        - {k: dimA, z: back, c: '#7488c8'}
+        - k: dimA
+          z: back
+          c: '#33407c'
+          a:
+          - [0, 0]
+          - [1.38, 1, 0.08]
+        - {k: cloaksA, z: back, y1: 290}
+        - {k: pondA, x: 192, y: 302, w: 58, z: mid}
+        - {k: pelt, x: 194, y: 266, n: 8, r: 16}
+        - {k: rainx, splash: 300, big: 1.4, n: 200}
 - kind: screen
   place: glade
   speaker: master
@@ -146,11 +694,72 @@ scenes:
   pause_after: 1.0
   look: Крупно. Мертвец стоит под дождём, цветок в пальцах, улыбки больше нет. Тишина. Он медленно оборачивается, пока ещё не поздно.
   sfx:
-  - sound: heartbeat, twice, very close
-    level: 10.0
+  - {sound: 'rain falls on leaves, soft', at: 0, level: 18, dur: 23.6, loop: true}
+  - {sound: 'heartbeat, twice, very close', at: 0.1, level: 10, music_stop: 1}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: weak
+    params:
+      place: glade_n
+      load: {place: glade}
+      fg: false
+      blur: 1.2
+      flash: 0.0
+      cam:
+      - - 0
+        - {x: 134, y: 183, z: 1.28}
+      - - 0.05
+        - {x: 132, y: 180, z: 1.4}
+        - 2.3
+      - - 2.42
+        - {x: 131, y: 175, z: 1.44}
+        - 0.8
+        - io
+      cast:
+      - id: liyao_b
+        as: ly
+        lead: legs
+        talk: 1
+        x: 148
+        gy: 742
+        s: 0.92
+        dir: -1
+        dirs:
+        - [2.42, 1, 0.72]
+        noshadow: 1
+        holds:
+        - [0, flowerA, N]
+        - [1.62, null]
+        pose: stand+flowN+hr=0.04+hp=0.15+backHandF
+        poses:
+        - [0.16, stand+flowN+hr=0.14+hp=0.5+cr=0.05+backHandF, 0.4]
+        - [0.62, stand+flowN+hr=-0.06+hp=0.1+cr=-0.03+backHandF, 0.18]
+        - [1.0, stand+flowN+hr=0.16+hp=0.6+cr=0.06+backHandF, 0.45]
+        - [1.5, stand+dropN+hr=0.14+hp=0.5+cr=0.05+backHandF, 0.14]
+        - [2.34, stand+hangN+hangF+hr=0.02+hp=0.35, 0.6]
+        emo: smile
+        emos:
+        - [0.12, tired, 0.45]
+        - [0.6, wryA, 0.16]
+        - [1.3, sad, 0.3]
+        - [2.4, quietA, 0.45]
+        look:
+        - - 0
+          - [-0.8, 0.2]
+        - - 1.62
+          - [-0.6, 0.9]
+        - [2.42, fwd]
+        ord: 500
+      props:
+      - {k: tumbleA, who: ly, t: 1.62, s: 0.92, vx: -24, ord: 501}
+      fx:
+      - k: eyesA
+        who: ly
+        a:
+        - [0, 0.42]
+        - [2.45, 0.42]
+        - [2.5, 1.25, 0.65]
+      - {k: rainx, scr: 1, big: 2, n: 80}
 - kind: screen
   place: glade
   speaker: master
@@ -158,11 +767,120 @@ scenes:
   voice_direct: Not loud, terrible, a legend has woken up.
   look: Общий, снизу. Он идёт обратно, лужи вокруг его ног разбегаются. Глаза горят голубым. Зверь поворачивает голову.
   sfx:
-  - sound: epic war drum, gong and a low choir
-    level: 8.0
+  - {sound: 'epic war drum, gong and a low choir', level: 8}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: back
+    params:
+      place: glade_dA
+      load: {place: glade}
+      fg: false
+      cam:
+      - - 0
+        - {x: 138, y: 206, z: 1.04}
+      - - 0.05
+        - {x: 138, y: 202, z: 1.12}
+        - 2.1
+      cast:
+      - id: liyao_b
+        as: ly
+        lead: all
+        talk: 1
+        dir: 1
+        gait: walk
+        pose: stand+hangN+hangF+hp=0.3
+        emo: focus
+        way:
+        - [0, 48, 384, 0.325]
+        - [2.2, 126, 376, 0.325]
+        ord: 500
+      - {id: ding_top, as: d, x: 230, gy: 322, s: 0.17, dir: -1, pose: kneelA2, emo: shock, look: ly, ord: 322}
+      props:
+      - k: beast
+        img: beast_up_open
+        x: 168
+        y: 240
+        s: 1.06
+        under: mid
+        rot:
+        - [0, 0.03]
+        - [0.72, -0.08, 0.4]
+        look:
+        - [0, 0.5, 0.8]
+        - [0.64, -0.95, 0.7]
+      - {k: fistA, img: beast_hand, held: d, s: 0.52, dy: 6, ord: 321}
+      fx:
+      - {k: puddlesA, who: ly, z: mid}
+      - {k: powerA, who: ly, z: mid}
+      - {k: rainx, splash: 330, n: 170}
+      then:
+      - at: 0.62
+        place: glade_n
+        load: {place: glade}
+        fg: false
+        blur: 0.8
+        cam:
+        - - 0.62
+          - {x: 135, y: 221, z: 1}
+        - - 0.64
+          - {x: 137, y: 216, z: 1.09}
+          - 1.6
+        cast:
+        - id: liyao_b
+          as: ly
+          dir: back
+          gait: walk
+          noshadow: 1
+          pose: stand+hangN+hangF
+          way:
+          - [0.62, 62, 640, 0.62]
+          - [2.3, 74, 628, 0.62]
+          ord: 500
+        props:
+        - k: beast
+          img: beast_up_open
+          x: 168
+          y: 474
+          s: 2.3
+          under: mid
+          look:
+          - [0, 0.7, 0.9]
+          - [0.95, -0.95, 0.55]
+        fx:
+        - {k: redlook, x: 160, y: 162, t: 0.95, r: 70, dur: 9, a: 0.55}
+        - {k: rainx, n: 120, big: 1.4}
+      - at: 2.14
+        place: glade_n
+        load: {place: glade}
+        fg: false
+        blur: 1.2
+        cam: {x: 130, y: 190, z: 1.3}
+        cast:
+        - id: liyao_b
+          as: ly
+          lead: eyes
+          talk: 1
+          dir: 1
+          noshadow: 1
+          air: 1
+          way:
+          - [2.0, 145, 700, 0.84]
+          - [2.3, 145, 709, 0.85]
+          - [2.55, 147, 731, 0.878]
+          - [2.8, 150, 758, 0.91]
+          - [3.05, 150, 767, 0.935]
+          - [3.35, 148, 775, 0.955]
+          - [3.8, 148, 790, 0.976]
+          pose: stand+hangN+hangF+hp=0.4+tc=-0.12
+          poses:
+          - [2.36, stand+hangN+hangF+hp=0.6+hr=0.06+cr=0.05+tc=0.14, 0.5]
+          - [2.9, stand+hangN+hangF+hp=0.5+hr=0.03+cr=0.0+tc=0.0, 0.7]
+          emo: quietA
+          look: fwd
+          ord: 330
+        fx:
+        - {k: dimA, z: back, c: '#5a69ac'}
+        - {k: rainx, scr: 1, big: 2, n: 80}
 - kind: screen
   place: forge
   text: Помните девяносто мечей из лавки?
@@ -170,11 +888,99 @@ scenes:
   voice_level: 1.0
   look: Общий. Ночная поляна у лавки. Стальной шар дрожит, раскрывается, как цветок, и девяносто мечей один за другим взлетают в небо.
   sfx:
-  - sound: ninety blades slide out and rise into the sky, singing metal
-    level: 7.0
+  - {sound: 'cold metal crystal gripped, small clink', at: 0.45, level: 8}
+  - {sound: 'ninety blades slide out and rise into the sky, singing metal', at: 0.98, level: 7}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: ball
+    params:
+      place: forge
+      fg: false
+      cam:
+      - - 0
+        - {x: 91, y: 205, z: 1.5}
+      - - 0.02
+        - {x: 93, y: 203, z: 1.53}
+        - 0.95
+      cast:
+      - id: liyao
+        as: ly
+        x: 110
+        gy: 324
+        s: 0.217
+        dir: 1
+        hold: hammer
+        emo: focus
+        look: down
+        pose: stand+swingN+tongsF+cr=0.2
+        poses:
+        - [0.36, hitB, 0.1]
+        - [0.6, stand+swingN+tongsF+cr=0.2, 0.3]
+        ord: 312
+      - id: master
+        as: sh
+        ghost: true
+        x: 71
+        gy: 318
+        s: 0.25
+        dir: 1
+        emo: smile
+        look: down
+        pose: stand+swingN+backHandF+hr=0.12
+        poses:
+        - [0.36, stand+hit0N+backHandF+cr=0.16+hr=0.2, 0.1]
+        - [0.6, stand+swingN+backHandF+hr=0.12, 0.3]
+        ord: 290
+      props:
+      - {k: pic, img: forge_anvil, x: 60, y: 258, ord: 310}
+      - k: workB
+        x: 152
+        y: 263
+        hits: [0.46]
+        ord: 311
+      - {k: heapB, x: 34, y: 352, w: 52, h: 44, n: 40, ord: 330}
+      - {k: heapB, x: 168, y: 372, w: 46, h: 30, n: 26, seed: 7, ord: 331}
+      fx:
+      - {k: coldmist, at: sh.chest, r: 60, z: mid, a: 0.7}
+      - {k: memory, a: 0.8}
+      then:
+      - at: 0.96
+        place: forge
+        fg: false
+        cam:
+        - - 0.96
+          - {x: 93, y: 203, z: 1.62}
+        - - 0.98
+          - {x: 92, y: 204, z: 1.5}
+          - 0.4
+          - o2
+        - - 1.4
+          - {x: 91, y: 196, z: 1.5}
+          - 1.1
+          - io
+        cast: []
+        props:
+        - k: glowB
+          x: 97
+          y: 322
+          r: 150
+          flat: 0.34
+          c: '#4fa8ff'
+          a:
+          - [0.96, 0.16]
+          - [1.3, 0.62]
+          - [2.1, 0.5]
+          - [2.55, 0.15]
+          ord: 300
+        - k: ballB
+          x: 97
+          y: 252
+          from: 0.8
+          t: 1.02
+          go: [1.24, 2.34]
+          floor: 304
+          ord: 310
+        fx: []
 - kind: screen
   place: glade
   speaker: master
@@ -183,46 +989,300 @@ scenes:
   voice_level: 2.0
   pause_after: 1.2
   cuts: 1
-  look: 'Общий, снизу. Чёрное небо, в нём кругом стоят девяносто мечей, все остриём вниз. Крупнее всего мертвец в теле Ли Яо, правая рука поднята. Второй
-    кадр: он опускает руку, и девяносто мечей стеной летят вниз, прямо на нас.'
+  look: 'Общий, снизу. Чёрное небо, в нём кругом стоят девяносто мечей, все остриём вниз. Крупнее всего мертвец в теле Ли Яо, правая рука поднята. Второй кадр: он опускает руку, и девяносто мечей стеной
+    летят вниз, прямо на нас.'
   sfx:
   - sound: great sword raised, blade rings
-    at:
-      word: чинили
-    level: 9.0
+    at: {word: чинили}
+    level: 9
   - sound: close lightning strike, sharp thunder crack
-    at:
-      word: бьём
-    level: 9.0
+    at: {word: бьём}
+    level: 9
+    dur: 2.0
   - sound: ninety blades fall from the sky like rain, a rising metal scream
-    at:
-      word: бьём
-      edge: end
-      shift: 0.15
-    level: 7.0
+    at: {word: бьём, edge: end, shift: 0.0}
+    level: 7
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: ring
+    params:
+      place: glade
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 232, z: 1.1}
+      - - 0.05
+        - {x: 135, y: 226, z: 1.14}
+        - 0.9
+      - - {word: чинили, shift: 0.1}
+        - {x: 135, y: 218, z: 1.22}
+        - 1.3
+        - io
+      cast:
+      - id: liyao_b
+        as: ly
+        x: 126
+        gy: 566
+        s: 0.55
+        dir: 1
+        lead: all
+        talk: 1
+        emo: calm
+        noshadow: 1
+        pose: lowB+hangN+backHandF
+        poses:
+        - - {word: чинили, shift: -0.16}
+          - lowB+skyN+backHandF
+          - 0.3
+        - - {word: бьём, shift: -0.34}
+          - lowB+sky2N+backHandF
+          - 0.2
+        - - {word: бьём, shift: -0.1}
+          - lowB+skyfN+backHandF
+          - 0.07
+        - - {word: бьём, shift: -0.02}
+          - stand+slamN+backHandF
+          - 0.11
+        emos:
+        - - {word: чинили, shift: 0.1}
+          - smirk
+          - 0.3
+        - - {word: бьём, shift: -0.3}
+          - shout
+          - 0.2
+        look: up
+        ord: 400
+      - id: master
+        as: sh
+        ghost: true
+        a: 0.7
+        x: 178
+        gy: 722
+        s: 0.76
+        dir: 1
+        noshadow: 1
+        emo: calm
+        look: up
+        pose: lowB+hangN+backHandF
+        poses:
+        - - {word: чинили, shift: -0.12}
+          - lowB+skyGN+backHandF
+          - 0.3
+        - - {word: бьём, shift: -0.3}
+          - lowB+sky2G+backHandF
+          - 0.2
+        - - {word: бьём, shift: -0.1}
+          - lowB+skyfN+backHandF
+          - 0.07
+        - - {word: бьём, shift: -0.02}
+          - stand+slamN+backHandF
+          - 0.11
+        emos:
+        - - {word: чинили, shift: 0.1}
+          - smile
+          - 0.3
+        - - {word: бьём, shift: -0.3}
+          - shout
+          - 0.2
+        ord: 3
+      props:
+      - {k: nightB, ord: 0}
+      - k: ringB
+        x: 138
+        y: 184
+        rx: 120
+        ry: 34
+        L: 38
+        t: 0.0
+        ring:
+        - {word: чинили, shift: 0.12}
+        - 0.7
+        fast: 1.41
+        up: [1.95, 0.28, 16]
+        fall: {word: бьём, shift: 0.1}
+        ord: 2
+      - {k: canopyB, ord: 4}
+      fx:
+      - k: ring
+        at: ly.handR
+        r: 120
+        flat: 0.36
+        t: {word: чинили, shift: 0.12}
+        dur: 0.7
+      - {k: rainx, n: 130, scr: 1}
+      - k: bolt
+        x0: 210
+        y0: -10
+        x1: 236
+        y1: 190
+        t: {word: бьём}
+      then:
+      - at: {word: бьём, shift: 0.17}
+        place: glade
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - {k: nightB, ord: 0}
+        fx:
+        - {k: raysB, x: 138, y: 176, t: 2.42, a: 0.6}
+        - {k: wallB, x: 138, y: 176, t: 2.4, dur: 1.16}
 - kind: screen
   place: glade
   speaker: ding
   text: Ничего себе дедушка…
   voice_direct: Whispers, forgets to be afraid.
   pause_after: 0.4
-  look: 'Общий. Белая вспышка, земля подпрыгивает. Потом зверь лежит, пришпиленный к земле за шкуру: девяносто рукояток торчат по всему его контуру, ни
-    одна не задела спящих. Дин Линдан сидит в грязи с открытым ртом, целая.'
+  look: 'Общий. Белая вспышка, земля подпрыгивает. Потом зверь лежит, пришпиленный к земле за шкуру: девяносто рукояток торчат по всему его контуру, ни одна не задела спящих. Дин Линдан сидит в грязи с
+    открытым ртом, целая.'
   sfx:
-  - sound: ninety heavy blades hit the ground in one long wave
-    at: 0.02
-    level: 6.0
-  - sound: the giant falls, long rumble, mud splash
-    at:
-      word: Ничего
-      shift: 0.5
-    level: 10.0
+  - {sound: ninety heavy blades hit the ground in one long wave, at: 0.02, level: 6}
+  - {sound: 'the giant falls, long rumble, mud splash', at: 0.54, level: 8}
+  - {sound: 'cold metal crystal gripped, small clink', at: 1.0, level: 8}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: pinned
+    params:
+      place: glade_n
+      load: {place: glade}
+      flash: 0.0
+      cam:
+      - - 0
+        - {x: 138, y: 206, z: 1.04}
+      - - 0.05
+        - {x: 137, y: 205, z: 1.08}
+        - 0.45
+      - - 0.54
+        - {x: 130, y: 202, z: 1.2}
+        - 0.6
+        - o2
+      - - 1.2
+        - {x: 126, y: 202, z: 1.25}
+        - 0.55
+        - io
+      - - 1.76
+        - close:d
+        - 0
+        - io
+        - {k: 0.72, dx: 8, dy: 4}
+      - - 1.78
+        - close:d
+        - 0.6
+        - io
+        - {k: 0.8, dx: 8, dy: 4}
+      - - 2.38
+        - {x: 134, y: 204, z: 1.2}
+      - - 2.4
+        - {x: 142, y: 199, z: 1.34}
+        - 0.6
+        - o2
+      cast:
+      - id: liyao_b
+        as: ly
+        x: 62
+        gy: 352
+        dir: 1
+        lead: all
+        pose: stand+slamN+backHandF
+        emo: calm
+        poses:
+        - [1.25, foreign+backHandN+backHandF, 0.5]
+        emos:
+        - [1.9, pleasedB, 0.3]
+        look:
+        - [0, fwd]
+        - [1.9, d]
+        ord: 352
+      - id: ding_top
+        as: d
+        x: 114
+        gy: 346
+        s: 0.27
+        dir: 1
+        pose: kneel
+        poses:
+        - [0.54, sitback, 0.16]
+        emo: shock
+        talk: 1
+        look:
+        - [0, up]
+        - [0.9, fwd]
+        - - {word: дедушка, shift: -0.15}
+          - back
+        emos:
+        - [0.8, awe, 0.2]
+        dirs:
+        - - {word: дедушка, shift: -0.1}
+          - -1
+          - 0.3
+        way:
+        - [0, 114, 346]
+        - [1.74, 114, 346]
+        - [2.08, 101, 346]
+        ord: 346
+      - {id: zheng_dongming, as: zh, x: 255, gy: 351, s: 0.23, dir: 1, pose: lie, emo: sleep, ord: 349}
+      props:
+      - k: standB
+        x: 172
+        yk:
+        - [0, 276]
+        - [0.06, 276]
+        - [0.28, 264, o]
+        - [0.38, 264]
+        - [0.56, 354, i2]
+        sk:
+        - [0, 0.94]
+        - [0.38, 0.95]
+        - [0.56, 1.06, i2]
+        rk:
+        - [0, 0.01]
+        - [0.28, -0.05, o]
+        - [0.38, -0.05]
+        - [0.56, 0.05, i2]
+        look:
+        - [0, 0.2, 0.3]
+        - [0.05, -0.1, -1]
+        pins: [0.03, 0.56]
+        untilT: 0.555
+        under: mid
+      - k: lieB
+        img: beast_lie_open
+        imgs:
+        - {t: 0.7, img: beast_lie_half}
+        - {t: 0.8, img: beast_lie}
+        - {t: 2.5, img: beast_lie_half}
+        x: 172
+        y: 278
+        s: 0.86
+        fromT: 0.556
+        jolt: [0.55, 0.5]
+        pins: [0.03, 0.78]
+        ord: 290
+      - {k: bankB, x: 172, y: 332, w: 128, h: 22, t: 0.55, dur: 0.2, ord: 296}
+      - k: fieldB
+        n: 24
+        x0: 18
+        x1: 262
+        y0: 332
+        y1: 341
+        k0: 0.8
+        k1: 0.95
+        holes:
+        - [36, 88]
+        T: [0.03, 0.74]
+        ord: 300
+      - k: fieldB
+        pts:
+        - [172, 370, 0.1, 88, 0.62]
+        T: [1.0, 1.0]
+        last: 1
+        ord: 500
+      - {k: mudB, x: 176, y: 328, w: 118, h: 118, t: 0.545, dur: 0.8, n: 22, near: 9, ord: 345}
+      fx:
+      - {k: mudburst, x: 172, y: 371, w: 30, n: 22, t: 1.0, dur: 0.5}
+      - {k: dust, x: 172, y: 330, w: 210, h: 30, n: 26, t: 0.56, dur: 1.1, v: 1.2}
+      - {k: redlook, x: 172, y: 169, t: 2.5, r: 36, dur: 3, a: 0.7}
+      - {k: rainx, n: 130, splash: 330}
 - kind: screen
   place: glade
   speaker: master
@@ -230,32 +1290,266 @@ scenes:
   voice_direct: Grumbles, embarrassed, pleased with himself.
   pause_after: 0.9
   cuts: 1
-  look: 'Крупно. Мертвец отряхивает ладони. За его плечом в темноте ледяной глаз ещё не погас. Второй кадр: зрачок выпускает последний красный луч, и луч
-    бьёт его в лоб.'
+  look: 'Крупно. Мертвец отряхивает ладони. За его плечом в темноте ледяной глаз ещё не погас. Второй кадр: зрачок выпускает последний красный луч, и луч бьёт его в лоб.'
   sfx:
+  - {sound: 'wet tentacle slap, comic', at: 0.16, level: 11}
+  - {sound: 'wet tentacle slap, comic', at: 0.53, level: 12}
+  - {sound: 'low growl of a giant beast, very close', at: 2.05, level: 11, dur: 0.8}
   - sound: eerie low beam hum, sharp stab
-    at:
-      word: Доволен
-      edge: end
-      shift: 0.1
-    level: 7.0
+    at: {word: Доволен, edge: end, shift: 0.0}
+    level: 7
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: spas
+    params:
+      place: glade_n
+      load: {place: glade}
+      cam:
+      - - 0
+        - mid:ly
+        - 0
+        - io
+        - {k: 0.96, dx: -28, dy: 6}
+      - - 0.05
+        - mid:ly
+        - 2.4
+        - io
+        - {k: 1.06, dx: -32, dy: 8}
+      cast:
+      - id: liyao_b
+        as: ly
+        x: 110
+        gy: 326
+        dir: -1
+        lead: eyes
+        talk: 1
+        emo: grumbleB
+        pose: stand+clap0N+clap0F
+        poses:
+        - [0.1, stand+clap1N+clap1F, 0.07]
+        - [0.21, stand+clap0N+clap0F, 0.15]
+        - [0.47, stand+clap1N+clap1F, 0.07]
+        - [0.6, stand+clap0N+clap0F, 0.18]
+        - [1.1, stand+hipN+hipF, 0.3]
+        - - {word: Доволен, shift: -0.12}
+          - stand+heartN+hipF
+          - 0.28
+        emos:
+        - [1.2, pleasedB, 0.3]
+        - - {word: Доволен, shift: 0.3}
+          - smirk
+          - 0.2
+        look:
+        - [0, down]
+        - [1.2, up]
+        - - {word: Доволен, shift: -0.1}
+          - down
+        ord: 330
+      props:
+      - k: lieB
+        img: beast_lie_half
+        imgs:
+        - {t: 2.1, img: beast_lie_open}
+        x: 141
+        y: 210
+        s: 0.33
+        under: mid
+        pins: [-3, -2]
+        soft: 0.4
+      fx:
+      - k: puffB
+        at: ly.handN
+        dx: -6
+        dy: -3
+        hits: [0.17, 0.54]
+        r: 17
+      - {k: redlook, x: 141, y: 168, t: -1, r: 24, dur: 9, a: 0.6}
+      - {k: rainx, n: 90, scr: 1, big: 1.6}
+      then:
+      - at: {word: Доволен, shift: 0.28}
+        place: glade_n
+        load: {place: glade}
+        cam:
+        - - 2.44
+          - {x: 134, y: 197, z: 1.46}
+        - - 2.5
+          - {x: 131, y: 187, z: 1.62}
+          - 0.8
+          - io
+        cast:
+        - id: liyao_b
+          as: ly
+          x: 108
+          gy: 332
+          dir: 1
+          lead: eyes
+          talk: 1
+          emo: smirk
+          pose: foreign+heartN+hangF
+          poses:
+          - [2.76, stand+flingN+flingF+cr=-0.3+hr=-0.42, 0.12]
+          emos:
+          - [2.62, shock, 0.06]
+          - [2.74, pierceB, 0.06]
+          look: fwd
+          ord: 330
+        props:
+        - k: lieB
+          img: beast_lie_open
+          x: 200
+          y: 264
+          s: 0.76
+          ord: 290
+          pins: [-3, -2]
+        - {k: bankB, x: 200, y: 318, w: 110, h: 22, ord: 292}
+        - {k: fieldB, n: 16, x0: 118, x1: 262, y0: 318, y1: 326, k0: 0.74, k1: 0.86, seed: 3, ord: 300}
+        fx:
+        - k: rayB
+          from: [200, 168]
+          at: ly.eyes
+          dx: 1
+          dy: -4
+          t: 2.69
+          w: 4
+          dur: 0.5
+        - {k: redhit, at: ly.eyes, t: 2.74, r: 20}
+        - {k: redlook, x: 200, y: 168, t: -1, r: 46, dur: 9, a: 0.7}
+        - {k: rainx, n: 100}
 - kind: screen
   place: corridor
   text: Но глаз успел ударить. Внутрь.
   voice_direct: Fast and tense, short sentences like steps.
   pause_after: 1.2
-  look: Общий. Коридор в голове. Крупнее всего открытая дверь «ЛИ ЯО», на пороге без сил лежит маленький Ли Яо. Издалека на него катится чёрная волна и
-    срывает двери с петель.
+  look: Общий. Коридор в голове. Крупнее всего открытая дверь «ЛИ ЯО», на пороге без сил лежит маленький Ли Яо. Издалека на него катится чёрная волна и срывает двери с петель.
   sfx:
-  - sound: black wave rolls through a corridor, doors torn off one by one
-    at: 0.4
-    level: 6.0
+  - {sound: 'black wave rolls through a corridor, doors torn off one by one', at: 0.4, level: 8}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: wave
+    params:
+      place: glade_n
+      load: {place: glade}
+      fg: false
+      blur: 1
+      cam:
+      - - 0
+        - {x: 137, y: 238, z: 1.3}
+      - - 0.05
+        - {x: 140, y: 268, z: 4.4}
+        - 0.45
+        - i2
+      cast:
+      - {id: liyao_b, as: ly, light: void, lead: eyes, noshadow: 1, x: 135, gy: 504, s: 0.56, dir: -1, pose: stand+flingN+flingF+cr=-0.22+hr=-0.3, emo: shock, ord: 100}
+      - {id: liyao_bb, as: small, x: 153, gy: 299, s: 0.092, dir: -1, noshadow: 1, nosword: 1, light: face, pose: flatB, emo: tired, ord: 102}
+      props:
+      - {k: hollowA, x: 139, y: 256, r: 66, ord: 101}
+      fx:
+      - k: rayB
+        from: [270, 168]
+        at: ly.chest
+        dx: 0
+        dy: 0
+        t: -0.2
+        w: 4
+        dur: 0.75
+      - {k: rainx, n: 120, big: 1.4}
+      then:
+      - at: 0.46
+        place: corridor
+        fg: false
+        cam:
+        - - 0.46
+          - {x: 147, y: 226, z: 1.06}
+        - - 0.48
+          - {x: 151, y: 221, z: 1.27}
+          - 0.9
+          - o2
+        - - 2.4
+          - {x: 146, y: 222, z: 1.22}
+          - 1.4
+          - io
+        cast:
+        - id: liyao_bb
+          as: ly
+          x: 194
+          gy: 306
+          s: 0.205
+          dir: -1
+          pose: flatB
+          emo: tired
+          poses:
+          - [0.6, headB, 0.3]
+          - [1.3, pressB, 0.45]
+          - [2.05, kneesB+hr=0.2, 0.5]
+          - [3.42, cowerB, 0.36]
+          emos:
+          - [0.8, worry, 0.2]
+          - [2.1, fear, 0.2]
+          look:
+          - [0, down]
+          - [0.65, fwd]
+          ord: 350
+        props:
+        - k: waveB
+          d:
+          - [0.4, 0.42]
+          - [0.9, 0.55]
+          - [1.8, 0.72]
+          - [2.7, 0.92]
+          - [3.4, 1.08]
+          - [4.0, 1.24]
+          doors:
+          - [0.56, 0.85]
+          - [0.7, 1.62]
+          - [0.92, 2.42]
+          lum: 1.5
+          crest: 0.85
+          clip: [-30, -20, 167, 540]
+          ord: 10
+        - k: slitB
+          x: 104
+          y: 192
+          h:
+          - [0.46, 30]
+          - [1.5, 34]
+          - [2.0, 5]
+          w: 7
+          a:
+          - [0.46, 1]
+          - [1.6, 1]
+          - [2.05, 0]
+          ord: 11
+        - k: shadeB
+          x: 72
+          y: 136
+          w: 27
+          h: 32
+          e: 16
+          c: '#04050f'
+          a: 0.8
+          in: [0.3, 0.3]
+          ord: 12
+        - {k: shadeB, x: 48, y: 108, w: 56, h: 42, e: 14, c: '#05081f', ord: 1}
+        - {k: doorB, x: 198, y: 300, w: 88, h: 158, x0: -62, x1: 90, edge: 1, sy: 14, ord: 20}
+        - k: floodB
+          x:
+          - [0.4, -10]
+          - [1.2, 40]
+          - [2.2, 84]
+          - [3.3, 128]
+          - [4.0, 182]
+          y: 304
+          slope: -0.3
+          ord: 330
+        - k: surfB
+          wait: 1
+          x:
+          - [2.85, -60]
+          - [3.4, 24]
+          - [4.0, 118]
+          y: 326
+          h: 244
+          ord: 340
 - kind: screen
   place: corridor
   text: Мертвец мог просто отойти.
@@ -263,13 +1557,90 @@ scenes:
   voice_level: -1.0
   look: Средний. Мертвец с лампой стоит сбоку у стены, волна идёт мимо него, прямо на мальчишку. Он смотрит на лампу и ставит её на пол.
   sfx:
+  - {sound: 'cave room tone, low rumble', at: 0, level: 20, dur: 7.2, loop: true}
   - sound: old lamp is put on the floor, soft click
-    at:
-      word: отойти
-    level: 10.0
+    at: {word: отойти, shift: 0.1}
+    level: 10
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: aside
+    params:
+      place: corridor
+      fg: false
+      cam:
+      - - 0
+        - {x: 140, y: 243, z: 1.1}
+      - - 0.05
+        - {x: 140, y: 243, z: 1.2}
+        - 1.9
+        - io
+      - - 2.05
+        - {x: 146, y: 243, z: 1.22}
+        - 0.6
+        - io
+      cast:
+      - id: liyao_bb
+        as: ly
+        x: 183
+        gy: 304
+        s: 0.195
+        dir: -1
+        pose: cowerB
+        emo: fear
+        look: fwd
+        poses:
+        - [0.75, kneesB+hr=0.1, 0.5]
+        - [1.95, cowerB, 0.35]
+        ord: 310
+      - id: master
+        as: sh
+        x: 116
+        gy: 334
+        s: 0.28
+        dir: 1
+        pose: stand
+        emo: worry
+        look:
+        - [0, ly]
+        - [0.85, down]
+        - [2.1, ly]
+        hold: null
+        holds:
+        - [0, lamp]
+        - [1.92, null]
+        poses:
+        - [0.8, stand+liftN, 0.3]
+        - [1.42, squat+setN, 0.4]
+        - [2.1, stand+openF+cr=0.34+hr=-0.2, 0.22]
+        emos:
+        - [0.9, calm, 0.3]
+        - [2.0, proudB, 0.2]
+        way:
+        - [0, 116, 334]
+        - [2.14, 116, 334]
+        - [2.72, 160, 330]
+        ord: 400
+      props:
+      - {k: doorB, x: 194, y: 298, w: 82, h: 146, x0: -240, x1: 100, sy: 14, ord: 2}
+      - k: surfB
+        x:
+        - [0, -4]
+        - [0.9, 22]
+        - [1.8, 66]
+        - [2.67, 122]
+        y: 328
+        h: 262
+        ord: 300
+      - k: floodB
+        x:
+        - [-0.6, 0]
+        - [0.6, 60]
+        - [1.6, 122]
+        - [2.67, 214]
+        y: 300
+        slope: -0.42
+        ord: 320
+      - {k: lamp, x: 163, y: 308, fromT: 1.92, ord: 401}
 - kind: screen
   place: corridor
   speaker: master
@@ -280,17 +1651,138 @@ scenes:
   cuts: 1
   look: Общий, главный кадр. Старик встаёт в дверях «ЛИ ЯО» спиной к мальчишке и раскидывает руки, как в первой серии на рельсах. Чёрная волна во весь кадр.
   sfx:
-  - sound: deep calm low swell, held breath
-    level: 8.0
+  - {sound: 'deep calm low swell, held breath', at: 0.0, level: 8}
   - sound: dark wave crashes, then absolute silence
-    at:
-      word: Занято
-      edge: end
-      shift: 0.2
-    level: 6.0
+    at: {word: Занято, edge: end, shift: 0.1}
+    level: 6
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: taken
+    params:
+      place: corridor
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1.12}
+      - - 0.02
+        - {x: 135, y: 217, z: 1.2}
+        - 0.36
+      cast:
+      - id: master
+        as: sh
+        x: 138
+        gy: 330
+        s: 0.255
+        dir: back
+        pose: stand
+        poses:
+        - [0.02, fullB, 0.2]
+        ord: 300
+      - {id: liyao_bb, as: ly, x: 92, gy: 430, s: 0.27, dir: back, pose: kneel, ord: 420}
+      props:
+      - {k: doorB, x: 135, y: 330, w: 126, h: 210, x0: -150, x1: 150, edge: 2, sign: 0, floor: 0, ord: 2}
+      - k: waveB
+        x: 135
+        y: 215
+        d:
+        - [-0.5, 0.6]
+        - [0.4, 1.0]
+        lum: 2.2
+        clip: [72, 120, 126, 210]
+        ord: 3
+      fx: []
+      then:
+      - at: 0.34
+        place: corridor
+        fg: false
+        cam:
+        - - 0.34
+          - {x: 135, y: 202, z: 1.1}
+        - - 0.36
+          - {x: 135, y: 196, z: 1.19}
+          - 0.62
+          - o2
+        - - 0.98
+          - {x: 135, y: 196, z: 1.21}
+          - 0.6
+        cast:
+        - id: liyao_bb
+          as: ly
+          x: 98
+          gy: 307
+          s: 0.145
+          dir: 1
+          pose: kneel
+          emo: awe
+          look: up
+          clip: [76, 119, 118, 194]
+          noshadow: 1
+          ord: 290
+        - {id: master, as: sh, x: 135, gy: 326, s: 0.28, dir: front, talk: 1, pose: fullB, emo: proudB, ord: 300}
+        props:
+        - {k: doorB, x: 135, y: 314, w: 120, h: 196, x0: -150, x1: 150, sy: 12, ord: 2}
+        - k: glowB
+          x: 135
+          y: 205
+          r: 178
+          flat: 1.25
+          c: '#7fb0ff'
+          a:
+          - [0.34, 0.5]
+          - [0.98, 0.72]
+          - [1.5, 0.6]
+          ord: 1
+        - k: glowB
+          x: 135
+          y: 205
+          r: 170
+          flat: 1.25
+          c: '#86b6ff'
+          a:
+          - [0.34, 0.42]
+          - [0.98, 0.62]
+          - [1.5, 0.5]
+          ord: 3
+        - {k: raysB, x: 135, y: 200, t: 0.2, a: 0.5, ord: 4}
+        - k: frameB
+          x: 135
+          y: 206
+          ky: 1.42
+          r:
+          - [0.3, 160]
+          - [0.5, 138]
+          - [0.98, 108]
+          - [1.2, 126]
+          hit: 0.98
+          ord: 398
+        - k: glowB
+          x: 135
+          y: 200
+          r: 150
+          flat: 1.1
+          c: '#e6f4ff'
+          a:
+          - [0.9, 0]
+          - [0.98, 0.95]
+          - [1.24, 0]
+          ord: 397
+        - k: surfB
+          x:
+          - [0.3, -10]
+          - [0.98, 34]
+          - [1.2, 16]
+          y: 404
+          h: 330
+          ord: 400
+        - k: surfB
+          flip: 270
+          x:
+          - [0.3, -18]
+          - [0.98, 28]
+          - [1.2, 10]
+          y: 416
+          h: 316
+          ord: 401
 - kind: screen
   place: corridor
   speaker: master
@@ -299,11 +1791,75 @@ scenes:
   voice_level: -3.0
   look: Крупно. Старик ещё стоит, руки раскинуты. От пальцев к плечам он рассыпается голубыми бабочками. Он улыбается.
   sfx:
-  - sound: swarm of paper wings fluttering, tiny chimes
-    level: 9.0
+  - {sound: 'swarm of paper wings fluttering, tiny chimes', at: 0.2, level: 9}
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: crumble
+    params:
+      place: corridor
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 192, z: 1.62}
+      - - 0.05
+        - {x: 135, y: 191, z: 1.72}
+        - 1.5
+      - - 1.55
+        - {x: 134, y: 156, z: 2.7}
+        - 1.05
+        - io
+      cast:
+      - id: master
+        as: sh
+        x: 135
+        gy: 326
+        s: 0.28
+        dir: front
+        talk: 1
+        pose: fullB
+        emo: proudB
+        emos:
+        - [0.36, awedB, 0.12]
+        - [1.5, lastB, 0.4]
+        look:
+        - [0, fwd]
+        - - 0.3
+          - [-1, 0.2]
+        - - 0.9
+          - [1, 0.2]
+        - [1.5, cam]
+        ord: 300
+      props:
+      - {k: doorB, x: 135, y: 314, w: 120, h: 196, x0: -150, x1: 150, lit: 0.12, sign: 0, ord: 2}
+      - k: crumbB
+        who: sh
+        mx: -2.5
+        r: &id001
+        - [0.1, 270]
+        - [0.42, 84]
+        - [1.0, 50]
+        - [1.55, 32]
+        - [2.58, 28]
+        burst: &id002 [2.5, 0.44]
+        ord: 299
+      - k: dripB
+        t: -0.05
+        n: 30
+        x0: 62
+        x1: 208
+        hole: [112, 158]
+        y0: 96
+        y1: 250
+        floor: 326
+        ord: 310
+      fx:
+      - k: crumbflyB
+        who: sh
+        n: 340
+        n2: 150
+        v: 1.25
+        r: *id001
+        burst: *id002
 - kind: screen
   place: palm
   speaker: master
@@ -313,17 +1869,70 @@ scenes:
   pause_after: 0.5
   look: 'Деталь: ладонь. На слове «забери» мизинец белеет, остальные четыре пальца из чёрных становятся серыми. Число 57 мигает и гаснет.'
   sfx:
+  - {sound: 'rain falls on leaves, soft', at: 0, level: 18, dur: 4.5, loop: true}
   - sound: black stone turns back to skin, reversed glass ring
-    at:
-      word: забери
-    level: 8.0
+    at: {word: забери}
+    level: 8
   - sound: heartbeat, twice, very close
-    at:
-      word: Жмёт
-    level: 9.0
+    at: {word: Жмёт, edge: end, shift: 0.04}
+    level: 9
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: palm
+    params:
+      place: glade
+      fg: false
+      blur: 1.4
+      cam: {x: 135, y: 221, z: 1}
+      season:
+        icon:
+          dead:
+          - - 0
+            - [1, 1, 1, 1, 1]
+          - - {word: забери}
+            - [1, 1, 1, 1, 0]
+            - 0.3
+          deadc: black
+          greyT: {word: забери, shift: 0.3}
+          text:
+          - [0, ОСТАЛОСЬ 57 ДНЕЙ]
+          - [0.8, '']
+          - [0.9, ОСТАЛОСЬ 57 ДНЕЙ]
+          - [1.0, '']
+          - [1.1, ОСТАЛОСЬ 57 ДНЕЙ]
+          - [1.22, '']
+      cast: []
+      props:
+      - k: palmB
+        x: 134
+        y: 334
+        rise: [-0.05, 0.3]
+        days: 57
+        white: {word: забери}
+        gone: [0.8, 1.24]
+        beats:
+        - {word: Жмёт, edge: end, shift: 0.04}
+        - {word: Жмёт, edge: end, shift: 0.34}
+        curl: [1.3, 0.7]
+        ord: 500
+      fx:
+      - k: swarm
+        from: [262, 40]
+        to: [138, 274]
+        n: 34
+        t: -0.1
+        dur: 0.62
+        spread: 0.4
+        s1: 8
+        r0: 60
+        r1: 10
+      - k: oneB
+        fromT: 2.4
+        way:
+        - [2.4, 140, 264, 5]
+        - [2.6, 152, 232, 15]
+        - [3.0, 212, 116, 15]
+      - {k: rainx, n: 90}
 - kind: screen
   place: glade
   speaker: li_yao
@@ -333,19 +1942,72 @@ scenes:
   pause_after: 1.0
   look: Крупно. Ли Яо открывает глаза, обычные, карие. За плечом у него никого, позади начинают шевелиться спящие. Звук обрывается.
   sfx:
-  - sound: swarm of paper wings fluttering, tiny chimes
-    at: 0.1
-    level: 13.0
+  - {sound: 'swarm of paper wings fluttering, tiny chimes', at: 0.1, level: 13}
   - sound: single deep dramatic hit, low boom
-    at:
-      word: Дед
-      edge: end
-      shift: 0.3
-    level: 11.0
-    music_stop: true
+    at: {word: Дед, edge: end, shift: 0.3}
+    level: 11
+    music_stop: 1
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: ded
+    params:
+      place: glade_n
+      load: {place: glade}
+      fg: false
+      season:
+        icon:
+          dead: [1, 1, 1, 1, 0]
+          deadc: grey
+          greyT: null
+          text: ''
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {k: 0.78, dx: -14, dy: 6}
+      - - 0.05
+        - close:ly
+        - 1.4
+        - io
+        - {k: 0.82, dx: -22, dy: 6}
+      cast:
+      - id: liyao_bb
+        as: ly
+        x: 150
+        gy: 340
+        dir: 1
+        talk: 1
+        pose: kneelslump
+        emo: tired
+        openAt: [0.12, 0.24]
+        look:
+        - [0, fwd]
+        - [0.4, fwd]
+        dirs:
+        - [0.42, -1, 0.2]
+        emos:
+        - [0.4, worry, 0.15]
+        - [1.0, sad, 0.15]
+        ord: 340
+      - id: zheng_dongming
+        as: zh
+        x: 109
+        gy: 268
+        s: 0.04
+        dir: 1
+        pose: lie
+        emo: sleep
+        poses:
+        - [0.62, sitback, 0.4]
+        emos:
+        - [0.7, tired, 0.2]
+        soft: 0.5
+        ord: 251
+      - {id: ding_top, as: d, x: 101, gy: 268, s: 0.04, dir: 1, pose: kneel, emo: shock, soft: 0.5, ord: 252}
+      props: []
+      fx:
+      - {k: rainx, n: 110, scr: 1}
 - kind: screen
   place: glade
   text: Продолжение следует. Обещаю.
@@ -353,18 +2015,165 @@ scenes:
   voice_level: -1.0
   pause_after: 1.3
   cuts: 1
-  look: 'Общий. Ли Яо сидит под дождём среди девяноста мечей, рой тает в каплях. Второй кадр, крупно: одна бабочка отрывается от остальных и улетает вправо,
-    в темноту. Из темноты слышен чей-то глубокий первый вдох. Плашки нет: слова рассказчика и есть плашка, субтитр стоит по центру.'
+  look: 'Общий. Ли Яо сидит под дождём среди девяноста мечей, рой тает в каплях. Второй кадр, крупно: одна бабочка отрывается от остальных и улетает вправо, в темноту. Из темноты слышен чей-то глубокий
+    первый вдох. Плашки нет: слова рассказчика и есть плашка, субтитр стоит по центру.'
   sfx:
-  - sound: one tiny pair of wings, a single chime
-    at: 0.9
-    level: 11.0
+  - {sound: 'rain falls on leaves, soft', at: 0.1, level: 15, loop: 1, dur: 4.2}
+  - {sound: 'one tiny pair of wings, a single chime', at: 2.32, level: 11}
   - sound: deep first breath after a very long time
-    at:
-      word: Обещаю
-      edge: end
-      shift: 0.7
-    level: 8.0
+    at: {word: Обещаю, edge: end, shift: 0.7}
+    level: 8
   visual:
-    template: kino
-    params: {}
+    template: stage2
+    shot: last
+    params:
+      place: glade_n
+      load: {place: glade}
+      fg: false
+      season:
+        icon:
+          dead: [1, 1, 1, 1, 0]
+          deadc: grey
+          greyT: null
+          text: ''
+      cam:
+      - - 0
+        - {x: 135, y: 212, z: 1.22}
+      - - 0.05
+        - {x: 135, y: 216, z: 1.12}
+        - 1.5
+        - io
+      - - 1.6
+        - {x: 135, y: 214, z: 1.2}
+        - 1.1
+        - io
+      cast:
+      - id: liyao_bb
+        as: ly
+        x: 130
+        gy: 304
+        s: 0.27
+        dir: 1
+        pose: sitback
+        emo: sad
+        look: up
+        poses:
+        - [1.35, sit+giveB, 0.45]
+        emos:
+        - [1.9, tender, 0.4]
+        ord: 306
+      - {id: ding_top, as: d, x: 40, gy: 262, s: 0.07, dir: 1, pose: kneel, emo: worry, soft: 0.4, ord: 262}
+      - {id: zheng_dongming, as: zh, x: 54, gy: 263, s: 0.07, dir: -1, pose: sit, emo: tired, soft: 0.4, ord: 263}
+      props:
+      - k: lieB
+        x: 204
+        y: 236
+        s: 0.52
+        dark: 0.5
+        pins: [-9, -8]
+        psh: 0.55
+        breath: 0
+        ord: 255
+      - k: fieldB
+        n: 22
+        x0: 4
+        x1: 268
+        y0: 266
+        y1: 280
+        holes:
+        - [24, 66]
+        - [104, 172]
+        k0: 0.5
+        k1: 0.62
+        seed: 5
+        ord: 282
+      - k: fieldB
+        n: 11
+        x0: -4
+        x1: 274
+        y0: 292
+        y1: 318
+        k0: 0.8
+        k1: 1.0
+        holes:
+        - [56, 214]
+        seed: 8
+        ord: 300
+      - k: fieldB
+        pts:
+        - [18, 372, 0.12, 104, 0.7]
+        - [46, 394, -0.09, 112, 0.7]
+        - [254, 376, -0.12, 106, 0.7]
+        - [226, 400, 0.07, 114, 0.7]
+        ord: 430
+      - k: glowB
+        x: 136
+        y: 236
+        r: 104
+        a:
+        - [0, 0.62]
+        - [2.2, 0.34]
+        ord: 290
+      fx:
+      - k: meltB
+        x: 134
+        y: 166
+        r: 92
+        flat: 0.46
+        n: 70
+        t: [0.15, 2.1]
+        floor: 322
+      - k: oneB
+        way:
+        - [0, 200, 120, 7]
+        - [0.9, 118, 150, 8]
+        - [1.75, 176, 206, 9]
+        - [2.02, 167, 234, 9]
+        - [2.34, 167, 234, 9]
+        - [2.66, 226, 196, 10]
+        sit: [2.02, 2.34]
+      - {k: rainx, n: 150, splash: 330}
+      then:
+      - at: {word: Обещаю, shift: -0.04}
+        place: glade_n
+        load: {place: glade}
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props: []
+        fx:
+        - k: lastB
+          t0: 2.6
+          way:
+          - [2.6, 66, 250, 36]
+          - [3.1, 102, 198, 34]
+          - [3.62, 146, 226, 28]
+          - [3.86, 164, 212, 21]
+          - [4.16, 180, 216, 3]
+          - [9, 180, 216, 2]
+          pull: 3.62
+          in: 4.16
+          to: [180, 216]
+          rest: 0.62
+          gain: 2
+          ribs: 0.9
+          beats: [4.62, 4.92]
+          floor: 306
+          dep: 24
+          hh: 96
+          trees:
+          - [18, 15, 0.45, 5]
+          - [74, 10, 0.32, -4]
+          - [128, 17, 0.5, 4]
+          - [176, 9, 0.28, 3]
+          - [292, 18, 0.45, -5]
+          - [318, 10, 0.3, 3]
+          - [352, 20, 0.5, 2]
+          swords:
+          - [40, 1.0, 0.08]
+          - [104, 0.8, -0.1]
+          - [150, 1.2, 0.05]
+          - [196, 0.9, 0.12]
+          - [186, 1.1, -0.06]
+          - [328, 0.8, 0.1]
+          - [362, 1.0, -0.08]
