@@ -1,0 +1,386 @@
+# Серия 2 «Скелет». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e02
+title: Скелет
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '99'
+- '31'
+season:
+  day: '99'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 99 ДНЕЙ», чёрный большой палец
+  cover_scene: 4
+  new_art:
+  - Ли Яо-скелет, потом скелет с лицом
+  - зеркало с трещиной
+  - гора консервных банок
+  - меч носит банки, как пёс
+  - уличный пёс
+  - ресторан
+  - осьминог на голове Хэлиана
+  - Вэй Те с тетрадкой
+  caption: Мертвец спас мне жизнь. И за ночь сжёг всё мясо
+  est_sec: 62
+scenes:
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Где моё мясо?!
+  voice_direct: Wakes up, sees himself and shrieks in comic horror, voice flies up on «мясо».
+  voice_level: 1.0
+  look: 'Средний. Зеркало с трещиной почти во весь кадр. В зеркале мультяшный скелет в школьной рубашке: волосы и живые глаза Ли Яо на месте, щёк нет. На
+    слове «мясо» он хватает себя за голые рёбра.'
+  sfx:
+  - sound: bones rattle like wooden sticks, comic
+    at: 0.1
+    level: 10.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: мясо
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Сгорело. Первый раз всегда так.
+  voice_direct: Indifferent expert, like a plumber looking at a leak; dry, a tiny shrug on «всегда так».
+  look: Двое, отражение в том же зеркале. Слева за плечом скелета призрак деда, с интересом тычет голубым пальцем ему между рёбер, палец проходит насквозь.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 13.0
+  - sound: wooden xylophone, two notes on ribs, comic
+    at:
+      word: Первый
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  text: Вчера мертвец его спас. За ночь сжёг всё мясо.
+  voice_direct: Dark fairy tale told with a hidden smile, quick, a dry pause before «За ночь».
+  look: Общий. Та же комната ночью. Ли Яо спит на матрасе и светится изнутри, как уголь, от одеяла идёт пар. На слове «сжёг» он на глазах сдувается, и одеяло
+    опадает на кости.
+  sfx:
+  - sound: coal glows and hisses, steam, comic deflating
+    at:
+      word: сжёг
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Меч, ко мне! Ещё банку! Ещё!
+  voice_direct: Ravenous, commands happily and greedily, chewing between the words.
+  voice_level: 1.0
+  pause_after: 0.6
+  look: Общий, главный кадр. Крупнее всего скелет в школьной рубашке, он сидит на горе консервных банок и вливает в себя банку целиком. На слове «Меч» снизу
+    справа к нему скачет ржавый меч с крыльями на гарде и тащит новую банку, как пёс тапки.
+  sfx:
+  - sound: metal pieces falling and clattering on the ground
+    level: 13.0
+  - sound: sword wings fluttering, soft whoosh
+    at:
+      word: мне
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Тридцать одна банка… И только щёки?!
+  voice_direct: Out of breath, counts with hope, then cheated and outraged on «щёки».
+  pause_after: 0.9
+  cuts: 1
+  look: 'Средний. Зеркало. У скелета наросло лицо, обычное, со щеками, а шея, рёбра и руки всё ещё кости. Второй кадр, деталь: его правая ладонь вспыхивает
+    голубым и одним хлопком плющит пустую банку в ровную монету.'
+  sfx:
+  - sound: one can crushed flat in one blow, coin rings and rolls
+    at:
+      word: щёки
+      edge: end
+      shift: -0.1
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: Доброе утро, тётя Мэй!
+  voice_direct: Cheerful and polite, a good neighbour, completely forgets how he looks.
+  pause_after: 0.6
+  look: Общий. Порог дома. Ли Яо, лицо живое, остальное кости, машет соседке костлявой рукой. Тётя Мэй с сумками справа стоит с открытым ртом и падает на
+    спину, как доска.
+  sfx:
+  - sound: heavy bag and body fall flat, apples roll, comic
+    at:
+      word: Мэй
+      edge: end
+      shift: 0.1
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: Фу! Отдай ногу! Фу!
+  voice_direct: Runs and fights off a dog, comic panic, tries to sound strict.
+  voice_level: 1.0
+  look: Общий. Та же улица. Ли Яо скачет на одной ноге слева направо. Бродячий пёс вцепился в его берцовую кость и счастливо тянет к себе. Прохожий с зонтом
+    сел на землю.
+  sfx:
+  - sound: small dog growls happily and tugs, bones rattle, comic
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: 'Тут написано: сколько влезет!'
+  voice_direct: Triumphant and shameless, mouth full, waves the complaint away.
+  voice_level: 1.0
+  pause_after: 0.4
+  look: Общий. Белый мрамор и лёд, самый дорогой ресторан города. На стене одна надпись «ЕШЬ СКОЛЬКО ВЛЕЗЕТ». Слева официант вертит в пальцах монету из
+    банки, на ней ещё видна нарисованная рыба. Справа Ли Яо грызёт краба вместе со скорлупой, и рука у него на глазах обрастает мясом.
+  sfx:
+  - sound: dishes clatter, crab shell crunches, comic
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Пять кусков — и весь ты мой.
+  voice_direct: Counts like a merchant, light and matter-of-fact, the last word is cold.
+  look: Двое. Ли Яо справа ест левой, а его правая рука сама встаёт на локоть перед его носом и по одному загибает пальцы. Большой уже чёрный. Слева призрак
+    деда сидит на соседнем стуле, нога на ногу.
+  sfx:
+  - sound: knuckles crack, electric snap of a fist
+    at:
+      word: мой
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: А силой слабо?
+  voice_direct: Cheeky, does not stop chewing, looks at him sideways.
+  talk: true
+  look: Крупно. Ли Яо с клешнёй во рту, как с сигарой.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Пробовал. Изнутри кто-то не пускает.
+  voice_direct: Lowers his voice, uneasy, does not like what he says; a pause before «кто-то».
+  look: 'Вставка: чёрный коридор с дверями, в самом конце железная дверь, под ней полоска света. На слове «кто-то» полоску пересекает тень.'
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 11.0
+  - sound: two slow knocks on an iron door, long echo
+    at:
+      word: кто-то
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Не успею за сто дней — исчезну.
+  voice_direct: 'The mask slips for a second: quieter, faster, he does not want to say it aloud.'
+  look: Крупно. Ладонь раскрывается перед лицом Ли Яо, на ней горит 99. На слове «исчезну» призрак деда рвётся, как дым на ветру, и снова собирается.
+  sfx:
+  - sound: hologram electronic hum, soft and steady
+    level: 15.0
+  - sound: angry gust with a deep thump
+    at:
+      word: исчезну
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: Значит, можно просто не просить?
+  voice_direct: Slowly realises something wonderful, a sly happy grin grows in his voice.
+  talk: true
+  look: Крупно. Ли Яо расплывается в улыбке, на щеках, на шее, на руках мясо уже на месте.
+  sfx:
+  - sound: bright hopeful chord swell
+    at:
+      word: просить
+    level: 15.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Угу. Все так говорят.
+  voice_stress: "Уг+у. Вс+е т+ак говор+ят."
+  voice_direct: Very calm, almost kind, an experienced gambler to a beginner.
+  look: 'Общий. Дед кивает. За его спиной слева распахиваются двери, весь зал замолкает: входит Хэлиан Ли в белом пиджаке, за ним двое.'
+  sfx:
+  - sound: heavy doors open, the hall goes silent
+    at:
+      word: говорят
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: helian
+  text: Ли Яо? Свалка закрылась?
+  voice_direct: Icy bored contempt, does not raise his voice, stretches «Свалка».
+  look: Двое. Хэлиан слева останавливается над столом и двумя пальцами снимает с Ли Яо крабью ножку. Ли Яо справа снизу вверх, рот набит.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Свалка
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: Рука, сидеть. Сидеть!
+  voice_direct: Urgent whisper through his teeth to his own hand, comic panic, the second word sharper.
+  voice_level: -1.0
+  look: 'Деталь под столом: правая рука Ли Яо сжимается в голубой кулак и лезет вверх, левая прижимает её к колену.'
+  sfx:
+  - sound: electric arcs crackle around a fist
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: helian
+  text: Встал и вышел! Это мой ресторан!
+  voice_direct: Loses patience, loud, for the whole hall to hear.
+  voice_level: 1.0
+  pause_after: 1.9
+  cuts: 2
+  look: 'Двое. Хэлиан слева хватает правую руку Ли Яо, чтобы вывести его. На слове «мой» рука сама хватает Хэлиана в ответ. Второй кадр: белая вспышка,
+    Хэлиан летит через весь зал. Третий: он торчит из ледяной горы морепродуктов вниз головой, креветки падают дождём.'
+  sfx:
+  - sound: knuckles crack, electric snap of a fist
+    at:
+      word: мой
+    level: 9.0
+  - sound: body flies across a hall, long whoosh, comic
+    at:
+      word: ресторан
+      edge: end
+      shift: 0.1
+    level: 9.0
+  - sound: huge splash, ice and shrimps fly, dishes crash, comic
+    at:
+      word: ресторан
+      edge: end
+      shift: 0.6
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: Это не я! Это рука!
+  voice_direct: Horrified, pleading with the whole restaurant, high and quick, absolutely sincere.
+  voice_level: 2.0
+  look: Средний. Ли Яо отскакивает от собственной правой руки, как от змеи, и показывает на неё левой. Рука спокойно поправляет ему воротник.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Красиво летел твой Хэлиан.
+  voice_direct: A connoisseur at an exhibition, proud of his own work.
+  look: Двое. Призрак деда любуется, склонив голову, рядом Ли Яо держит руку за запястье, рука пытается поклониться залу.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: helian
+  text: Кто сломает ему десять костей?
+  voice_direct: Trembling with rage held inside, perfect politeness, terrifying.
+  voice_level: -2.0
+  look: Крупно. Хэлиан стоит по колено во льду. На голове у него осьминог, щупальце сползает на глаз. Он не моргает и поднимает над головой пачку денег.
+  sfx:
+  - sound: wet tentacle slap, comic
+    at: 0.15
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: wei_te
+  text: Записал. Беру.
+  voice_direct: Extremely low, polite, unhurried, a clerk who accepts an order.
+  pause_after: 0.3
+  look: Общий. За соседним столом поднимается громила, вдвое шире Ли Яо, и его тень накрывает весь стол. В огромных пальцах крошечная тетрадка. На слове
+    «Беру» он ставит в ней галочку, и музыка обрывается.
+  sfx:
+  - sound: pencil scratches paper
+    at: 0.1
+    level: 11.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Беру
+    level: 7.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Ну что, хозяин? Попросишь?
+  voice_direct: Sweet and wicked, right behind the ear, a smile you can hear.
+  voice_level: -1.0
+  look: Двое. Слева у уха Ли Яо улыбается призрак деда, справа Ли Яо медленно поднимает голову вслед за тенью, изо рта торчит крабья нога.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: restaurant
+  speaker: wei_te
+  text: Доедайте. Кости — в следующей серии.
+  voice_direct: The same low polite clerk, sincerely does not want to rush the client.
+  look: Общий. Вэй Те аккуратно садится напротив Ли Яо, стул под ним складывается, он ставит на стол локти и ждёт. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: wooden chair cracks under a giant, comic
+    level: 9.0
+  - sound: tension rises and breaks off
+    at: 0.6
+    level: 12.0
+  visual:
+    template: kino
+    params: {}

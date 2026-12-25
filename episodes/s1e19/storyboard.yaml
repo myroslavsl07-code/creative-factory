@@ -1,0 +1,332 @@
+# Серия 19 «Семь процентов». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e19
+title: Семь процентов
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '57'
+- '31'
+- '71'
+- '44'
+- '19'
+- '7'
+season:
+  day: 57–31
+  top_line: Он думает, что мертвец погиб
+  corner: серая ладонь без числа, четыре пальца серые
+  cover_scene: 20
+  new_art:
+  - палата, где меняется погода за окном
+  - экран силы, который падает
+  - коридор с выбитыми дверями и мёртвыми бабочками
+  - голос за железной дверью
+  caption: Вчера за него дрались университеты
+  est_sec: 61
+  note: Койка, прибор, Ли Яо и ржавый меч у ног койки, как пёс, во всех сценах палаты стоят на одном месте, меняются только посетители и погода за окном.
+scenes:
+- kind: screen
+  place: airship
+  text: Вчера за него дрались университеты.
+  voice_direct: Quick, dry, with a bitter little smile.
+  look: Общий. Рубка корабля. Профессора в мантиях дерутся по-настоящему, клубком, над клубком летают шапки и очки. Се Тинсянь выползает наверх и прижимает
+    к груди портрет Ли Яо.
+  sfx:
+  - sound: small crowd of professors shouts and quarrels
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  text: Сегодня у него семь процентов.
+  voice_direct: Quiet, the smile is gone, a full stop.
+  voice_level: -1.0
+  pause_after: 0.4
+  look: 'Общий. Больничная койка по центру, Ли Яо спит. Крупнее всего круглый прибор «СИЛА» над ней: стрелка падает 71, 44, 19, на слове «семь» останавливается
+    на 7. Лампы вокруг гаснут.'
+  sfx:
+  - sound: heart monitor beeps slow down
+    level: 9.0
+  - sound: power counter runs and an error buzz
+    at:
+      word: семь
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: se
+  text: Он мой! Он мой! Ой.
+  voice_direct: Sings with love, still fighting for him, sees the number, and the love switches off in one syllable.
+  pause_after: 0.5
+  look: Общий. Огромный букет уже стоит в вазе у койки. Профессор Се поднимает глаза на прибор и на слове «Ой» тянет букет обратно. За окном дождь.
+  sfx:
+  - sound: flowers pulled out of a vase, water drips, comic
+    at:
+      word: Ой
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: se
+  text: Простите. Ошибся палатой.
+  voice_direct: A polite whisper, already behind the door.
+  voice_level: -1.0
+  look: Средний. Дверь закрывается, цветок застрял в щели. Рука просовывается и забирает и его.
+  sfx:
+  - sound: door closes softly, a squeak, comic
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: anchor
+  text: Очнулся? Нет? Тогда всё, ребята.
+  voice_direct: Bright journalist voice, a second later businesslike and empty.
+  look: 'Общий. Ведущий с мохнатым микрофоном суёт его спящему ко рту, ждёт секунду, машет камере: сворачиваемся. За окном ночь и дождь.'
+  sfx:
+  - sound: camera cables rolled up, footsteps leave
+    at:
+      word: всё
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  text: Военные принесли ему знак. Инвалид войны.
+  voice_direct: Lower, no irony, a cold fact.
+  voice_level: -1.0
+  look: 'Деталь: рука в чёрной перчатке кладёт на подушку круглый стальной знак со сломанным мечом. Он тяжело вдавливается в ткань.'
+  sfx:
+  - sound: heavy metal badge put down
+    at:
+      word: знак
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: wei_te
+  text: Поправляйтесь. Десять костей подождут.
+  voice_direct: Extremely low, polite, sincerely wishes him well.
+  look: Общий. Вэй Те бочком протискивается в дверь, косяк трещит. Он кладёт на тумбочку один апельсин, в его пальцах апельсин как горошина. За окном туман.
+  sfx:
+  - sound: heavy slow footsteps, floor trembles
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: zheng
+  text: Страховка не покрыла. Я покрыл.
+  voice_direct: Sleepy and gruff, hides the feeling, speaks to a man who cannot hear.
+  look: Средний. Чжэн слева кладёт на тумбочку больничный счёт, на нём большая печать «ОПЛАЧЕНО», и поправляет Ли Яо подушку. За окном первый снег.
+  sfx:
+  - sound: a stamp hits paper
+    at:
+      word: Я
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  text: Ушли все. Осталась одна.
+  voice_stress: "Ушл+и вс+е. Ост+алась одн+а."
+  voice_direct: Warm, quiet, a pause before «Осталась одна».
+  voice_level: -1.0
+  look: Общий. Тот же план ночью, снег за окном. На стуле в углу справа, где весь ролик висела чья-то красная куртка, сидит Дин Линдан, колени к подбородку.
+    Рядом гора пустых коробок от курицы.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: ding
+  text: Двадцать пятая ночь. Просыпайся, Ли Яо.
+  voice_direct: Tired, tender, teases to keep from crying.
+  voice_level: -1.0
+  look: Крупно. Дин Линдан сидит у койки и держит его правую руку, четыре пальца серые. На слове «Яо» белый мизинец вздрагивает.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: Яо
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: ding
+  text: Кто из вас проснулся?
+  voice_direct: Barely breathes, afraid of the answer.
+  voice_level: whisper
+  pause_after: 0.4
+  look: Крупно. Она наклоняется вплотную к его лицу. Ли Яо открывает глаза. Оба моргают одновременно.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Дед?..
+  voice_direct: Hoarse, first word after twenty five days, looks for the voice inside.
+  voice_level: -2.0
+  pause_after: 0.6
+  look: Крупно. Ли Яо смотрит не на неё, а себе за плечо. Там пустая подушка.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Дед, подъём! У меня семь процентов!
+  voice_direct: Forces himself to be cheerful, the last word begs.
+  voice_level: 1.0
+  look: Средний. Ли Яо сел на койке и показывает большим пальцем левой руки на экран, где горит 7. Дин Линдан отворачивается.
+  sfx:
+  - sound: broken gadget clicks, no power, comic
+    at:
+      word: процентов
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: У твоей табуретки больше! Ну? Ругайся!
+  voice_direct: Offers him his favourite joke, begs to be scolded, the smile trembles.
+  pause_after: 0.7
+  look: Крупно. Улыбка Ли Яо держится секунду и сползает.
+  sfx:
+  - sound: wooden stool falls far away, empty echo
+    at:
+      word: больше
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Дед! Эй, квартирант!
+  voice_direct: Calls into an empty house, the echo answers.
+  voice_level: 1.0
+  look: Общий. Коридор в голове. Двери сорваны с петель и лежат вповалку. Ли Яо в больничной пижаме бежит вглубь по осколкам.
+  sfx:
+  - sound: bare feet run in a long empty corridor, echo
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Ты где?..
+  voice_direct: Slows down, quieter, an answer is already at his feet.
+  voice_level: -1.0
+  look: 'Деталь: на полу стоит старая лампа, голубой огонь еле тлеет. Вокруг неё сотни мёртвых серых бабочек.'
+  sfx:
+  - sound: one tiny pair of wings, a single chime
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Швабра, ты деда не видела?
+  voice_direct: Quiet, tries to joke with the only one who is left, and the joke does not hold.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Общий. Ли Яо с лампой стоит у пустого проёма, под ногами валяется табличка «ДРУЗЬЯ». Внутри голая кладовка и одна швабра в углу.
+  sfx:
+  - sound: slow old footsteps in a long empty corridor
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Выходи. Я больше не буду ругаться.
+  voice_direct: Like a child who calls a cat, a lump in the throat.
+  voice_level: -2.0
+  talk: true
+  look: Крупно. Свет лампы на лице. По щеке течёт слеза, он её не замечает.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  text: Уцелела только одна дверь.
+  voice_direct: A breath of cold, the mystery is back.
+  voice_level: -1.0
+  look: Общий, главная точка коридора. Железная дверь стоит целая, на ней ни царапины. Из щели внизу белый свет. Перед ней маленькая фигурка в пижаме.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Хоть ты что-нибудь скажи.
+  voice_direct: Speaks to the door, no hope, tired to death.
+  voice_level: -2.0
+  pause_after: 0.9
+  look: 'Общий, главный кадр. Ли Яо сел к двери спиной, лампа рядом, вокруг мёртвые бабочки. Затылком легонько стучит в железо: раз, два.'
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    at:
+      word: скажи
+      edge: end
+      shift: 0.05
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: double
+  text: Занято.
+  voice_direct: 'The same voice, but behind thick iron: muffled, calm, a bit annoyed, like someone in a bathroom.'
+  pause_after: 0.6
+  look: Крупно. Губы Ли Яо закрыты. Голос его, но идёт из-за двери. Глаза медленно расширяются. Огонёк в лампе вздрагивает, и звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Занято
+      edge: end
+      shift: 0.05
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: double
+  text: До следующей серии. Приходите не один.
+  voice_direct: The same voice behind thick iron, muffled, calm, polite, like an office clerk at lunch.
+  look: Общий. Ли Яо отползает от двери. В щели под ней видны две тени от ног, они переступают поудобнее. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: two slow steps behind the door
+    level: 10.0
+  visual:
+    template: kino
+    params: {}

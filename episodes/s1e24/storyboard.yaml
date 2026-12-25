@@ -1,0 +1,316 @@
+# Серия 24 «Вор». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e24
+title: Вор
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '30'
+- '29'
+- '5'
+season:
+  day: ночь на 29
+  top_line: Мертвец переселился к его врагу
+  corner: серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛОСЬ 30 ДНЕЙ», в полночь «ОСТАЛОСЬ 29 ДНЕЙ»
+  cover_scene: 1
+  new_art:
+  - Хэлиан в шёлковой пижаме с голубым глазом
+  - маленький Хэлиан внутри силуэта
+  - пять прожжённых следов на одеяле
+  caption: Самый богатый парень города лезет к бедняку за консервами
+  est_sec: 61
+scenes:
+- kind: screen
+  place: room
+  text: Богач лезет в окно к бедняку. Воровать.
+  voice_direct: Delighted gossip, a comic stop before «Воровать».
+  look: Общий, главный кадр. Ночь, окно трущобы. Через подоконник с улицы, пыхтя, перелезает Хэлиан в белой шёлковой пижаме с вышитым гербом, босой, руки
+    пустые. Справа на матрасе спит Ли Яо, рядом на столе банка консервов.
+  sfx:
+  - sound: window frame squeaks, silk rustles, comic
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Опять сюда?! Зачем?! Там грязно!
+  voice_direct: Tiny, muffled, hysterical aristocrat, from inside a glass jar.
+  voice_level: -4.0
+  look: Средний. Внутри голубого силуэта Хэлиана маленький Хэлиан в такой же пижаме колотит кулаками в стенку. Глаза у большого светятся голубым.
+  sfx:
+  - sound: muffled fists beat on thick glass
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Не знаю. Ноги сами ведут.
+  voice_direct: Honest, puzzled, whispers with a full mouth.
+  look: Крупно. Лицо Хэлиана с усмешкой старика. Он сам удивлённо смотрит на свои босые ноги.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  text: Он обошёл все ловушки. Не глядя.
+  voice_direct: Low, intrigued, something does not add up.
+  look: Общий. По всей комнате натянуты нитки с пустыми банками. Мертвец в теле Хэлиана ныряет под одну, перешагивает другую и сам себе удивляется.
+  sfx:
+  - sound: hologram electronic hum, soft and steady
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: О-о! Вот это еда!
+  voice_direct: Bliss, groans with pleasure.
+  look: Средний. Чёрный палец легко, как масло, вскрывает банку. Он ест руками, жмурится, капает на шёлк.
+  sfx:
+  - sound: can opened with one finger, happy eating, comic
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Это же собачья тушёнка!
+  voice_direct: Small voice, close to tears.
+  voice_level: -4.0
+  talk: true
+  look: Крупно. Маленький Хэлиан сползает по стенке силуэта.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: У тебя дома одни улитки.
+  voice_direct: Reproach of a hungry pensioner.
+  look: Крупно. Он облизывает палец и плющит пустую банку ладонью в ровную монету.
+  sfx:
+  - sound: one can crushed flat in one blow, coin rings and rolls
+    at:
+      word: улитки
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  text: Он забыл почти всё. Кроме тушёнки.
+  voice_direct: Quiet and sad, then a dry little smile on the last words.
+  look: 'Вспышка памяти с дырами: рельсы из первой серии, дед раскинул руки. Картинка рвётся, как старая бумага, из дыр вылетают серые бабочки.'
+  sfx:
+  - sound: a page of memory turns, soft magic whoosh
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Тихо. Кто рычит?
+  voice_direct: Alert at once, a hunter's whisper.
+  voice_level: -1.0
+  look: Общий. В темноте у стола загораются два красных камня на рукояти. Меч Малыш Чёрный поднимается.
+  sfx:
+  - sound: small metal dog growls, blade vibrates
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  text: На Хэлиана меч всегда рычал.
+  voice_direct: Low, keeps the tension.
+  pause_after: 0.4
+  look: Крупно. Меч скользит по полу к босым ногам, нюхает их. Пауза. И вдруг виляет рукоятью так, что стучит по полу.
+  sfx:
+  - sound: metal tail wags and knocks on the floor, comic
+    at:
+      word: рычал
+      edge: end
+      shift: 0.2
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: А ты чего? Мы знакомы?
+  voice_direct: Taken aback, softens, scratches it behind the guard.
+  pause_after: 0.4
+  look: Средний. Хэлиан сидит на корточках и чешет меч за гардой. Меч валится на спину.
+  sfx:
+  - sound: bright hopeful chord swell
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Уходим! Он сейчас проснётся!
+  voice_direct: Panicked squeak from inside.
+  voice_level: -4.0
+  look: Общий. На матрасе Ли Яо ворочается, правая рука падает на пол, ладонью вверх, прямо к ногам гостя.
+  sfx:
+  - sound: mattress springs creak
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Рука… моя.
+  voice_direct: Slow, recognises a thing, not a person.
+  voice_level: -1.0
+  pause_after: 1.2
+  look: 'Деталь: на полу серая ладонь Ли Яо. Рядом с ней медленно опускается чёрная ладонь Хэлиана. Они одинаковые, как две половины одной вещи.'
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: моя
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: А мальчишка чей?
+  voice_direct: Quiet, sincerely tries to remember, frowns.
+  voice_level: -1.0
+  talk: true
+  look: Крупно. Лицо старика в чужом лице наклоняется над спящим. Голубой свет глаз ложится Ли Яо на щёку.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Это Ли Яо. Мусор! Просто мусор!
+  voice_direct: Too quick, jealous, frightened that he will remember.
+  voice_level: -3.0
+  pause_after: 0.3
+  talk: true
+  look: Крупно. Маленький Хэлиан упёрся ладонями изнутри, закрывая ему обзор.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Мёрзнет.
+  voice_direct: Notes it, puzzled by his own voice.
+  pause_after: 0.5
+  look: Общий. Из открытого окна летит снег. Ли Яо во сне сворачивается в клубок. Одеяло сползло.
+  sfx:
+  - sound: cold night wind moves a curtain
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Ты что… укрываешь его?!
+  voice_direct: Shocked to the bottom of the soul, forgets to whisper.
+  voice_level: -3.0
+  look: Общий. Большие чёрные руки очень осторожно, двумя пальцами, поправляют на Ли Яо одеяло. Ткань под пальцами дымится.
+  sfx:
+  - sound: blanket cloth moved gently, soft hiss of burning
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Дует же.
+  voice_direct: Grumpy, defends himself, as simple as that.
+  pause_after: 0.4
+  talk: true
+  look: Крупно. Он закрывает спящего от снега плечом. Чернота у него выползла из-под шёлкового рукава выше запястья, от неё идёт пар.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  text: Это тело сгорит через месяц.
+  voice_direct: Quiet, the bill is coming.
+  voice_level: -1.0
+  look: 'Деталь: чёрная ладонь дымится. На ней число 30 и слово «ДНЕЙ». Число меняется на 29.'
+  sfx:
+  - sound: water drop hisses on hot metal
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Пойду я. Что-то жжёт.
+  voice_direct: Tired, an old man rubs his chest.
+  voice_level: -1.0
+  look: Общий. Он уже на подоконнике, одна нога на улице, в зубах новая банка. Меч тянет его за штанину.
+  sfx:
+  - sound: silk tears a little, comic
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Дед… закрой окно…
+  voice_direct: Mumbles in his sleep, grumpy, homely.
+  voice_level: -5.0
+  pause_after: 0.7
+  look: Средний. Ли Яо спит, отворачивается к стене и натягивает одеяло на голову.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Как он меня назвал?
+  voice_direct: Freezes, very quiet, something hurts and he does not know what.
+  voice_level: -2.0
+  pause_after: 1.0
+  look: Крупно. Старик в окне медленно оборачивается, банка выпадает изо рта. Звук обрывается.
+  sfx:
+  - sound: metal can falls and rolls
+    at: 0.05
+    level: 11.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: назвал
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: Отстань… В следующей серии…
+  voice_direct: Sleep-talking, grumpy, homely, waves away a grandfather who wakes him too early.
+  voice_level: -5.0
+  look: Общий, с улицы. Освещённое окно, в нём неподвижная белая фигура смотрит на спящего. Идёт снег. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

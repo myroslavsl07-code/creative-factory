@@ -1,0 +1,486 @@
+# Серия 32 «Подвинься». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e32
+title: Подвинься
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '1:00'
+- 0:00
+- '35'
+- '0'
+- '60'
+season:
+  day: '0'
+  top_line: Сто дней вышли. Останется кто-то один
+  corner: ладонь, под ней «ОСТАЛОСЬ 0 ДНЕЙ», четыре чёрных пальца, белый мизинец; на рассвете ладонь целиком белая, надпись гаснет, вместо неё маленькая
+    железная дверь
+  cover_scene: 24
+  new_art:
+  - таймер, равный секундам ролика
+  - комната «СЕРДЦЕ» с картинами на стенах
+  - железная дверь приоткрыта, рука тянет деда за бороду
+  - рассвет на крыше, все пять пальцев белые
+  caption: Через минуту в нём останется кто-то один
+  est_sec: 83
+  note: 'Таймер в верхней части кадра равен реальным секундам, на нём 60 минус секунда ролика. Дверь захлопывается ровно на шестидесятой секунде ролика
+    (сцена 24, третий кадр). Если голос вышел короче или длиннее, подогнать паузы в сценах 9, 13 и 14. Кадр с рукой держать не меньше восьми десятых секунды.
+    Обложка: второй кадр сцены 24, рука держит деда за бороду.'
+scenes:
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Минута. Останется кто-то один.
+  voice_direct: Calm, low, no anger, a judge reads the sentence.
+  look: Общий. Тёмный коридор с сорванными дверями. Вверху кадра огромный таймер 1:00 трогается с места. Слева Ли Яо, справа мертвец с лампой. Лампы на
+    стенах гаснут одна за другой, темнота идёт к ним с обеих сторон.
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 9.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: один
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Дед, это же я! Ты у меня жил!
+  voice_direct: Shouts through the dark, hopes against hope.
+  voice_level: 1.0
+  look: Средний. Ли Яо идёт к нему навстречу, лампы над головой лопаются.
+  sfx:
+  - sound: light bulbs pop one after another
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Не помню. Проси. Мне нужен последний палец.
+  voice_direct: Tired and cold, holds out his palm, does not hate him at all.
+  look: 'Деталь: рука Ли Яо. Четыре пальца чёрные, мизинец белый. Над ней ждёт раскрытая голубая ладонь.'
+  sfx:
+  - sound: hologram electronic hum, soft and steady
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Не попросишь — меня не станет.
+  voice_direct: Not a threat, a simple fact, and he is afraid of it.
+  voice_level: -1.0
+  look: Крупно. Край его плеча осыпается голубыми бумажными крыльями, они гаснут на лету.
+  sfx:
+  - sound: angry gust with a deep thump
+    at:
+      word: станет
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Забирай. Только сначала посмотри.
+  voice_direct: Quiet, decided, and a stubborn little smile.
+  look: Средний. Ли Яо выхватывает у него лампу и идёт к двери сбоку, мертвец хмурится и идёт за светом. На двери табличка «СЕРДЦЕ».
+  sfx:
+  - sound: old wooden door creaks open slowly
+    at:
+      word: посмотри
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: master
+  text: Поезд… Кто-то кричит. Мне?
+  voice_direct: Frowns, leans closer, does not understand why it matters.
+  look: 'Общий. Круглая комната, все стены в картинах, как в музее. Ли Яо поднимает лампу к первой: ночные рельсы, фары, мальчишка бежит и машет обеими
+    руками.'
+  sfx:
+  - sound: far train horn, growing
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: li_yao
+  text: Тебе. Я тебе орал.
+  voice_direct: Patient, quiet, every second counts.
+  look: Крупно. Ли Яо рядом с ним, лицо в свете картины. На таймере 0:43.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: master
+  text: Тридцать пять процентов?..
+  voice_direct: Reads slowly, something scratches inside.
+  pause_after: 0.5
+  look: 'Средний. Лампа переходит ко второй картине: школьный силомер, на приборе «СИЛА 35 %», рядом тощий мальчишка.'
+  sfx:
+  - sound: a page of memory turns, soft magic whoosh
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: master
+  text: У моей табуретки… больше.
+  voice_direct: The mouth says it by itself, slowly; on «больше» he is frightened by his own words.
+  voice_level: -1.0
+  pause_after: 0.4
+  look: Крупно. Дед зажимает себе рот голубой ладонью. Дыра у него на груди вздрагивает, и в неё, трепеща, влетает одна бабочка.
+  sfx:
+  - sound: wooden stool bonk, comic
+    at:
+      word: табуретки
+      shift: 0.1
+    level: 13.0
+  - sound: crystal chime glissando, magic writing in the air
+    at:
+      word: больше
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: master
+  text: Я носил… зайца?!
+  voice_direct: Horror and a laugh together, a crack of light in the voice.
+  pause_after: 0.7
+  look: 'Общий. Лампа выхватывает картину: дед с плюшевым зайцем на голове. Дед щупает себе макушку. С картины слетают голубые бабочки и летят ему в грудь.'
+  sfx:
+  - sound: swarm of paper wings fluttering, tiny chimes
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: master
+  text: Я поправлял… одеяло?
+  voice_direct: Cannot believe it about himself, quieter.
+  voice_level: -1.0
+  look: 'Крупно. Маленькая картина у самого пола: ночь, матрас, голубая рука тянет одеяло на спящего мальчишку и проходит насквозь.'
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: А это… я?
+  voice_direct: Stops dead, almost no voice.
+  voice_level: -1.0
+  pause_after: 0.8
+  look: 'Последняя картина во весь кадр, она живая, это кадр из серии 18: старик стоит в дверях «ЛИ ЯО», руки раскинуты, на него катится чёрная волна. За
+    его спиной на полу лежит мальчишка.'
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: li_yao
+  text: Ты. Меня закрыл.
+  voice_direct: Simple, tears are close.
+  voice_level: -2.0
+  pause_after: 0.7
+  look: Двое. Слева Ли Яо с лампой, справа дед, свет картины на обоих лицах. Дыра на груди у деда затягивается.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: master
+  text: …Малыш.
+  voice_text: Малыш.
+  voice_direct: Recognises him. One word, everything is in it.
+  voice_level: -2.0
+  pause_after: 0.8
+  look: Крупно. Глаза деда. Они теплеют, морщины у глаз дрожат.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at: 0.1
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: li_yao
+  text: Вспомнил! Дед! Вспомнил!
+  voice_direct: Bursts out laughing and crying.
+  voice_level: 1.0
+  pause_after: 0.4
+  look: 'Общий. Ли Яо прыгает ему на шею, и руки в первый раз не проходят насквозь: он сам на них удивлённо смотрит. На таймере 0:23.'
+  sfx:
+  - sound: bright hopeful chord swell
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: heart_room
+  speaker: master
+  text: Всё вспомнил. Даже как ты храпишь.
+  voice_direct: Hugs him with one arm, grumbles happily, the old man is back.
+  look: Двое. Дед хлопает его по спине. За его плечом в дверях комнаты гаснет последняя лампа коридора.
+  sfx:
+  - sound: light bulbs pop one after another
+    at:
+      word: храпишь
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Кто-то один, малыш. Живи.
+  voice_direct: Looks at the timer over the boy's shoulder, gentle and quick, no theatre.
+  pause_after: 0.5
+  look: Общий. Дед поправляет ему воротник и спиной уходит в темноту. На таймере 0:19.
+  sfx:
+  - sound: slow old footsteps in a long empty corridor
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Куда?! Стоять!
+  voice_direct: The same shout as at his own legs once, furious.
+  voice_level: 2.0
+  look: Средний. Темнота уже съела деда по пояс. Ли Яо ныряет в неё и хватает его за шиворот.
+  sfx:
+  - sound: angry gust with a deep thump
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: За той дверью сделка не работает! Сам говорил!
+  voice_direct: Pants, drags him, triumphant, has found a hole in the law.
+  voice_level: 1.0
+  look: Общий. Ли Яо волоком тащит деда по коридору к железной двери, дед упирается пятками. Темнота гонится за ними. На таймере 0:15.
+  sfx:
+  - sound: shoes drag over wet stones, faster and faster
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Там второй сидит! Он не откроет!
+  voice_direct: Real fear, digs his heels in.
+  voice_level: 1.0
+  look: Крупно. Дед цепляется рукой за косяк. Белый свет щели уже лежит у него на лице.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Откроет. Он же я.
+  voice_direct: Dead sure, out of breath, does not slow down.
+  look: Крупно. Ли Яо, половина лица в белом свете двери.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: я
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Эй! Открывай!
+  voice_direct: Pounds with both fists, seconds left.
+  voice_level: 2.0
+  pause_after: 0.2
+  look: Общий. Железная дверь во весь кадр, Ли Яо колотит в неё кулаками. На таймере 0:06.
+  sfx:
+  - sound: fists pound on a huge iron door
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: double
+  text: Занято.
+  voice_direct: The same voice behind thick iron, muffled, calm, polite, like an office clerk.
+  look: Крупно, замочная скважина. В ней глаз.
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    level: 15.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Подвинься!!
+  voice_direct: The loudest scream of the season.
+  voice_level: 3.0
+  pause_after: 2.2
+  cuts: 2
+  look: 'Три кадра. Дверь сама приоткрывается на ладонь, бьёт белый свет, на таймере 0:03. Крупно: из щели высовывается рука и хватает деда за бороду. На
+    0:00 дверь захлопывается, деда нет. Чернота.'
+  sfx:
+  - sound: heavy iron door opens a crack, screech
+    at:
+      word: Подвинься
+      edge: end
+      shift: -0.1
+    level: 8.0
+  - sound: huge iron door slams shut, echo dies in the dark
+    at:
+      word: Подвинься
+      edge: end
+      shift: 1.5
+    level: 6.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: Дед?..
+  voice_direct: Very quiet, morning voice, afraid of the answer.
+  voice_level: -2.0
+  pause_after: 0.8
+  look: 'Общий. Рассвет, крыша, снег. Ли Яо лежит на спине. Он поднимает правую руку к небу: чёрные пальцы белеют один за другим, все пять.'
+  sfx:
+  - sound: black stone turns back to skin, reversed glass ring
+    at: 0.3
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: Ли Яо? С тебя сто монет.
+  voice_direct: A test through tears, voice trembles.
+  voice_level: -1.0
+  look: Крупно. Над ним лицо Дин Линдан, на лбу шишка, кулак наготове.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: Удавлюсь.
+  voice_direct: Hoarse, honest, immediately.
+  pause_after: 1.1
+  cuts: 1
+  look: 'Крупно: Ли Яо, глаза закрыты, хрипит. Второй кадр: кулак разжимается, и Дин Линдан обнимает его так, что хрустят кости.'
+  sfx:
+  - sound: bones crunch in a strong hug, comic
+    at:
+      word: Удавлюсь
+      edge: end
+      shift: 0.4
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: Кто здесь?!
+  voice_direct: Hears a rustle inside, jumps, the same words and the same fright as in the first episode.
+  voice_level: 1.0
+  look: Крупно. Ли Яо резко садится, оглядывается. Далеко за ним Дин Линдан машет ему и спускается с крыши.
+  sfx:
+  - sound: small rustle, one pair of wings
+    at: 0.05
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: master
+  text: Не вертись. Я внутри.
+  voice_direct: Lazy and amused, exactly as in the first episode, and happy.
+  pause_after: 0.5
+  look: Крупно. Ли Яо замирает, потом расплывается в улыбке, по щеке катится слеза.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: Дед… А второй где?
+  voice_direct: Laughs, and then the smile slows down.
+  voice_level: -1.0
+  pause_after: 0.4
+  look: 'Крупно. Улыбка Ли Яо гаснет. В углу кадра вместо ладони зажигается значок: маленькая железная дверь, под ней полоска света.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: master
+  text: …Вот теперь не вертись.
+  voice_text: Вот теперь не вертись.
+  voice_direct: A long unwilling pause; the old joke, but he is really frightened and whispers.
+  voice_level: -2.0
+  pause_after: 1.4
+  look: 'Общий. Ли Яо один на краю крыши, встаёт бледное солнце, от него на снег ложатся две тени: его и старика с бородой. За ними медленно вырастает третья,
+    такая же, как его собственная. Звук обрывается.'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: вертись
+      edge: end
+      shift: 0.6
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: double
+  text: Продолжение следует.
+  voice_direct: Very close, calm and polite, a smile you can hear; the voice behind the door reads the title card.
+  look: Крупно, снег. Третья тень поднимает руку и машет нам, хотя Ли Яо не шевелится. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

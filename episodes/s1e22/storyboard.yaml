@@ -1,0 +1,343 @@
+# Серия 22 «Сделка за секунду». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e22
+title: Сделка за секунду
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '31'
+season:
+  day: '31'
+  top_line: Мертвец переселился к его врагу
+  corner: серая ладонь, рядом с ней после сцены 17 появляется вторая, чёрная, под ней «ОСТАЛСЯ 31 ДЕНЬ»
+  cover_scene: 20
+  new_art:
+  - столовая в доме Хэлиана
+  - тень отца
+  - ладонь Хэлиана, где чернеют все пять пальцев сразу
+  - кулак отца, пойманный сыном
+  caption: Ли Яо торговался за каждый палец. Этот отдал всё за секунду
+  est_sec: 60
+scenes:
+- kind: screen
+  place: mansion
+  speaker: father
+  text: Тебя уложил калека. При камерах.
+  voice_direct: Enormous low voice, no shouting; every word falls like a stone.
+  voice_level: 1.0
+  look: Общий. Белая столовая, бесконечный стол. На дальнем конце маленький Хэлиан с опущенной головой. Крупнее всего тень отца на стене, втрое больше сына.
+    На слове «При» подпрыгивает посуда.
+  sfx:
+  - sound: heavy fist on a long table, dishes jump
+    at:
+      word: При
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: father
+  text: Двадцать миллионов просмотров. Мой сын на коленях.
+  voice_direct: Reads out the number slowly, each word is colder.
+  look: 'Общий. На белой стене луч проектора: Хэлиан на коленях среди телефонов, снова и снова. Свет ложится сыну на лицо.'
+  sfx:
+  - sound: old film projector clicks
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: helian
+  text: Папа, я поскользнулся…
+  voice_direct: A small boy, tries to smile, no king in this voice at all.
+  voice_level: -2.0
+  look: Крупно. Хэлиан смотрит в тарелку, в ней улитка. Палец забинтован.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: father
+  text: Мой сын не скользит.
+  voice_direct: Slow, icy, final.
+  look: Общий. Тень на стене встаёт из-за стола и растёт до потолка. Люстра звенит.
+  sfx:
+  - sound: chair moved back, crystal chandelier trembles
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: master
+  text: Попроси. Помогу.
+  voice_direct: The old tempting whisper, a habit, right behind the ear.
+  voice_level: -1.0
+  look: Двое. Слева у уха Хэлиана призрак деда. Он прозрачнее, чем раньше, в нём дыры, сквозь них видно стену.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: helian
+  text: Это ты… Ты жил у Ли Яо.
+  voice_direct: Whispers with moving eyes only, recognises him, horror and hope.
+  voice_level: -3.0
+  look: Крупно. Хэлиан не поворачивает головы и хватается за воротник, как тогда, на лестнице, когда его держала чёрная рука.
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: master
+  text: У кого?
+  voice_direct: Honestly does not understand, a bit confused.
+  look: Крупно. Лицо деда, пустой взгляд. На месте памяти дыра с рваными краями, из неё вылетает серая бабочка.
+  sfx:
+  - sound: one tiny pair of wings, a single chime
+    at:
+      word: кого
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: helian
+  text: Ни у кого. Забудь.
+  voice_direct: Very quick, covers it up; a thief who has found a treasure.
+  voice_level: -3.0
+  talk: true
+  look: Крупно. Хэлиан закрывает рот. В глазах появляется хитрость, которой там раньше не было.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: master
+  text: Уже забыл. Я всё забыл.
+  voice_direct: Simple, lost, for one second a very old man.
+  talk: true
+  look: Двое. Призрак смотрит на свои руки.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor_h
+  speaker: master
+  text: Странный дом. На всех дверях одно слово.
+  voice_direct: Walks and looks around, uneasy, quieter with every word.
+  look: 'Общий. Коридор в голове Хэлиана: белый мрамор, холодный свет, бесконечный ряд закрытых дверей. На каждой одна и та же табличка «ОТЕЦ». Прозрачный
+    дед идёт между ними.'
+  sfx:
+  - sound: slow old footsteps in a long empty corridor
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: father
+  text: Что ты там шепчешь? Голову подними.
+  voice_direct: Closer, louder, the dishes tremble.
+  voice_level: 1.0
+  look: Общий. Тень нависает над Хэлианом, на стене вырастает кулак с перстнем. Свечи гаснут одна за другой.
+  sfx:
+  - sound: candles go out one by one, heavy steps
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: master
+  text: Пять кусков — и весь ты мой.
+  voice_direct: Remembers only the contract, reads it by heart.
+  voice_level: -1.0
+  look: Двое, призрак считает на пальцах, как в серии 2. Тень кулака уже закрыла им обоим лица.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: helian
+  text: Забирай всё! Пусть он замолчит!
+  voice_direct: Desperate whisper that becomes a cry, no bargaining.
+  voice_level: -1.0
+  look: Крупно. Хэлиан зажмуривается и выставляет вперёд правую ладонь.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: master
+  text: Всё?.. А тот торговался.
+  voice_direct: Surprised, almost disappointed, something stirs in the memory.
+  look: Крупно. Дед наклоняет голову. Вокруг него кружатся три бабочки.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: helian
+  text: Кто — тот?
+  voice_direct: Holds his breath.
+  talk: true
+  look: Крупно. Один открытый глаз Хэлиана.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: master
+  text: Не помню.
+  voice_direct: Quiet, with a pain he does not understand.
+  voice_level: -2.0
+  talk: true
+  look: Крупно. Призрак трёт грудь там, где у людей сердце.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: По рукам.
+  voice_direct: Old satisfaction comes back, seals the deal.
+  pause_after: 0.5
+  look: 'Деталь: ухоженная правая ладонь Хэлиана с кольцом. На слове «рукам» все пять пальцев чернеют разом, как от удара.'
+  sfx:
+  - sound: a finger turns to black stone, dull thud and a thin glass ring
+    at:
+      word: рукам
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: Тридцать один день — и тебя нет.
+  voice_direct: Reads the small print of the contract aloud, almost bored, no pity.
+  voice_level: -1.0
+  pause_after: 0.6
+  look: 'Деталь: та же ладонь. По ней выжигается число 31, под ним слово «ДЕНЬ».'
+  sfx:
+  - sound: metal burns into skin, short hiss
+    at: 0.1
+    level: 9.0
+  visual:
+    template: kino
+    shot: palm
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: father
+  text: Смотри на меня!
+  voice_direct: Roars, strikes.
+  voice_level: 2.0
+  pause_after: 1.0
+  cuts: 1
+  look: 'Общий, только тень на белой стене: огромный кулак падает на маленькую фигурку. Белая вспышка. Тишина. Ни крика, ни падения.'
+  sfx:
+  - sound: heavy blow stopped dead, a deep thud, chandelier rings
+    at:
+      word: меня
+      edge: end
+      shift: 0.05
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: master
+  text: Больше не бей его.
+  voice_direct: 'The old man speaks through the boy''s mouth: calm, dangerous, bored.'
+  look: Общий, главный кадр. Сын стоит, как стоял, и смотрит в тарелку. Его чёрная рука держит отцовский кулак с перстнем, не глядя. Губы светятся голубым.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: father
+  text: Отпусти… руку.
+  voice_direct: 'The first crack in the stone: an order that sounds like a request.'
+  voice_level: -1.0
+  look: Общий, у пола. Огромные ботинки отца скользят назад по белому мрамору. Ботинки сына не двигаются.
+  sfx:
+  - sound: heavy shoes slide on polished marble, squeak
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: father
+  text: Что с твоим голосом?..
+  voice_direct: The stone cracks, for the first time a question.
+  look: 'Крупно: перстень на кулаке, по красному камню бежит трещина. Стальные пальцы отца дрожат.'
+  sfx:
+  - sound: ring stone cracks slowly
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: master
+  text: Он теперь мой.
+  voice_direct: Slowly raises the head, a smile, a proprietor's purr.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Крупно. Хэлиан поднимает голову. Глаза ледяные голубые, на лице усмешка старика. Звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: мой
+    level: 7.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: helian
+  text: Папа! Это не я! Папа!
+  voice_direct: Tiny, muffled, from inside a glass jar, a scared boy who beats on the wall.
+  voice_level: -4.0
+  look: Средний. Внутри голубого силуэта маленький Хэлиан колотит кулаками в стенку, как в стекло. Отец его не слышит.
+  sfx:
+  - sound: muffled fists beat on thick glass
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion
+  speaker: father
+  text: Хм. Продолжение следует.
+  voice_direct: Tries to keep his stone voice, clears his throat, retreats with dignity.
+  voice_level: -2.0
+  look: 'Общий. На белой стене две тени: отец, а рядом старик с бородой, вдвое выше отца. Тень отца поправляет воротник и задом пятится к двери. Плашка
+    «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

@@ -1,0 +1,357 @@
+# Серия 34 «Пустой доспех». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e34
+title: Пустой доспех
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '3'
+- '2'
+season:
+  day: после ста дней, третьи сутки без сна
+  top_line: Сделка закрыта. Но кто за дверью?
+  corner: маленькая железная дверь, полоска света под ней шире, чем в прошлой серии
+  cover_scene: 11
+  new_art:
+  - спички в веках
+  - недорисованный круг на стене
+  - дерущиеся профессора
+  - пустой доспех, который ходит сам
+  - человек в прожжённом комбинезоне
+  caption: Кто-то ждёт, когда он уснёт
+  est_sec: 66
+  note: Профессор на крыльце говорит голосом veteran, человек в комбинезоне голосом gang.
+scenes:
+- kind: screen
+  place: room
+  text: Кто-то ждёт, когда он уснёт.
+  voice_direct: Whispers right into the ear, no hurry.
+  look: Крупно. Глаз Ли Яо во весь кадр, между веками вставлена спичка, она дрожит и гнётся. В зрачке отражается маленькая железная дверь.
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Я не сплю. Я не сплю. Я не…
+  voice_direct: Mumbles, each phrase slower than the previous, falls asleep in the middle.
+  voice_level: -1.0
+  pause_after: 0.3
+  look: Средний. Ночь. Ли Яо сидит на матрасе, качается. На слове «не» спичка ломается, голова падает.
+  sfx:
+  - sound: tiny match snaps
+    at:
+      word: не
+      edge: end
+      shift: 0.1
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Малыш! Рука!
+  voice_direct: Screams an alarm.
+  voice_level: 2.0
+  pause_after: 1.5
+  look: Общий, без смены плана. Ли Яо спит сидя, голова на груди. Его правая рука, все пальцы белые, сама ведёт мелом по кирпичу ровную медленную дугу.
+    Призрак деда орёт рядом, рука его не слушает.
+  sfx:
+  - sound: chalk squeaks on brick, slowly, stops
+    at: 0.05
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: А?! Что? Кто рисовал?
+  voice_direct: Jumps up, hoarse, does not understand where he is.
+  voice_level: 1.0
+  look: Средний. Ли Яо вскакивает с мелом в руке. На стене белеет половина большого круга.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Не я. Рука больше не моя.
+  voice_direct: Uneasy, very quiet, the joke does not come.
+  voice_level: -1.0
+  look: Двое. Призрак деда, теперь тёплый, белёсый, стоит у стены и не подходит к рисунку. На слове «моя» Ли Яо роняет мел.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: veteran
+  text: Миллион! И квартира у моря!
+  voice_direct: An elderly professor in the middle of a real fight, out of breath, tries to buy the boy.
+  voice_level: 1.0
+  look: Общий. Снег, обгорелая школа без крыши. Профессора в мантиях дерутся за Ли Яо клубком, летят шапки и очки. Один высовывается из клубка с договором
+    в руке.
+  sfx:
+  - sound: small crowd of professors shouts and quarrels
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: li_yao
+  text: Угу… Угу…
+  voice_text: Угу. Угу.
+  voice_direct: Asleep on his feet, polite.
+  look: Общий. Ли Яо бредёт сквозь драку с открытыми глазами и новыми спичками в веках. Над ним пролетают кулаки, он ни одного не замечает.
+  sfx:
+  - sound: heavy comic slap punch hit
+    at: 0.5
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: se
+  text: Ли Яо! Лучший факультет! Место твоё!
+  voice_direct: Solemn, trembling, waited for this all season.
+  voice_level: 1.0
+  look: Двое. Профессор Се встаёт перед ним на одно колено и протягивает на ладонях сияющий меч.
+  sfx:
+  - sound: epic war drum, gong and a low choir
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: double
+  text: Занято.
+  voice_direct: 'The same voice as behind the iron door: muffled, calm, polite, wide awake.'
+  look: Крупно. Ли Яо спит стоя, губы не двигаются. В углу кадра под маленькой железной дверью ярко вспыхивает полоска света.
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: se
+  text: Кем занято?!
+  voice_direct: Offended to the bottom of his soul.
+  pause_after: 0.4
+  look: Крупно. Профессор Се оглядывается по сторонам. За забором вспышка.
+  sfx:
+  - sound: distant heavy explosion, dull boom
+    at:
+      word: занято
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: thug
+  text: Там… там внутри никого нет!
+  voice_direct: The biggest bully in the yard squeals like a girl, backs away.
+  voice_level: 1.0
+  pause_after: 0.8
+  look: 'Общий, главный кадр. В пролом забора входит пустой доспех: шлем, под ним темнота, внутри никого. Он идёт через двор сам, бодро машет рукой. Драка
+    на крыльце замирает.'
+  sfx:
+  - sound: empty steel armour walks, hollow steps
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: gang
+  text: Извините! Они у нас взрываются!
+  voice_direct: Runs, out of breath, very used to apologising.
+  voice_level: 1.0
+  pause_after: 0.5
+  look: Общий. Доспех на ходу рассыпается в кучу железа. Из дыма за ним выбегает парень в прожжённом комбинезоне, в руках огнетушитель.
+  sfx:
+  - sound: armour falls apart into pieces, one ring rolls away, comic
+    at:
+      word: Извините
+      edge: end
+      shift: 0.1
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: li_yao
+  text: Подожди. Он ходит сам? Без человека?
+  voice_direct: Wakes up completely, for the first time in three days there is life in the voice.
+  look: Крупно. У Ли Яо сами открываются глаза, спички выпадают.
+  sfx:
+  - sound: two tiny matches fall
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: gang
+  text: Ходит. Минуту. Потом бабах.
+  voice_direct: Honest and sad.
+  look: Средний. Парень в комбинезоне поднимает шлем, из него идёт дымок.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: se
+  text: Это худший факультет страны!
+  voice_direct: Horror, clutches his heart.
+  voice_level: 1.0
+  look: Крупно. Профессор Се закрывает Ли Яо собой от парня в комбинезоне.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: li_yao
+  text: Худший? Беру.
+  voice_direct: Warm, a smile, one word like a hammer on the anvil.
+  pause_after: 0.4
+  look: Двое. Ли Яо отодвигает профессора и поднимает из снега стальную руку доспеха. Стальные пальцы пожимают ему ладонь.
+  sfx:
+  - sound: metal pieces falling and clattering on the ground
+    at:
+      word: Беру
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: worst_yard
+  speaker: headmistress
+  text: Наш человек.
+  voice_direct: Yawns, secretly proud.
+  look: Средний. Директриса с кружкой, рядом клубок ошарашенных профессоров, у одного во рту чужая борода.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Ты рехнулся?! Зачем тебе пустой доспех?!
+  voice_direct: Rages, walks from wall to wall, waves his hands.
+  voice_level: 1.0
+  look: Общий. Ночь, комната. На полу сидит собранный пустой доспех, голова набок. Призрак деда бегает вокруг и проходит сквозь мебель.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Не мне. Тебе.
+  voice_direct: Simple, does not look up, tightens a screw.
+  pause_after: 0.5
+  look: Крупно. Ли Яо закручивает гайку на стальном плече.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Кто-то должен стоять снаружи, когда я усну.
+  voice_direct: Quiet, serious, trusts him with everything.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Двое. Ли Яо справа протирает шлем и ставит на место. В тёмном шлеме на миг отражается лицо деда.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: …Тьфу. Слабак.
+  voice_text: Тьфу. Слабак.
+  voice_direct: The voice breaks, he is touched to tears and hides it badly.
+  voice_level: -2.0
+  pause_after: 0.5
+  look: Крупно. Дед отворачивается к стене и долго поправляет бороду. Плечи вздрагивают.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Он меня сам выпустил…
+  voice_direct: Without turning around, no jokes left, thinks aloud and does not like the thought.
+  voice_level: -2.0
+  look: Общий. Коридор, все двери починены. В конце железная, щель под ней стала шире. Дед стоит перед ней с лампой, один.
+  sfx:
+  - sound: hologram electronic hum, soft and steady
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Зачем?
+  voice_direct: A whisper. One word, he is afraid of the answer.
+  voice_level: -3.0
+  pause_after: 1.2
+  look: Крупно, скважина. С той стороны глаз Ли Яо. Он подмигивает. Лампа в руке деда гаснет, звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Зачем
+      edge: end
+      shift: 0.5
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Две спички. До утра дотяну.
+  voice_direct: So tired that he counts in matches, stubborn, not sure at all.
+  voice_level: -2.0
+  look: Крупно. Комната, ночь. Ли Яо сидит, прислонившись к доспеху, и вставляет в веки две последние спички, коробок пустой.
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: double
+  text: Спокойной ночи. До следующей серии.
+  voice_direct: 'The same voice behind thick iron: calm, polite, almost caring, like a hotel clerk who switches off the light.'
+  pause_after: 0.5
+  look: Общий, та же комната. Лампа гаснет сама. В темноте видно глаза Ли Яо, он не моргает, за ним на стене белеет половина круга, а в углу кадра горит
+    полоска под маленькой дверью. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

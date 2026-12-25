@@ -1,0 +1,378 @@
+# Серия 3 «Десять костей». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e03
+title: Десять костей
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '98'
+- '10'
+- '60'
+season:
+  day: '98'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 98 ДНЕЙ», чёрный большой палец; после сцены 14 чёрных пальцев два
+  cover_scene: 12
+  new_art:
+  - спортзал и силомер со стальной плитой
+  - дверь, которую Вэй Те уносит на себе
+  - рука, требующая оплату
+  - ноги, гуляющие со спящим телом
+  - подпольный ринг
+  - кулак клоуна
+  caption: Забирай мои ноги. Но только когда я сплю
+  est_sec: 61
+scenes:
+- kind: screen
+  place: gym
+  speaker: wei_te
+  text: Вчера доели? Теперь десять костей, пожалуйста.
+  voice_direct: 'A giant accountant: very low, slow and polite, sincerely sorry for the trouble.'
+  look: Общий. Спортзал. Крупнее всего Вэй Те справа, он вдвое шире Ли Яо и заслоняет окно. Ли Яо слева, по грудь ему, в зубах ещё торчит крабья нога. На
+    слове «десять» громила открывает крошечную тетрадку.
+  sfx:
+  - sound: heavy slow footsteps, floor trembles
+    level: 11.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: десять
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: wei_te
+  text: Какие выбираете?
+  voice_direct: Helpful and patient, like a waiter with a menu.
+  look: 'Деталь: страница тетрадки в пальцах, похожих на сосиски. Нарисован человечек со всеми косточками, рядом клеточки для галочек. Карандаш ждёт.'
+  sfx:
+  - sound: pencil scratches paper
+    at: 0.3
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: li_yao
+  text: Эй! А меня?!
+  voice_direct: Runs after the others, voice cracks, tries to sound funny and fails.
+  voice_level: 2.0
+  pause_after: 0.3
+  look: Общий. Ученики толпой вылетают в дверь слева. Дверь захлопывается у Ли Яо перед самым носом.
+  sfx:
+  - sound: crowd runs out, door slams, lock clicks
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: wei_te
+  text: На рёбра сегодня скидка.
+  voice_direct: Kind and businesslike, sincerely wants to help the customer.
+  look: 'Средний. Вэй Те разминается: легонько бьёт в стальную плиту силомера у правой стены. На плите остаётся вмятина от кулака, на приборе «СИЛА 60 %».
+    Он дует на костяшки.'
+  sfx:
+  - sound: fist breaks a stone pillar, heavy blast, rubble
+    at: 0.1
+    level: 11.0
+  - sound: power counter runs and an error buzz
+    at:
+      word: скидка
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: li_yao
+  text: Рука, фас! Фас!
+  voice_direct: Orders his own hand like a dog that ignores him, urgent whisper that grows into a shout.
+  voice_level: 1.0
+  pause_after: 0.4
+  look: 'Средний. Ли Яо вжался спиной в дверь и выставляет вперёд правую руку. Рука отворачивается от громилы и трёт большим пальцем об указательный: плати.'
+  sfx:
+  - sound: cash register rings, comic
+    at: 1.0
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: master
+  text: Рука бьёт, когда хочу я. Попроси.
+  voice_direct: Tempting and lazy, the owner explains the terms, honey on «Попроси».
+  voice_level: -1.0
+  talk: true
+  look: Двое. Слева у уха Ли Яо призрак деда, на обоих наползает тень громилы.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: li_yao
+  text: И какой кусок на этот раз?
+  voice_direct: Quick suspicious whisper of a market kid who smells a trick.
+  voice_level: -1.0
+  talk: true
+  look: 'Крупно. Ли Яо косится на деда. Тень громилы уже закрыла ему подбородок, на грудь ложится портновский метр: громила вежливо измеряет рёбра.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: master
+  text: Ноги. Насовсем. Гулять хочу.
+  voice_direct: Dreamy, looks down at the boots like at a new car, a wistful sigh on «Гулять».
+  look: 'Деталь: стоптанные ботинки Ли Яо. Рядом с ними опускается на корточки призрак деда и нежно сдувает с них пыль.'
+  sfx:
+  - sound: wistful tiny violin slide, comic
+    at:
+      word: Гулять
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: li_yao
+  text: Забирай. Но только когда я сплю.
+  voice_direct: Pretends to give up, then slips the condition in fast and lightly, very pleased with himself.
+  look: Крупно. Хитрая ухмылка Ли Яо. За его головой медленно поднимается огромный кулак.
+  sfx:
+  - sound: bright hopeful chord swell
+    at:
+      word: сплю
+    level: 15.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: master
+  text: По рукам. Сейчас примерю.
+  voice_direct: Quiet, warm, very satisfied, seals the deal at once, then rubs his hands on «примерю».
+  look: 'Деталь: правая рука Ли Яо сама хватает его левую и крепко её пожимает.'
+  sfx:
+  - sound: knuckles crack, electric snap of a fist
+    at:
+      word: рукам
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: wei_te
+  text: Начнём с ключицы…
+  voice_direct: Polite and careful, concentrates like a doctor before an injection.
+  pause_after: 1.7
+  cuts: 2
+  look: 'Двое. Вэй Те справа замахивается. На слове «ключицы» правая нога Ли Яо вспыхивает голубым. Второй кадр: нога сама взлетает мимо уха громилы. Третий:
+    белая вспышка, звон, ветер от удара сдувает громиле гребень набок.'
+  sfx:
+  - sound: energy charges in the wrist, rising hum
+    level: 11.0
+  - sound: a kick cuts the air next to an ear, whoosh
+    at:
+      word: ключицы
+      edge: end
+      shift: 0.1
+    level: 9.0
+  - sound: steel plate folds in half with a giant clang, long ringing
+    at:
+      word: ключицы
+      edge: end
+      shift: 0.6
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: li_yao
+  text: Это я… размялся.
+  voice_direct: Terrified of his own leg but bluffs on the spot, fake lazy cool, voice shakes on the first word.
+  look: Общий, главный кадр. Стальная плита силомера сложена пополам, как открытка, на ней нога Ли Яо. На приборе «СИЛА ???». Ли Яо стоит на одной ноге
+    и делает вид, что так и надо. Вэй Те медленно поворачивает голову.
+  sfx:
+  - sound: dust falls, a screw rolls on the floor
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gym
+  speaker: wei_te
+  text: У меня… аппендицит.
+  voice_direct: A long polite pause to find an excuse, then very dignified.
+  pause_after: 1.6
+  cuts: 1
+  look: 'Крупно. Вэй Те смотрит на плиту, в тетрадку, снова на плиту и аккуратно вычёркивает страницу. Второй кадр, общий: он уходит сквозь запертую дверь,
+    и дверь вместе с косяком уезжает у него на спине, как рюкзак.'
+  sfx:
+  - sound: pencil scratches paper
+    at: 0.1
+    level: 12.0
+  - sound: wooden door torn out with its frame, comic
+    at:
+      word: аппендицит
+      edge: end
+      shift: 0.4
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: Ноги мои. Ещё три куска.
+  voice_direct: A craftsman marks his property, pleased and slow, quiet appetite on «три».
+  look: 'Деталь: правая ладонь Ли Яо, большой палец уже чёрный. На слове «мои» от кончика вниз чернеет указательный.'
+  sfx:
+  - sound: a finger turns to black stone, dull thud and a thin glass ring
+    at:
+      word: мои
+    level: 8.0
+  visual:
+    template: kino
+    shot: palm
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Я сплю — и ноги спят! Надул, дед!
+  voice_direct: Brags, laughing, rolls on the mattress, proud of the best deal of his life.
+  voice_level: 1.0
+  look: Общий. Ночь. Ли Яо на матрасе болтает в воздухе босыми ногами и хохочет. Над ним призрак деда, руки за спиной, смотрит на эти ноги.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Надул, надул. Спи давай.
+  voice_direct: Grandfatherly and far too kind, hides a grin.
+  look: Двое. Дед заботливо поправляет ему одеяло, рука проходит насквозь. На слове «Спи» Ли Яо уже сопит с открытым ртом.
+  sfx:
+  - sound: soft snoring, comic
+    at:
+      word: Спи
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  text: Он уснул. А ноги встали.
+  voice_direct: Bedtime story voice, soft on the first phrase, a sly pause, then mischievous.
+  pause_after: 0.4
+  look: Общий. На слове «ноги» ноги под одеялом загораются голубым, садятся, спускаются на пол и встают. Верх тела висит на них, как пальто, и храпит.
+  sfx:
+  - sound: glowing hands magic shimmer, rising sparkles
+    at:
+      word: ноги
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: М-м… ещё краба…
+  voice_direct: Sleep-talking, mumbles into the pillow, blissful.
+  voice_level: -3.0
+  pause_after: 0.7
+  look: Средний. Голубые ноги шагают к двери, голова спящего болтается. Меч лежит поперёк порога и рычит на них, как пёс на чужого. Нога вежливо перешагивает
+    через меч.
+  sfx:
+  - sound: small metal dog growls, blade vibrates
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: master
+  text: Сорок тысяч лет не гулял!
+  voice_direct: Pure joy, laughs like a boy let out of school, breathes in the night air.
+  voice_level: 1.0
+  look: Общий. Ночь, лужи, вывески. Голубые ноги скачут по лужам и пританцовывают, спящее тело мотается сверху. За его плечами призрак деда раскинул руки
+    и смеётся. Прохожий с зонтом снова садится на землю.
+  sfx:
+  - sound: splashes, happy running steps in puddles
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: anchor
+  text: А в этом углу новичок — Ли Яо!
+  voice_direct: A boxing announcer, huge ringing rise on «Ли Яо», the crowd is behind him.
+  voice_level: 1.0
+  look: Общий. Подвал, канаты, прожектор. Ведущий в полумаске слева, с мохнатым микрофоном, показывает рукой направо. В правом углу стоит спящий Ли Яо,
+    голубые ноги под ним приплясывают. Толпа ревёт.
+  sfx:
+  - sound: arena crowd roars
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: li_yao
+  text: Дед?! Дед, где мы?!
+  voice_direct: Wakes up in the middle of a nightmare, blinks, hoarse, panic grows with every word.
+  voice_level: 1.0
+  look: Крупно. Ли Яо открывает один глаз, потом второй. В глазах прожекторы и канаты.
+  sfx:
+  - sound: arena crowd roars
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: master
+  text: Ты спал. Я гулял.
+  voice_direct: Innocent and cheerful, like a cat next to a broken vase.
+  pause_after: 0.3
+  look: Двое. Слева дед пожимает плечами, справа Ли Яо. На слове «гулял» из-за края кадра прямо в лицо Ли Яо летит огромный кулак в белой перчатке, и картинка
+    замирает.
+  sfx:
+  - sound: huge fist whistles through the air
+    at:
+      word: гулял
+      shift: -0.1
+    level: 8.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: гулял
+      edge: end
+      shift: 0.05
+    level: 7.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: anchor
+  text: Удар — в следующей серии! Не переключайтесь!
+  voice_direct: The same announcer, speaks fast and juicy, teases the crowd, enjoys the suspense.
+  look: Крупно. Кулак висит в воздухе у самого носа Ли Яо, шевелятся только волосы и пыль в луче. Слева в кадр вползает мохнатый микрофон. Плашка «ПРОДОЛЖЕНИЕ
+    СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 12.0
+  visual:
+    template: kino
+    params: {}

@@ -1,0 +1,363 @@
+# Серия 11 «Вас там двое?». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e11
+title: Вас там двое?
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '61'
+season:
+  day: '61'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛСЯ 61 ДЕНЬ», четыре чёрных пальца
+  cover_scene: 19
+  new_art:
+  - дыра в потолке и корабль над ней
+  - Дин Линдан
+  - плашка с её именем
+  - красная дорожка, выдернутая из-под ног
+  caption: Она первая поняла, что их двое
+  est_sec: 61
+scenes:
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Бей! По руке бей!
+  voice_direct: Screams at his enemy, begs him to hit, panic.
+  voice_level: 2.0
+  look: Общий. Голубая правая рука Ли Яо держит Хэлиана за воротник у стены, ботинки Хэлиана болтаются в воздухе. Сам Ли Яо слева повис на собственной руке
+    и кричит Хэлиану в лицо.
+  sfx:
+  - sound: shoes drag over wet stones, faster and faster
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  text: Ли Яо спасает врага. От собственной руки.
+  voice_direct: Quick, astonished, a paradox that is really happening.
+  look: Средний, снизу. За плечом Ли Яо призрак деда, это он держит руку. Его пальцы лежат поверх пальцев Ли Яо, глаза светятся белым.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Она… как железо!
+  voice_direct: Hits with all his strength and hurts himself, hoarse, shocked.
+  voice_level: 1.0
+  look: Крупно. Хэлиан бьёт кулаком по голубому запястью, от удара летят искры, как от рельса. Рука даже не дрогнула.
+  sfx:
+  - sound: hammer hits an anvil, sparks
+    at: 0.05
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Не мешайте. Я почти закончил.
+  voice_direct: Busy craftsman, calm, does not even turn his head.
+  voice_level: -1.0
+  look: Крупно. Лицо призрака, спокойное, как у человека за работой.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Дед, он уже проиграл! Хватит!
+  voice_direct: Pleads, voice breaks on «Хватит».
+  voice_level: 2.0
+  look: Средний. Ли Яо левой рукой по одному отгибает чёрные пальцы. Отогнул два, они загибаются обратно.
+  sfx:
+  - sound: stone fingers bend with a creak, snap back
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: airship
+  speaker: se
+  text: А где Дин Линдан?! Только что сидела!
+  voice_direct: A frightened professor who has lost the most dangerous student, looks around.
+  voice_level: 1.0
+  pause_after: 0.5
+  look: Общий. Рубка корабля над школой, на стекле надпись «ПРИЁМНАЯ КОМИССИЯ». Профессор Се смотрит на пустое кресло, оно ещё крутится. Прямо за креслом,
+    крупнее всего, в стекле дыра в форме девушки во весь рост.
+  sfx:
+  - sound: small crowd of professors shouts and quarrels
+    level: 12.0
+  - sound: wind roars in an open hatch
+    at:
+      word: сидела
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Ну вот. Ещё чуть-чуть.
+  voice_direct: Satisfied craftsman, a second before the disaster.
+  look: 'Общий. Свет меркнет. Ли Яо и Хэлиан поднимают головы: на стеклянном куполе потолка быстро растёт красная точка. Призрак деда занят и не смотрит
+    вверх.'
+  sfx:
+  - sound: something falls from the sky, rising whistle
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: ding
+  text: Простите! Не усидела!
+  voice_direct: Cheerful, loud, not a bit sorry.
+  voice_level: 1.0
+  look: 'Белая вспышка, стекло дождём. Потом общий: в центре воронки на одном колене девушка в красной куртке, её кулак лежит на запястье Ли Яо. Чёрные
+    пальцы разжались.'
+  sfx:
+  - sound: huge glass roof shatters, a heavy landing
+    at: 0.02
+    level: 6.0
+  - sound: glass rain on stone
+    at:
+      word: Простите
+      edge: end
+      shift: 0.2
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: Ай! Кто это?!
+  voice_direct: Slapped on the fingers like a boy caught stealing, offended yelp.
+  voice_level: 1.0
+  look: 'Деталь: чёрные пальцы сами разжимаются один за другим, дрожат и трясутся, как после удара линейкой. На ладони мигает 61.'
+  sfx:
+  - sound: stone fingers bend with a creak, snap back
+    level: 11.0
+  visual:
+    template: kino
+    shot: palm
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Это был не ты…
+  voice_direct: Whisper of a boy who has just seen a ghost.
+  voice_level: -3.0
+  look: Крупно. Хэлиан сидит у стены, держится за воротник и не сводит глаз с чёрной руки Ли Яо.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Спасибо! Вы меня очень вы…
+  voice_direct: Breathless relief, sincere, cut off in the middle of a word.
+  look: Двое. Ли Яо слева протягивает ей левую руку, за ними Хэлиан на четвереньках удирает вверх по лестнице. Рядом с девушкой плашка «ДИН ЛИНДАН. БОЕВОЙ
+    ИНСТИТУТ». На слове «очень» она с сияющей улыбкой замахивается.
+  sfx:
+  - sound: heavy comic slap punch hit
+    at:
+      word: вы
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: ding
+  text: Ли Яо! Наконец-то кто-то держит удар!
+  voice_direct: Pure happiness, laughs, as if she was given a puppy.
+  voice_level: 1.0
+  look: Общий. Белая вспышка. Правая рука Ли Яо сама поймала её кулак. Стена за спиной Ли Яо вылетает наружу целиком. Он стоит с открытым ртом, она прыгает
+    от радости.
+  sfx:
+  - sound: fist breaks a stone pillar, heavy blast, rubble
+    at:
+      word: Яо
+      edge: end
+      shift: 0.05
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Я не хочу держать удар!
+  voice_direct: Yelps while his own arm fights without him, runs backwards.
+  voice_level: 1.0
+  look: 'Общий, бег по лестнице вверх. Дин Линдан бьёт, голубая рука отбивает: искры, искры, искры. Ли Яо болтается за рукой, как флаг.'
+  sfx:
+  - sound: fast series of fist blocks, metal sparks
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Она мне нравится.
+  voice_direct: Warm, impressed, an old master in a good shop.
+  talk: true
+  look: Двое. Призрак деда летит рядом, подперев щёку, и любуется её кулаками.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Кто так бьёт?! Такой рукой мечи ковать!
+  voice_direct: Bursts out through the boy's own mouth, a scolding teacher, loud and bossy.
+  voice_level: 1.0
+  look: Крупно. Губы Ли Яо сами загораются голубым, говорит стариковский голос. Глаза у Ли Яо в ужасе скошены на собственный рот. Дин Линдан замирает с
+    занесённым кулаком.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Это… радио.
+  voice_direct: Guilty, thin, lies very badly.
+  pause_after: 0.4
+  look: Средний. Ли Яо зажимает рот левой ладонью и показывает глазами в потолок.
+  sfx:
+  - sound: cricket chirps once, comic
+    at:
+      word: радио
+      edge: end
+      shift: 0.1
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: ding
+  text: Смешной! Профессор, этого беру!
+  voice_direct: Shouts up through the roof like in a shop, delighted.
+  voice_level: 1.0
+  look: Общий, снизу вверх. Она показывает на него большим пальцем и кричит в дыру. Над проломом висит огромный корабль, из него торчат десять голов в мантиях.
+  sfx:
+  - sound: huge airship engines hum above
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Да отстань ты уже…
+  voice_direct: Mutters through his teeth while he prepares a trick.
+  pause_after: 0.8
+  cuts: 1
+  look: 'Общий. Ли Яо на верхней ступеньке левой рукой выдёргивает красную дорожку, и Дин Линдан едет по лестнице вниз и хохочет. Второй кадр: она уже летит
+    обратно, прямо на нас.'
+  sfx:
+  - sound: long carpet pulled away, whoosh, comic
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: ding
+  text: Поймала.
+  voice_direct: The laughter is over, one breath, close.
+  look: 'Двое, главный кадр. Девушка в красном справа держит обе его руки: правую, чёрную, в голубых разрядах, и левую, обычную, в пластыре. Смотрит то
+    на одну, то на другую.'
+  sfx:
+  - sound: two hands caught, sudden silence
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: ding
+  text: Правой бьёшь, как старый мастер.
+  voice_direct: Slow, thinks aloud, very attentive.
+  voice_level: -1.0
+  talk: true
+  look: 'Деталь: чёрная ладонь в её бинтах, горит число 61.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: ding
+  text: А левой — как вор со свалки.
+  voice_stress: "А л+евой — как в+ор со св+алки."
+  voice_direct: A tiny smile, she has almost got it.
+  voice_level: -1.0
+  talk: true
+  look: 'Деталь: левая рука Ли Яо, обычная, в пластыре и старых шрамах от железа.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Я… разносторонний.
+  voice_direct: Swallows, tries a charming smile, it does not work.
+  pause_after: 0.5
+  look: Крупно. Ли Яо улыбается. Моргает сначала правый глаз, потом левый.
+  sfx:
+  - sound: two tiny blinks, one after another, comic
+    at:
+      word: разносторонний
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: ding
+  text: Вас там двое?
+  voice_direct: Whispers right into his ear, not joking at all, curious and warm.
+  voice_level: whisper
+  pause_after: 1.0
+  look: Крупно. Дин Линдан наклоняется к его уху и смотрит ему за плечо, туда, где висит призрак. Звук обрывается.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at: 0.1
+    level: 10.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: двое
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Тс-с… Молчи до следующей серии.
+  voice_direct: Whispers a warning right into the boy's ear, for the first time he is on the same side.
+  voice_level: whisper
+  look: Двое. Ли Яо не дышит. За его плечом призрак деда очень медленно подносит палец к губам. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

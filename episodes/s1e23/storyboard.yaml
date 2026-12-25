@@ -1,0 +1,330 @@
+# Серия 23 «Допрос в падении». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: s1e23
+title: Допрос в падении
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '30'
+- '5000'
+- '4000'
+- '3000'
+- '2000'
+- '1000'
+- '300'
+- '100'
+- '40'
+- '85'
+- '11'
+- '7'
+season:
+  day: '30'
+  top_line: Мертвец переселился к его врагу
+  corner: серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛОСЬ 30 ДНЕЙ»; справа в сценах 1–18 бежит высота от 5000 до 40 м
+  cover_scene: 1
+  new_art:
+  - кабина алого шаттла
+  - высота в углу
+  - крыши, несущиеся навстречу
+  - коробка с курицей
+  - окно и сплющенная банка
+  caption: Она выключила двигатель и спросила, кто я такой
+  est_sec: 60
+  note: 'Высота в углу идёт в реальном времени: 5000 в сцене 1, 2000 на слове «закрыл» в сцене 11, 300 на слове «скучаю» в сцене 16, 40 на слове «сорок»
+    в сцене 18.'
+scenes:
+- kind: screen
+  place: shuttle
+  speaker: ding
+  text: До земли минута. Кто ты такой?
+  voice_direct: Friendly and very calm, clicks the switch off, crosses her arms.
+  look: Общий, главный кадр. Кабина алого шаттла носом вниз, в стекле во весь кадр несутся навстречу облака и далёкий город. Слева Ли Яо вжался в кресло,
+    на коленях у него коробка с курицей, на ней ценник «40». Справа Дин Линдан вынимает ключ и вешает себе на палец. В углу высота 5000 м.
+  sfx:
+  - sound: engine is switched off, sudden silence, then wind
+    at: 0.05
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: li_yao
+  text: Включи мотор! Включи мотор!
+  voice_direct: Pure scream of a person whose stomach stayed above.
+  voice_level: 2.0
+  look: Крупно. Лицо Ли Яо, щёки уехали к ушам, волосы вверх, палка плавает по кабине.
+  sfx:
+  - sound: falling body, wind whistles louder
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: ding
+  text: Ответ неверный. Дальше.
+  voice_direct: A quiz show host, cheerful.
+  look: Средний. Дин Линдан закидывает ноги на приборную доску. Бубенцы на щиколотке висят в воздухе. Высота 4200.
+  sfx:
+  - sound: wrong answer buzzer, comic
+    at:
+      word: неверный
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: li_yao
+  text: Ли Яо! Со свалки! Восемнадцать лет!
+  voice_direct: Shouts out his passport data, very fast.
+  voice_level: 1.0
+  look: Крупно. Ли Яо зажмурился и держится за ремень двумя руками.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: ding
+  text: Это я знаю. А кто был второй?
+  voice_direct: Softer, leans closer, that is what she really came for.
+  look: Крупно. Дин Линдан смотрит ему за плечо, туда, где когда-то висел призрак. Там пусто.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: второй
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: sky_city
+  speaker: li_yao
+  text: Мертвец! Во мне жил мертвец!
+  voice_direct: The secret bursts out with the scream.
+  voice_level: 2.0
+  look: Общий, снаружи. Красная капля шаттла вонзается в облака носом вниз.
+  sfx:
+  - sound: sonic wind, a cloud bursts
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: ding
+  text: Так. Дальше!
+  voice_direct: Not surprised at all, almost happy that she was right.
+  look: Крупно. Она загибает палец. Высота 3300.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: li_yao
+  text: Он хотел забрать моё тело!
+  voice_direct: Out of breath, angry, hurt.
+  voice_level: 2.0
+  look: Крупно. Ли Яо кричит и тычет ей серую ладонь с белым мизинцем.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: ding
+  text: Все хотят. Дальше!
+  voice_stress: "Вс+е хот+ят. Д+альше!"
+  voice_direct: Waves it away, laughs.
+  look: Средний. Облака кончились, в стекле город, видны улицы.
+  sfx:
+  - sound: falling body, wind whistles louder
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: li_yao
+  text: Зверя убил он! Не я!
+  voice_direct: Breaks through, it is important to him.
+  voice_level: 1.0
+  look: Крупно. Ли Яо открыл глаза.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: li_yao
+  text: Он меня закрыл. И умер.
+  voice_direct: Suddenly not a scream, simply the truth.
+  talk: true
+  look: Крупно. Ли Яо отпустил ремень. Высота 2000.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: ding
+  text: Вот. А про него все молчат.
+  voice_stress: "В+от. А про нег+о вс+е молч+ат."
+  voice_direct: Quiet, serious, respectful.
+  voice_level: -1.0
+  pause_after: 0.4
+  talk: true
+  look: Крупно. Дин Линдан спускает ноги с приборов и садится прямо.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: li_yao
+  text: А ты зачем у койки сидела?!
+  voice_direct: His turn to ask, attacks to hide the lump in the throat.
+  look: Средний. Двое, крыши за стеклом растут, по кабине летает курица из открытой коробки.
+  sfx:
+  - sound: cardboard box opens in the air, comic
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: ding
+  text: Я тоже лежала. Ко мне никто не пришёл.
+  voice_direct: Plain, no complaint, looks forward.
+  voice_level: -1.0
+  pause_after: 0.6
+  look: Крупно. Профиль Дин Линдан, огни города бегут по лицу. Высота 900.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: li_yao
+  text: …Я по деду скучаю.
+  voice_direct: Very quiet, does not believe he said it aloud.
+  voice_level: -2.0
+  pause_after: 0.4
+  look: Крупно. Ли Яо смотрит на серые пальцы. Высота 300, цифры красные. Он этого не видит.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: скучаю
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: ding
+  text: Курицу будешь? С тебя сто монет.
+  voice_direct: Lightly, as if they were sitting in a kitchen, watches him from the corner of the eye.
+  look: Двое. Дин Линдан ловит в воздухе куриную ножку и протягивает ему, рядом кувыркается пустая коробка с ценником «40». За стеклом уже видны антенны
+    и бельё на верёвках.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: shuttle
+  speaker: li_yao
+  text: Там было на сорок!!
+  voice_direct: The most sincere scream of his life, robbery is worse than death.
+  voice_level: 3.0
+  look: Крупно. Ли Яо орёт прямо в стекло, навстречу крышам. Глаза горят, он живой. Высота 40.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: сорок
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: sky_city
+  speaker: ding
+  text: Вот теперь верю! Это ты!
+  voice_direct: Bursts out laughing, turns the key.
+  voice_level: 1.0
+  pause_after: 1.2
+  cuts: 1
+  look: Общий, снаружи. Белая вспышка из дюз, шаттл выворачивает у самых крыш и срывает чью-то простыню. Простыня машет, как флаг.
+  sfx:
+  - sound: engine roars to life, sharp pull up over the roofs
+    at:
+      word: теперь
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Сто монет за ножку… Грабёж.
+  voice_direct: Grumbles to himself, warm, almost happy again.
+  look: Общий. Ночь. Ли Яо вваливается домой с коробкой курицы под мышкой, левой рукой нашаривает свет. Меч сидит у стола, как пёс у двери, и виляет рукоятью.
+  sfx:
+  - sound: door opens, tired steps
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Чёрный, а кто открыл окно?
+  voice_direct: Stops in the middle of a step, quieter.
+  voice_level: -1.0
+  look: Средний. Занавеска шевелится. На подоконнике босой мокрый след.
+  sfx:
+  - sound: cold night wind moves a curtain
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Банка… ещё качается…
+  voice_direct: Slows down with every word, afraid to breathe.
+  voice_level: -2.0
+  look: 'Деталь: на столе в лунном свете консервная банка, сплющенная в идеально ровную монету. Она ещё чуть-чуть качается.'
+  sfx:
+  - sound: one can crushed flat in one blow, coin rings and rolls
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Так их плющил только дед.
+  voice_direct: A whisper, hope hits like a blow.
+  voice_level: -3.0
+  pause_after: 0.9
+  look: Крупно. Ли Яо медленно поднимает глаза к открытому окну. На слове «дед» звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: дед
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: За третьей банкой — в следующей серии.
+  voice_direct: From far away, a happy thief with his mouth full.
+  look: Общий, из комнаты в окно. Ночные крыши, по дальнему коньку уходит фигура в белой шёлковой пижаме с банкой в зубах. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
