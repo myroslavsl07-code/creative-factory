@@ -71,6 +71,10 @@ The user's rule: the story is not cut to fit a length. If the story is whole, ra
 | `hero.name` | the main hero's name, said in every episode (`lint` warns if it was not said). Empty: the planner names the hero of each story and writes the name into `series.md` | empty | planner, storyboarder, code (`lint`) |
 | `hero.side` | which side of the board or screen the presenter stands on, always the same | `left` | storyboarder, qa |
 
+Captions in the colour of the speaker: `captions.speakers` in `theme.yaml`, `{name: "#rrggbb"}` or `{name: {text, highlight}}` (`highlight` = the word
+being said, by default the hero's own colour); the names are the `speaker`s of the storyboard, everybody else keeps `captions.text`. The common
+`captions.highlight` must not look like the colour of a hero: a caption of one word is all highlight.
+
 By default the camera stands still, without zooms: `style.camera: false` in `theme.yaml`. The shared rules on
 how people and objects look are in `library/look.md`: storyboarder, dev, sceptic and QA read it.
 

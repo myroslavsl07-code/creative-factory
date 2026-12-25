@@ -100,10 +100,24 @@ def chunk_words(words: list[dict], max_words: int = 3, max_chars: int = 18) -> l
     return chunks
 
 
+def speaker_at(t: float, timeline: dict, beats: list[dict] | None = None) -> str | None:
+    """Who speaks at this second: the voice's own spans know it to the phrase (`says`); without them the scene's `speaker`."""
+    spans = [s for s in timeline.get("voice_spans") or [] if "speaker" in s]
+    if spans:
+        return min(spans, key=lambda s: max(s["start"] - t, t - s["end"], 0.0)).get("speaker")
+    for b, src in zip(timeline.get("beats") or [], beats or []):
+        if t < b["end"]:
+            return src.get("speaker")
+    return None
+
+
 def captions_ass(timeline: dict, hook_text: str, hook_end: float, w: int, h: int,
-                 colors: dict | None = None) -> str:
+                 colors: dict | None = None, beats: list[dict] | None = None) -> str:
+    """`colors`: the theme's `captions`. Its `speakers` paints the words of a hero: {name: "#rrggbb"} or {name: {text, highlight}} (without
+    `highlight` the word being said keeps the hero's colour); everybody else has `text` and `highlight`. `beats`: the scenes of the storyboard, for a voice that does not tell who speaks when."""
     c = {**DEFAULT_CAPTIONS, **(colors or {})}
-    txt, hil, out = ass_color(c["text"]), ass_color(c["highlight"]), ass_color(c["outline"])
+    paint = {who: {"text": v} if isinstance(v, str) else v for who, v in (c.get("speakers") or {}).items()}
+    txt, out = ass_color(c["text"]), ass_color(c["outline"])
     box, htxt = ass_color(c["hook_box"]), ass_color(c["hook_text"])
     b = -1 if c["bold"] else 0
     # a thin frame round the hook plate in the theme's colour (`hook_frame`), so the plate is a banner of the
@@ -139,8 +153,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for k, word in enumerate(chunk):
             start = word["start"] if k else chunk[0]["start"]
             end = chunk[k + 1]["start"] if k + 1 < len(chunk) else hold
-            parts = [(f"{{\\c{hil}&}}{_esc(x['text'])}{{\\c{txt}&}}" if x is word else _esc(x["text"]))
-                     for x in chunk]
+            parts = []
+            for x in chunk:
+                own = paint.get(speaker_at((x["start"] + x["end"]) / 2, timeline, beats)) if paint else None
+                calm = ass_color((own or {}).get("text") or c["text"])
+                color = ass_color(own.get("highlight") or own["text"] if own else c["highlight"]) if x is word else calm
+                parts.append(_esc(x["text"]) if color == txt else f"{{\\c{color}&}}{_esc(x['text'])}{{\\c{txt}&}}")
             events.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{' '.join(parts)}")
     return head + "\n".join(events) + "\n"
 
@@ -327,7 +345,7 @@ def assemble(variant: dict, timeline: dict, product: dict, vdir: Path, cfg: dict
     hook_end = timeline["beats"][0]["speech_end"]
     hook_title = variant["beats"][0]["text"] if variant.get("hook_title", True) else ""
     (work / "captions.ass").write_text(
-        captions_ass(timeline, hook_title, hook_plate_end(timeline["beats"][0]["end"], rules), w, h, theme.get("captions")),
+        captions_ass(timeline, hook_title, hook_plate_end(timeline["beats"][0]["end"], rules), w, h, theme.get("captions"), variant["beats"]),
         encoding="utf-8")
     subs = "subtitles=captions.ass"
     font_file = (theme.get("captions") or {}).get("font_file")
