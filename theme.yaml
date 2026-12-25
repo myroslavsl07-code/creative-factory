@@ -53,7 +53,7 @@ scene:                 # мир и персонажи; каждый ключ —
 
 captions:
   text: "#e8eaf0"
-  highlight: "#65d9f5"
+  highlight: "#e8eaf0"   # было #65d9f5: голубое слово у всех не отличить от реплики мертвеца (captions.speakers)
   outline: "#0e1019"
   hook_box: "#65d9f5"
   hook_text: "#0e1019"
@@ -61,6 +61,9 @@ captions:
   font: Press Start 2P
   size: 64
   outline_px: 8
+  speakers:            # субтитры трёх цветов (сезон 1): из одного рта говорят двое, цвет показывает кто; остальные белые
+    master: "#7ff0ff"      # мертвец, из чьего бы рта ни говорил
+    double: "#aab4c8"      # второй Ли Яо за железной дверью
 
 style:
   pixel: true
