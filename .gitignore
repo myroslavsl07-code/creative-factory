@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
+.env.*
+!.env.example
 runs/
 # your projects are yours; the repo is the tool (the demo lives in examples/)
 projects/*
@@ -11,7 +13,9 @@ projects/*
 *.mp3
 *.wav
 !products/*/clips/.gitkeep
-.claude/skills/
+.claude/skills/*
+!.claude/skills/codixel/
+# a book's text and the pages it was read from stay on this machine (the novel's rights are its author's)
 .venv-tts/
 .venv-sfx/
 
@@ -20,3 +24,11 @@ projects/*
 graphify-out/
 .claude/settings.json
 .claude/CLAUDE.md
+
+# voice auditions (factory voices audition): regenerated, not kept
+library/voices_local/ru/_samples/
+
+# working screenshots and model weights
+/S/
+/models/
+.ruff_cache/
