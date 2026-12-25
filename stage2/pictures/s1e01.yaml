@@ -390,7 +390,7 @@ scenes:
       params:
         place: godfall
         wind: 1.6
-        cam: [[0, {x: 135, y: 250, z: 1.5}], [0.05, {x: 135, y: 230, z: 1.06}, 1.15], [{word: "лет", shift: -0.05}, "close:god", 0], [{word: "лет", shift: 0}, "close:god", 0.9, io, {k: 1.12}], [{word: "мечи", shift: -0.12}, {x: 135, y: 226, z: 1.06}, 0], [{word: "убивали", shift: -0.3}, {x: 135, y: 186, z: 1.3}, 0.35], [{word: "богов", shift: 0.1}, {x: 135, y: 216, z: 1.04}, 0.25]]
+        cam: [[0, {x: 135, y: 250, z: 1.5}], [0.05, {x: 135, y: 230, z: 1.06}, 1.15], [{word: "лет", shift: -0.05}, "close:god", 0], [{word: "лет", shift: 0}, "close:god", 0.9, io, {k: 1.12}], [{word: "мечи", shift: -0.12}, {x: 135, y: 226, z: 1.06}, 0], [{word: "убивали", shift: -0.3}, {x: 135, y: 206, z: 1.1}, 0.35], [{word: "богов", shift: 0.1}, {x: 135, y: 216, z: 1.04}, 0.25]]
         cast:
           - {id: master, as: god, dir: 1, way: [[0, 84, 326, 0.29], [1.0, 104, 330, 0.3]], emo: cold, look: [[0, [0.8, 0.1]], [{word: "лет", shift: 0.15}, cam], [{word: "убивали"}, up]], pose: fists, hold: blade, holdHand: R, holdS: 1.7,
              poses: [[0.55, wide+fistF, 0.3], [{word: "лет", shift: 0.1}, stand+oneF, 0.35], [{word: "мечи", shift: -0.15}, spread, 0.3], [{word: "убивали", shift: -0.36}, wide+bladeN, 0.3], [{word: "богов", edge: end}, wide+bladeN+fistF, 0.3]], emos: [[{word: "убивали", shift: -0.2}, rage]]}
