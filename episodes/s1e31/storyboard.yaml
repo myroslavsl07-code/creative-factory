@@ -84,6 +84,7 @@ scenes:
   place: square
   speaker: anchor
   text: Спас Хэлиана Ли! Приз — сто тысяч монет!
+  voice_text: "Спас Хэлиана Ли! Приз: сто тысяч монет!"
   voice_direct: Drum roll in the voice.
   voice_level: 1.0
   cuts: 1

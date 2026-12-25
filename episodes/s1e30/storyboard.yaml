@@ -299,6 +299,7 @@ scenes:
   place: boiler
   speaker: li_yao
   text: Котёл рванёт! Хэлиан! Вставай!
+  voice_text: Котёл рванёт! Хэлиан, вставай!
   voice_direct: Screams over the roar, seconds left.
   voice_level: 1.0
   look: Общий. Стрелка на котле ушла в красное, котёл ревёт, летят заклёпки. Ли Яо тянет врага за воротник одной левой, цепь не пускает, не сдвинуть.
