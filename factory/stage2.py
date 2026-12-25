@@ -187,7 +187,7 @@ def load(src: Path | str) -> dict:
     for i, sc in enumerate(scenes):
         if timeline:
             b = timeline["beats"]
-            dur = (b[i + 1]["start"] - b[i]["start"]) if i + 1 < len(b) else b[i]["end"] - b[i]["start"] + float(sb.get("hold_sec") or 0.6)
+            dur = (b[i + 1]["start"] - b[i]["start"]) if i + 1 < len(b) else b[i]["end"] - b[i]["start"] + float(sb.get("hold_sec") or 1.5)
             try:
                 ws, _ = wt.scene_words(scenes, timeline, i)
             except wt.WordError as e:
@@ -393,8 +393,11 @@ _PART = re.compile(r"^(hand|fist|palm|elbow|foot|shoulder|knee)[RLNF]$|^(head|fa
 _FRAMES = {"wide", "full", "knee", "mid", "close", "face", "two", "group", "on"}
 
 
-def names(folder: Path) -> dict:
+def names(folder: Path, code: str = "") -> dict:
+    """Everything the engine knows by name; `code`: the own things of the episode are added."""
     with Page({"place": "none"}, folder) as p:
+        if code:
+            p.eval("(c) => { (0, eval)(c); }", code)
         return p.eval(_NAMES_JS)
 
 
@@ -485,7 +488,8 @@ def _check_view(p: dict, N: dict, who: dict[str, str], say) -> None:
 def check(src: str) -> int:
     """Everything that can be found without eyes. Returns the number of errors."""
     ep, folder = load(src), scenes_dir(src)
-    N, bad, hints = names(folder), list(ep["errors"]), []
+    own = folder / "eps" / f"{ep['id']}.js"
+    N, bad, hints = names(folder, own.read_text(encoding="utf-8") if own.exists() else ""), list(ep["errors"]), []
     talk = 0
     last_place = None
     for s in ep["shots"]:
@@ -530,7 +534,7 @@ def check(src: str) -> int:
 
 
 def graft(pictures: str, script: str, out: str) -> int:
-    """`visual`, `sfx`, `sheet_t` of PICTURES go scene by scene into SCRIPT (its lines, voices and pauses stay). The lines must be the same."""
+    """`visual`, `sfx`, `sheet_t` of PICTURES (and its `hold_sec`) go scene by scene into SCRIPT: its lines, voices and pauses stay. The lines must be the same."""
     import yaml
     from .common import load_yaml
     from .word_timing import norm
@@ -545,6 +549,8 @@ def graft(pictures: str, script: str, out: str) -> int:
         for k in ("visual", "sfx", "sheet_t"):
             if k in x:
                 y[k] = x[k]
+    if a.get("hold_sec"):
+        b["hold_sec"] = a["hold_sec"]
     Path(out).write_text(yaml.safe_dump(b, allow_unicode=True, sort_keys=False, width=200, default_flow_style=None), encoding="utf-8")
     print(f"{len(b['scenes'])} scenes -> {out}")
     return 0
