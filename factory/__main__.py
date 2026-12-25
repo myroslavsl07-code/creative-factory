@@ -67,7 +67,7 @@ def doctor() -> int:
 def local_checks(cfg: dict) -> list[tuple[str, bool, str]]:
     """What the free local pipeline needs, as (name, present, how to get it). Used by doctor and /setup."""
     from .espeech_voice import VENV_PY
-    from . import sfx
+    from . import qwen_voice, sfx
     from .local_voice import models_dir
     m = models_dir()
     browsers = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or ROOT / "models" / "playwright")
@@ -87,12 +87,18 @@ def local_checks(cfg: dict) -> list[tuple[str, bool, str]]:
         (".venv-sfx (earshot: scene sounds)", sfx.earshot_available(), "Python 3.12 + CPU torch + earshot[listen]: /setup"),
         ("earshot listening models (hear)", (m / "earshot" / "hf").is_dir(), "earshot doctor --fetch with EARSHOT_HOME: /setup"),
         ("ffprobe (hear a video or a track)", sfx.ffprobe_available(), f"ffprobe into {m / 'bin'}: /setup"),
+        *[(f"Qwen3-TTS {h} (voices that act)", qwen_voice.available({"home": h}), "venv (torch cu128, qwen-tts), VoiceDesign, Base: docs/project_settings.md")
+          for h in qwen_voice.homes()],
     ]
 
 
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["voices"]:                   # the library of free real voices (factory/voicelib.py)
+        from . import voicelib
+        return voicelib.main(args[1:])
     ap = argparse.ArgumentParser(prog="factory", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", action="version", version=f"video_conveyor {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -107,6 +113,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("run_dir")
     p.add_argument("--spend", action="store_true")
     p.add_argument("--only", help="comma-separated variant ids")
+    p = sub.add_parser("batch", help="render several storyboards at once (free local voice): voices on the GPU while the CPU draws")
+    p.add_argument("storyboards", nargs="+", type=Path)
     p = sub.add_parser("make", help="render one video from a storyboard YAML")
     p.add_argument("storyboard")
     p.add_argument("--spend", action="store_true")
@@ -157,6 +165,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("run_dir")
     p.add_argument("--variant", default="v01")
     p.add_argument("--scenes", help="only these scenes: 1,7,17 or 3-5 (after a fix look at what changed)")
+    p = sub.add_parser("viewer-pack", help="a finished video as a fresh viewer gets it (frames every 0.5 s, what is heard), "
+                                          "nothing of the project: for the `viewer` agent")
+    p.add_argument("run_dir")
+    p.add_argument("--variant", default="v01")
+    p.add_argument("--out", help="the pack folder (default RUN/viewer_pack)")
+    p.add_argument("--step", type=float, default=0.5, help="seconds between frames")
     p = sub.add_parser("bible-check", help="storyboard vs the project's bible.md: scenes, voice, on-screen texts, tags")
     p.add_argument("storyboard")
     p.add_argument("--episode", type=int, required=True)
@@ -173,6 +187,26 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--done", metavar="URL", help="after the upload: write the link into published.json and log.md")
     p.add_argument("--visibility", choices=["public", "unlisted", "private"],
                    help="overrides publish.<platform>.visibility of project.yaml (with --done: what it was published as)")
+    p = sub.add_parser("novel", help="a long book (ranobe): import a file / a saved site / chapter URLs, split into 1–3 min episodes")
+    p.add_argument("action", choices=["import", "split", "episode", "status"])
+    p.add_argument("project")
+    p.add_argument("source", nargs="?", help="import: .txt/.md/.fb2/.epub/.html, a folder of saved pages, or a URL with {n}; episode: N")
+    p.add_argument("--from", dest="first", type=int, default=1, help="import from a URL template: first chapter")
+    p.add_argument("--to", dest="last", type=int, help="import from a URL template: last chapter")
+    p.add_argument("--delay", type=float, default=1.5, help="seconds between two pages of a site")
+    p.add_argument("--min", dest="lo", type=float, help="split: shortest episode, s (default novel.episode_sec or 60)")
+    p.add_argument("--max", dest="hi", type=float, help="split: longest episode, s (default 180)")
+    p.add_argument("--target", type=float, help="split: the length to aim at, s")
+    p.add_argument("--mode", choices=["auto", "chapter"], help="split: auto (best cut in 1–3 min) or chapter (a chapter = an episode)")
+    p = sub.add_parser("cast", help="the project's cast.yaml: name candidates, who is in a text, storyboard check, generated sprites")
+    p.add_argument("action", choices=["scan", "who", "check", "sprites"])
+    p.add_argument("target", help="project (scan, who, sprites) or EP/storyboard.yaml (check)")
+    p.add_argument("--chapters", help="scan: a range like 1-50")
+    p.add_argument("--min", dest="min_count", type=int, default=4, help="scan: least mentions of a name")
+    p.add_argument("--chapter", type=int, help="who: chapter number (its text, and the outfits worn then)")
+    p.add_argument("--text", help="who: a text file instead of a chapter")
+    p.add_argument("--id", help="sprites: redraw only this character (the others are kept)")
+    p.add_argument("--no-bake", action="store_true", help="sprites: PNG sheets only, no scenes/_cast.js")
     p = sub.add_parser("sprites", help="bake the project's PNG packs (sprites.yaml) into scenes/_sprites.js for the scenes to draw")
     p.add_argument("project")
     p = sub.add_parser("topics", help="story topics: top text posts that fit one video → PROJECT/topics.md (Stack Exchange without keys, Reddit with your own)")
@@ -275,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
                   f"account of THIS project, then close every window of it")
             return 0
         if a.done:
-            print(f"published: {publish.record(a.episode, a.platform, a.done, "scheduled" if a.at else (a.visibility or "public"), a.at or "")}")
+            print(f"published: {publish.record(a.episode, a.platform, a.done, 'scheduled' if a.at else (a.visibility or 'public'), a.at or '')}")
             return 0
         try:
             res = publish.pack(a.episode, a.platform, a.again, a.visibility, a.at)
@@ -304,6 +338,60 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print("publish: NOT READY")
         return 0 if res["ok"] else 1
+    if a.cmd == "novel":
+        from . import novel
+        pdir = project.find(a.project)
+        if a.action == "import":
+            source = a.source or (project.load(pdir).get("novel") or {}).get("source")
+            if not source:
+                ap.error("novel import needs SOURCE (or novel.source in project.yaml)")
+            r = novel.import_book(pdir, source, a.first, a.last, a.delay)
+            print(f"novel: {r['imported']} chapters read; the book has {r['chapters']} chapters ({r['first']}–{r['last']}), "
+                  f"{r['words']} words → {novel.ndir(pdir)}")
+            return 0
+        if a.action == "split":
+            r = novel.split(pdir, a.lo, a.hi, a.target, a.mode)
+            print(f"novel: {r['episodes']} episodes ({r['kept']} made, kept as they are; {r['new']} planned), "
+                  f"{r['min_sec']}–{r['max_sec']} s, ≈{r['hours']} h; shorter than min: {r['short']}, longer than max: {r['long']}")
+            print(f"  → {novel.ndir(pdir) / 'episodes.json'}, table in {pdir / 'series.md'}")
+            return 0
+        if a.action == "episode":
+            f = novel.episode_text(pdir, int(a.source))
+            print(f"novel: {f}")
+            return 0
+        st = novel.status(pdir)
+        print(json.dumps(st, ensure_ascii=False, indent=2, default=str))
+        return 0
+    if a.cmd == "cast":
+        from . import cast
+        if a.action == "check":
+            issues = cast.check(Path(a.target))
+            for i in issues:
+                print(f"  ! {i}")
+            print("cast: OK" if not issues else f"cast: {len(issues)} issue(s)")
+            return 1 if issues else 0
+        pdir = project.find(a.target)
+        if a.action == "scan":
+            first = last = None
+            if a.chapters:
+                lo, _, hi = a.chapters.partition("-")
+                first, last = int(lo), int(hi or lo)
+            print(f"cast: candidates → {cast.scan(pdir, first, last, a.min_count)}")
+            return 0
+        if a.action == "who":
+            from . import novel
+            if a.text:
+                text = Path(a.text).read_text(encoding="utf-8")
+            elif a.chapter:
+                text = "\n\n".join(novel.chapter_paras(pdir, a.chapter)[1])
+            else:
+                ap.error("cast who needs --chapter N or --text FILE")
+            print("\n".join(cast.who_md(cast.who(cast.load(pdir), text, a.chapter))))
+            return 0
+        r = cast.sprites(pdir, a.id, not a.no_bake)
+        print(f"cast: {len(r['made'])} sheet(s) drawn for {r['characters']} generated character(s); approve {r['preview']}"
+              + (f"; scenes draw them with castActor() from {r['js']}" if r["js"] else ""))
+        return 0
     if a.cmd == "sprites":
         from . import sprites
         f = sprites.bake(project.find(a.project))
@@ -416,6 +504,11 @@ def main(argv: list[str] | None = None) -> int:
         for page in sheets.pages(sheets.run_frames(a.run_dir, a.variant, scenes=sheets.scene_set(a.scenes))):
             print(f"frames: {page}")
         return 0
+    if a.cmd == "viewer-pack":
+        from . import viewer
+        out = viewer.pack(a.run_dir, a.out, a.variant, a.step)
+        print(f"viewer-pack: {out} ({len(list(out.glob('frames_*.png')))} frame pages, heard.txt, video.mp4)")
+        return 0
     if a.cmd == "still":
         import json as _json
         from .common import load_theme
@@ -437,6 +530,10 @@ def main(argv: list[str] | None = None) -> int:
             out.write_bytes(png)
         print(f"still: {out}")
         return 0
+    if a.cmd == "batch":
+        from . import batch
+        res = batch.run(a.storyboards)
+        return 0 if all((x.get("qa") or {}).get("ok") for r in res.values() for x in r.values()) else 1
     if a.cmd == "make":
         if a.draft and (a.spend or a.reuse):
             ap.error("--draft is the free local voice: not with --spend or --reuse")

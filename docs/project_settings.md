@@ -78,7 +78,10 @@ how people and objects look are in `library/look.md`: storyboarder, dev, sceptic
 
 | key | what | default |
 |---|---|---|
-| `voice.draft.engine` | the free local draft voice: `espeech` (ru, a clone from a sample) or `piper` (uk) | `espeech` for ru, `piper` for uk |
+| `voice.draft.engine` | the free local draft voice: `espeech` (ru, a clone from a sample), `qwen` (voices that act, see below; needs an NVIDIA card with 8 GB) or `piper` (uk) | `espeech` for ru, `piper` for uk |
+| `voice.draft.home` | `qwen`: the folder of the engine: `venv`, `VoiceDesign`, `Base` | `VC_QWEN_DIR`, else `models/qwen-tts` |
+| `voice.draft.takes`, `rounds` | `qwen`: takes of a line in a round, rounds until a take is good | `4`, `3` |
+| `voice.draft.pauses` | `qwen`: the longest pause after a mark, s: `{"…": 0.5, ".": 0.34, ",": 0.17}` | see `factory/voice_ear.py` |
 | `voice.draft.ref` | the voice sample for espeech: 10–15 s of clean speech, a `.wav` in `assets/`, with a `.txt` of its words next to it | `assets/voice_ref.wav` |
 | `voice.speakers` | character voices for `speaker` / `says` in the storyboard: `{name: {ref, speed, pitch, voice_id}}`; for a draft: `ref` is the character's own sample in `assets/`, `pitch` is semitones (−4…+4), `speed` is a tempo multiplier; for the paid final: `voice_id` of an ElevenLabs voice, only from those approved in `library/voices.yaml` | none: the narrator reads everything |
 | `voice.draft.speaker` | the Piper voice: `lada`, `mykyta`, `tetiana` | `mykyta` |
@@ -91,6 +94,25 @@ how people and objects look are in `library/look.md`: storyboarder, dev, sceptic
 | `budget_usd` | the spending ceiling for one final, in dollars; `0`: nothing paid | `0` |
 
 The user writes the ElevenLabs key into `.env` themselves. Agents do not touch `.env`.
+
+### Voices that act (`voice.draft.engine: qwen`)
+
+Qwen3-TTS (Alibaba, Apache-2.0) on the local graphics card, $0. A hero is a short sample of a voice that nobody has:
+`assets/voices/<name>.wav` (5–12 s) with `<name>.yaml`:
+
+```yaml
+text: "Говорят, в этих горах ржавого железа спит сила."     # exactly what the sample says
+describe: "Deep mature male storyteller, slightly husky, calm power."   # who he is, in English
+```
+
+- Everybody who speaks is named in `voice.speakers` (`leung: {}`, or `leung: {voice: other_file}`); the narrator is
+  `voice.draft.narrator` (default `narrator`). `lint` names every hero without a voice.
+- How a line is played: `voice_direct` of the scene, in English: «terrified, voice cracks, almost squealing on «рухнет»».
+  Without it the line is lively and neutral.
+- Every line is said 4 times a round (up to 3 rounds). Whisper hears each take, the voice print and the melody are measured, the
+  best one stays in `.cache/draft_voice/qwen`. An episode of 2 minutes takes about 5 minutes of the card.
+- The sample ends with a statement: a question at its end can make the model stop at once.
+- Close games before voicing: with a full card the model swaps into RAM and is ten times slower.
 
 ## 6. Automation
 

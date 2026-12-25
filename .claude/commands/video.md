@@ -130,6 +130,17 @@ timing or picture fix takes about a minute. In a draft the characters
 (`voice.speakers`) speak with the project's one local voice at their own `pitch` and `speed`: no extra
 samples or downloads are needed for a test.
 
+## 3.5 Fresh viewer (temporary, the user's request of 18.12.2026; max 2 rounds)
+
+After QA passed, before the user sees the draft: `factory viewer-pack RUN --out EP/viewer/round<N>` (the bare
+video as a stranger gets it: frames every 0.5 s and what is heard, nothing of the project), then the `viewer`
+agent (`.claude/agents/viewer.md`, model Fable 5.2) with ONLY that folder's path and the path to write
+`EP/viewer.md` (round N section). Never pass it the episode folder, the plan or the storyboard: it judges cold.
+It lists every problem a new TikTok viewer meets. The orchestrator routes its items like QA's (by layer file to
+the drawers, timing and captions to the dev, story to the planner), re-renders, QA again, then the viewer's
+round 2 on the new render. After round 2, what is still open goes to the user with the draft. Each fixed item
+is ticked `[x]` in `viewer.md`.
+
 ## 4. The user watches (if `draft` is in `ask_user`)
 
 Show: the 9:16 file path, length, the `дрібниця` items from QA, and one line on what the debate

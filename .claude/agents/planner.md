@@ -54,6 +54,16 @@ Rules:
     what happened; only the last part gives the ending. Never stretch a thin story with invented
     events: if it does not hold two parts, say so in `Ризики` and return, the orchestrator takes
     another topic.
+- **`library/shorts_checklist.md`, part A, before you hand the plan on** (a broken point is a `блокер`: the
+  voice and the drawing are made from your text). Write each character's goal and keep it from the first beat
+  to the last, or show on screen what changes it («Мне нужна комната. Одной» → «Нам комнату» with nothing in
+  between is a contradiction). Every line fits the place it is said in: «высади меня» at the car, not at the
+  desk. Every line has one owner, and the next speaker's line comes after a beat that shows them. A part ends on
+  a concrete detail (a fresh footprint, an open chain, a shadow under the door, the light that changed), lit and
+  close, never on a vague object. Part C: a wait or a tense beat names what is heard there (steps, a door, a
+  lock); the beat before the reveal ends on a sound accent or a dead stop; something new every few seconds.
+  Under `Risks`, add one line `Checklist A: ok` or what is still open.
+- Characters who arrive by car, through a door or from behind something get their own beat for it: first the stopped car / the closed door, then they step out and walk in (rule «Sprite and character scenes: the eight checks before release», point 1). The key detail of the ending (behind the door, in a hand, on the floor) gets its own close, lit beat of at least 1–1.5 s (point 8).
 - `series.adaptation: drama` (a cartoon, not a reading): the story is PLAYED. Every beat is something a
   character does in the frame (walks, opens, hides, turns, runs), and what people say in the source becomes
   their own lines (`speaker` / `says`, each character in `voice.speakers`): dialogue carries the story. The

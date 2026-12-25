@@ -16,6 +16,11 @@ storyboard. Also check: the goal and CTA match `project.yaml` unless the brief c
 number in `text` or `params` is in `facts` and comes from `facts.md` or the brief; the language of `text` is the
 project's `language`; in a story project the main character is named, the part number matches
 `series.md`, and a part that is not the last ends on the cliffhanger with the CTA to the profile.
+Then part A of `library/shorts_checklist.md`, on the voice text of `storyboard.yaml` (its `text`, `speaker`,
+`says`, `place`): each character's goal is the same in every scene or changes for a reason shown on screen;
+every line fits its `place` (nothing said at the desk that belongs at the car); every line has one speaker;
+the last scene of a part that is not the last names a concrete frightening or intriguing detail. Each break
+is a `ПРАВКИ` line quoting the two lines that clash.
 
 Output ONLY:
 ```

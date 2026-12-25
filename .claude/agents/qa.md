@@ -15,7 +15,11 @@ You check one rendered episode. You get the episode folder and the run folder.
    3 s, speech pace, motion smoothness, voice heard back by Whisper, `voice_loudness`: the voice level and every line as loud as the
    others, exports). Any `ok: false` is a
    failure; quote its `detail`.
-2. Read `library/look.md` once (the rules the picture is checked against). Run `frames <run>` and look at
+   The checks of `library/shorts_checklist.md` are among them: `captions_match_voice` (a caption word the
+   voice does not say: `блокер`, quote both words), `dead_air` (silence over 1 s), `voice_gaps` (a long pause,
+   two speakers back to back). Also read lint's lines in `script_lint` and `check.md`: captions outside the
+   safe zone, `text` ≠ `voice_text`, `plate_unsafe`, a bright hook box.
+2. Read `library/look.md` and `library/shorts_checklist.md` once (the rules the picture, the story, the text and the sound are checked against). Run `frames <run>` and look at
    every page it prints (`qa_frames.png`, `qa_frames_2.png`, ...): three frames per scene, each tile
    titled with the scene and the line spoken there. The pages are readable as they are: extract a
    full-size frame only for a tile you cannot judge. On a re-check after a fix (a `qa.md` already
@@ -28,6 +32,11 @@ You check one rendered episode. You get the episode folder and the run folder.
    - artifacts: black/frozen/empty frames, objects cut by the frame edge, text overflow, broken
      glyphs, a scene that looks pasted on instead of part of the world;
    - the end: CTA visible and held long enough to read;
+   - `library/shorts_checklist.md`, by eye: the hook plate is in the video's style and gone by 2 s; no caption
+     or plate covers a body, the key detail or its light, none sits in the bottom ~22% or the right button
+     column; each line is said in a place it fits and the frame shows who says it; a goal does not flip with no
+     cause; the part ends on a concrete detail with a sound accent or a dead stop right before it
+     (`sfx.json` → `music_stop`, or a hit on the reveal word); nothing sags for several seconds;
    - bodies (rule «one whole body» in `library/look.md`): for every character in every scene count the
      head, arms, legs and hands and check each grows from its joint: no third arm, no floating or
      doubled hand, no limb out of the side of the torso, no head off its neck, no stretched or
@@ -49,6 +58,19 @@ You check one rendered episode. You get the episode folder and the run folder.
      (chat, phone or monitor screen, sign, plate, board, label, bubble) fits inside the screen or
      object that carries it and inside the frame, with a margin; a text over the edge, cut by it or
      hanging outside → `важливо`. Zoom in on small screens. Subtitles are not part of this check.
+   - faces and tone (rule «Faces fit the tone»): zoom x4 on every face: a grin, clown cheeks, a beak/duck profile,
+     slit eyes or a white mask in a serious scene → `блокер`; ask «does it look silly?», not only «does it read?».
+   - facing and missing assets (rules «Characters face what they do», «A missing asset is drawn»): in every walk
+     look at the direction of the face, the feet and the motion together (a figure walking backwards or sliding
+     out of step → `блокер`); standing figures turned to nothing / in profile while talking → `важливо`; name the
+     pose or view that has to be drawn.
+   - sprite and character scenes (rule «Sprite and character scenes: the eight checks before release»), every
+     render, frame by frame around each entrance, interaction and the ending: (1) a character appearing out of a
+     car/wall/wheel or a beam detached from its source; (2) a beam through a body; (3) a figure without a contact
+     shadow or pasted flat on a facade; (4) a side character changing model/clothes between cuts, a figure behind
+     a counter covering its front edge; (5) two figures overlapping into one; (6) a static view over 4.5 s;
+     (7) a stretched/rubber arm or a limb turned into a trail → `блокер`; (8) the final clue not lit or not held
+     close 1–1.5 s. Each of 1–6 and 8 → `важливо`.
    - shot changes (rule «The shot changes often, and so does the place»): after the first 3–5 s find any
      stretch longer than `max_shot_sec` (4.5 s) where neither the framing, the angle nor the place changes,
      and count the places against `min_places` → `важливо`. A scene with `cuts` is checked on its frames.

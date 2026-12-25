@@ -42,6 +42,14 @@ Then:
    plate, bubble) fits inside its screen or object with a margin (rule «Text stays inside what it
    belongs to» in `library/look.md`; subtitles are not counted): shorten or wrap the text, or resize the
    object. Fix and re-render until it does.
+   `library/shorts_checklist.md` (read it with `look.md`), in the storyboard:
+   - every line has its `speaker` and a `place` it fits;
+   - `voice_text` changes only the spelling of numbers and acronyms, never the words (lint fails otherwise);
+   - plates sit inside the 9:16 safe zone (10–78% of the height, out of the right button column) and never
+     over a body; the characters stand with their feet above the caption band;
+   - a wait or a tense scene names its sounds in `sfx` (steps, a door, a lock, a key card);
+   - the reveal word of the last scene has a hit with `music_stop: true`;
+   - no shot holds longer than 4.5 s.
 4. A visual that does not exist yet: add it to the project, never to `library/`. Extend a project
    scene with a new param (keep old params working — earlier episodes use them), or
    `copy-scene` a shared one and change the copy. `renderAt(t)` must stay a pure function of `t`.
@@ -57,7 +65,7 @@ Then:
    `NOT THIS SOUND`) and what the file sounds most like. Keep only `ok`; for the rest use other words, a simpler
    sound the catalogue has, or Openverse (`--source openverse --search`, then `--pick`, which is heard the same way). No sound that nothing in the frame makes.
    Faces and heads: rule «A face has real geometry» in `library/look.md` holds for people, animals and creatures: a profile has one eye and the nose at the front edge, a creature's head is drawn from the anatomy of a real animal (snout, nostrils at its tip, eyes in sockets, a hinged jaw), never a flat mask; look at every new head from the side and from the front at full size with `still`. Roads, paths and fences lead somewhere and never stop in the middle of the ground; a reflection is dim, tinted and bent, or it is left out (rule «A reflection is a reflection, the world has no loose ends»).
-   Characters: follow the «one whole body» rule in `library/look.md`, and «Bodies have weight and touch what they use»: a seated person sits ON the seat (hips and thighs on it, feet on the floor, never a «wall sit» in front of the sofa), a hand reaches the thing it uses; look at every seated pose at full size with `still`. Also «Faces read, arms stay simple» (no crossed or knotted arms, no covered or boxed eyes) and «Light is never a dither grid» (in a pixel scene: pixel-locked stepped light, rim light, AO shadows, light pools from openings, strength by context; start from `library/pixel_light.md` and its reference code). For every pose you add or change
+   Characters: follow the «one whole body» rule in `library/look.md`, and «Bodies have weight and touch what they use»: a seated person sits ON the seat (hips and thighs on it, feet on the floor, never a «wall sit» in front of the sofa), a hand reaches the thing it uses; look at every seated pose at full size with `still`. Also «Faces read, arms stay simple» (no crossed or knotted arms, no covered or boxed eyes) and «Faces fit the tone» (zoom every face x4; no grins, beaks, slit eyes in a serious story; redraw what does not fit), «A missing asset is drawn» (no pose, view or object for the beat → draw it in the pack's style and add it to the project; never a wrong pose or a mirrored profile instead) and «Characters face what they do» (walk faces the motion, feet in step; people talking turn to each other or the camera), «Sprite and character scenes: the eight checks before release» (an exit from a car is its own shot of the stopped car, then the walk; beams from their source, never through a body; contact shadows and layer order; figures kept apart; a close, lit view of the final clue for 1–1.5 s) and «Light is never a dither grid» (in a pixel scene: pixel-locked stepped light, rim light, AO shadows, light pools from openings, strength by context; start from `library/pixel_light.md` and its reference code). For every pose you add or change
    (lying, sitting, pointing, a close-up hand), render a `still` at full size and count: one head,
    two arms, two legs, every part attached at its joint, nothing stretched, sheared or poking
    through. Never make a pose by rotating another pose and adding a limb: draw it as its own pose of
@@ -105,4 +113,4 @@ Return in at most 6 lines: the sheet path, scenes count, voice length estimate f
 anything you could not draw. If the project's style is not approved (`approved: false` in
 `theme.yaml`), say so: the orchestrator must show the sheet to the user before going on.
 
-Voices: a line a character says aloud gets that character's voice — `speaker:` on the scene, or `says: [{speaker, text}]` for a phrase inside it (names from `voice.speakers` in `project.yaml`, see `docs/storyboard.md`). The narrator's own words stay without a speaker. Every line is leveled to the same loudness; when the story says a character whispers or shouts, mark it (`voice_level: whisper` on the scene, `level: whisper` in `says`; also `quiet`, `loud`), otherwise the whisper is made as loud as the rest.
+Voices: a line a character says aloud gets that character's voice — `speaker:` on the scene, or `says: [{speaker, text}]` for a phrase inside it (names from `voice.speakers` in `project.yaml`, see `docs/storyboard.md`). The narrator's own words stay without a speaker. Every line is leveled to the same loudness; when the story says a character whispers or shouts, mark it (`voice_level: whisper` on the scene, `level: whisper` in `says`; also `quiet`, `loud`), otherwise the whisper is made as loud as the rest. When `voice.draft.engine` is `qwen`, every scene also gets `voice_direct`: one English sentence on how the line is played (mood, tempo, the word that is stressed, a laugh, a sigh, a pause): the voice acts it out, and without it the line is flat.

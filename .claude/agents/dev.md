@@ -31,8 +31,8 @@ what is listed, nothing else, then render again.
   hand, the thumb on a phone), follow the «one whole body» rule in `library/look.md` (read it before touching a scene; the scene
   reference is `projects/<slug>/scenes/PARAMS.md`: start from it, keep it in step) and check the pose
   at full size with `still`: one head, two arms, two legs, all attached, no distortion.
-  Also «Faces read, arms stay simple», «Light is never a dither grid» (pixel scenes: pixel-locked stepped light; start from the settings and code in `library/pixel_light.md`), «Objects obey continuity»,
-  «Motion serves the story», «Bodies have weight and touch what they use» (a seated person sits on the seat, hands reach their thing) in `library/look.md` and «A rework keeps earlier fixes» in `CLAUDE.md`.
+  Also «A missing asset is drawn» and «Characters face what they do» (draw the missing pose or view in the pack's style; never walk backwards), «Faces read, arms stay simple», «Light is never a dither grid» (pixel scenes: pixel-locked stepped light; start from the settings and code in `library/pixel_light.md`), «Objects obey continuity»,
+  «Motion serves the story», «Bodies have weight and touch what they use» (and, for a failed `captions_match_voice`, `dead_air` or `voice_gaps`, part B/C of `library/shorts_checklist.md`: re-voice the line with another take or reword it, add the place's sounds or the music bed, cut the pause) (a seated person sits on the seat, hands reach their thing) in `library/look.md` and «A rework keeps earlier fixes» in `CLAUDE.md`.
   After a fix check only the scenes you changed: `frames RUN --scenes 3,7`.
 - Wrong words → `text` in the storyboard; tell the orchestrator, because a text change means the
   sceptic/reviewer did not see it.

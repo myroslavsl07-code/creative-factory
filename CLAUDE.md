@@ -37,8 +37,14 @@ Commands the agents use:
 | `assemble EP` | the «assemble» step by code: merge the drawers' `EP/patches/<file>.yaml` into `storyboard.yaml`, rebuild `scenes/PARAMS.md` (an index) and `PARAMS_full.md` (every template's header) from the templates, make missing earshot sounds, then `lint`, `check`, the full `sheet`; exit 1 on a lint error, a `check` blocker or a patch that did not merge |
 | `check EP/storyboard.yaml [--scenes 3,7] [--t mid\|all] [--strict]` | picture checks by code on every scene's live page → `EP/check.md`: black / empty / frozen / jumping frames, the end of the drawn world in a zoom, plates (frame, caption band, overlap, text width, digits, Latin), `window.sceneBoxes(t)` of a template (hero whole, feet on the floor, text inside its object); exit 1 on a `blocker` |
 | `make EP/storyboard.yaml [--draft]` | render; prints the run folder; exit 1 if mechanical QA failed. `--draft` voices with the project's `voice.draft` (free local voice) without touching `project.yaml` |
+| `batch EP.yaml EP.yaml …` | several episodes with the free voice in one go: one process voices them all on the graphics card (the models load once, Whisper checks a line while the next one is voiced) and the processor draws every episode whose voice is ready. Same picture and sound as `make --draft`. Use it for more than one episode |
 | `publish EP [--platform youtube\|tiktok] [--upload] [--at 'YYYY-MM-DD HH:MM'] [--login] [--done URL]` | /publish: QA passed, promo-check, limits, not published yet → `EP/publish_youtube.json`; `--upload` uploads the full final through YouTube Studio / TikTok Studio in the user's Chrome (Playwright, a Chrome profile per project and platform `.cache/publish_profile/<slug>/<platform>`: every project has its own accounts; `--login` signs in once), public at once or scheduled with `--at` and records the link in `EP/published.json` |
+| `novel import PROJECT [SOURCE] [--from N --to M]` · `novel split PROJECT [--min 60 --max 180 --mode auto\|chapter]` · `novel episode PROJECT N` · `novel status PROJECT` | ranobe: a book from .txt/.fb2/.epub/saved site/chapter URLs → `PROJECT/novel/`, split into 1–3 min episodes (made episodes never move), episode N's source with who/where/outfits → `novel/episodes/epNNNN.md`. See docs/novel.md, /novel |
+| `voices build RULS_DIR [--n 16]` | free REAL voices for the local voice (no pitch filters): a spread of clean readers (men/women, low→high) from Russian LibriSpeech (LibriVox, Public Domain USA) → `library/voices_local/ru/<id>.wav+.txt`, `library/voices_local.yaml`. A character's draft voice = `voice.speakers.<who>.ref`. See factory/voicelib.py |
+| storyboard `visual.shot: NAME` | consecutive scenes with the same shot are ONE continuous shot: one clock, the first scene's `move` spans the shot at an even speed, nothing re-enters (factory/shots.py, library/look.md) |
+| `cast scan PROJECT [--chapters 1-50]` · `cast who PROJECT --chapter N` · `cast check EP/storyboard.yaml` · `cast sprites PROJECT [--id X]` | the project's `cast.yaml` (characters with outfits by chapter, locations with their scenes, props): name candidates by counting, who is in a text, storyboard speakers/actors vs the cast, generated pixel sprite sheets → `assets/cast/`, `_preview.png` for the user, `scenes/_cast.js` (`castActor()`) |
 | `frames RUN_DIR [--scenes 3,7]` | frames of the finished video per scene with its line → `RUN_DIR/v01/qa_frames.png`, 6 scenes a page (`_2.png`, ...) |
+| `viewer-pack RUN [--out DIR]` | the finished video as a fresh viewer gets it: frames every 0.5 s with times + `heard.txt`, nothing of the project → for the `viewer` agent (Fable 5.2, step 3.5 of `/video`, temporary, max 2 rounds) |
 
 ## Where things live
 
@@ -63,14 +69,20 @@ Commands the agents use:
 - **A scene already shown is reused.** Inside one video, when the next beat happens in a place the viewer has already seen, it is the SAME scene, same view and backdrop, with the new thing added to it (the bulldozer drives into the shot of the glass that is already on screen; it does not get a second, redrawn view of the same ground). A second view or mode of one place is not drawn.
 - **Existing scenes first.** A new scene is drawn only when no existing one shows the thing truthfully: drawing
   is two thirds of the time and cost of an episode.
+- Unchanged drawn scenes come from `.cache/scenes` (key = the page's code, params, length; 25 GB, oldest go first; `VC_NO_SCENE_CACHE=1` turns it off), so an edit redraws only what changed. A canvas page that sets `window.CANVAS_ONLY = true` hands its frames over itself (faster than screenshots). `style.smooth_motion: true` skips the final snap to the pixel grid. `VC_VOICE_CACHE` = another folder for voice takes (benchmarks).
 - Speed: scenes are drawn by several browsers at once (`video.cpu_share` of the CPU threads in
-  `config.yaml`, 0.8 by default; `VC_RENDER_WORKERS=N` to set the number). `make` prints where the time
+  `config.yaml`, 0.5 by default: more browsers only wait for memory; `VC_RENDER_WORKERS=N` to set the number). `make` prints where the time
   went (voice, scenes, encode, checks) and writes it to `results.json` → `timings`: look there before
   optimising anything. The free voice keeps every chosen take in `.cache/draft_voice` (key: the line, tempo,
   seed, steps, voice sample): only a new or changed line is voiced, a re-render of the same text loads no voice
   model at all. New scenes of an episode are drawn by several storyboarders at once, one per template file
   (`/video`, step 1.2). The local ru voice uses 32 diffusion steps (`voice.draft.nfe`; 64 is twice slower
   and was not heard back better) and one Whisper pass per take.
+- **Voices that act** (`voice.draft.engine: qwen`, `factory/qwen_voice.py`): every hero has a voice invented for him
+  (`assets/voices/<name>.wav` + `.yaml`) and every line is played by `voice_direct` of its scene, in English: the mood, the tempo, the
+  stressed word. The model runs on the graphics card in its own environment (`voice.draft.home`), about 5 minutes for a new episode; takes
+  are kept in `.cache/draft_voice/qwen`. `voice_log.txt` of the run gives the melody of every line in semitones: a line under 8 is flat, give it
+  a livelier direction. Setup and rules of a sample: `docs/project_settings.md`, section 5.
 
 ## Hard rules
 
@@ -87,9 +99,19 @@ Commands the agents use:
 - **How things look is in `library/look.md`**: bodies (one whole body, a pose of the rig), faces and arms, real face
   and head geometry for people, animals and creatures, reflections and roads that lead somewhere,
   weight and contact (a seated person sits on the seat, hands touch what they use), light (smooth gradients; pixel-locked stepped light with rim light, shadows and strength by context in pixel scenes — tuned settings and code in `library/pixel_light.md`), continuity and a steady camera, human scale, frequent shot and place changes, text
-  inside its object. Whoever draws, storyboards or checks a picture (storyboarder, dev, sceptic, QA)
+  inside its object, faces fit the tone (never funny by accident: no grins,
+  beaks, slit eyes in horror), a missing asset (pose, view, object) is drawn in the pack's style, never faked; characters face
+  what they do (no walking backwards); the eight pre-release checks of sprite scenes (entrances from objects, no beam through a
+  body, contact shadows and layer order, the same side characters, no stuck figures, a static shot ≤ 4.5 s, hands
+  that keep their length, a readable final clue). Whoever draws, storyboards or checks a picture (storyboarder, dev, sceptic, QA)
   reads it before the work; planner, reviewer and promo do not need it. A break of «one whole body»,
-  «faces read» or «light is never a dither grid» is a `блокер`, the rest is `важливо`.
+  «faces read», «every face is good-looking», «light is never a dither grid» or «no crops, no zooms» is a `блокер`; the rest, perspective and a full frame included, is `важливо`.
+- **Every short passes `library/shorts_checklist.md`.** A: the script logic is checked on the text BEFORE the
+  voice and the drawing (motivation never contradicts itself, a line fits the place where it is said, every line
+  has one owner heard apart, a concrete cliffhanger). B: the hook plate in the video's style, gone after 1.5–2 s;
+  captions say word for word what the final voice says; captions and plates inside the 9:16 safe zone, never over
+  a body. C: no dead silence, an accent before the final frame, a dense rhythm with no long pauses. Planner,
+  storyboarder, sceptic, reviewer and QA read it; what code can check, `lint`, `check` and QA check.
 - **A story has a named hero and runs for at least two episodes.** In a project of stories the main
   character has a name in every episode, however short («Артём», not «один парень»): `hero.name` of the
   project, or the name the planner gives this story. A source without names gets ordinary names of the
@@ -115,7 +137,7 @@ Commands the agents use:
   candidate and plays a short take, it never approves a voice itself. The pool has one voice per
   character archetype: a character gets the voice of its archetype. Voices sound as they are: no
   reverb, filters or other effects, only the leveling.
-- **Scene sounds stay under the voice.** A scene may name its sounds (`sfx` in the storyboard, described in English): steps, a door, an engine, a rockfall. No noise beds: wind, air, «room tone», hiss or rustle under the voice sound like static, not like a place, so they are not used at all; a scene with nothing that makes a distinct sound stays silent. They are made by earshot on this machine (`.venv-sfx`, $0, nothing
+- **Scene sounds stay under the voice.** A scene may name its sounds (`sfx` in the storyboard, described in English): steps, a door, an engine, a rockfall. No noise beds: wind, air, «room tone», hiss or rustle under the voice sound like static, not like a place, so they are not used at all. But no dead silence either: a static or tense scene gets the distinct sounds of its place (steps, a door, a lock, a key card, the lamp's buzz) and the project's tonal ambient music bed fills the rest; before the final reveal the sound cuts dead or hits (`music_stop: true` on that scene sound). QA `dead_air`, `voice_gaps` (`library/shorts_checklist.md`, part C). They are made by earshot on this machine (`.venv-sfx`, $0, nothing
   to credit) or taken from Openverse (CC0 / public domain / CC BY only; a CC BY sound is credited in the posting
   package, `sfx-credits`). A sound belongs to what is seen in the frame at that second; it sits 12 dB under the
   voice by default and never closer than 6 dB (QA `sfx_level`); no music under the voice unless the project asks
@@ -136,3 +158,18 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - The graph covers code only and is not in git (`.graphifyignore` lists what it skips: `projects/`, runs, models). No graphify on this machine → work as usual; `/setup` installs it.
+
+## Ranobe projects (novel/ + cast.yaml)
+
+- A project with `novel/` takes each episode's material from `novel episode PROJECT N`, never from the web page again.
+- `cast.yaml` is the only place for names, looks and outfits; series.md keeps the story log. Clothes change only
+  when the text changes them (a new outfit with `from_chapter`). Generated sprites are approved by the user on
+  `assets/cast/_preview.png` before the first episode that uses them.
+- Pixel art beyond the generator: `.claude/skills/codixel` (from a reference, step by step, checked on a picture).
+
+## Паки и вторая версия мира «Сорока тысяч лет» (22.12.2026)
+
+- `python -m factory.packs` качает бесплатные паки из `library/packs.yaml` в `D:/creative-factory/packs` (вне git, часть авторов запрещает раздачу).
+- `python -m factory.packactors PROJECT` печёт актёров из `PROJECT/packs.yaml` в `scenes/_pack.js`: движения из пака, а головы, одежда и цвета
+  рисуются в коде под книгу (`dressed`, `stamp`, `LEUNG_HEAD`, `MASTER_HEAD`). `_pack.js` руками не править.
+- Сцены серии 1: `stage.html` (места в `_vista.js`). Серия 2, небо и воспоминания: старые шаблоны + `_vista_in.js`, где `figure()` и `castActor()` отданы актёрам пака.
