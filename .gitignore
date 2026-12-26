@@ -9,7 +9,7 @@ runs/
 # your projects are yours; the repo is the tool (the demo lives in examples/)
 projects/*
 !projects/README.md
-# this private copy keeps the serial too; what stays out of it is in projects/forty-millennia/.gitignore
+# this copy keeps the serial too; what stays out of it is in projects/forty-millennia/.gitignore
 !projects/forty-millennia/
 *.mp4
 *.mp3

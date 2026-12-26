@@ -22,6 +22,6 @@ __pycache__/
 # sound: the samples of the heroes' voices and the music are kept, the rest is in the release s1-2026-12-26
 *.wav
 !/assets/voices/*.wav
-!/assets/voice_ref.wav
+/assets/voice_ref.*
 !/assets/music/*.wav
 !/_season-1/**/*.wav
