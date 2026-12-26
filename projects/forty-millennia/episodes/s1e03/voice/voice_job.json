@@ -1,0 +1,406 @@
+{
+ "home": "F:\\qwen-tts",
+ "narrator": "narrator",
+ "voices": {
+  "narrator": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\narrator.wav",
+   "text": "Говорят, в этих горах ржавого железа спит сила, которая может перевернуть мир. Но чтобы её найти, придётся рискнуть жизнью.",
+   "describe": "A man of about 35 with a rich, dark, charismatic baritone and a hint of an ironic smile. An engaging storyteller of a popular animated series: vivid, dynamic intonation, he plays with pauses and tempo and draws the listener in. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\narrator.npz"
+  },
+  "li_yao": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\li_yao.wav",
+   "text": "Да ладно вам, я же просто посмотреть пришёл! Ну хорошо, хорошо… может, и возьму пару железок. Что, жалко, что ли?",
+   "describe": "A 19-year-old young man with a light, warm, slightly husky baritenor voice, already a man's voice but full of youth. A witty daredevil with a smile in his voice, the charismatic lead of a dubbed animated adventure: vivid, bouncy intonation, natural colloquial speech, quick changes from joking to serious. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\li_yao.npz"
+  },
+  "leung": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\leung.wav",
+   "text": "Думаешь, ты тут самый умный? Я на этой свалке двадцать лет хозяин!",
+   "describe": "An obese man of 48 with an extremely deep, thick, chesty bass voice, hoarse from smoking, heavy wheezing breath between phrases. The boss of a scrapyard gang: slow and threatening, juicy theatrical comic-villain intonation that swells from a low purr to a roar. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\leung.npz"
+  },
+  "old_man": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\old_man.wav",
+   "text": "Да не спеши ты, парень. Железо, оно терпеливое. Подождёт. Давай-ка ещё разок, вот так.",
+   "describe": "A kind working man of 65 with a warm, low, husky voice, a smoker's crackle and a smile. A master mechanic teaching a child: patient, simple, homely, speaks slowly and softly. Nothing ghostly or grand in him. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\old_man.npz"
+  },
+  "anchor": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\anchor.wav",
+   "text": "Добрый вечер, дамы и господа! Сегодня вас ждёт такое, чего вы ещё не видели! Не переключайтесь!",
+   "describe": "A 40-year-old show host with a rich, polished, ringing baritone and a dazzling smile in the voice. Announces everything like a championship fight: big rising intonation, juicy stressed words, perfect diction; drops interest in a second when there is nothing to sell. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\anchor.npz"
+  },
+  "gang": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\gang.wav",
+   "text": "Ой, босс, может, не надо? Там же темно, там же страшно! Вдруг оно опять взорвётся, а?",
+   "describe": "A scrawny nervous guy of 20 with a thin, squeaky, nasal high tenor, like a frightened mouse; his voice cracks and trembles. The comic cowardly sidekick of an animated film: talks fast, stumbles, whines. Male voice. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\gang.npz"
+  },
+  "master": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\master.wav",
+   "text": "Проспал всего-то сорок тысяч лет, а мир уже разучился ковать мечи! Ничего, мальчик. Я тебя всему научу.",
+   "describe": "A very old man of about 80 with a deep, dry, raspy bass-baritone, noble and commanding. An ancient grandmaster from an epic animated fantasy: arrogant, amused and dangerous, he savours every word, chuckles low in his throat, then suddenly thunders. Big living melody, theatrical, never monotonous. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\master.npz"
+  },
+  "helian": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\helian.wav",
+   "text": "Ты вообще знаешь, кто мой отец? Нет? Тогда запомни одно: такие, как ты, смотрят в пол, когда я прохожу мимо.",
+   "describe": "An 18-year-old aristocratic young man with a smooth, cold, clear tenor, a man's voice. The arrogant rich heir of a dubbed anime: bored contempt, perfect diction, he stretches the words lazily and then cuts like a knife. Expressive, haughty melody. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\helian.npz"
+  },
+  "wei_te": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\wei_te.wav",
+   "text": "Мне очень неловко, но у меня тут всё записано. Два ребра, ключица и мизинец. Распишитесь, пожалуйста, вот здесь.",
+   "describe": "A gigantic young man of 19 with an extremely deep, slow, rumbling bass, thick and heavy like a rolling boulder. Comic contrast: a monster who is polite, methodical and a little dim, like an accountant reading a bill. Calm, unhurried, sincere, every word placed carefully. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\wei_te.npz"
+  },
+  "sun_biao": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\sun_biao.wav",
+   "text": "Плохо. Очень плохо. Но я видел и хуже. Вставай, парень, чай остынет, а я люблю горячий.",
+   "describe": "A very old man of 85 with a quiet, dry, creaky, slightly high voice, like an old wooden door. Deadpan: he never raises his voice, never laughs, says funny and terrible things in the same flat tone, with short tired pauses. A veteran who has seen everything. Clearly different from a booming wizard: thin, worn, precise. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\sun_biao.npz"
+  },
+  "clown": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\clown.wav",
+   "text": "Опять три процента! Ну что мне с вами делать, а? Хотите, я одним пальцем? Нет? А если мизинцем? Ладно, уговорили, мизинцем!",
+   "describe": "A 25-year-old man with a bright, clear, agile tenor-baritone. In a clown mask: playful, sing-song, teasing, jumps between high and low notes, enjoys himself like a child. Under the play there is calm steel: when he stops joking the voice becomes quiet and very serious. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\clown.npz"
+  },
+  "ding": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\ding.wav",
+   "text": "Ну что, герой, отдышался? А я ещё даже не размялась. Давай, бей ещё раз, только по-настоящему.",
+   "describe": "A strong woman of 28 with a low, smoky, husky contralto, a street fighter and a tomboy. Relaxed and daring, a grin in the voice, straight and quick speech, teasing, a short low laugh; can suddenly become warm and very serious. Female voice. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\ding.npz"
+  },
+  "zheng": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\zheng.wav",
+   "text": "Ой, только не бегай, пожалуйста, у меня от этого голова болит. Садись. Чаю хочешь? Недорого.",
+   "describe": "An 18-year-old rich young man with a soft, velvety, sleepy baritone. He drawls every phrase as if he had just woken up, sighs, saves his strength, ironic and good-natured, a sly businessman under the laziness. Never hurries even in danger. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\zheng.npz"
+  },
+  "se": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\se.wav",
+   "text": "Восхитительно! Просто восхитительно! Коллеги, никому не подходить, я его первый увидел!",
+   "describe": "An excitable 60-year-old professor with a light, nasal, educated tenor. Speaks very fast, gasps with delight, rolls his words, theatrical and greedy for talent; the moment he loses interest the voice becomes dry, polite and cold. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\se.npz"
+  },
+  "director": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\director.wav",
+   "text": "Наша школа, между прочим, гордость всего района! У нас статистика, у нас показатели! А вы мне тут что принесли? Безобразие!",
+   "describe": "A plump pompous school principal of 55 with an oily, fussy high baritone. Sweet and flattering to the strong, sharp and squeaky to the weak; clears his throat, hurries, panics easily. Comic bureaucrat of an animated film. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\director.npz"
+  },
+  "father": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\father.wav",
+   "text": "Я не повторяю дважды. Сядь. Ешь. И объясни мне, за что я плачу столько денег.",
+   "describe": "A powerful man of 50 with a heavy, cold, controlled bass. Speaks quietly and slowly, each word falls like a stone; the calmer he is, the more frightening. No shouting, only pressure and contempt. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\father.npz"
+  },
+  "headmistress": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\headmistress.wav",
+   "text": "Так. Кто опять взорвал кабинет химии? Никто. Прекрасно. Значит, само. Идите мойте пол.",
+   "describe": "A tired woman of 45 with a low, smoky, dry contralto. A school principal who is surprised by nothing any more: flat ironic delivery, sighs, sips from a mug, a hidden warmth far below. Female voice. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\headmistress.npz"
+  },
+  "guide": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\guide.wav",
+   "text": "Дорогие гости, не отстаём от группы! Справа от вас место катастрофы, слева от вас наш сувенирный киоск!",
+   "describe": "A cheerful female tour guide of 30 with a high, sugary, professional voice. Recites a memorised text with the same happy smile whether it is about souvenirs or a catastrophe. Bright, bouncy, a little automatic. Female voice. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\guide.npz"
+  },
+  "child": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\child.wav",
+   "text": "А почему он лежит? А он встанет? А можно я его потрогаю? Ну пожалуйста, один разочек!",
+   "describe": "A curious 7-year-old boy with a clear, high, natural child's voice. Asks simple direct questions, serious and sincere, no cartoon exaggeration. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\child.npz"
+  },
+  "veteran": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\veteran.wav",
+   "text": "Мы под Чёрной горой трое суток без воды стояли. И ничего. Живём вот. Держись, сынок.",
+   "describe": "An old soldier of 80 with a hoarse, simple, warm bass voice, short breath. Speaks little, man to man, with quiet respect. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\veteran.npz"
+  },
+  "thug": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\thug.wav",
+   "text": "Слышь, ты, иди сюда! Чего вылупился? Давай, вытряхивай карманы, пока я добрый!",
+   "describe": "A rough 20-year-old street bully with a loud, hoarse, insolent mid-low voice. Lazy threats, chewing the words, mocking laughter; the moment he is scared the voice jumps up and gets quick. Male voice. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\thug.npz"
+  },
+  "double": {
+   "wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\li_yao.wav",
+   "text": "Да ладно вам, я же просто посмотреть пришёл! Ну хорошо, хорошо… может, и возьму пару железок. Что, жалко, что ли?",
+   "describe": "A 19-year-old young man with a light, warm, slightly husky baritenor voice, already a man's voice but full of youth. A witty daredevil with a smile in his voice, the charismatic lead of a dubbed animated adventure: vivid, bouncy intonation, natural colloquial speech, quick changes from joking to serious. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo.",
+   "prints": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\assets\\voices\\li_yao.npz",
+   "lowpass": 1500
+  }
+ },
+ "gap": 0.32,
+ "level_db": -17,
+ "takes": 4,
+ "rounds": 3,
+ "batch": 8,
+ "seed": 1,
+ "speed": 1.0,
+ "stress_check": true,
+ "turn_gap": 0.28,
+ "pauses": {},
+ "beats": [
+  {
+   "text": "Вчера доели? Теперь десять костей, пожалуйста.",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "wei_te",
+   "says": null,
+   "level": null,
+   "direct": "A giant accountant: very low, slow and polite, sincerely sorry for the trouble."
+  },
+  {
+   "text": "Какие выбираете?",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "wei_te",
+   "says": null,
+   "level": null,
+   "direct": "Helpful and patient, like a waiter with a menu."
+  },
+  {
+   "text": "Эй! А меня?!",
+   "speed": 1.0,
+   "pause_after": 0.3,
+   "group": null,
+   "pause_before": null,
+   "speaker": "li_yao",
+   "says": null,
+   "level": 2.0,
+   "direct": "Runs after the others, voice cracks, tries to sound funny and fails."
+  },
+  {
+   "text": "На рёбра сегодня скидка.",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "wei_te",
+   "says": null,
+   "level": null,
+   "direct": "Kind and businesslike, sincerely wants to help the customer."
+  },
+  {
+   "text": "Рука, фас! Фас!",
+   "speed": 1.0,
+   "pause_after": 0.4,
+   "group": null,
+   "pause_before": null,
+   "speaker": "li_yao",
+   "says": null,
+   "level": 1.0,
+   "direct": "Orders his own hand like a dog that ignores him, urgent whisper that grows into a shout."
+  },
+  {
+   "text": "Рука бьёт, когда хочу я. Попроси.",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "master",
+   "says": null,
+   "level": -1.0,
+   "direct": "Tempting and lazy, the owner explains the terms, honey on «Попроси»."
+  },
+  {
+   "text": "И какой кусок на этот раз?",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "li_yao",
+   "says": null,
+   "level": -1.0,
+   "direct": "Quick suspicious whisper of a market kid who smells a trick."
+  },
+  {
+   "text": "Ноги. Насовсем. Гулять хочу.",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "master",
+   "says": null,
+   "level": null,
+   "direct": "Dreamy, looks down at the boots like at a new car, a wistful sigh on «Гулять»."
+  },
+  {
+   "text": "Забирай. Но только когда я сплю.",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "li_yao",
+   "says": null,
+   "level": null,
+   "direct": "Pretends to give up, then slips the condition in fast and lightly, very pleased with himself."
+  },
+  {
+   "text": "По рукам. Сейчас примерю.",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "master",
+   "says": null,
+   "level": null,
+   "direct": "Quiet, warm, very satisfied, seals the deal at once, then rubs his hands on «примерю»."
+  },
+  {
+   "text": "Начнём с ключицы…",
+   "speed": 1.0,
+   "pause_after": 1.7,
+   "group": null,
+   "pause_before": null,
+   "speaker": "wei_te",
+   "says": null,
+   "level": null,
+   "direct": "Polite and careful, concentrates like a doctor before an injection."
+  },
+  {
+   "text": "Это я… размялся.",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "li_yao",
+   "says": null,
+   "level": null,
+   "direct": "Terrified of his own leg but bluffs on the spot, fake lazy cool, voice shakes on the first word."
+  },
+  {
+   "text": "У меня… аппендицит.",
+   "speed": 1.0,
+   "pause_after": 1.6,
+   "group": null,
+   "pause_before": null,
+   "speaker": "wei_te",
+   "says": null,
+   "level": null,
+   "direct": "A long polite pause to find an excuse, then very dignified."
+  },
+  {
+   "text": "Ноги мои. Ещё три куска.",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "master",
+   "says": null,
+   "level": null,
+   "direct": "A craftsman marks his property, pleased and slow, quiet appetite on «три»."
+  },
+  {
+   "text": "Я сплю — и ноги спят! Надул, дед!",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "li_yao",
+   "says": null,
+   "level": 1.0,
+   "direct": "Brags, laughing, rolls on the mattress, proud of the best deal of his life."
+  },
+  {
+   "text": "Надул, надул. Спи давай.",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "master",
+   "says": null,
+   "level": null,
+   "direct": "Grandfatherly and far too kind, hides a grin."
+  },
+  {
+   "text": "Он уснул. А ноги встали.",
+   "speed": 1.0,
+   "pause_after": 0.4,
+   "group": null,
+   "pause_before": null,
+   "speaker": null,
+   "says": null,
+   "level": null,
+   "direct": "Bedtime story voice, soft on the first phrase, a sly pause, then mischievous."
+  },
+  {
+   "text": "М-м… ещё краба…",
+   "speed": 1.0,
+   "pause_after": 0.7,
+   "group": null,
+   "pause_before": null,
+   "speaker": "li_yao",
+   "says": null,
+   "level": -3.0,
+   "direct": "Sleep-talking, mumbles into the pillow, blissful."
+  },
+  {
+   "text": "Сорок тысяч лет не гулял!",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "master",
+   "says": null,
+   "level": 1.0,
+   "direct": "Pure joy, laughs like a boy let out of school, breathes in the night air."
+  },
+  {
+   "text": "А в этом углу новичок — Ли Яо!",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "anchor",
+   "says": null,
+   "level": 1.0,
+   "direct": "A boxing announcer, huge ringing rise on «Ли Яо», the crowd is behind him."
+  },
+  {
+   "text": "Дед?! Дед, где мы?!",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "li_yao",
+   "says": null,
+   "level": 1.0,
+   "direct": "Wakes up in the middle of a nightmare, blinks, hoarse, panic grows with every word."
+  },
+  {
+   "text": "Ты спал. Я гулял.",
+   "speed": 1.0,
+   "pause_after": 0.3,
+   "group": null,
+   "pause_before": null,
+   "speaker": "master",
+   "says": null,
+   "level": null,
+   "direct": "Innocent and cheerful, like a cat next to a broken vase."
+  },
+  {
+   "text": "Удар — в следующей серии! Не переключайтесь!",
+   "speed": 1.0,
+   "pause_after": 0.0,
+   "group": null,
+   "pause_before": null,
+   "speaker": "anchor",
+   "says": null,
+   "level": null,
+   "direct": "The same announcer, speaks fast and juicy, teases the crowd, enjoys the suspense."
+  }
+ ],
+ "out_wav": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\episodes\\s1e03\\voice\\voice.wav",
+ "out_json": "D:\\creative-factory\\creative-factory\\projects\\forty-millennia\\episodes\\s1e03\\voice\\voice_words.json"
+}

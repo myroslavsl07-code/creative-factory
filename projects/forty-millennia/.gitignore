@@ -7,7 +7,9 @@ __pycache__/
 *.bak
 *.mp4
 *.mp3
-/episodes/*/voice/
+/episodes/*/voice/*
+# the timings of the words are kept: without them a voice from the release would need recognition again
+!/episodes/s1e*/voice/*.json
 /episodes/*/viewer/
 /episodes/*/*.jpg
 /episodes/*/storyboard_sheet*.png
