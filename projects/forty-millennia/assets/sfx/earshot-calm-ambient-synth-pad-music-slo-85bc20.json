@@ -1,0 +1,11 @@
+{
+  "sound": "calm ambient synth pad music, slow, soft, sci-fi atmosphere",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-calm-ambient-synth-pad-music-slo-85bc20.wav: pad/warm (42.21 s, peak at 1.04 s, C4, -18 LUFS, clean) [ambient, synth pad]",
+    "not in this sound: music",
+    "also: pad/air, pad/glass, pad/strings"
+  ]
+}

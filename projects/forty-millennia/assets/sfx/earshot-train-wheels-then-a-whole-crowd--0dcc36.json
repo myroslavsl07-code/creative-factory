@@ -1,0 +1,11 @@
+{
+  "sound": "train wheels, then a whole crowd stands up at once",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-train-wheels-then-a-whole-crowd--0dcc36.wav: train/pass (4.98 s, peak at 2.00 s, -14 LUFS, clean) [train, wheels]",
+    "also: clap/group, crowd/cheer, cafe/busy",
+    "not understood: whole, crowd, stands, once"
+  ]
+}

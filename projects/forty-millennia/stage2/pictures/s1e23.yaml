@@ -1,0 +1,852 @@
+# s1e23 «Допрос в падении». season of the script: {day: '30', top_line: Мертвец переселился к его врагу, corner: 'серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛОСЬ 30 ДНЕЙ»; справа в сценах 1–18 бежит высота от 5000 до 40 м', cover_scene: 1, new_art: [кабина алого шаттла, высота в углу, 'крыши, несущиеся навстречу', коробка с курицей, окно и сплющенная банка], caption: 'Она выключила двигатель и спросила, кто я такой', est_sec: 60, note: 'Высота в углу идёт в реальном времени: 5000 в сцене 1, 2000 на слове «закрыл» в сцене 11, 300 на слове «скучаю» в сцене 16, 40 на слове «сорок» в сцене 18.'}
+id: s1e23
+title: "Допрос в падении"
+hold_sec: 1.6
+scenes:
+  # 1. LOOK: Общий, главный кадр. Кабина алого шаттла носом вниз, в стекле во весь кадр несутся навстречу облака и далёкий город. Слева Ли Яо вжался в кресло, на коленях у него коробка с курицей, на ней ценник «40». Справа Дин Линдан вынимает ключ и вешает себе на палец. В углу высота 5000 м.
+  - text: "До земли минута. Кто ты такой?"
+    speaker: ding
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s1
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, {x: 134, y: 176, z: 1.46}, 0], [0.05, {x: 134, y: 175, z: 1.58}, 1.8, io]]
+        cast:
+          - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sithug, emo: shock, shiver: [[0, 0.5]], look: [[0, [0.6, 0.1]], [0.4, ding], [0.55, down], [1.15, ding]], poses: [[0.55, sithugup, 0.24], [1.01, sithug, 0.16]], emos: [[0.6000000000000001, awe, 0.12], [1.05, shock, 0.12]]}
+          - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitlean+hipN+keyHiF, emo: smirk, look: ly, poses: [[0.45, sitask+hipN+keyHi2F, 0.3], [{word: минута, shift: 0.05}, sitlean+hipN+keyHiF, 0.3]], acts: [[{word: минута, shift: 0.05}, nod]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 0.82], [1.84, 1.16]], r: [[0, -0.2], [3.2, 0.02]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 9, a: 0.9, y: 142}
+          - {k: chickbox, dx: 14, dy: 16, s: 0.27, ord: 400, way: [[0, 104, 212, -0.06, 0.27], [0.55, 104, 212, -0.06, 0.27], [0.8500000000000001, 112, 188, -0.3, 0.27], [1.01, 110, 192, 0.1, 0.27], [1.17, 103, 216, -0.02, 0.27], [1.29, 104, 212, -0.05, 0.27]]}
+          - {k: shipkey, at: ding.handF, dx: 0, dy: -5, s: 0.23, ord: 500, turn: [[0, -1.2], [0.4, 0.2, o2], [{word: минута, shift: 0.1}, 0], [{word: минута, shift: 0.7}, -6.28, io]]}
+          - {k: coin, way: [[0, 134, 232, 0], [3.2, 126, 132, 5]], s: 0.2, ord: 420}
+          - {k: coin, way: [[0, 150, 262, 1], [3.2, 138, 150, -4]], s: 0.18, ord: 420}
+          - {k: coin, way: [[0, 60, 250, 2], [3.2, 40, 176, 6]], s: 0.16, ord: 200}
+          - {k: pic, img: shuttle_fg, ord: 999}
+        fx:
+          - {k: tilt, a: -0.1}
+        season: {lines: [МЕРТВЕЦ ПЕРЕСЕЛИЛСЯ К ЕГО ВРАГУ], icon: {k: palm, dead: [1, 1, 1, 1, 0], deadc: grey, second: {dead: [1, 1, 1, 1, 1]}, text: ОСТАЛОСЬ 30 ДНЕЙ}, alt: [[0, 5000], [99, 4700]]}
+        then:
+          - at: {word: Кто, shift: -0.16}
+            place: shuttle
+            fall: 1
+            cam: [[{word: Кто, shift: -0.16}, {x: 131, y: 160, z: 2.3}, 0], [{word: Кто}, {x: 131, y: 158, z: 2.5}, 1.1, io]]
+            cast:
+              - {id: liyao_fall, as: ly, x: 111, gy: 289, dir: 1, noshadow: 1, pose: sithug, emo: fear, shiver: [[0, 0.6]], look: [[0, ding], [{word: такой, shift: -0.1}, ding.handF]], poses: [[{word: Кто, shift: -0.05}, sitback3, 0.2], [{word: такой, shift: 0.1}, sithug, 0.3]], emos: [[{word: такой, shift: 0.2}, shock, 0.12]]}
+              - {id: ding_fall, as: ding, x: 175, gy: 289, dir: -1, noshadow: 1, pose: sitask, emo: cold, look: ly, poses: [[{word: Кто, shift: -0.14}, sitgrill+keyNoseF, 0.22], [{word: такой, shift: -0.06}, sitgrill+keyNose2F, 0.16]], emos: [[{word: такой, shift: 0.1}, smirk, 0.15]], acts: [[{word: такой, shift: 0.05}, nod]]}
+            props:
+              - {k: ground, under: place, img: sky_day, g: [[0, 0.8], [1.84, 1.18], [3.2, 1.45]], r: [[0, -0.2], [3.2, 0.02]], lines: 22, y: 142}
+              - {k: cloudrush, under: place, n: 9, a: 0.9, y: 142}
+              - {k: chickbox, dx: 14, dy: 16, s: 0.27, ord: 400, x: 129, y: 227, rot: -0.05}
+              - {k: shipkey, at: ding.handF, dx: 0, dy: -5, s: 0.23, ord: 500, turn: [[{word: такой, shift: -0.06}, 0], [{word: такой, shift: 0.6}, -6.28, io]]}
+              - {k: pic, img: shuttle_fg, ord: 999}
+            fx:
+              - {k: tilt, a: -0.1}
+    sfx:
+      - {sound: 'engine is switched off, sudden silence, then wind', at: 0.05, level: 7}
+      - {sound: 'sword hilt caught in a hand, quick whoosh rising', at: 0.12, level: 12}
+      - {sound: 'cold metal crystal gripped, small clink', at: {word: Кто, shift: -0.02}, level: 13}
+  # 2. LOOK: Крупно. Лицо Ли Яо, щёки уехали к ушам, волосы вверх, палка плавает по кабине.
+  - text: "Включи мотор! Включи мотор!"
+    speaker: li_yao
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s2
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, 'close:ly', 0, io, {k: 0.96}], [0.05, 'close:ly', 1.1, io, {k: 1.12}]]
+        cast:
+          - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sithug, emo: shout, shiver: [[0, 0.8]], look: fwd, acts: [[{word: мотор, shift: 0.05}, shake]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 0.86], [1.5, 1.08]], r: [[0, -0.14], [2, 0]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 9, a: 0.85, y: 142}
+          - {k: chickbox, dx: 14, dy: 16, s: 0.27, ord: 400, way: [[0, 89.5, 212, -0.05, 0.25], [0.9, 86, 207.5, 0.03, 0.25], [1.5, 86, 207, -0.02, 0.25]]}
+          - {k: cane, way: [[0, 124, 170, 0.5], [1.4, 118, 132, 1.5]], s: 0.24, ord: 40}
+          - {k: tearup, who: ly, t: -0.3, n: 9, gap: 0.17}
+        season: {alt: [[0, 4700], [99, 4420]]}
+        then:
+          - at: {word: Включи, shift: -0.08, nth: 2}
+            place: shuttle
+            fall: 1
+            cam: [[{word: Включи, shift: -0.08, nth: 2}, {x: 136, y: 160, z: 1.5}, 0], [{word: Включи, nth: 2}, {x: 138, y: 158, z: 1.62}, 0.9, o2]]
+            cast:
+              - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sithug, emo: shout, look: ding.handF, shiver: [[0, 0.5]], poses: [[{word: Включи, shift: -0.02, nth: 2}, sitgrab, 0.16], [{word: мотор, shift: 0.05, nth: 2}, sitchair, 0.16], [{word: мотор, shift: 0.28, nth: 2}, sitgrab2, 0.14]]}
+              - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitask, emo: smirk, look: ly, poses: [[{word: Включи, shift: 0.04, nth: 2}, sitchair+hipN+keyAwayF, 0.15], [{word: мотор, shift: 0.3, nth: 2}, sitlean+hipN+keyAway2F, 0.16]]}
+            props:
+              - {k: ground, under: place, img: sky_day, g: [[0, 0.9], [1.4, 1.1], [2.7, 1.35]], r: [[0, -0.1], [3, 0.1]], lines: 22, y: 142}
+              - {k: cloudrush, under: place, n: 9, a: 0.9, y: 142}
+              - {k: shipkey, at: ding.handF, dx: 0, dy: -5, s: 0.23, ord: 500}
+              - {k: chickbox, dx: 14, dy: 16, s: 0.27, ord: 400, way: [[{word: Включи, shift: -0.08, nth: 2}, 104, 207, 0, 0.27], [{word: мотор, shift: 0.4, nth: 2}, 101, 205, 0.36, 0.27]]}
+              - {k: pic, img: shuttle_fg, ord: 999}
+            fx:
+              - {k: tilt, a: -0.1}
+    sfx:
+      - {sound: 'falling body, wind whistles louder', at: 0, level: 9}
+      - {sound: dark whoosh and a heavy drop, at: {word: Включи, shift: -0.08, nth: 2}, level: 14, dur: 0.6}
+      - {sound: 'sword hilt caught in a hand, quick whoosh rising', at: {word: мотор, shift: 0.28, nth: 2}, level: 12}
+  # 3. LOOK: Средний. Дин Линдан закидывает ноги на приборную доску. Бубенцы на щиколотке висят в воздухе. Высота 4200.
+  - text: "Ответ неверный. Дальше."
+    speaker: ding
+    pause_after: 0.35
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s3
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, 'mid:ding', 0, io, {dx: 20, dy: 22}], [0.05, 'mid:ding', 2.0, io, {dx: 20, dy: 22, k: 1.04}]]
+        cast:
+          - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitchair+hipN+oneLowF, emo: cold, look: fwd, acts: [[{word: неверный, shift: 0.12}, shake]], poses: [[0.0, sitlean+hipN+oneLowF, 0.3], [{word: Дальше, shift: -0.14}, sitlean+headN+oneLowF, 0.24]], emos: [[{word: Дальше, shift: -0.1}, smirk, 0.15]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 1.0], [2.6, 1.4]], r: [[0, 0], [3, 0.16]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 9, a: 0.9, y: 142}
+          - {k: shipkey, at: ding.handF, dx: 0, dy: -5, s: 0.23, ord: 500, turn: [[0.5, 0], [1.05, -6.28, io], [{word: Дальше, shift: -0.1}, -6.28], [{word: Дальше, shift: 0.5}, -12.56, io]]}
+          - {k: soles, x: 186, y: 246, s: 0.2, ord: 1000, f2: [[0, 760], [0.04, 760], [0.26, -50, o2], [0.36, 0, io]], r2: [[0, -0.5], [0.26, 0.1, o2], [0.38, 0]], f1: [[0, 820], [0.24, 820], [0.48, -60, o2], [0.58, 0, io]], r1: [[0, 0.6], [0.24, 0.6], [0.48, -0.12, o2], [0.6, 0]]}
+          - {k: pic, img: shuttle_fg, ord: 999}
+        fx:
+          - {k: wrong, t: {word: неверный, shift: -0.03}, x: 60, y: 206, r: 30}
+        season: {alt: [[0, 4420], [99, 4180]]}
+    sfx:
+      - {sound: 'wooden stool bonk, comic', at: 0.24, level: 9}
+      - {sound: 'wooden stool bonk, comic', at: 0.46, level: 8}
+      - {sound: 'wrong answer buzzer, comic', at: {word: неверный, shift: -0.03}, level: 10}
+  # 4. LOOK: Крупно. Ли Яо зажмурился и держится за ремень двумя руками.
+  - text: "Ли Яо! Со свалки! Восемнадцать лет!"
+    speaker: li_yao
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s4
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, 'mid:ly', 0, io, {dy: 6}], [0.05, 'mid:ly', 1.0, io, {dy: 6, k: 1.12}]]
+        cast:
+          - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sitbelt, emo: freeze, look: down, shiver: [[0, 0.9]], poses: [[{word: Ли, shift: 0.02}, sitbeltup, 0.18], [{word: Яо, shift: -0.05}, sitbelt+thumpF, 0.14]], acts: [[{word: Яо, shift: 0.08}, nod]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 1.02], [1.1, 1.2]], r: [[0, 0.02], [1.1, 0.12]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 9, a: 0.85, y: 142}
+        season: {alt: [[0, 4180], [99, 3860]]}
+        then:
+          - at: {word: Со, shift: -0.06}
+            place: junk
+            cam: [[{word: Со, shift: -0.06}, {x: 135, y: 236, z: 1.16}, 0], [{word: свалки}, {x: 135, y: 232, z: 1.32}, 0.8, o2]]
+            cast:
+              - {id: liyao_child, as: boy, x: 135, gy: 392, s: 0.4, dir: 1, pose: stand+hangN+hangF, emo: shock, look: cam, noshadow: 1, talk: 0, gait: fly, way: [[{word: Со, shift: -0.06}, 135, 480, 0.4], [{word: свалки, shift: -0.02}, 135, 368, 0.4], [{word: свалки, shift: 0.12}, 135, 382, 0.4]], ord: 380, poses: [[{word: свалки, shift: -0.05}, cheer, 0.2]], emos: [[{word: свалки, shift: 0.08}, delight, 0.12]], hold: can, holdHand: R}
+            props:
+              - {k: heapcans, x: 34, y: 420, s: 0.34, w: 420, h: 420, ord: 300}
+              - {k: heapcans, x: 246, y: 420, s: 0.34, w: 420, h: 360, ord: 301}
+              - {k: heapcans, x: 135, y: 480, s: 0.42, w: 760, h: 330, ord: 500}
+              - {k: tinrain, t: {word: свалки, shift: -0.08}, x: 135, y: 330, ord: 510}
+            fx:
+              - {k: memedge}
+          - at: {word: Восемнадцать, shift: -0.08}
+            place: shuttle
+            fall: 1
+            cam: [[{word: Восемнадцать, shift: -0.08}, {x: 83.4, y: 164.2, z: 6.6}, 0], [{word: лет, shift: -0.1}, {x: 101, y: 171, z: 4.7}, 0.2, o2], [{word: лет, shift: 0.14}, {x: 102, y: 170, z: 5.0}, 0.9, io]]
+            cast:
+              - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sitbelt, emo: grit, look: cam, shiver: [[0, 0.7]], poses: [[{word: лет, shift: -0.1}, sitbeltout, 0.16]], emos: [[{word: лет, shift: -0.1}, shout, 0.1]]}
+            props:
+              - {k: ground, under: place, img: sky_day, g: [[0, 1.1], [3.3, 1.7]], r: [[0, 0.1], [3, 0.2]], lines: 22, y: 142}
+              - {k: cloudrush, under: place, n: 10, a: 1, y: 142}
+              - {k: cloudbank, scr: 1, ord: 1001, h: 300, a: 0.72, y: [[{word: Восемнадцать, shift: -0.3}, 330], [{word: Восемнадцать, shift: 0.2}, -420]]}
+    sfx:
+      - {sound: 'metal hatches opening, junk and scrap clattering down', at: {word: Со, shift: -0.06}, level: 15, dur: 0.8}
+      - {sound: 'sonic wind, a cloud bursts', at: {word: Восемнадцать, shift: -0.1}, level: 11, dur: 4.5}
+  # 5. LOOK: Крупно. Дин Линдан смотрит ему за плечо, туда, где когда-то висел призрак. Там пусто.
+  - text: "Это я знаю. А кто был второй?"
+    speaker: ding
+    pause_after: 0.5
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s5
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, 'close:ding', 0, io, {dx: 18, dy: 34}], [{word: кто, shift: -0.12}, 'face:ding', 0.36, io, {dx: 0, dy: 12}]]
+        cast:
+          - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitask, emo: cold, look: [[0, fwd], [{word: кто, shift: -0.1}, [-0.95, -0.35]]], poses: [[{word: кто, shift: -0.12}, sitgrill+hipN+oneF, 0.3]], acts: [[{word: знаю, shift: 0.1}, nod]], emos: [[{word: кто, shift: -0.1}, suspect, 0.2]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 1.2], [2.4, 1.62]], r: [[0, -0.06], [2.4, 0.1]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 9, a: 0.85, y: 142}
+          - {k: shipkey, at: ding.handF, dx: 0, dy: -5, s: 0.23, ord: 500, turn: [[{word: знаю, shift: -0.05}, 0], [{word: знаю, shift: 0.75}, -6.28, io]]}
+        season: {alt: [[0, 3860], [99, 3600]]}
+        then:
+          - at: {word: второй, shift: -0.12}
+            place: shuttle
+            fall: 1
+            cam: [[{word: второй, shift: -0.12}, {x: 82, y: 162, z: 1.95}, 0], [{word: второй}, {x: 80, y: 159, z: 2.15}, 1.4, io]]
+            cast:
+              - {id: master, as: ghost, ghost: {a: 0.9}, x: 61, gy: 311, s: 0.27, dir: 1, pose: sleeves, emo: calm, look: fwd, noshadow: 1, talk: 0, ord: 200, a: [[0, 0.0], [{word: второй, shift: -0.12}, 0.56, 0.55]]}
+              - {id: liyao_fall, as: ly, x: 96, gy: 289, dir: 1, noshadow: 1, pose: sitbelt, emo: fear, look: [[0, fwd], [{word: второй, shift: 0.14}, [-0.95, -0.15]]], emos: [[{word: второй, shift: 0.5}, sad, 0.2]], poses: [[{word: второй, shift: 0.45}, sitbelt+hangF, 0.4]]}
+            props:
+              - {k: ground, under: place, img: sky_day, g: [[0, 1.2], [3.5, 1.9]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+              - {k: cloudrush, under: place, n: 9, a: 0.8, y: 142}
+              - {k: pic, img: shuttle_fg, ord: 999}
+    sfx:
+      - {sound: 'heartbeat, twice, very close', at: {word: второй}, level: 11}
+      - {sound: 'ghost appears, hollow airy whoosh', at: {word: второй, shift: -0.12}, level: 15, dur: 1.0}
+  # 6. LOOK: Общий, снаружи. Красная капля шаттла вонзается в облака носом вниз.
+  - text: "Мертвец! Во мне жил мертвец!"
+    speaker: li_yao
+    pause_after: 0.35
+    kind: screen
+    place: sky_city
+    visual:
+      template: stage2
+      shot: s6
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, {x: 80, y: 159, z: 2.15}, 0], [{word: Мертвец, shift: -0.06}, {x: 82, y: 157, z: 2.45}, 0.2, o2]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 61, gy: 311, s: 0.27, dir: 1, pose: sleeves, emo: calm, look: fwd, noshadow: 1, talk: 0, ord: 200, a: [[0, 0.3], [{word: Мертвец, shift: -0.05}, 1, 0.12]], poses: [[{word: Мертвец, shift: 0.02}, spread, 0.25]], emos: [[{word: Мертвец, shift: 0.02}, smirk, 0.1]]}
+          - {id: liyao_fall, as: ly, x: 96, gy: 289, dir: 1, noshadow: 1, pose: sitbelt, emo: shout, look: fwd, shiver: [[0, 0.7]], poses: [[{word: Мертвец, shift: -0.08}, sitbeltout+backthumbN, 0.16]], acts: [[{word: Мертвец, shift: 0.12}, nod]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 1.5], [3.5, 2.2]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 9, a: 0.8, y: 142}
+          - {k: pic, img: shuttle_fg, ord: 999}
+        season: {alt: [[0, 3600], [99, 3400]]}
+        then:
+          - at: {word: Во, shift: 0.08}
+            place: cloudfall
+            cam: [[{word: Во, shift: 0.08}, {x: 135, y: 240, z: 1.0}, 0], [{word: Во, shift: 0.1}, {x: 135, y: 236, z: 1.12}, 1.6]]
+            cast: []
+            props:
+              - {k: fallsky, under: place, img: sky_city, v: 760, n: 11, big: 4, lines: 26}
+              - {k: pic, img: sky_city_dive, way: [[{word: Во, shift: -0.3}, 104, 20, -0.16, 1.15], [{word: мне, shift: 0.08}, 130, 214, 0.04, 0.96], [{word: мертвец, shift: 0.2, nth: 2}, 140, 250, 0.0, 1.0], [{word: мертвец, shift: 0.9, nth: 2}, 134, 226, 0.06, 1.0]], sway: 0.05, ord: 10}
+              - {k: cloudbank, h: 300, ord: 20, y: [[{word: мертвец, shift: -0.45, nth: 2}, 470], [{word: мертвец, shift: -0.05, nth: 2}, 262, i], [{word: мертвец, shift: 0.42, nth: 2}, -420]]}
+              - {k: cloudburst, x: 146, y: 270, t: {word: мертвец, shift: -0.06, nth: 2}, r: 150, n: 22, dur: 0.8, vy: 120, ord: 30}
+    sfx:
+      - {sound: 'ghost appears, hollow airy whoosh', at: {word: Мертвец, shift: -0.05}, level: 11, dur: 0.8}
+      - {sound: 'falling body, wind whistles louder', at: {word: Во, shift: 0.08}, level: 10, dur: 4.4}
+      - {sound: 'sonic wind, a cloud bursts', at: {word: мертвец, shift: -0.12, nth: 2}, level: 9, dur: 4.0}
+  # 7. LOOK: Крупно. Она загибает палец. Высота 3300.
+  - text: "Так. Дальше!"
+    speaker: ding
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s7
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, 'close:ding', 0, io, {dx: 34}], [{word: Дальше, shift: -0.1}, 'close:ding', 0.3, io, {dx: 36, k: 1.12}]]
+        cast:
+          - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitchair+hipN+kneeF, emo: cold, look: [[0, [-1, 0.25]], [{word: Дальше, shift: -0.08}, fwd]], poses: [[{word: Дальше, shift: -0.05}, sitgrill+kneeF, 0.2]], acts: [[{word: Так, shift: 0.14}, nod]], emos: [[{word: Дальше, shift: -0.1}, smirk, 0.12]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 1.7], [1.5, 2.0]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 9, a: 1, y: 142}
+          - {k: countpalm, ord: 950, x: [[0, 60], [{word: Дальше}, 72, io]], y: [[0, 420], [0.14, 344, o2], [1.4, 336]], s0: [[0, 0.62], [{word: Дальше, shift: -0.1}, 0.66], [{word: Дальше, shift: 0.2}, 0.74, o2]], fold: [[{word: Так, shift: 0.02}, 0], [{word: Так, shift: 0.24}, 1, io]], hand: L, arm: -0.16}
+        season: {alt: [[0, 3400], [99, 3260]]}
+    sfx:
+      - {sound: 'knuckles crack, electric snap of a fist', at: {word: Так, shift: 0.12}, level: 13, dur: 0.4}
+  # 8. LOOK: Крупно. Ли Яо кричит и тычет ей серую ладонь с белым мизинцем.
+  - text: "Он хотел забрать моё тело!"
+    speaker: li_yao
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s8
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, 'face:ly', 0, io, {dx: -4, dy: 10, k: 0.96}], [{word: забрать, shift: -0.12}, 'face:ly', 0.26, o2, {dx: -34, dy: 14, k: 0.88}]]
+        cast:
+          - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sitchair, emo: shout, look: fwd, shiver: [[0, 0.4]], acts: [[{word: хотел, shift: 0.05}, shake]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 1.75], [2, 2.3]], r: [[0, 0], [2, 0.14]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 10, a: 0.9, y: 142}
+          - {k: palmpush, dead: [1, 1, 1, 1, 0], deadc: grey, ord: 900, x: [[0, 216], [{word: тело, shift: 0.1}, 204, o2]], y: [[{word: забрать, shift: -0.16}, 640], [{word: забрать, shift: 0.14}, 330, b]], s0: [[{word: забрать, shift: -0.16}, 0.4], [{word: забрать, shift: 0.14}, 0.62, o2], [{word: тело, shift: 0.4}, 0.72, o2]]}
+        season: {alt: [[0, 3260], [99, 2900]]}
+    sfx:
+      - {sound: 'great sword raised, blade rings', at: {word: забрать, shift: -0.1}, level: 15, dur: 0.7}
+      - {sound: dark whoosh and a heavy drop, at: {word: забрать, shift: -0.12}, level: 11, dur: 0.8}
+  # 9. LOOK: Средний. Облака кончились, в стекле город, видны улицы.
+  - text: "Все хотят. Дальше!"
+    speaker: ding
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s9
+      params:
+        place: cabback
+        fall: 1
+        cam: [[0, {x: 135, y: 178, z: 1.16}, 0], [0.05, {x: 135, y: 160, z: 1.72}, 2.1, io]]
+        cast:
+          - {id: liyao_fall, as: ly, x: 65, gy: 330, s: 0.31, dir: back, noshadow: 1, pose: sitchair, poses: [[0.45, sitshrink, 0.22]], shiver: [[0, 0.5]]}
+          - {id: ding_fall, as: ding, x: 205, gy: 330, s: 0.31, dir: back, noshadow: 1, pose: sitchair, poses: [[{word: Все, shift: -0.05}, sitchair+backWaveN, 0.2], [{word: Дальше, shift: 0.35}, sitchair, 0.2]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 1.05], [0.5, 1.35], [2.3, 3.3, i]], r: [[0, -0.16], [2.3, 0.12]], lines: 34}
+          - {k: cloudpass, under: place, t: -0.2, dur: 0.7, n: 26}
+          - {k: pic, img: cabback_fg, ord: 999}
+        season: {alt: [[0, 2900], [99, 2600]]}
+    sfx:
+      - {sound: 'falling body, wind whistles louder', at: 0, level: 11, dur: 4.3}
+      - {sound: 'sonic wind, a cloud bursts', at: 0, level: 13, dur: 0.9}
+  # 10. LOOK: Крупно. Ли Яо открыл глаза.
+  - text: "Зверя убил он! Не я!"
+    speaker: li_yao
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s10
+      params:
+        place: jungle_night
+        cam: [[0, {x: 135, y: 226, z: 1.05}, 0], [0.02, {x: 135, y: 214, z: 1.3}, 0.55, o2]]
+        season: {alt: [[0, 2600], [99, 2280]]}
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 104, gy: 330, s: 0.2, dir: back, pose: wide, talk: 0, noshadow: 1, ord: 290}
+          - {id: liyao, as: boy, x: 128, gy: 334, s: 0.17, dir: back, pose: guard, talk: 0, noshadow: 1, ord: 300, poses: [[{word: убил, shift: -0.1}, stop2, 0.1]]}
+        props:
+          - {k: pic, under: mid, way: [[0, 136, 228, 0.04, 0.6], [{word: убил, shift: 0.02}, 132, 213, -0.02, 0.69], [{word: убил, shift: 0.24}, 146, 300, 0.22, 0.71]], img: beast_up_open, untilT: {word: убил, shift: 0.06}}
+          - {k: pic, under: mid, way: [[0, 136, 228, 0.04, 0.6], [{word: убил, shift: 0.02}, 132, 213, -0.02, 0.69], [{word: убил, shift: 0.24}, 146, 300, 0.22, 0.71]], img: beast_up_open_em, add: 1, untilT: {word: убил, shift: 0.06}}
+          - {k: pic, under: mid, way: [[0, 136, 228, 0.04, 0.6], [{word: убил, shift: 0.02}, 132, 213, -0.02, 0.69], [{word: убил, shift: 0.24}, 146, 300, 0.22, 0.71]], img: beast_up, fromT: {word: убил, shift: 0.06}}
+        fx:
+          - {k: cutline, x: 135, y: 176, t: {word: убил, shift: 0.02}, r: 190, ang: -0.7}
+          - {k: impact, x: 138, y: 176, t: {word: убил, shift: 0.02}, r: 60}
+          - {k: memedge}
+        flash: {word: убил, shift: 0.02}
+        then:
+          - at: {word: он, shift: -0.1}
+            place: shuttle
+            fall: 1
+            cam: [[{word: он, shift: -0.1}, {x: 92.5, y: 165, z: 7.0}, 0], [{word: он}, {x: 92.5, y: 164.6, z: 7.6}, 0.6, io], [{word: Не, shift: -0.1}, 'close:ly', 0.2, o2, {dy: 4}]]
+            cast:
+              - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sitbelt, emo: shock, look: [[0, cam], [{word: Не, shift: -0.1}, fwd]], shiver: [[0, 0.3]], emos: [[{word: Не, shift: -0.08}, shout, 0.12]], poses: [[{word: Не, shift: -0.12}, sitgrill+notN+hipF, 0.16]], acts: [[{word: я}, shake]]}
+            props:
+              - {k: ground, under: place, img: sky_day, g: [[0, 2.4], [2.2, 3.0]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+              - {k: cloudrush, under: place, n: 8, a: 0.8, y: 142}
+              - {k: glassrefl, img: ctop1_2x, ord: 950, str: [[0, 0.3], [{word: Не, shift: -0.1}, 0.3], [{word: Не, shift: 0.05}, 0.12]], g: [[0, 1.7], [2.4, 2.6]], r: [[0, 0.3], [2.4, 0.1]], clear: 104, who: ly}
+    sfx:
+      - {sound: 'sharp sword blade slicing through metal, whoosh', at: {word: убил, shift: 0.02}, level: 11}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: он, shift: -0.1}, level: 15, dur: 1.0}
+  # 11. LOOK: Крупно. Ли Яо отпустил ремень. Высота 2000.
+  - text: "Он меня закрыл. И умер."
+    speaker: li_yao
+    pause_after: 0.5
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s11
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, {x: 92, y: 176, z: 3.3}, 0], [0.02, {x: 92, y: 178, z: 3.7}, 0.5, o2]]
+        cast:
+          - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sitbelt, emo: worry, look: [[0, fwd], [0.12, down]], emos: [[0.1, sad, 0.2]], poses: [[0.0, sitfloat, 0.26]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 2.0], [1, 2.3]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 8, a: 0.8, y: 142}
+          - {k: harness, who: ly, len: 44, out_: 1.3, ord: 60, loose: [[0.0, 0], [0.34, 1, o2]]}
+          - {k: pic, img: shuttle_fg, ord: 999}
+        unbelt: {liyao_fall: [[0.0, 0], [0.22, 1]]}
+        season: {alt: [[0, 2280], [99, 1880]]}
+        then:
+          - at: 0.42
+            place: corridor_open
+            cam: [[0.42, {x: 161, y: 221, z: 2.8}, 0], [0.62, {x: 168, y: 221, z: 3.1}, 0.1, o2], [{word: закрыл, shift: 0.45}, {x: 164, y: 222, z: 3.3}, 0.8, io], [{word: умер, shift: 0.1}, {x: 174, y: 230, z: 3.8}, 0.7, io]]
+            cast:
+              - {id: liyao, as: boy, x: 176, gy: 314, s: 0.2, dir: 1, pose: boylow, emo: fear, look: [[0.42, cam], [{word: умер, shift: 0.15}, [-0.7, -0.5]]], talk: 0, ord: 300, nosword: 1, way: [[0.42, 174, 314, 0.2], [0.63, 174, 314, 0.2], [0.71, 183, 315, 0.2], [1.12, 177, 314, 0.2]], shiver: [[0.42, 0.3], [0.62, 1], [{word: умер, shift: 0.3}, 0.8]], poses: [[0.63, boyhit, 0.07], [1.02, boylow, 0.3], [{word: умер, shift: 0.1}, boyalone, 0.3]], emos: [[0.62, shock, 0.04], [1.07, fear, 0.2], [{word: умер, shift: 0.05}, shock, 0.12]]}
+              - {id: master, as: ghost, ghost: true, x: 138, gy: 316, s: 0.215, dir: 1, pose: roof, emo: grit, look: [[0.42, boy], [0.62, fwd], [1.07, boy]], talk: 0, ord: 400, way: [[0.42, 134, 316, 0.215], [0.62, 134, 316, 0.215], [0.7, 150, 316, 0.215], [1.12, 141, 316, 0.215]], shiver: [[0.42, 0.2], [0.62, 1], [{word: умер}, 0.8]], poses: [[0.62, roofhit, 0.07], [1.04, rooflast, 0.26]], emos: [[0.62, shock, 0.04], [1.04, calm, 0.24]], out: [{word: умер, shift: -0.02}, 0.3]}
+            props:
+              - {k: veil, a: [[0.42, 0.62], [{word: умер}, 0.62], [{word: умер, shift: 0.5}, 0.4]], ord: -999}
+            fx:
+              - {k: teethwave, y: 214, h: 220, n: 7, x: [[0.37, 60], [0.62, 106, i], [0.74, 98, o], [{word: умер}, 101], [{word: умер, shift: 0.45}, -60, i]]}
+              - {k: impact, x: 133, y: 214, t: 0.62, r: 17}
+              - {k: sparks, x: 133, y: 214, t: 0.62, n: 26}
+              - {k: blackwave, x: 166, y: 226, fromT: 0.62, r: [[0.62, 200], [0.8200000000000001, 54, o2], [{word: умер, shift: -0.05}, 48, io], [{word: умер, shift: 0.25}, 90, o2], [{word: умер, shift: 1.0}, 300, i]]}
+              - {k: burst, z: mid, x: 158, y: 220, t: {word: умер}, n: 90, pw: 0.27, s0: 1.4, s1: 7, g: -8}
+              - {k: burst, x: 154, y: 212, t: {word: умер}, n: 9, pw: 0.2, s0: 2, s1: 7, g: -12}
+              - {k: memedge}
+    sfx:
+      - {sound: 'metal hatches opening, junk and scrap clattering down', at: 0.02, level: 17, dur: 0.35}
+      - {sound: dark whoosh and a heavy drop, at: 0.62, level: 8, dur: 1.2}
+      - {sound: 'swarm of paper wings fluttering, tiny chimes', at: {word: умер}, level: 10}
+  # 12. LOOK: Крупно. Дин Линдан спускает ноги с приборов и садится прямо.
+  - text: "Вот. А про него все молчат."
+    speaker: ding
+    pause_after: 0.4
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s12
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, 'mid:ding', 0, io, {dy: -8}], [{word: А, shift: -0.1}, 'close:ding', 0.4, io, {dx: 10}]]
+        cast:
+          - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitlean+hipN+hipF, emo: cold, poses: [[0.12, sitfwd, 0.36], [{word: про, shift: -0.12}, sitfwd+tellF, 0.22]], look: [[0, fwd], [{word: про, shift: -0.05}, [-0.9, -0.3]], [{word: все}, down]], emos: [[0.2, focus, 0.2], [{word: все}, sad, 0.2]], acts: [[{word: Вот, shift: 0.12}, nod]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 2.4], [2.7, 3.2]], r: [[0, 0.1], [3, 0.24]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 8, a: 0.8, y: 142}
+          - {k: soles, way: [[0, 186, 251, 0], [0.08, 186, 251, 0], [0.34, 190, 460, 0.2]], s: 0.2, ord: 1000, untilT: 0.5}
+          - {k: pic, img: shuttle_fg, ord: 999}
+        season: {alt: [[0, 1880], [99, 1440]]}
+        then:
+          - at: {word: молчат, shift: -0.12}
+            place: corridor_open
+            cam: [[{word: молчат, shift: -0.12}, {x: 135, y: 238, z: 1.3}, 0], [{word: молчат}, {x: 135, y: 262, z: 1.75}, 1.0, io]]
+            cast: []
+            fx:
+              - {k: lastfly, t: {word: молчат, shift: -0.12}, way: [[0, 92, 214], [0.4, 128, 240], [0.75, 138, 292]], s: 10}
+            props:
+              - {k: veil, mul: '#34509c', a: 1, ord: -999}
+    sfx:
+      - {sound: 'heavy bag and body fall flat, apples roll, comic', at: 0.22, level: 20, dur: 0.4}
+      - {sound: 'swarm of paper wings fluttering, tiny chimes', at: {word: молчат, shift: -0.12}, level: 16, dur: 0.8}
+  # 13. LOOK: Средний. Двое, крыши за стеклом растут, по кабине летает курица из открытой коробки.
+  - text: "А ты зачем у койки сидела?!"
+    speaker: li_yao
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s13
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, {x: 135, y: 188, z: 1.5}, 0], [{word: ты, shift: -0.1}, {x: 138, y: 189, z: 1.9}, 0.3, io]]
+        cast:
+          - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sitchair, emo: angry, look: ding, poses: [[0.02, sitpress, 0.12], [{word: ты, shift: -0.12}, sitgrill+pointF, 0.18], [{word: сидела, shift: -0.05}, sitgrab+pointF, 0.16]], emos: [[{word: ты, shift: -0.1}, shout, 0.12]]}
+          - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitfwd, emo: shock, look: [[0, up], [{word: ты}, ly], [{word: сидела, shift: 0.1}, away]], emos: [[{word: ты, shift: 0.05}, awe, 0.15], [{word: сидела, shift: 0.15}, worry, 0.2]], poses: [[{word: ты, shift: 0.02}, sitlean+hipN+kneeF, 0.22]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 3.2], [2.2, 4.3]], r: [[0, -0.1], [2.2, 0.06]], lines: 22, y: 142}
+          - {k: cloudrush, under: place, n: 5, a: 0.6, y: 142}
+          - {k: chickbox, at: ly.belly, dx: 14, dy: 9, s: 0.27, ord: 400, open: [[0.08, 0], [0.24, 1, b]]}
+          - {k: harness, who: ly, loose: 1, len: 120, ord: 60, out_: 1.5}
+          - {k: drumstick, way: [[0.12, 104, 238, 0, 0.05], [0.24, 111.8, 213.52, 0.5, 0.21], [1.02, 143, 170, 3, 0.22], [3.42, 147, 166, 5.1, 0.22]], ord: 600, fromT: 0.12}
+          - {k: drumstick, way: [[0.16, 108, 238, 0.5, 0.05], [0.28, 117.2, 204.88, 1.0, 0.21], [1.06, 154, 146, -2.6, 0.22], [3.46, 158, 142, -4.42, 0.22]], ord: 600, fromT: 0.16}
+          - {k: drumstick, way: [[0.22, 102, 238, -0.5, 0.05], [0.34, 110.0, 225.04, 0.0, 0.21], [1.12, 142, 202, 2.2, 0.22], [3.52, 146, 198, 3.74, 0.22]], ord: 600, fromT: 0.22}
+          - {k: drumstick, way: [[0.3, 112, 238, 0.9, 0.05], [0.42, 117.0, 198.4, 1.4, 0.21], [1.2, 137, 128, 4, 0.22], [3.6, 141, 124, 6.8, 0.22]], ord: 600, fromT: 0.3}
+          - {k: pic, img: shuttle_fg, ord: 999}
+        unbelt: {liyao_fall: [[0, 1]]}
+        season: {alt: [[0, 1440], [99, 1130]]}
+    sfx:
+      - {sound: 'cardboard box opens in the air, comic', at: 0.08, level: 13}
+      - {sound: dark whoosh and a heavy drop, at: {word: ты, shift: -0.1}, level: 16, dur: 0.5}
+  # 14. LOOK: Крупно. Профиль Дин Линдан, огни города бегут по лицу. Высота 900.
+  - text: "Я тоже лежала. Ко мне никто не пришёл."
+    speaker: ding
+    pause_after: 0.6
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s14
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, 'face:ding', 0, io, {k: 0.9, dx: -14}], [0.05, 'face:ding', 1.6, io, {k: 1.0, dx: -14}]]
+        cast:
+          - {id: ding_fall, as: ding, x: 184, gy: 289, dir: sideL, noshadow: 1, pose: sitfwd, emo: sad, look: [[0, fwd], [{word: лежала, shift: -0.1}, down], [{word: лежала, shift: 0.6}, fwd]], poses: [[{word: тоже}, sitsad, 0.8]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 4.2], [1.7, 5.4]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+        fx:
+          - {k: facelights, v: 520}
+        season: {alt: [[0, 1130], [99, 480]]}
+        then:
+          - at: {word: Ко, shift: -0.1}
+            place: ward
+            memory: 1
+            bgzoom: 1
+            blur: 0
+            cam: [[{word: Ко, shift: -0.1}, {x: 84, y: 230, z: 1.95}, 0], [{word: никто}, {x: 81, y: 234, z: 2.2}, 1.5, io]]
+            cast:
+              - {id: ding_sick, as: sick, x: 96, gy: 256, s: 0.188, dir: 1, pose: bed, noshadow: 1, ord: 1, emo: hope, look: [[0, [0.5, -0.4]], [{word: никто}, [-0.4, -0.5]], [{word: пришёл, shift: -0.05}, [0.6, 0.3]]], talk: 0, emos: [[{word: не}, sad, 0.2], [{word: пришёл, shift: 0.45}, sleep, 0.3]]}
+              - {id: waiter, as: nobody, silh: 1, a: 0.42, soft: 1.6, noshadow: 1, talk: 0, s: 0.17, dir: -1, gait: walk, way: [[{word: Ко, shift: -0.1}, 172, 272, 0.17], [{word: пришёл, shift: 0.35}, -20, 272, 0.17]], ord: -5}
+            props:
+              - {k: pic, img: ward_sick, ord: 2}
+              - {k: chair, x: 114, y: 300, s: 0.23, flip: 1, ord: 300, c: '#8fa3dc'}
+            fx:
+              - {k: spot, x0: 204, y0: 84, x: 110, y: 300, w: 30, a: 0.42}
+    sfx:
+      - {sound: 'soft music box melody, old memory', at: {word: Ко, shift: -0.1}, level: 12}
+      - {sound: 'footsteps on gravel, walking fast', at: {word: Ко, shift: -0.1}, level: 17, dur: 1.4}
+  # 15. LOOK: Крупно. Ли Яо смотрит на серые пальцы. Высота 300, цифры красные. Он этого не видит.
+  - text: "…Я по деду скучаю."
+    speaker: li_yao
+    pause_after: 0.4
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s15
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, {x: 135, y: 196, z: 2.2}, 0], [0.05, {x: 135, y: 192, z: 2.35}, 1.0, io]]
+        cast: []
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 5.6], [2.0, 6.6]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+          - {k: palmpush, dead: [1, 1, 1, 1, 0], deadc: grey, ord: 900, x: 138, y: [[0, 392], [0.35, 372, o2]], s0: 0.98, curl: [[0, 0.12], [0.7, 0.45, io]]}
+          - {k: tinspin, ord: 960, x: 136, y: [[0, 262], [0.7, 246, io]], r: [[0, 38], [0.7, 42]], turn: [[0, 0.9], [0.75, -0.55, io]]}
+        season: {alt: [[0, 480], [99, 345]]}
+        then:
+          - at: {word: деду, shift: -0.12}
+            place: shuttle
+            fall: 1
+            cam: [[{word: деду, shift: -0.12}, 'close:ly', 0, io, {k: 1.05, dx: 14, dy: 12}], [{word: деду, shift: 0.05}, 'face:ly', 1.5, io, {dx: 16, dy: 18}]]
+            cast:
+              - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sitchair+lookN+kneeF, emo: sad, look: [[0, ly.handR], [{word: скучаю, shift: 0.2}, [0.5, 0.5]]], poses: [[{word: деду, shift: 0.2}, sitfwd+chestN+kneeF, 0.5]], tears: 1, tearsFrom: {word: деду, shift: 0.1}}
+            props:
+              - {k: ground, under: place, img: sky_day, g: [[0, 5.6], [2.0, 6.6]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+              - {k: tearup, who: ly, t: {word: деду, shift: 0.25}, n: 7, gap: 0.24}
+            unbelt: {liyao_fall: [[0, 1]]}
+    sfx:
+      - {sound: 'heartbeat, twice, very close', at: {word: скучаю}, level: 10}
+  # 16. LOOK: Двое. Дин Линдан ловит в воздухе куриную ножку и протягивает ему, рядом кувыркается пустая коробка с ценником «40». За стеклом уже видны антенны и бельё на верёвках.
+  - text: "Курицу будешь? С тебя сто монет."
+    speaker: ding
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s16
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, {x: 135, y: 188, z: 1.5}, 0], [{word: будешь, shift: -0.2}, {x: 135, y: 188, z: 1.92}, 0.5, io]]
+        cast:
+          - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sitfwd+chestN+kneeF, emo: sad, look: [[0, down], [{word: Курицу, shift: 0.2}, ding.handF]], emos: [[{word: будешь, shift: -0.1}, awe, 0.15]], poses: [[{word: будешь, shift: 0.05}, sitchair, 0.25]]}
+          - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitchair+hipN+keyUpF, emo: smirk, look: [[0, up], [{word: будешь, shift: -0.1}, ly]], poses: [[0.02, sitchair+hipN+keyAwayF, 0.14], [{word: будешь, shift: -0.22}, sitgrill+offerF, 0.24]], holds: [[0.2, drumstick, F]], emos: [[{word: будешь, shift: -0.1}, smile, 0.15]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 5.5], [1.8, 7.8]], r: [[0, -0.1], [3.4, 0.1]], lines: 22, y: 142}
+          - {k: drumstick, way: [[-0.3, 96, 230, 0], [0.2, 168, 116, 2.6]], s: 0.24, untilT: 0.2, ord: 600}
+          - {k: harness, who: ly, loose: 1, len: 120, ord: 60, out_: 1.5}
+          - {k: chickbox, open: 1, empty: 1, s: 0.25, way: [[0, 122, 236, -0.4], [0.9, 132, 152, 1.3], [2.2, 136, 142, 2.9]], ord: 120}
+          - {k: drumstick, way: [[-0.6, 60, 260, 0, 0.05], [-0.48, 62.0, 243.44, 0.5, 0.21], [1.0, 70, 214, 5, 0.22], [3.4, 74, 210, 8.5, 0.22]], ord: 600, fromT: -0.6}
+          - {k: drumstick, way: [[-0.6, 150, 280, 1, 0.05], [-0.48, 150.0, 265.6, 1.5, 0.21], [1.0, 150, 240, 4, 0.22], [3.4, 154, 236, 6.8, 0.22]], ord: 600, fromT: -0.6}
+          - {k: pic, img: shuttle_fg, ord: 999}
+        unbelt: {liyao_fall: [[0, 1]]}
+        season: {alt: [[0, 345], [99, 105]]}
+        then:
+          - at: {word: С, shift: -0.08}
+            place: shuttle
+            fall: 1
+            cam: [[{word: С, shift: -0.08}, {x: 150, y: 186, z: 3.0}, 0], [{word: тебя}, {x: 149, y: 184, z: 3.3}, 0.9, io]]
+            cast:
+              - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitgrill+openF, emo: smirk, look: [[0, [-1, 0]], [{word: монет, shift: -0.05}, cam]], poses: [[{word: сто, shift: -0.12}, sitgrill+payF, 0.2]], acts: [[{word: сто, shift: 0.08}, nod]]}
+            props:
+              - {k: ground, under: place, img: sky_day, g: [[1.7, 7.4], [2.7, 9.0]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+              - {k: chickbox, open: 1, empty: 1, way: [[{word: С, shift: -0.08}, 126, 166, -1.9, 0.27], [{word: сто}, 130, 190, 0.0, 0.3], [{word: монет, shift: 0.6}, 130, 188, 0.12, 0.3]], ord: 700}
+            unbelt: {liyao_fall: [[0, 1]]}
+          - at: {word: монет, shift: 0.2}
+            place: cabback
+            fall: 1
+            cam: [[{word: монет, shift: 0.2}, {x: 135, y: 176, z: 1.3}, 0], [{word: монет, shift: 0.22}, {x: 135, y: 164, z: 1.7}, 0.9, i2]]
+            cast:
+              - {id: liyao_fall, as: ly, x: 65, gy: 330, s: 0.31, dir: back, noshadow: 1, pose: sitchair+headN+headF}
+              - {id: ding_fall, as: ding, x: 205, gy: 330, s: 0.31, dir: back, noshadow: 1, pose: sitchair+backHoldN}
+            props:
+              - {k: ground, under: place, img: sky_day, g: [[{word: монет, shift: 0.2}, 7.4], [{word: монет, shift: 1.1}, 17, i]], r: [[0, 0.0], [3, 0.2]], lines: 44}
+              - {k: drumstick, at: ding.handN, dx: -97, dy: -10, rot: -0.3, s: 0.24, ord: 200}
+              - {k: pic, img: cabback_fg, ord: 999}
+    sfx:
+      - {sound: 'sword hilt caught in a hand, quick whoosh rising', at: 0.12, level: 10}
+      - {sound: 'wooden stool bonk, comic', at: {word: сто}, level: 12}
+      - {sound: 'falling body, wind whistles louder', at: {word: монет, shift: 0.2}, level: 9}
+  # 17. LOOK: Крупно. Ли Яо орёт прямо в стекло, навстречу крышам. Глаза горят, он живой. Высота 40.
+  - text: "Там было на сорок!!"
+    speaker: li_yao
+    pause_after: 0.35
+    kind: screen
+    place: shuttle
+    visual:
+      template: stage2
+      shot: s17
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, {x: 86, y: 176, z: 3.0}, 0], [{word: было, shift: -0.1}, {x: 87, y: 173, z: 4.5}, 0.18, o2], [{word: на}, {x: 88, y: 175.5, z: 4.7}, 0.2, io], [{word: сорок, shift: 0.1}, {x: 88, y: 175.5, z: 4.95}, 0.8, io]]
+        cast:
+          - {id: liyao_fall, as: ly, x: 86, gy: 289, dir: front, noshadow: 1, pose: sitchair, emo: angry, look: cam, poses: [[{word: было, shift: -0.12}, sitglass, 0.14]], emos: [[{word: Там, shift: -0.05}, shout, 0.1]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 9], [2, 14]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+          - {k: pricebox, ord: 940, y: [[{word: сорок, shift: -0.16}, 600], [{word: сорок, shift: -0.02}, 272, o2], [{word: сорок, shift: 0.08}, 282, io]], s: [[{word: сорок, shift: -0.16}, 0.9], [{word: сорок, shift: -0.02}, 1.12, o2], [{word: сорок, shift: 0.1}, 1.05]], rot: [[0, -0.05], [{word: сорок, shift: 0.6}, 0.03, io]]}
+          - {k: glassrefl, img: ctop2_2x, ord: 950, str: 0.75, g: [[0, 9], [2.2, 40, i2]], r: [[0, 0.1], [2, 0.3]], clear: 92, who: ly}
+        unbelt: {liyao_fall: [[0, 1]]}
+        season: {alt: [[0, 105], [{word: сорок}, 40], [99, 38]]}
+    sfx:
+      - {sound: dark whoosh and a heavy drop, at: {word: было, shift: -0.08}, level: 13, dur: 0.4}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: сорок, shift: -0.02}, level: 9}
+      - {sound: tension rises and breaks off, at: 0, level: 13, dur: 1.8}
+  # 18. LOOK: Общий, снаружи. Белая вспышка из дюз, шаттл выворачивает у самых крыш и срывает чью-то простыню. Простыня машет, как флаг.
+  - text: "Вот теперь верю! Это ты!"
+    speaker: ding
+    pause_after: 1.2
+    cuts: 1
+    kind: screen
+    place: sky_city
+    visual:
+      template: stage2
+      shot: s18
+      params:
+        place: shuttle
+        fall: 1
+        cam: [[0, 'face:ding', 0, io, {k: 0.9, dx: -24, dy: 6}], [0.02, 'face:ding', 0.34, o2, {k: 1.0, dx: -24, dy: 6}]]
+        cast:
+          - {id: ding_fall, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitfwd, emo: shock, look: [-0.8, 0.05], emos: [[0.17, grin, 0.1]], acts: [[0.2, nod]]}
+        props:
+          - {k: ground, under: place, img: sky_day, g: [[0, 9], [1, 13]], r: [[0, -0.12], [4, 0.06]], lines: 22, y: 142}
+          - {k: pic, img: shuttle_fg, ord: 999}
+        unbelt: {liyao_fall: [[0, 1]]}
+        season: {alt: null}
+        then:
+          - at: 0.36
+            place: sky_city
+            cam: {x: 135, y: 221, z: 1}
+            cast: []
+            props:
+              - {k: keylock, scr: 1, ord: 950, 'on': 0.48, turn: [[0.39, 0], [0.5, 1.35, io]]}
+            flash: 0.5
+          - at: 0.71
+            place: sky_city
+            cam: [[0.71, {x: 135, y: 256, z: 1.12}, 0], [0.8, {x: 142, y: 262, z: 1.2}, 0.24, o2], [1.06, {x: 146, y: 244, z: 1.12}, 0.5, io]]
+            cast: []
+            flash: 0.8
+            props:
+              - {k: pic, img: sky_city_dive, way: [[0.71, 104, 190, -0.1, 0.62], [0.8, 122, 262, -0.06, 0.72], [0.9600000000000001, 142, 306, -0.5, 0.8], [1.2000000000000002, 190, 280, -0.42, 0.84], [1.6, 330, 110, -0.85, 0.9]], ord: 500, untilT: 0.8300000000000001}
+              - {k: pic, img: sky_city_fly, way: [[0.71, 104, 190, -0.1, 0.62], [0.8, 122, 262, -0.06, 0.72], [0.9600000000000001, 142, 306, -0.5, 0.8], [1.2000000000000002, 190, 280, -0.42, 0.84], [1.6, 330, 110, -0.85, 0.9]], ord: 500, fromT: 0.8300000000000001}
+              - {k: pic, img: sky_city_fly_em, way: [[0.71, 104, 190, -0.1, 0.62], [0.8, 122, 262, -0.06, 0.72], [0.9600000000000001, 142, 306, -0.5, 0.8], [1.2000000000000002, 190, 280, -0.42, 0.84], [1.6, 330, 110, -0.85, 0.9]], ord: 502, add: 1, fromT: 0.8300000000000001}
+              - {k: jetfire, way: [[0.71, 104, 190, -0.1, 0.62], [0.8, 122, 262, -0.06, 0.72], [0.9600000000000001, 142, 306, -0.5, 0.8], [1.2000000000000002, 190, 280, -0.42, 0.84], [1.6, 330, 110, -0.85, 0.9]], rel: [-60, 11], len: 120, w: 9, ord: 498, fromT: 0.8300000000000001, k_: [[0.8200000000000001, 1.5], [1.5, 1]]}
+              - {k: bedsheet, way: [[0, 150, 352, 0, 1]], w: 62, h: 46, dir: 0, fly: [[0.71, 0.1], [0.8, 0.7]], ord: 490, untilT: 1.0}
+              - {k: bedsheet, way: [[0.71, 104, 190, -0.1, 0.62], [0.8, 122, 262, -0.06, 0.72], [0.9600000000000001, 142, 306, -0.5, 0.8], [1.2000000000000002, 190, 280, -0.42, 0.84], [1.6, 330, 110, -0.85, 0.9]], rel: [-74, -40], w: 92, h: 58, dir: 3.1, fly: 1, ord: 499, fromT: 1.0}
+            fx:
+              - {k: dust, x: 150, y: 356, t: 0.8600000000000001, w: 90}
+          - at: {word: Это, shift: -0.04}
+            place: shuttle
+            fall: -0.5
+            cam: [[{word: Это, shift: -0.04}, {x: 125, y: 184, z: 1.74}, 0], [{word: Это}, {x: 123, y: 181, z: 1.86}, 0.8, o2]]
+            cast:
+              - {id: liyao_vet, as: ly, x: 86, gy: 289, dir: 1, noshadow: 1, pose: sitback2, emo: shock, look: ding, poses: [[{word: Это, shift: 0.05}, sitchair+lowN+kneeF, 0.25]], emos: [[{word: Это, shift: 0.1}, laugh, 0.15]], hold: drumstick, holdHand: N}
+              - {id: ding_seat, as: ding, x: 184, gy: 289, dir: -1, noshadow: 1, pose: sitchair+hipN+kneeF, emo: delight, look: ly, poses: [[{word: Это, shift: -0.05}, sitgrill+pointF, 0.16], [{word: ты, shift: 0.18}, sitgrab+hipN, 0.2]], acts: [[{word: ты, shift: 0.05}, nod]]}
+            props:
+              - {k: fallsky, under: place, img: sky_city, v: -620, n: 12, big: 5}
+              - {k: pic, img: shuttle_fg, ord: 999}
+          - at: {word: ты, shift: 0.32}
+            place: cloudfall
+            cam: [[{word: ты, shift: 0.32}, {x: 135, y: 240, z: 1.0}, 0], [{word: ты, shift: 0.5}, {x: 135, y: 236, z: 1.1}, 1.6, io]]
+            cast: []
+            props:
+              - {k: fallsky, under: place, img: sky_city, v: -330, n: 10, big: 3, lines: 6, dusk: 1}
+              - {k: pic, img: sky_city_fly, way: [[{word: Это, shift: -0.04}, -40, 330, -0.62, 0.9], [{word: ты, shift: 0.32}, 66, 268, -0.6, 0.94], [{word: ты, shift: 0.8}, 146, 212, -0.5, 0.92], [{word: ты, shift: 2.4}, 176, 186, -0.42, 0.86]], ord: 500}
+              - {k: pic, img: sky_city_fly_em, way: [[{word: Это, shift: -0.04}, -40, 330, -0.62, 0.9], [{word: ты, shift: 0.32}, 66, 268, -0.6, 0.94], [{word: ты, shift: 0.8}, 146, 212, -0.5, 0.92], [{word: ты, shift: 2.4}, 176, 186, -0.42, 0.86]], add: 1, ord: 501}
+              - {k: jetfire, way: [[{word: Это, shift: -0.04}, -40, 330, -0.62, 0.9], [{word: ты, shift: 0.32}, 66, 268, -0.6, 0.94], [{word: ты, shift: 0.8}, 146, 212, -0.5, 0.92], [{word: ты, shift: 2.4}, 176, 186, -0.42, 0.86]], rel: [-60, 11], len: 96, w: 8, ord: 498}
+              - {k: bedsheet, way: [[{word: Это, shift: -0.04}, -40, 330, -0.62, 0.9], [{word: ты, shift: 0.32}, 66, 268, -0.6, 0.94], [{word: ты, shift: 0.8}, 146, 212, -0.5, 0.92], [{word: ты, shift: 2.4}, 176, 186, -0.42, 0.86]], rel: [-74, -40], w: 108, h: 66, dir: 3.0, ord: 499}
+    sfx:
+      - {sound: 'cold metal crystal gripped, small clink', at: 0.39999999999999997, level: 9}
+      - {sound: 'engine roars to life, sharp pull up over the roofs', at: 0.8, level: 6}
+      - {sound: 'sword wings fluttering, soft whoosh', at: {word: ты, shift: 0.32}, level: 9}
+      - {sound: bright hopeful chord swell, at: {word: ты, shift: 0.32}, level: 9, dur: 1.8}
+  # 19. LOOK: Общий. Ночь. Ли Яо вваливается домой с коробкой курицы под мышкой, левой рукой нашаривает свет. Меч сидит у стола, как пёс у двери, и виляет рукоятью.
+  - text: "Сто монет за ножку… Грабёж."
+    speaker: li_yao
+    kind: screen
+    place: room
+    visual:
+      template: stage2
+      shot: s19
+      params:
+        place: nook
+        wind: 1
+        fg: false
+        cam: [[0, {x: 140, y: 262, z: 1.12}, 0], [0.1, {x: 138, y: 263, z: 1.17}, 1.2, io]]
+        cast:
+          - {id: liyao_vet, as: ly, gy: 318, s: 0.27, nosword: 1, dir: -1, gait: walk, x: 220, way: [[0, 222, 318, 0.27], [0.5, 222, 318, 0.27], [1.0, 210, 318, 0.27]], pose: stand+slapN+boxLowF, armR: boxLowF, emo: tired, look: [[0, fwd], [0.55, ly.handF]], poses: [[0.44, stand+hangN+boxLowF, 0.22], [{word: Сто, shift: -0.06}, stand+tellN+boxLowF, 0.2]], emos: [[{word: Сто}, angry, 0.15]], acts: [[{word: Сто, shift: 0.06}, nod]]}
+        props:
+          - {k: roomdark, a: [[0, 0.5], [0.34, 0.0, 0.05]], ord: -990}
+          - {k: curtain, k_: 1.0, img: sky_dusk}
+          - {k: wallswitch, x: 231, y: 178, s: 0.2, 'on': 0.34, ord: -5, img2: {img: cl_far}}
+          - {k: doorlight, open: [[0, 1], [0.7, 1], [1.2, 0.35, io]], ord: -7}
+          - {k: footfloor, ord: -6, list: [[193, 306, 11, 2.2, 1], [164, 311, 13.5, 2.2, -1], [153, 326, 16, 2.15, 1], [119, 334, 19, 2.15, -1]], t: 0.44, every: 0.14}
+          - {k: chickbox, at: ly.handF, dx: -4, dy: -15, rot: 0.04, s: 0.25, ord: 317}
+          - {k: sword, name: sword, wag: 1, s: 0.26, ord: 340, way: [[0, 92, 288, -0.25], [4, 92, 288, -0.25]]}
+          - {k: tabcorner, ord: 980, at: [[-30, 325], [98, 333], [128, 520]]}
+          - {k: canflat, crum: 1, amp: 0.3, x: 58, y: 340, r: 29, rock: 1, ord: 981}
+        fx:
+          - {k: glint, x: 58, y: 328, fromT: 0.98, w: 20, h: 8, n: 2, untilT: 1.6}
+        then:
+          - at: {word: за, shift: -0.08}
+            place: nook
+            wind: 1
+            cam: [[{word: за, shift: -0.08}, {x: 172, y: 190, z: 2.05}, 0], [{word: за}, {x: 172, y: 188, z: 2.15}, 0.7, io]]
+            cast:
+              - {id: liyao_vet, as: ly, gy: 318, s: 0.27, nosword: 1, dir: -1, gait: walk, x: 204, pose: stand+showN+boxLowF, armR: boxLowF, emo: angry, look: ly.handN, acts: [[{word: ножку, shift: 0.1}, shake]], holds: [[0, legbone, N]]}
+            props:
+              - {k: curtain, k_: 1.0, img: sky_dusk}
+              - {k: wallswitch, x: 231, y: 178, s: 0.2, 'on': 0, ord: -5, img2: {img: cl_far}}
+              - {k: chickbox, at: ly.handF, dx: -4, dy: -15, rot: 0.04, s: 0.25, ord: 317}
+          - at: {word: Грабёж, shift: -0.12}
+            place: nook
+            wind: 1
+            fg: false
+            cam: [[{word: Грабёж, shift: -0.12}, {x: 140, y: 262, z: 1.12}, 0], [{word: Грабёж}, {x: 138, y: 261, z: 1.16}, 1.2, io]]
+            cast:
+              - {id: liyao_vet, as: ly, gy: 318, s: 0.27, nosword: 1, dir: -1, gait: walk, x: 210, way: [[{word: Грабёж, shift: -0.12}, 212, 318, 0.27], [{word: Грабёж, shift: 0.36}, 212, 318, 0.27], [{word: Грабёж, shift: 1.02}, 188, 319, 0.27]], pose: stand+showN+boxLowF, armR: boxLowF, emo: tired, look: [[0, fwd], [{word: Грабёж, shift: 0.5}, ly.handF]], poses: [[{word: Грабёж, shift: 0.55}, slump+hangN+boxLowF, 0.35]], acts: [[{word: Грабёж, shift: 0.2}, throw]], holds: [[0, legbone, N], [{word: Грабёж, shift: 0.2}, null, N]]}
+            props:
+              - {k: curtain, k_: 1.0, img: sky_dusk}
+              - {k: wallswitch, x: 231, y: 178, s: 0.2, 'on': 0, ord: -5, img2: {img: cl_far}}
+              - {k: footfloor, ord: -6, list: [[193, 306, 11, 2.2, 1], [164, 311, 13.5, 2.2, -1], [153, 326, 16, 2.15, 1], [119, 334, 19, 2.15, -1]], t: 0}
+              - {k: chickbox, at: ly.handF, dx: -4, dy: -15, rot: 0.04, s: 0.25, ord: 317}
+              - {k: tabcorner, ord: 980, at: [[-30, 325], [98, 333], [128, 520]]}
+              - {k: canflat, crum: 1, amp: 0.3, x: 58, y: 340, r: 29, rock: 1, ord: 981}
+              - {k: legbone, way: [[{word: Грабёж, shift: 0.2}, 180, 196, 0], [{word: Грабёж, shift: 0.62}, 130, 262, -7.4]], arc: 40, s: 0.32, ord: 500, fromT: {word: Грабёж, shift: 0.2}, untilT: {word: Грабёж, shift: 0.62}}
+              - {k: sword, name: sword, wag: 1, s: 0.26, ord: 340, way: [[0, 92, 288, -0.25], [{word: Грабёж, shift: 0.1}, 92, 288, -0.25], [{word: Грабёж, shift: 0.62}, 106, 268, -0.75], [{word: Грабёж, shift: 0.8}, 104, 288, -0.35]], untilT: {word: Грабёж, shift: 0.62}}
+              - {k: sword, name: sword, wag: 1, s: 0.26, ord: 340, way: [[0, 92, 288, -0.25], [{word: Грабёж, shift: 0.62}, 106, 268, -0.75], [{word: Грабёж, shift: 0.8}, 104, 288, -0.35], [4, 100, 286, -0.5]], fromT: {word: Грабёж, shift: 0.62}, carry: bonecarry}
+    sfx:
+      - {sound: 'door opens, tired steps', at: 0, level: 13}
+      - {sound: 'cold metal crystal gripped, small clink', at: 0.34, level: 9}
+      - {sound: 'one can crushed flat in one blow, coin rings and rolls', at: 0.5, level: 18, dur: 0.8}
+      - {sound: 'sword hilt caught in a hand, quick whoosh rising', at: {word: Грабёж, shift: 0.2}, level: 14}
+      - {sound: 'small dog growls happily and tugs, bones rattle, comic', at: {word: Грабёж, shift: 0.62}, level: 13, dur: 1.0}
+  # 20. LOOK: Средний. Занавеска шевелится. На подоконнике босой мокрый след.
+  - text: "Чёрный, а кто открыл окно?"
+    speaker: li_yao
+    pause_after: 0.4
+    kind: screen
+    place: room
+    visual:
+      template: stage2
+      shot: s20
+      params:
+        place: nook
+        cam: [[0, {x: 160, y: 214, z: 1.6}, 0], [{word: кто, shift: -0.12}, {x: 176, y: 196, z: 2.05}, 0.42, io]]
+        cast:
+          - {id: liyao_vet, as: ly, gy: 316, s: 0.27, nosword: 1, x: 200, dir: -1, pose: slump+hangN+boxLowF, emo: tired, look: [[0, [-0.7, 0.8]], [{word: кто, shift: -0.1}, fwd]], poses: [[{word: Чёрный}, stand+tellN+boxLowF, 0.2], [{word: кто, shift: -0.05}, stand+pointN+boxLowF, 0.25]], emos: [[{word: Чёрный, shift: 0.1}, suspect, 0.2]]}
+        props:
+          - {k: curtain, k_: 1.0, img: sky_dusk}
+          - {k: footfloor, ord: -6, list: [[193, 306, 11, 2.2, 1], [164, 311, 13.5, 2.2, -1], [153, 326, 16, 2.15, 1], [119, 334, 19, 2.15, -1]], t: -3, a: 0.7}
+          - {k: chickbox, at: ly.handF, dx: -4, dy: -15, rot: 0.04, s: 0.25, ord: 315}
+          - {k: sword, name: sword, wag: 0, s: 0.26, ord: 340, growl: 1, carry: bonecarry, way: [[0, 128, 288, -0.5], [{word: Чёрный, shift: 0.05}, 128, 288, -0.5], [{word: Чёрный, shift: 0.25}, 118, 280, -0.8], [{word: а, shift: -0.1}, 104, 294, -0.12], [{word: кто, shift: 0.3}, 66, 298, -0.06]]}
+        then:
+          - at: {word: окно, shift: -0.12}
+            place: sill
+            cam: [[{word: окно, shift: -0.12}, {x: 135, y: 256, z: 1.16}, 0], [{word: окно}, {x: 135, y: 271, z: 1.4}, 1.3, io]]
+            cast: []
+            props:
+              - {k: wetfoot, img: sky_dusk}
+    sfx:
+      - {sound: cold night wind moves a curtain, at: 0, level: 11}
+      - {sound: 'small dog growls happily and tugs, bones rattle, comic', at: {word: Чёрный, shift: 0.2}, level: 15, dur: 0.6}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: окно, shift: -0.12}, level: 14, dur: 1.2}
+  # 21. LOOK: Деталь: на столе в лунном свете консервная банка, сплющенная в идеально ровную монету. Она ещё чуть-чуть качается.
+  - text: "Банка… ещё качается…"
+    speaker: li_yao
+    pause_after: 0.4
+    kind: screen
+    place: room
+    visual:
+      template: stage2
+      shot: s21
+      params:
+        place: tabtop
+        cam: [[0, {x: 135, y: 228, z: 1.0}, 0], [0.02, {x: 135, y: 236, z: 1.16}, 0.8, io]]
+        cast: []
+        props:
+          - {k: can, x: 106, y: 176, s: 1.5, ord: -20, shadow: 0}
+          - {k: canflat, crum: 1, amp: 0.3, rock: [[0, 1], [0.2, 0.72, 2.8]]}
+        then:
+          - at: {word: ещё, shift: -0.1}
+            place: tabtop
+            cam: [[{word: ещё, shift: -0.1}, {x: 151, y: 254, z: 1.44}, 0], [{word: ещё}, {x: 151, y: 254, z: 1.56}, 1.8, io]]
+            bgzoom: 1
+            blur: 0
+            cast: []
+            props:
+              - {k: canflat, crum: 1, amp: 0.3, rock: [[0, 1], [0.2, 0.72, 2.8]]}
+    sfx:
+      - {sound: 'one can crushed flat in one blow, coin rings and rolls', at: 0, level: 10}
+  # 22. LOOK: Крупно. Ли Яо медленно поднимает глаза к открытому окну. На слове «дед» звук обрывается.
+  - text: "Так их плющил только дед."
+    speaker: li_yao
+    pause_after: 0.9
+    kind: screen
+    place: room
+    visual:
+      template: stage2
+      shot: s22
+      params:
+        place: nook
+        cam: [[0, 'close:ly', 0], [0.02, 'close:ly', 0.6, io, {k: 1.06}]]
+        cast:
+          - {id: liyao_vet, as: ly, gy: 316, s: 0.26, nosword: 1, x: 176, dir: 1, pose: stand, talk: 1, emo: suspect, look: down}
+        props:
+          - {k: duskfill, under: place}
+          - {k: curtain, k_: 0.75, img: sky_dusk}
+          - {k: wallswitch, x: 231, y: 178, s: 0.2, 'on': 0, ord: -5, img2: {img: cl_far}}
+        wind: 1
+        then:
+          - at: {word: их, shift: -0.02}
+            place: junk
+            cam: [[{word: их, shift: -0.02}, 'close:old', 0, io, {dx: 44, dy: -6}], [{word: плющил}, 'close:old', 0.7, io, {dx: 44, dy: -6, k: 1.05}]]
+            cast:
+              - {id: old_man, as: old, x: 150, gy: 392, s: 0.3, dir: -1, pose: stand, emo: calm, look: [-0.9, 0.7], talk: 0, emos: [[{word: плющил, shift: 0.3}, grin, 0.15]], acts: [[{word: плющил, shift: 0.17}, nod]]}
+            props:
+              - {k: heapcans, x: 60, y: 420, s: 0.34, w: 520, h: 420, ord: 300}
+              - {k: crush, t: {word: плющил, shift: 0.17}, x: 92, y: 392, s0: 0.92, who: old_man, hold: 0.06}
+            fx:
+              - {k: memory}
+          - at: {word: только, shift: 0.17}
+            place: nook
+            wind: 1
+            cam: [[{word: только, shift: 0.17}, 'face:ly', 0, io, {k: 0.92}], [{word: дед, shift: -0.05}, 'face:ly', 1.1, io, {k: 1.08}]]
+            cast:
+              - {id: liyao_vet, as: ly, gy: 316, s: 0.26, nosword: 1, x: 176, dir: 1, pose: stand, talk: 1, emo: awe, look: [[0, down], [{word: только, shift: 0.22}, fwd]], emos: [[{word: дед}, shock, 0.2]], openAt: null}
+            props:
+              - {k: duskfill, under: place}
+              - {k: curtain, k_: 0.75, img: sky_dusk}
+              - {k: wallswitch, x: 231, y: 178, s: 0.2, 'on': 0, ord: -5, img2: {img: cl_far}}
+    sfx:
+      - {sound: 'one can crushed flat in one blow, coin rings and rolls', at: {word: плющил, shift: 0.17}, level: 12, dur: 0.5}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: дед}, level: 8, music_stop: true}
+  # 23. LOOK: Общий, из комнаты в окно. Ночные крыши, по дальнему коньку уходит фигура в белой шёлковой пижаме с банкой в зубах. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  - text: "За третьей банкой — в следующей серии."
+    speaker: master
+    kind: screen
+    place: room
+    visual:
+      template: stage2
+      shot: s23
+      params:
+        place: nook
+        cam: [[0, {x: 160, y: 186, z: 2.1}, 0], [0.05, {x: 172, y: 184, z: 2.7}, 1.3, io]]
+        bgzoom: 1
+        blur: 0
+        cast:
+          - {id: helian_silk, as: hel, way: [[0, 138, 216, 0.094], [1.4, 178, 215, 0.09]], dir: away, gait: walk, under: mid, noshadow: 1, talk: 0, look: fwd, emo: calm}
+        props:
+          - {k: curtain, k_: 0.75, img: sky_dusk}
+          - {k: wallswitch, x: 231, y: 178, s: 0.2, 'on': 0, ord: -5, img2: {img: cl_far}}
+        then:
+          - at: {word: банкой, shift: -0.1}
+            place: moonroof
+            wind: 1
+            cam: [[{word: банкой, shift: -0.1}, {x: 130, y: 151, z: 3.5}, 0], [{word: банкой, shift: 0.1}, {x: 129, y: 148, z: 4.35}, 3.8, o]]
+            cast:
+              - {id: helian_silk, as: hel, x: 132, gy: 322, dir: away, dirs: [[{word: банкой}, 1, 0.3]], pose: stand, noshadow: 1, talk: 1, look: [[0, fwd], [{word: банкой, shift: 0.1}, cam]], emo: calm, emos: [[{word: банкой, shift: 0.2}, sly, 0.2], [{word: серии, shift: 0.4}, smirk, 0.3]], eyesGlow: '#2c8fb0', dead: {v: [1, 1, 1, 1, 1, 0], k: black}, wink: {word: серии, shift: 0.7}, poses: [[{word: в, shift: -0.05}, stand+oneNN+hangF, 0.26], [{word: серии, shift: 0.62}, stand+wagL+hipF, 0.17], [{word: серии, shift: 0.8}, stand+wagR+hipF, 0.19], [{word: серии, shift: 1.0}, stand+wagL+hipF, 0.19], [{word: серии, shift: 1.2}, stand+wagR+hipF, 0.19], [{word: серии, shift: 1.42}, stand+oneNN+hipF, 0.2]], acts: [[{word: следующей, shift: 0.15}, nod], [{word: серии, shift: 1.35}, nod]]}
+            props:
+              - {k: can, at: hel.mouth, dx: 1, dy: 0.6, rot: 1.5, sway: 0.05, s: 0.26, ord: 400, fromT: {word: банкой, shift: 0.12}}
+              - {k: eyeflare, who: hel, ord: 410, r: 3.4, rest: 0, at: [{word: банкой, shift: 0.34}, {word: серии, shift: 1.5}], fromT: {word: банкой, shift: 0.3}}
+            plates: [{t: {word: в, shift: -0.1}, x: 146, y: 72, lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ], size: 48}]
+    sfx:
+      - {sound: 'deep calm low swell, held breath', at: 0, level: 11}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: банкой, shift: -0.1}, level: 12, dur: 1.0}

@@ -1,0 +1,12 @@
+{
+  "sound": "ninety tiny electronic beeps answer one by one",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-ninety-tiny-electronic-beeps-ans-f83966.wav: recipe/ninety_tiny_electronic_beeps_answer_one_c (0.22 s, peak at 0.08 s, -14 LUFS, clean) [built]",
+    "built from: flick/thin; tick/soft; thump/appear (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.22 s, hit at 0.08 s, 4.5 kHz bright, 4 onsets/s; the nearest real design pickup/blip: 0.48 s, hit at 0.07 s, 2.1 kHz, 0 onsets/s"
+  ]
+}

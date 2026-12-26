@@ -1,0 +1,12 @@
+{
+  "sound": "wet clothes rustle, many heads turn at once",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wet-clothes-rustle-many-heads-tu-f0f19a.wav: recipe/wet_clothes_rustle_many_heads_turn_at_on (4.66 s, peak at 3.07 s, -14 LUFS, clean) [built]",
+    "built from: cloth/rustle (scattered 14 a second over 4 s); washing_machine/spin",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.66 s, hit at 0.62 s, 5.4 kHz bright, 4.3 onsets/s; the nearest real design cloth/rustle: 0.80 s, hit at 0.42 s, 7.7 kHz, 7.8 onsets/s"
+  ]
+}

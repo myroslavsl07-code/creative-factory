@@ -1,0 +1,11 @@
+{
+  "sound": "ringing in the ears, a bell far away",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-ringing-in-the-ears-a-bell-far-a-be5048.wav: bell/bike (2.33 s, peak at 0.57 s, -14 LUFS, clean) [bell]",
+    "also: coin/bright, note/fm_bell, bell/desk",
+    "not understood: ears"
+  ]
+}

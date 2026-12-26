@@ -1,0 +1,2507 @@
+id: s1e24
+title: Вор
+goal: ''
+hook_title: false
+hold_sec: 1.6
+hero_name: Ли Яо
+facts: ['30', '29', '5']
+season:
+  day: ночь на 29
+  top_line: Мертвец переселился к его врагу
+  corner: серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛОСЬ 30 ДНЕЙ», в полночь «ОСТАЛОСЬ 29 ДНЕЙ»
+  cover_scene: 1
+  new_art: [Хэлиан в шёлковой пижаме с голубым глазом, маленький Хэлиан внутри силуэта, пять прожжённых следов на одеяле]
+  caption: Самый богатый парень города лезет к бедняку за консервами
+  est_sec: 61
+scenes:
+- kind: screen
+  place: room
+  text: Богач лезет в окно к бедняку. Воровать.
+  voice_direct: Delighted gossip, a comic stop before «Воровать».
+  look: Общий, главный кадр. Ночь, окно трущобы. Через подоконник с улицы, пыхтя, перелезает Хэлиан в белой шёлковой пижаме с вышитым гербом, босой, руки пустые. Справа на матрасе спит Ли Яо, рядом на столе
+    банка консервов.
+  sfx:
+  - {sound: 'window frame squeaks, silk rustles, comic', at: 0.0, level: 9}
+  - {sound: 'wooden xylophone, two notes on ribs, comic', at: 1.62, level: 12}
+  - sound: bright hopeful chord swell
+    at: {word: Воровать, shift: -0.08}
+    dur: 1.4
+    level: 13
+  visual:
+    template: stage2
+    shot: s1
+    params:
+      place: nook
+      wind: 1
+      motes: 12
+      season:
+        lines: [МЕРТВЕЦ ПЕРЕСЕЛИЛСЯ К ЕГО ВРАГУ]
+        icon:
+          k: palm
+          dead: [1, 1, 1, 1, 0]
+          deadc: grey
+          second:
+            dead: [1, 1, 1, 1, 1]
+          text: ОСТАЛОСЬ 30 ДНЕЙ
+      cam:
+      - - 0
+        - {x: 148, y: 237.5, z: 1.42}
+      - - 0.02
+        - {x: 146, y: 238.5, z: 1.48}
+        - 2.2
+        - o2
+      cast:
+      - id: helian_silk1
+        as: hel
+        dir: -1
+        lead: all
+        x: 182
+        gy: 270
+        s: 0.23
+        pose: belly0
+        emo: grit
+        look: down
+        noshadow: 1
+        ord: 250
+        poses:
+        - [0.02, belly1, 0.26]
+        - [0.27, in1, 0.24]
+        - [0.5, in2, 0.2]
+        - [0.82, in2w, 0.22]
+        - [0.98, in5b, 0.12]
+        - [1.16, in3, 0.14]
+        - [1.38, in4, 0.16]
+        - [1.62, in5b, 0.12]
+        - [1.92, in6, 0.26]
+        emos:
+        - [0.62, shock, 0.08]
+        - [1.02, focus, 0.15]
+        - [1.7, shock, 0.08]
+        - [2.1, sly, 0.2]
+      - id: liyao_home
+        as: ly
+        x: 88
+        gy: 297
+        s: 0.205
+        dir: -1
+        pose: bed
+        emo: sleep
+        noshadow: 1
+        ord: 290
+        poses:
+        - [0.44, bedroll, 0.1]
+        - [0.8, bed, 0.35]
+        - [1.14, bedroll, 0.14]
+        - [1.64, bed, 0.22]
+      props:
+      - k: curtain
+        x: 90
+        k_:
+        - [0, 0.55]
+        - [0.3, 1.0, 0.5]
+        - [1.6, 0.6, 0.8]
+        ord: 200
+      - {k: dogcan, x: 60, y: 243, s: 0.36, ord: 240}
+      - {k: quilt, x1: 122, ord: 300}
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: snow, z: back, n: 50, wind: -22}
+      - {k: puffs, at: hel.mouth, every: 0.95, t0: 0.72, dir: -1, s: 1.2, k_: 1.3}
+      - {k: zz, at: ly.head, dx: -16, dy: 2}
+      - {k: moonface, a: 0.42}
+      then:
+      - at: {word: Воровать, shift: -0.1}
+        place: nook
+        bgzoom: 1
+        blur: 0
+        wind: 1
+        cam:
+        - - 0
+          - {x: 98, y: 191, z: 2.05}
+        - - {word: Воровать, shift: -0.08}
+          - {x: 95, y: 193, z: 2.22}
+          - 1.0
+          - o2
+        cast:
+        - id: helian_silk1
+          as: hel
+          dir: -1
+          lead: all
+          x: 152
+          gy: 241
+          s: 0.23
+          pose: reachin
+          emo: greedy
+          noshadow: 1
+          ord: 250
+          look: fwd
+          way:
+          - [0, 156]
+          - - {word: Воровать, shift: 0.1}
+            - 156
+          - - {word: Воровать, shift: 0.55}
+            - 149
+          gait: hop
+          acts:
+          - - {word: Воровать, shift: 0.35}
+            - nod
+        - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290}
+        props:
+        - {k: dogcan, x: 62, y: 243, s: 0.46, ord: 240}
+        - {k: curtain, x: 100, k_: 0.35, ord: 200}
+        - {k: quilt, x1: 122, ord: 300}
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - {k: snow, z: back, n: 50, wind: -22}
+        - k: glint
+          x: 62
+          y: 222
+          w: 22
+          h: 26
+          n: 3
+          t: {word: Воровать, shift: 0.1}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Опять сюда?! Зачем?! Там грязно!
+  voice_direct: Tiny, muffled, hysterical aristocrat, from inside a glass jar.
+  voice_level: -4.0
+  look: Средний. Внутри голубого силуэта Хэлиана маленький Хэлиан в такой же пижаме колотит кулаками в стенку. Глаза у большого светятся голубым.
+  sfx:
+  - {sound: muffled fists beat on thick glass, at: 0.12, level: 10}
+  - {sound: 'wooden stool bonk, comic', at: 1.48, level: 11}
+  - sound: wooden xylophone, two notes on ribs, comic
+    at: {word: Там, shift: -0.06}
+    level: 13
+  visual:
+    template: stage2
+    shot: s2
+    params:
+      place: nook
+      wind: 1
+      motes: 0
+      cam:
+      - - 0
+        - {x: 175.4, y: 188.5, z: 11.6}
+      - - 0.02
+        - {x: 175.4, y: 188.5, z: 12.3}
+        - 1.2
+        - io
+      - - {word: Зачем, shift: -0.12}
+        - mid:hel
+        - 0.36
+        - io
+        - {k: 0.98, dy: 20}
+      - - {word: Зачем, shift: 0.26}
+        - mid:hel
+        - 0.6
+        - io
+        - {k: 1.05, dy: 22}
+      cast:
+      - id: helian_silk1
+        as: hel
+        dir: -1
+        lead: all
+        pose: sitchair
+        emo: smirk
+        look: cam
+        poses:
+        - [1.4, sitchair+chestN, 0.14]
+        - [2.05, sitchair, 0.2]
+        acts:
+        - [1.5, nod]
+        emos:
+        - [1.52, suspect, 0.12]
+        x: 176
+        gy: 275
+        s: 0.23
+        talk: 0
+        noshadow: 1
+        ord: 250
+      - id: helian_silk
+        as: small
+        inside: hel
+        dir: front
+        pose: jarUp
+        emo: shout
+        talk: 1
+        poses:
+        - [0.15, jarA, 0.09]
+        - [0.37, jarB, 0.09]
+        - [0.61, jarA, 0.09]
+        - [0.87, jarB, 0.09]
+        - [1.41, jarHit, 0.09]
+        - [1.66, jarUp, 0.14]
+        - [1.77, jarHit, 0.09]
+        - [2.02, jarUp, 0.14]
+      props:
+      - k: curtain
+        x: 98
+        k_:
+        - [0, 0.4]
+        - [0.6, 0.9, 0.9]
+        ord: 200
+      - {k: quilt, x1: 122, ord: 300}
+      - k: jar
+        who: small
+        hits:
+        - [0.24, N, 0.9]
+        - [0.46, F, 0.9]
+        - [0.7, N, 1]
+        - [0.96, F, 1.1]
+        - [1.5, B, 1.35]
+        - [1.86, B, 1.2]
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: snow, z: back, n: 50, wind: -22}
+      then:
+      - at: {word: Там, shift: -0.08}
+        place: nook
+        wind: 1
+        motes: 0
+        cam:
+        - - 0
+          - {x: 175.6, y: 189, z: 10.2}
+        - - {word: Там, shift: -0.06}
+          - {x: 175.6, y: 189, z: 11.4}
+          - 1.1
+          - io
+        cast:
+        - {id: helian_silk1, as: hel, dir: -1, lead: all, pose: sitchair, emo: grin, look: down, x: 176, gy: 275, s: 0.23, talk: 0, noshadow: 1, ord: 250}
+        - id: helian_silk
+          as: small
+          inside: hel
+          dir: front
+          pose: jarUp
+          emo: shout
+          talk: 1
+          poses:
+          - [0.15, jarA, 0.09]
+          - [0.37, jarB, 0.09]
+          - [0.61, jarA, 0.09]
+          - [0.87, jarB, 0.09]
+          - [1.41, jarHit, 0.09]
+          - [1.66, jarUp, 0.14]
+          - [1.77, jarHit, 0.09]
+          - [2.02, jarUp, 0.14]
+          - - {word: Там, shift: -0.1}
+            - jarPalm
+            - 0.12
+          - - {word: грязно, shift: 0.02}
+            - jarHit
+            - 0.09
+          - - {word: грязно, shift: 0.3}
+            - headache
+            - 0.14
+          look:
+          - [0, cam]
+          - - {word: Там, shift: -0.05}
+            - [-0.8, 0.5]
+          - - {word: грязно}
+            - cam
+          emos:
+          - - {word: Там, shift: -0.05}
+            - scorn
+            - 0.1
+          - - {word: грязно, shift: -0.02}
+            - shout
+            - 0.08
+        props:
+        - {k: quilt, x1: 122, ord: 300}
+        - k: jar
+          who: small
+          hits:
+          - [0.24, N, 0.9]
+          - [0.46, F, 0.9]
+          - [0.7, N, 1]
+          - [0.96, F, 1.1]
+          - [1.5, B, 1.35]
+          - [1.86, B, 1.2]
+          - - {word: грязно, shift: 0.1}
+            - B
+            - 1.2
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx: []
+- kind: screen
+  place: room
+  speaker: master
+  text: Не знаю. Ноги сами ведут.
+  voice_direct: Honest, puzzled, whispers with a full mouth.
+  look: Крупно. Лицо Хэлиана с усмешкой старика. Он сам удивлённо смотрит на свои босые ноги.
+  visual:
+    template: stage2
+    shot: s3
+    params:
+      place: nook
+      wind: 1
+      motes: 8
+      cam:
+      - - 0
+        - close:hel
+        - 0
+        - io
+        - {dy: 24}
+      - - 0.02
+        - close:hel
+        - 1.4
+        - io
+        - {k: 1.08, dy: 28}
+      cast:
+      - id: helian_silk_g
+        as: hel
+        dir: -1
+        x: 176
+        gy: 275
+        s: 0.23
+        pose: sitchair
+        emo: calm
+        talk: 1
+        noshadow: 1
+        ord: 250
+        look:
+        - [0, up]
+        - - {word: Ноги, shift: -0.1}
+          - down
+        acts:
+        - - {word: знаю, shift: 0.05}
+          - shrug
+        emos:
+        - - {word: знаю, shift: -0.05}
+          - smirk
+          - 0.15
+        - - {word: Ноги, shift: 0.05}
+          - awe
+          - 0.15
+        halves: [0.35, 0.8]
+      props:
+      - {k: curtain, x: 98, k_: 0.6, ord: 200}
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: eyelight}
+      - {k: snow, z: back, n: 50, wind: -22}
+      then:
+      - at: {word: сами, shift: -0.12}
+        place: nook
+        wind: 1
+        motes: 6
+        cam:
+        - - 0
+          - {x: 212, y: 300, z: 3.0}
+        - - {word: сами, shift: 0.05}
+          - {x: 195, y: 302, z: 3.0}
+          - 1.1
+          - io
+        cast:
+        - id: helian_silk1
+          as: hel
+          dir: -1
+          lead: legs
+          x: 206
+          gy: 328
+          s: 0.28
+          talk: 0
+          pose: stand
+          way:
+          - [0, 216]
+          - - {word: сами, shift: -0.05}
+            - 216
+          - - {word: сами, shift: 1.05}
+            - 180
+          gait: sneak
+        - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290}
+        props:
+        - {k: quilt, x1: 122, ord: 300}
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - k: dust
+          at: hel.feet
+          w: 24
+          n: 6
+          t: {word: сами, shift: 0.3}
+  sfx:
+  - sound: glowing hands magic shimmer, rising sparkles
+    at: {word: сами, shift: -0.12}
+    dur: 1.2
+    level: 12
+- kind: screen
+  place: room
+  text: Он обошёл все ловушки. Не глядя.
+  voice_direct: Low, intrigued, something does not add up.
+  look: Общий. По всей комнате натянуты нитки с пустыми банками. Мертвец в теле Хэлиана ныряет под одну, перешагивает другую и сам себе удивляется.
+  sfx:
+  - {sound: 'hologram electronic hum, soft and steady', at: 0.0, level: 15}
+  - {sound: 'wooden xylophone, two notes on ribs, comic', at: 0.46, level: 10}
+  - {sound: 'wooden xylophone, two notes on ribs, comic', at: 1.74, level: 10}
+  visual:
+    template: stage2
+    shot: s4
+    params:
+      place: nook
+      wind: 1
+      motes: 10
+      cam:
+      - - 0
+        - {x: 152, y: 236, z: 1.4}
+      - - 0.02
+        - {x: 142, y: 236, z: 1.48}
+        - 2.6
+        - io
+      cast:
+      - id: helian_silk1
+        as: hel
+        dir: -1
+        lead: all
+        x: 206
+        gy: 317
+        s: 0.262
+        pose: low
+        emo: happy
+        way:
+        - [0, 214, 317, 0.262]
+        - [1.02, 192, 327, 0.272]
+        - [1.24, 187, 329, 0.274]
+        - [1.74, 187, 329, 0.274]
+        - [2.12, 174, 343, 0.286]
+        gait: sneak
+        poses:
+        - [0.96, stand4, 0.24]
+        - [1.3, over4, 0.2]
+        - [1.78, stand4, 0.26]
+        - - {word: Не, shift: 0.05}
+          - say3
+          - 0.2
+        dirs:
+        - - {word: Не}
+          - 1
+          - 0.3
+        emos:
+        - - {word: Не, shift: 0.05}
+          - awe
+          - 0.12
+        look:
+        - [0, up]
+        - - {word: Не}
+          - fwd
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290}
+      props:
+      - {k: curtain, x: 98, k_: 0.7, ord: 200}
+      - {k: dogcan, x: 60, y: 243, s: 0.36, ord: 240}
+      - {k: quilt, x1: 122, ord: 300}
+      - k: thread
+        a: [118, 148, 0.08]
+        b: [252, 226, 0.13]
+        n: 6
+        sag: 5
+        seed: 9
+        ord: 262
+        touch: [-0.3, 0.6, 5]
+      - k: thread
+        a: [262, 172, 0.17]
+        b: [-20, 204, 0.27]
+        n: 8
+        sag: 4
+        ord: 322
+        touch: [0.46, 0.4, 6]
+      - k: thread
+        a: [-14, 268, 0.18]
+        b: [262, 284, 0.24]
+        n: 8
+        sag: 3
+        seed: 4
+        ord: 334
+        touch: [1.74, 0.62, 4]
+      - k: thread
+        a: [-14, 268, 0.18]
+        b: [262, 284, 0.24]
+        n: 8
+        sag: 3
+        seed: 4
+        ord: 500
+        touch: [1.74, 0.62, 4]
+        part: [0.63, 1]
+        win: [1.4, 1.86]
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: snow, z: back, n: 50, wind: -22}
+- kind: screen
+  place: room
+  speaker: master
+  text: О-о! Вот это еда!
+  voice_direct: Bliss, groans with pleasure.
+  look: Средний. Чёрный палец легко, как масло, вскрывает банку. Он ест руками, жмурится, капает на шёлк.
+  sfx:
+  - {sound: 'can opened with one finger, happy eating, comic', at: 0.0, level: 9}
+  visual:
+    template: stage2
+    shot: s5
+    params:
+      place: tabtop
+      cam: {x: 135, y: 221, z: 1}
+      cast: []
+      props:
+      - {k: opencan, t0: 0.05, t1: 0.9}
+      then:
+      - at: {word: Вот, shift: -0.1}
+        place: nook
+        bgzoom: 1
+        blur: 0
+        wind: 1
+        motes: 6
+        cam:
+        - - 0
+          - {x: 62, y: 176, z: 3.1}
+        - - {word: Вот, shift: -0.08}
+          - {x: 60, y: 176, z: 3.45}
+          - 1.4
+          - o2
+        cast:
+        - id: helian_silk_g
+          as: hel
+          dir: 1
+          x: 44
+          gy: 243
+          s: 0.215
+          pose: squat+eatN+padF
+          emo: greedy
+          noshadow: 1
+          look: down
+          poses:
+          - - {word: Вот, shift: -0.06}
+            - squat+dipN+padF
+            - 0.15
+          - - {word: еда, shift: 0.45}
+            - squat+eatN+padF
+            - 0.16
+          emos:
+          - - {word: Вот, shift: 0.05}
+            - happy
+            - 0.12
+          acts:
+          - - {word: еда}
+            - nod
+        props:
+        - {k: canheld, at: hel.handL, dx: 1.5, dy: 12.5, s: 0.31, open: 1, lidR: 1, ord: 400}
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - {k: eyelight, k_: 0.6}
+        - {k: snow, z: back, n: 50, wind: -22}
+        - k: sauce
+          t: {word: Вот, shift: -0.08}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Это же собачья тушёнка!
+  voice_direct: Small voice, close to tears.
+  voice_level: -4.0
+  talk: true
+  look: Крупно. Маленький Хэлиан сползает по стенке силуэта.
+  visual:
+    template: stage2
+    shot: s6
+    params:
+      place: nook
+      bgzoom: 1
+      blur: 0
+      dim: 0.66
+      wind: 1
+      motes: 0
+      cam:
+      - - 0
+        - {x: 55, y: 176, z: 4.7}
+      - - 0.02
+        - {x: 54, y: 177, z: 5.0}
+        - 1.5
+        - io
+      cast:
+      - id: helian_silk1
+        as: hel
+        dir: 1
+        lead: all
+        pose: squat+eatN+padF
+        poses:
+        - [0.35, squat+dipN+padF, 0.16]
+        - [0.75, squat+eatN+padF, 0.16]
+        x: 44
+        gy: 243
+        s: 0.215
+        emo: delight
+        talk: 0
+        noshadow: 1
+        look: cam
+      - id: helian_silk
+        as: small
+        inside: hel
+        dir: front
+        pose: jarUp
+        emo: shock
+        talk: 1
+        poses:
+        - [0.21, jarB, 0.09]
+        - [0.43, jarA, 0.09]
+        - [0.71, jarB, 0.09]
+        - [0.93, jarHit, 0.09]
+        - [1.18, jarUp, 0.14]
+        look:
+        - - 0
+          - [0.8, 0.4]
+        emos:
+        - [0.75, shout, 0.08]
+      props:
+      - {k: canheld, at: hel.handL, dx: 1.5, dy: 12.5, s: 0.31, open: 1, lidR: 1, ord: 400}
+      - k: jar
+        who: small
+        hits:
+        - [0.3, F, 0.9]
+        - [0.52, N, 0.9]
+        - [0.8, F, 1.1]
+        - [1.02, B, 1.3]
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: nomirror, z: mid}
+      - {k: snow, z: back, n: 50, wind: -22}
+      then:
+      - at: {word: тушёнка, shift: -0.08}
+        place: nook
+        bgzoom: 1
+        blur: 0
+        dim: 0.66
+        wind: 1
+        motes: 0
+        cam:
+        - - 0
+          - {x: 49, y: 174.5, z: 8.0}
+        - - {word: тушёнка, shift: -0.06}
+          - {x: 49, y: 175, z: 8.4}
+          - 1.0
+          - io
+        cast:
+        - {id: helian_silk1, as: hel, dir: 1, lead: all, pose: squat+kneeN+kneeF, x: 44, gy: 243, s: 0.215, emo: delight, talk: 0, noshadow: 1, look: cam}
+        - id: helian_silk
+          as: small
+          inside: hel
+          dir: front
+          pose: jarUp
+          emo: shout
+          talk: 1
+          poses:
+          - [0.21, jarB, 0.09]
+          - [0.43, jarA, 0.09]
+          - [0.71, jarB, 0.09]
+          - [0.93, jarHit, 0.09]
+          - [1.18, jarUp, 0.14]
+          - [1.4, jarPalm, 0.12]
+          look:
+          - - 0
+            - [0.6, 0.2]
+          emos:
+          - - {word: тушёнка, shift: 0.35}
+            - sad
+            - 0.25
+          tears: 1
+        props:
+        - k: jar
+          who: small
+          hits:
+          - [0.3, F, 0.9]
+          - [0.52, N, 0.9]
+          - [0.8, F, 1.1]
+          - [1.02, B, 1.3]
+          trace: 1.62
+          dy:
+          - [0, 0]
+          - [1.62, 62, 0.95]
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - {k: nomirror, z: mid}
+  sfx:
+  - {sound: muffled fists beat on thick glass, at: 0.18, dur: 0.9, level: 12}
+  - {sound: 'dishes clatter, crab shell crunches, comic', at: 0.3, dur: 1.1, level: 15}
+  - sound: wooden xylophone, two notes on ribs, comic
+    at: {word: тушёнка, shift: 0.05}
+    level: 13
+- kind: screen
+  place: room
+  speaker: master
+  text: У тебя дома одни улитки.
+  voice_direct: Reproach of a hungry pensioner.
+  look: Крупно. Он облизывает палец и плющит пустую банку ладонью в ровную монету.
+  sfx:
+  - sound: one can crushed flat in one blow, coin rings and rolls
+    at: {word: улитки, shift: -0.3}
+    level: 10
+  visual:
+    template: stage2
+    shot: s7
+    params:
+      place: nook
+      bgzoom: 1
+      blur: 0
+      wind: 1
+      motes: 6
+      cam:
+      - - 0
+        - {x: 58, y: 162, z: 4.0}
+      - - 0.02
+        - {x: 57, y: 162, z: 4.3}
+        - 0.6
+        - io
+      cast:
+      - id: helian_silk_g
+        as: hel
+        dir: 1
+        x: 44
+        gy: 243
+        s: 0.215
+        pose: squat+lickN
+        emo: happy
+        noshadow: 1
+        poses:
+        - - {word: тебя, shift: 0.05}
+          - squat+chestN
+          - 0.14
+        emos:
+        - - {word: У, shift: 0.1}
+          - smirk
+          - 0.12
+        look:
+        - [0, cam]
+        - - {word: У, shift: 0.05}
+          - down
+        acts:
+        - - {word: тебя, shift: 0.05}
+          - nod
+      props:
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: eyelight}
+      - {k: snow, z: back, n: 50, wind: -22}
+      then:
+      - at: {word: дома, shift: 0.02}
+        place: tabtop
+        cam: {x: 135, y: 221, z: 1}
+        motes: 8
+        cast: []
+        props:
+        - k: crushdog
+          who: helian_silk
+          t: {word: улитки, shift: -0.28}
+          hold: 0.1
+          snail: {word: улитки, shift: 0.02}
+          dead: [1, 1, 1, 1, 1, 1]
+- kind: screen
+  place: rails
+  text: Он забыл почти всё. Кроме тушёнки.
+  voice_direct: Quiet and sad, then a dry little smile on the last words.
+  look: 'Вспышка памяти с дырами: рельсы из первой серии, дед раскинул руки. Картинка рвётся, как старая бумага, из дыр вылетают серые бабочки.'
+  sfx:
+  - {sound: 'dragon train rushes closer, rails hum, the roar grows', at: 0.0, dur: 1.2, level: 12}
+  - sound: a page of memory turns, soft magic whoosh
+    at: {word: почти, shift: -0.16}
+    level: 11
+  - sound: swarm of paper wings fluttering, tiny chimes
+    at: {word: почти, shift: 0.05}
+    dur: 2.1
+    level: 13
+  visual:
+    template: stage2
+    shot: s8
+    params:
+      place: railmem
+      cam:
+      - - 0
+        - {x: 135, y: 226, z: 1.05}
+      - - 0.02
+        - {x: 135, y: 222, z: 1.2}
+        - 3.0
+        - io
+      cast:
+      - {id: master, as: m, x: 112, gy: 322, s: 0.27, dir: back, pose: spread, air: 0}
+      fx:
+      - k: trainmem
+        k_:
+        - [0, 0.74]
+        - [0.02, 1.2, 1.5]
+        z: back
+      - k: handlight
+        who: m
+        untilT: {word: почти, shift: 0.5}
+      - k: tear
+        t: {word: почти, shift: -0.14}
+        dur: 1.75
+        scr: 1
+      - k: moths
+        t: {word: почти, shift: -0.14}
+        scr: 1
+      - k: canleft
+        scr: 1
+        x:
+        - [0, 196]
+        - - {word: Кроме, shift: -0.1}
+          - 135
+          - 0.5
+        y:
+        - [0, 318]
+        - - {word: Кроме, shift: -0.1}
+          - 292
+          - 0.5
+        s:
+        - [0, 0.6]
+        - - {word: Кроме, shift: -0.1}
+          - 1.15
+          - 0.5
+        k_:
+        - [0, 0]
+        - - {word: тушёнки, shift: -0.05}
+          - 1
+          - 0.35
+- kind: screen
+  place: room
+  speaker: master
+  text: Тихо. Кто рычит?
+  voice_direct: Alert at once, a hunter's whisper.
+  voice_level: -1.0
+  look: Общий. В темноте у стола загораются два красных камня на рукояти. Меч Малыш Чёрный поднимается.
+  sfx:
+  - {sound: 'small metal dog growls, blade vibrates', at: 0.05, level: 9}
+  visual:
+    template: stage2
+    shot: s9
+    params:
+      place: nook
+      wind: 1
+      bgzoom: 1
+      blur: 0
+      dim: 0.3
+      motes: 8
+      cam:
+      - - 0
+        - {x: 102, y: 275, z: 1.72}
+      - - 0.02
+        - {x: 98, y: 277, z: 1.85}
+        - 1.9
+        - io
+      cast:
+      - id: helian_silk1
+        as: hel
+        dir: 1
+        lead: all
+        x: 140
+        gy: 332
+        s: 0.265
+        pose: squat+eatN+padF
+        emo: happy
+        poses:
+        - - {word: Тихо, shift: -0.02}
+          - squat+stopN+stopF
+          - 0.1
+        dirs:
+        - - {word: Кто, shift: -0.02}
+          - -1
+          - 0.2
+        emos:
+        - - {word: Тихо}
+          - suspect
+          - 0.08
+        - - {word: Кто, shift: 0.05}
+          - shock
+          - 0.1
+        look:
+        - [0, down]
+        - - {word: Тихо}
+          - cam
+        - - {word: Кто, shift: 0.1}
+          - down
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290}
+      props:
+      - {k: quilt, x1: 122, ord: 300}
+      - k: smallblack
+        s: 0.32
+        ord: 330
+        flip: 1
+        piv: 3
+        way:
+        - [0, 34, 322, 0.02]
+        - [0.35, 34, 322, 0.02]
+        - [0.62, 42, 322, 0.02]
+        - [0.8, 42, 322, 0.02]
+        - [1.15, 64, 321, 0.05]
+        - [1.35, 64, 321, 0.05]
+        - [1.75, 82, 318, 0.12]
+        - [2.2, 86, 317, 0.14]
+        eyes: 1
+        body:
+        - [0, 0]
+        - [0.42, 1, 0.45]
+        growl:
+        - [0, 0]
+        - [0.3, 1, 0.2]
+        glow: 0.4
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - k: dark
+        z: mid
+        a:
+        - [0, 0.8]
+        - [0.5, 0.5, 0.6]
+      - {k: snow, z: back, n: 50, wind: -22}
+- kind: screen
+  place: room
+  text: На Хэлиана меч всегда рычал.
+  voice_direct: Low, keeps the tension.
+  pause_after: 0.4
+  look: Крупно. Меч скользит по полу к босым ногам, нюхает их. Пауза. И вдруг виляет рукоятью так, что стучит по полу.
+  sfx:
+  - {sound: 'small metal dog growls, blade vibrates', at: 0.0, dur: 0.8, level: 11}
+  - {sound: 'metal tail wags and knocks on the floor, comic', at: 1.78, level: 10}
+  visual:
+    template: stage2
+    shot: s10
+    params:
+      place: nook
+      wind: 1
+      motes: 8
+      cam:
+      - - 0
+        - {x: 134, y: 294, z: 2.0}
+      - - 0.02
+        - {x: 138, y: 297, z: 2.2}
+        - 1.1
+        - io
+      cast:
+      - id: helian_silk_g
+        as: hel
+        dir: -1
+        x: 184
+        gy: 328
+        s: 0.27
+        pose: stand10
+        look: down
+        emo: suspect
+        way:
+        - [0, 184]
+        - [0.45, 184]
+        - [0.68, 190]
+        gait: sneak
+        poses:
+        - [1.62, stand10b, 0.25]
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290}
+      props:
+      - {k: quilt, x1: 122, ord: 300}
+      - k: smallblack
+        s: 0.27
+        ord: 331
+        flip: 1
+        piv: 3
+        way:
+        - [0, 92, 322, 0.03]
+        - [0.46, 140, 322, 0.02]
+        - [0.62, 146, 322, 0.0]
+        - [0.95, 146, 322, 0.0]
+        - [1.1, 154, 322, 0.03]
+        - [1.24, 150, 322, 0.0]
+        - [1.38, 156, 321, 0.03]
+        - [1.55, 153, 322, 0.0]
+        - [2.7, 153, 322, 0.0]
+        eyes:
+        - [0, 1]
+        - [0.9, 0.35, 0.2]
+        growl:
+        - [0, 1]
+        - [0.78, 0, 0.15]
+        sniff:
+        - [0, 0]
+        - [0.95, 1, 0.1]
+        - [1.5, 0, 0.08]
+        joy:
+        - [0, 0]
+        - [1.55, 1, 0.02]
+        knock:
+          t: [1.8, 2.01, 2.22, 2.43, 2.64]
+          a: 0.34
+          d: 0.19
+        glow: 0.6
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - k: knockdust
+        x: 93
+        y: 327
+        ts: [1.8, 2.01, 2.22, 2.43, 2.64]
+      then:
+      - at: {word: всегда, shift: -0.1}
+        place: nook
+        bgzoom: 1
+        blur: 0
+        wind: 1
+        motes: 0
+        cam:
+        - - 0
+          - {x: 162, y: 321, z: 4.0}
+        - - {word: всегда, shift: -0.08}
+          - {x: 160, y: 320.5, z: 4.3}
+          - 1.5
+          - io
+        cast:
+        - id: helian_silk_g
+          as: hel
+          dir: -1
+          x: 184
+          gy: 328
+          s: 0.27
+          pose: stand10
+          look: down
+          emo: suspect
+          way:
+          - [0, 184]
+          - [0.45, 184]
+          - [0.68, 190]
+          gait: sneak
+          poses:
+          - [1.62, stand10b, 0.25]
+        props:
+        - k: smallblack
+          s: 0.27
+          ord: 331
+          flip: 1
+          piv: 3
+          way:
+          - [0, 92, 322, 0.03]
+          - [0.46, 140, 322, 0.02]
+          - [0.62, 146, 322, 0.0]
+          - [0.95, 146, 322, 0.0]
+          - [1.1, 154, 322, 0.03]
+          - [1.24, 150, 322, 0.0]
+          - [1.38, 156, 321, 0.03]
+          - [1.55, 153, 322, 0.0]
+          - [2.7, 153, 322, 0.0]
+          eyes:
+          - [0, 1]
+          - [0.9, 0.35, 0.2]
+          growl:
+          - [0, 1]
+          - [0.78, 0, 0.15]
+          sniff:
+          - [0, 0]
+          - [0.95, 1, 0.1]
+          - [1.5, 0, 0.08]
+          joy:
+          - [0, 0]
+          - [1.55, 1, 0.02]
+          knock:
+            t: [1.8, 2.01, 2.22, 2.43, 2.64]
+            a: 0.34
+            d: 0.19
+          glow: 0.6
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - k: knockdust
+          x: 118
+          y: 327
+          ts: [1.8, 2.01, 2.22, 2.43, 2.64]
+- kind: screen
+  place: room
+  speaker: master
+  text: А ты чего? Мы знакомы?
+  voice_direct: Taken aback, softens, scratches it behind the guard.
+  pause_after: 0.4
+  look: Средний. Хэлиан сидит на корточках и чешет меч за гардой. Меч валится на спину.
+  sfx:
+  - {sound: 'small dog growls happily and tugs, bones rattle, comic', at: 0.0, level: 12}
+  - {sound: bright hopeful chord swell, at: 0.1, level: 14}
+  - sound: wooden stool bonk, comic
+    at: {word: чего, shift: 0.24}
+    level: 12
+  visual:
+    template: stage2
+    shot: s11
+    params:
+      place: nook
+      wind: 1
+      motes: 8
+      cam:
+      - - 0
+        - {x: 148, y: 276, z: 1.8}
+      - - 0.02
+        - {x: 146, y: 278, z: 1.92}
+        - 1.3
+        - io
+      cast:
+      - id: helian_silk_g
+        as: hel
+        dir: -1
+        x: 188
+        gy: 328
+        s: 0.27
+        pose: scrhi
+        emo: smile
+        look: down
+        poses:
+        - - {word: чего, shift: 0.06}
+          - scr
+          - 0.26
+        emos:
+        - - {word: чего, shift: 0.1}
+          - laugh
+          - 0.12
+        acts:
+        - - {word: А, shift: 0.1}
+          - nod
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290}
+      props:
+      - {k: quilt, x1: 122, ord: 300}
+      - k: smallblack
+        s: 0.29
+        ord: 340
+        way:
+        - [0, 140, 280, 1.42]
+        - - {word: чего, shift: -0.05}
+          - 140
+          - 280
+          - 1.5
+        - - {word: чего, shift: 0.1}
+          - 134
+          - 292
+          - 1.0
+        - - {word: чего, shift: 0.26}
+          - 125
+          - 326
+          - -0.12
+        - - {word: чего, shift: 0.36}
+          - 124
+          - 322
+          - 0.05
+        - - {word: чего, shift: 0.46}
+          - 124
+          - 328
+          - 0
+        - [3.4, 124, 328, 0]
+        eyes: 1
+        tail:
+        - [0, 1]
+        - - {word: чего, shift: -0.05}
+          - 0
+          - 0.05
+        - - {word: чего, shift: 0.5}
+          - 1
+          - 0.1
+        tailA: 0.09
+        roll:
+        - [0, 0]
+        - - {word: чего, shift: 0.02}
+          - 1
+          - 0.3
+        joy: 1
+        flap: 16
+        flapA: 0.4
+        piv: 130
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - k: dust
+        x: 118
+        y: 328
+        w: 34
+        n: 8
+        t: {word: чего, shift: 0.26}
+      then:
+      - at: {word: Мы, shift: -0.1}
+        place: nook
+        bgzoom: 1
+        blur: 0
+        wind: 1
+        motes: 0
+        cam:
+        - - 0
+          - {x: 158, y: 223, z: 3.3}
+        - - {word: Мы, shift: -0.08}
+          - {x: 157, y: 224, z: 3.5}
+          - 1.5
+          - io
+        cast:
+        - id: helian_silk_g
+          as: hel
+          dir: -1
+          x: 194
+          gy: 328
+          s: 0.27
+          pose: lift11
+          emo: think
+          look: fwd
+          poses:
+          - - {word: знакомы, shift: -0.05}
+            - lift11b
+            - 0.25
+          emos:
+          - - {word: знакомы, shift: 0.05}
+            - smile
+            - 0.2
+        props:
+        - k: smallblack
+          s: 0.29
+          ord: 249
+          at: hel.handR
+          piv: -30
+          rot: -1.5708
+          eyes: 1
+          joy: 1
+          tail:
+          - [0, 1]
+          tailA: 0.05
+          glow: 0.5
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - {k: eyelight, k_: 0.7}
+        - {k: snow, z: back, n: 50, wind: -22}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Уходим! Он сейчас проснётся!
+  voice_direct: Panicked squeak from inside.
+  voice_level: -4.0
+  look: Общий. На матрасе Ли Яо ворочается, правая рука падает на пол, ладонью вверх, прямо к ногам гостя.
+  sfx:
+  - {sound: mattress springs creak, at: 1.0, level: 10}
+  - sound: heavy comic slap punch hit
+    at: {word: сейчас, shift: 0.12}
+    level: 13
+  - {sound: muffled fists beat on thick glass, at: 0.3, dur: 1.0, level: 14}
+  visual:
+    template: stage2
+    shot: s12
+    params:
+      place: nook
+      wind: 1
+      motes: 0
+      cam:
+      - - 0
+        - {x: 183, y: 244, z: 2.6}
+      - - 0.02
+        - {x: 182, y: 243, z: 2.8}
+        - 1.3
+        - io
+      cast:
+      - id: helian_silk1
+        as: hel
+        dir: -1
+        lead: all
+        pose: scr
+        poses:
+        - [0.1, squat, 0.2]
+        look: fwd
+        x: 196
+        gy: 326
+        s: 0.27
+        emo: suspect
+        talk: 0
+      - id: helian_silk
+        as: small
+        inside: hel
+        dir: front
+        pose: jarUp
+        emo: shout
+        talk: 1
+        poses:
+        - [0.31, jarHit, 0.09]
+        - [0.61, jarA, 0.09]
+        - [0.79, jarB, 0.09]
+        - [0.97, jarA, 0.09]
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290, talk: 0}
+      props:
+      - {k: quilt, x1: 122, ord: 300}
+      - k: jar
+        who: small
+        hits:
+        - [0.4, B, 1.2]
+        - [0.7, N, 0.9]
+        - [0.88, F, 1.0]
+        - [1.06, N, 1.0]
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx: []
+      then:
+      - at: {word: Он, shift: -0.08}
+        place: nook
+        wind: 1
+        motes: 6
+        cam:
+        - - 0
+          - {x: 154, y: 262, z: 1.75}
+        - - {word: Он, shift: -0.06}
+          - {x: 158, y: 264, z: 1.95}
+          - 1.5
+          - io
+        cast:
+        - id: helian_silk1
+          as: hel
+          dir: -1
+          lead: all
+          pose: squat
+          poses:
+          - - {word: сейчас, shift: 0.05}
+            - squat+stopN+stopF
+            - 0.1
+          look:
+          - [0, fwd]
+          - - {word: сейчас, shift: 0.1}
+            - down
+          emos:
+          - - {word: сейчас, shift: 0.05}
+            - shock
+            - 0.1
+          acts:
+          - - {word: сейчас, shift: 0.12}
+            - recoil
+          x: 196
+          gy: 326
+          s: 0.27
+          emo: suspect
+          talk: 0
+        - id: helian_silk
+          as: small
+          inside: hel
+          dir: front
+          pose: jarUp
+          emo: shout
+          talk: 1
+          poses:
+          - [0.31, jarHit, 0.09]
+          - [0.61, jarA, 0.09]
+          - [0.79, jarB, 0.09]
+          - [0.97, jarA, 0.09]
+          - [1.93, jarB, 0.09]
+          - [2.11, jarA, 0.09]
+          - [2.31, jarHit, 0.09]
+          - [2.56, jarUp, 0.14]
+          - [2.65, jarHit, 0.09]
+          - [2.9, jarUp, 0.14]
+          - [1.35, headache, 0.12]
+        - id: liyao_home
+          as: ly
+          x: 88
+          gy: 297
+          s: 0.205
+          dir: -1
+          pose: side
+          emo: sleep
+          noshadow: 1
+          ord: 290
+          talk: 0
+          emos:
+          - - {word: Он}
+            - worry
+            - 0.2
+          - - {word: проснётся, shift: 0.3}
+            - sleep
+            - 0.3
+          with: {noarm: R}
+        props:
+        - k: quilt
+          x1:
+          - [0, 122]
+          - - {word: Он}
+            - 112
+            - 0.4
+          ord: 300
+          wob:
+          - [0, 0]
+          - - {word: Он}
+            - 1
+            - 0.1
+          - - {word: Он, shift: 0.6}
+            - 0
+            - 0.3
+        - k: jar
+          who: small
+          hits:
+          - [0.4, B, 1.2]
+          - [0.7, N, 0.9]
+          - [0.88, F, 1.0]
+          - [1.06, N, 1.0]
+          - [2.02, F, 1.0]
+          - [2.2, N, 1.0]
+          - [2.4, B, 1.3]
+          - [2.74, B, 1.2]
+        - k: fallarm
+          t: {word: сейчас, shift: 0.14}
+          ord: 301
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - k: dust
+          x: 168
+          y: 318
+          w: 20
+          n: 6
+          t: {word: сейчас, shift: 0.14}
+- kind: screen
+  place: room
+  speaker: master
+  text: Рука… моя.
+  voice_direct: Slow, recognises a thing, not a person.
+  voice_level: -1.0
+  pause_after: 1.2
+  look: 'Деталь: на полу серая ладонь Ли Яо. Рядом с ней медленно опускается чёрная ладонь Хэлиана. Они одинаковые, как две половины одной вещи.'
+  sfx:
+  - {sound: 'deep calm low swell, held breath', at: 0.0, level: 12}
+  - sound: heartbeat, twice, very close
+    at: {word: моя}
+    level: 9
+  visual:
+    template: stage2
+    shot: s13
+    params:
+      place: floorup
+      cam: {x: 135, y: 221, z: 1}
+      cast: []
+      motes: 10
+      props:
+      - k: twopalms
+        t: 0.05
+        dur: 1.32
+        lines: {word: моя, shift: -0.03}
+        ld: 0.14
+        beat:
+        - {word: моя}
+        - {word: моя, shift: 0.3}
+        - {word: моя, shift: 0.86}
+        - {word: моя, shift: 1.16}
+      fx: []
+- kind: screen
+  place: room
+  speaker: master
+  text: А мальчишка чей?
+  voice_direct: Quiet, sincerely tries to remember, frowns.
+  voice_level: -1.0
+  talk: true
+  look: Крупно. Лицо старика в чужом лице наклоняется над спящим. Голубой свет глаз ложится Ли Яо на щёку.
+  visual:
+    template: stage2
+    shot: s14
+    params:
+      place: nook
+      wind: 1
+      motes: 0
+      cam:
+      - - 0
+        - {x: 157, y: 259, z: 4.2}
+      - - 0.02
+        - {x: 154, y: 260, z: 4.7}
+        - 1.8
+        - io
+      cast:
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290}
+      - id: helian_silk_g
+        as: hel
+        dir: -1
+        x: 203
+        gy: 326
+        s: 0.25
+        ord: 330
+        pose: lean14
+        emo: focus
+        look: down
+        poses:
+        - [0, squat]
+        - [0.02, lean14, 0.7]
+        emos:
+        - - {word: чей, shift: -0.05}
+          - sad
+          - 0.3
+      props:
+      - {k: quilt, x1: 122, ord: 300}
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: eyelight}
+      - k: cheek
+        w: 9
+        k_:
+        - [0, 0]
+        - [0.55, 1, 0.8]
+      - {k: puffs, at: hel.mouth, every: 1.0, t0: 0.7, dir: -1, s: 0.9, k_: 1.3}
+  sfx:
+  - {sound: 'glowing hands magic shimmer, rising sparkles', at: 0.2, dur: 1.4, level: 13}
+  - {sound: 'cold breath behind the ear, ice creaks', at: 0.1, dur: 1.4, level: 14}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Это Ли Яо. Мусор! Просто мусор!
+  voice_direct: Too quick, jealous, frightened that he will remember.
+  voice_level: -3.0
+  pause_after: 0.3
+  talk: true
+  look: Крупно. Маленький Хэлиан упёрся ладонями изнутри, закрывая ему обзор.
+  visual:
+    template: stage2
+    shot: s15
+    params:
+      place: nook
+      wind: 1
+      motes: 0
+      cam:
+      - - 0
+        - {x: 139, y: 284, z: 4.9}
+      - - 0.02
+        - {x: 138.6, y: 283.5, z: 5.15}
+        - 3.2
+        - io
+      cast:
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290, talk: 0}
+      - id: helian_silk
+        as: small
+        x: 122
+        gy: 376
+        s: 0.125
+        dir: 1
+        pose: point15
+        emo: shout
+        talk: 1
+        ord: 600
+        look:
+        - [0, cam]
+        - - {word: Ли, shift: -0.05}
+          - fwd
+        - - {word: Яо, shift: 0.05}
+          - cam
+        poses:
+        - - {word: Ли, shift: -0.03}
+          - point15b
+          - 0.1
+        - - {word: Ли, shift: 0.16}
+          - point15
+          - 0.14
+        - - {word: Яо}
+          - point15b
+          - 0.1
+        - - {word: Яо, shift: 0.2}
+          - point15
+          - 0.14
+        way:
+        - [0, 119, 430, 0.125]
+        - [0.18, 121, 372, 0.125]
+        - [0.28, 121, 376, 0.125]
+        - - {word: Мусор, shift: -0.22}
+          - 121
+          - 376
+          - 0.125
+        - - {word: Мусор, shift: -0.04}
+          - 117
+          - 450
+          - 0.125
+      props:
+      - {k: quilt, x1: 122, ord: 300}
+      - k: eyemask
+        ord: 500
+        y: 190
+        k_:
+        - [0, 0.1]
+        - [0.05, 1, 0.18]
+        - [1.4, 0.1, 0.06]
+        - [1.5, 1, 0.1]
+        - [3.62, 0.05, 0.07]
+        - [3.74, 0.9, 0.1]
+      - k: glasspalms
+        ord: 700
+        t0: {word: Мусор, shift: -0.06}
+        t1: {word: Мусор, shift: 0.16}
+        size: 170
+        gap: 96
+        gap1: 66
+        dx: -5
+        up1: 14
+        dy: 10
+        grow: 0.12
+        y: 322
+        taps:
+        - {word: Просто, shift: 0.02}
+        cover:
+        - [0, 0]
+        - - {word: мусор, shift: -0.14, nth: 2}
+          - 1
+          - 0.22
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: moonface, a: 0.24, r: 11}
+  sfx:
+  - {sound: muffled fists beat on thick glass, at: 0.1, dur: 1.0, level: 12}
+  - sound: wooden stool bonk, comic
+    at: {word: Мусор, shift: -0.05}
+    level: 11
+  - sound: heavy comic slap punch hit
+    at: {word: мусор, shift: 0.1, nth: 2}
+    level: 11
+- kind: screen
+  place: room
+  speaker: master
+  text: Мёрзнет.
+  voice_direct: Notes it, puzzled by his own voice.
+  pause_after: 0.5
+  look: Общий. Из открытого окна летит снег. Ли Яо во сне сворачивается в клубок. Одеяло сползло.
+  sfx:
+  - {sound: cold night wind moves a curtain, at: 0.0, level: 10}
+  - {sound: angry gust with a deep thump, at: 0.05, level: 13}
+  visual:
+    template: stage2
+    shot: s16
+    params:
+      place: nook
+      wind: 3
+      motes: 6
+      cam:
+      - - 0
+        - {x: 140, y: 246, z: 1.42}
+      - - 0.02
+        - {x: 133, y: 250, z: 1.6}
+        - 1.6
+        - io
+      cast:
+      - id: helian_silk1
+        as: hel
+        dir: 1
+        lead: all
+        x: 202
+        gy: 324
+        s: 0.262
+        pose: squat
+        emo: calm
+        look: fwd
+        dirs:
+        - [0.3, -1, 0.25]
+        emos:
+        - [0.45, sad, 0.2]
+      - id: liyao_home
+        as: ly
+        x: 88
+        gy: 297
+        s: 0.205
+        dir: -1
+        pose: bed
+        emo: sleep
+        noshadow: 1
+        ord: 290
+        poses:
+        - [0.1, curl, 0.5]
+        shiver:
+        - [0.2, 0.8]
+        emos:
+        - [0.1, coldsleep, 0.2]
+      props:
+      - k: curtain
+        x: 98
+        k_:
+        - [0, 0.9]
+        - [0.1, 1.5, 0.5]
+        ord: 200
+      - k: quilt
+        x1:
+        - [0, 108]
+        - [0.05, 86, 0.5]
+        ord: 300
+        drop:
+        - [0, 0.3]
+        - [0.05, 1, 0.5]
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: snow, z: back, n: 90, wind: -60}
+      - k: snowin
+        a:
+        - [0, 0.5]
+        - [0.1, 1, 0.3]
+      then:
+      - at: {word: Мёрзнет, shift: 0.06}
+        place: nook
+        bgzoom: 1
+        blur: 0
+        wind: 3
+        motes: 0
+        cam:
+        - - 0
+          - {x: 133, y: 280, z: 5.2}
+        - - {word: Мёрзнет, shift: 0.08}
+          - {x: 134, y: 279.5, z: 5.6}
+          - 1.1
+          - io
+        cast:
+        - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: curl, emo: coldsleep, noshadow: 1, ord: 290, shiver: 0.9}
+        props:
+        - {k: quilt, x1: 86, ord: 300, drop: 1}
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - {k: moonface, a: 0.22, r: 11}
+        - k: settle
+          who: ly
+          n: 30
+          every: 0.05
+          t0: -1.1
+          r: 0.4
+          'on':
+          - [head, 1, -10]
+          - [head, 8, -7]
+          - [shoulderN, -1, -6]
+          - [head, 12, -2]
+          - [shoulderN, -8, -6.5]
+          - [head, 5, -9]
+        - {k: puffs, at: ly.mouth, every: 0.62, t0: 0.4, dir: -1, s: 0.75, k_: 2.6}
+- kind: screen
+  place: room
+  speaker: helian
+  text: Ты что… укрываешь его?!
+  voice_direct: Shocked to the bottom of the soul, forgets to whisper.
+  voice_level: -3.0
+  look: Общий. Большие чёрные руки очень осторожно, двумя пальцами, поправляют на Ли Яо одеяло. Ткань под пальцами дымится.
+  sfx:
+  - {sound: 'blanket cloth moved gently, soft hiss of burning', at: 0.2, level: 10}
+  - sound: coal glows and hisses, steam, comic deflating
+    at: {word: укрываешь, shift: 0.8}
+    dur: 1.0
+    level: 12
+  visual:
+    template: stage2
+    shot: s17
+    params:
+      place: nook
+      wind: 2
+      motes: 0
+      cam:
+      - - 0
+        - {x: 137, y: 250, z: 1.86}
+      - - 0.02
+        - {x: 133, y: 252, z: 2.0}
+        - 1.1
+        - io
+      cast:
+      - id: helian_silk1
+        as: hel
+        dir: -1
+        lead: all
+        x: 186
+        gy: 330
+        s: 0.265
+        pose: squat
+        emo: focus
+        talk: 0
+        look: down
+        poses:
+        - [0.04, over17a, 0.42]
+      - id: helian_silk
+        as: small
+        inside: hel
+        dir: front
+        pose: cheeks
+        emo: shock
+        talk: 1
+        poses:
+        - [0.43, jarHit, 0.09]
+        - [0.68, jarUp, 0.14]
+        - [0.83, jarHit, 0.09]
+        - [1.08, jarUp, 0.14]
+        emos:
+        - [0.45, shout, 0.08]
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: curl, emo: sleep, noshadow: 1, ord: 290, talk: 0, shiver: 0.6}
+      props:
+      - {k: quilt, x1: 86, ord: 300, drop: 1}
+      - k: jar
+        who: small
+        hits:
+        - [0.52, B, 1.2]
+        - [0.92, B, 1.1]
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: snowin, a: 0.7}
+      - {k: snow, z: back, n: 60, wind: -40}
+      then:
+      - at: {word: укрываешь, shift: -0.12}
+        place: nook
+        bgzoom: 1
+        blur: 0
+        motes: 0
+        cam:
+        - - 0
+          - {x: 106, y: 266, z: 2.8}
+        - - {word: укрываешь, shift: -0.1}
+          - {x: 118, y: 268, z: 3.1}
+          - 1.0
+          - io
+        cast:
+        - id: liyao_home
+          as: ly
+          x: 88
+          gy: 297
+          s: 0.205
+          dir: -1
+          pose: curl
+          emo: sleep
+          noshadow: 1
+          ord: 290
+          talk: 0
+          poses:
+          - - {word: укрываешь, shift: 0.6}
+            - side
+            - 0.5
+          emos:
+          - - {word: укрываешь, shift: 0.7}
+            - smile
+            - 0.3
+        props:
+        - k: quilt
+          x1:
+          - [0, 84]
+          - - {word: укрываешь, shift: -0.08}
+            - 125
+            - 0.68
+          ord: 300
+          drop:
+          - [0, 1]
+          - - {word: укрываешь, shift: -0.08}
+            - 0
+            - 0.62
+          lift:
+          - [0, 1]
+          - - {word: укрываешь, shift: 0.56}
+            - 0
+            - 0.16
+          marks: {word: укрываешь, shift: 0.66}
+        - k: takehand
+          ord: 600
+          grip:
+          - [0, 76, 276]
+          - - {word: укрываешь, shift: -0.08}
+            - 76
+            - 276
+          - - {word: укрываешь, shift: 0.26}
+            - 95
+            - 272
+          - - {word: укрываешь, shift: 0.6}
+            - 116
+            - 276
+          - - {word: укрываешь, shift: 0.74}
+            - 116
+            - 279
+          - - {word: укрываешь, shift: 1.25}
+            - 122
+            - 190
+          open_:
+          - [0, 0]
+          - - {word: укрываешь, shift: 0.62}
+            - 1
+            - 0.12
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - {k: snowin, a: 0.5}
+- kind: screen
+  place: room
+  speaker: master
+  text: Дует же.
+  voice_direct: Grumpy, defends himself, as simple as that.
+  pause_after: 0.4
+  talk: true
+  look: Крупно. Он закрывает спящего от снега плечом. Чернота у него выползла из-под шёлкового рукава выше запястья, от неё идёт пар.
+  visual:
+    template: stage2
+    shot: s18
+    params:
+      place: nook
+      wind: 2
+      motes: 0
+      cam:
+      - - 0
+        - {x: 160, y: 250, z: 2.05}
+      - - 0.02
+        - {x: 154, y: 253, z: 2.3}
+        - 1.4
+        - io
+      cast:
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290}
+      - id: helian_silk_g
+        as: hel
+        dir: -1
+        x: 196
+        gy: 322
+        s: 0.25
+        ord: 400
+        pose: squat+shieldF
+        emo: calm
+        poses:
+        - [0, squat]
+        - [0.02, squat+shieldF, 0.28]
+        look: down
+        emos:
+        - [0.35, smile, 0.2]
+        - [1.02, pain, 0.15]
+      props:
+      - {k: quilt, x1: 122, ord: 300, marks: -3}
+      - k: burnarm
+        who: hel
+        steam: 1.5
+        k_:
+        - [0, 0.08]
+        - [0.35, 0.38, 0.95]
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: eyelight}
+      - k: snowover
+        n: 170
+        free: [92, 246, 180, 300]
+      - {k: snow, z: back, n: 70, wind: -50}
+      - k: settle
+        n: 26
+        every: 0.07
+        t0: -1.0
+        'on':
+        - [shoulderN, 0, -6]
+        - [shoulderF, -1, -6.5]
+        - [head, 4, -17]
+        - [back, 3, -10]
+        - [elbowR, 0, -5.5]
+  sfx:
+  - {sound: cold night wind moves a curtain, at: 0.0, level: 12}
+  - {sound: 'coal glows and hisses, steam, comic deflating', at: 0.35, dur: 1.1, level: 11}
+- kind: screen
+  place: room
+  text: Это тело сгорит через месяц.
+  voice_direct: Quiet, the bill is coming.
+  voice_level: -1.0
+  look: 'Деталь: чёрная ладонь дымится. На ней число 30 и слово «ДНЕЙ». Число меняется на 29.'
+  sfx:
+  - {sound: 'coal glows and hisses, steam, comic deflating', at: 0.0, dur: 2.0, level: 12}
+  - sound: water drop hisses on hot metal
+    at: {word: месяц}
+    level: 9
+  visual:
+    template: stage2
+    shot: s19
+    params:
+      place: nook
+      blur: 1
+      motes: 0
+      cam: {x: 135, y: 221, z: 1}
+      cast: []
+      season: {icon: null}
+      props:
+      - k: palmb
+        who: helian_silk
+        ord: 950
+        x: 142
+        y: 330
+        s0: 0.95
+        rise: [0, 0.3]
+        dead: [1, 1, 1, 1, 1, 1]
+        deadc: black
+        burn:
+        - [0, 34]
+        - [0.3, 64, 2.0]
+        curl:
+        - [0, 0.05]
+        - [0.55, 0.16, 0.5]
+        - - {word: месяц, shift: -0.06}
+          - 1.0
+          - 0.09
+        - - {word: месяц, shift: 0.34}
+          - 0.3
+          - 0.5
+        days:
+        - [0, 30]
+        - - {word: месяц}
+          - 30
+        - - {word: месяц, shift: 0.02}
+          - 29
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - k: handsmoke
+        x: 140
+        y: 196
+        tips:
+        - [88, 150]
+        - [126, 112]
+        - [168, 104]
+        - [208, 126]
+        - [246, 248]
+- kind: screen
+  place: room
+  speaker: master
+  text: Пойду я. Что-то жжёт.
+  voice_direct: Tired, an old man rubs his chest.
+  voice_level: -1.0
+  look: Общий. Он уже на подоконнике, одна нога на улице, в зубах новая банка. Меч тянет его за штанину.
+  sfx:
+  - {sound: 'small dog growls happily and tugs, bones rattle, comic', at: 0.0, dur: 1.0, level: 11}
+  - {sound: 'silk tears a little, comic', at: 0.9, level: 9}
+  - sound: coal glows and hisses, steam, comic deflating
+    at: {word: жжёт}
+    dur: 0.8
+    level: 12
+  visual:
+    template: stage2
+    shot: s20
+    params:
+      season:
+        icon:
+          k: palm
+          dead: [1, 1, 1, 1, 0]
+          deadc: grey
+          second:
+            dead: [1, 1, 1, 1, 1]
+          text: ОСТАЛОСЬ 29 ДНЕЙ
+      place: nook
+      wind: 2
+      motes: 6
+      cam:
+      - - 0
+        - {x: 166, y: 233, z: 1.58}
+      - - 0.02
+        - {x: 169, y: 234, z: 1.68}
+        - 0.7
+        - io
+      cast:
+      - id: helian_silk_g
+        as: hel
+        dir: 1
+        lead: arm
+        pose: sill
+        emo: happy
+        look: fwd
+        poses:
+        - [0.16, sillpull, 0.1]
+        - [0.4, sill, 0.14]
+        - [0.48, sillpull, 0.1]
+        - [0.62, sill, 0.14]
+        - [0.78, sillpull, 0.12]
+        - [0.93, sill, 0.1]
+        emos:
+        - [0.18, grit, 0.08]
+        - [0.42, happy, 0.1]
+        - [0.5, grit, 0.08]
+        - [0.93, shock, 0.06]
+        x: 172
+        gy: 266
+        s: 0.23
+        noshadow: 1
+        ord: 250
+        with:
+          legOut: [L, -112]
+      - {id: liyao_home, as: ly, x: 88, gy: 297, s: 0.205, dir: -1, pose: bed, emo: sleep, noshadow: 1, ord: 290}
+      props:
+      - k: canhang
+        who: hel
+        ord: 260
+        kick:
+        - [0.16, 0.3]
+        - [0.48, 0.3]
+      - {k: quilt, x1: 122, ord: 300, marks: -6}
+      - {k: burnarm, who: hel, k_: 0.4}
+      - k: smallblack
+        s: 0.215
+        ord: 262
+        piv: -57
+        way:
+        - [0, 199, 275, 0.72]
+        - [0.16, 200, 276, 0.72]
+        - [0.27, 208, 283, 0.8]
+        - [0.4, 200, 276, 0.72]
+        - [0.48, 201, 277, 0.72]
+        - [0.59, 210, 285, 0.84]
+        - [0.7, 203, 278, 0.74]
+        - [0.78, 203, 279, 0.74]
+        - [0.92, 214, 289, 0.9]
+        - [1.04, 222, 296, 1.05]
+        - [1.3, 222, 297, 1.05]
+        eyes: 1
+        growl: 1
+        glow: 0.9
+      - {k: hem, who: hel, ord: 263, tear: 0.92}
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: snow, z: back, n: 70, wind: -40}
+      then:
+      - at: 0.62
+        place: nook
+        wind: 2
+        bgzoom: 1
+        blur: 0
+        motes: 0
+        cam:
+        - - 0
+          - {x: 204, y: 279, z: 4.3}
+        - - 0.64
+          - {x: 206, y: 281, z: 4.5}
+          - 0.5
+          - io
+        cast:
+        - id: helian_silk_g
+          as: hel
+          dir: 1
+          pose: sill
+          emo: happy
+          look: fwd
+          poses:
+          - [0.16, sillpull, 0.1]
+          - [0.4, sill, 0.14]
+          - [0.48, sillpull, 0.1]
+          - [0.62, sill, 0.14]
+          - [0.78, sillpull, 0.12]
+          - [0.93, sill, 0.1]
+          emos:
+          - [0.18, grit, 0.08]
+          - [0.42, happy, 0.1]
+          - [0.5, grit, 0.08]
+          - [0.93, shock, 0.06]
+          x: 172
+          gy: 266
+          s: 0.23
+          noshadow: 1
+          ord: 250
+          with:
+            legOut: [L, -112]
+        props:
+        - k: smallblack
+          s: 0.215
+          ord: 262
+          piv: -57
+          way:
+          - [0, 199, 275, 0.72]
+          - [0.16, 200, 276, 0.72]
+          - [0.27, 208, 283, 0.8]
+          - [0.4, 200, 276, 0.72]
+          - [0.48, 201, 277, 0.72]
+          - [0.59, 210, 285, 0.84]
+          - [0.7, 203, 278, 0.74]
+          - [0.78, 203, 279, 0.74]
+          - [0.92, 214, 289, 0.9]
+          - [1.04, 222, 296, 1.05]
+          - [1.3, 222, 297, 1.05]
+          eyes: 1
+          growl: 1
+          glow: 0.9
+        - {k: hem, who: hel, ord: 263, tear: 0.92}
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx: []
+      - at: {word: Что, shift: -0.07}
+        place: nook
+        wind: 2
+        bgzoom: 1
+        blur: 0
+        motes: 0
+        cam:
+        - - 0
+          - {x: 184, y: 190, z: 2.7}
+        - - {word: Что, shift: -0.05}
+          - {x: 186, y: 189, z: 3.0}
+          - 1.2
+          - io
+        cast:
+        - id: helian_silk_g
+          as: hel
+          dir: 1
+          lead: arm
+          pose: sillrest
+          emo: suspect
+          look: fwd
+          poses:
+          - - {word: Что, shift: -0.06}
+            - sillmoon
+            - 0.22
+          - - {word: жжёт}
+            - sillmoon2
+            - 0.1
+          emos:
+          - - {word: жжёт}
+            - shock
+            - 0.08
+          x: 172
+          gy: 266
+          s: 0.23
+          noshadow: 1
+          ord: 250
+          with:
+            legOut: [L, -112]
+        props:
+        - k: canhang
+          who: hel
+          ord: 260
+          kick:
+          - - {word: Что, shift: -0.06}
+            - 0.2
+          - - {word: жжёт}
+            - 0.25
+        - k: burnarm
+          who: hel
+          steam: 1.9
+          sc: '#4a5fae'
+          sc2: '#3f529c'
+          k_:
+          - [0, 0.34]
+          - - {word: жжёт, shift: -0.05}
+            - 0.4
+            - 0.5
+        - {k: need, img: sky_dusk}
+        - {k: need, img: cl_far}
+        fx:
+        - {k: snow, z: back, n: 70, wind: -40}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Дед… закрой окно…
+  voice_direct: Mumbles in his sleep, grumpy, homely.
+  voice_level: -5.0
+  pause_after: 0.7
+  look: Средний. Ли Яо спит, отворачивается к стене и натягивает одеяло на голову.
+  visual:
+    template: stage2
+    shot: s21
+    params:
+      place: nook
+      wind: 2
+      motes: 0
+      cam:
+      - - 0
+        - {x: 138, y: 262, z: 3.3}
+      - - 0.02
+        - {x: 136, y: 263, z: 3.6}
+        - 1.1
+        - io
+      - - {word: окно, shift: -0.05}
+        - {x: 116, y: 262, z: 2.3}
+        - 0.7
+        - io
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 88
+        gy: 297
+        s: 0.205
+        dir: -1
+        pose: side
+        emo: sleep
+        noshadow: 1
+        ord: 290
+        poses:
+        - - {word: окно, shift: -0.1}
+          - curl
+          - 0.5
+      props:
+      - k: quilt
+        x1: 120
+        ord: 300
+        marks: -9
+        head:
+        - [0, 0]
+        - - {word: окно, shift: 0.05}
+          - 1
+          - 0.5
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - {k: snowin, a: 0.6}
+  sfx:
+  - {sound: mattress springs creak, at: 0.1, level: 12}
+  - sound: blanket cloth moved gently, soft hiss of burning
+    at: {word: окно}
+    dur: 0.8
+    level: 12
+- kind: screen
+  place: room
+  speaker: master
+  text: Как он меня назвал?
+  voice_direct: Freezes, very quiet, something hurts and he does not know what.
+  voice_level: -2.0
+  pause_after: 1.0
+  look: Крупно. Старик в окне медленно оборачивается, банка выпадает изо рта. Звук обрывается.
+  sfx:
+  - {sound: metal can falls and rolls, at: 0.05, level: 11}
+  - sound: single deep dramatic hit, low boom
+    at: {word: назвал}
+    level: 8
+    music_stop: true
+  visual:
+    template: stage2
+    shot: s22
+    params:
+      place: nook
+      wind: 1
+      bgzoom: 1
+      blur: 0
+      motes: 0
+      cam:
+      - - 0
+        - {x: 176, y: 186, z: 2.75}
+      - - 0.42
+        - {x: 181, y: 176, z: 4.5}
+        - 1.75
+        - io
+      cast:
+      - id: helian_silk_g
+        as: hel
+        dir: 1
+        pose: sillrest
+        emo: calm
+        look:
+        - [0, fwd]
+        - - 0.34
+          - [0.55, 0.15]
+        - - 0.52
+          - [0.25, 0.1]
+        - - 0.68
+          - [-0.1, 0.1]
+        - - 0.84
+          - [-0.5, 0.15]
+        - - 1.0
+          - [-1, 0.3]
+        emos:
+        - [0.1, shock, 0.1]
+        - [0.62, awe, 0.3]
+        - - {word: назвал, shift: 0.1}
+          - sad
+          - 0.4
+        x: 172
+        gy: 266
+        s: 0.23
+        noshadow: 1
+        ord: 250
+        with:
+          legOut: [L, -112]
+      props:
+      - {k: curtain, x: 84, k_: 0.6, ord: 200}
+      - {k: canhang, who: hel, ord: 260, drop: 0.16}
+      - {k: burnarm, who: hel, k_: 0.4, steam: 0.7}
+      - {k: need, img: sky_dusk}
+      - {k: need, img: cl_far}
+      fx:
+      - k: eyelight
+        k_:
+        - [0, 1]
+        - - {word: меня, shift: -0.05}
+          - 0
+          - 0.14
+        - - {word: назвал, shift: 0.42}
+          - 1
+          - 0.35
+      - {k: snow, z: back, n: 60, wind: -20}
+      - {k: puffs, at: hel.mouth, every: 1.1, t0: 1.05, dir: -1, s: 1.0, k_: 1.2}
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: Отстань… В следующей серии…
+  voice_direct: Sleep-talking, grumpy, homely, waves away a grandfather who wakes him too early.
+  voice_level: -5.0
+  look: Общий, с улицы. Освещённое окно, в нём неподвижная белая фигура смотрит на спящего. Идёт снег. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - {sound: 'soft music box melody, old memory', at: 0.0, level: 11}
+  - {sound: heavy comic slap punch hit, at: 0.92, level: 13}
+  - {sound: heavy comic slap punch hit, at: 1.52, level: 12}
+  - {sound: 'heartbeat, twice, very close', at: 1.94, level: 9}
+  visual:
+    template: stage2
+    shot: s23
+    params:
+      place: wallout
+      motes: 6
+      cam:
+      - - 0
+        - {x: 140, y: 224, z: 1.56}
+      - - 0.05
+        - {x: 143, y: 229, z: 1.76}
+        - 1.75
+        - io
+      - - 1.8399999999999999
+        - {x: 157, y: 234, z: 2.2}
+        - 1.3
+        - io
+      - - 3.19
+        - {x: 157, y: 233.5, z: 2.45}
+        - 1.45
+        - io
+      cast:
+      - id: helian_silk_g
+        as: hel
+        dir: 1
+        x: 170
+        gy: 306
+        s: 0.23
+        pose: s23a
+        emo: sad
+        noshadow: 1
+        ord: 250
+        poses:
+        - [0.89, s23h, 0.07]
+        - [0.99, s23a, 0.17]
+        - [1.17, s23h, 0.07]
+        - [1.27, s23a, 0.2]
+        - [1.49, s23h3, 0.08]
+        - [1.6400000000000001, s23a, 0.3]
+        - [1.98, s23c, 0.6]
+        emos:
+        - [0.9, shock, 0.06]
+        - [1.3, suspect, 0.1]
+        - [1.5, pain, 0.05]
+        - [1.89, awe, 0.1]
+        - [2.2399999999999998, awedown, 0.3]
+        look:
+        - - 0
+          - [-0.9, 0.3]
+        - - 1.97
+          - [-1, 1]
+      props:
+      - {k: burnarm, who: hel, k_: 0.4, steam: 0.9}
+      - k: curtain
+        x: 196
+        y: 146
+        h: 120
+        w: 18
+        ord: 200
+        k_:
+        - [0, 0.5]
+        - [2.6, 0.95, 0.9]
+        - [3.6, 0.55, 0.9]
+      - k: hump
+        ord: 190
+        up:
+        - [0, 0]
+        - [0.4, 1, 0.2]
+        - [1.75, 0, 0.3]
+        wob:
+        - [0, 0]
+        - [0.35, 1, 0.1]
+        - [0.75, 0, 0.4]
+        - [1.8, 1, 0.1]
+        - [2.3, 0, 0.5]
+      - {k: slap23, ord: 262}
+      plates:
+      - t: 2.44
+        x: 143
+        y: 72
+        lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+        size: 48
+      fx:
+      - {k: snow, n: 110, wind: -12}
+      - k: sillsnow
+        ts: [0.92, 1.2, 1.52]
+        x0: 112
+        x1: 190
+        y: 284
+      - k: lines23
+        t: 1.94
+        beat: [1.94, 2.1799999999999997, 2.96, 3.2, 3.98, 4.22]
+      - {k: puffs, at: hel.mouth, every: 1.5, t0: 0.35, dir: -1, s: 1.1}

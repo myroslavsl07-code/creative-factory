@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE--></head><body>
+<!--INCLUDE:_font.js--><!--INCLUDE:_px.js--><!--INCLUDE:_chars.js--><!--INCLUDE:_world.js--><!--INCLUDE:fx_obj.js-->
+<script>
+// CONTRACT. Dialogue close-up = an INTEGER NEAREST-NEIGHBOUR CAMERA ZOOM of the normal-scale shot (round 6). One sprite at every scale: the character is the same full-body
+// rig as in the duo, drawn at the normal grid (216x384) in front of the Graveyard, then a crop (PW/zoom x PH/zoom) is magnified by an integer. Every pixel of the frame
+// (background, figure) is therefore the same chunky pixel, nothing is re-drawn bigger. The caption is composited after the zoom at its normal size.
+// A hip-high junk heap in front of the figure (source y = y0 + 76) lands on screen y ~226, so the caption band (y ~253..284) lies on junk, never on a body.
+// PARAMS: who "liyao" (default) | "leung";  zoom (3; 2 or 3);  cx (source x centre of the crop, 104);  y0 (source top of the crop, gy-146);  gy (250);
+// EP01: fx {...} = objects of fx_obj.js (flood behind the figure, cpu in the hand, west dust); poses of _chars.js (watch, goggles, shout, wail, fist, sit, spit, thumbs, grasp...)
+//         pose ("stand"|"talk"|"point"|"laugh"), talk (bool), mood, dir (1|-1), look;  veil (0.3, haze over the backdrop before the zoom)
+const P = PARAMS;
+window.renderAt = (t) => {
+  t = T12(t);
+  const Z = P.zoom || 3, cx = P.cx == null ? 104 : P.cx, gy = P.gy == null ? 250 : P.gy, y0 = P.y0 == null ? gy - 146 : P.y0, who = P.who || "liyao";
+  const src = layer("zsrc", () => {
+    g.drawImage(cacheLayer("gv_world", graveyardWorld), 0, 0);
+    tint(0, 0, PW, PH, mix(C.night, HZ, 0.3), P.veil == null ? 0.3 : P.veil);
+    for (let i = 0; i < 14; i++) { const x = Math.round((H1(i, 61) * PW + t * (1 + H1(i, 62) * 2)) % PW), y = Math.round(y0 + H1(i, 63) * PH / Z); pset(x, y, i % 3 ? C.glow_d : C.violet); }
+    smoke(cx - 34, y0 + 118, t, { h: 70, a: 0.3, sp: 0.03 }); smoke(cx + 38, y0 + 124, t + 4, { h: 64, a: 0.26, sp: 0.025 });   // slow smooth drift behind the figure: no frozen closeups, no stepped bob
+    fxBack(t, P.fx || {});
+    figure(who, cx, gy, { t, pose: "stand", dir: 1, mood: who === "leung" ? "grin" : "calm", shadow: false, bob: false, ...P });
+    fxFront(t, P.fx || {});
+    const py = y0 + Math.round((PH * 0.59) / Z);
+    g.drawImage(cacheLayer("cu_heap_" + py, () => mountain({ x0: -2, x1: PW + 2, top: (x) => py + nz(x, 9, 0.15) * 2, bot: () => 392, seed: 11, n: 260, size: [8, 20], haze: 0, dark: 0.3 })), 0, 0);
+  });
+  g.imageSmoothingEnabled = false;
+  g.drawImage(src, Math.round(cx - PW / (2 * Z)), y0, PW / Z, PH / Z, 0, 0, PW, PH);
+  vignette(0.35);
+};
+window.renderAt(0);
+</script></body></html>

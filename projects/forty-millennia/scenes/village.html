@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE--></head><body>
+<!--INCLUDE:_font.js--><!--INCLUDE:_px.js--><!--INCLUDE:_chars.js--><!--INCLUDE:_world.js--><!--INCLUDE:_cast.js--><!--INCLUDE:_town.js--><!--INCLUDE:_vista.js--><!--INCLUDE:_pack.js--><!--INCLUDE:_vista_in.js-->
+<script>
+// CONTRACT. Morning Sun Village at night (chapter 2), the cheapest rental district of Floating Spear beside plant No. 23. Grid 216x384, ×5 nearest.
+// Far: the city of Floating Spear glowing violet-cyan, its giant spire with floating light rings, flying lights, search beams; the plant's
+// chimneys smoking on the left. Near: cracked rental blocks with dead windows, one lit cyan window (Li Yao's), a broken street lamp, puddles with the city in them.
+// PARAMS: mode: "wide" (district + skyline, the lit window at right) | "street" (closer: his block, the lit window with his silhouette, laundry line);
+//   vig 0..1;  plates [{lines, x, y, lh, t, until}] (as graveyard);  title: {lines:[..], t, until} a centred title plate.
+const P = PARAMS;
+function plates(list, t) {
+  (list || []).forEach((p) => {
+    if (t < (p.t || 0) || (p.until != null && t > p.until)) return;
+    const lh = p.lh || 12, w = Math.max(...p.lines.map((l) => textW(l, p.size || 8))) + 12, h = p.lines.length * lh + 8, x0 = sp((p.x == null ? 108 : p.x) - w / 2);
+    rect(x0 - 1, p.y - 1, w + 2, h + 2, C.ink); rect(x0, p.y, w, h, mix(C.ink, C.dusk, 0.55)); rect(x0 + 2, p.y + 2, w - 4, 1, C.glow_d);
+    p.lines.forEach((l, i) => text(l, x0 + sp(w / 2), p.y + 4 + i * lh, { size: p.size || 8, color: i === 0 ? C.frost : C.ice, align: "c" }));
+  });
+}
+window.renderAt = (t) => { window.CAM_T = t + (P._shotT || 0); t = window.CAM_T; villageScene(t, P); plates(P.plates, t); };
+window.renderAt(0);
+</script></body></html>

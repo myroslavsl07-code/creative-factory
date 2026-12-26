@@ -1,0 +1,11 @@
+{
+  "sound": "one tiny pair of wings, a single chime",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-one-tiny-pair-of-wings-a-single--a67b8a.wav: notify/pair (1.92 s, peak at 0.02 s, C5, marimba, -14 LUFS, clean) [pair, chime]",
+    "also: wings/flap, pickup/blip, bell/shop",
+    "not understood: wings"
+  ]
+}

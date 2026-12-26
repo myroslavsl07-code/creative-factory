@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE--></head><body>
+<!--INCLUDE:_font.js--><!--INCLUDE:_px.js--><!--INCLUDE:_chars.js--><!--INCLUDE:_world.js--><!--INCLUDE:fx_obj.js--><!--INCLUDE:graveyard_depth.js-->
+<script>
+// CONTRACT. The Artifact Graveyard at cold dusk, wide. Coarse grid 216x384, ×5 nearest (round 4: one pixel size for world and characters).
+// Feet line GV.FEET = 246 (the casing platform of the near pile, x 82..128), above the caption band (y ~253..284).
+// Light: pale moon upper right, violet swamp bounce, dead cyan glyph flicker; rim light on the figures (pale right, violet left).
+// Layers back→front: sky(moon, clouds) → far ridge → swamp → mid ridge + spine peak → ships → golem → swamp bubbles → smoke → near pile (FEET) → glints → people → sparks → vignette.
+// PARAMS: people: [{who:"liyao", x, gy, pose:"stand"|"crouch" (mini) | full-size poses, dir, full:true}] (default: mini Li Yao standing at x 104 on the platform);  ships, smoke: false to hide;  vig: 0..1
+// EP01 additions (keep old params working): crop {zoom (2), cx, y0}: integer nearest zoom of this wide shot (same pixels, not redrawn bigger);
+//   fx {...}: objects of fx_obj.js (junk flood, blast, Small Black, west dust, rain of junk), see its header;  people[].who: "liyao" | "leung" | "gang" (minis, poses in _chars.js);
+//   plates: [{lines:[..], x:108, y, lh:12, t, until}] flat title plate (centre x), drawn AFTER the crop at normal size.
+const P = PARAMS;
+function platesDraw(list, t) {
+  (list || []).forEach((p) => {
+    if (t < (p.t || 0) || (p.until != null && t > p.until)) return;
+    const lh = p.lh || 12, w = Math.max(...p.lines.map((l) => textW(l, p.size || 8))) + 12, h = p.lines.length * lh + 8, x0 = Math.round((p.x == null ? 108 : p.x) - w / 2);
+    rect(x0 - 1, p.y - 1, w + 2, h + 2, C.ink); rect(x0, p.y, w, h, mix(C.ink, C.dusk, 0.55)); rect(x0 + 2, p.y + 2, w - 4, 1, C.glow_d);
+    p.lines.forEach((l, i) => text(l, x0 + Math.round(w / 2), p.y + 4 + i * lh, { size: p.size || 8, color: i === 0 ? C.frost : C.ice, align: "c" }));
+  });
+}
+
+// P.depth: see graveyard_depth.js (depthShotV2): one horizon, spots lake|heaps|road|slab|dump, cast by depth, no crop.
+window.renderAt = (t) => {
+  window.CAM_T = t + (P._shotT || 0); t = T12(window.CAM_T);
+  const F = P.fx || {};
+  if (P.depth) { depthShotV2(t, P.depth, P); vignette(P.vig == null ? 0.5 : P.vig); platesDraw(P.plates, t); return; }
+  const draw = () => {
+    graveyard(t, P);
+    fxBack(t, F);
+    (P.people || [{ who: "liyao", x: 104, gy: GV.FEET, pose: "stand", dir: 1 }]).forEach((pp) => { if (pp.full) figure(pp.who, pp.x, pp.gy, { t, ...pp }); else mini(pp.x, pp.gy, { t, ...pp }); });
+    fxFront(t, F);
+  };
+  if (P.crop) {
+    const Z = P.crop.zoom || 2, cx = P.crop.cx == null ? 108 : P.crop.cx, y0 = P.crop.y0 == null ? 120 : P.crop.y0;
+    const src = layer("gcrop", draw);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(src, Math.round(cx - PW / (2 * Z)), y0, PW / Z, PH / Z, 0, 0, PW, PH);
+  } else draw();
+  vignette(P.vig == null ? 0.5 : P.vig);
+  platesDraw(P.plates, t);
+};
+window.renderAt(0);
+</script></body></html>

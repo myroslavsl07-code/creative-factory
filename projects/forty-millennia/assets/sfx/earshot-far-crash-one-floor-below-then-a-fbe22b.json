@@ -1,0 +1,11 @@
+{
+  "sound": "far crash one floor below, then another one even farther",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-far-crash-one-floor-below-then-a-fbe22b.wav: tom/floor (2.25 s, peak at 0.01 s, C2 +39c, -14 LUFS, clean) [floor, crash]",
+    "also: impact/car, boom/wide, boom/deep",
+    "not understood: another, even, farther"
+  ]
+}

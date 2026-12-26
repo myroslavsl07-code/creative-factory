@@ -1,0 +1,11 @@
+{
+  "sound": "record scratch, a comic stop",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-record-scratch-a-comic-stop-2deb57.wav: record/scratch (1.05 s, peak at 0.82 s, -15 LUFS, clean) [stop, record scratch]",
+    "also: stop/tape, crackle/vinyl, hit/drop",
+    "not understood: comic"
+  ]
+}

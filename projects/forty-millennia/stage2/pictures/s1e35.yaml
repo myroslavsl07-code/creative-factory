@@ -1,0 +1,637 @@
+# s1e35 «Это не я». season of the script: {day: 'после ста дней, ночь', top_line: 'Сделка закрыта. Но кто за дверью?', corner: 'маленькая железная дверь, под ней яркий свет; в последней сцене дверь открыта', cover_scene: 13, new_art: [вагон ночного поезда, отражение деда в окне, рисунок планеты на запотевшем стекле, дед спиной держит железную дверь, 'отражение, которое улыбается отдельно'], caption: Он уснул на минуту. И рука начала рисовать, est_sec: 66, note: 'Планета на стекле должна узнаваться с первого взгляда, это Земля, Африка и обе Америки крупно. Никто в кадре её не называет. Перед словом «Дед, это поезд» пауза не нужна, фразу зритель знает.'}
+id: s1e35
+title: "Это не я"
+hold_sec: 3.2
+scenes:
+  # 1. LOOK: Общий. Ночной поезд несётся через снег, вид из вагона в окно. В стекле отражение: старик раскинул руки, как парус, борода летит. За окном мелькают огни.
+  - text: "Сорок тысяч лет мечтал прокатиться на драконе!"
+    speaker: master
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s1
+      params:
+        season: {lines: ["СДЕЛКА ЗАКРЫТА. НО КТО ЗА ДВЕРЬЮ?"], icon: {k: door, glow: 0.6}}
+        place: rails
+        fg: false
+        blur: 1
+        motes: 0
+        cam: [[0, {x: 135, y: 221, z: 1.0}], [0.01, {x: 133, y: 221, z: 1.07}, 1.0, io], [{word: мечтал, shift: -0.1}, {x: 129, y: 122, z: 1.9}, 0.17, io], [{word: мечтал, shift: 0.08}, {x: 130, y: 119, z: 2.05}, 0.38, l], [{word: прокатиться, shift: -0.05}, {x: 135, y: 209, z: 1.08}, 0.2, io], [{word: прокатиться, shift: 0.16}, {x: 135, y: 207, z: 1.14}, 0.44, l], [{word: на, shift: -0.05}, {x: 135, y: 221, z: 1.12}, 0.4, io]]
+        cast:
+          - {id: master, as: ghost, ghost: {c: "#c9cdf6", k: 0.34}, x: 135, gy: 400, s: 0.43, dir: 1, air: 1, noshadow: 1, nosword: 1, ord: 300, emo: laugh, look: cam, pose: sail35d, poses: [[0.08, sailup35d+cr=-0.14+px=-14, 0.34], [0.5, sail35d+cr=0.12+px=16, 0.4], [{word: мечтал, shift: -0.12}, sailup35d+cr=-0.18+px=-4, 0.26], [{word: мечтал, shift: 0.24}, sail35d+cr=0.06, 0.22], [{word: прокатиться, shift: -0.04}, sailup35d+cr=0.10+px=24, 0.22], [{word: прокатиться, shift: 0.28}, sail35d+cr=-0.12+px=-24, 0.28], [{word: на, shift: -0.06}, sailup35d+cr=-0.24, 0.2]], emos: [[0.4, delight, 0.15], [{word: лет}, laugh, 0.15], [{word: мечтал, shift: 0.12}, delight, 0.12], [{word: мечтал, shift: 0.34}, laugh, 0.1]]}
+        props:
+          - {k: dragonbody35d, ord: 50, x: [[0, 135], [0.1, 131, 0.42], [0.56, 140, 0.5], [1.1, 135, 0.4]], y: [[0, 246], [0.1, 250, 0.42], [0.56, 243, 0.5], [1.08, 290, 0.36], [{word: прокатиться, shift: -0.1}, 246, 0.28], [{word: на, shift: -0.05}, 90, 1.5]], s: [[0, 1.06], [0.04, 1.18, 1.02], [{word: на, shift: -0.05}, 4, 1.5]], rot: [[0, -0.05], [0.1, 0.05, 0.45], [0.58, -0.07, 0.5], [1.12, 0.03, 0.45], [{word: прокатиться, shift: -0.02}, -0.07, 0.3], [{word: прокатиться, shift: 0.32}, 0.05, 0.3]]}
+          - {k: hairfly35d, ord: 200}
+          - {k: hairfly35d, ord: 320, front: 1}
+          - {k: dragonclaws35d, ord: 480, x: &x35e [[0, 135], [0.02, 128, 0.42], [0.46, 143, 0.5], [1.0, 133, 0.4], [{word: прокатиться, shift: -0.05}, 139, 0.28], [{word: прокатиться, shift: 0.3}, 131, 0.3], [{word: на, shift: -0.05}, 135, 0.4]], y: &y35e [[0, 246], [0.02, 252, 0.42], [0.46, 242, 0.5], [1.0, 296, 0.34], [{word: прокатиться, shift: -0.1}, 240, 0.28], [{word: прокатиться, shift: 0.38}, 250, 0.22], [{word: на, shift: -0.05}, -545, 1.5]], s: &s35e [[0, 1.06], [0.02, 1.24, 1.04], [{word: на, shift: -0.05}, 14, 1.5]], rot: &r35e [[0, -0.05], [0.02, 0.08, 0.45], [0.48, -0.09, 0.5], [1.02, 0.05, 0.45], [{word: прокатиться, shift: -0.05}, -0.11, 0.28], [{word: прокатиться, shift: 0.28}, 0.09, 0.3], [{word: на, shift: -0.05}, 0, 0.35]], grab: [[0, 0.9], [0.06, 0.1, 0.36], [0.5, 0.8, 0.3], [0.86, 0.2, 0.3], [{word: прокатиться, shift: -0.02}, 1, 0.22], [{word: прокатиться, shift: 0.36}, 0, 0.2], [{word: на, shift: -0.05}, 1, 0.3]]}
+          - {k: dragonhead35d, ord: 500, x: *x35e, y: *y35e, s: *s35e, rot: *r35e, jaw: [[0, 0.95], [0.06, 0.2, 0.32], [0.5, 0.7, 0.24], [0.82, 0.22, 0.26], [{word: прокатиться, shift: -0.06}, 1, 0.16], [{word: прокатиться, shift: 0.42}, 0.4, 0.14], [{word: на, shift: 0.0}, 1, 0.3]], blaze: [[0, 0.5], [0.05, 0, 0.35], [{word: прокатиться, shift: -0.02}, 0.75, 0.14], [{word: прокатиться, shift: 0.36}, 0, 0.18]]}
+          - {k: throatlamp35e, ord: 505, x: *x35e, y: *y35e, s: *s35e, k_: [[0, 0], [{word: драконе, shift: 0.12}, 0.36, 0.2], [{word: драконе, shift: 0.34}, 1.5, 0.45]]}
+        fx: [{k: storm35d, z: back}, {k: horizon35e, z: back, y: [[0, 182], [0.02, 176, 0.42], [0.46, 186, 0.5], [1.0, 178, 0.4]], tilt: [[0, 0.05], [0.02, -0.09, 0.45], [0.48, 0.10, 0.5], [1.02, -0.05, 0.45], [{word: прокатиться, shift: -0.05}, 0.10, 0.3], [{word: прокатиться, shift: 0.3}, -0.08, 0.3], [{word: на, shift: -0.05}, 0.02, 0.4]]}, {k: streaks35d}]
+        then:
+          - at: {word: драконе, edge: end, shift: -0.1}
+            place: train_night
+            fg: false
+            bgzoom: 1
+            motes: 0
+            wind: 2
+            cam: [[0, {x: 127, y: 214, z: 1.26}]]
+            push: 0
+            cast:
+              - {id: master_wind35b, as: ghost, talk: 1, ghost: {c: "#c9cdf6", k: 0.34, wind: 8}, clip: [36, 114, 198, 112], x: 132, gy: 326, s: 0.29, dir: 1, ord: 100, emo: laugh, look: cam, pose: fly35b}
+              - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 300, pose: sit35+limpN+limpF}
+              - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 305, pose: sit35, emo: calm, look: ly}
+              - {id: liyao_match, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, ord: 310, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: propped, look: [[0, down], [{word: драконе, edge: end, shift: 0.08}, [0.9, -0.8], 0.12]], pose: nod35, poses: [[{word: драконе, edge: end, shift: 0.06}, up35, 0.18]]}
+            fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35}]
+            props: [{k: belt35b, who: ar, ord: 311}, {k: sword, name: sword, ord: 299, s: 0.3, glow: 0, way: [[0, 36, 285, 1.38]]}]
+    sfx:
+      - {sound: 'train rushes through the night, wheels sing', level: 9.0}
+      - {sound: 'train horn blast close, a dragon roar', at: {word: на, shift: -0.05}, level: 9.0, dur: 1.2}
+  # 2. LOOK: Средний. Ли Яо у окна, под глазами чёрные круги, в веках спички. Рядом на сиденье пустой доспех, пристёгнутый ремнём.
+  - text: "Дед, это поезд."
+    speaker: li_yao
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s2
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        cam: [[0, {x: 127, y: 214, z: 1.26}], [0.46, {x: 113, y: 181, z: 2.1}, 0.42, io], [0.9, {x: 112, y: 180, z: 2.2}, 0.55, o]]
+        push: 0
+        fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}]
+        cast:
+          - {id: master_wind35b, as: ghost, talk: 0, ghost: {c: "#c9cdf6", k: 0.34, wind: 8}, clip: [36, 114, 198, 112], x: 132, gy: 326, s: 0.29, dir: 1, ord: 50, emo: happy, pose: fly35b, poses: [[0.45, fly235b, 0.4], [0.95, fly35b, 0.4]]}
+          - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, poses: [[0.55, sit35+limpN+limpF+hr=0.24, 0.2], [0.95, sit35+limpN+limpF, 0.35]]}
+          - {id: liyao_match, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: propped, look: [[0, ghost], [{word: это, shift: -0.05}, cam]], pose: up35, poses: [[{word: это, shift: -0.06}, sit35, 0.2], [{word: поезд, shift: 0.1}, sit35+hr=0.14, 0.3]], armR: [[{word: это, shift: -0.08}, back35bN, 0.18]]}
+          - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, emo: suspect, look: ly, pose: sit35, poses: [[0.4, up35, 0.3]]}
+        props: [{k: belt35b, who: ar, ord: 311}, {k: sword, name: sword, ord: 299, s: 0.3, glow: 0, way: [[0, 36, 285, 1.38]]}]
+  # 3. LOOK: Крупно. Отражение деда жмурится от счастья.
+  - text: "Не порть."
+    speaker: master
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s3
+      params:
+        place: train_night
+        fg: false
+        motes: 0
+        blur: 1
+        cam: [[0, {x: 135, y: 221, z: 1.0}], [0.02, {x: 135, y: 214, z: 1.1}, 0.95, o]]
+        fx: [{k: glass35, z: back, fog: 0, v: 1.7, snow: 1.6}, {k: streaks35b}]
+        cast:
+          - {id: master_wind35b, as: ghost, talk: 1, ghost: {c: "#c9cdf6", k: 0.34, wind: 10}, x: 122, gy: 850, s: 1.02, dir: 1, emo: happy, look: fwd, pose: fly35b, poses: [[{word: Не, shift: -0.1}, fly235b+sail35bN+shoo35bF, 0.16], [{word: порть, edge: end, shift: -0.05}, fly35b, 0.3]]}
+  # 4. LOOK: Средний. Проводница нависает над доспехом. На слове «сорок» Ли Яо хватается за сердце.
+  - text: "В университет? За железо — ещё сорок монет!"
+    speaker: guide
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s4
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        cam: [[0, {x: 187, y: 185, z: 2.2}], [0.02, {x: 180, y: 186, z: 2.35}, 1.4, o], [{word: ещё, shift: -0.04}, {x: 128, y: 190, z: 2.1}, 0.3, o], [{word: сорок, shift: 0.05}, {x: 124, y: 191, z: 2.3}, 0.9, o]]
+        fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}, {k: impact, x: 149, y: 166, r: 6, t: {word: железо, shift: 0.02}}, {k: impact35p, x: 149, y: 166, r: 6, v: 2, t: {word: железо, shift: 0.3}}]
+        cast:
+          - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, poses: [[{word: университет, edge: end, shift: -0.31}, sit35+limpN+limpF+hr=0.46, 0.13], [{word: За, shift: -0.11}, sit35+limpN+limpF+hr=0.1, 0.25], [{word: железо, shift: 0.02}, sit35+limpN+limpF+hr=0.42, 0.07], [{word: железо, shift: 0.18}, sit35+limpN+limpF+hr=0.05, 0.14], [{word: железо, shift: 0.32}, sit35+limpN+limpF+hr=0.42, 0.07], [{word: железо, shift: 0.5}, sit35+limpN+limpF, 0.3]]}
+          - {id: liyao_match, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: propped, look: [[0, co], [{word: сорок, shift: 0.0}, co.handN]], pose: nod35, poses: [[0.3, sit35, 0.4], [{word: За, shift: 0}, up35, 0.25], [{word: ещё, shift: 0}, sit35, 0.25], [{word: сорок, shift: 0.0}, jolt35b, 0.12], [{word: монет, shift: 0.03}, jolt35b+cr=-0.24+hr=-0.34, 0.07], [{word: монет, shift: 0.14}, jolt35b, 0.12], [{word: монет, shift: 0.27}, jolt35b+cr=-0.27+hr=-0.38, 0.07], [{word: монет, edge: end, shift: -0.08}, crumple35b, 0.24]], emos: [[{word: сорок, shift: -0.02}, pressed35p, 0.1]]}
+          - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, emo: suspect, look: co, pose: up35, poses: [[1.2, sit35, 0.4], [{word: железо, shift: 0.05}, up35, 0.14]]}
+          - {id: conductor, as: co, gy: 334, s: 0.29, dir: -1, talk: 1, x: 206, hold: punch35b, holdHand: N, emo: suspect, look: [[0, ar.head], [{word: ещё, shift: -0.05}, ly]], pose: straight35b, poses: [[0.02, stoop35b, 0.24], [{word: университет, shift: 0.1}, stoop35b+cr=0.70+hr=0.40, 0.3], [{word: университет, edge: end, shift: -0.27}, straight35b+cr=-0.10+hr=-0.16, 0.13], [{word: За, shift: -0.12}, stoop35b+bonkup35bN, 0.22], [{word: железо, shift: -0.12}, stoop35b+bonk35bN, 0.13], [{word: железо, shift: 0.14}, stoop35b+bonkup35bN, 0.12], [{word: железо, shift: 0.2}, stoop35b+bonk35bN, 0.1], [{word: ещё, shift: -0.06}, over35p+punchin35bN, 0.22], [{word: сорок, shift: -0.08}, over35p, 0.12], [{word: монет, edge: end, shift: -0.1}, over35p+punchin35bN+hr=0.04, 0.2]], emos: [[{word: университет, edge: end, shift: -0.29}, shock, 0.08], [{word: За, shift: -0.1}, angry, 0.15], [{word: ещё, shift: -0.05}, sly, 0.2]]}
+        props: [{k: belt35b, who: ar, ord: 311}, {k: clicks35b, who: co, part: handN, ord: 400, ts: [{word: монет, shift: 0.02}, {word: монет, shift: 0.26}]}]
+    sfx:
+      - {sound: ticket punch clicks twice, at: {word: монет}, level: 11.0}
+  # 5. LOOK: Двое. Ли Яо снимает с доспеха шлем и показывает темноту внутри. Второй кадр, деталь: обе стальные руки доспеха отваливаются и падают в раскрытую сумку проводницы.
+  - text: "Сорок?! Он же сломан! Там никого!"
+    speaker: li_yao
+    pause_after: 0.9
+    cuts: 1
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s5
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        cam: [[0, {x: 124, y: 191, z: 2.3}], [{word: Он, shift: -0.12}, {x: 139, y: 182, z: 2.0}, 0.25], [{word: Там, shift: -0.05}, {x: 141, y: 180, z: 2.12}, 0.4]]
+        fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}]
+        cast:
+          - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, untilT: {word: сломан, shift: 0.02}, poses: [[{word: Он, shift: 0.05}, sit35+limpN+limpF+hr=0.3, 0.12], [{word: же, shift: 0}, sit35+limpN+limpF+hr=-0.2, 0.14]]}
+          - {id: armor_nohelm, as: arn, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, fromT: {word: сломан, shift: 0.02}, poses: [[{word: сломан, shift: 0.04}, sit35+limpN+limpF+cr=0.12, 0.08], [{word: сломан, shift: 0.2}, sit35+limpN+limpF, 0.3]]}
+          - {id: conductor, as: co, gy: 334, s: 0.29, dir: -1, talk: 0, x: 206, hold: punch35b, holdHand: N, emo: sly, look: [[0, ly], [{word: Там, shift: -0.1}, arn.chest]], pose: over35p+punchin35bN+hr=0.04, poses: [[{word: Сорок, shift: 0.02}, over35p+punchin35bN+cr=0.32+hr=-0.20, 0.13], [{word: Он, shift: -0.08}, straight35b+px=52, 0.26], [{word: Там, shift: -0.05}, stoop35b+px=30+cr=0.60+hr=0.4, 0.25]], emos: [[{word: Сорок, shift: 0.02}, suspect, 0.08], [{word: никого, shift: 0.1}, awe, 0.15]]}
+          - {id: liyao_match, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: pressed35p, look: [[0, co], [{word: Он, shift: -0.1}, [0.9, 0]], [{word: Там, shift: 0}, co]], pose: crumple35b, poses: [[0.02, sit35+headb35bN+headb35bF, 0.13], [{word: Сорок, shift: 0.0}, up35+headb35bN+headb35bF, 0.12], [{word: Сорок, edge: end, shift: 0}, nod35+headb35bN+headb35bF, 0.2], [{word: Он, shift: -0.12}, lean35b+helmt35bN+helmt35bF, 0.2], [{word: сломан, shift: 0.0}, up35+held35bN+held35bF, 0.14], [{word: сломан, shift: 0.2}, up35+cr=0.10+hr=0.06+held35bN+held35bF, 0.1], [{word: сломан, shift: 0.32}, up35+cr=-0.12+hr=-0.06+held35bN+held35bF, 0.12], [{word: сломан, shift: 0.46}, up35+cr=0.08+held35bN+held35bF, 0.12], [{word: Там, shift: -0.05}, sit35+cr=-0.06+hr=0.10+held35bN+held35bF, 0.2]], emos: [[{word: Сорок, shift: -0.06}, shock, 0.08], [{word: Он, shift: -0.1}, shout, 0.12]]}
+          - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, emo: suspect, look: [[0, ly], [{word: Там, shift: 0}, arn.head]], pose: up35, poses: [[1.2, sit35, 0.3]]}
+        props:
+          - {k: belt35b, who: ar, ord: 311, untilT: {word: сломан, shift: 0.02}}
+          - {k: belt35b, who: arn, ord: 311, fromT: {word: сломан, shift: 0.02}}
+          - {k: helm35b, at: ly.handN, dx: 9, dy: -10, s: 0.27, up: 1, ord: 400, fromT: {word: сломан, shift: 0.02}, untilT: {word: никого, shift: 0.16}}
+          - {k: helm35b, scr: 1, up: 1, fromT: {word: никого, shift: 0.16}, way: [[{word: никого, shift: 0.16}, 100, 168, 0, 0.6], [{word: никого, edge: end, shift: 0.02}, 62, 150, 0.06, 4.6]]}
+        then:
+          - at: {word: никого, edge: end, shift: -0.04}
+            cam: [[0, {x: 150, y: 236, z: 2.2}]]
+            push: 0
+            fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}]
+            cast:
+              - {id: armor_nohelm, as: arn, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, armsOff: [{word: никого, edge: end, shift: 0.06}, {word: никого, edge: end, shift: 0.52}], armsGone: [{word: никого, edge: end, shift: 0.06}, {word: никого, edge: end, shift: 0.52}]}
+              - {id: conductor, as: co, x: 237, gy: 445, s: 0.41, dir: -1, noshadow: 1, ord: 330, talk: 0, emo: sly, look: [-0.5, 0.9], pose: stoop35b+cr=0.34+hr=0.22+limpN, poses: [[{word: никого, edge: end, shift: 0.2}, stoop35b+cr=0.42+hr=0.34+limpN, 0.4]]}
+            props:
+              - {k: belt35b, who: arn, ord: 311}
+              - {k: bag35p, scr: 1, ord: 500, T: {word: никого, edge: end, shift: 0.06}, T2: {word: никого, edge: end, shift: 0.52}, sh: [[88, 158], [156, 158]]}
+    sfx:
+      - {sound: metal pieces falling and clattering on the ground, at: {word: никого, edge: end, shift: 0.44}, level: 9.0, dur: 1.4}
+  # 6. LOOK: Двое. Дин Линдан в красном сидит рядом и вытаскивает у него из век обе спички.
+  - text: "Так и не спал, Ли Яо? Спи. Посторожу."
+    speaker: ding
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s6
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        push: 0
+        cam: [[0, {x: 150, y: 236, z: 2.2}]]
+        fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}]
+        cast:
+          - {id: armor_nohelm, as: arn, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, armsOff: [-9, -0.23], armsGone: [-9, -0.23]}
+          - {id: conductor, as: co, x: 237, gy: 445, s: 0.41, dir: -1, noshadow: 1, ord: 330, talk: 0, emo: sly, look: [-0.5, 0.9], pose: stoop35b+cr=0.42+hr=0.34+limpN, poses: [[0.24, stoop35b+cr=0.50+hr=0.30+limpN, 0.08], [0.34, stoop35b+cr=0.36+hr=0.10+limpN, 0.2]], emos: [[0.28, happy, 0.08]]}
+        props:
+          - {k: belt35b, who: arn, ord: 311}
+          - {k: bag35p, scr: 1, ord: 500, T: -0.69, T2: -0.23, shut: 0.28, sh: [[88, 158], [156, 158]]}
+        then:
+          - at: {word: Так, shift: -0.06}
+            cam: [[0, {x: 78, y: 188, z: 2.5}], [{word: Так, shift: -0.02}, {x: 78, y: 188, z: 2.7}, 0.9, o], [{word: спал, shift: 0.24}, {x: 79, y: 187, z: 3.3}, 0.3, io], [{word: Ли, shift: 0.1}, {x: 79, y: 187, z: 3.45}, 1.6, o], [{word: Посторожу, shift: -0.04}, {x: 79, y: 212, z: 2.1}, 0.28, io]]
+            fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}]
+            cast:
+              - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, armsOff: [-9, -9], armsGone: [-9, -9]}
+              - {id: liyao_match, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: propped, look: [[0, fwd], [{word: и, shift: 0.02}, di]], pose: nod35, poses: [[{word: Так, shift: 0.08}, sit35, 0.2]], dirs: [[{word: и, shift: -0.04}, -1, 0.24]], untilT: {word: Яо, shift: 0.12}}
+              - {id: liyao_match1_35, as: ly1, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: half35j, look: di, pose: sit35, dirs: [[-1, -1, 0.1]], poses: [[{word: Яо, shift: 0.13}, sit35+hr=0.14, 0.12], [{word: Яо, shift: 0.32}, sit35, 0.25]], fromT: {word: Яо, shift: 0.12}, untilT: {word: Яо, shift: 1.0}}
+              - {id: liyao_vet, as: ly2, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: tired, look: di, pose: sit35, dirs: [[-1, -1, 0.1]], poses: [[{word: Яо, shift: 1.01}, sit35+hr=0.14, 0.12], [{word: Яо, shift: 1.2}, sit35+hr=0.34, 0.4], [{word: Спи, shift: 0.04}, sit35+hr=0.05, 0.2], [{word: Посторожу, shift: 0.1}, sit35+hr=0.16, 0.5]], emos: [[{word: Яо, shift: 1.2}, sleep, 0.3], [{word: Спи, shift: 0.02}, tired, 0.12], [{word: Посторожу, shift: 0.0}, smile, 0.3]], fromT: {word: Яо, shift: 1.0}}
+              - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, emo: worry, look: ly, ord: 330, pose: sit35, holds: [[-9, null], [{word: Яо, shift: 0.12}, match35p, F], [{word: Яо, shift: 1.0}, matchb35p, F], [{word: Спи, shift: 0.04}, null], [{word: Посторожу, shift: -0.06}, swdown35p, N]], poses: [[{word: Так, shift: 0.04}, sit35+cr=0.10+chin35bN, 0.2], [{word: спал, shift: 0.14}, sit35+cr=0.06+eyea35pF, 0.26], [{word: Яо, shift: 0.1}, sit35+pull35pF, 0.14], [{word: Яо, shift: 0.55}, sit35+cr=0.08+eyec35pF, 0.24], [{word: Яо, shift: 0.98}, sit35+pull35pF, 0.14], [{word: Спи, shift: -0.02}, sit35+cr=-0.04+flick35pF+reach35pN, 0.14], [{word: Посторожу, shift: -0.06}, watch35p, 0.26], [{word: Посторожу, shift: 0.36}, watch35p+hr=-0.12+cr=-0.03, 0.25]], emos: [[{word: Ли, shift: -0.1}, focus, 0.15], [{word: Яо, shift: 0.16}, worry, 0.15], [{word: Яо, shift: 0.6}, focus, 0.15], [{word: Яо, shift: 1.08}, smile, 0.2], [{word: Посторожу, shift: -0.05}, grin, 0.2]]}
+            props:
+              - {k: sword, name: sword, ord: 299, s: 0.3, glow: 0, way: [[0, 36, 285, 1.38]], untilT: {word: Посторожу, shift: -0.06}}
+              - {k: match, s: 0.36, ord: 400, fromT: {word: Спи, shift: 0.04}, way: [[{word: Спи, shift: 0.04}, 74, 172, 0.2], [{word: Спи, shift: 0.62}, 26, 268, -9]], arc: 40}
+              - {k: match, s: 0.36, ord: 400, fromT: {word: Спи, shift: 0.04}, way: [[{word: Спи, shift: 0.04}, 78, 172, 0.5], [{word: Спи, shift: 0.74}, 122, 276, 11]], arc: 58}
+    sfx:
+      - {sound: 'cold metal crystal gripped, small clink', at: {word: Так, shift: -0.35}, level: 6.0}
+      - {sound: two tiny matches fall, at: {word: спи}, level: 12.0}
+      - {sound: 'sword hilt caught in a hand, quick whoosh rising', at: {word: Посторожу, shift: -0.06}, level: 10.0}
+  # 7. LOOK: Крупно. Глаза Ли Яо закрываются. Голова ложится на стальное плечо доспеха.
+  - text: "Только минутку… одну…"
+    speaker: li_yao
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s7
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        cam: [[0, {x: 100, y: 188, z: 3.1}], [0.01, {x: 101, y: 187, z: 3.3}, 1.0, o], [{word: минутку, shift: 0.62}, {x: 104, y: 184, z: 4.1}, 0.12, o], [{word: одну, shift: 0.02}, {x: 118, y: 195, z: 3.1}, 0.3]]
+        fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}]
+        cast:
+          - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, armsOff: [-9, -9], armsGone: [-9, -9], poses: [[{word: одну, shift: 0.24}, sit35+limpN+limpF+hr=0.22, 0.08], [{word: одну, shift: 0.45}, sit35+limpN+limpF+hr=0.06, 0.3]]}
+          - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, nosword: 1, hold: sword35q, holdHand: N, dirs: [[-1, 0.4, 0.1]], emo: grin, look: fwd, pose: watch35q, poses: [[0.9, watchup35q, 0.4]]}
+          - {id: liyao_vet, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: tired, look: cam, pose: sit35, poses: [[0.1, nod35, 0.4], [{word: минутку, shift: 0.0}, up35, 0.14], [{word: минутку, shift: 0.24}, nod35, 0.34], [{word: минутку, shift: 0.61}, up35+hr=-0.2, 0.09], [{word: одну, shift: -0.12}, sit35+hr=0.06, 0.14], [{word: одну, shift: 0.03}, onsteel35, 0.22]], emos: [[0.2, sleep, 0.15], [{word: минутку, shift: 0.0}, shock, 0.08], [{word: минутку, shift: 0.22}, tired, 0.2], [{word: минутку, shift: 0.4}, sleep, 0.12], [{word: минутку, shift: 0.6}, spring35q, 0.06], [{word: одну, shift: -0.12}, oneeye35q, 0.07], [{word: одну, shift: 0.05}, sleep, 0.1]]}
+        props: [{k: belt35b, who: ar, ord: 311}]
+    sfx:
+      - {sound: 'soft snoring, comic', level: 13.0}
+  # 8. LOOK: Двое. Дин Линдан падает щекой ему на плечо и храпит. Второй кадр, деталь: проводница на цыпочках уносит сумку, из неё торчат две стальные руки и покачиваются в такт шагам.
+  - text: "Я не сплю… я сторожу…"
+    speaker: ding
+    pause_after: 1.1
+    cuts: 1
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s8
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        cam: [[0, {x: 53, y: 206, z: 3.05}], [0.01, {x: 53, y: 205, z: 3.3}, 1.2, o], [{word: я, nth: 2, shift: -0.06}, {x: 51, y: 199, z: 3.75}, 0.12, o], [{word: сторожу, shift: 0.02}, {x: 88, y: 203, z: 3.0}, 0.32]]
+        fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}, {k: bubble35q, who: di, t0: {word: сторожу, shift: 0.3}, r: 5}]
+        cast:
+          - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, armsOff: [-9, -9], armsGone: [-9, -9]}
+          - {id: liyao_vet, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, ord: 320, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: sleep, pose: onsteel35, poses: [[{word: сторожу, shift: 0.32}, onsteel35+cr=0.52, 0.1], [{word: сторожу, shift: 0.45}, onsteel35, 0.4]]}
+          - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 330, nosword: 1, holds: [[-9, sword35q, N], [{word: сторожу, shift: 0.1}, null]], emo: wide35q, look: cam, stare: 1, dirs: [[-1, 0.4, 0.1], [{word: сторожу, shift: 0.0}, 1, 0.26]], pose: watch35q, poses: [[0.12, watchup35q, 0.2], [{word: сплю, shift: -0.05}, watchnod35q, 0.5], [{word: я, nth: 2, shift: -0.08}, watchjump35q, 0.1], [{word: сторожу, shift: 0.02}, onhim35, 0.28]], emos: [[{word: не, shift: 0.04}, half35q, 0.16], [{word: сплю, shift: 0.05}, sleep, 0.15], [{word: я, nth: 2, shift: -0.07}, spring35q, 0.06], [{word: сторожу, shift: -0.02}, half35q, 0.08], [{word: сторожу, shift: 0.12}, sleep, 0.12]]}
+        props:
+          - {k: belt35b, who: ar, ord: 311}
+          - {k: sword, name: sword, ord: 345, s: 0.3, glow: 0, ease: i, fromT: {word: сторожу, shift: 0.1}, way: [[{word: сторожу, shift: 0.1}, 58.6, 269, 1.57], [{word: сторожу, shift: 0.52}, 66, 322, -0.06]]}
+        then:
+          - at: {word: сторожу, edge: end, shift: 0.12}
+            cam: [[0, {x: 148, y: 210, z: 1.62}], [{word: сторожу, edge: end, shift: 0.42}, {x: 174, y: 206, z: 1.75}, 0.5]]
+            fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}, {k: bubble35q, who: di, r: 5}]
+            cast:
+              - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, armsOff: [-9, -9], armsGone: [-9, -9]}
+              - {id: liyao_vet, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: sleep, pose: onsteel35}
+              - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 330, emo: sleep, pose: onhim35}
+              - {id: conductor_arms35b, as: co, talk: 0, s: 0.3, way: [[0, 172, 338], [2.42, 172, 338], [3.27, 232, 338]], gait: sneak, dir: 1, emo: sly, look: [[0, [-1, 0.8]], [{word: сторожу, edge: end, shift: 0.42}, cam]], armR: [[0, hush35qN, 0.05]], ord: 340}
+            props:
+              - {k: belt35b, who: ar, ord: 311}
+              - {k: sword, name: sword, ord: 345, s: 0.3, glow: 0, way: [[0, 66, 319, -0.02], [{word: сторожу, edge: end, shift: 0.17}, 66, 322, -0.06], [{word: сторожу, edge: end, shift: 0.24}, 66, 320, -0.03], [{word: сторожу, edge: end, shift: 0.3}, 66, 322, -0.06]]}
+    sfx:
+      - {sound: 'soft snoring, comic', level: 10.0}
+  # 9. LOOK: Крупно. Отражение деда в окне оборачивается. Улыбка сползает.
+  - text: "Эй! Вы что, оба спите?!"
+    speaker: master
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s9
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        push: 0
+        cam: [[0, {x: 170, y: 206.5, z: 1.73}], [0.001, {x: 204, y: 204, z: 1.8}, 0.55, o]]
+        fx: [{k: cabin35, z: back, fog: 0}, {k: sweep35, a: 0.15}, {k: bubble35q, who: di, r: 5}]
+        cast:
+          - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 310, pose: sit35+limpN+limpF, armsOff: [-9, -9], armsGone: [-9, -9]}
+          - {id: liyao_vet, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: sleep, pose: onsteel35}
+          - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, ord: 330, emo: sleep, pose: onhim35}
+          - {id: conductor_arms35b, as: co, talk: 0, s: 0.3, way: [[-0.35, 172, 338], [0.5, 232, 338]], gait: sneak, dir: 1, emo: sly, look: cam, armR: [[-2, hush35qN, 0.05]], ord: 340}
+        props:
+          - {k: belt35b, who: ar, ord: 311}
+          - {k: sword, name: sword, ord: 345, s: 0.3, glow: 0, way: [[0, 66, 322, -0.06]]}
+        then:
+          - at: {word: Эй, shift: -0.28}
+            place: train_night
+            fg: false
+            bgzoom: 1
+            motes: 0
+            cam: [[0, {x: 184, y: 174, z: 2.5}], [0.04, {x: 184, y: 172, z: 2.7}, 0.5], [{word: Вы, shift: -0.08}, {x: 146, y: 184, z: 1.75}, 0.34], [{word: спите, shift: -0.1}, {x: 164, y: 176, z: 2.3}, 0.3]]
+            cast:
+              - {id: master_wind35b, as: ghostw, talk: 1, ghost: {c: "#c9cdf6", k: 0.34, wind: 8}, clip: [36, 114, 198, 112], ord: 10, x: 190, gy: 352, s: 0.30, dir: 1, emo: happy, look: [0.6, -0.2], pose: fly35b, poses: [[0.3, fly235b, 0.35], [{word: Эй, shift: -0.02}, fly35b+hr=0.06, 0.16]], untilT: {word: Эй, edge: end, shift: -0.06}}
+              - {id: master, as: ghost, fromT: {word: Эй, edge: end, shift: -0.06}, ghost: {c: "#c9cdf6", k: 0.34}, clip: [36, 114, 198, 112], ord: 10, way: [[0, 190, 352, 0.30], [{word: Вы, shift: 0.05}, 190, 352, 0.30], [{word: что, shift: 0.15}, 182, 372, 0.335], [{word: спите}, 182, 372, 0.335], [{word: спите, shift: 0.2}, 178, 382, 0.36]], dir: 1, dirs: [[{word: Эй, edge: end, shift: -0.06}, -1, 0.2]], emo: happy, emos: [[{word: Эй, shift: 0.04}, smile, 0.12], [{word: Вы, shift: -0.02}, worry, 0.18], [{word: спите, shift: -0.05}, shock, 0.12]], look: [[0, [0.6, -0.2]], [{word: Эй, shift: 0.05}, [-0.9, 0.3]], [{word: оба, shift: -0.05}, di], [{word: спите, shift: -0.12}, ly]], pose: stand+wideN+wideUpF, poses: [[{word: Вы, shift: 0.0}, stand+hangN+wideUpF, 0.2], [{word: что, shift: 0.1}, stand+glass35cN+glass35cF, 0.2], [{word: спите, shift: 0.12}, stand+tap35cN+glass35cF, 0.14]]}
+              - {id: armor, as: ar, x: 146, gy: 318, s: 0.27, dir: 1, noshadow: 1, pose: sit35+limpN+limpF, ord: 320, armsGone: [-1, -1]}
+              - {id: liyao_vet, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, ord: 330, emo: sleep, pose: onsteel35, poses: [[0.4, onsteelb35c, 0.6], [1.2, onsteel35, 0.7], [2.0, onsteelb35c, 0.6]]}
+              - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, nosword: 1, emo: sleep, ord: 340, pose: onhim35, poses: [[0.55, onhimb35c, 0.6], [1.35, onhim35, 0.7], [2.2, onhimb35c, 0.6], [3.0, onhim35, 0.7]]}
+            fx: [{k: cabin35, z: back, fog: 0, lights: 1}, {k: sweep35, a: 0.15}, {k: bubble35q, who: di, r: 4.6}, {k: beat35c, at: ly.handR, follow: 1, ts: [{word: спите, shift: 0.0}, {word: спите, shift: 0.26}]}]
+            props: [{k: sword, name: sword, ord: 345, s: 0.3, glow: 0, way: [[0, 66, 322, -0.06]]}]
+    sfx:
+      - {sound: 'heartbeat, twice, very close', at: {word: спите}, level: 10.0}
+  # 10. LOOK: Общий. Призрак деда ныряет в пустой доспех, доспех встаёт над Ли Яо и наклоняется его растолкать, но рук у него нет, на плечах две пустые дыры. Второй кадр: он рассыпается по полу, из кучи торчит голова деда, а двое спят.
+  - text: "Вставай! А руки где?!"
+    speaker: master
+    pause_after: 1.3
+    cuts: 1
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s10
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        cam: [[0, {x: 164, y: 176, z: 2.3}], [0.04, {x: 134, y: 185, z: 1.55}, 0.34], [{word: Вставай, edge: end, shift: -0.12}, {x: 128, y: 190, z: 2.0}, 0.28], [{word: руки, shift: -0.08}, {x: 160, y: 173, z: 2.2}, 0.22], [{word: где, edge: end, shift: 0.1}, {x: 142, y: 176, z: 1.8}, 0.2], [{word: где, edge: end, shift: 0.42}, {x: 132, y: 224, z: 1.72}, 0.42]]
+        cast:
+          - {id: master, as: ghost, ghost: {c: "#c9cdf6", k: 0.34}, clip: [36, 114, 198, 112], ord: 10, x: 178, gy: 382, s: 0.36, dir: -1, emo: shock, look: ly, pose: stand+tap35cN+glass35cF, untilT: 0.1}
+          - {id: armor_noarms, as: ar, way: [[0, 146, 318, 0.27], [0.24, 146, 318, 0.27], [0.5, 158, 330, 0.285]], dir: 1, dirs: [[0.3, -1, 0.14], [{word: руки, shift: 0.02}, 1, 0.14], [{word: где, shift: 0.0}, -1, 0.14]], noshadow: 1, ord: 350, lead: [[0.16, eyes], [{word: где, edge: end, shift: 0.15}, null]], pose: sit35, poses: [[0.2, loomup35c, 0.26], [{word: Вставай, edge: end, shift: -0.14}, loom35c, 0.2], [{word: А, shift: 0.0}, holeR35c, 0.18], [{word: руки, shift: 0.02}, holeR35c, 0.1], [{word: руки, edge: end, shift: -0.1}, holeL35c, 0.16], [{word: где, shift: 0.02}, loomup35c, 0.14]], acts: [[{word: Вставай, edge: end, shift: 0.06}, shake], [{word: где, shift: 0.12}, shrug]], fall: {word: где, edge: end, shift: 0.15}}
+          - {id: master, as: head, ghost: {c: "#c9cdf6", k: 0.34}, clip: [96, 236, 130, 82], ord: 345, x: 172, dir: -1, emo: shock, look: ly, pose: stand+limpN+limpF, fromT: {word: где, edge: end, shift: 0.42}, way: [[{word: где, edge: end, shift: 0.42}, 172, 470, 0.27], [{word: где, edge: end, shift: 0.62}, 172, 434, 0.27]]}
+          - {id: liyao_vet, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, ord: 330, emo: sleep, pose: onsteel35, poses: [[0.26, drop35c, 0.14], [0.44, swing35c, 0.26], [0.78, hang35, 0.3], [{word: Вставай, edge: end, shift: 0.1}, hangb35c, 0.2], [{word: А, shift: 0.1}, hang35, 0.4], [{word: где}, hangb35c, 0.6]]}
+          - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, nosword: 1, emo: sleep, ord: 340, pose: onhim35, poses: [[0.55, onhimb35c, 0.6], [1.35, onhim35, 0.7], [2.2, onhimb35c, 0.6], [3.0, onhim35, 0.7]]}
+        props: [{k: sword, name: sword, ord: 345, s: 0.3, glow: 0, way: [[0, 66, 322, -0.06]]}]
+        fx: [{k: cabin35, z: back, fog: [[0, 0], [{word: руки}, 0.5, 1.2], [{word: где, edge: end, shift: 0.7}, 0.85, 0.8]], lights: 1}, {k: sweep35, a: 0.15}, {k: dive35c, a: [178, 176], b: [147, 212], t: 0.0, d: 0.2}, {k: bubble35q, who: di, r: 4.6}, {k: eyes35q, who: ar, d: 0.5}, {k: puffs35c, at: ar.shoulderR, follow: 1, fromT: {word: А, shift: 0.1}, untilT: {word: где, edge: end, shift: 0.1}}, {k: puffs35c, at: ar.shoulderL, follow: 1, fromT: {word: А, shift: 0.1}, untilT: {word: где, edge: end, shift: 0.1}}]
+    sfx:
+      - {sound: 'ghost appears, hollow airy whoosh', level: 10.0}
+      - {sound: empty steel armour collapses into pieces on a train floor, at: {word: где, edge: end, shift: 0.15}, level: 7.0}
+  # 11. LOOK: Деталь. Рука Ли Яо лежит на колене, все пальцы белые. Указательный приподнимается, как голова змеи.
+  - text: "Правая рука проснулась первой."
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s10
+      params:
+        cam: [[0, {x: 132, y: 224, z: 1.72}], [0.02, {x: 131, y: 226, z: 1.86}, 0.45, o], [0.5, {x: 126, y: 221, z: 2.4}, 0.26], [{word: Правая, shift: 0.18}, {x: 130, y: 252, z: 4.5}, 0.34]]
+        cast:
+          - {id: master, as: head, emo: sad, look: [[0, cam], [0.34, ly.handR]], emos: [[0.38, shock, 0.1]], way: [[0.62, 172, 434, 0.27], [0.8, 172, 482, 0.27]]}
+          - {id: armor_noarms, as: ar}
+          - {id: liyao_vet, as: ly, armR: [[0.1, k_rest35cN, 0.3], [{word: Правая, shift: 0.02}, k_tw4_35cN, 0.09], [{word: Правая, shift: 0.18}, k_tw3_35cN, 0.09], [{word: Правая, shift: 0.33}, k_tw2_35cN, 0.09], [{word: Правая, shift: 0.47}, k_rest35cN, 0.1]]}
+          - {id: ding_lingdang, as: di}
+        fx: [{k: spot35q, z: front, at: ly.handR, follow: 1, r: 17, t: 0.55, fade: 0.35, a: 0.42, g: 0.9}]
+        then:
+          - at: {word: рука, shift: 0.1}
+            place: train_night
+            blur: 1
+            fg: false
+            motes: 0
+            cam: [[0, {x: 135, y: 221, z: 1}], [{word: рука, shift: 0.12}, {x: 135, y: 215, z: 1.12}, 0.5], [{word: проснулась, shift: 0.15}, {x: 156, y: 206, z: 1.42}, 0.5], [{word: первой, edge: end, shift: 0.0}, {x: 160, y: 196, z: 1.55}, 0.5]]
+            cast:
+              - {id: liyao_vet, as: ly, x: 96, gy: 512, s: 0.72, dir: 1, nosword: 1, noshadow: 1, soft: 1.0, emo: sleep, pose: hang35, poses: [[{word: рука}, hangb35c, 0.7], [{word: первой}, hang35, 0.7]]}
+            fx: [{k: glass35, z: back, p: 0, fog: 1, dark: 0.78, lights: 0.45}, {k: glint, x: 204, y: 186, w: 5, h: 5, n: 2, fromT: {word: первой, shift: 0.05}, untilT: {word: первой, shift: 0.5}}]
+            props: [{k: wakehand35q, ord: 950, sh: [[0, rest35c, 0], [{word: рука, shift: 0.16}, coil35c, 0.2], [{word: проснулась, shift: 0.0}, snake35c, 0.34], [{word: первой, shift: -0.02}, snaker35c, 0.24], [{word: первой, edge: end, shift: 0.0}, snakeup35c, 0.2]], sway: [[0, 0], [{word: проснулась, shift: 0.3}, 1, 0.3], [{word: первой, edge: end, shift: 0}, 0.25, 0.2]], frost: [[0, 0], [{word: рука}, 1, 1.4]]}]
+    sfx:
+      - {sound: 'cold breath behind the ear, ice creaks', at: {word: Правая, shift: -0.16}, level: 9.0}
+  # 12. LOOK: Общий. Двое спят. Рука сама поднимается с колена и тянется к запотевшему стеклу. Меч у ног Дин Линдан рычит на неё.
+  - text: "Малыш! Рука! Опять рука!"
+    speaker: master
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s12
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        cam: [[0, {x: 131, y: 247, z: 1.42}], [0.02, {x: 132, y: 246, z: 1.5}, 1.1, o], [{word: Рука, shift: -0.12}, {x: 142, y: 232, z: 1.72}, 0.34], [{word: Опять, shift: -0.05}, {x: 150, y: 206, z: 2.0}, 0.34], [{word: рука, nth: 2, shift: -0.02}, {x: 154, y: 178, z: 2.7}, 0.3]]
+        cast:
+          - {id: armor_noarms, as: ar, x: 184, gy: 330, s: 0.285, dir: -1, noshadow: 1, ord: 350, pose: loomup35c, fall: -3}
+          - {id: master, as: head, ghost: {c: "#c9cdf6", k: 0.34}, clip: [96, 80, 190, 238], way: [[0, 178, 434, 0.27], [0.18, 196, 398, 0.27], [{word: Опять, shift: -0.05}, 196, 398, 0.27], [{word: Опять, shift: 0.12}, 200, 386, 0.27], [{word: рука, nth: 2, shift: 0.0}, 200, 386, 0.27], [{word: рука, nth: 2, shift: 0.18}, 202, 364, 0.27]], dir: -1, ord: 325, emo: shout, look: ly.handR, pose: up2, poses: [[{word: Рука, shift: -0.1}, stand+backN+pointF, 0.16], [{word: Рука, edge: end, shift: 0.05}, stand+flail35cN+flail35cF, 0.2], [{word: рука, nth: 2, shift: 0.0}, stand+headN+headF, 0.18]], acts: [[{word: Малыш, shift: 0.15}, hop], [{word: Опять, shift: 0.1}, hop]], emos: [[{word: рука, nth: 2, shift: 0.05}, fear, 0.14]]}
+          - {id: liyao_vet, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, ord: 330, emo: sleep, pose: hang35+k_snakeup35cN, poses: [[0.5, hangb35c+k_snakeup35cN, 0.6], [1.3, hang35, 0.7], [{word: рука, nth: 2, shift: -0.05}, pull35c, 0.3]], armR: [[0, k_snakeup35cN, 0.05], [{word: Малыш, shift: 0.15}, up1_35cN, 0.34], [{word: Рука, shift: 0.05}, up2_35cN, 0.36], [{word: Опять, shift: -0.05}, up3_35cN, 0.36], [{word: рука, nth: 2, shift: 0.05}, touch35cN, 0.2]]}
+          - {id: ding_lingdang, as: di, x: 52, gy: 318, s: 0.27, dir: 1, noshadow: 1, nosword: 1, emo: sleep, ord: 340, pose: onhim35, poses: [[0.55, onhimb35c, 0.6], [1.35, onhim35, 0.7], [2.2, onhimb35c, 0.6], [3.0, onhim35, 0.7]]}
+        props:
+          - {k: sword, name: sword, ord: 345, s: 0.3, glow: 0, untilT: {word: Рука, shift: 0.05}, way: [[0, 66, 322, -0.06]]}
+          - {k: sword, name: swordg, ord: 345, s: 0.3, glow: 0.5, growl: 1, fromT: {word: Рука, shift: 0.05}, untilT: {word: Рука, shift: 0.62}, way: [[{word: Рука, shift: 0.05}, 66, 322, -0.06], [{word: Рука, shift: 0.17}, 66, 315, -0.19], [{word: Рука, shift: 0.46}, 66, 315, -0.19], [{word: Рука, shift: 0.6}, 66, 322, -0.06]]}
+          - {k: sword, name: swordl, ord: 345, s: 0.3, glow: 0, fromT: {word: Рука, shift: 0.62}, way: [[0, 66, 322, -0.06]]}
+        fx: [{k: cabin35, z: back, fog: 1, dark: 0.55, p: 0, lights: 0.5}, {k: sweep35, a: 0.12}, {k: bubble35q, who: di, r: 4.6}, {k: spot35q, z: front, at: ly.handR, follow: 1, r: 24, a: [[0, 0.1], [{word: Малыш, shift: 0.15}, 0.3, 0.4], [{word: Рука}, 0.5, 0.4], [{word: рука, nth: 2, shift: 0.2}, 0.35, 0.4]], g: [[0, 0.5], [{word: Малыш, shift: 0.15}, 0.8, 0.4], [{word: Рука}, 1, 0.3], [{word: рука, nth: 2, shift: 0.24}, 0.4, 0.3]]}, {k: rime35q, z: front, at: ly.handR, follow: 1, a: [[0, 0.6], [{word: Рука}, 1, 0.3]]}, {k: dot35c, x: 164, y: 163, t: {word: рука, nth: 2, shift: 0.24}}]
+    sfx:
+      - {sound: 'small metal dog growls, blade vibrates', at: {word: Рука, shift: 0.05}, level: 8.0}
+  # 13. LOOK: Общий, главный кадр. Железная дверь ползёт внутрь коридора, из щели бьёт белый свет. Старик упёрся в неё спиной, раскинул руки, ноги скользят по полу.
+  - text: "Назад! Не пущу!"
+    speaker: master
+    kind: screen
+    place: corridor
+    visual:
+      template: stage2
+      shot: s13
+      params:
+        season: {icon: {glow: 1, flare: [[0, 0.4], [0.1, 0.1, 0.3], [{word: Назад, edge: end}, 0.9, 0.2], [{word: Не}, 0.4, 0.3], [{word: пущу, shift: 0.28}, 1, 0.24]]}}
+        place: corridor
+        fg: false
+        bgzoom: 1
+        motes: 0
+        light: door35d
+        cam: [[0, {x: 131, y: 167, z: 1.62}], [0.01, {x: 131, y: 164, z: 1.72}, 0.7], [{word: Назад, edge: end, shift: -0.02}, {x: 132, y: 152, z: 1.98}, 0.35], [{word: Не, shift: 0.0}, {x: 128, y: 153, z: 2.04}, 0.45, io], [{word: пущу, shift: 0.24}, {x: 149, y: 138, z: 2.86}, 0.28, io], [{word: пущу, shift: 0.54}, {x: 149.5, y: 138, z: 2.94}, 0.4, l]]
+        cast:
+          - {id: master, as: ghost, x: 146, gy: 290, s: 0.23, dir: 1, nosword: 1, noshadow: 1, ord: 300, look: cam, emo: grit, emos: [[{word: Назад, shift: -0.05}, shout, 0.1], [{word: Назад, edge: end}, pain, 0.12], [{word: Не, shift: -0.1}, rage, 0.1], [{word: пущу}, shout, 0.1], [{word: пущу, edge: end, shift: -0.05}, grit, 0.12]], pose: holda35d, poses: [[{word: Назад, shift: -0.1}, holdb35d, 0.2], [{word: Назад, edge: end}, holdc35d, 0.22], [{word: Не, shift: -0.08}, holdd35d, 0.2], [{word: пущу, shift: 0.29}, holde35r, 0.26]]}
+        props:
+          - {k: door35d, ord: 50, open: &open [[0, 0.30], [0.01, 0.44, 0.16], [{word: Назад, shift: -0.06}, 0.20, 0.24], [{word: Назад, edge: end, shift: -0.02}, 0.62, 0.22], [{word: Не, shift: -0.05}, 0.47, 0.3], [{word: пущу, shift: 0.28}, 0.74, 0.26]], grip: [{word: Не, shift: 0.02}, {word: Не, shift: 0.09}, {word: Не, shift: 0.16}, {word: Не, shift: 0.23}], gripv: 0.10, gripk: 1.0, claw: [{word: пущу, shift: 0.26}, 0.3]}
+        fx:
+          - {k: burst35d, open: *open, v: [[0, 1], [{word: Назад, shift: -0.06}, 0.8, 0.2], [{word: Назад, edge: end, shift: -0.02}, 1.5, 0.15], [{word: Не}, 1.05, 0.4], [{word: пущу, shift: 0.28}, 1.6, 0.24]]}
+          - {k: skid35d, who: ghost, t0: 0.02}
+    sfx:
+      - {sound: 'huge iron door grinds open, an old man strains', level: 7.0}
+  # 14. LOOK: Деталь во весь кадр: палец ведёт по запотевшему стеклу. Круг. В круге Африка. Слева обе Америки. Сквозь линии видна ночь.
+  - text: "Вот так… и вот так…"
+    speaker: double
+    pause_after: 1.0
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s14
+      params:
+        season: {icon: {glow: 1, flare: 0}}
+        place: train_night
+        blur: 1
+        cam: [[0, {x: 138, y: 214, z: 1.03}], [0.02, {x: 140, y: 210, z: 1.16}, 2.6]]
+        fg: false
+        motes: 0
+        cast: []
+        fx:
+          - {k: glass35, z: back, cx: 142, cy: 200, r: 90, run: 1, breath: 1, bx: 40, by: 330, br: 70, p: [[0, 0.32], [0, 1, 0.5], [{word: и, shift: -0.12}, 1.62, 0.5], [{word: так, nth: 2, shift: -0.16}, 2, 0.4], [{word: так, nth: 2, edge: end, shift: 0.02}, 2.35, 0.72]]}
+        props:
+          - {k: writer35a, cx: 142, cy: 200, r: 90, p: [[0, 0.32], [0, 1, 0.5], [{word: и, shift: -0.12}, 1.62, 0.5], [{word: так, nth: 2, shift: -0.16}, 2, 0.4], [{word: так, nth: 2, edge: end, shift: 0.02}, 2.35, 0.72]], size: 200}
+    sfx:
+      - {sound: 'finger squeaks on wet glass, slowly', level: 8.0}
+  # 15. LOOK: Общий, снаружи. Вагон гремит вплотную к нам, горит одно окно во весь кадр. На стекле недорисованная планета, за ней два спящих силуэта. Окно уносится в темноту.
+  - text: "Малыш, подъём! Держу еле-еле!"
+    speaker: master
+    pause_after: 0.4
+    kind: screen
+    place: rails
+    visual:
+      template: stage2
+      shot: s15
+      params:
+        season: {icon: {glow: 1, flare: 0.5}}
+        place: rails
+        fg: false
+        motes: 0
+        cam: [[0, {x: -520, y: 200, z: 1.7}], [0.004, {x: 124, y: 200, z: 1.7}, 0.5, o2], [0.5, {x: 134, y: 200, z: 1.72}, 0.8, io], [{word: подъём, shift: -0.06}, {x: 135, y: 186, z: 2.0}, 0.22, io], [{word: подъём, shift: 0.2}, {x: 136, y: 185.5, z: 2.05}, 1.0, l], [{word: еле-еле, shift: 0.0}, {x: 136, y: 183, z: 2.12}, 0.6, io], [{word: еле-еле, edge: end, shift: -0.05}, {x: 250, y: 200, z: 1.8}, 0.13, i2], [{word: еле-еле, edge: end, shift: 0.08}, {x: 700, y: 200, z: 1.7}, 0.32, l]]
+        cast:
+          - {id: ding_lingdang, as: di, x: 214, gy: 318, s: 0.27, dir: -1, noshadow: 1, nosword: 1, silh: "#2c4596", soft: 0.6, a: 0.95, clip: [69, 124, 132, 138], ord: 100, pose: out235d, emo: sleep, poses: [[0.5, out235d+hr=0.68, 0.36], [{word: Малыш, shift: 0.25}, out235d, 0.36], [{word: подъём, shift: -0.03}, out235d+hr=0.30+cr=0.28, 0.13], [{word: подъём, shift: 0.18}, out235d+hr=0.98+cr=0.46, 0.24], [{word: Держу, shift: 0.1}, out235d+hr=1.05+cr=0.60, 0.7]], armR: [[{word: Держу, shift: -0.24}, slap035eN, 0.2], [{word: Держу, shift: 0.14}, slap135eN, 0.8]]}
+          - {id: liyao_vet, as: ly0, x: 136.7, gy: 330, s: 0.28, dir: 1, noshadow: 1, nosword: 1, silh: "#c4dcff", soft: 0.4, a: 0.97, clip: [69, 124, 132, 138], ord: 108, pose: dozea35r, emo: sleep, poses: &p15r [[0.45, dozea35r+hr=1.24+cr=0.36, 0.45], [{word: Малыш, shift: 0.3}, dozea35r, 0.34], [{word: подъём, shift: -0.03}, dozea35r+hr=0.30+cr=0.12, 0.13], [{word: подъём, shift: 0.15}, dozea35r+hr=1.42+cr=0.46, 0.2], [{word: подъём, shift: 0.42}, dozea35r, 0.3], [{word: Держу, shift: 0.12}, dozea35r+hr=1.26+cr=0.42, 0.5], [{word: еле-еле, shift: 0.2}, dozea35r+hr=1.12+cr=0.34, 0.4], [{word: еле-еле, shift: 0.62}, dozea35r+hr=1.3+cr=0.44, 0.4]], armR: &a15r [[0, J035rN, 0.05], [{word: Малыш, shift: -0.16}, L035rN, 0.07], [{word: Малыш, shift: -0.07}, J135rN, 0.07], [{word: Малыш, shift: 0.1}, L135rN, 0.07], [{word: Малыш, shift: 0.19}, J235rN, 0.07], [{word: Малыш, shift: 0.36}, L235rN, 0.07], [{word: Малыш, shift: 0.45}, J335rN, 0.07], [{word: подъём, shift: -0.05}, L335rN, 0.07], [{word: подъём, shift: 0.04}, J435rN, 0.07], [{word: подъём, shift: 0.24}, L435rN, 0.07], [{word: подъём, shift: 0.33}, J535rN, 0.07], [{word: подъём, shift: 0.5}, L535rN, 0.07], [{word: подъём, shift: 0.59}, J635rN, 0.07], [{word: Держу, shift: -0.08}, L635rN, 0.07], [{word: Держу, shift: 0.01}, J735rN, 0.07], [{word: еле-еле, shift: -0.04}, L735rN, 0.07], [{word: еле-еле, shift: 0.05}, J835rN, 0.07], [{word: еле-еле, shift: 0.18}, L835rN, 0.07], [{word: еле-еле, shift: 0.27}, J935rN, 0.07], [{word: еле-еле, shift: 0.4}, L935rN, 0.07], [{word: еле-еле, shift: 0.49}, J1035rN, 0.07], [{word: еле-еле, shift: 0.58}, L1035rN, 0.07], [{word: еле-еле, shift: 0.67}, J1135rN, 0.07]]}
+          - {id: liyao_vet, as: ly, x: 138, gy: 330, s: 0.28, dir: 1, noshadow: 1, nosword: 1, silh: "#0f1a52", soft: 0.4, a: 0.97, clip: [69, 124, 132, 138], ord: 110, pose: dozea35r, emo: sleep, poses: *p15r, armR: *a15r}
+        props:
+          - {k: whitehand35r, who: ly, ord: 120}
+        fx:
+          - {k: traincar35d, z: back, cx: 105, cy: 187, r: 31, p: [[0, 2.35], [{word: Малыш, shift: -0.06}, 2.46, 0.08], [{word: Малыш, shift: 0.2}, 2.56, 0.08], [{word: Малыш, shift: 0.46}, 2.66, 0.08], [{word: подъём, shift: 0.05}, 2.8, 0.08], [{word: подъём, shift: 0.34}, 2.88, 0.08], [{word: подъём, shift: 0.6}, 2.96, 0.08], [{word: Держу, shift: 0.02}, 3.04, 0.08], [{word: еле-еле, shift: 0.06}, 3.07, 0.08], [{word: еле-еле, shift: 0.28}, 3.1, 0.08], [{word: еле-еле, shift: 0.5}, 3.13, 0.08], [{word: еле-еле, shift: 0.68}, 3.16, 0.08]], dark: [[0, 0], [{word: еле-еле, shift: 0.36}, 0.95, 0.03], [{word: еле-еле, shift: 0.46}, 0.15, 0.04], [{word: еле-еле, shift: 0.56}, 1, 0.03], [{word: еле-еле, shift: 0.64}, 0, 0.05]]}
+          - {k: palmtrack35e, z: back, s: 1.25, x: 177, y0: 140, t: {word: Держу, shift: -0.05}, y: [[0, 140], [{word: Держу, shift: 0.14}, 188, 0.8]], untilT: {word: еле-еле, edge: end, shift: 0.1}}
+          - {k: wake35d, a: 0.42, b: {word: еле-еле, edge: end, shift: 0.02}}
+          - {k: wsparks35e, ts: [0.5, {word: Малыш, shift: 0.1}, {word: Малыш, shift: 0.42}, {word: Держу, shift: 0.2}, {word: еле-еле, shift: 0.2}]}
+          - {k: tap35e, cx: 105, cy: 187, r: 31, ps: [2.46, 2.56, 2.66, 2.8, 2.88, 2.96, 3.04, 3.07, 3.1, 3.13, 3.16], ts: [{word: Малыш, shift: -0.01}, {word: Малыш, shift: 0.25}, {word: Малыш, shift: 0.51}, {word: подъём, shift: 0.1}, {word: подъём, shift: 0.39}, {word: подъём, shift: 0.65}, {word: Держу, shift: 0.07}, {word: еле-еле, shift: 0.11}, {word: еле-еле, shift: 0.33}, {word: еле-еле, shift: 0.55}, {word: еле-еле, shift: 0.73}]}
+          - {k: bubble35c, at: ly.mouth, follow: 1, dx: 5, dy: 2, r: 6.8, p: 1.1, untilT: {word: подъём, shift: -0.02}}
+          - {k: pop35e, at: ly.mouth, t: {word: подъём, shift: -0.02}, r: 6.8, dx: 5, dy: 2}
+          - {k: bubble35c, at: ly.mouth, follow: 1, dx: 5, dy: 2, r: 6.8, p: 1.1, t0: -2.0, fromT: {word: подъём, shift: 0.62}, untilT: {word: еле-еле, edge: end, shift: 0.1}}
+          - {k: gone35r, t0: {word: еле-еле, edge: end, shift: 0.16}, d: 0.12}
+          - {k: pole35e, d: 0.09, ts: [0.76, {word: подъём, shift: -0.07}, {word: подъём, shift: 0.48}, {word: Держу, shift: 0.12}, {word: еле-еле, shift: 0.10}]}
+    sfx:
+      - {sound: 'train thunders past very close, wheels and wind', level: 7.0}
+      - {sound: 'finger squeaks on wet glass, slowly', at: {word: Держу, shift: -0.05}, level: 10.0, dur: 1.0}
+  # 16. LOOK: Крупно. Лицо деда. Из щели за его спиной медленно выходит белая рука и ложится ему на плечо.
+  - text: "Он сильнее меня…"
+    speaker: master
+    pause_after: 0.6
+    kind: screen
+    place: corridor
+    visual:
+      template: stage2
+      shot: s16
+      params:
+        season: {icon: {glow: 1, flare: [[0, 0.7], [{word: меня, shift: -0.1}, 1, 0.3]]}}
+        place: corridor
+        fg: false
+        bgzoom: 1
+        motes: 0
+        light: door35d
+        cam: [[0, "close:ghost", 0, io, {k: 0.44, dx: 74, dy: -34}], [0.01, "close:ghost", 0.75, io, {k: 0.50, dx: 74, dy: -32}], [{word: сильнее, shift: 0.05}, "close:ghost", 0.5, io, {k: 0.66, dx: 66, dy: -24}], [{word: меня, shift: 0.0}, "close:ghost", 0.5, io, {k: 0.82, dx: 58, dy: -16}]]
+        cast:
+          - {id: master, as: ghost, x: 146, gy: 290, s: 0.23, dir: 1, nosword: 1, noshadow: 1, ord: 300, stare: {word: меня, shift: 0.1}, look: [[0, cam], [{word: сильнее, shift: 0.2}, [-0.5, 0.1], 0.2], [{word: меня, shift: 0.1}, [-1, 0.55], 0.14]], emo: pain, emos: [[{word: Он, shift: -0.05}, grit, 0.12], [{word: сильнее, shift: 0.15}, fear, 0.15], [{word: меня, shift: 0.05}, shock, 0.12]], pose: holdf35d+press35rN, poses: [[0.12, holdg35d+press35rN, 0.2], [{word: сильнее, shift: -0.08}, holdf35d+press35rN, 0.24], [{word: меня, shift: -0.05}, holde35d+pressb35rN, 0.16]]}
+        props:
+          - {k: door35d, ord: 50, open: &op16 [[0, 0.70], [0.1, 0.80, 0.25], [{word: сильнее, shift: -0.08}, 0.72, 0.3], [{word: меня, shift: -0.05}, 0.82, 0.4]]}
+          - {k: overhand35r, who: ghost.shoulderN, dx: -4, dy: 0, ord: 400, come: [[0, -0.75], [0.10, 0.30, 0.6], [{word: сильнее, shift: 0.1}, 1, 0.5]], land: [{word: меня, shift: -0.12}, {word: меня, shift: 0.0}, {word: меня, shift: 0.12}, {word: меня, shift: 0.24}]}
+        fx:
+          - {k: burst35d, open: *op16, v: [[0, 0.9], [{word: сильнее, shift: 0.05}, 0.7, 0.5]]}
+          - {k: sweat35d, who: ghost}
+    sfx:
+      - {sound: 'cold breath behind the ear, ice creaks', level: 8.0}
+  # 17. LOOK: Три кадра, все во весь экран. Планета готова, чистая и целая: Земля, Африка и обе Америки. Палец перечёркивает её крест-накрест, по линиям, как слёзы, текут капли. Под планетой в полной тишине буква за буквой появляется слово «УНИЧТОЖИТЬ». Готовое слово стоит секунду.
+  - text: "А теперь — вот так."
+    speaker: double
+    pause_after: 4.6
+    cuts: 2
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s17
+      params:
+        season: {icon: {glow: 1, flare: 0}}
+        place: train_night
+        blur: 1
+        cam: [[0, {x: 135, y: 221, z: 1.0}], [0.02, {x: 135, y: 221, z: 1.03}, 4.2]]
+        fg: false
+        motes: 0
+        cast: []
+        fx:
+          - {k: glass35, z: back, cx: 145, cy: 174, r: 78, word: [-0.22, 1.15, 0.5, 2.3], ww: 1.12, run: 1, runw: 1, nail: 1, lights: [[0, 1], [{word: так, edge: end, shift: 1.2}, 0.45, 0.3]], hit: [{word: так, edge: end}, 3.58], p: [[0, 3.8], [0, 4, 0.5]], x: [[0, 0], [{word: так, edge: end, shift: 0.1}, 1, 0.45], [{word: так, edge: end, shift: 0.75}, 2, 0.45]], wl: [{word: так, edge: end, shift: 1.4}, 1.9]}
+          - {k: frost35a, t: {word: так, edge: end}, after: 3.58, dur: 1.2}
+        props:
+          - {k: writer35a, cx: 145, cy: 174, r: 78, word: [-0.22, 1.15, 0.5, 2.3], p: [[0, 3.8], [0, 4, 0.5]], x: [[0, 0], [{word: так, edge: end, shift: 0.1}, 1, 0.45], [{word: так, edge: end, shift: 0.75}, 2, 0.45]], wl: [{word: так, edge: end, shift: 1.4}, 1.9], size: 185, cold: 1, out: 1}
+    sfx:
+      - {sound: 'nail screeches on glass, two long strokes', at: {word: так, edge: end, shift: 0.1}, level: 7.0}
+      - {sound: 'finger squeaks on wet glass, slowly', at: {word: так, edge: end, shift: 1.4}, level: 8.0}
+      - {sound: 'single deep dramatic hit, low boom', at: {word: так, edge: end, shift: 3.6}, level: 8.0}
+  # 18. LOOK: Средний. Ли Яо открывает один глаз и смотрит на стекло. Дин Линдан храпит у него на плече.
+  - text: "М-м… Сторож, это ты рисовала?"
+    speaker: li_yao
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s17
+      params:
+        cam: [[{word: "М-м", shift: -1.46}, {x: 134, y: 221, z: 1.10}, 0.1], [{word: "М-м", shift: -1.34}, {x: 133, y: 221, z: 1.13}, 1.4]]
+        then:
+          - at: {word: "М-м", shift: -0.25}
+            season: {icon: {k: door, glow: 1}}
+            place: train_night
+            fg: false
+            bgzoom: 1
+            motes: 0
+            cam: [[0, {x: 157, y: 187, z: 1.62}], [0.05, {x: 156, y: 185, z: 1.69}, 1.2], [{word: Сторож, shift: -0.26}, {x: 112, y: 188, z: 2.4}, 0.30, io], [{word: это, shift: -0.08}, {x: 147, y: 183, z: 1.56}, 0.36], [{word: рисовала, shift: -0.05}, {x: 149, y: 181, z: 1.62}, 0.5], [{word: рисовала, edge: end, shift: -0.40}, {x: 119, y: 200, z: 2.7}, 0.3, io], [{word: рисовала, edge: end, shift: -0.08}, {x: 119, y: 199, z: 2.82}, 0.5, l]]
+            cast:
+              - {id: liyao_vet, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, ord: 330, emo: sleep, pose: hang35+k_rest35cN, poses: [[{word: М-м, shift: -0.14}, yawn35c+k_rest35cN, 0.24], [{word: М-м, shift: 0.32}, turn35c+k_rest35cN, 0.24], [{word: Сторож, shift: -0.29}, turn35c+k_rest35cN+cr=0.17+hr=0.08, 0.08], [{word: Сторож, shift: -0.16}, side35c+cr=0.12, 0.12], [{word: Сторож, shift: -0.02}, side35c+cr=-0.10+hr=0.34, 0.08], [{word: Сторож, shift: 0.12}, side35c+cr=0.06, 0.14], [{word: Сторож, shift: 0.3}, side35c+cr=-0.08+hr=0.32, 0.08], [{word: Сторож, shift: 0.44}, side35c+k_rest35cN, 0.2], [{word: это, shift: 0.0}, turn35c+k_rest35cN, 0.3], [{word: рисовала, shift: 0.05}, side35c+k_rest35cN+cr=0.06, 0.24], [{word: рисовала, edge: end, shift: -0.42}, own35e, 0.26], [{word: рисовала, edge: end, shift: 0.12}, own35e+hr=0.22+cr=0.09, 0.3]], armR: [[0, k_rest35cN, 0.05], [{word: Сторож, shift: -0.18}, nudge0_35eN, 0.13], [{word: Сторож, shift: -0.03}, nudge1_35eN, 0.08], [{word: Сторож, shift: 0.12}, nudge0_35eN, 0.13], [{word: Сторож, shift: 0.29}, nudge1_35eN, 0.08], [{word: Сторож, shift: 0.46}, k_rest35cN, 0.26], [{word: рисовала, edge: end, shift: -0.44}, fing35eN, 0.26], [{word: рисовала, edge: end, shift: 0.1}, fingb35eN, 0.3]], armL: [[0, kneeF, 0.05], [{word: ты, shift: -0.12}, pointF, 0.2], [{word: рисовала, edge: end, shift: -0.44}, kneeF, 0.3]], emos: [[{word: М-м, shift: -0.12}, yawn35c, 0.12], [{word: М-м, shift: 0.36}, peek35c, 0.14], [{word: рисовала, shift: 0.05}, peeksmile35c, 0.2], [{word: рисовала, edge: end, shift: -0.36}, puzzle35e, 0.16], [{word: рисовала, edge: end, shift: 0.12}, tiredsmile35e, 0.24]], look: [[0, down], [{word: М-м, shift: 0.3}, [0.95, -0.25]], [{word: Сторож, shift: -0.18}, [-0.8, 0.6]], [{word: это, shift: -0.0}, [0.9, -0.4]], [{word: рисовала, shift: 0.0}, [-0.8, 0.5]], [{word: рисовала, edge: end, shift: -0.38}, ly.handR]]}
+              - {id: armor_noarms, as: ar, x: 184, gy: 330, s: 0.285, dir: -1, noshadow: 1, ord: 350, pose: loomup35c, fall: -3}
+              - {id: ding_lingdang, as: di, x: 39, gy: 318, s: 0.27, dir: 1, noshadow: 1, nosword: 1, emo: sleep, ord: 340, pose: back35c, poses: [[{word: М-м, shift: 0.1}, backb35c, 0.5], [{word: Сторож, shift: -0.48}, onarm35c+cr=0.86, 0.17], [{word: Сторож, shift: -0.29}, onarmb35c, 0.12], [{word: Сторож, shift: 0.03}, bump35e, 0.09], [{word: Сторож, shift: 0.17}, onarmb35c, 0.16], [{word: Сторож, shift: 0.36}, bump35e+cr=0.5, 0.08], [{word: Сторож, shift: 0.52}, low35e, 0.5], [{word: это, shift: 0.5}, lowb35e, 0.6], [{word: рисовала, shift: 0.1}, low35e, 0.7]], emos: [[{word: Сторож, shift: 0.04}, mumble35e, 0.08], [{word: Сторож, shift: 0.24}, mumbleb35e, 0.1], [{word: Сторож, shift: 0.4}, mumble35e, 0.08], [{word: Сторож, shift: 0.58}, mumbleb35e, 0.1], [{word: это, shift: 0.06}, mumble35e, 0.1], [{word: это, shift: 0.24}, sleep, 0.2]]}
+            fx: [{k: cabin35, z: back, fog: 1, p: 4, x: 2, w: 10, lights: 0.45}, {k: sweep35, a: 0.12}, {k: bubble35c, at: di.mouth, follow: 1, dx: 4, dy: -4, r: 4.6, untilT: {word: Сторож, shift: 0.02}}, {k: pop35e, at: di.mouth, dx: 8, dy: -3, r: 4.4, t: {word: Сторож, shift: 0.02}}, {k: bubble35c, at: di.mouth, follow: 1, dx: 4, dy: -3, r: 5.4, p: 1.5, fromT: {word: это, shift: 0.4}}, {k: drip35t, who: ly, floor: 297, untilT: {word: рисовала, edge: end, shift: -0.45}}, {k: drip35t, who: ly, p: 0.42, floor: 266, fromT: {word: рисовала, edge: end, shift: -0.14}}]
+            props: [{k: sword, name: sword, ord: 345, s: 0.3, glow: 0, way: [[0, 66, 322, -0.06]]}]
+    sfx:
+      - {sound: 'soft snoring, comic', level: 15.0}
+  # 19. LOOK: Из-за его плеча. Стекло во весь кадр: Земля, крест и слово под ней.
+  - text: "Уничтожить что? Нет такой планеты."
+    speaker: li_yao
+    pause_after: 0.6
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s19
+      params:
+        place: train_night
+        blur: 1
+        cam: [[0, {x: 135, y: 221, z: 1.0}], [0.02, {x: 135, y: 219, z: 1.05}, 1.1], [{word: Нет, shift: -0.12}, {x: 146, y: 200, z: 1.13}, 0.42, io], [{word: планеты, shift: 0.05}, {x: 151, y: 197, z: 1.21}, 1.0]]
+        fg: false
+        motes: 0
+        cast:
+          - {id: liyao_vet, as: ly, dir: away, way: [[0, 30, 1040, 0.86], [0.02, 30, 1040, 0.86], [0.30, 34, 930, 0.86], [{word: Уничтожить, edge: end, shift: 0.0}, 34, 934, 0.86], [{word: Нет, shift: -0.12}, 36, 926, 0.86], [{word: Нет, shift: 0.24}, 40, 812, 0.86]], nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, pose: stand, poses: [[0.1, stand+hr=0.18+cr=0.04, 0.24], [{word: Уничтожить, shift: 0.3}, stand+hr=0.30+cr=0.08, 0.3], [{word: "что", shift: 0.02}, stand+hr=-0.14+cr=0.02, 0.2], [{word: Нет, shift: -0.06}, stand+hr=-0.12+cr=0.02, 0.24], [{word: планеты, shift: -0.1}, stand+hr=0.16+cr=0.10, 0.25]], armR: [[{word: "что", shift: -0.06}, headN, 0.16], [{word: Нет, shift: 0.0}, tapoff35tN, 0.32], [{word: планеты, shift: -0.06}, tap35tN, 0.1], [{word: планеты, shift: 0.14}, tapoff35tN, 0.1], [{word: планеты, shift: 0.28}, tap35tN, 0.1]]}
+        fx:
+          - {k: glass35, z: back, cx: 152, cy: 160, r: 72, word: [-0.2, 1.15, 0.5, 2.3], ww: 1.12, run: 1, nail: 1, p: 4, x: 2, w: 10, lights: [[0, 0.8], [{word: планеты, edge: end, shift: 0.15}, 0, 0.3]], dark: [[0, 0], [{word: планеты, edge: end, shift: 0.15}, 0.45, 0.35]]}
+          - {k: read35t, z: back, cx: 152, cy: 160, r: 72, word: [-0.2, 1.15, 0.5, 2.3], t: {word: Уничтожить}, d: 0.54}
+          - {k: touch35a, z: back, t: [{word: планеты, shift: 0.0}, {word: планеты, shift: 0.34}], x: 192, y: 158, len: 50}
+  # 20. LOOK: Крупно. За окном пропали огни. Из тёмного стекла Ли Яо кто-то машет рукой.
+  - text: "Дед?.."
+    speaker: li_yao
+    pause_after: 0.5
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s20
+      params:
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        cam: [[0, {x: 147, y: 182, z: 1.6}], [0.05, {x: 147, y: 180, z: 1.7}, 0.9], [{word: Дед, edge: end, shift: 0.05}, {x: 144, y: 177, z: 1.86}, 0.8]]
+        cast:
+          - {id: liyao_vet, as: rf0, silh: "#8fc0ff", ord: 10, way: [[0, 187.8, 338.8, 0.29], [0.6, 169.8, 338.8, 0.29]], dir: -1, dirs: [], nosword: 1, noshadow: 1, clip: [36, 114, 198, 112], in: [0.12, 0.3], pose: stand+hangN+hangF, armR: [[0.25, waveF, 0.25]]}
+          - {id: liyao_vet, as: rf, silh: "#050920", ord: 11, way: [[0, 189, 340, 0.29], [0.6, 171, 340, 0.29]], dir: -1, dirs: [], nosword: 1, noshadow: 1, clip: [36, 114, 198, 112], in: [0.12, 0.3], pose: stand+hangN+hangF, armR: [[0.25, waveF, 0.25]]}
+          - {id: liyao_vet, as: ly, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, ord: 330, emo: tired, pose: turn35c+k_rest35cN, look: [[0, [0.9, -0.3]]], stare: 1, emos: [[{word: Дед, shift: -0.12}, awe, 0.12], [{word: Дед, edge: end, shift: 0.0}, grin, 0.16]], poses: [[{word: Дед, shift: -0.1}, up35+k_rest35cN, 0.2], [{word: Дед, edge: end, shift: -0.05}, turn35c+wave35cN, 0.24]]}
+          - {id: armor_noarms, as: ar, x: 184, gy: 330, s: 0.285, dir: -1, noshadow: 1, ord: 350, pose: loomup35c, fall: -3}
+          - {id: ding_lingdang, as: di, x: 44, gy: 318, s: 0.27, dir: 1, noshadow: 1, nosword: 1, emo: sleep, ord: 300, pose: back35c, poses: [[0.5, backb35c, 0.6], [1.3, back35c, 0.7]]}
+        fx: [{k: cabin35, z: back, fog: 1, p: 4, x: 2, w: 10, dark: [[0, 0.45], [0.02, 1, 0.3]], lights: 0, rings: 0}, {k: dim35c, a: [[0, 0.12], [0.02, 0.55, 0.3]]}]
+        props: [{k: sword, name: sword, ord: 345, s: 0.3, glow: 0, way: [[0, 66, 322, -0.06]]}, {k: onglass35t, ord: 100, veil: [[0, 0], [0.12, 0.20, 0.3]], line: [[0, 0], [0.12, 0.8, 0.3]], shine: 1, rings: 1}]
+    sfx:
+      - {sound: 'wheels fade, the sound goes away', level: 11.0}
+  # 21. LOOK: Крупно. Призрак деда стоит не в стекле, а за спиной у Ли Яо, и держится за сердце. В углу кадра маленькая железная дверь открыта настежь. Звук обрывается.
+  - text: "Малыш… Это не я."
+    speaker: master
+    pause_after: 0.8
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s20
+      params:
+        season: {icon: {k: door, glow: 1, open: [[0, 0.15], [{word: Это, shift: -0.05}, 1, 0.3]]}}
+        cam: [[0, {x: 144, y: 177, z: 1.88}], [{word: Малыш, shift: -0.06}, {x: 103, y: 170, z: 2.05}, 0.3], [{word: Это, shift: -0.14}, {x: 82, y: 171, z: 2.9}, 0], [{word: Это, shift: -0.12}, {x: 80, y: 170, z: 3.1}, 0.6, o], [{word: я, shift: -0.04}, {x: 161, y: 156, z: 3.2, push: 0}, 0], [{word: я, shift: 0.0}, {x: 160, y: 155, z: 3.3, push: 0}, 0.36, o]]
+        cast:
+          - {id: liyao_vet, as: rf0, way: [[0, 169.8, 338.8, 0.29], [{word: Это, shift: -0.23}, 169.8, 338.8, 0.29], [{word: Это, shift: -0.21}, 162.8, 364.8, 0.32]], armR: [[{word: Это, shift: -0.23}, hangN, 0.02]], poses: [[{word: Это, shift: -0.23}, near35a, 0.02]]}
+          - {id: liyao_vet, as: rf, way: [[0, 171, 340, 0.29], [{word: Это, shift: -0.23}, 171, 340, 0.29], [{word: Это, shift: -0.21}, 164, 366, 0.32]], armR: [[{word: Это, shift: -0.23}, hangN, 0.02]], poses: [[{word: Это, shift: -0.23}, near35a, 0.02]]}
+          - {id: ding_lingdang, as: di}
+          - {id: armor_noarms, as: ar}
+          - {id: master, as: ghost, ghost: {c: "#c9cdf6", k: 0.34}, x: 64, gy: 346, s: 0.285, dir: 1, ord: 325, in: [{word: Малыш, shift: -0.02}, 0.3], pose: stand+chestN+hangF, emo: fear, look: [[0, ly], [{word: Это, shift: 0.05}, rf]], poses: [[{word: Это, shift: -0.05}, stand+chestN+chestF, 0.2]]}
+          - {id: liyao_vet, as: ly, emo: grin, look: [[0, [0.9, -0.3]], [{word: Малыш, shift: 0.1}, [-0.9, 0.0]], [{word: Это, shift: 0.1}, [0.9, -0.3]]], stare: 1, emos: [[{word: Малыш, shift: 0.08}, awe, 0.14], [{word: Это, shift: 0.1}, fear, 0.2], [{word: я, shift: 0.0}, shock, 0.12]], poses: [[{word: Малыш, shift: 0.04}, turn35c+wavestop35cN, 0.14]]}
+        fx: [{k: smile35t, at: rf.mouth, follow: 1, t: {word: я, shift: 0.0}, d: 0.3, w: 7.6, h: 4, dx: 3, wide: 0.46}]
+    sfx:
+      - {sound: 'single deep dramatic hit, low boom', at: {word: я, edge: end, shift: 0.02}, level: 7.0, music_stop: true}
+  # 22. LOOK: Двое. Слева Ли Яо, он не улыбается и не дышит. Справа в стекле его отражение, оно улыбается и машет ему мокрым пальцем. После реплики плашка «КОНЕЦ ПЕРВОГО СЕЗОНА».
+  - text: "Спи до второго сезона."
+    speaker: double
+    pause_after: 1.8
+    kind: screen
+    place: train
+    visual:
+      template: stage2
+      shot: s22
+      params:
+        season: {icon: {k: door, glow: [[0, 1], [{word: сезона, edge: end, shift: 1.9}, 0.25, 0.5]], dim: [[0, 0], [{word: сезона, edge: end, shift: 1.9}, 0.9, 0.6]], open: 1, flare: [[0, 0.3], [{word: сезона, edge: end, shift: 0.3}, 1, 0.4], [{word: сезона, edge: end, shift: 1.9}, 0, 0.5]]}}
+        place: train_night
+        fg: false
+        bgzoom: 1
+        motes: 0
+        cam: [[0, {x: 160, y: 155, z: 3.3, push: 0}], [0.24, {x: 137, y: 190, z: 2.40}, 0.34, io], [0.62, {x: 137, y: 188, z: 2.50}, 1.6], [{word: сезона, edge: end, shift: 0.10}, {x: 132, y: 187, z: 2.74}, 0.30], [{word: сезона, edge: end, shift: 0.75}, {x: 137, y: 189, z: 2.50}, 0.9], [{word: сезона, edge: end, shift: 1.85}, {x: 143, y: 183, z: 2.95}, 1.5, o]]
+        cast:
+          - {id: liyao_vet, as: rfs0, silh: "#8fc0ff", ord: 11.5, x: 162.8, gy: 364.8, s: 0.32, dir: -1, nosword: 1, noshadow: 1, clip: [36, 114, 198, 112], a: [[0, 1], [0.06, 0, 0.2]], pose: near35a}
+          - {id: liyao_vet, as: rfs, silh: "#050920", ord: 12, x: 164, gy: 366, s: 0.32, dir: -1, nosword: 1, noshadow: 1, clip: [36, 114, 198, 112], a: [[0, 1], [0.10, 0, 0.26]], pose: near35a}
+          - {id: liyao_vet, as: rfb, silh: "#0b1546", ord: 10, x: 165, gy: 367, s: 0.32, dir: -1, nosword: 1, noshadow: 1, clip: [36, 114, 198, 112], a: 0.55, pose: near35a, poses: [[{word: сезона, edge: end, shift: 0.02}, near35a+cr=0.18, 0.25], [{word: сезона, edge: end, shift: 0.8}, near35a+hr=-0.10, 0.4]]}
+          - {id: liyao_mirror35a, as: rf, ord: 11, x: 164, gy: 366, s: 0.32, dir: -1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, light: mirror35a, clip: [36, 114, 198, 112], a: 0.86, talk: 1, emo: win35a, emos: [[{word: Спи, shift: -0.12}, kind35a, 0.16], [{word: сезона, edge: end, shift: 1.0}, win35a, 0.3]], look: [[0, [-0.9, 0.2]], [{word: сезона, edge: end, shift: 1.0}, cam]], pose: near35a, poses: [[{word: сезона, edge: end, shift: 0.02}, near35a+cr=0.18, 0.25], [{word: сезона, edge: end, shift: 0.8}, near35a+hr=-0.10, 0.4]], armL: [[{word: до, shift: -0.05}, wag35aN, 0.28], [{word: сезона, edge: end, shift: 0.06}, touch35tN, 0.18], [{word: сезона, edge: end, shift: 0.78}, wag35aN, 0.3]], lead: [[{word: сезона, edge: end, shift: 1.1}, eyes]]}
+          - {id: liyao_still35a, as: ly, ord: 330, x: 98, gy: 318, s: 0.27, dir: 1, nosword: 1, noshadow: 1, dead: {v: [1, 1, 1, 1, 1], k: white}, emo: still35a, emos: [[{word: сезона, edge: end, shift: 0.30}, sleep, 0.08]], look: [[0, rf], [{word: до, shift: 0.1}, rf.handL], [{word: сезона, edge: end, shift: -0.1}, rf.handL]], pose: turn35c+wavestop35cN, poses: [[0.16, turn35c+k_rest35cN, 0.4], [{word: сезона, edge: end, shift: 0.34}, hang35+k_rest35cN, 0.46]]}
+          - {id: armor_noarms, as: ar, x: 184, gy: 330, s: 0.285, dir: -1, noshadow: 1, ord: 350, pose: loomup35c, fall: -3}
+        fx: [{k: cabin35, z: back, fog: 1, p: 4, x: 2, w: 10, dark: 1, lights: 0, rings: 0}, {k: dim35c, a: [[0, 0.55], [0.04, 0.26, 0.3]]}, {k: smile35t, at: rf.mouth, follow: 1, t: -1, w: 7.6, h: 4, dx: 3, wide: 0.4, gone: 1.12}]
+        props:
+          - {k: onglass35t, ord: 100, veil: [[0, 0.20], [0.06, 0.13, 0.3]], line: [[0, 0.8], [0.06, 0.6, 0.3]], shine: 0.9, rings: 1, breath: [{word: Спи, shift: 0.05}, 133, 176, 12, 0.45], touch: [{word: сезона, edge: end, shift: 0.24}, 123, 178, 6]}
+          - {k: lastdark35t, ord: 900, who: rf, s: 0.48, a: [[0, 0], [{word: сезона, edge: end, shift: 1.85}, 1, 0.45]], blink: {word: сезона, edge: end, shift: 2.36}, wide: {word: сезона, edge: end, shift: 2.80}}
+        plates: [{t: {word: сезона, edge: end, shift: 1.12}, kind: title, y: 292, lines: ["КОНЕЦ", "ПЕРВОГО СЕЗОНА"], sizes: [84, 56]}]
+    sfx:
+      - {sound: 'deep calm low swell, held breath', level: 10.0}
+      - {sound: 'cold breath behind the ear, ice creaks', at: {word: сезона, edge: end, shift: 0.26}, level: 10.0}
+      - {sound: 'light is sucked into the chest, one deep heartbeat', at: {word: сезона, edge: end, shift: 1.8}, level: 9.0}

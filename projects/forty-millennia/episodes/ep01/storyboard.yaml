@@ -1,0 +1,1692 @@
+# Серия 1 «Мертвец в голове» (25.12.2026, вариант 2: призрак внутри с первой серии). Собрано из spec.py (tools/mkboard6.py); прежняя серия 1 — storyboard_v5.yaml
+id: ep01
+title: Мертвец в голове
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '35'
+- '100'
+- 40 000
+- Сорок тысяч
+scenes:
+- kind: screen
+  place: рельсы кристального поезда
+  speaker: master
+  text: Какой красивый дракон…
+  voice_direct: 'An ancient old man sees something wonderful for the first time in his life: hushed, enchanted, a childlike delight, a soft amused smile,
+    the last word trails off dreamily.'
+  sfx:
+  - sound: dragon train rushes closer, rails hum, the roar grows
+    level: 15.5
+  - sound: train horn blast close, a dragon roar
+    at:
+      word: дракон
+      edge: end
+      shift: 0.02
+    level: 9
+  visual:
+    template: kino
+    shot: rail
+    params:
+      scene: rails
+      frame0: -22
+      crash: 3.89
+      man:
+        x: 84
+        gy: 338
+        s: 0.335
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - delight
+        - - word: красивый
+            shift: 0.05
+          - looks
+          - delight
+          - 0.5
+- kind: screen
+  place: рельсы кристального поезда
+  speaker: li_yao
+  text: Дед, это поезд!
+  voice_direct: Screams at the top of his lungs in horror to warn an old man, very fast, voice cracks on «поезд».
+  voice_level: 2
+  pause_after: 0.55
+  sfx:
+  - sound: huge hit turns into ringing glass and light
+    at:
+      word: поезд
+      edge: end
+      shift: 0.05
+    level: 10.5
+  visual:
+    template: kino
+    shot: rail
+    params:
+      scene: rails
+      frame0: -22
+      crash: 3.89
+      man:
+        x: 84
+        gy: 338
+        s: 0.335
+        keys:
+        - - -9
+          - looks
+          - delight
+        - - word: это
+            shift: -0.05
+          - stand
+          - calm
+          - 0.2
+        - - word: поезд
+            shift: 0.05
+          - stand
+          - awe
+          - 0.12
+- kind: screen
+  place: под эстакадой
+  text: Вместо крови — бабочки.
+  voice_direct: Hushed astonishment, dark fairy tale. A low quiet start, a short pause, then lets the word «бабочки» shine with wonder.
+  voice_level: -0.5
+  sfx:
+  - sound: swarm of paper wings fluttering, tiny chimes
+    level: 13
+  - sound: crystal chime glissando, magic writing in the air
+    at: 0.35
+    level: 16
+  visual:
+    template: kino
+    params:
+      place: bridge
+      cast:
+      - id: liyao
+        nosword: true
+        x: 74
+        s: 0.27
+        gy: 327
+        keys:
+        - - -9
+          - looks
+          - awe
+      fx:
+      - k: passing
+        x0: 0
+        y0: 95
+        x1: 197
+        y1: 106
+        h: 27
+        t: -0.35
+        dur: 0.55
+        z: back
+      - k: burst
+        x: 112
+        y: 84
+        t: -0.1
+        n: 230
+        pw: 0.85
+        s0: 1.2
+        s1: 5
+        g: 9
+        dur: 2.6
+        z: back
+      - k: river
+        way:
+        - - 112
+          - 84
+        - - 176
+          - 104
+        - - 186
+          - 156
+        - - 128
+          - 186
+        - - 96
+          - 226
+        - - 84
+          - 258
+        t: 0.25
+        spread: 1.5
+        dur: 1.5
+        n: 210
+        w: 30
+        s0: 1.3
+        s1: 6.5
+        z: front
+      - k: river
+        way:
+        - - 112
+          - 84
+        - - 30
+          - 110
+        - - 20
+          - 170
+        - - 60
+          - 214
+        - - 80
+          - 256
+        t: 0.4
+        spread: 1.4
+        dur: 1.5
+        n: 110
+        w: 22
+        s0: 1.3
+        s1: 5
+        seed: 20
+        z: front
+      - k: orbit
+        x: 135
+        y: 400
+        r: 150
+        n: 10
+        s0: 8
+        s1: 17
+        seed: 31
+        flat: 0.4
+- kind: screen
+  place: под эстакадой
+  speaker: li_yao
+  text: Кыш! Кыш отсюда!
+  voice_direct: Waves off a swarm in comic panic, quick, disgusted and frightened, voice jumps up.
+  voice_level: 1
+  pause_after: 0.5
+  sfx:
+  - sound: wings flutter very close, angry swarm
+    level: 9
+  - sound: light is sucked into the chest, one deep heartbeat
+    at:
+      word: отсюда
+      edge: end
+      shift: -0.35
+    level: 8
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: mid
+      focus:
+      - 110
+      - 205
+      wind: 1.0
+      cast:
+      - id: liyao
+        nosword: true
+        x: 122
+        y: 452
+        s: 1.0
+        talk: true
+        goggles: 1
+        keys:
+        - - -9
+          - swat
+          - fear
+        - - word: отсюда
+            edge: end
+            shift: 0.35
+          - stand
+          - shock
+          - 0.16
+      fx:
+      - k: orbit
+        x: 132
+        y: 210
+        r: 118
+        n: 34
+        s0: 3
+        s1: 12
+        half: -1
+        z: back
+        v: 2.6
+      - k: orbit
+        x: 132
+        y: 210
+        r: 118
+        n: 34
+        s0: 3
+        s1: 13
+        half: 1
+        z: front
+        v: 2.6
+        untilT:
+          word: отсюда
+          edge: end
+          shift: 0.75
+      - k: river
+        way:
+        - - 290
+          - 60
+        - - 230
+          - 150
+        - - 190
+          - 262
+        - - 150
+          - 296
+        - - 134
+          - 300
+        t:
+          word: Кыш
+          nth: 2
+          shift: 0.2
+        spread: 1.2
+        dur: 0.7
+        n: 120
+        w: 44
+        s0: 3
+        s1: 11
+        ease: in
+        shrink: 0.3
+        seed: 12
+      - k: river
+        way:
+        - - -20
+          - 110
+        - - 30
+          - 200
+        - - 70
+          - 280
+        - - 112
+          - 300
+        - - 130
+          - 300
+        t:
+          word: Кыш
+          nth: 2
+          shift: 0.3
+        spread: 1.2
+        dur: 0.7
+        n: 110
+        w: 44
+        s0: 3
+        s1: 11
+        ease: in
+        shrink: 0.3
+        seed: 15
+      - k: heart
+        x: 131
+        y: 300
+        r: 70
+        t:
+          word: отсюда
+          shift: 0.1
+        in: 0.6
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: Хорошее тело. Беру.
+  voice_direct: 'Right behind the ear: a satisfied dark purr, like a buyer at a market who likes the goods. A pause, then a short, final, chilling «Беру»
+    with a smirk.'
+  pause_after: 0.25
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 13
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Беру
+      shift: -0.02
+    level: 9.5
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: close
+      focus:
+      - 90
+      - 170
+      dim: 0.25
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 420
+          a: 0.95
+          in:
+          - 0.0
+          - 0.35
+        x: 62
+        y: 702
+        s: 1.98
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - sly
+        - - word: Беру
+            shift: -0.1
+          - stand
+          - evil
+          - 0.2
+      - id: liyao
+        nosword: true
+        x: 186
+        y: 836
+        s: 1.62
+        light: ghostly
+        untilT:
+          word: Беру
+          shift: 0.02
+        keys:
+        - - -9
+          - stand
+          - freeze
+      - id: liyao_p
+        nosword: true
+        x: 186
+        y: 836
+        s: 1.62
+        light: ghostly
+        fromT:
+          word: Беру
+          shift: 0.02
+        blink: 1
+        keys:
+        - - -9
+          - stand
+          - shock
+      fx:
+      - k: breath
+        x: 248
+        y: 436
+        t: 0.1
+        every: 0.9
+      - k: orbit
+        x: 140
+        y: 300
+        r: 150
+        n: 16
+        s0: 4
+        s1: 12
+        seed: 9
+- kind: screen
+  place: под эстакадой
+  speaker: li_yao
+  text: Кто здесь?!
+  voice_direct: Startled, frightened, spins around, breathless, sharp rising question.
+  voice_level: 0.5
+  sfx:
+  - sound: quick turn on wet ground, three steps
+    at: 0.05
+    level: 11
+  visual:
+    template: kino
+    params:
+      place: bridge
+      cast:
+      - id: liyao
+        nosword: true
+        x: 104
+        s: 0.27
+        gy: 327
+        talk: true
+        keys:
+        - - -9
+          - ready
+          - fear
+        dirs:
+        - - -9
+          - 1
+        - - 0.22
+          - -1
+        - - 0.58
+          - 1
+      fx:
+      - k: orbit
+        x: 104
+        y: 230
+        r: 60
+        n: 14
+        s0: 1.5
+        s1: 4
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: Не вертись. Я внутри.
+  voice_direct: Amused and lazy, mocks the frightened boy; «внутри» is said slowly and with relish.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 9
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: two
+      focus:
+      - 110
+      - 200
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 330
+          in:
+          - 0.0
+          - 0.4
+        x: 74
+        y: 512
+        s: 1.32
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - scorn
+        - - word: Я
+            shift: -0.2
+          - stand
+          - sly
+          - 0.4
+      - id: liyao
+        nosword: true
+        x: 204
+        y: 506
+        s: 0.9
+        dir: -1
+        light: ghostly
+        keys:
+        - - -9
+          - fear
+          - shock
+        - - word: внутри
+            shift: 0.1
+          - fear
+          - fear
+      fx:
+      - k: orbit
+        x: 110
+        y: 220
+        r: 110
+        n: 18
+        s0: 3
+        s1: 9
+- kind: screen
+  place: поле сброса
+  speaker: master
+  text: Живёшь на свалке… Сирота…
+  voice_direct: Leafs through someone's memories, muttering to himself, bored and disappointed, a little contemptuous.
+  cuts: 1
+  sfx:
+  - sound: a page of memory turns, soft magic whoosh
+    level: 9
+  - sound: a page of memory turns, soft magic whoosh
+    at:
+      word: Сирота
+      shift: -0.25
+    level: 11
+  visual:
+    template: kino
+    params:
+      place: dump
+      fleet:
+        n: 5
+        s: 0.8
+        y: 60
+        h: 40
+        v: -6
+      cast:
+      - id: liyao
+        x: 128
+        s: 0.27
+        keys:
+        - - -9
+          - dig
+          - tired
+      fx:
+      - k: toss
+        x: 176
+        y: 308
+        t: 0
+        n: 8
+      - k: memory
+      - k: burst
+        x: 135
+        y: 220
+        t: -0.12
+        n: 90
+        pw: 1.9
+        s0: 4
+        s1: 22
+        dur: 0.9
+      then:
+        at:
+          word: Сирота
+          shift: -0.12
+        place: slab
+        wind: 1.3
+        cast:
+        - id: liyao
+          nosword: true
+          x: 118
+          s: 0.245
+          gy: 324
+          keys:
+          - - -9
+            - stand
+            - sad
+        fx:
+        - k: memory
+          seed: 6
+- kind: screen
+  place: школа Алый Нимб
+  speaker: master
+  text: Сила — тридцать пять процентов?!
+  voice_direct: 'Reads a number and cannot believe his eyes: starts bored, then shocked and offended, voice jumps up in disgust on «тридцать пять».'
+  sfx:
+  - sound: a page of memory turns, soft magic whoosh
+    level: 10
+  - sound: power counter runs and an error buzz
+    at: 0.02
+    level: 8
+  visual:
+    template: kino
+    params:
+      place: school
+      frame: mid
+      focus:
+      - 150
+      - 170
+      cast:
+      - id: liyao_s
+        x: 88
+        y: 462
+        s: 0.94
+        wind: 0.2
+        keys:
+        - - -9
+          - shrug
+          - worry
+      fx:
+      - k: gauge
+        x: 200
+        y: 112
+        r: 56
+        v: 0.35
+        label: СИЛА
+        t:
+          word: тридцать
+          shift: -0.5
+      - k: memory
+        seed: 9
+- kind: screen
+  place: школа Алый Нимб
+  speaker: master
+  text: У моей табуретки больше!
+  voice_direct: Grumpy comic outrage, an old master who is insulted by such poor goods, loud and juicy, stress on «табуретки».
+  voice_level: 1
+  sfx:
+  - sound: wooden stool bonk, comic
+    at:
+      word: табуретки
+      shift: 0.12
+    level: 10
+  visual:
+    template: kino
+    params:
+      place: school
+      frame: close
+      focus:
+      - 80
+      - 150
+      dim: 0.42
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 440
+        x: 112
+        y: 716
+        s: 1.8
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - rage
+      fx:
+      - k: gauge
+        x: 226
+        y: 58
+        r: 30
+        v: 0.35
+        t: -3
+- kind: screen
+  place: школа Алый Нимб
+  speaker: helian
+  text: Ты мусор! Знай своё место.
+  voice_direct: Icy contempt, spits out the word «мусор» loudly, then lazily, coldly puts him in his place.
+  voice_level: 0.5
+  cuts: 1
+  sfx:
+  - sound: a page of memory turns, soft magic whoosh
+    level: 13
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: мусор
+      shift: -0.05
+    level: 10
+  - sound: boys laugh mockingly, far echo of memory
+    at:
+      word: Знай
+      shift: -0.05
+    level: 14
+  visual:
+    template: kino
+    params:
+      place: school
+      frame: mid
+      focus:
+      - 190
+      - 150
+      cast:
+      - id: helian
+        x: 94
+        y: 470
+        s: 1.06
+        talk: true
+        wind: 0.5
+        keys:
+        - - -9
+          - akimbo
+          - scorn
+        - - word: Ты
+            shift: -0.1
+          - point
+          - cold
+          - 0.25
+      fx:
+      - k: memory
+        seed: 12
+      then:
+        at:
+          word: Знай
+          shift: -0.08
+        place: school
+        frame: two
+        focus:
+        - 135
+        - 190
+        cast:
+        - id: pupil_a
+          x: 46
+          y: 398
+          s: 0.7
+          gy: 300
+          keys:
+          - - -9
+            - point
+            - laugh
+        - id: pupil_b
+          x: 246
+          y: 412
+          s: 0.72
+          dir: -1
+          keys:
+          - - -9
+            - akimbo
+            - laugh
+        - id: helian
+          x: 196
+          y: 426
+          s: 0.94
+          dir: -1
+          talk: true
+          wind: 0.4
+          keys:
+          - - -9
+            - akimbo
+            - scorn
+        - id: liyao_s
+          x: 54
+          y: 556
+          s: 0.94
+          keys:
+          - - -9
+            - pant
+            - shame
+        fx:
+        - k: memory
+          seed: 15
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: И ты стерпел?!
+  voice_direct: Outraged disbelief, thunders like an offended king, voice jumps up at the end.
+  voice_level: 1.5
+  sfx:
+  - sound: angry gust with a deep thump
+    level: 8
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: mid
+      focus:
+      - 60
+      - 180
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 380
+        x: 128
+        y: 486
+        s: 1.18
+        talk: true
+        keys:
+        - - -9
+          - arms
+          - rage
+      fx:
+      - k: orbit
+        x: 135
+        y: 260
+        r: 150
+        n: 14
+        s0: 4
+        s1: 11
+      - k: lines
+        n: 26
+        r: 170
+        x: 135
+        y: 170
+- kind: screen
+  place: под эстакадой
+  speaker: li_yao
+  text: А что я мог?..
+  voice_direct: Quiet, ashamed, a lump in the throat, looks down, almost a whisper, the question dies away.
+  voice_level: -2.5
+  pause_after: 0.2
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: close
+      focus:
+      - 160
+      - 180
+      dim: 0.2
+      cast:
+      - id: liyao
+        nosword: true
+        x: 116
+        y: 712
+        s: 1.8
+        talk: true
+        light: ghostly
+        keys:
+        - - -9
+          - stand
+          - shame
+      fx:
+      - k: breath
+        x: 196
+        y: 286
+        t: 0.3
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: Тьфу. Слабак.
+  voice_direct: Spits with disgust, then a short contemptuous low verdict.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 15
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: mid
+      focus:
+      - 80
+      - 190
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 370
+        x: 134
+        y: 470
+        s: 1.06
+        dir: -1
+        talk: true
+        keys:
+        - - -9
+          - crossed
+          - scorn
+      fx:
+      - k: orbit
+        x: 135
+        y: 240
+        r: 120
+        n: 14
+        s0: 3
+        s1: 9
+- kind: screen
+  place: под эстакадой
+  speaker: li_yao
+  text: Да кто ты вообще такой?!
+  voice_direct: Explodes in anger, shouts, fed up, bright and sharp, stress on «кто».
+  voice_level: 2
+  pause_after: 0.15
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: mid
+      focus:
+      - 150
+      - 200
+      wind: 0.8
+      cast:
+      - id: liyao
+        nosword: true
+        x: 120
+        y: 452
+        s: 1.02
+        talk: true
+        light: ghostly
+        keys:
+        - - -9
+          - fist
+          - angry
+        - - word: такой
+            shift: -0.1
+          - jab
+          - rage
+          - 0.2
+- kind: screen
+  place: поле битвы древних
+  speaker: master
+  text: Сорок тысяч лет назад мои мечи убивали богов.
+  voice_direct: 'Majestic and terrible, an ancient legend speaks about himself: starts low and slow, grows like thunder, «убивали богов» rings with pride.'
+  voice_level: 1
+  sfx:
+  - sound: epic war drum, gong and a low choir
+    level: 8
+  - sound: great sword raised, blade rings
+    at:
+      word: убивали
+      shift: -0.36
+    level: 8
+  - sound: close lightning strike, sharp thunder crack
+    at:
+      word: богов
+    level: 11.5
+  visual:
+    template: kino
+    params:
+      place: godfall
+      wind: 1.6
+      plates:
+      - kind: title
+        lines:
+        - СОРОК ТЫСЯЧ
+        - ЛЕТ КУЛЬТИВАЦИИ
+        sizes:
+        - 72
+        - 46
+        y: 50
+        t:
+          word: Сорок
+          shift: 0.05
+        untilT:
+          word: назад
+          edge: end
+          shift: 0.12
+      cast:
+      - id: master
+        x: 122
+        s: 0.33
+        gy: 336
+        talk: true
+        wind: 1.7
+        hold: ghostsword
+        keys:
+        - - -9
+          - sword
+          - cold
+        - - word: убивали
+            shift: -0.35
+          - hero
+          - rage
+          - 0.45
+      fx:
+      - k: dust
+        x: 135
+        y: 330
+        w: 300
+        h: 60
+        n: 26
+        s: 1.3
+      - k: bolt
+        x0: 70
+        y0: -10
+        x1: 128
+        y1: 88
+        t:
+          word: богов
+        dur: 0.5
+        z: back
+        g: 0.4
+      - k: impact
+        x: 139
+        y: 60
+        t:
+          word: убивали
+          shift: 0.02
+        r: 26
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: Я сделаю тебя сильнее всех.
+  voice_direct: Tempting, low, confidential, a deal with the devil, warm and hypnotic, rises on «сильнее всех».
+  voice_level: -0.5
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 14
+  - sound: glowing hands magic shimmer, rising sparkles
+    at:
+      word: сильнее
+      shift: -0.35
+    level: 12
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: two
+      focus:
+      - 120
+      - 200
+      cast:
+      - id: liyao
+        nosword: true
+        x: 170
+        y: 480
+        s: 0.92
+        light: ghostly
+        keys:
+        - - -9
+          - stand
+          - suspect
+        - - word: сильнее
+          - stand
+          - awe
+          - 0.4
+      - id: master
+        light: ghost
+        ghost:
+          melt: 350
+        x: 78
+        y: 500
+        s: 1.18
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - sly
+        - - word: тебя
+            shift: -0.1
+          - offer
+          - sly
+          - 0.4
+      fx:
+      - k: glyphs
+        x: 120
+        y: 250
+        r: 30
+        t:
+          word: сильнее
+          shift: -0.1
+        flat: 0.8
+      - k: orbit
+        x: 120
+        y: 230
+        r: 110
+        n: 12
+        s0: 3
+        s1: 8
+- kind: screen
+  place: под эстакадой
+  speaker: li_yao
+  text: Правда?..
+  voice_direct: Hopeful, quiet, does not dare to believe, a smile appears in the voice.
+  voice_level: -2.5
+  pause_after: 0.3
+  sfx:
+  - sound: bright hopeful chord swell
+    level: 17
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: close
+      focus:
+      - 160
+      - 180
+      cast:
+      - id: liyao
+        nosword: true
+        x: 116
+        y: 712
+        s: 1.8
+        talk: true
+        light: ghostly
+        keys:
+        - - -9
+          - stand
+          - hope
+      fx:
+      - k: glint
+        x: 135
+        y: 220
+        w: 220
+        h: 260
+        n: 5
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: А через сто дней заберу это тело.
+  voice_direct: Casual and cheerful, as if it were a trifle, then the warmth drops away and the last words turn cold and menacing.
+  cuts: 1
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: сто
+      shift: -0.02
+    level: 16
+  - sound: dark whoosh and a heavy drop
+    at:
+      word: заберу
+      shift: -0.94
+    level: 11.5
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: mid
+      focus:
+      - 80
+      - 190
+      plates:
+      - lines:
+        - СТО ДНЕЙ
+        y: 58
+        size: 56
+        t:
+          word: сто
+        c: red
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 370
+        x: 128
+        y: 470
+        s: 1.06
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - smile
+        - - word: дней
+          - stand
+          - sly
+          - 0.3
+      fx:
+      - k: orbit
+        x: 135
+        y: 240
+        r: 120
+        n: 14
+        s0: 3
+        s1: 9
+      then:
+        at:
+          word: заберу
+          shift: -0.08
+        place: bridge
+        frame: close
+        focus:
+        - 60
+        - 150
+        dim: 0.5
+        vig: 0.8
+        cast:
+        - id: master
+          light: ghost
+          ghost:
+            melt: 450
+            k: 0.28
+          x: 56
+          y: 752
+          s: 1.96
+          talk: true
+          keys:
+          - - -9
+            - loom
+            - evil
+        fx:
+        - k: orbit
+          x: 135
+          y: 260
+          r: 160
+          n: 16
+          s0: 5
+          s1: 15
+          seed: 22
+- kind: screen
+  place: под эстакадой
+  speaker: li_yao
+  text: А меня куда?!
+  voice_direct: Outraged and scared at once, comic indignation, voice jumps up.
+  voice_level: 1.5
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: mid
+      focus:
+      - 150
+      - 200
+      cast:
+      - id: liyao
+        nosword: true
+        x: 122
+        y: 452
+        s: 1.02
+        talk: true
+        light: ghostly
+        keys:
+        - - -9
+          - shrug
+          - shock
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: А тебя… на свалку.
+  voice_direct: Thinks for a moment, then a delighted cruel joke with a low chuckle.
+  sfx:
+  - sound: angry gust with a deep thump
+    at:
+      word: на
+    level: 14
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: mid
+      focus:
+      - 80
+      - 190
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 370
+        x: 130
+        y: 470
+        s: 1.06
+        talk: true
+        keys:
+        - - -9
+          - chin
+          - think
+        - - word: на
+            shift: -0.05
+          - arms
+          - laugh
+          - 0.3
+      fx:
+      - k: orbit
+        x: 135
+        y: 240
+        r: 120
+        n: 16
+        s0: 3
+        s1: 9
+- kind: screen
+  place: под эстакадой
+  speaker: li_yao
+  text: Ага! Разбежался!
+  voice_direct: Cheeky and defiant, sarcastic, not going to give up, street kid.
+  voice_level: 0.5
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: mid
+      focus:
+      - 150
+      - 200
+      wind: 0.6
+      cast:
+      - id: liyao
+        nosword: true
+        x: 120
+        y: 452
+        s: 1.02
+        talk: true
+        light: ghostly
+        keys:
+        - - -9
+          - akimbo
+          - smirk
+        - - word: Разбежался
+            shift: -0.1
+          - crossed
+          - grin
+          - 0.25
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: Поздно. Правая рука уже моя.
+  voice_direct: Quiet satisfied triumph, slow, a cat with a mouse; «моя» is a low growl.
+  voice_level: -0.5
+  sfx:
+  - sound: energy charges in the wrist, rising hum
+    at:
+      word: моя
+      shift: -1.95
+    level: 9
+  - sound: knuckles crack, electric snap of a fist
+    at:
+      word: моя
+      shift: -0.2
+    level: 8
+  visual:
+    template: kino
+    params:
+      scene: palm
+      place: bridge
+      focus:
+      - 90
+      - 190
+      glowT: 0.1
+      clench:
+        word: моя
+        shift: -0.2
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: Смотри, что она умеет.
+  voice_direct: Quiet, proud and sly, a craftsman shows off his favourite toy, a smile and a threat in the voice.
+  voice_level: -0.5
+  sfx:
+  - sound: electric arcs crackle around a fist
+    level: 14
+  visual:
+    template: kino
+    params:
+      place: bridge
+      frame: mid
+      focus:
+      - 150
+      - 190
+      wind: 0.8
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 330
+        x: 196
+        y: 404
+        s: 1.1
+        dir: -1
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - sly
+      - id: liyao
+        nosword: true
+        x: 104
+        y: 496
+        s: 1.0
+        light: ghostly
+        keys:
+        - - -9
+          - gripwrist
+          - fear
+      fx:
+      - k: arcs
+        x: 152
+        y: 286
+        r: 26
+        n: 7
+      - k: orbit
+        x: 110
+        y: 240
+        r: 130
+        n: 12
+        s0: 3
+        s1: 9
+- kind: screen
+  place: под эстакадой
+  speaker: li_yao
+  text: Стой! Стой-стой-стой!
+  voice_direct: 'Rising panic: his own arm drags him along, shouts faster and faster, higher and higher.'
+  voice_level: 2
+  pause_after: 1.6
+  cuts: 1
+  sfx:
+  - sound: shoes drag over wet stones, faster and faster
+    level: 10
+  - sound: electric arcs crackle around a fist
+    level: 16
+  - sound: fist breaks a stone pillar, heavy blast, rubble
+    at:
+      word: Стой-стой-стой
+      edge: end
+      shift: 0.17
+    level: 9
+  - sound: rocks and rubble avalanche, falling stones
+    at:
+      word: Стой-стой-стой
+      edge: end
+      shift: 0.45
+    level: 18
+  visual:
+    template: kino
+    params:
+      place: bridge
+      wind: 1.2
+      cast:
+      - id: liyao
+        nosword: true
+        x: 60
+        s: 0.27
+        gy: 326
+        talk: true
+        gait: 0
+        way:
+        - - 0.0
+          - 52
+        - - 0.5
+          - 66
+        - - word: Стой-стой-стой
+          - 100
+        - - word: Стой-стой-стой
+            edge: end
+          - 148
+        keys:
+        - - -9
+          - pulled
+          - fear
+        - - word: Стой-стой-стой
+            edge: end
+            shift: -0.12
+          - cocked
+          - shock
+          - 0.12
+        - - word: Стой-стой-стой
+            edge: end
+            shift: 0.13
+          - punch
+          - shout
+          - 0.07
+        glowc: cyan
+      fx:
+      - k: dust
+        x: 110
+        y: 326
+        w: 70
+        h: 18
+        n: 14
+        v: 1.1
+      then:
+        at:
+          word: Стой-стой-стой
+          edge: end
+          shift: 0.19
+        place: bridge_hit
+        wind: 1.8
+        cast:
+        - id: liyao
+          nosword: true
+          x: 148
+          s: 0.27
+          gy: 326
+          keys:
+          - - -9
+            - punch
+            - shock
+        fx:
+        - k: impact
+          x: 204
+          y: 194
+          t:
+            word: Стой-стой-стой
+            edge: end
+            shift: 0.19
+          r: 78
+        - k: boom
+          x: 222
+          y: 196
+          s: 1.1
+          z: back
+          t:
+            word: Стой-стой-стой
+            edge: end
+            shift: 0.17
+          seed: 5
+          n: 22
+          floor: 322
+        - k: fall
+          x0: 196
+          x1: 268
+          n: 16
+          floor: 318
+          v: 330
+          t:
+            word: Стой-стой-стой
+            edge: end
+            shift: 0.28
+          dur: 0.7
+          z: back
+        - k: dust
+          x: 196
+          y: 322
+          w: 170
+          h: 120
+          s: 1.9
+          n: 30
+          t:
+            word: Стой-стой-стой
+            edge: end
+            shift: 0.25
+- kind: screen
+  place: под эстакадой
+  speaker: li_yao
+  text: Это… я сделал?
+  voice_direct: Stunned whisper, breathless, cannot believe his eyes, awe and fear.
+  voice_level: -2
+  sfx:
+  - sound: last small stones fall, dust settles
+    level: 12
+  visual:
+    template: kino
+    params:
+      place: bridge_hit
+      frame: mid
+      focus:
+      - 176
+      - 200
+      cast:
+      - id: liyao
+        nosword: true
+        x: 96
+        y: 456
+        s: 1.0
+        talk: true
+        light: ghostly
+        keys:
+        - - -9
+          - lookhand
+          - shock
+        - - word: я
+          - lookhand
+          - awe
+          - 0.3
+      fx:
+      - k: dust
+        x: 190
+        y: 470
+        w: 220
+        h: 260
+        s: 2.6
+        n: 20
+        v: 0.35
+      - k: sparks
+        x: 210
+        y: 250
+        n: 12
+      - k: arcs
+        x: 112
+        y: 258
+        r: 20
+        n: 4
+- kind: screen
+  place: под эстакадой
+  speaker: master
+  text: Нет. Это сделал я.
+  voice_direct: Very close, very quiet, a cold smile, slow; heavy final stress on «я».
+  voice_level: -1
+  pause_after: 0.35
+  cuts: 1
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 12
+  - sound: heartbeat, twice, very close
+    at:
+      word: я
+      shift: -0.12
+    level: 8
+  visual:
+    template: kino
+    params:
+      place: bridge_hit
+      frame: close
+      focus:
+      - 150
+      - 170
+      dim: 0.3
+      vig: 0.75
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 430
+        x: 62
+        y: 704
+        s: 1.98
+        talk: true
+        keys:
+        - - -9
+          - stand
+          - sly
+      - id: liyao
+        nosword: true
+        x: 186
+        y: 836
+        s: 1.62
+        light: ghostly
+        keys:
+        - - -9
+          - stand
+          - fear
+      fx:
+      - k: orbit
+        x: 140
+        y: 300
+        r: 150
+        n: 14
+        s0: 4
+        s1: 12
+        seed: 9
+      then:
+        at:
+          word: я
+          shift: -0.1
+        place: bridge_hit
+        frame: close
+        focus:
+        - 150
+        - 170
+        dim: 0.5
+        vig: 0.85
+        cast:
+        - id: liyao_p
+          nosword: true
+          x: 112
+          y: 716
+          s: 1.82
+          talk: true
+          light: ghostly
+          blink: 1
+          keys:
+          - - -9
+            - stand
+            - evil
+        fx:
+        - k: orbit
+          x: 135
+          y: 260
+          r: 165
+          n: 14
+          s0: 5
+          s1: 14
+          seed: 25
+- kind: screen
+  place: под эстакадой
+  text: Продолжение — в следующей серии.
+  voice_direct: Intriguing, warm smile in the voice, invites to come back, unhurried.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11
+  - sound: tension rises and breaks off
+    at: 0.6
+    level: 9
+  visual:
+    template: kino
+    params:
+      place: bridge_hit
+      blur: 0
+      vig: 0.7
+      wind: 0.8
+      cast:
+      - id: master
+        light: ghost
+        ghost:
+          melt: 300
+          mh: 110
+          a: 0.92
+        x: 106
+        s: 0.75
+        gy: 560
+        ord: 1
+        keys:
+        - - -9
+          - loom
+          - evil
+      - id: liyao_p
+        nosword: true
+        x: 132
+        s: 0.27
+        gy: 327
+        light: ghostly
+        blink: 1
+        keys:
+        - - -9
+          - stand
+          - cold
+      fx:
+      - k: orbit
+        x: 132
+        y: 210
+        r: 110
+        n: 34
+        s0: 1.5
+        s1: 8
+      - k: dust
+        x: 200
+        y: 324
+        w: 120
+        h: 60
+        n: 12
+        v: 0.3

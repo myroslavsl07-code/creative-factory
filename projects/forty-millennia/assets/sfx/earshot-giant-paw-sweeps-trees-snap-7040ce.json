@@ -1,0 +1,12 @@
+{
+  "sound": "giant paw sweeps, trees snap",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-giant-paw-sweeps-trees-snap-7040ce.wav: recipe/giant_paw_sweeps_trees_snap (8.95 s, peak at 0.44 s, -14 LUFS, clean) [built]",
+    "built from: wind/trees; tree/fall; stop/tape (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 8.95 s, hit at 0.29 s, 5.7 kHz bright, 1.8 onsets/s; the nearest real design wind/trees: 20.00 s, hit at 10.67 s, 5.0 kHz, 0.6 onsets/s"
+  ]
+}

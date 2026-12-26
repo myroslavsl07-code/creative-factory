@@ -1,0 +1,11 @@
+{
+  "sound": "newspaper slaps on a desk",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-newspaper-slaps-on-a-desk-8c2c72.wav: hit/slap (0.24 s, peak at 0.00 s, -16 LUFS, clean) [slaps]",
+    "no newspaper slaps on a desk: hit/slap is the nearest surface; also: hit/drop (a short heavy thud landing hard), hit/crit (a heavy powerful punch with a sharp ...), hit/metal (a sword striking metal armour). Name one with sound=<id>",
+    "not understood: newspaper, desk"
+  ]
+}

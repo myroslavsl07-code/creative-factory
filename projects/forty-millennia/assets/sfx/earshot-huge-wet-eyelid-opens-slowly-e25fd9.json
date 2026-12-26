@@ -1,0 +1,12 @@
+{
+  "sound": "huge wet eyelid opens slowly",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-wet-eyelid-opens-slowly-e25fd9.wav: open/drawer (0.85 s, peak at 0.38 s, -14 LUFS, clean) [opens]",
+    "also: thump/appear, bottle/open, chest/open",
+    "not followed: \"slowly\"; this sound has no control of its speed or ring and plays as designed",
+    "not understood: eyelid"
+  ]
+}

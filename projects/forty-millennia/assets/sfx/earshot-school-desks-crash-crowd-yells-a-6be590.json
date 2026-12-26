@@ -1,0 +1,12 @@
+{
+  "sound": "school desks crash, crowd yells and fights",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-school-desks-crash-crowd-yells-a-6be590.wav: recipe/school_desks_crash_crowd_yells_and_fight (4.15 s, peak at 0.25 s, -14 LUFS, clean) [built]",
+    "built from: hit/drop (scattered 14 a second over 4 s); crowd/cheer",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.15 s, hit at 3.15 s, 2.9 kHz bright, 9.2 onsets/s; the nearest real design hit/crit: 0.59 s, hit at 0.05 s, 0.4 kHz, 9.3 onsets/s"
+  ]
+}

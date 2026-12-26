@@ -1,0 +1,11 @@
+{
+  "sound": "wooden xylophone, two notes on ribs, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wooden-xylophone-two-notes-on-ri-96e600.wav: note/xylophone (0.41 s, peak at 0.00 s, C6, -14 LUFS, clean) [xylophone, notes]",
+    "no two notes on ribs: note/xylophone is the nearest surface; also: note/dulcimer (a hammered dulcimer note), note/kalimba (a kalimba note), note/marimba (a marimba note). Name one with sound=<id>",
+    "not understood: ribs, comic"
+  ]
+}

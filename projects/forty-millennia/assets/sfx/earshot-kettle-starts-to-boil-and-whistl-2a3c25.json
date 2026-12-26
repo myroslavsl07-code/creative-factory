@@ -1,0 +1,11 @@
+{
+  "sound": "kettle starts to boil and whistles",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-kettle-starts-to-boil-and-whistl-2a3c25.wav: kettle/boil (6.93 s, peak at 0.79 s, -14 LUFS, clean) [kettle, boil]",
+    "also: kettle/whistle, pot/boil, whistle/person",
+    "not understood: starts, whistles"
+  ]
+}

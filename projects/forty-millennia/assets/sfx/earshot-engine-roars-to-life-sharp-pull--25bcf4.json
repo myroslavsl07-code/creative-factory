@@ -1,0 +1,12 @@
+{
+  "sound": "engine roars to life, sharp pull up over the roofs",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-engine-roars-to-life-sharp-pull--25bcf4.wav: hail/car (20.00 s, peak at 9.81 s, -22 LUFS, seamless loop, clean) [roofs, engine]",
+    "also: fire/camp, impact/car, engine/chip",
+    "not followed: \"sharp\"; this sound has no control of its hardness and plays as designed",
+    "not understood: roars, life, pull"
+  ]
+}

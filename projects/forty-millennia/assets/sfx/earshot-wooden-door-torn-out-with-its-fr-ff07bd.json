@@ -1,0 +1,12 @@
+{
+  "sound": "wooden door torn out with its frame, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wooden-door-torn-out-with-its-fr-ff07bd.wav: recipe/wooden_door_torn_out_with_its_frame_comi (3.02 s, peak at 1.67 s, -15 LUFS, clean) [built]",
+    "built from: door/creak; close/door; impact/slam (-5 semitones, under 2500 Hz)",
+    "not listened: tuned for a clean sound and the length only",
+    "measured: 3.02 s, hit at 1.66 s, 1.6 kHz bright, 4.9 onsets/s; the nearest real design door/creak: 3.02 s, hit at 1.66 s, 1.6 kHz, 4.5 onsets/s"
+  ]
+}

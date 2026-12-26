@@ -1,0 +1,11 @@
+{
+  "sound": "small crowd of professors shouts and quarrels",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-small-crowd-of-professors-shouts-1aeb87.wav: crowd/cheer (3.82 s, peak at 1.36 s, -14 LUFS, clean) [crowd]",
+    "also: clap/group, cafe/busy, crowd/boo",
+    "not understood: professors, shouts, quarrels"
+  ]
+}

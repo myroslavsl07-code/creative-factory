@@ -1,0 +1,11 @@
+{
+  "sound": "heavy bag falls and tumbles, loose paper receipts flutter",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-bag-falls-and-tumbles-loos-ca66f7.wav: cards/shuffle (1.38 s, peak at 0.59 s, -14 LUFS, clean) [flutter, paper]",
+    "also: book/close, paper/ball, paper/rip",
+    "not understood: bag, tumbles, loose, receipts"
+  ]
+}

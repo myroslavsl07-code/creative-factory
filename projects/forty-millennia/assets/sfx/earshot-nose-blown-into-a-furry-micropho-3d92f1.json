@@ -1,0 +1,12 @@
+{
+  "sound": "nose blown into a furry microphone, short comic honk",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-nose-blown-into-a-furry-micropho-3d92f1.wav: recipe/nose_blown_into_a_furry_microphone_short (1.74 s, peak at 0.33 s, -14 LUFS, clean) [built]",
+    "built from: car_horn/honk; straw/bubbles; whistle/referee (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 1.74 s, hit at 0.33 s, 2.5 kHz bright, 2.7 onsets/s; the nearest real design car_horn/honk: 0.82 s, hit at 0.32 s, 2.6 kHz, 1.6 onsets/s"
+  ]
+}

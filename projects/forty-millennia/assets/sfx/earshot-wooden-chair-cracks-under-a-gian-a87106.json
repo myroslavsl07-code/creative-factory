@@ -1,0 +1,12 @@
+{
+  "sound": "wooden chair cracks under a giant, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wooden-chair-cracks-under-a-gian-a87106.wav: recipe/wooden_chair_cracks_under_a_giant_comic (1.34 s, peak at 0.08 s, -14 LUFS, clean) [built]",
+    "built from: stop/tape; hit/drop; thump/appear (-5 semitones, under 2500 Hz)",
+    "not listened: tuned for a clean sound and the length only",
+    "measured: 1.34 s, hit at 0.07 s, 0.6 kHz bright, 9.4 onsets/s; the nearest real design slapstick/crack: 0.65 s, hit at 0.01 s, 4.0 kHz, 0 onsets/s"
+  ]
+}

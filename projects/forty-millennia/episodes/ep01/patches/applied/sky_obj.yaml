@@ -1,0 +1,3 @@
+template: sky
+scenes: {}
+notes: "glyphs hull centre is (106,58): set wc [[106,58]] for the glyphs scene (sky_bg waves). Other modes keep the sky_bg wc. hatchT: glyphs 3 numbers, rain negative = already open, weave hatchT0 default -1."

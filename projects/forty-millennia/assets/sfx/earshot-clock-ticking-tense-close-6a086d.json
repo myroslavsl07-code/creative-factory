@@ -1,0 +1,10 @@
+{
+  "sound": "clock ticking, tense, close",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-clock-ticking-tense-close-6a086d.wav: clock/mechanical (0.46 s, peak at 0.06 s, -14 LUFS, clean) [clock ticking]",
+    "also: clock/tick, clock/ticktock, tick/soft"
+  ]
+}

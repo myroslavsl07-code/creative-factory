@@ -1,0 +1,11 @@
+{
+  "sound": "tape ripped off, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-tape-ripped-off-comic-401a9e.wav: tape/roll (3.03 s, peak at 1.42 s, -14 LUFS, clean) [tape, ripped]",
+    "also: paper/tear, tape/peel, stop/tape",
+    "not understood: comic"
+  ]
+}

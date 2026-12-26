@@ -1,0 +1,12 @@
+{
+  "sound": "ninety swords clang together into one ball",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-ninety-swords-clang-together-int-3269cf.wav: sword/draw (1.68 s, peak at 0.44 s, -14 LUFS, clean) [swords]",
+    "not in this sound: clang",
+    "also: sword/swing, swing/creak, swing/blade",
+    "not understood: ninety, together, ball"
+  ]
+}

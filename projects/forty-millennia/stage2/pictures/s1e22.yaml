@@ -1,0 +1,555 @@
+# s1e22 «Сделка за секунду». season of the script: {day: '31', top_line: Мертвец переселился к его врагу, corner: 'серая ладонь, рядом с ней после сцены 17 появляется вторая, чёрная, под ней «ОСТАЛСЯ 31 ДЕНЬ»', cover_scene: 20, new_art: [столовая в доме Хэлиана, тень отца, 'ладонь Хэлиана, где чернеют все пять пальцев сразу', 'кулак отца, пойманный сыном'], caption: Ли Яо торговался за каждый палец. Этот отдал всё за секунду, est_sec: 60}
+id: s1e22
+title: "Сделка за секунду"
+hold_sec: 1.6
+scenes:
+  # 1. LOOK: Общий. Белая столовая, бесконечный стол. На дальнем конце маленький Хэлиан с опущенной головой. Крупнее всего тень отца на стене, втрое больше сына. На слове «При» подпрыгивает посуда.
+  - text: "Тебя уложил калека. При камерах."
+    speaker: father
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s1
+      params:
+        season: {lines: ["МЕРТВЕЦ ПЕРЕСЕЛИЛСЯ К ЕГО ВРАГУ"], icon: {k: palm, dead: [1, 1, 1, 1, 0], deadc: grey}}
+        place: mansion
+        bgzoom: 1
+        cam: [[0, {x: 163, y: 188, z: 1.5}], [0.03, {x: 160, y: 186, z: 1.62}, 1.3, io], [{word: При, shift: 0.42}, {x: 129, y: 191, z: 2.35}, 0], [{word: При, shift: 0.44}, {x: 130, y: 188, z: 2.5}, 1.0, io]]
+        cast:
+          - {id: father_shadow_m, as: father, dir: 1, crack: 99, pose: father_up, gait: fly, way: [[0, 122, 466, 0.53], [1.3, 114, 480, 0.555], [1.74, 114, 480, 0.555], [1.75, 136, 494, 0.58], [2.8, 124, 560, 0.70]], poses: [[{word: При, shift: -0.2}, slam1, 0.17], [{word: камерах, shift: 0.3}, father, 0.5]]}
+          - {id: helian_e, as: hel, dir: 1, emo: fear, pose: slump, way: [[0, 126, 288, 0.22], [0.3, 126, 288, 0.22], [0.85, 122, 289, 0.22]], shiver: [[0, 0.8], [{word: При}, 1]], look: [[0, up], [0.45, down], [{word: уложил, shift: 0.1}, up], [{word: калека, shift: 0.1}, down]], acts: [[{word: При, shift: 0.16}, hop]], poses: [[0.32, stand+backHandF, 0.3], [{word: калека, shift: 0.05}, slump, 0.3], [{word: При, shift: 0.02}, block, 0.14], [{word: камерах, shift: 0.5}, slump, 0.4]], emos: [[{word: калека}, shame], [{word: При, shift: -0.1}, fear]]}
+        props: [{k: fist1, ord: 950, r: 54, out: [1.72, 0.02]}, {k: pic, img: mansion_dish, dy: [[0, 0, 0.01], [{word: При}, -5, 0.04], [{word: При, shift: 0.06}, 0, 0.08], [{word: При, shift: 0.18}, -2, 0.04], [{word: При, shift: 0.24}, 0, 0.06]]}]
+        fx: [{k: thump22, x: 196, y: 214, t: {word: При}, w: 84}, {k: hop22, t: {word: При}, h: 30}]
+    sfx:
+      - {sound: "heavy fist on a long table, dishes jump", at: {word: При}, level: 8}
+  # 2. LOOK: Общий. На белой стене луч проектора: Хэлиан на коленях среди телефонов, снова и снова. Свет ложится сыну на лицо.
+  - text: "Двадцать миллионов просмотров. Мой сын на коленях."
+    speaker: father
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s2
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, {x: 126, y: 198, z: 1.1}], [0.05, {x: 119, y: 182, z: 1.24}, 2.7, l]]
+        cast:
+          - {id: helian_medal, as: film, x: 137, gy: 184, s: 0.15, dir: 1, emo: pain, clip: [62, 84, 150, 116], under: wall, ord: 2, noshadow: 1, pose: kneel, poses: [[1.2, stand, 0.01], [1.4, kneel, 0.2]], acts: [[0.5, sob], [1.85, sob]]}
+          - {id: helian_e, as: hel, x: 74, gy: 372, s: 0.27, dir: back, emo: shame, pose: slump, acts: [[0.7, shake], [1.62, flinch]]}
+        props:
+          - {k: dark22, box: [62, 84, 150, 116], under: wall, ord: 1, floor: 0.76}
+          - {k: dark22, part: front, box: [62, 84, 150, 116], under: wall, ord: 3, floor: 0.76, drop: 1.56, count: [0.1, {word: просмотров, edge: end}], fs: 10}
+          - {k: projector22, x: 216, y: 268, s: 0.25}
+        fx: [{k: beam22, x: 190, y: 250, box: [62, 84, 150, 116], a: 0.5}]
+        then:
+          - at: {word: Мой, shift: -0.08}
+            place: mansion
+            fg: false
+            cam: [[0, {x: 135, y: 146, z: 2.1}], [{word: Мой}, {x: 131, y: 146, z: 2.4}, 0.8, io]]
+            cast:
+              - {id: father_shadow, as: father, dir: 1, crack: 99, pose: father, gait: fly, way: [[2.7, 168, 398, 0.46], [3.6, 160, 478, 0.57]]}
+              - {id: helian_e, as: hel, x: 112, gy: 384, s: 0.375, dir: 1, emo: shame, pose: stand, blush: 0.3, look: [[0, [0.2, 0.9]], [{word: сын, shift: -0.05}, [-0.9, 0.7]]], poses: [[{word: Мой, shift: 0.05}, "stand+hr=0.12+cr=0.06", 0.35], [{word: сын, shift: 0.02}, "stand+hr=0.02+cr=0.10+hp=0.4", 0.3]]}
+            fx: [{k: flick22, side: 1, a: 0.5}]
+          - at: {word: на, shift: -0.06}
+            place: mansion
+            fg: false
+            motes: 0
+            cam: {x: 135, y: 221, z: 1}
+            cast:
+              - {id: helian_medal, as: film, x: 135, gy: 312, s: 0.38, dir: 1, emo: fear, ord: 2, noshadow: 1, pose: brace, poses: [[{word: коленях, shift: -0.14}, kneel, 0.2]], emos: [[{word: коленях, shift: 0.02}, pain, 0.1]], acts: [[{word: коленях, shift: 0.3}, sob]]}
+            props:
+              - {k: dark22, box: [-6, -6, 282, 494], full: 1, ord: 1, floor: 0.605}
+              - {k: dark22, part: front, full: 1, box: [-6, -6, 282, 494], ord: 900, floor: 0.605, drop: {word: коленях, shift: 0.05}}
+    sfx:
+      - {sound: old film projector clicks, level: 11}
+  # 3. LOOK: Крупно. Хэлиан смотрит в тарелку, в ней улитка. Палец забинтован.
+  - text: "Папа, я поскользнулся…"
+    speaker: helian
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s3
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, "mid:hel", 0, io, {k: 0.92, dx: 26, dy: -8}], [{word: поскользнулся, shift: -0.05}, "mid:hel", 0.5, io, {k: 1.0, dx: 28, dy: -8}], [{word: поскользнулся, shift: 0.55}, "mid:hel", 0.5, io, {k: 1.0, dx: 42, dy: -6}]]
+        cast:
+          - {id: helian_e, as: hel, x: 118, dir: 1, emo: worry, pose: stand, look: [[0, down], [{word: Папа, shift: 0.05}, cam], [{word: поскользнулся, shift: 0.25}, [0.8, 0.8]]], poses: [[0.05, stand+oneF, 0.22], [{word: поскользнулся, shift: 0.55}, stand+backHandF, 0.3]], emos: [[{word: Папа}, sad], [{word: поскользнулся, shift: 0.3}, shock]], acts: [[{word: поскользнулся, shift: 0.35}, flinch]]}
+        props:
+          - {k: cloth22, y: 186, h: 27, ord: 900}
+          - {k: snaildish, x: 121, y: 199, s: 0.26, fx: -2, light: day, ord: 901, slip: {word: поскользнулся, shift: 0.2}}
+    sfx:
+      - {sound: "wet tentacle slap, comic", at: {word: поскользнулся, shift: 0.2}, level: 9}
+  # 4. LOOK: Общий. Тень на стене встаёт из-за стола и растёт до потолка. Люстра звенит.
+  - text: "Мой сын не скользит."
+    speaker: father
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s4
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, {x: 160, y: 196, z: 1.5}], [0.05, {x: 163, y: 160, z: 1.62}, 1.0, io], [{word: не, shift: -0.06}, {x: 138, y: 262, z: 1.3}, 0], [{word: не, shift: -0.04}, {x: 135, y: 266, z: 1.38}, 1.1, io]]
+        cast:
+          - {id: father_shadow, as: father, dir: 1, crack: 99, pose: father, gait: fly, wall: [0, 0, 270, 250], way: [[0, 184, 244, 0.10], [0.14, 182, 262, 0.15], [1.15, 160, 522, 0.62]]}
+          - {id: helian_e, as: hel, dir: 1, gait: fly, way: [[0, 128, 380, 0.33], [{word: не, shift: -0.07}, 128, 380, 0.33], [{word: не, shift: -0.06}, 128, 332, 0.28], [{word: скользит}, 130, 332, 0.28], [{word: скользит, shift: 0.3}, 122, 332, 0.28]], emo: fear, pose: slump, poses: [[{word: сын}, stand, 0.25], [{word: не, shift: -0.06}, stand+wideF, 0.1], [{word: скользит, shift: -0.05}, slip4, 0.14], [{word: скользит, shift: 0.15}, sitback, 0.15]], look: [[0, [0.8, 0.3]], [0.35, [0.7, -0.8]], [{word: скользит, shift: 0.5}, [0.6, -0.8]]], shiver: [[0, 0.2], [{word: не}, 1]], emos: [[{word: не}, shock, 0.2]]}
+        props: [{k: lustre22, x: 232, y: 65, s: 0.24, len: 150, jolt: {word: не, shift: -0.1}, ord: 5}]
+        fx: [{k: crystals, x: 206, y: 150, w: 40, t: {word: не, shift: 0.02}, floor: 300, n: 16, s: 2.4}, {k: impact, x: 120, y: 327, t: {word: скользит, shift: 0.29}, r: 15}, {k: dust, x: 130, y: 334, t: {word: скользит, shift: 0.29}, dur: 0.7, w: 70, h: 16, n: 18, s: 0.8}]
+    sfx:
+      - {sound: "chair moved back, crystal chandelier trembles", at: 0.05, level: 9}
+      - {sound: "wooden stool bonk, comic", at: {word: скользит, shift: 0.29}, level: 9}
+  # 5. LOOK: Двое. Слева у уха Хэлиана призрак деда. Он прозрачнее, чем раньше, в нём дыры, сквозь них видно стену.
+  - text: "Попроси. Помогу."
+    speaker: master
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s5
+      params:
+        place: mansion
+        cam: [[0, "close:hel", 0, io, {k: 0.9, dx: 20}], [0.05, "two:gh,hel", 0.32, io, {k: 1.1, max: 1.0, Y: 172}]]
+        cast:
+          - {id: helian_e, as: hel, x: 176, dir: 1, emo: fear, pose: stand, look: [[0, down], [{word: Попроси, shift: 0.1}, back]], shiver: [[0, 0], [0.3, 1], [1.2, 0.4]], acts: [[{word: Попроси, shift: -0.02}, flinch]], poses: [[{word: Помогу}, stand+chestN, 0.3]]}
+          - {id: master, as: gh, ghost: {a: 0.7, holes: 1}, x: 112, dir: 1, emo: smirk, look: hel, in: [0.2, 0.25], pose: stand+hush22gN, poses: [[{word: Помогу, shift: -0.12}, stand+tellN, 0.28]], emos: [[{word: Помогу}, greedy]]}
+        fx: [{k: whisper22, from: gh.mouth, to: hel.ear, t: {word: Попроси}, dur: 0.8}, {k: whisper22, from: gh.mouth, to: hel.ear, t: {word: Помогу}, dur: 0.6}]
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", at: 0.02, level: 11}
+  # 6. LOOK: Крупно. Хэлиан не поворачивает головы и хватается за воротник, как тогда, на лестнице, когда его держала чёрная рука.
+  - text: "Это ты… Ты жил у Ли Яо."
+    speaker: helian
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s6
+      params:
+        place: mansion
+        cam: [[0, "close:hel", 0, io, {k: 0.94, dx: 38, dy: 10}], [{word: ты, shift: 0.06}, "close:hel", 0.35, io, {k: 1.02, dx: 36, dy: 10}]]
+        cast:
+          - {id: helian_e, as: hel, x: 120, dir: 1, emo: fear, pose: stand, look: [[0, fwd], [0.12, back]], shiver: [[0, 0.4], [{word: ты}, 1]], poses: [[{word: ты, shift: 0.06}, stand+collar22N, 0.18]], emos: [[{word: ты, shift: 0.1}, shock]]}
+        then:
+          - at: {word: Ты, nth: 2, shift: -0.08}
+            place: stairs
+            cam: [[0, {x: 76, y: 136, z: 2.0}], [{word: жил}, {x: 74, y: 134, z: 2.2}, 1.5, io]]
+            cast:
+              - {id: master, as: gh, ghost: {a: 0.85}, x: 30, gy: 364, s: 0.36, dir: 1, emo: smirk, look: hel, pose: stand, ord: 300, in: [{word: жил, shift: 0.0}, 0.3], emos: [[{word: Ли}, greedy, 0.2]]}
+              - {id: liyao, as: ly, x: 70, gy: 330, s: 0.31, dir: 1, emo: grit, look: hel, pose: hold22, dead: {v: [1, 1, 1, 1, 0], k: black}, ord: 400}
+              - {id: helian_e, as: hel, x: 113, gy: 300, s: 0.29, air: 1, seed: 2, talk: 0, dir: -1, emo: fear, look: ly, ord: 390, pose: hung22, shiver: 0.6, poses: [[{word: жил, shift: 0.1}, hungA22, 0.2], [{word: у}, hungB22, 0.2], [{word: Ли}, hungA22, 0.2], [{word: Яо}, hungB22, 0.2], [{word: Яо, shift: 0.3}, hung22, 0.2]], emos: [[{word: Ли, shift: 0.1}, shock, 0.2]]}
+            props: [{k: hand22, who: hel, side: f, ord: 401}, {k: hand22, who: hel, side: n, ord: 402}]
+            fx: [{k: edge22}]
+    sfx:
+      - {sound: "heartbeat, twice, very close", level: 11}
+      - {sound: "a page of memory turns, soft magic whoosh", at: {word: Ты, nth: 2, shift: -0.08}, level: 10}
+  # 7. LOOK: Крупно. Лицо деда, пустой взгляд. На месте памяти дыра с рваными краями, из неё вылетает серая бабочка.
+  - text: "У кого?"
+    speaker: master
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s7
+      params:
+        place: mansion
+        cam: [[0, "face:gh", 0, io, {k: 0.70, dx: 24, dy: 28}], [0.05, "face:gh", 0.9, io, {k: 0.76, dx: 26, dy: 28}]]
+        cast:
+          - {id: master, as: gh, ghost: {a: 0.72, holes: {temple: [[0, 8], [{word: кого, shift: -0.1}, 18, 0.35]], shoulder: 12, chest: 22}}, x: 120, dir: 1, emo: sad, look: [[0, fwd], [{word: кого, shift: 0.15}, up]], pose: stand}
+        fx: [{k: greyfly, who: gh, t: {word: кого, shift: 0.02}, dur: 0.75, way: [[14, -10], [44, 10], [84, -20], [150, -60]], s: [6, 20]}]
+    sfx:
+      - {sound: "one tiny pair of wings, a single chime", at: {word: кого}, level: 12}
+  # 8. LOOK: Крупно. Хэлиан закрывает рот. В глазах появляется хитрость, которой там раньше не было.
+  - text: "Ни у кого. Забудь."
+    speaker: helian
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s8
+      params:
+        place: mansion
+        cam: [[0, "close:hel", 0, io, {k: 0.95}], [{word: Забудь, shift: -0.15}, "face:hel", 0.3, io, {k: 0.84, dy: 18}]]
+        cast:
+          - {id: helian_e, as: hel, x: 150, dir: -1, emo: shock, pose: stand+mouthN, look: [[0, back], [{word: Ни}, fwd], [{word: кого, shift: 0.1}, cam]], acts: [[{word: Ни, shift: 0.15}, shake]], emos: [[{word: Ни}, worry], [{word: кого, shift: 0.05}, sly]], poses: [[{word: Ни, shift: 0.05}, stand+cheekN, 0.2], [{word: Забудь, shift: -0.18}, stand+hush22N, 0.25]], wink: {word: Забудь, shift: 0.12}}
+  # 9. LOOK: Двое. Призрак смотрит на свои руки.
+  - text: "Уже забыл. Я всё забыл."
+    speaker: master
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s9
+      params:
+        place: mansion
+        cam: [[0, "two:gh,hel", 0, io, {k: 1.05, dx: 14}], [0.05, "mid:gh", 1.0, io, {dx: 10, dy: 16}]]
+        cast:
+          - {id: master, as: gh, ghost: {a: 0.74, holes: {temple: 14, chest: 24, belly: 18, palmN: 11, palmF: 11, sleeveN: 12}}, x: 96, dir: 1, emo: think, look: down, pose: stand+lookN, poses: [[{word: забыл, shift: -0.1}, stand+lookN+tellF, 0.3]], emos: [[{word: забыл}, sad]]}
+          - {id: helian_e, as: hel, x: 188, dir: 1, emo: sly, look: back, pose: stand}
+        then:
+          - at: {word: Я, shift: -0.05}
+            place: mansion
+            cam: [[0, "face:gh", 0, io, {k: 0.8, dx: 44, dy: 34}], [{word: Я}, "face:gh", 1.2, io, {k: 0.86, dx: 48, dy: 36}]]
+            cast:
+              - {id: master, as: gh, ghost: {a: 0.8, holes: {temple: 14}}, x: 120, dir: front, emo: sad, look: [[0, cam], [{word: всё, shift: 0.1}, side], [{word: забыл, nth: 2, shift: 0.1}, cam]], pose: stand}
+            props: [{k: gpalm, at: gh.eyeN, ord: 900, t: {word: Я, shift: -0.05}}]
+    sfx:
+      - {sound: "cold breath behind the ear, ice creaks", at: {word: Я, shift: -0.05}, level: 11}
+  # 10. LOOK: Общий. Коридор в голове Хэлиана: белый мрамор, холодный свет, бесконечный ряд закрытых дверей. На каждой одна и та же табличка «ОТЕЦ». Прозрачный дед идёт между ними.
+  - text: "Странный дом. На всех дверях одно слово."
+    speaker: master
+    kind: screen
+    place: corridor_h
+    visual:
+      template: stage2
+      shot: s10
+      params:
+        place: corridor_h
+        bgzoom: 1
+        cam: [[0, {x: 146, y: 196, z: 1.12}], [0.05, {x: 148, y: 200, z: 1.2}, 2.2, l]]
+        cast:
+          - {id: master, as: gh, ghost: {a: 0.72, holes: {temple: 15, chest: 28, belly: 20, sleeveN: 12}}, dir: front, gait: walk, way: [[0, 134, 300, 0.19], [2.4, 141, 368, 0.32]], emo: suspect, pose: stand, look: [[0, [1, 0]], [0.55, [-1, -0.2]], [1.15, [1, -0.3]], [{word: дверях, shift: -0.15}, [-1, -0.4]]]}
+        props:
+          - {k: screen, box: signs.6, text: "ОТЕЦ"}
+          - {k: screen, box: signs.0, text: "ОТЕЦ", "on": 1.5}
+          - {k: screen, box: signs.4, text: "ОТЕЦ", "on": 0.1}
+          - {k: screen, box: signs.5, text: "ОТЕЦ", "on": 0.25}
+          - {k: screen, box: signs.2, text: "ОТЕЦ", "on": 0.6}
+          - {k: screen, box: signs.3, text: "ОТЕЦ", "on": 0.8}
+          - {k: screen, box: signs.1, text: "ОТЕЦ", "on": 1.3}
+        then:
+          - at: {word: одно, shift: -0.08}
+            place: corridor_h
+            blur: 1
+            bgzoom: 1
+            cam: [[0, {x: 135, y: 221, z: 1}], [{word: одно}, {x: 135, y: 206, z: 1.12}, 1.0, o]]
+            cast:
+              - {id: master, as: gh, ghost: {a: 0.82, holes: {temple: 15, chest: 28, belly: 20}}, x: 135, gy: 352, s: 0.195, dir: back, pose: stand, look: up, acts: [[{word: слово, shift: 0.05}, shrug]]}
+            props:
+              - {k: door22, x: 135, y: 335, s: 0.225, text: "ОТЕЦ", "on": {word: слово, shift: -0.06}, step: 0.07}
+    sfx:
+      - {sound: "slow old footsteps in a long empty corridor", level: 11}
+  # 11. LOOK: Общий. Тень нависает над Хэлианом, на стене вырастает кулак с перстнем. Свечи гаснут одна за другой.
+  - text: "Что ты там шепчешь? Голову подними."
+    speaker: father
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s11
+      params:
+        place: mansion
+        fg: false
+        bgzoom: 1
+        cam: [[0, {x: 135, y: 221, z: 1}], [0.05, {x: 140, y: 214, z: 1.1}, 1.6, l], [{word: Голову, shift: -0.05}, {x: 118, y: 214, z: 1.5}, 0], [{word: Голову}, {x: 120, y: 211, z: 1.6}, 1.4, io]]
+        cast:
+          - {id: father_shadow_m, as: father, dir: 1, crack: 99, pose: father, gait: fly, wall: [0, 0, 270, 250], way: [[0, 176, 470, 0.54], [1.6, 150, 640, 0.86]], untilT: {word: Голову, shift: -0.05}}
+          - {id: helian_e, as: hel, x: 100, gy: 276, s: 0.16, dir: 1, light: e22, emo: fear, pose: slump, look: down, shiver: [[0, 0.5]], acts: [[{word: шепчешь, shift: 0.1}, flinch]], poses: [[{word: подними, shift: -0.05}, stand, 0.35]], emos: [[{word: Голову}, worry]]}
+        props:
+          - {k: fsh22, under: wall, ord: 2, s: 0.50, sr: 0.03, way: [[{word: Голову, shift: -0.05}, 164, 262, 0.44], [{word: Голову, shift: 0.32}, 162, 168, 0.52], [{word: подними, shift: 0.1}, 161, 162, 0.56], [3.6, 160, 154, 0.64]], fromT: {word: Голову, shift: -0.05}}
+        fx: [{k: dark, z: mid, a: [[0, 0, 0.01], [1.6, 0.36, 1.5], [{word: Голову, shift: -0.05}, 0.24, 0.02]]}, {k: snuff, z: mid, t: 0.12, step: 0.135}]
+    sfx:
+      - {sound: "candles go out one by one, heavy steps", at: 0.05, level: 9}
+  # 12. LOOK: Двое, призрак считает на пальцах, как в серии 2. Тень кулака уже закрыла им обоим лица.
+  - text: "Пять кусков — и весь ты мой."
+    speaker: master
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s12
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, "two:gh,hel", 0, io, {k: 1.22, max: 1.3, Y: 168, dx: 14}], [0.05, "two:gh,hel", 1.1, io, {k: 1.32, max: 1.3, Y: 167, dx: 13}], [{word: и, shift: -0.12}, "two:gh,hel", 0.5, io, {k: 1.12, max: 1.0, Y: 166, dx: 10}], [{word: ты}, "two:gh,hel", 0.9, io, {k: 1.22, max: 1.1, Y: 168, dx: 18}]]
+        cast:
+          - {id: master, as: gh, ghost: {a: 0.76, holes: {temple: 14, chest: 24, belly: 18, sleeveN: 11}}, x: 97, dir: 1, emo: smirk, look: hel, pose: stand+elbow0F, poses: [[0.12, stand+elbow1F, 0.1], [0.36, stand+elbow2F, 0.1], [0.58, stand+elbow3F, 0.1], [0.80, stand+elbow4F, 0.1], [1.02, stand+elbow5F, 0.1], [{word: мой, shift: -0.12}, stand+elbowFistF, 0.16]], emos: [[{word: мой, shift: -0.1}, greedy]]}
+          - {id: helian_five, as: hel, x: 178, dir: -1, light: e22, emo: worry, look: [[0, down], [0.5, gh], [0.75, down], [{word: весь}, up]], pose: stand+five22F, shiver: [[0, 0.3], [{word: весь}, 1]], emos: [[{word: и}, fear]], poses: [[{word: мой, shift: -0.1}, stand+five22F+collar22N, 0.25]]}
+        props: [{k: shfist, scr: 1, mul: 1, a: 0.8, s: 0.66, stone: 0, ord: 950, ang: 1.42, blur: 1.6, way: [[0, 236, -170, 1], [{word: и, shift: -0.05}, 236, -150, 1], [{word: ты, shift: 0.05}, 232, 214, 1], [3, 231, 220, 1.03]]}]
+        fx: [{k: dark, z: mid, a: 0.6}, {k: snuff, z: mid, all: 1}, {k: pop22, at: gh.handF, r: 5, ts: [0.18, 0.42, 0.64, 0.86, 1.08]}, {k: five22, who: hel, ts: [0.2, 0.44, 0.66, 0.88, 1.1]}]
+  # 13. LOOK: Крупно. Хэлиан зажмуривается и выставляет вперёд правую ладонь.
+  - text: "Забирай всё! Пусть он замолчит!"
+    speaker: helian
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s13
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, "close:hel", 0, io, {k: 0.92, dx: 36}], [{word: Пусть, shift: -0.05}, "face:hel", 0.35, io, {k: 0.74, dx: 42}]]
+        cast:
+          - {id: helian_n7, as: hel, x: 112, dir: 1, light: e22, emo: fear, pose: stand, look: cam, emos: [[0.1, pain]], shiver: [[0, 0.6], [{word: Пусть}, 1]], poses: [[{word: Пусть, shift: -0.1}, stand+headF, 0.25]], acts: [[{word: замолчит, shift: 0.1}, shake]], tearsFrom: {word: Пусть}}
+        props:
+          - {k: palm22, ord: 900, dead: [0, 0, 0, 0, 0], xs: [[0, 84, 0.01], [0.04, 80, 0.3], [{word: всё, shift: -0.16}, 76, 0.2], [{word: Пусть}, 70, 0.3]], ys: [[0, 462, 0.01], [0.04, 430, 0.3], [{word: всё, shift: -0.16}, 476, 0.2], [{word: Пусть}, 448, 0.3]], ss: [[0, 0.68, 0.01], [0.04, 0.74, 0.3], [{word: всё, shift: -0.16}, 0.94, 0.2], [{word: Пусть}, 0.8, 0.3]], curls: [[0, 0.3], [0.3, 0.05, 0.2], [{word: замолчит}, 0.3, 0.2], [{word: замолчит, shift: 0.3}, 0.05, 0.2]]}
+        fx: [{k: dark, z: mid, a: 0.6}, {k: snuff, z: mid, all: 1}]
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 11}
+  # 14. LOOK: Крупно. Дед наклоняет голову. Вокруг него кружатся три бабочки.
+  - text: "Всё?.. А тот торговался."
+    speaker: master
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s14
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, "close:gh", 0, io, {k: 0.94, dx: 34, dy: 14}], [{word: тот, shift: -0.16}, "face:gh", 0.35, io, {k: 0.74, dx: 46, dy: 16}]]
+        cast:
+          - {id: master, as: gh, ghost: {a: 0.78, holes: {temple: [[0, 14], [{word: тот, shift: -0.14}, 28, 0.24], [{word: торговался, shift: 0.62}, 16, 0.3]], shoulder: 13, chest: 24}}, x: 120, dir: 1, emo: suspect, look: [[0, fwd], [{word: тот}, up]], pose: stand, poses: [[{word: Всё, shift: 0.05}, "stand+hr=0.3", 0.3], [{word: А}, "stand+hr=-0.12", 0.4]], emos: [[{word: А, shift: 0.1}, think]]}
+          - {id: liyao, as: mem, inside: gh, k: 0.84, py: -0.22, dir: 1, emo: grin, pose: stand, in: [{word: тот, shift: -0.12}, 0.1], out: [{word: торговался, shift: 0.62}, 0.3], acts: [[{word: торговался, shift: 0.1}, laugh]]}
+        fx:
+          - {k: dark, z: mid, a: 0.6}
+          - {k: snuff, z: mid, all: 1}
+          - {k: flies, at: gh.crown, dx: 19, dy: 6, n: 3, r: 8, s: 2.6, v: 2.2}
+  # 15. LOOK: Крупно. Один открытый глаз Хэлиана.
+  - text: "Кто — тот?"
+    speaker: helian
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s15
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, "on:hel.eyeN", 0, io, {z: 12.6, y: 200, dx: 0}], [0.05, "on:hel.eyeN", 1.1, io, {z: 14.2, y: 200, dx: 0}]]
+        cast:
+          - {id: helian_peekN, as: hel, x: 120, dir: 1, light: e22, emo: fear7, pose: stand, look: [[0, cam], [{word: тот}, side]]}
+        fx: [{k: dark, z: mid, a: 0.6}]
+  # 16. LOOK: Крупно. Призрак трёт грудь там, где у людей сердце.
+  - text: "Не помню."
+    speaker: master
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s16
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, {x: 113, y: 170, z: 2.55}], [0.05, {x: 112, y: 172, z: 2.8}, 1.0, io]]
+        cast:
+          - {id: master, as: gh, ghost: {a: 0.94, holes: {heart: 40}}, x: 120, dir: 1, emo: sad, look: down, pose: stand+rubH7N, ord: 900}
+          - {id: liyao, as: mem, inside: gh, k: 0.8, py: -0.16, dir: 1, emo: smile, pose: stand, in: [0, 0.3], out: [{word: помню, shift: 0.24}, 0.4]}
+        fx: [{k: dark, z: mid, a: 0.6}, {k: snuff, z: mid, all: 1}]
+  # 17. LOOK: Деталь: ухоженная правая ладонь Хэлиана с кольцом. На слове «рукам» все пять пальцев чернеют разом, как от удара.
+  - text: "По рукам."
+    speaker: master
+    pause_after: 0.5
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s17
+      params:
+        season: {icon: {k: palm, dead: [1, 1, 1, 1, 0], deadc: grey, second: {dead: [[0, [0, 0, 0, 0, 0]], [{word: рукам}, [1, 1, 1, 1, 1], 0.3]]}}}
+        place: mansion
+        fg: false
+        blur: 1
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+          - {k: palm22, x: 140, curls: [[0, 0], [{word: рукам, shift: 0.46}, 0.55, 0.12], [{word: рукам, shift: 0.62}, 0.1, 0.16], [{word: рукам, shift: 0.8}, 0.4, 0.12], [{word: рукам, shift: 0.94}, 0, 0.16]], ys: [[0, 340, 0.01], [{word: рукам}, 352, 0.05], [{word: рукам, shift: 0.1}, 338, 0.3]], dead: [[0, [0, 0, 0, 0, 0]], [{word: рукам}, [1, 1, 1, 1, 1], 0.16]]}
+          - {k: gclap, t: {word: рукам}, x: 118, y: 226, ord: 901}
+        fx: [{k: dark, z: mid, a: 0.66}, {k: snuff, z: mid, all: 1}]
+        flash: {word: рукам}
+    sfx:
+      - {sound: "a finger turns to black stone, dull thud and a thin glass ring", at: {word: рукам}, level: 6}
+  # 18. LOOK: Деталь: та же ладонь. По ней выжигается число 31, под ним слово «ДЕНЬ».
+  - text: "Тридцать один день — и тебя нет."
+    speaker: master
+    pause_after: 0.6
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s18
+      params:
+        season: {icon: {k: palm, dead: [1, 1, 1, 1, 0], deadc: grey, second: {dead: [1, 1, 1, 1, 1]}, text: [[0, ""], [{word: нет, shift: 0.22}, "ОСТАЛСЯ 31 ДЕНЬ"]]}}
+        place: mansion
+        fg: false
+        blur: 1
+        cam: {x: 118, y: 190.5, z: 1.16}
+        cast: []
+        props:
+          - {k: palm22, x: 143, y: 383, dead: [1, 1, 1, 1, 1], burn: {word: Тридцать, shift: -0.12}, burnW: 99, nz: 1.25, ny: 10, pulse: {word: день}, curls: [[0, 0], [{word: день, shift: -0.05}, 0.3, 0.1], [{word: день, shift: 0.09}, 0, 0.22]], clench: {word: нет, shift: -0.05}, ss: [[0, 1.12, 0.01], [0.1, 1.22, 1.6]]}
+        fx: [{k: dark, z: mid, a: 0.66}, {k: snuff, z: mid, all: 1}, {k: leak22, x: 133, y: 195, t: {word: нет, shift: 0.1}, dur: 0.75}, {k: tips7, x: 143, y: 383, ss: [[0, 1.12, 0.01], [0.1, 1.22, 1.6]], t: 0.2, until: {word: нет, shift: -0.05}}]
+        fade: [{word: нет, edge: end, shift: 0.25}, 0.45, 1]
+    sfx:
+      - {sound: "metal burns into skin, short hiss", at: {word: Тридцать, shift: -0.12}, level: 9}
+  # 19. LOOK: Общий, только тень на белой стене: огромный кулак падает на маленькую фигурку. Белая вспышка. Тишина. Ни крика, ни падения.
+  - text: "Смотри на меня!"
+    speaker: father
+    pause_after: 1.0
+    cuts: 1
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s19
+      params:
+        season: {icon: {k: palm, dead: [1, 1, 1, 1, 0], deadc: grey, second: {dead: [1, 1, 1, 1, 1]}, text: "ОСТАЛСЯ 31 ДЕНЬ"}}
+        place: mansion
+        fg: false
+        bgzoom: 1
+        cam: [[0, {x: 126, y: 166, z: 1.75}], [0.05, {x: 121, y: 166, z: 1.92}, 1.5, io]]
+        cast:
+          - {id: helian_shadow, as: hsh, x: 100, gy: 248, s: 0.155, dir: 1, pose: slump, look: down, poses: [[{word: на, shift: -0.05}, stand, 0.35], [{word: меня, shift: 0.1}, "stand+hr=-0.2", 0.2]]}
+        props:
+          - {k: shfist, under: wall, ord: 2, ang: [[0, 0.8, 0.01], [{word: меня}, 1.0, 0.8], [{word: меня, shift: 0.3}, 0.8, 0.2]], way: [[0, 132, 134, 0.35], [{word: на}, 144, 122, 0.38], [{word: меня, shift: 0.24}, 152, 114, 0.40], [{word: меня, edge: end}, 114, 150, 0.52]]}
+        fx: [{k: dark, z: mid, a: 0.42}, {k: snuff, z: mid, all: 1}, {k: whiteout, t: {word: меня, edge: end, shift: -0.02}, hold: 0.3, dur: 0.2}]
+        then:
+          - at: {word: меня, edge: end, shift: 0.05}
+            place: mansion
+            fg: false
+            bgzoom: 1
+            cam: [[0, {x: 126, y: 152, z: 2.1}], [{word: меня, edge: end, shift: 0.06}, {x: 122, y: 150, z: 2.3}, 1.2, l]]
+            cast:
+              - {id: helian_shadow, as: hsh, x: 100, gy: 248, s: 0.155, dir: 1, pose: lift22, look: down}
+            props:
+              - {k: shfist, under: wall, ord: 2, ang: 0.5, s: 0.36, x: 121, y: 141, shake: [[0, 0], [{word: меня, edge: end, shift: 0.3}, 0, 0.1], [{word: меня, edge: end, shift: 0.6}, 2.4, 0.3]]}
+            fx: [{k: dark, z: mid, a: 0.42}, {k: snuff, z: mid, all: 1}, {k: whiteout, t: {word: меня, edge: end, shift: -0.02}, hold: 0.08, dur: 0.2}, {k: crystals, x: 140, y: 30, w: 130, t: {word: меня, edge: end, shift: 0.25}, floor: 268, n: 10, s: 2, slow: 0.4, spread: 1.4}]
+    sfx:
+      - {sound: "heavy blow stopped dead, a deep thud, chandelier rings", at: {word: меня, edge: end, shift: 0.05}, level: 6}
+  # 20. LOOK: Общий, главный кадр. Сын стоит, как стоял, и смотрит в тарелку. Его чёрная рука держит отцовский кулак с перстнем, не глядя. Губы светятся голубым.
+  - text: "Больше не бей его."
+    speaker: master
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s20
+      params:
+        place: mansion
+        fg: false
+        nomid: 1
+        cam: [[0, {x: 135, y: 226, z: 1.02}], [0.05, {x: 135, y: 220, z: 1.09}, 2.2, io]]
+        cast:
+          - {id: helian_c7, as: hel, x: 102, gy: 544, s: 0.6, dir: 1, light: e22r, emo: calm, pose: hold7, look: down, talk: 1, ord: 450, dead: {v: [1, 1, 1, 1, 1], k: black}, poses: [[{word: не, shift: -0.12}, hold7b, 0.9]]}
+        props:
+          - {k: nothrone7, under: wall, ord: 1}
+          - {k: dadfist, at: hel.handN, dx: 34, dy: 18, s: 1.05, D: [-0.45, 0.4, 0.8], m: [0.05, 0.85, -0.5], fa: [0.75, -0.62, -0.2], skin: "#ad93a6", sleeve: 0.06, ord: 400, shake: [[0, 3.4], [0.5, 1.2, 0.4], [{word: бей}, 3.4, 0.3]]}
+          - {k: touch7, at: hel.handN, dx: 10, dy: 8, r: 34, ord: 401}
+          - {k: cloth22, y: 310, h: 18, ord: 900}
+          - {k: snaildish, x: 104, y: 322, s: 0.38, light: day, ord: 901, sx: [[0, -170], [0.1, -205, 2.0]]}
+        fx: [{k: dark, z: mid, a: 0.6}, {k: snuff, z: mid, all: 1}, {k: shards7, pts: [[146, 96, 9, 0.5], [170, 122, 6, 2.2], [92, 78, 6, 1.2], [238, 66, 7, 0.2], [186, -2, 10, 2.6], [112, 4, 7, 1.0], [158, 262, 5, 0.6]]}, {k: glow22, at: hel.mouth, r: 13, a: 0.8, c: "#49c8ff"}]
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", at: 0.05, level: 11}
+  # 21. LOOK: Общий, у пола. Огромные ботинки отца скользят назад по белому мрамору. Ботинки сына не двигаются.
+  - text: "Отпусти… руку."
+    speaker: father
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s21
+      params:
+        place: mansion
+        fg: false
+        nomid: 1
+        cam: [[0, {x: 135, y: 221, z: 1}], [0.05, {x: 138, y: 224, z: 1.07}, 2.3, io]]
+        cast:
+          - {id: helian_c7, as: hel, x: 98, gy: 332, s: 0.32, dir: 1, light: e22r, pose: hold7, emo: calm, look: down, ord: 450, dead: {v: [1, 1, 1, 1, 1], k: black}}
+        props:
+          - {k: nothrone7, under: wall, ord: 1}
+          - {k: boot22, x: 206, y: 318, s: 0.33, ord: 310, way: [[0, 206, 318], [{word: Отпусти}, 208, 318], [{word: Отпусти, edge: end}, 230, 318], [{word: руку}, 232, 318], [{word: руку, edge: end}, 284, 318]]}
+          - {k: boot22, x: 228, y: 338, s: 0.38, hem: 1, ord: 340, way: [[0, 228, 338], [{word: Отпусти, shift: 0.1}, 230, 338], [{word: Отпусти, edge: end, shift: 0.05}, 254, 338], [{word: руку, shift: 0.08}, 256, 338], [{word: руку, edge: end, shift: 0.1}, 312, 338]]}
+          - {k: dadfist, at: hel.handN, dx: 18, dy: 10, s: 0.56, D: [-0.45, 0.4, 0.8], m: [0.05, 0.85, -0.5], fa: [0.75, -0.62, -0.2], skin: "#ad93a6", sleeve: 0.06, ord: 400, shake: [[0, 1], [{word: Отпусти}, 2.4, 0.2], [{word: Отпусти, edge: end}, 1, 0.2], [{word: руку}, 2.8, 0.2]]}
+          - {k: touch7, at: hel.handN, dx: 6, dy: 4, r: 18, ord: 401}
+        fx:
+          - {k: dark, z: mid, a: 0.42}
+          - {k: snuff, z: mid, all: 1}
+          - {k: skid22, z: mid, ways: [[[0, 151], [{word: Отпусти}, 153], [{word: Отпусти, edge: end}, 175], [{word: руку}, 177], [{word: руку, edge: end}, 229]], [[0, 165], [{word: Отпусти, shift: 0.1}, 167], [{word: Отпусти, edge: end, shift: 0.05}, 191], [{word: руку, shift: 0.08}, 193], [{word: руку, edge: end, shift: 0.1}, 249]]], y: [317, 337], from: {word: Отпусти}}
+    sfx:
+      - {sound: "heavy shoes slide on polished marble, squeak", at: {word: Отпусти}, level: 9}
+  # 22. LOOK: Крупно: перстень на кулаке, по красному камню бежит трещина. Стальные пальцы отца дрожат.
+  - text: "Что с твоим голосом?.."
+    speaker: father
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s22
+      params:
+        place: mansion
+        fg: false
+        blur: 1
+        nomid: 1
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+          - {k: nothrone7, under: wall, ord: 1}
+          - {k: dadfist, scr: 1, ord: 900, D: [-0.45, 0.4, 0.8], m: [0.05, 0.85, -0.5], fa: [0.75, -0.62, -0.2], skin: "#ad93a6", way: [[0, 164, 228, 1.58], [2.2, 160, 232, 1.8]], shake: [[0, 1.2], [{word: твоим}, 3.4, 0.3]], crack: {word: твоим, shift: 0.1}, crackD: 0.7, rs: 1.7, grab: {d: [0.84, -0.26, 0.42], m: [0.40, 0.45, -0.80], dx: -0.49, dy: -0.02, k: 0.70}}
+        fx: [{k: dark, z: mid, a: 0.6}, {k: snuff, z: mid, all: 1}]
+    sfx:
+      - {sound: "ring stone cracks slowly", at: {word: твоим, shift: 0.1}, level: 9}
+  # 23. LOOK: Крупно. Хэлиан поднимает голову. Глаза ледяные голубые, на лице усмешка старика. Звук обрывается.
+  - text: "Он теперь мой."
+    speaker: master
+    pause_after: 0.5
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s23
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, "close:hel", 0, io, {k: 0.8, dx: 48, dy: 8}], [{word: теперь, shift: -0.14}, "face:hel", 0.45, io, {k: 0.66, dx: 44, dy: 10}], [{word: мой, shift: 0.1}, "face:hel", 1.0, io, {k: 0.74, dx: 48, dy: 10}]]
+        cast:
+          - {id: helian_e, as: hel, x: 120, dir: 1, light: e22r, emo: sleep, pose: "stand+hr=0.34+hp=0.7", look: [[0, down], [{word: теперь, shift: -0.05}, cam]], talk: 1, eyesGlow: "#4fd0ff", poses: [[{word: Он, shift: 0.05}, stand, 0.45], [{word: мой, shift: 0.1}, "stand+hr=-0.1", 0.35]], emos: [[{word: теперь, shift: -0.05}, cold, 0.12], [{word: мой, shift: -0.12}, evil, 0.25]]}
+          - {id: master, as: gh, ghost: {a: 0.6, melt: 330, mh: 60}, light: ghost22, x: 120, dir: 1, ord: 999, emo: smirk, pose: stand, look: cam, in: [{word: теперь, shift: -0.02}, 0.12], out: [{word: мой, shift: 0.12}, 0.4]}
+        fx: [{k: dark, z: mid, a: 0.6}, {k: snuff, z: mid, all: 1}]
+    sfx:
+      - {sound: "single deep dramatic hit, low boom", at: {word: мой}, level: 7, music_stop: true}
+  # 24. LOOK: Средний. Внутри голубого силуэта маленький Хэлиан колотит кулаками в стенку, как в стекло. Отец его не слышит.
+  - text: "Папа! Это не я! Папа!"
+    speaker: helian
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s24
+      params:
+        place: mansion
+        fg: false
+        nomid: 2
+        cam: [[0, "knee:hel", 0, io, {k: 1.03, dx: 6, dy: 8}], [{word: Это, shift: -0.1}, "mid:hel", 0.4, io, {k: 0.94, dx: 24, dy: 6}], [{word: Папа, nth: 2, shift: -0.12}, "knee:hel", 0.45, io, {k: 1.07, dx: 0, dy: 8}]]
+        cast:
+          - {id: father_shadow, as: father, dir: 1, crack: 0, pose: father, way: [[0, 164, 268, 0.19], [{word: Это}, 167, 267, 0.185], [{word: Папа, nth: 2, shift: -0.1}, 164, 264, 0.17], [3.15, 170, 256, 0.135]]}
+          - {id: helian_blue, as: hel, x: 126, dir: 1, emo: smirk, pose: stand, lead: eyes, talk: 0, look: [[0, fwd], [{word: Папа, nth: 2, shift: -0.05}, cam]]}
+          - {id: helian_e, as: small, inside: hel, dir: front, talk: 1, emo: shout, pose: block, poses: [[{word: Папа}, stop2, 0.08], [{word: Папа, shift: 0.18}, block, 0.1], [{word: Это}, stop2, 0.08], [{word: Это, shift: 0.18}, block, 0.1], [{word: не}, stop2, 0.08], [{word: не, shift: 0.12}, block, 0.08], [{word: я}, stop2, 0.08], [{word: я, shift: 0.2}, block, 0.1], [{word: Папа, nth: 2}, up2, 0.1], [{word: Папа, nth: 2, shift: 0.22}, stop2, 0.1]]}
+        fx:
+          - {k: dark, z: mid, a: 0.5}
+          - {k: snuff, z: mid, all: 1}
+          - {k: knock22, at: hel.chest, r: 8, dx2: 11, dy2: 4, oy: 7, ts: [{word: Папа, shift: 0.06}, {word: Это, shift: 0.06}, {word: не, shift: 0.06}, {word: я, shift: 0.06}, {word: Папа, nth: 2, shift: 0.08}, {word: Папа, nth: 2, shift: 0.3}]}
+    sfx:
+      - {sound: "muffled fists beat on thick glass", level: 10}
+  # 25. LOOK: Общий. На белой стене две тени: отец, а рядом старик с бородой, вдвое выше отца. Тень отца поправляет воротник и задом пятится к двери. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  - text: "Хм. Продолжение следует."
+    speaker: father
+    kind: screen
+    place: mansion
+    visual:
+      template: stage2
+      shot: s25
+      params:
+        place: mansion
+        fg: false
+        cam: [[0, {x: 135, y: 172, z: 1.3}], [0.05, {x: 131, y: 174, z: 1.36}, 3.6, l]]
+        cast:
+          - {id: father_shadow, as: father, dir: 1, crack: 0, pose: father, way: [[0, 91, 256, 0.185], [0.85, 90, 256, 0.185], [1.5, 78, 250, 0.135], [2.0, 73, 249, 0.12], [3.0, 40, 244, 0.095]], poses: [[0.02, father+collarN, 0.2], [{word: следует, shift: -0.1}, father, 0.3]], acts: [[{word: Хм}, nod]]}
+          - {id: helian_e, as: hel, x: 128, gy: 356, s: 0.2, dir: back, light: e22, emo: evil, pose: stand, eyesGlow: "#7ff0ff", dead: {v: [1, 1, 1, 1, 1], k: black}, dirs: [[{word: следует, shift: 0.05}, 1, 0.4]], look: [[{word: следует, shift: 0.1}, cam]], poses: [[{word: следует, shift: 0.75}, stand+collar22N, 0.4]]}
+        props:
+          - {k: old22, under: wall, ord: 2, way: [[0, 170, 278, 0.215], [0.5, 170, 278, 0.224], [2.9, 168, 278, 0.226], [4.2, 158, 300, 0.25]], from: [128, 354], eye: [[0, 1], [3.6, 0.04, 0.07], [3.76, 1, 0.1]], sp: [[0, 0], [{word: следует, shift: 0.3}, 1, 0.9]]}
+        fx: [{k: dark, z: mid, a: [[0, 0.42, 0.01], [{word: следует, shift: 0.9}, 0.3, 0.6]]}, {k: snuff, z: mid, all: 1, back: {word: следует, shift: 0.95}, bstep: 0.05}]
+        plates: [{t: {word: Продолжение, shift: -0.05}, y: 72, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48, skip: 0.42}]
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 11}

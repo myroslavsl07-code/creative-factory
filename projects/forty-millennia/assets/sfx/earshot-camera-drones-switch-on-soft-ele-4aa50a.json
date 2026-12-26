@@ -1,0 +1,12 @@
+{
+  "sound": "camera drones switch on, soft electronic beeps",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-camera-drones-switch-on-soft-ele-4aa50a.wav: recipe/camera_drones_switch_on_soft_electronic (0.48 s, peak at 0.07 s, -14 LUFS, clean) [built]",
+    "built from: camera/shutter; switch/electronic; toggle/key_down (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.48 s, hit at 0.10 s, 6.7 kHz bright, 11.3 onsets/s; the nearest real design switch/electronic: 0.49 s, hit at 0.20 s, 4.7 kHz, 7.7 onsets/s"
+  ]
+}

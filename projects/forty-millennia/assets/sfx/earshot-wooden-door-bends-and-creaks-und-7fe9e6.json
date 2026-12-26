@@ -1,0 +1,12 @@
+{
+  "sound": "wooden door bends and creaks under pressure",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wooden-door-bends-and-creaks-und-7fe9e6.wav: recipe/wooden_door_bends_and_creaks_under_press (3.02 s, peak at 1.67 s, -15 LUFS, clean) [built]",
+    "built from: door/creak; impact/slam; boom/door (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 3.02 s, hit at 1.66 s, 1.6 kHz bright, 4.5 onsets/s; the nearest real design door/creak: 3.02 s, hit at 1.66 s, 1.6 kHz, 4.5 onsets/s"
+  ]
+}

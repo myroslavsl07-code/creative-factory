@@ -1,0 +1,12 @@
+{
+  "sound": "huge explosion of scrap metal, debris rushing",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-explosion-of-scrap-metal-de-3121d4.wav: explosion/huge (4.00 s, peak at 0.04 s, -14 LUFS, clean) [explosion, huge]",
+    "not in this sound: scrap, rushing",
+    "also: explosion/big, explosion/far, explosion/near",
+    "not followed: material metal; this sound has no material to set and plays as designed"
+  ]
+}

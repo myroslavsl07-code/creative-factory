@@ -1,0 +1,11 @@
+{
+  "sound": "spoon drops on the floor",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-spoon-drops-on-the-floor-3346b0.wav: tom/floor (2.25 s, peak at 0.01 s, C2 +39c, -14 LUFS, clean) [floor, hit]",
+    "also: hit/drop, hit/crit, hit/metal",
+    "not understood: spoon"
+  ]
+}

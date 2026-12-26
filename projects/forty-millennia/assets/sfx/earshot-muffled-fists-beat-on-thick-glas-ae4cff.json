@@ -1,0 +1,12 @@
+{
+  "sound": "muffled fists beat on thick glass",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-muffled-fists-beat-on-thick-glas-ae4cff.wav: bed/warm (22.86 s, peak at 0.04 s, F3, glockenspiel, -16 LUFS, seamless loop, clean) [beat]",
+    "not in this sound: fists",
+    "also: bed/playful, hit/drop, hit/crit",
+    "not followed: \"thick\"; this sound has no control of its size and plays as designed"
+  ]
+}

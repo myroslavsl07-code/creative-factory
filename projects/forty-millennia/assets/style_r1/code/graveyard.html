@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE-->
+<style>canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// CONTRACT. The Artifact Graveyard (Federal Special Waste Treatment Plant No. 23 on Lake Rusty): 540×960 grid, canvas ×2, feet line FEET = 600 (above the caption band y 634–711).
+// Light: a dim sun behind smoke upper right (x 330, y 210), hazy yellow sky (haze), cool violet fill from the swamp below; characters get a steel-ice rim on the sun side.
+// Layers: sky → far smoke → far mountains of junk (hazed) → ship dots in the north → mid mountains → swamp (live bubbles) → explosion → foreground ridge (FEET) → people → hiding pile (in front of people) → vapor → vignette → plates.
+// PARAMS:
+//   people: [{who: "liyao" | "leung", x, feet (600), scale (1.5), face 1|-1, pose, mood, talk, goggles, red, ...}] — see _hero.js (default: Li Yao crouching at x 250, goggles on the eyes, looking right)
+//   pile: {x, w, h} | false — the rusty pile Li Yao hides behind, drawn IN FRONT of the people (default x 345, w 210, h 120: an arm-high wall); pile: false — none
+//   explosion: {t, x, y} — a glyph array cracks before second t and blows up on t (default none); ships: n — n dark ship dots drifting in the north (default 0); ships_t: second they appear
+//   tod 0..1 is not used: the Graveyard is always in the hazy afternoon.   zoom / focus: camera (default 1, centre) — keep one framing per scene;  cam: [{t, zoom, focus}] a cut inside the scene
+//   plates: [{lines, x, y, lh, t, t1, gold}] in grid units (y 70–330 is the safe top third)
+const P = PARAMS, cv = document.getElementById("c"), cx = cv.getContext("2d");
+</script>
+<!--INCLUDE:_font.js-->
+<!--INCLUDE:_kit.js-->
+<!--INCLUDE:_world.js-->
+<!--INCLUDE:_hero.js-->
+<script>
+const PEOPLE = P.people === undefined ? [{ who: "liyao", x: 270, pose: "crouch", face: 1, goggles: "eyes", mood: "calm", scale: 1.7 }] : P.people;
+const PILE = P.pile === undefined ? { x: 380, w: 230, h: 96 } : P.pile;
+function staticBack(g) {
+  skyGrave(g, 0, {});
+  junkMountain(g, { base: 395, amp: 140, seed: 2.2, haze: 0.62, detail: 110, sc: 0.55, bottom: 560, steelMix: 0.5 });
+  junkMountain(g, { base: 480, amp: 150, seed: 5.4, haze: 0.38, detail: 190, sc: 0.8, bottom: 600, x0: -20, x1: 560 });
+  swamp(g, 505, 960);
+  add(g, () => glow(g, 270, 505, 330, C.haze_l, 0.0));
+  vgrad(g, 0, 470, W, 60, [[0, rgba(C.haze, 0)], [0.6, rgba(C.haze, 0.5)], [1, rgba(C.haze, 0)]]);        // mist where the swamp meets the junk
+  junkMountain(g, { base: 552, amp: 40, seed: 8.8, haze: 0.2, detail: 130, sc: 0.8, bottom: 640, x0: -20, x1: 560 });
+}
+function staticFront(g) {                                                         // the near ridge under the feet and its junk, in front of the swamp
+  const top = (x) => FEET - 2 + 7 * Math.sin(x * 0.05 + 1) + 4 * hash(Math.floor(x / 5) + 3) - Math.max(0, (60 - x)) * 0.9;
+  const pts = [[-10, 760]]; for (let x = -10; x <= 560; x += 5) pts.push([x, top(x)]); pts.push([560, 780], [380, 800], [120, 790]);
+  const gr = g.createLinearGradient(0, 560, 0, 800); gr.addColorStop(0, mix(C.rust, C.steel, 0.3)); gr.addColorStop(0.3, C.rust_d); gr.addColorStop(1, mix(C.rust_d, C.ink, 0.6));
+  g.fillStyle = gr; g.beginPath(); pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath(); g.fill();
+  for (let i = 0; i < 130; i++) {
+    const hs = (a) => hash(i * 9.1 + a + 40), px = hs(1) * 560, ty = top(px), py = ty + 3 + hs(2) * (790 - ty) * 0.8, L = 8 + hs(3) * 26, Wd = 3 + hs(4) * 8, ang = (hs(5) - 0.5) * 1.5, ca = Math.cos(ang), sa = Math.sin(ang);
+    const tone = mix([C.rust, C.rust_d, C.steel, C.dusk, mix(C.rust, C.gold, 0.3)][Math.floor(hs(6) * 5)], C.ink, clamp((py - ty) / 160) * 0.5);
+    if (hs(7) < 0.7) { fillPoly(g, [[-L, -Wd], [L, -Wd * 0.7], [L * 0.9, Wd], [-L * 0.8, Wd * 0.8]].map(([a, b]) => [px + a * ca - b * sa, py + a * sa + b * ca]), tone); limb(g, px - L * ca - Wd * sa, py - L * sa - Wd * ca, px + L * 0.9 * ca - Wd * 0.7 * sa, py + L * 0.9 * sa - Wd * 0.7 * ca, 1, mix(tone, C.haze_l, 0.3)); }
+    else limb(g, px, py, px + ca * L * 2, py + sa * L * 2, 2, tone);
+  }
+  for (let x = -10; x < 560; x += 4) limb(g, x, top(x), x + 4, top(x + 4), 1, mix(C.rust, C.haze_l, 0.5));
+}
+function staticPile(g, p) {                                                       // the hiding pile: a mound of plates, a ribbed cylinder, a broken sword sticking out
+  const x0 = p.x - p.w / 2, x1 = p.x + p.w / 2, gnd = FEET + 34, bot = FEET + 70, sk = 46;
+  const edge = (x) => { const u = clamp((x - (x0 - sk)) / (p.w + 2 * sk)); return gnd - p.h * Math.pow(Math.sin(Math.PI * u), 0.75) - 7 * hash(Math.floor(x / 6) + 77) - 5 * Math.abs(Math.sin(x * 0.09)); };
+  const pts = [[x0 - sk, bot]]; for (let x = x0 - sk; x <= x1 + sk; x += 4) pts.push([x, edge(x)]); pts.push([x1 + sk, bot]);
+  const top = gnd - p.h, gr = g.createLinearGradient(0, top, 0, bot); gr.addColorStop(0, mix(C.rust, C.steel, 0.25)); gr.addColorStop(0.5, C.rust_d); gr.addColorStop(1, mix(C.rust_d, C.ink, 0.5));
+  g.fillStyle = gr; g.beginPath(); pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath(); g.fill();
+  for (let i = 0; i < 40; i++) {
+    const hs = (a) => hash(i * 5.7 + a + 90), px = x0 + hs(1) * p.w, ey = edge(px), py = ey + 5 + hs(2) * (bot - ey) * 0.8, L = 9 + hs(3) * 20, Wd = 3 + hs(4) * 8, ang = (hs(5) - 0.5) * 1.3, ca = Math.cos(ang), sa = Math.sin(ang);
+    const tone = mix([C.rust, C.rust_d, C.steel, C.dusk, mix(C.rust, C.gold, 0.3)][Math.floor(hs(6) * 5)], C.ink, clamp((py - ey) / 90) * 0.55);
+    const q = [[-L, -Wd], [L, -Wd * 0.7], [L * 0.9, Wd], [-L * 0.8, Wd * 0.8]].map(([a, b]) => [px + a * ca - b * sa, py + a * sa + b * ca]);
+    if (q.every((v) => v[1] > edge(v[0]) - 1)) { fillPoly(g, q, tone); limb(g, q[0][0], q[0][1], q[1][0], q[1][1], 1, mix(tone, C.haze_l, 0.32)); }
+  }
+  const cxp = x0 + p.w * 0.62, cyp = gnd - p.h * 0.55; ell(g, cxp, cyp, 30, 20, mix(C.steel, C.ink, 0.4)); for (let r = 0; r < 4; r++) rect(cxp - 24 + r * 15, cyp - 17, 3, 34, mix(C.steel, C.ink, 0.65), g);
+  const sx = x0 + p.w * 0.3, sy = edge(sx) + 4; fillPoly(g, [[sx, sy], [sx + 5, sy], [sx + 18, sy - 52], [sx + 13, sy - 55]], mix(C.steel, C.dusk, 0.4)); limb(g, sx - 6, sy - 32, sx + 14, sy - 36, 2, mix(C.gold, C.rust_d, 0.4));
+  for (let x = x0 - sk; x < x1 + sk; x += 4) limb(g, x, edge(x), x + 4, edge(x + 4), 1, mix(C.rust, C.haze_l, 0.55));
+  g.save(); g.globalCompositeOperation = 'destination-out'; const fm = g.createLinearGradient(0, gnd - 10, 0, bot); fm.addColorStop(0, 'rgba(0,0,0,0)'); fm.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = fm; g.fillRect(x0 - sk - 4, gnd - 10, p.w + 2 * sk + 8, bot - gnd + 20); g.restore();
+}
+function ships(g, t) {
+  const n = +P.ships || 0; if (!n) return; const a = clamp((t - (P.ships_t || 0)) / 1.2);
+  for (let i = 0; i < n; i++) {
+    const x = 70 + hash(i * 3 + 1) * 400 + Math.sin(t * 0.12 + i) * 5 + (t - (P.ships_t || 0)) * 2.5, y = 262 + hash(i * 7) * 72 + Math.sin(t * 0.3 + i * 2) * 1.6, s = 1 + hash(i * 5) * 0.8;
+    const c = mix(C.night, C.haze, 0.35 - a * 0.1); ell(g, x, y, 8 * s, 3.2 * s, rgba(c, a)); rect(x - 5 * s, y - 4 * s, 10 * s, 2 * s, rgba(c, a), g);
+    if (hash(i * 11) > 0.4) rect(x + 1, y - 3, 1.5, 1.5, rgba([C.glow, C.violet, C.gold][i % 3], a * (0.5 + 0.5 * Math.sin(t * 3 + i))), g);
+  }
+}
+window.renderAt = (t) => {
+  t0 = t; begin(cx, P);
+  cached("gy_back", staticBack);
+  const ex = P.explosion;
+  // far sky details that move
+  for (let i = 0; i < 5; i++) smokePuffs(cx, 60 + hash(i * 3) * 440, 470 - hash(i) * 40, 110 + hash(i * 5) * 90, t + i * 7, { n: 7, a: 0.2, r0: 10, r1: 26, drift: 20 + i * 4, speed: 0.04 + hash(i) * 0.03, col: C.smoke, seed: hash(i) });
+  ships(cx, t);
+  // sparks above the piles
+  for (let i = 0; i < 30; i++) { const u = (((t * (0.08 + 0.1 * hash(i)) + hash(i * 3)) % 1) + 1) % 1, px = hash(i * 9) * W + Math.sin(t + i) * 6, py = 540 - u * (200 + 100 * hash(i)); add(cx, () => rect(px, py, 1.6, 1.6, rgba(i % 3 ? C.gold : C.glow, 0.8 * Math.sin(Math.PI * u)), cx)); }
+  swampLive(cx, t, 540, 960);
+  if (ex) explosion(cx, t, ex);
+  cached("gy_front", staticFront);
+  vapor(cx, t, 640, 0.14);
+  const near = PEOPLE.filter(Boolean);
+  for (const p of near) actor(cx, { feet: FEET, scale: 1.5, face: 1, ...p }, t);
+  if (PILE) cached("gy_pile_" + PILE.x + "_" + PILE.w + "_" + PILE.h, (g) => staticPile(g, PILE));
+  if (ex && t > ex.t) add(cx, () => glow(cx, W / 2, 400, 520, C.gold, 0.16 * bell(clamp((t - ex.t) / 0.9))));
+  veil(cx, 270, 420, 260, 640, 0.45, C.ink); vgrad(cx, 0, 640, W, 320, [[0, rgba(C.swamp_d, 0)], [1, rgba(C.swamp_d, 0.55)]]);
+  plates(P.plates, t);
+};
+window.renderAt(0);
+</script></body></html>

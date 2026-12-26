@@ -1,0 +1,2651 @@
+id: s1e07
+title: Без деда
+goal: ''
+hook_title: false
+hold_sec: 1.6
+hero_name: Ли Яо
+facts: ['95', '58', '200', '10']
+season:
+  day: '95'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 95 ДНЕЙ», чёрные большой и указательный
+  cover_scene: 21
+  new_art: ['правая рука, примотанная к ремню', тупик за школой и меловой рисунок, драка одной левой, костюм «СДАВАЙСЯ», склад, 'Ли Яо, вбитый в пол']
+  caption: Эта рука принадлежит убийце. Поэтому я её связал
+  est_sec: 68
+scenes:
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Эта рука принадлежит убийце.
+  voice_direct: Low and deadly serious, a confession to the camera, through clenched teeth.
+  look: 'Средний, отражение в треснутом зеркале. Ли Яо зубами затягивает ремень: правая рука примотана к поясу. Чёрные пальцы шевелятся, как паук в банке.'
+  sfx:
+  - sound: leather belt pulled tight, buckle clicks
+    at: {word: убийце, shift: 0.02}
+    level: 10
+  visual:
+    template: stage2
+    shot: mirror
+    params:
+      season:
+        lines: [В НЕМ ЖИВЕТ МЕРТВЕЦ, ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА]
+        icon:
+          k: palm
+          dead: [1, 1, 0, 0, 0]
+          text: ОСТАЛОСЬ 95 ДНЕЙ
+      place: room
+      cam:
+      - - 0
+        - {x: 138, y: 173, z: 2.85}
+      - - 0.02
+        - {x: 139, y: 173, z: 3.05}
+        - 1.4
+      - - {word: убийце, shift: 0}
+        - {x: 130, y: 187, z: 2.25}
+        - 0.2
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 128
+        dir: 1
+        emo: grit
+        light: under
+        look:
+        - [0, down]
+        - - {word: рука, shift: 0.1}
+          - cam
+        - - {word: убийце}
+          - down
+        pose: stand+pocketF+cr=0.02+hr=0.04
+        poses:
+        - [0.2, wide+pocketF+cr=-0.10+hr=-0.12, 0.14]
+        - [0.5, stand+pocketF+cr=0.05+hr=0.06, 0.16]
+        - - {word: принадлежит, shift: -0.05}
+          - wide+pocketF+cr=-0.12+hr=-0.16
+          - 0.16
+        - - {word: принадлежит, shift: 0.3}
+          - stand+pocketF+cr=0.02+hr=0.02
+          - 0.2
+        - - {word: убийце, shift: -0.18}
+          - stand+pocketF+cr=0.14+hr=0.2
+          - 0.14
+        - - {word: убийце, shift: 0.02}
+          - wide+backHandF+cr=-0.14+hr=-0.14
+          - 0.13
+        armR:
+        - [-1, tiedHiA]
+        - [0.2, tiedHiC, 0.12]
+        - [0.42, tiedHiA, 0.1]
+        - [0.7, tiedHiC, 0.12]
+        - [0.95, tiedHiA, 0.1]
+        - [1.2, tiedHiC, 0.12]
+        - [1.42, tiedHiA, 0.1]
+        - - {word: убийце, shift: 0.02}
+          - tiedMidB
+          - 0.1
+        - - {word: убийце, shift: 0.35}
+          - tiedMidC
+          - 0.12
+      fx:
+      - k: strap
+        from: ly.mouth
+        mo: [-1, 3]
+        to: ly.handR
+        wrist: ly.elbowR
+        sag: 1
+      - k: hit
+        at: ly.handR
+        follow: 1
+        t: {word: убийце, shift: 0.12}
+        r: 13
+        dur: 0.24
+      - {k: glass}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: «Как забрать тело быстрее»?! Серьёзно?!
+  voice_direct: Reads the evidence out loud, furious and hurt, voice jumps on «Серьёзно».
+  voice_level: 1.0
+  look: Двое. Ли Яо левой рукой суёт деду под нос телефон с ночным поиском. Призрак деда справа разглядывает потолок.
+  sfx:
+  - {sound: small electronic watch buzzing vibration, at: 0, dur: 1.4, level: 14}
+  - sound: quick turn on wet ground, three steps
+    at: {word: Серьёзно, shift: 0.0}
+    level: 13
+  visual:
+    template: stage2
+    shot: search
+    params:
+      place: room
+      blur: 1
+      cam: {x: 135, y: 221, z: 1}
+      cast: []
+      props:
+      - k: bigphone
+        scr: 1
+        s: 0.44
+        dur: 1.5
+        way:
+        - [0, 154, 330, 0.1, 0.38]
+        - [0.22, 150, 318, -0.03, 0.41]
+        - [1.8, 150, 317, -0.05, 0.415]
+      then:
+      - at: {word: быстрее, edge: end, shift: -0.05}
+        place: room
+        cam:
+        - - 0
+          - two:ly,ghost
+          - 0
+          - io
+          - {dy: 14}
+        - - {word: Серьёзно, shift: 0.1}
+          - two:ly,ghost
+          - 0.3
+          - io
+          - {dy: 14, k: 1.1}
+        cast:
+        - id: liyao_tied
+          as: ly
+          x: 92
+          dir: 1
+          emo: rage
+          look: ghost
+          ord: 400
+          hold: phone
+          holdHand: L
+          pose: stand+phoneF
+          poses:
+          - - {word: Серьёзно, shift: -0.12}
+            - demand+grabF
+            - 0.16
+          armR: tiedB
+          acts:
+          - - {word: Серьёзно, shift: 0.12}
+            - stamp
+        - id: master
+          as: ghost
+          ghost: true
+          x: 186
+          dir: -1
+          emo: calm
+          look: up
+          pose: sleeves
+          poses:
+          - - {word: Серьёзно, shift: 0.05}
+            - sleeves+cr=-0.24+hr=-0.2
+            - 0.18
+          emos:
+          - - {word: Серьёзно, shift: 0.12}
+            - worry
+- kind: screen
+  place: room
+  speaker: master
+  text: Я просто спросил.
+  voice_direct: The most innocent voice in the world, examines his nails.
+  talk: true
+  look: Крупно. Дед косится на телефон, потом снова на потолок.
+  visual:
+    template: stage2
+    shot: innocent
+    params:
+      place: room
+      cam:
+      - - 0
+        - close:ghost
+        - 0
+        - io
+        - {k: 0.8, dy: 14}
+      - - {word: спросил}
+        - close:ghost
+        - 0.4
+        - io
+        - {k: 0.88, dy: 16}
+      cast:
+      - id: master
+        as: ghost
+        ghost: true
+        x: 140
+        dir: -1
+        emo: calm
+        pose: stand+lookN
+        look:
+        - - 0
+          - [-0.8, 0.5]
+        - - {word: просто, shift: -0.1}
+          - cam
+        - - {word: спросил, shift: -0.05}
+          - up
+        emos:
+        - - {word: спросил, shift: 0.1}
+          - sly
+        poses:
+        - - {word: просто, shift: -0.1}
+          - stand+tellN+cr=-0.05
+          - 0.22
+        - - {word: спросил, shift: 0}
+          - proud+hr=-0.22
+          - 0.3
+        acts:
+        - - {word: просто, shift: 0.12}
+          - shrug
+      - id: liyao_tied
+        as: ly
+        talk: 0
+        dir: 1
+        emo: angry
+        look: ghost
+        armR: tiedB
+        hold: phone
+        holdHand: L
+        ord: 400
+        pose: stand+shoveF
+        way:
+        - [0, 46, 318]
+        - [0.2, 54, 318]
+        poses:
+        - - {word: просто}
+          - stand+shoveF+cr=0.05
+          - 0.12
+        - - {word: спросил}
+          - stand+shoveF+cr=-0.03
+          - 0.2
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Всё. Сегодня я без тебя.
+  voice_direct: Final, cold, turns away.
+  pause_after: 1.0
+  look: Общий. Ли Яо выходит и хлопает дверью. Дед остаётся один и довольно потирает руки, и тут его, как собаку на поводке, рывком утаскивает следом сквозь закрытую дверь.
+  sfx:
+  - {sound: 'footsteps on gravel, walking fast', at: 0.1, dur: 1.5, level: 14}
+  - sound: wooden stool bonk, comic
+    at: {word: тебя, shift: 0.18}
+    level: 9
+  - sound: body flies across a hall, long whoosh, comic
+    at: {word: тебя, edge: end, shift: 0.12}
+    dur: 0.8
+    level: 7
+  visual:
+    template: stage2
+    shot: leave
+    params:
+      place: room
+      cam:
+      - - 0
+        - {x: 122, y: 226, z: 1.12}
+      - - {word: тебя, shift: 0.25}
+        - {x: 140, y: 226, z: 1.24}
+        - 0.5
+      cast:
+      - id: liyao_tied
+        as: ly
+        dir: 1
+        way:
+        - [0, 112, 318, 0.27]
+        - - {word: без, shift: 0.05}
+          - 178
+          - 292
+          - 0.24
+        - - {word: тебя, shift: 0.12}
+          - 196
+          - 288
+          - 0.235
+        gait: walk
+        emo: angry
+        look:
+        - [0, back]
+        - - {word: Сегодня}
+          - fwd
+        armR: tiedB
+        untilT: {word: тебя, shift: 0.18}
+        ord: 250
+      - id: master
+        as: ghost
+        ghost: true
+        x: 82
+        dir: 1
+        emo: calm
+        look: ly
+        pose: proud
+        ord: 340
+        air: 1
+        noshadow: 1
+        emos:
+        - - {word: тебя, shift: 0.25}
+          - sly
+        - - {word: тебя, edge: end, shift: 0.1}
+          - shock
+          - 0.1
+        poses:
+        - - {word: тебя, shift: 0.25}
+          - pray+cr=0.14
+          - 0.2
+        - - {word: тебя, edge: end, shift: 0.08}
+          - sky
+          - 0.12
+        way:
+        - - {word: тебя, edge: end, shift: 0.1}
+          - 82
+          - 322
+          - 0.27
+        - - {word: тебя, edge: end, shift: 0.36}
+          - 196
+          - 300
+          - 0.2
+        gait: fly
+        out:
+        - {word: тебя, edge: end, shift: 0.32}
+        - 0.12
+      props:
+      - k: exitdoor
+        x: 196
+        y: 288
+        s: 0.33
+        shut: {word: тебя, shift: 0.1}
+        bump: {word: тебя, edge: end, shift: 0.36}
+        ord: 200
+      fx:
+      - k: dust
+        x: 196
+        y: 288
+        t: {word: тебя, shift: 0.18}
+        w: 90
+        dur: 0.9
+        v: 1
+      - k: leash
+        from: ghost.belly
+        to: [196, 236]
+        t: {word: тебя, edge: end, shift: 0.0}
+        end: {word: тебя, edge: end, shift: 0.38}
+      - k: ring
+        x: 196
+        y: 240
+        t: {word: тебя, edge: end, shift: 0.36}
+        r: 46
+        dur: 0.5
+- kind: screen
+  place: backyard
+  speaker: wei_te
+  text: Живот прошёл. Продолжим?
+  voice_direct: Extremely low, polite, glad to be well again.
+  look: 'Общий. Тупик, кирпич, фонарь. Крупнее всего рисунок мелом во всю стену: громила убегает, держась за живот. Слева Ли Яо левой рукой дорисовывает ему слёзы. Только на слове «Продолжим» рисунок накрывает
+    справа огромная настоящая тень, и Ли Яо замирает с мелом в руке.'
+  sfx:
+  - {sound: 'chalk squeaks on brick, stops', at: 0, dur: 1.1, level: 12}
+  - sound: single deep dramatic hit, low boom
+    at: {word: Продолжим, shift: 0.05}
+    dur: 1.6
+    level: 11
+  visual:
+    template: stage2
+    shot: chalk
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 131, y: 206, z: 1.3}
+      - - {word: Продолжим, shift: -0.1}
+        - {x: 140, y: 214, z: 1.12}
+        - 0.45
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 88
+        dir: 1
+        emo: smirk
+        look: [1, -0.2]
+        hold: chalk
+        holdHand: L
+        pose: stand+chalkF
+        armR:
+        - [0, tiedB]
+        - [0.5, tiedA, 0.12]
+        - [0.8, tiedB, 0.12]
+        poses:
+        - - {word: Продолжим, shift: 0.12}
+          - stand+chalkF0+cr=-0.10+hr=-0.14
+          - 0.14
+        emos:
+        - - {word: Продолжим, shift: 0.14}
+          - shock
+          - 0.1
+        acts:
+        - - {word: Продолжим, shift: 0.2}
+          - flinch
+      - id: wei_te
+        as: shadow
+        silh: '#050828'
+        a: 0.8
+        soft: 1.2
+        noshadow: 1
+        s: 0.4
+        dir: -1
+        pose: loom2
+        way:
+        - - {word: Продолжим, shift: -0.12}
+          - 400
+          - 340
+        - - {word: Продолжим, shift: 0.3}
+          - 178
+          - 340
+        ord: 5
+        gait: fly
+      fx:
+      - k: chalkman
+        x: 158
+        y: 212
+        s: 0.98
+        z: back
+        tears: -0.5
+        end: {word: Продолжим, shift: 0}
+      - k: shade
+        side: 1
+        x: 120
+        t: {word: Продолжим, shift: -0.1}
+        dur: 0.4
+        a: 0.4
+- kind: screen
+  place: backyard
+  speaker: master
+  text: Попроси! Их же трое!
+  voice_direct: Really worried about his property, urgent.
+  voice_level: 1.0
+  look: Общий. Выход перекрыли Вэй Те и двое его друзей. Призрак деда тянет Ли Яо за рукав, правая рука рвётся из-под ремня.
+  sfx:
+  - sound: electric arcs crackle around a fist
+    at: {word: Попроси, shift: 0.1}
+    dur: 1.6
+    level: 13
+  - {sound: 'ghost appears, hollow airy whoosh', at: 0, dur: 0.8, level: 13}
+  visual:
+    template: stage2
+    shot: three
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 138, y: 206, z: 1.1}
+      - - {word: трое, shift: -0.1}
+        - {x: 146, y: 204, z: 1.14}
+        - 0.4
+      cast:
+      - id: master
+        as: ghost
+        ghost: true
+        x: 62
+        gy: 326
+        dir: 1
+        emo: fear
+        look: ly
+        pose: pull+grabN+backHandF
+        poses:
+        - - {word: Их, shift: -0.1}
+          - pull+grabN+backHandF+cr=-0.2
+          - 0.2
+        - - {word: трое}
+          - pull+grabN+backHandF+cr=0.1
+          - 0.14
+        in: [0, 0.2]
+        emos:
+        - - {word: трое}
+          - shock
+        ord: 300
+        acts:
+        - - {word: Попроси, shift: 0.3}
+          - shake
+      - id: liyao_tied
+        as: ly
+        x: 112
+        dir: 1
+        emo: grit
+        lead: arm
+        look:
+        - [0, wt]
+        - - {word: Их}
+          - down
+        pose: guardlow
+        armR:
+        - [0, tiedB]
+        - [0.15, tiedUp, 0.12]
+        - [0.5, tiedB, 0.1]
+        - [0.75, tiedUp, 0.12]
+        - [1.1, tiedB, 0.1]
+        - [1.35, tiedUp, 0.12]
+        acts:
+        - [0.5, recoil]
+      - id: gang_c
+        as: g2
+        x: 156
+        gy: 296
+        s: 0.22
+        dir: -1
+        emo: grin
+        look: ly
+        pose: fists
+        way:
+        - [0, 172, 292, 0.215]
+        - [1.0, 152, 296, 0.225]
+      - id: gang_b
+        as: g1
+        gy: 298
+        s: 0.235
+        dir: -1
+        emo: smirk
+        look: ly
+        pose: fists
+        way:
+        - [0, 262, 322, 0.245]
+        - [1.0, 236, 324, 0.25]
+        ord: 330
+      - id: wei_te
+        as: wt
+        dir: -1
+        emo: smile
+        look: ly
+        pose: fists
+        way:
+        - [0, 238, 312]
+        - [1.0, 212, 316]
+        ord: 310
+      fx:
+      - {k: arcs, at: ly.handR, follow: 1, r: 18, n: 7}
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Сидеть! Место!
+  voice_direct: Commands his own hand like a big dog, through his teeth, firm.
+  look: Крупно. Ли Яо зубами затягивает узел потуже. Чёрные пальцы обиженно сжимаются.
+  sfx:
+  - sound: leather belt pulled tight, buckle clicks
+    at: {word: Место, shift: 0.02}
+    level: 10
+  visual:
+    template: stage2
+    shot: sit
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 126, y: 206, z: 2.25}
+      - - {word: Место, shift: 0}
+        - {x: 126, y: 203, z: 2.45}
+        - 0.2
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 122
+        dir: 1
+        emo: rage
+        light: under
+        look: [0.2, 0.9]
+        pose: wide+hipF+cr=0.66+hr=0.62
+        poses:
+        - - {word: Место, shift: -0.02}
+          - wide+hipF+cr=0.50+hr=0.30
+          - 0.13
+        emos:
+        - - {word: Место, shift: 0.15}
+          - grit
+        armR:
+        - [0, tiedUp]
+        - - {word: Сидеть, shift: 0.12}
+          - tiedC
+          - 0.12
+        - - {word: Место, shift: 0.04}
+          - tiedB
+          - 0.1
+      fx:
+      - {k: halo, at: ly.handR, r: 14}
+      - {k: strap, from: ly.mouth, to: ly.handR, wrist: ly.elbowR, sag: 1}
+      - k: arcs
+        at: ly.handR
+        follow: 1
+        r: 7
+        n: 3
+        untilT: {word: Место, shift: -0.9}
+      - k: impact
+        at: ly.handR
+        t: {word: Место, shift: 0.04}
+        r: 11
+- kind: screen
+  place: backyard
+  speaker: thug
+  text: Чё, одной левой?!
+  voice_stress: Чё, одн+ой л+евой?!
+  voice_direct: Bursts out laughing, chews the words, sure of himself.
+  voice_level: 1.0
+  look: Средний. Двое друзей громилы ржут и идут на Ли Яо. Он, не глядя, ногой переворачивает им под ноги коробку гвоздей.
+  sfx:
+  - {sound: running footsteps on scrap metal, at: 0.2, level: 13}
+  - sound: metal pieces falling and clattering on the ground
+    at: {word: левой, shift: 0.1}
+    dur: 1.5
+    level: 11
+  visual:
+    template: stage2
+    shot: nails
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 128, y: 244, z: 1.18}
+      - - {word: левой, shift: 0}
+        - {x: 122, y: 248, z: 1.2}
+        - 0.3
+      cast:
+      - id: gang_b
+        as: g1
+        dir: -1
+        emo: laugh
+        look: ly
+        pose: wide+pointN+hipF
+        way:
+        - [0, 186, 320]
+        - - {word: левой, edge: end, shift: 0.1}
+          - 162
+          - 320
+        acts:
+        - [0.1, laugh]
+      - id: gang_c
+        as: g2
+        talk: 0
+        dir: -1
+        emo: laugh
+        look: ly
+        pose: belly
+        way:
+        - [0, 226, 314]
+        - - {word: левой, edge: end, shift: 0.1}
+          - 206
+          - 314
+        acts:
+        - [0.35, laugh]
+        ord: 310
+      - id: liyao_tied
+        as: ly
+        x: 92
+        dir: 1
+        emo: smirk
+        look: away
+        pose: stand+hipF
+        armR: tiedB
+        poses:
+        - - {word: левой, shift: -0.22}
+          - boxload
+          - 0.16
+        - - {word: левой, shift: 0.02}
+          - boxkick
+          - 0.09
+        - - {word: левой, shift: 0.35}
+          - stand+hipF
+          - 0.25
+        ord: 330
+      props:
+      - k: nailbox
+        x: 128
+        y: 324
+        s: 0.3
+        ord: 331
+        untilT: {word: левой, shift: 0.05}
+      - k: nailbox
+        s: 0.3
+        ord: 331
+        arc: 16
+        fromT: {word: левой, shift: 0.05}
+        way:
+        - - {word: левой, shift: 0.05}
+          - 128
+          - 324
+          - 0
+        - - {word: левой, shift: 0.35}
+          - 146
+          - 316
+          - 1.5
+      fx:
+      - k: spill
+        item: nail
+        n: 22
+        x: 126
+        y: 306
+        s: 0.34
+        t: {word: левой, shift: 0.08}
+        vx: [10, 170]
+        vy: [-190, -60]
+        floor: 326
+        deep: 16
+      - k: dust
+        x: 122
+        y: 322
+        t: {word: левой, shift: 0.06}
+        w: 60
+        dur: 0.8
+        v: 1
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Ага. Одной левой.
+  voice_stress: Аг+а. Одн+ой л+евой.
+  voice_direct: Light and cheerful, one breath of a pause before the attack.
+  pause_after: 0.3
+  look: Общий. Ли Яо левой рукой растирает мел в кулаке и дует. Белое облако накрывает обоих, они крутятся и трут глаза.
+  sfx:
+  - sound: angry gust with a deep thump
+    at: {word: левой, edge: end, shift: -0.1}
+    dur: 1.0
+    level: 9
+  visual:
+    template: stage2
+    shot: puff
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 116, y: 192, z: 1.8}
+      - - {word: левой, shift: 0.1}
+        - {x: 142, y: 222, z: 1.14}
+        - 0.3
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 84
+        dir: 1
+        emo: smirk
+        armR: tiedB
+        look:
+        - [0, cam]
+        - - {word: левой}
+          - fwd
+        hold: chalk
+        holdHand: L
+        pose: stand+tuckF
+        poses:
+        - - {word: Одной, shift: -0.05}
+          - stand+elbowFistF+cr=-0.04
+          - 0.2
+        - - {word: левой, shift: 0}
+          - stand+blowF+cr=-0.16
+          - 0.18
+        - - {word: левой, edge: end, shift: -0.14}
+          - wide+blowF+cr=0.20
+          - 0.12
+        holds:
+        - [-1, chalk, L]
+        - - {word: Одной, shift: 0.1}
+          - null
+        emos:
+        - - {word: Одной}
+          - grin
+        ord: 330
+      - id: gang_b
+        as: g1
+        x: 164
+        dir: -1
+        emo: laugh
+        look: ly
+        pose: wide+pointN
+        emos:
+        - - {word: левой, edge: end, shift: 0.05}
+          - pain
+          - 0.1
+        poses:
+        - - {word: левой, edge: end, shift: 0.05}
+          - weep
+          - 0.14
+        dirs:
+        - - {word: левой, edge: end, shift: 0.3}
+          - 1
+          - 0.24
+      - id: gang_c
+        as: g2
+        x: 214
+        gy: 314
+        dir: -1
+        emo: laugh
+        look: ly
+        pose: belly
+        emos:
+        - - {word: левой, edge: end, shift: 0.1}
+          - pain
+          - 0.1
+        poses:
+        - - {word: левой, edge: end, shift: 0.1}
+          - headache
+          - 0.14
+        dirs:
+        - - {word: левой, edge: end, shift: 0.2}
+          - 1
+          - 0.22
+        ord: 310
+      fx:
+      - k: spill
+        item: nail
+        n: 14
+        x: 150
+        y: 322
+        s: 0.34
+        t: -2
+        vx: [-30, 60]
+        vy: [-20, -10]
+        floor: 326
+        deep: 16
+      - k: chalkcloud
+        at: ly.mouth
+        t: {word: левой, edge: end, shift: -0.1}
+        w: 150
+        h: 130
+        dur: 2.2
+      - k: sparks
+        at: ly.handL
+        t: {word: Одной, shift: 0.12}
+        n: 10
+- kind: screen
+  place: backyard
+  speaker: thug
+  text: Ай! Ай! Гвозди?!
+  voice_direct: The bully is gone, squeals, hops, quick.
+  voice_level: 2.0
+  pause_after: 0.9
+  cuts: 1
+  look: 'Общий. Один наступил на гвоздь, скачет на одной ноге и хватается за второго. Второй кадр: оба вниз головой торчат из мусорного бака.'
+  sfx:
+  - {sound: 'knuckles crack, electric snap of a fist', at: 0.1, dur: 0.4, level: 10}
+  - sound: one can crushed flat in one blow, coin rings and rolls
+    at: {word: Гвозди, shift: 0.47}
+    level: 9
+  - sound: heaps of scrap metal collapsing, rolling clatter
+    at: {word: Гвозди, shift: 0.75}
+    level: 9
+  visual:
+    template: stage2
+    shot: hop
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 146, y: 222, z: 1.26}
+      - - {word: Гвозди, shift: 0}
+        - {x: 156, y: 218, z: 1.4}
+        - 0.4
+      cast:
+      - id: gang_b
+        as: g1
+        dir: 1
+        emo: pain
+        look: g2
+        gait: hop
+        legUp: L
+        hopV: 2.8
+        hopH: 80
+        pose: wide+flingN+grabF
+        way:
+        - [0, 108, 322]
+        - - {word: Гвозди, edge: end}
+          - 152
+          - 322
+        emos:
+        - - {word: Гвозди}
+          - shock
+        ord: 330
+      - id: gang_c
+        as: g2
+        talk: 0
+        x: 206
+        gy: 318
+        dir: -1
+        emo: pain
+        look: g1
+        pose: weep
+        poses:
+        - - {word: Гвозди, shift: -0.1}
+          - up2
+          - 0.2
+        emos:
+        - - {word: Гвозди}
+          - shock
+        acts:
+        - - {word: Гвозди, shift: 0.5}
+          - stumble
+        ord: 320
+      fx:
+      - k: spill
+        item: nail
+        n: 18
+        x: 138
+        y: 322
+        s: 0.36
+        t: -2
+        vx: [-70, 90]
+        vy: [-20, -10]
+        floor: 326
+        deep: 18
+      - {k: chalkcloud, x: 150, y: 210, t: -0.8, w: 80, h: 120, dur: 1.7}
+      - {k: impact, x: 104, y: 316, t: 0.08, r: 16}
+      - {k: throb, at: g1.footL, r: 14}
+      props:
+      - {k: nail, at: g1.footL, dx: -3, dy: 5, s: 0.34, rot: 0.5, ord: 600}
+      then:
+      - at: {word: Гвозди, shift: 0.45}
+        place: backyard
+        cam:
+        - - 0
+          - {x: 134, y: 226, z: 1.16}
+        - - {word: Гвозди, shift: 0.5}
+          - {x: 134, y: 222, z: 1.24}
+          - 1.0
+        cast:
+        - id: gang_b_bin
+          as: g1
+          x: 108
+          gy: 372
+          dir: 1
+          emo: pain
+          noshadow: 1
+          air: 1
+          idle: 0
+          clip: [0, 0, 270, 316]
+          ord: 300
+          pose: binA
+          poses:
+          - [1.0, binB, 0.2]
+          - [1.3, binA, 0.2]
+          - [1.6, binB, 0.2]
+          - [1.9, binA, 0.2]
+          - [2.2, binB, 0.2]
+          - [2.5, binA, 0.2]
+          - [2.8, binB, 0.2]
+          - [3.1, binA, 0.2]
+        - id: gang_c_bin
+          as: g2
+          talk: 0
+          x: 160
+          gy: 394
+          dir: -1
+          emo: pain
+          noshadow: 1
+          air: 1
+          clip: [0, 0, 270, 316]
+          ord: 301
+          pose: binB
+          poses:
+          - [1.12, binA, 0.2]
+          - [1.42, binB, 0.2]
+          - [1.72, binA, 0.2]
+          - [2.02, binB, 0.2]
+          - [2.32, binA, 0.2]
+          - [2.62, binB, 0.2]
+          - [2.92, binA, 0.2]
+        props:
+        - {k: binlight, x: 134, y: 214, s: 0.36, ord: 2}
+        - {k: bin, x: 134, y: 322, s: 0.36, ord: 330}
+        - k: lid
+          x: 46
+          y: 200
+          s: 0.36
+          rot: -0.3
+          spin: 0.6
+          drop:
+          - {word: Гвозди, shift: 0.35}
+          - 326
+          - 0.3
+          ord: 340
+        fx:
+        - k: dust
+          x: 134
+          y: 322
+          t: {word: Гвозди, shift: 0.45}
+          w: 150
+          dur: 1.0
+          v: 1
+        - k: impact
+          x: 134
+          y: 214
+          t: {word: Гвозди, shift: 0.35}
+          r: 18
+- kind: screen
+  place: backyard
+  speaker: wei_te
+  text: Ладно. Тогда я сам.
+  voice_direct: Not offended at all, rolls up a sleeve, concentrates.
+  pause_after: 1.0
+  look: Двое. Вэй Те справа бьёт Ли Яо кулаком в живот. На слове «сам» раздаётся гонг. Кулак гудит, волна от него идёт по руке громилы до самых щёк.
+  sfx:
+  - sound: angry gust with a deep thump
+    at: {word: сам, shift: -0.1}
+    dur: 0.6
+    level: 11
+  - sound: huge temple gong hit by a fist, long vibration, comic
+    at: {word: сам, edge: end, shift: 0.05}
+    level: 6
+  visual:
+    template: stage2
+    shot: gong
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 138, y: 200, z: 1.08}
+      - - {word: сам, shift: 0}
+        - {x: 134, y: 200, z: 1.2}
+        - 0.3
+      cast:
+      - id: wei_te
+        as: wt
+        dir: -1
+        emo: calm
+        look: ly
+        pose: stand+tuckN
+        poses:
+        - - {word: Тогда, shift: -0.05}
+          - guardlow+loadN
+          - 0.3
+        way:
+        - [0, 228, 318]
+        - - {word: Тогда, shift: 0.2}
+          - 206
+          - 318
+        acts:
+        - - {word: сам, edge: end, shift: 0.05}
+          - cross
+          - {'on': ly, part: gut, react: none, pow: 1.4}
+        shiver:
+        - [0, 0]
+        - - {word: сам, edge: end, shift: 0.06}
+          - 0
+        - - {word: сам, edge: end, shift: 0.2}
+          - 4
+        emos:
+        - - {word: сам, edge: end, shift: 0.25}
+          - shock
+      - id: liyao_tied
+        as: ly
+        x: 94
+        dir: 1
+        emo: worry
+        look: wt
+        armR: tiedB
+        pose: stand+hipF
+        poses:
+        - - {word: Тогда, shift: 0}
+          - wide+wideF+cr=-0.10
+          - 0.2
+        - - {word: сам, edge: end, shift: 0.3}
+          - proud+hipF
+          - 0.3
+        emos:
+        - - {word: сам, shift: 0}
+          - grit
+        - - {word: сам, edge: end, shift: 0.35}
+          - smile
+        acts:
+        - - {word: сам, edge: end, shift: 0.1}
+          - recoil
+          - {by: 8}
+      fx:
+      - k: gong
+        at: ly.belly
+        t: {word: сам, edge: end, shift: 0.05}
+        r: 130
+        dur: 1.6
+      - k: armwave
+        who: wt
+        t: {word: сам, edge: end, shift: 0.1}
+        dur: 0.45
+      flash: {word: сам, edge: end, shift: 0.05}
+- kind: screen
+  place: backyard
+  speaker: wei_te
+  text: Простите… Что там у вас?
+  voice_direct: Voice vibrates like after a gong, polite and shocked.
+  look: Крупно. Вэй Те смотрит на свой дрожащий кулак.
+  visual:
+    template: stage2
+    shot: fist
+    params:
+      place: backyard
+      cam:
+      - [0, 'close:wt']
+      - - 0.5
+        - {x: 134, y: 146, z: 1.95}
+        - 0
+      - - {word: Что, shift: -0.05}
+        - {x: 132, y: 148, z: 1.7}
+        - 0.4
+      cast:
+      - id: wei_te
+        as: wt
+        x: 150
+        dir: -1
+        emo: shock
+        pose: stand+lookFist+hr=0.12
+        shiver:
+        - [0, 5]
+        - [2.4, 3]
+        look:
+        - [0, down]
+        - - {word: Что}
+          - [-0.9, 0.2]
+        emos:
+        - - {word: Что}
+          - worry
+        poses:
+        - - {word: Что, shift: -0.05}
+          - stand+pointN+hr=0.05
+          - 0.25
+      fx:
+      - {k: ring, at: wt.fistN, follow: 1, t: 0.05, r: 17, dur: 0.5, w: 2}
+      - {k: ring, at: wt.fistN, follow: 1, t: 0.35, r: 17, dur: 0.6, w: 2}
+      - {k: ring, at: wt.fistN, follow: 1, t: 0.7, r: 17, dur: 0.6, w: 2}
+  sfx:
+  - {sound: 'bones rattle like wooden sticks, comic', at: 0.0, dur: 1.0, level: 13}
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Блин. От штанги.
+  voice_direct: Innocent, a tiny proud smile, plain fact.
+  look: Средний. Ли Яо левой рукой расстёгивает куртку. Под ней на верёвке железный блин с вмятиной от кулака.
+  sfx:
+  - sound: sharp sword blade slicing through metal, whoosh
+    at: {word: Блин, shift: -0.12}
+    dur: 0.3
+    level: 14
+  - sound: wooden xylophone, two notes on ribs, comic
+    at: {word: штанги, shift: 0.1}
+    level: 11
+  visual:
+    template: stage2
+    shot: plate
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 122, y: 184, z: 2.0}
+      - - {word: Блин, shift: 0}
+        - {x: 126, y: 192, z: 2.4}
+        - 0.25
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 122
+        dir: 1
+        emo: smile
+        look:
+        - [0, cam]
+        armR: tiedB
+        pose: stand+belF
+        untilT: {word: Блин, shift: 0.02}
+      - id: liyao_plate
+        as: ly2
+        x: 122
+        dir: 1
+        emo: grin
+        armR: tiedB
+        pose: stand+jackF
+        look:
+        - [0, cam]
+        - - {word: штанги, shift: 0}
+          - down
+        - - {word: штанги, shift: 0.35}
+          - cam
+        fromT: {word: Блин, shift: 0.02}
+        talk: 1
+        poses:
+        - - {word: штанги, shift: 0}
+          - stand+knockF7
+          - 0.14
+        - - {word: штанги, shift: 0.3}
+          - stand+jackF+cr=-0.08
+          - 0.2
+      fx:
+      - k: impact
+        at: ly2.chest
+        dx: 2
+        dy: 10
+        t: {word: штанги, shift: 0.12}
+        r: 12
+      - k: glint
+        at: ly2.chest
+        w: 40
+        h: 40
+        n: 5
+        fromT: {word: Блин, shift: 0.1}
+        untilT: {word: штанги}
+- kind: screen
+  place: backyard
+  speaker: wei_te
+  text: Кто вас учил так драться?!
+  voice_direct: For the first time loses his politeness, almost cries.
+  voice_level: 1.0
+  look: Средний. Вэй Те дует на кулак, губы дрожат.
+  visual:
+    template: stage2
+    shot: blow
+    params:
+      place: backyard
+      cam:
+      - [0, 'mid:wt']
+      - - {word: драться}
+        - mid:wt
+        - 0.4
+        - io
+        - {k: 1.12}
+      cast:
+      - id: wei_te
+        as: wt
+        x: 140
+        dir: -1
+        emo: sad
+        look:
+        - [0, down]
+        - - {word: учил, shift: -0.1}
+          - fwd
+        pose: stand+wipeN
+        poses:
+        - - {word: учил, shift: -0.1}
+          - wide+wideUpF+lookFist+cr=0.06
+          - 0.22
+        - - {word: драться, shift: -0.05}
+          - wide+spread+cr=0.12
+          - 0.2
+        emos:
+        - - {word: драться}
+          - shame
+        shiver: 1.2
+        tearsFrom: {word: учил}
+      fx:
+      - {k: breath, at: wt.mouth, t: 0.05, every: 0.5, dir: -1, s: 0.5, untilT: 0.1}
+      - {k: throb, at: wt.fistN, follow: 1, r: 16}
+  sfx:
+  - {sound: 'cold breath behind the ear, ice creaks', at: 0, dur: 0.8, level: 14}
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Свалка.
+  voice_direct: One calm word with a smile, a full stop.
+  pause_after: 2.8
+  cuts: 2
+  look: 'Крупно. Ли Яо снизу вверх смотрит ему в глаза и разжимает левую руку. Второй кадр, крупно: блин упал громиле на ногу, Вэй Те не издаёт ни звука и медленно краснеет до ушей. Третий: на одной ноге
+    упрыгивает за угол.'
+  sfx:
+  - sound: metal pieces falling and clattering on the ground
+    at: {word: Свалка, edge: end, shift: 0.32}
+    dur: 0.5
+    level: 9
+  - sound: glass and metal cracking, sharp crack
+    at: {word: Свалка, edge: end, shift: 0.3}
+    dur: 0.8
+    level: 6
+  - sound: tension rises and breaks off
+    at: {word: Свалка, edge: end, shift: 0.75}
+    dur: 0.8
+    level: 8
+  visual:
+    template: stage2
+    shot: dump
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 112, y: 176, z: 2.15}
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 96
+        dir: 1
+        emo: smile
+        armR: tiedB
+        look: [0.7, -0.8]
+        pose: stand+liftF+hr=-0.12
+        hold: disc
+        holdHand: L
+        holds:
+        - [-1, disc, L]
+        - - {word: Свалка, edge: end, shift: -0.06}
+          - null
+        poses:
+        - - {word: Свалка, edge: end, shift: -0.08}
+          - stand+liftF0+hr=-0.12
+          - 0.08
+        emos:
+        - - {word: Свалка, shift: 0.1}
+          - grin
+      props:
+      - k: disc
+        at: ly.handL
+        dx: 0
+        dy: 22
+        s: 0.27
+        ord: 400
+        fromT: {word: Свалка, edge: end, shift: -0.06}
+        drop:
+        - {word: Свалка, edge: end, shift: -0.04}
+        - 420
+        - 0
+      then:
+      - at: {word: Свалка, edge: end, shift: 0.16}
+        place: backyard
+        cam:
+        - - 0
+          - {x: 134, y: 282, z: 2.4}
+        cast:
+        - id: wei_te
+          as: wt
+          x: 158
+          dir: -1
+          emo: shock
+          pose: stand
+          shiver:
+          - - {word: Свалка, edge: end, shift: 0.3}
+            - 0
+          - - {word: Свалка, edge: end, shift: 0.34}
+            - 5
+        props:
+        - k: disc
+          x: 134
+          y: 150
+          s: 0.36
+          g: 2600
+          rl: 60
+          ord: 400
+          drop:
+          - {word: Свалка, edge: end, shift: -0.02}
+          - 296
+          - 0.06
+        fx:
+        - k: impact
+          x: 134
+          y: 306
+          t: {word: Свалка, edge: end, shift: 0.32}
+          r: 26
+        - k: cracks
+          x: 134
+          y: 322
+          t: {word: Свалка, edge: end, shift: 0.32}
+          r: 46
+          n: 12
+          z: mid
+        - k: dust
+          x: 134
+          y: 322
+          t: {word: Свалка, edge: end, shift: 0.32}
+          w: 90
+          dur: 0.8
+          v: 1
+        - k: throb
+          x: 130
+          y: 312
+          t: {word: Свалка, edge: end, shift: 0.4}
+          r: 18
+      - at: {word: Свалка, edge: end, shift: 0.72}
+        place: backyard
+        cam:
+        - [0, 'close:wt']
+        - - {word: Свалка, edge: end, shift: 0.72}
+          - close:wt
+          - 1.2
+          - io
+          - {k: 1.1}
+        cast:
+        - id: wei_te
+          as: wt
+          x: 140
+          dir: -1
+          emo: freeze
+          pose: stand
+          look: cam
+          shiver:
+          - [0, 1]
+          - - {word: Свалка, edge: end, shift: 1.2}
+            - 4
+          emos:
+          - - {word: Свалка, edge: end, shift: 1.0}
+            - pain
+        - id: wei_te_red
+          as: wr
+          x: 140
+          dir: -1
+          emo: freeze
+          pose: stand
+          look: cam
+          shiver:
+          - [0, 1]
+          - - {word: Свалка, edge: end, shift: 1.2}
+            - 4
+          emos:
+          - - {word: Свалка, edge: end, shift: 1.0}
+            - pain
+          in:
+          - {word: Свалка, edge: end, shift: 0.8}
+          - 0.4
+          blush: 0.6
+          ord: 400
+          noshadow: 1
+          tearsFrom: {word: Свалка, edge: end, shift: 1.05}
+        fx:
+        - k: steam
+          at: wr.ear
+          w: 6
+          h: 60
+          n: 12
+          s: 0.8
+          t: {word: Свалка, edge: end, shift: 0.95}
+- kind: screen
+  place: backyard
+  speaker: sun_biao
+  text: Я бы похлопал. Да нечем.
+  voice_direct: Flat, dry, tired, not a trace of a joke.
+  look: Общий. В свет фонаря справа выходит однорукий старик с кружкой, Сунь Бяо. Правый рукав пустой, завязан узлом, на груди знак ветерана.
+  sfx:
+  - {sound: 'heavy hopping away, tiny whimper, comic', at: 0.05, dur: 1.2, level: 8}
+  - {sound: 'footsteps on gravel, walking fast', at: 0.95, dur: 1.0, level: 13}
+  - sound: one spoon stirs in a tin cup
+    at: {word: нечем, shift: 0}
+    level: 13
+  visual:
+    template: stage2
+    shot: old
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 142, y: 180, z: 1.04}
+      cast:
+      - id: wei_te_red
+        as: wr
+        dir: 1
+        emo: pain
+        gait: hop
+        hopV: 2.4
+        hopH: 60
+        legUp: R
+        pose: stand+kneeN+kneeF+cr=0.2
+        way:
+        - [-0.05, 158, 318]
+        - [0.8, 262, 314]
+      - id: liyao_tied
+        as: ly
+        x: 80
+        dir: 1
+        emo: grin
+        armR: tiedB
+        pose: stand+hipF
+        poses:
+        - [0.1, wide+waveF, 0.25]
+        look: wr
+      props:
+      - {k: disc, x: 138, y: 312, s: 0.27, rope: 0, ord: 340, rot: 0.6}
+      fx:
+      - {k: dust, x: 200, y: 320, t: 0.4, w: 60, dur: 0.6, v: 1}
+      - {k: dust, x: 240, y: 320, t: 0.8, w: 60, dur: 0.6, v: 1}
+      then:
+      - at: 1.0
+        place: backyard
+        cam:
+        - - 0
+          - {x: 146, y: 208, z: 1.28}
+        - - 0.1
+          - {x: 142, y: 204, z: 1.36}
+          - 1.2
+        cast:
+        - id: sun_biao
+          as: sun
+          dir: -1
+          emo: tired
+          look: ly
+          hold: mug
+          holdHand: L
+          pose: mug1
+          way:
+          - - {word: Я, shift: -0.7}
+            - 246
+            - 316
+          - - {word: Я, shift: 0.3}
+            - 186
+            - 322
+        - id: liyao_tied
+          as: ly
+          x: 96
+          dir: 1
+          emo: shock
+          look:
+          - [0, sun]
+          armR:
+          - [0, tiedB]
+          - [1.2, tiedC, 0.2]
+          pose: stand+hangF
+          acts:
+          - [0.12, flinch]
+          poses:
+          - - {word: похлопал}
+            - wide+chestF
+            - 0.25
+      - at: {word: Да, shift: -0.12}
+        place: backyard
+        cam:
+        - - 0
+          - {x: 146, y: 189, z: 3.0}
+        - - {word: Да, shift: 0.05}
+          - {x: 145, y: 192, z: 3.3}
+          - 0.6
+        props:
+        - {k: emptysleeve, at: sun.shoulderR, s: 0.2, ord: 600}
+        cast:
+        - id: sun_sleeve
+          as: sun
+          x: 146
+          dir: 1
+          emo: tired
+          look:
+          - - 0
+            - [-0.6, 0.2]
+          - - {word: Да, shift: 0.1}
+            - [-0.25, 0.9]
+          hold: mug
+          holdHand: L
+          pose: stand+mugF+cr=-0.04
+          poses:
+          - - {word: нечем, shift: 0}
+            - stand+mugF+cr=0.12
+            - 0.14
+          - - {word: нечем, shift: 0.22}
+            - stand+mugF+cr=-0.08
+            - 0.16
+          - - {word: нечем, shift: 0.45}
+            - stand+mugF+cr=0.03
+            - 0.25
+          acts:
+          - - {word: нечем, shift: 0.06}
+            - shrug
+- kind: screen
+  place: backyard
+  speaker: sun_biao
+  text: Сильный не просит.
+  voice_direct: Quiet, plain wisdom, looks at the bound hand longer than he should.
+  look: Крупно. Старик смотрит не на Ли Яо, а на чёрные пальцы под ремнём. Призрак деда прячется Ли Яо за спину.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at: {word: просит, shift: 0}
+    level: 12
+  visual:
+    template: stage2
+    shot: sees
+    params:
+      place: backyard
+      cam:
+      - [0, 'close:sun']
+      - - 0.05
+        - close:sun
+        - 1.0
+        - io
+        - {k: 1.1}
+      cast:
+      - id: sun_biao
+        as: sun
+        x: 150
+        dir: -1
+        emo: cold
+        look:
+        - - 0
+          - [-0.6, 0]
+        - - 0.3
+          - [-0.6, 0.9]
+        pose: stand+mugN+hr=0.05
+        poses:
+        - [0.2, stand+mugN+hr=0.18+cr=0.08, 0.4]
+        hold: mug
+        holdHand: L
+      then:
+      - at: {word: просит, shift: -0.12}
+        place: backyard
+        cam:
+        - - 0
+          - {x: 116, y: 198, z: 1.9}
+        - - {word: просит}
+          - {x: 118, y: 184, z: 2.5}
+          - 0.5
+        cast:
+        - id: liyao_tied
+          as: ly
+          x: 132
+          dir: 1
+          emo: worry
+          look: down
+          pose: stand+hipF
+          armR:
+          - [0, tiedMidC]
+          - - {word: просит, shift: 0.2}
+            - tiedMidA
+            - 0.12
+          - - {word: просит, shift: 0.45}
+            - tiedMidC
+            - 0.12
+        - id: master
+          as: ghost
+          ghost: true
+          x: 84
+          dir: 1
+          emo: fear
+          look: [0.9, -0.2]
+          pose: squat+ph=230+cr=0.3
+          poses:
+          - - {word: просит, shift: 0.05}
+            - squat+ph=180+cr=0.44
+            - 0.3
+          ord: 300
+        fx:
+        - k: ring
+          at: ly.handR
+          follow: 1
+          t: {word: просит, shift: 0}
+          r: 24
+          dur: 0.4
+          w: 2
+        - k: ring
+          at: ly.handR
+          follow: 1
+          t: {word: просит, shift: 0.3}
+          r: 24
+          dur: 0.4
+          w: 2
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Где этому учат?!
+  voice_direct: Quick, hungry, looks at the old man as at a miracle.
+  voice_level: 1.0
+  look: Крупно. Ли Яо тоже смотрит на свои чёрные пальцы, потом на старика. Глаза горят.
+  visual:
+    template: stage2
+    shot: hungry
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {k: 0.8, dx: 34, dy: 6}
+      - - {word: учат, shift: -0.1}
+        - face:ly
+        - 0.3
+        - io
+        - {k: 0.6, dx: 46, dy: 8}
+      cast:
+      - id: liyao_tied
+        as: ly
+        x: 130
+        dir: 1
+        emo: think
+        look:
+        - [0, down]
+        - - {word: Где, shift: 0.12}
+          - fwd
+        emos:
+        - - {word: Где, shift: 0.1}
+          - awe
+        - - {word: учат}
+          - hope
+        armR: tiedB
+        pose: stand+hr=0.24+cr=0.08
+        poses:
+        - - {word: Где, shift: 0}
+          - stand+hr=-0.04
+          - 0.2
+        - - {word: учат, shift: -0.1}
+          - demand+fistF+cr=0.16
+          - 0.2
+  sfx:
+  - sound: bright hopeful chord swell
+    at: {word: учат, shift: -0.1}
+    dur: 1.5
+    level: 13
+- kind: screen
+  place: backyard
+  speaker: sun_biao
+  text: На острове. Десять билетов. Вас тысяча.
+  voice_direct: The same flat voice, but every word matters.
+  look: 'Деталь: старик кружкой показывает на плакат: «ОСТРОВ. 10 БИЛЕТОВ». Плакат сверху донизу распорот чьими-то когтями.'
+  sfx:
+  - {sound: 'a huge beast growls far away, torn paper flaps in the wind', at: 0, level: 12}
+  - sound: heavy doors open, the hall goes silent
+    at: {word: Вас, shift: -0.1}
+    dur: 1.4
+    level: 13
+  visual:
+    template: stage2
+    shot: poster
+    params:
+      place: backyard
+      cam:
+      - - 0
+        - {x: 146, y: 208, z: 1.24}
+      - - {word: Десять, shift: -0.1}
+        - {x: 140, y: 206, z: 1.42}
+        - 0.4
+      cast:
+      - id: sun_biao
+        as: sun
+        x: 218
+        dir: -1
+        emo: cold
+        look:
+        - - 0
+          - [-0.9, 0]
+        - - {word: Десять}
+          - cam
+        hold: mug
+        holdHand: L
+        pose: stand+mugOutN
+        poses:
+        - - {word: Десять, shift: -0.1}
+          - stand+mugOutN+cr=0.10
+          - 0.2
+        - - {word: билетов}
+          - stand+mugN
+          - 0.3
+      props:
+      - k: isle
+        x: 140
+        y: 272
+        s: 0.34
+        true: {word: Десять, shift: 0}
+        ord: 10
+      wind: 1
+      fx:
+      - k: glint
+        x: 140
+        y: 236
+        w: 50
+        h: 24
+        n: 6
+        fromT: {word: Десять}
+      then:
+      - at: {word: Вас, shift: -0.12}
+        place: stairs
+        cam:
+        - - 0
+          - {x: 158, y: 184, z: 1.2}
+        - - {word: Вас}
+          - {x: 146, y: 194, z: 1.06}
+          - 1.2
+        crowd: {k: pupils, mode: gasp, y0: 236, y1: 322, rows: 6, s0: 0.1, s1: 0.25, gap: 0.55}
+        cast:
+        - id: liyao_tied
+          as: ly
+          x: 138
+          gy: 326
+          s: 0.27
+          dir: 1
+          emo: shock
+          pose: stand+hangF
+          armR: tiedB
+          look:
+          - [0, fwd]
+          - - {word: тысяча}
+            - back
+          ord: 500
+        props:
+        - k: screen
+          box: screen
+          text: МЕСТ 10|ВАС 1000
+          cs: ['#eaf6ff', '#ff7a96']
+          scan: 1
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Начнём с одежды. Надевай, Ли Яо.
+  voice_direct: Dry order, a doctor who knows it will hurt.
+  look: Общий. Склад, лампа, стеллажи с железом. Сунь Бяо одной левой бросает справа налево костюм из стальных пластин. На груди выбито «СДАВАЙСЯ».
+  sfx:
+  - sound: body flies across a hall, long whoosh, comic
+    at: {word: Надевай, shift: 0.0}
+    dur: 0.6
+    level: 12
+  - sound: scrap metal and junk raining down, clattering
+    at: {word: Надевай, shift: 0.42}
+    level: 9
+  visual:
+    template: stage2
+    shot: throw
+    params:
+      place: warehouse
+      cam:
+      - - 0
+        - {x: 146, y: 212, z: 1.16}
+      - - {word: Надевай, shift: 0.05}
+        - {x: 122, y: 214, z: 1.24}
+        - 0.4
+      - - {word: Ли, shift: 0}
+        - {x: 104, y: 204, z: 1.75}
+        - 0.35
+      cast:
+      - id: sun_biao
+        as: sun
+        way:
+        - [0, 246, 322]
+        - [0.95, 206, 322]
+        dir: -1
+        emo: cold
+        look: ly
+        pose: stand+carryN
+        poses:
+        - - {word: Надевай, shift: -0.35}
+          - wide+swingN+cr=-0.14
+          - 0.26
+        - - {word: Надевай, shift: 0}
+          - wide+letgoN+cr=0.2
+          - 0.12
+        - - {word: Ли, shift: 0.1}
+          - stand
+          - 0.3
+      - id: liyao_tied
+        as: ly
+        x: 78
+        dir: 1
+        emo: hope
+        look:
+        - [0, sun]
+        armR: tiedB
+        pose: stand+hangF
+        poses:
+        - - {word: одежды}
+          - stand+tellF
+          - 0.25
+        - - {word: Надевай, shift: 0.1}
+          - wide+upF2
+          - 0.18
+        - - {word: Надевай, shift: 0.44}
+          - wide+heftF0+cr=0.22
+          - 0.1
+        - - {word: Ли, shift: 0}
+          - stand+heftF+cr=-0.04
+          - 0.25
+        emos:
+        - - {word: Надевай, shift: 0.1}
+          - shock
+        - - {word: Ли, shift: 0.1}
+          - suspect
+        acts:
+        - - {word: Надевай, shift: 0.44}
+          - recoil
+          - {by: 14}
+      props:
+      - k: suitall
+        way:
+        - [0, 206, 250, 0.2]
+        - [0.95, 164, 246, 0.1]
+        s: 0.24
+        ord: 340
+        untilT: {word: Надевай, shift: -0.3}
+        sway: 0.03
+      - k: suitall
+        s: 0.3
+        ord: 341
+        arc: 40
+        fromT: {word: Надевай, shift: -0.3}
+        way:
+        - - {word: Надевай, shift: -0.3}
+          - 164
+          - 246
+          - 0.1
+          - 0.24
+        - - {word: Надевай, shift: 0}
+          - 206
+          - 170
+          - 0.5
+          - 0.26
+        - - {word: Надевай, shift: 0.44}
+          - 114
+          - 224
+          - 0
+          - 0.24
+        untilT: {word: Надевай, shift: 0.44}
+      - k: suitall
+        at: ly.handL
+        dx: 10
+        dy: 29
+        s: 0.24
+        ord: 300
+        sway: 0.06
+        fromT: {word: Надевай, shift: 0.44}
+      fx:
+      - k: impact
+        x: 116
+        y: 204
+        t: {word: Надевай, shift: 0.44}
+        r: 14
+      - k: dust
+        x: 78
+        y: 322
+        t: {word: Надевай, shift: 0.44}
+        w: 80
+        dur: 0.8
+        v: 1
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: Да он же лёгкий…
+  voice_direct: Relaxed, bragging, the last vowel is cut by disaster.
+  pause_after: 1.2
+  cuts: 1
+  look: 'Средний: пластины защёлкиваются на Ли Яо одна за другой. Второй кадр, сверху, главный: костюм с грохотом вбил Ли Яо в бетон, во все стороны бегут трещины, он лежит звездой, над полом только голова.'
+  sfx:
+  - {sound: 'cold metal crystal gripped, small clink', at: 0.15, level: 10}
+  - {sound: 'cold metal crystal gripped, small clink', at: 0.4, level: 10}
+  - {sound: 'cold metal crystal gripped, small clink', at: 0.65, level: 9}
+  - sound: fist breaks a stone pillar, heavy blast, rubble
+    at: {word: лёгкий, edge: end, shift: 0.15}
+    level: 5
+  visual:
+    template: stage2
+    shot: wear
+    params:
+      place: warehouse
+      cam:
+      - - 0
+        - {x: 132, y: 216, z: 1.42}
+      - - {word: лёгкий, shift: -0.1}
+        - {x: 132, y: 190, z: 2.0}
+        - 0.35
+      cast:
+      - {id: liyao_tied, as: ly0, x: 130, dir: 1, emo: suspect, pose: wide+wideF, armR: tiedB, look: down, untilT: 0.17, talk: 1}
+      - {id: liyao_suit1, as: ly1, x: 130, dir: 1, emo: suspect, pose: wide+wideF, armR: tiedB, look: down, fromT: 0.17, untilT: 0.42, talk: 1}
+      - {id: liyao_suit2, as: ly2, x: 130, dir: 1, emo: suspect, pose: wide+wideF, look: down, fromT: 0.42, untilT: 0.67, talk: 1}
+      - id: liyao_suit
+        as: ly3
+        x: 130
+        dir: 1
+        emo: smirk
+        pose: wide+wideF
+        fromT: 0.67
+        talk: 1
+        look:
+        - [0, down]
+        - [0.8, cam]
+        emos:
+        - - {word: лёгкий}
+          - grin
+        poses:
+        - [0.8, wide+flexN+hipF, 0.25]
+        - - {word: лёгкий, shift: -0.1}
+          - wide+flexN+flexF+cr=-0.08
+          - 0.22
+      props:
+      - k: plates
+        part: leg
+        s: 0.27
+        ord: 400
+        untilT: 0.17
+        way:
+        - [-0.1, -10, 250, 2]
+        - [0.17, 122, 318, 0]
+      - k: plates
+        part: leg
+        s: 0.27
+        ord: 400
+        untilT: 0.17
+        way:
+        - [-0.1, 280, 260, -2]
+        - [0.17, 140, 318, 0]
+      - k: plates
+        part: arm
+        s: 0.27
+        ord: 400
+        untilT: 0.42
+        way:
+        - [0.15, -10, 180, 3]
+        - [0.42, 114, 208, 0]
+      - k: plates
+        part: arm
+        s: 0.27
+        ord: 400
+        untilT: 0.42
+        way:
+        - [0.15, 280, 180, -3]
+        - [0.42, 156, 206, 0]
+      - k: plates
+        part: breast
+        ord: 401
+        fromT: 0.38
+        untilT: 0.67
+        way:
+        - [0.38, 236, 170, 0.8, 0.2]
+        - [0.67, 133, 204, 0, 0.2]
+      fx:
+      - k: spill
+        item: strapbit
+        n: 3
+        x: 120
+        y: 232
+        s: 0.34
+        t: 0.42
+        vx: [-120, -30]
+        vy: [-190, -110]
+        floor: 326
+      - {k: impact, x: 130, y: 306, t: 0.17, r: 16}
+      - {k: impact, x: 114, y: 208, t: 0.42, r: 14}
+      - {k: impact, x: 156, y: 206, t: 0.42, r: 14}
+      - {k: impact, x: 133, y: 204, t: 0.67, r: 24}
+      then:
+      - at: {word: лёгкий, edge: end, shift: 0.05}
+        place: warehouse
+        cam:
+        - - 0
+          - {x: 135, y: 226, z: 1.34}
+        - - {word: лёгкий, edge: end, shift: 0.17}
+          - {x: 135, y: 226, z: 1.16}
+          - 0.25
+        motes: 0
+        fg: false
+        cast:
+        - id: liyao_suit
+          as: ly
+          x: 136
+          gy: 306
+          s: 0.27
+          dir: front
+          pose: star
+          emo: shock
+          look: cam
+          noshadow: 1
+          air: 1
+          talk: 0
+          halves:
+          - {word: лёгкий, edge: end, shift: 0.75}
+          - 0.9
+          way:
+          - - {word: лёгкий, edge: end, shift: 0.0}
+            - 136
+            - 350
+            - 0.46
+          - - {word: лёгкий, edge: end, shift: 0.15}
+            - 136
+            - 306
+            - 0.27
+          soft: 0.0
+          emos:
+          - - {word: лёгкий, edge: end, shift: 0.7}
+            - pain
+        props:
+        - k: topfloor
+          under: wall
+          holes:
+          - - ly
+            - {word: лёгкий, edge: end, shift: 0.15}
+        flash: {word: лёгкий, edge: end, shift: 0.15}
+        fx:
+        - k: pitshade
+          who: ly
+          t: {word: лёгкий, edge: end, shift: 0.15}
+        - k: hit
+          x: 136
+          y: 236
+          t: {word: лёгкий, edge: end, shift: 0.15}
+          r: 45
+          dur: 0.2
+        - k: dust
+          x: 136
+          y: 250
+          t: {word: лёгкий, edge: end, shift: 0.15}
+          w: 220
+          h: 150
+          s: 1.4
+          n: 18
+          dur: 0.45
+          v: 0.8
+        - k: shards
+          x: 136
+          y: 220
+          t: {word: лёгкий, edge: end, shift: 0.15}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Двести кило. Скажешь «сдаюсь» — снимется.
+  voice_direct: Explains the rules like a bus driver, sips tea.
+  look: Крупно, снизу. Сунь Бяо наклоняется над ямой с кружкой. На груди костюма светится слово «СДАВАЙСЯ».
+  visual:
+    template: stage2
+    shot: over
+    params:
+      place: warehouse
+      motes: 0
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 226, z: 1.16}
+      - - 0.05
+        - {x: 135, y: 222, z: 1.26}
+        - 0.8
+      cast:
+      - id: liyao_suit
+        as: ly
+        x: 136
+        gy: 348
+        s: 0.27
+        dir: front
+        pose: starw
+        emo: pain
+        look:
+        - [0, cam]
+        - [0.3, up]
+        noshadow: 1
+        air: 1
+        talk: 0
+        emos:
+        - [0.25, freeze]
+        poses:
+        - [0.2, starw+hr=0.12, 0.2]
+        - [0.42, starw+hr=-0.06, 0.15]
+      props:
+      - k: topfloor
+        under: wall
+        holes:
+        - [ly, -5, 0]
+      fx:
+      - {k: pitshade, who: ly}
+      - {k: dust, x: 136, y: 320, t: 0, w: 120, h: 40, s: 0.8, n: 6, dur: 0.6, v: 0.5}
+      then:
+      - at: {word: Двести, shift: -0.12}
+        place: warehouse
+        cam:
+        - - 0
+          - {x: 140, y: 153, z: 1.58}
+        - - 0.05
+          - {x: 140, y: 156, z: 1.7}
+          - 1.6
+        cast:
+        - id: sun_biao
+          as: sun
+          x: 176
+          gy: 404
+          s: 0.42
+          dir: -1
+          emo: calm
+          look: [-0.6, 0.9]
+          hold: mug
+          holdHand: L
+          pose: stand+mugN+cr=0.34+hr=0.26
+          poses:
+          - - {word: кило, shift: 0.1}
+            - stand+sipN+cr=0.22+hr=0.1
+            - 0.3
+          - - {word: Скажешь, shift: -0.1}
+            - stand+mugN+cr=0.38+hr=0.28
+            - 0.3
+        fx:
+        - {k: pit, scr: 1}
+        - k: spill
+          item: rockbit
+          n: 6
+          x: 130
+          y: 226
+          every: 1.2
+          vx: [-60, 60]
+          vy: [-20, 10]
+          floor: 420
+          t: 0.1
+      - at: {word: сдаюсь, shift: -0.12}
+        place: warehouse
+        motes: 0
+        fg: false
+        cam:
+        - - 0
+          - {x: 136, y: 184, z: 2.0}
+        - - {word: сдаюсь, shift: 0}
+          - {x: 136, y: 186, z: 2.2}
+          - 0.9
+        cast:
+        - id: liyao_suit_lit
+          as: ly
+          x: 136
+          gy: 306
+          dir: front
+          pose: star
+          emo: fear
+          look:
+          - [0, down]
+          - - {word: сдаюсь, shift: 0.35}
+            - up
+          noshadow: 1
+          air: 1
+          talk: 0
+          shiver:
+          - [0, 0.5]
+          - - {word: сдаюсь, shift: 0.35}
+            - 2.5
+          - - {word: снимется, shift: 0.12}
+            - 0.3
+          emos:
+          - - {word: сдаюсь, shift: 0.35}
+            - grit
+          - - {word: снимется, shift: 0.15}
+            - tired
+          poses:
+          - - {word: сдаюсь, shift: 0.35}
+            - rise
+            - 0.45
+          - - {word: снимется, shift: 0.05}
+            - star+hr=-0.1
+            - 0.1
+        props:
+        - k: topfloor
+          under: wall
+          holes:
+          - [ly, -5, 0]
+        fx:
+        - {k: pitshade, who: ly}
+        - k: redglow
+          at: ly.chest
+          dy: 5
+          r: 34
+          true: {word: сдаюсь}
+        - k: dust
+          x: 136
+          y: 236
+          t: {word: снимется, shift: 0.13}
+          w: 160
+          h: 90
+          s: 1
+          n: 14
+          dur: 0.6
+          v: 0.8
+  sfx:
+  - {sound: 'last small stones fall, dust settles', at: 0, dur: 1.6, level: 13}
+  - sound: hologram power up, rising electronic tone
+    at: {word: сдаюсь, shift: -0.05}
+    level: 12
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Ай! Мне тоже больно!
+  voice_direct: Outraged howl of a very old man who has not felt pain for forty thousand years.
+  voice_level: 2.0
+  look: Общий, сверху. Рядом с Ли Яо в бетон точно так же вбит призрак деда, борода веером.
+  sfx:
+  - {sound: 'ghost appears, hollow airy whoosh', at: 0, dur: 1.0, level: 12}
+  - sound: heavy bag and body fall flat, apples roll, comic
+    at: {word: Мне, shift: -0.02}
+    level: 9
+  visual:
+    template: stage2
+    shot: both
+    params:
+      place: warehouse
+      motes: 0
+      fg: false
+      cam:
+      - - 0
+        - {x: 142, y: 200, z: 1.12}
+      - - {word: Мне, shift: 0.0}
+        - {x: 137, y: 200, z: 1.08}
+        - 0.35
+      cast:
+      - id: liyao_suit
+        as: ly
+        x: 82
+        gy: 306
+        s: 0.235
+        dir: front
+        pose: star
+        emo: pain
+        look:
+        - [0, cam]
+        - - {word: тоже}
+          - ghost
+        noshadow: 1
+        air: 1
+        emos:
+        - - {word: тоже}
+          - shock
+      - id: master
+        as: ghost
+        ghost: true
+        x: 194
+        gy: 306
+        s: 0.235
+        dir: front
+        pose: star
+        emo: shout
+        look: cam
+        noshadow: 1
+        air: 1
+        shiver: 1.5
+        emos:
+        - - {word: больно}
+          - pain
+        poses:
+        - - {word: Мне, shift: 0.05}
+          - star2
+          - 0.2
+        - - {word: больно, shift: 0}
+          - star
+          - 0.2
+      props:
+      - k: topfloor
+        under: wall
+        r: 120
+        holes:
+        - [ly, -5]
+        - [ghost, 0.02]
+      - {k: beardfan, at: ghost.chin, dy: 0, s: 0.2, a: 0.86, ord: 500}
+      flash: 0.02
+      fx:
+      - {k: pitshade, who: ly}
+      - {k: impact, x: 194, y: 220, t: 0.02, r: 60}
+      - {k: dust, x: 194, y: 250, t: 0.02, w: 120, h: 120, s: 1.4, n: 22, dur: 0.9, v: 0.8}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: Тебе… тоже?
+  voice_direct: Slow, quiet, a wonderful idea is born, the smile grows inside the word.
+  voice_level: -1.0
+  pause_after: 0.4
+  look: Крупно. Ли Яо медленно поворачивает голову. На слове «тоже» улыбается во весь рот. Звук обрывается.
+  sfx:
+  - sound: bright hopeful chord swell
+    at: {word: тоже, shift: -0.1}
+    dur: 1.6
+    level: 12
+  visual:
+    template: stage2
+    shot: idea
+    params:
+      place: warehouse
+      motes: 0
+      fg: false
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {k: 0.76, dx: 32, dy: 6}
+      - - {word: тоже, shift: -0.1}
+        - face:ly
+        - 0.9
+        - io
+        - {k: 0.6, dx: 48, dy: 8}
+      cast:
+      - id: liyao_suit
+        as: ly
+        x: 136
+        gy: 306
+        dir: front
+        dirs:
+        - [0.25, 0.62, 0.8]
+        pose: star
+        emo: shock
+        look:
+        - [0, cam]
+        - - 0.3
+          - [0.9, 0]
+        - - {word: тоже, edge: end, shift: 0.05}
+          - cam
+        noshadow: 1
+        air: 1
+        emos:
+        - - {word: тоже, shift: -0.1}
+          - sly
+          - 0.2
+        - - {word: тоже, shift: 0.1}
+          - grin
+          - 0.25
+      props:
+      - k: topfloor
+        under: wall
+        holes:
+        - [ly, -5]
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Ли Яо… Нет. Ли Яо, нет!
+  voice_direct: Understands everything at once, first a frightened whisper, then a yelp of horror.
+  voice_level: -1.0
+  pause_after: 0.3
+  look: Общий, сверху. Ли Яо улыбается, а призрак деда рядом с ним отползает, насколько пускает яма.
+  sfx:
+  - sound: shoes drag over wet stones, faster and faster
+    at: {word: Нет, shift: 0.1}
+    dur: 1.4
+    level: 13
+  - sound: single deep dramatic hit, low boom
+    at: {word: нет, nth: 2, edge: end, shift: 0.05}
+    level: 8
+    music_stop: true
+  visual:
+    template: stage2
+    shot: false
+    params:
+      place: warehouse
+      motes: 0
+      fg: false
+      cam:
+      - - 0
+        - close:ghost
+        - 0
+        - io
+        - {k: 0.8, dy: 14}
+      - - {word: Нет, shift: -0.12}
+        - {x: 137, y: 198, z: 1.2}
+        - 0
+      - - {word: Ли, nth: 2, shift: -0.1}
+        - {x: 142, y: 188, z: 1.42}
+        - 0.4
+      - - {word: нет, nth: 2, edge: end, shift: 0.05}
+        - {x: 88, y: 164, z: 2.5}
+        - 0
+      cast:
+      - id: liyao_suit
+        as: ly
+        x: 82
+        gy: 306
+        s: 0.235
+        dir: front
+        dirs:
+        - [0, 0.5, 0.1]
+        pose: star
+        emo: grin
+        look: ghost
+        noshadow: 1
+        air: 1
+        emos:
+        - - {word: Нет}
+          - evil
+      - id: master
+        as: ghost
+        ghost: true
+        way:
+        - [0, 190, 306]
+        - - {word: Нет, shift: 0}
+          - 190
+          - 306
+        - - {word: Нет, shift: 0.35}
+          - 202
+          - 304
+        - - {word: Ли, nth: 2, shift: 0}
+          - 202
+          - 304
+        - - {word: Ли, nth: 2, shift: 0.25}
+          - 194
+          - 306
+        - - {word: нет, nth: 2, shift: -0.1}
+          - 194
+          - 306
+        - - {word: нет, nth: 2, shift: 0.2}
+          - 210
+          - 302
+        s: 0.235
+        dir: front
+        pose: star
+        emo: worry
+        look: ly
+        noshadow: 1
+        air: 1
+        shiver:
+        - [0, 0.3]
+        - - {word: Ли, nth: 2}
+          - 2
+        emos:
+        - - {word: Нет}
+          - fear
+        - - {word: нет, nth: 2}
+          - shout
+        poses:
+        - - {word: Нет, shift: 0}
+          - star2
+          - 0.18
+        - - {word: Нет, shift: 0.3}
+          - star
+          - 0.16
+        - - {word: Ли, nth: 2, shift: 0}
+          - star2
+          - 0.16
+        - - {word: Яо, nth: 2, shift: 0.05}
+          - star
+          - 0.14
+        - - {word: нет, nth: 2, shift: 0}
+          - star2
+          - 0.14
+      props:
+      - k: topfloor
+        under: wall
+        r: 120
+        holes:
+        - [ly, -5]
+        - [ghost, -5, 0]
+      - {k: beardfan, at: ghost.chin, dy: 0, s: 0.2, a: 0.86, ord: 500}
+      fx:
+      - {k: pitshade, who: ly}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Вставай. Всю следующую серию приседаешь.
+  voice_direct: Flat, like a timetable on the wall, sips tea.
+  look: 'Крупно, снизу. Сунь Бяо над ямой отхлёбывает чай и рукой в мозолях показывает: вниз, вверх. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  sfx:
+  - {sound: tension rises and breaks off, at: 0.6, level: 13}
+  visual:
+    template: stage2
+    shot: last
+    params:
+      place: warehouse
+      cam:
+      - - 0
+        - {x: 140, y: 150, z: 1.6}
+      - - 0.05
+        - {x: 140, y: 148, z: 1.74}
+        - 3.0
+      cast:
+      - id: sun_biao
+        as: sun
+        x: 176
+        gy: 408
+        s: 0.42
+        dir: -1
+        emo: calm
+        look: [-0.6, 0.9]
+        hold: mug
+        holdHand: L
+        pose: stand+sipN+cr=0.14+hr=0.05
+        poses:
+        - - {word: Вставай, shift: 0.05}
+          - stand+mugHiN+cr=0.24+hr=0.2
+          - 0.25
+        - - {word: Всю, shift: 0.1}
+          - stand+mugLoN+cr=0.24+hr=0.2
+          - 0.2
+        - - {word: следующую, shift: 0.12}
+          - stand+mugHiN+cr=0.16+hr=0.1
+          - 0.2
+        - - {word: серию, shift: -0.05}
+          - stand+mugLoN+cr=0.24+hr=0.2
+          - 0.2
+      fx:
+      - {k: pit, scr: 1, y0: 116}
+      then:
+      - at: {word: приседаешь, shift: -0.05}
+        place: warehouse
+        plates:
+        - t: -5
+          y: 72
+          lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+          size: 48
+        motes: 0
+        fg: false
+        cam:
+        - - 0
+          - {x: 136, y: 146, z: 2.3}
+        - - {word: приседаешь, shift: 0}
+          - {x: 136, y: 147, z: 2.6}
+          - 2.4
+        cast:
+        - id: liyao_suit
+          as: ly
+          x: 106
+          gy: 306
+          dir: front
+          dirs:
+          - [0, 0.5, 0.1]
+          pose: star+hipN+hipF
+          emo: evil
+          look:
+          - [0, ghost]
+          - - {word: приседаешь, edge: end, shift: 0.8}
+            - cam
+          wink: {word: приседаешь, edge: end, shift: 1.15}
+          noshadow: 1
+          air: 1
+          talk: 0
+          emos:
+          - - {word: приседаешь, edge: end, shift: 0.1}
+            - grin
+            - 0.2
+          poses:
+          - - {word: приседаешь, edge: end, shift: 0.5}
+            - star+hipN+hipF+hr=0.14
+            - 0.25
+        - id: master
+          as: ghost
+          ghost: true
+          x: 172
+          gy: 306
+          dir: front
+          dirs:
+          - [0, -0.4, 0.1]
+          pose: star+chestN+chestF
+          emo: fear
+          look: ly
+          noshadow: 1
+          air: 1
+          talk: 0
+          shiver: 2
+          emos:
+          - - {word: приседаешь, shift: 0.35}
+            - shout
+            - 0.12
+          poses:
+          - - {word: приседаешь, shift: 0.3}
+            - star+cheekN+cheekF+hr=-0.12
+            - 0.16
+          - - {word: приседаешь, edge: end, shift: 0.55}
+            - star+stopN+cheekF+hr=0.12
+            - 0.2
+          - - {word: приседаешь, edge: end, shift: 1.0}
+            - star+headN+cheekF+hr=-0.18
+            - 0.2
+          acts:
+          - - {word: приседаешь, edge: end, shift: 0.7}
+            - shake
+          - - {word: приседаешь, edge: end, shift: 1.35}
+            - shake
+        props:
+        - k: topfloor
+          under: wall
+          r: 120
+          holes:
+          - [ly, -5]
+          - [ghost, -5, 0]
+      plates:
+      - t: {word: следующую, shift: 0}
+        y: 72
+        lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+        size: 48

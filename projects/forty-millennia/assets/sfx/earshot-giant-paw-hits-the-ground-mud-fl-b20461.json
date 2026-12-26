@@ -1,0 +1,11 @@
+{
+  "sound": "giant paw hits the ground, mud flies",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-giant-paw-hits-the-ground-mud-fl-b20461.wav: land/heavy (1.15 s, peak at 0.02 s, -16 LUFS, clean) [hits the ground]",
+    "also: land/soft, land/concrete, land/dirt",
+    "not understood: paw, mud, flies"
+  ]
+}

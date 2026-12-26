@@ -1,0 +1,12 @@
+{
+  "sound": "sudden stop of a storm wind, ear ringing",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-sudden-stop-of-a-storm-wind-ear--847ff7.wav: wind/gale (20.00 s, peak at 12.95 s, -22 LUFS, seamless loop, clean) [storm, wind]",
+    "also: wind/window, stop/tape, stop/zip",
+    "not followed: \"ringing\"; this sound has no control of its ring and plays as designed",
+    "not understood: sudden, stop, ear"
+  ]
+}

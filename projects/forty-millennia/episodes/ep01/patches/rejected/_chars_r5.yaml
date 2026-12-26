@@ -1,0 +1,5 @@
+template: _chars
+scenes:
+  45:  # wail closeup: lower gy so the closeup heap hides the lower legs (the body reads in rig proportions: chest, hips, a short bit of trousers)
+    params: {gy: 262}
+notes: "final polish: goggles lens nearly clear, ships at the rim"

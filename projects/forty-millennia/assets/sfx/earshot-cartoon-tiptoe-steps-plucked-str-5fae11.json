@@ -1,0 +1,12 @@
+{
+  "sound": "cartoon tiptoe steps, plucked strings",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-cartoon-tiptoe-steps-plucked-str-5fae11.wav: step/floorboard (3.87 s, peak at 3.25 s, -19 LUFS, clean) [steps]",
+    "played: a recording of the whole action (6 events); one event: events=1 or \"a single ...\"",
+    "also: step/heels, step/lawn, step/leaves",
+    "not understood: cartoon, tiptoe"
+  ]
+}

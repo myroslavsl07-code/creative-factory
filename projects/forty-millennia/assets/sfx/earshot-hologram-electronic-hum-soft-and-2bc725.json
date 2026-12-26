@@ -1,0 +1,9 @@
+{
+  "sound": "hologram electronic hum, soft and steady",
+  "source": "earshot",
+  "made_by": "numpy synth (sandbox, 20.12.2026)",
+  "license": "made by code, no credit needed",
+  "earshot": [
+    "98 Hz hum with harmonics and a slow wobble, 6 s loop"
+  ]
+}

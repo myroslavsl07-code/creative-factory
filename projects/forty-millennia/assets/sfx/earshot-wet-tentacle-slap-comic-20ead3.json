@@ -1,0 +1,11 @@
+{
+  "sound": "wet tentacle slap, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wet-tentacle-slap-comic-20ead3.wav: hit/slap (0.31 s, peak at 0.00 s, -16 LUFS, clean) [slap]",
+    "also: hit/drop, hit/crit, hit/metal",
+    "not understood: tentacle, comic"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "huge iron door grinds open, an old man strains",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-iron-door-grinds-open-an-ol-7849a9.wav: door/opening (2.95 s, peak at 0.17 s, -22 LUFS, clean) [door, open, old]",
+    "also: door/open, door/slide, door/creak",
+    "not understood: grinds, man, strains"
+  ]
+}

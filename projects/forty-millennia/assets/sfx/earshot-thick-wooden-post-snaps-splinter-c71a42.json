@@ -1,0 +1,11 @@
+{
+  "sound": "thick wooden post snaps, splinters fly",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-thick-wooden-post-snaps-splinter-c71a42.wav: break/crate (0.66 s, peak at 0.01 s, -14 LUFS, clean) [snaps, splinters]",
+    "also: break/glass, break/rock, fly/buzz",
+    "not understood: post, fly"
+  ]
+}

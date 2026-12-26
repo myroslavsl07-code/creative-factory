@@ -1,0 +1,12 @@
+{
+  "sound": "hurried running steps, rope swishes",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-hurried-running-steps-rope-swish-30784a.wav: step/lawn (3.46 s, peak at 1.10 s, -19 LUFS, clean) [running, swishes]",
+    "played: 6 events as a walk at 1.8 a second; one event: events=1 or \"a single ...\"",
+    "also: step/grass, step/gravel, step/metal",
+    "not understood: hurried, rope"
+  ]
+}

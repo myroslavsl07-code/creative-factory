@@ -1,0 +1,12 @@
+{
+  "sound": "light bulbs pop one after another",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-light-bulbs-pop-one-after-anothe-09fb79.wav: recipe/light_bulbs_pop_one_after_another (2.88 s, peak at 0.04 s, -16 LUFS, clean) [built]",
+    "built from: bulb/burst; dart/hit; flick/thin (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 2.88 s, hit at 0.04 s, 6.8 kHz bright, 1.3 onsets/s; the nearest real design pop/soft: 0.28 s, hit at 0.01 s, 2.0 kHz, 0 onsets/s"
+  ]
+}

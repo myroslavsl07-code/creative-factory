@@ -1,0 +1,10 @@
+{
+  "sound": "old wooden door closes softly",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-old-wooden-door-closes-softly-06bf17.wav: door/shut (2.15 s, peak at 1.00 s, -20 LUFS, clean) [door closes]",
+    "also: door/close, door/open, door/creak"
+  ]
+}

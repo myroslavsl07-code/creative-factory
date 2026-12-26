@@ -1,0 +1,98 @@
+// fx6.js — «Мертвец в голове»: butterflies made of light, the ghost, the train that goes by, memories, frost.
+"use strict";
+// one butterfly on the pixel grid: s = half span, an = where it flies, ph = phase of the wings, tint 0 cyan .. 1 violet
+function bfly(x, y, s, an, ph, k = 0, a = 1) {
+  const w = Math.abs(Math.cos(ph)), c0 = k > 0.66 ? "#b9a4ff" : k > 0.33 ? "#7ff0ff" : "#dffcff", c1 = k > 0.66 ? "#6a4dff" : "#2fa4ff";
+  if (s < 2.2) { f.fillStyle = rgba(c0, a); const q = Math.max(1, s * w * 1.3); f.fillRect(x - q, y - s * 0.5, q, Math.max(1, s * 0.8)); f.fillRect(x + 0.4, y - s * 0.5, q, Math.max(1, s * 0.8)); f.fillStyle = rgba(WHT, a); f.fillRect(x - 0.4, y - 0.5, 1, Math.max(1, s * 0.9)); return; }
+  f.save(); f.translate(x, y); f.rotate(an); f.globalAlpha = a;
+  for (const d of [-1, 1]) {
+    f.save(); f.scale(d * (0.16 + 0.84 * w), 1);
+    const up = new Path2D(), lo = new Path2D(); up.moveTo(0, -s * 0.10); up.bezierCurveTo(s * 0.18, -s * 0.72, s * 0.62, -s * 1.06, s * 1.04, -s * 0.86); up.bezierCurveTo(s * 1.14, -s * 0.46, s * 0.86, -s * 0.02, s * 0.06, s * 0.10); up.closePath();
+    lo.moveTo(0, s * 0.02); lo.bezierCurveTo(s * 0.52, s * 0.02, s * 0.84, s * 0.28, s * 0.74, s * 0.60); lo.bezierCurveTo(s * 0.68, s * 0.96, s * 0.34, s * 0.98, s * 0.20, s * 0.62); lo.closePath();
+    const gr = f.createRadialGradient(0, 0, s * 0.1, s * 0.3, -s * 0.1, s * 1.15); gr.addColorStop(0, WHT); gr.addColorStop(0.34, c0); gr.addColorStop(0.78, c1); gr.addColorStop(1, "#1b2f9c"); f.fillStyle = gr; f.fill(lo); f.fill(up);
+    if (s > 4.5) { f.strokeStyle = rgba("#0c1a66", 0.75); f.lineWidth = Math.max(0.7, s * 0.07); f.stroke(up); f.stroke(lo); f.strokeStyle = rgba("#eaffff", 0.75); f.lineWidth = Math.max(0.5, s * 0.045); for (const [x1, y1] of [[0.92, -0.78], [0.98, -0.42], [0.62, -0.10], [0.60, 0.62]]) { f.beginPath(); f.moveTo(0, 0); f.quadraticCurveTo(s * x1 * 0.5, s * y1 * 0.7, s * x1, s * y1); f.stroke(); } f.fillStyle = WHT; for (const [x1, y1, r] of [[0.86, -0.62, 0.09], [0.70, 0.42, 0.08]]) { f.beginPath(); f.arc(s * x1, s * y1, s * r, 0, TAU); f.fill(); } }
+    f.restore();
+  }
+  f.fillStyle = "#0b1450"; f.beginPath(); f.ellipse(0, s * 0.08, Math.max(0.6, s * 0.075), s * 0.46, 0, 0, TAU); f.fill(); if (s > 5) { f.strokeStyle = "#bff6ff"; f.lineWidth = 0.7; for (const d of [-1, 1]) { f.beginPath(); f.moveTo(0, -s * 0.34); f.quadraticCurveTo(d * s * 0.10, -s * 0.72, d * s * 0.30, -s * 0.86); f.stroke(); } }
+  f.restore();
+}
+// a point on a smooth way through the points, u 0..1
+const curve = (P_, u) => { const n = P_.length - 1, x = clamp(u) * n, i = Math.min(n - 1, Math.floor(x)), k = x - i, q = (j) => P_[Math.max(0, Math.min(n, j))], h = (d) => 0.5 * (2 * q(i)[d] + (q(i + 1)[d] - q(i - 1)[d]) * k + (2 * q(i - 1)[d] - 5 * q(i)[d] + 4 * q(i + 1)[d] - q(i + 2)[d]) * k * k + (3 * q(i)[d] - q(i - 1)[d] - 3 * q(i + 1)[d] + q(i + 2)[d]) * k * k * k); return [h(0), h(1)]; };
+Object.assign(FX, {
+  // a river of butterflies along a way: way [[x, y], ...], from t to t + spread they start, each flies dur seconds, w = width of the river
+  river(q, t) {
+    const n = q.n || 140, sd = q.seed || 1; let G_ = [];
+    for (let i = 0; i < n; i++) {
+      const T0 = (q.t || 0) + (q.spread ?? 1.2) * (i / n) ** (q.pow || 1), D = (q.dur || 1.6) * (0.8 + 0.5 * wh(i, sd)), u = (t - T0) / D; if (u < 0 || (u >= 1 && !q.stay)) continue; const e = q.ease === "in" ? clamp(u) ** 1.7 : clamp(u), [x, y] = curve(q.way, e), [x2, y2] = curve(q.way, Math.min(1, e + 0.02)), wd = (q.w || 40) * (q.neck ? Math.sin(Math.PI * clamp(e * 0.94 + 0.03)) ** 0.8 : 0.35 + 0.65 * Math.sin(Math.PI * clamp(e))), an = wh(i, sd + 1) * TAU, X = x + Math.cos(an + t * (1 + wh(i, sd + 2))) * wd * (0.3 + 0.7 * wh(i, sd + 3)) + noise1(t * 1.7 + i * 3, sd) * 4, Y = y + Math.sin(an * 1.3 + t * (1.2 + wh(i, sd + 4))) * wd * 0.7 * (0.3 + 0.7 * wh(i, sd + 5)) + noise1(t * 2.1 + i * 5, sd + 1) * 4;
+      const z = wh(i, sd + 6), s = mixn(q.s0 || 1.4, q.s1 || 4, z ** 2.2) * (q.grow ? mixn(1, q.grow, e) : 1) * (q.shrink ? mixn(1, q.shrink, e ** 3) : 1), a = clamp(u / 0.08) * (q.stay ? 1 : clamp((1 - u) / 0.06)); bfly(X, Y, s, Math.atan2(y2 - y, x2 - x) + Math.PI / 2 + noise1(t * 2 + i, 7) * 0.9, t * (15 + 9 * wh(i, sd + 7)) + i, wh(i, sd + 8), a); if (i % 5 === 0) G_.push([X, Y, s * 5 + 6, a]);
+    } flushF(); for (const [x, y, r, a] of G_) glow(x, y, r, "#58d8ff", 0.22 * a);
+  },
+  // butterflies that fly around a point
+  orbit(q, t) {
+    const n = q.n || 26, sd = q.seed || 5, k_ = clamp((t - (q.t || 0)) / (q.in || 0.4)) * (q.untilT != null ? clamp((q.untilT - t) / 0.3) : 1); if (k_ <= 0) return; const G_ = [];
+    for (let i = 0; i < n; i++) { const r = (q.r || 60) * (0.45 + 0.75 * wh(i, sd)), v = (q.v || 1.5) * (0.6 + 0.8 * wh(i, sd + 1)) * (i % 2 ? 1 : -1), an = wh(i, sd + 2) * TAU + t * v, x = q.x + Math.cos(an) * r + noise1(t * 1.3 + i, 3) * 10, y = q.y + Math.sin(an * 1.0 + 0.6) * r * (q.flat || 0.8) + noise1(t * 1.6 + i, 4) * 12, front = Math.sin(an) > 0; if (q.half && front !== (q.half > 0)) continue; const s = mixn(q.s0 || 2, q.s1 || 8, wh(i, sd + 3) ** 1.6) * (front ? 1.15 : 0.85); bfly(x, y, s, Math.sin(an) * 0.7 + noise1(t * 2 + i, 9) * 0.6, t * (13 + 8 * wh(i, sd + 4)) + i * 2, wh(i, sd + 5), k_ * (front ? 1 : 0.8)); if (i % 3 === 0) G_.push([x, y, s * 3 + 6]); }
+    flushF(); for (const [x, y, r] of G_) glow(x, y, r, "#58d8ff", 0.2 * k_);
+  },
+  // out of the point in all directions
+  burst(q, t) {
+    const a = t - (q.t || 0); if (a < 0 || a > (q.dur || 2.4)) return; const n = q.n || 160, sd = q.seed || 9, D = q.dur || 2.4; if (a < 0.5) LATE.push(() => { glow(q.x, q.y, 190 * (q.pw || 1), "#bff6ff", 0.9 * (1 - a / 0.5)); glow(q.x, q.y, 70 * (q.pw || 1), "#ffffff", 0.9 * (1 - a / 0.5)); });
+    for (let i = 0; i < n; i++) { const an = wh(i, sd) * TAU, v = (40 + 190 * wh(i, sd + 1) ** 1.3) * (q.pw || 1), d = v * (1 - Math.exp(-a * 2.1)) * 0.62, x = q.x + Math.cos(an) * d + noise1(a * 1.8 + i, sd) * 16 * Math.min(1, a), y = q.y + Math.sin(an) * d * 0.9 + noise1(a * 1.6 + i * 2, sd + 1) * 16 * Math.min(1, a) + (q.g || 0) * a * a, s = mixn(q.s0 || 1.5, q.s1 || 7, wh(i, sd + 2) ** 2.2) * (0.5 + 0.5 * clamp(a * 2.5)); bfly(x, y, s, an + Math.PI / 2 + Math.sin(t * 2 + i) * 0.5, t * (16 + 8 * wh(i, sd + 3)) + i, wh(i, sd + 4), clamp((D - a) / 0.4)); } flushF();
+  },
+  // the train goes by along the viaduct: from (x0, y0) to (x1, y1) is the line of light under it
+  passing(q, t) {
+    const a = t - (q.t || 0), D = q.dur || 0.6; if (a < 0 || a > D + 0.6) return; const h = q.h || 30, X0 = -40, X1 = 310, head = mixn(X0, X1 + 60, clamp(a / (q.lead || 0.16))), tail = mixn(X0 - 40, X1 + 60, clamp((a - D) / 0.2)), yl = (x) => mixn(q.y0, q.y1, (x - q.x0) / (q.x1 - q.x0)); if (tail >= head) return; f.save(); f.beginPath(); f.moveTo(tail, yl(tail)); f.lineTo(head, yl(head)); f.lineTo(head - 8, yl(head) - h * 0.7); f.lineTo(head - 34, yl(head) - h); f.lineTo(tail, yl(tail) - h); f.closePath(); f.clip();
+    f.fillStyle = "#16265e"; f.fillRect(tail, 0, head - tail, 300); for (let i = 0; i < 44; i++) { const k = i / 44, y = (z) => yl(z) - h * k, m = Math.floor(t * 40) + i * 7, b = k > 0.42 && k < 0.66 ? 0.9 : 0.35 + 0.4 * wh(m, 5); f.strokeStyle = rgba(k > 0.42 && k < 0.66 ? "#e6fbff" : i % 6 === 0 ? CY : i % 3 ? "#3f64c4" : "#7fa8f0", b); f.lineWidth = h / 40; for (let j = 0; j < 4; j++) { const x = X0 + ((wh(m + j * 13, 6) * 420 + t * 2600 * (0.7 + 0.5 * wh(i, 8))) % 420), L = 60 + 170 * wh(m + j, 9); f.beginPath(); f.moveTo(x, y(x)); f.lineTo(x + L, y(x + L)); f.stroke(); } } f.restore(); flushF();
+    const m_ = clamp(1 - (a - D) / 0.5); for (let i = 0; i < 5; i++) { const x = mixn(Math.max(0, tail), Math.min(270, head), (i + 0.5) / 5); glow(x, yl(x) - h * 0.4, 74, "#6fd8ff", 0.34 * m_, 0.6); }
+  },
+  // the edges of a memory: pale light and butterflies in the corners
+  memory(q, t) { const v = once("memv", () => { const c = layer(W * K, H * K), x = c.getContext("2d"), g_ = x.createRadialGradient(540, 860, 420, 540, 900, 1180); g_.addColorStop(0, "rgba(120,220,255,0)"); g_.addColorStop(0.62, "rgba(110,214,255,.22)"); g_.addColorStop(1, "rgba(150,236,255,.92)"); x.fillStyle = g_; x.fillRect(0, 0, W * K, H * K); return c; }); O.save(); O.globalAlpha = 0.86 + 0.14 * Math.sin(t * 2.4); O.drawImage(v, 0, 0); O.restore(); const n = 18; for (let i = 0; i < n; i++) { const sd = q.seed || 3, sx = i % 2 ? 1 : 0, x = (sx ? 238 : 32) + noise1(t * 0.8 + i, sd) * 26, y = ((wh(i, sd) * 520 - t * (26 + 30 * wh(i, sd + 1))) % 520 + 520) % 520 - 20; bfly(x, y, mixn(3, 9, wh(i, sd + 2)), noise1(t * 1.5 + i, 5) * 0.7, t * (13 + 7 * wh(i, 6)) + i, wh(i, sd + 3), 0.95); } flushF(); },
+  // cold breath
+  breath(q, t) { const T = q.every || 1.5, a = (t - (q.t || 0)); if (a < 0) return; for (let m = 0; m < 6; m++) { const b = a - m * T; if (b < 0 || b > 1.3) continue; for (let i = 0; i < 9; i++) { const u = b / 1.3, d = (8 + 46 * u) * (0.5 + 0.7 * wh(i, 31)), x = q.x + (q.dir || 1) * d, y = q.y + (wh(i, 32) - 0.5) * 22 * u - 10 * u; puff(x, y, (3 + 13 * u) * (q.s || 1), rgba("#dff4ff", 0.20 * (1 - u))); } } flushF(); },
+  // light that gathers in one place: a ball that beats
+  heart(q, t) { const a = clamp((t - (q.t || 0)) / (q.in || 0.5)) * (q.untilT != null ? clamp((q.untilT - t) / 0.3) : 1); if (a <= 0) return; const p = 0.7 + 0.3 * Math.sin(t * (q.v || 11)); glow(q.x, q.y, (q.r || 60) * (0.8 + 0.4 * p), q.c || "#58e6ff", 0.8 * a); glow(q.x, q.y, (q.r || 60) * 0.34, "#ffffff", 0.95 * a * p); for (let i = 0; i < 8; i++) { const an = i * TAU / 8 + t * 0.8, L = (q.r || 60) * (0.7 + 0.8 * wh(i + Math.floor(t * 9), 3)) * a; f.strokeStyle = rgba("#bff6ff", 0.55 * a); f.lineWidth = 1; f.beginPath(); f.moveTo(q.x + Math.cos(an) * 5, q.y + Math.sin(an) * 5); f.lineTo(q.x + Math.cos(an) * L, q.y + Math.sin(an) * L); f.stroke(); } flushF(); },
+  // power that runs over an arm: short arcs around a point that moves on a way
+  arcs(q, t) { if (t < (q.t || 0) || (q.untilT != null && t > q.untilT)) return; const [x, y] = q.way ? WAY(q.way, t).slice(1) : [q.x, q.y], m = Math.floor(t * 16), r = q.r || 20; for (let i = 0; i < (q.n || 5); i++) { const a0 = wh(i + m * 7, 1) * TAU, a1 = a0 + 0.6 + wh(i + m * 7, 2) * 1.2, P_ = []; for (let j = 0; j <= 5; j++) { const an = mixn(a0, a1, j / 5), d = r * (0.6 + 0.7 * wh(i * 9 + j + m * 5, 3)); P_.push([x + Math.cos(an) * d, y + Math.sin(an) * d]); } for (const [c, w_] of [[rgba("#3f7fff", 0.7), 3], [WHT, 1.1]]) { f.strokeStyle = c; f.lineWidth = w_; f.beginPath(); P_.forEach((z, j) => (j ? f.lineTo(z[0], z[1]) : f.moveTo(z[0], z[1]))); f.stroke(); } } flushF(); glow(x, y, r * 2.4, "#58d8ff", 0.5 + 0.2 * Math.sin(t * 23)); },
+});
+// a ghost: the figure of light, clear below, smoke at the edges. q.ghost = { a, melt: from which height it melts away, k: how much light, in: [from, seconds], out: [from, seconds] }
+function ghostPut(A, q, t, dx, o) {
+  const G = q.ghost === true ? {} : q.ghost, B_ = once("gB", () => layer()), b = B_.getContext("2d", { willReadFrequently: false }), al = (G.a ?? 0.92) * (G.in ? smooth((t - G.in[0]) / G.in[1]) : 1) * (G.out ? 1 - smooth((t - G.out[0]) / G.out[1]) : 1); if (al <= 0.01) return;
+  const melt = G.melt ?? 330, h = G.mh || 90; b.globalCompositeOperation = "source-over"; b.clearRect(0, 0, W, H);
+  for (let y = 0; y < H; y++) { const k = clamp((y - (melt - 40)) / 130), sx = Math.sin(y * 0.09 + t * 3.1) * (0.7 + 12 * k * k) + Math.sin(y * 0.037 - t * 2.0) * (0.6 + 9 * k * k); b.drawImage(A, 0, y, W, 1, Math.round(sx), y, W, 1); }
+  b.globalCompositeOperation = "destination-in"; const m = b.createLinearGradient(0, melt - h, 0, melt + h); m.addColorStop(0, "rgba(0,0,0,1)"); m.addColorStop(1, "rgba(0,0,0,0)"); b.fillStyle = m; b.fillRect(0, 0, W, H);
+  const Q = once("gQ", () => layer(W / 2, H / 2)), e = Q.getContext("2d"); e.globalCompositeOperation = "copy"; e.filter = "blur(6px)"; e.drawImage(B_, 0, 0, W / 2, H / 2); e.filter = "none"; e.globalCompositeOperation = "source-in"; e.fillStyle = "#3fbcff"; e.fillRect(0, 0, W, H);
+  O.save(); O.imageSmoothingEnabled = true; O.globalCompositeOperation = "lighter"; O.globalAlpha = 0.72 * al; O.drawImage(Q, dx, 0, W * K, H * K); O.globalAlpha = 0.40 * al; O.drawImage(Q, dx, -40, W * K, H * K); O.restore();
+  O.save(); O.imageSmoothingEnabled = false; O.globalAlpha = al * (0.93 + 0.07 * Math.sin(t * 9)); O.drawImage(B_, dx, 0, W * K, H * K); O.globalCompositeOperation = "lighter"; O.globalAlpha = (G.k ?? 0.20) * al; O.drawImage(B_, dx, 0, W * K, H * K); O.restore();
+}
+
+// ---------- shots with their own staging
+// the old man between the rails, the train behind him: the last picture of the flight falls on hitT
+SCENES.rails = (t, lt) => {
+  const hit = P.crash ?? 9, a = t - hit; O.drawImage(once("sky", () => big(IM.sky_dusk)), 0, 0); cloudStrip(O, "cl_far", 112, 200 + 1.2 * t, K);
+  const left = hit - t, i = clamp(Math.round(left < 2.2 ? 95 - left * 30 : 29 * t / Math.max(0.1, hit - 2.2)), 0, 95), im = IM["rail" + String(i).padStart(4, "0")]; if (im) O.drawImage(im, 0, 0, W * K, H * K);
+  const k = clamp(i / 95), D = 190 * (6.2 / 190) ** (k ** 1.12), cx = mixn(184, 141, clamp(6.2 / D) ** 0.8), hw = 3.2 / D * 514 / 2, cy = 199 - (2.05 - 1.15) / D * 514; LIGHT.trainNow = { x: 0.85, y: -0.3, amb: [mixc("#a7b3ee", "#eef7ff", k * 0.75), mixc("#6b76c8", "#a9b8f4", k * 0.6)], rim: [{ c: "#f4feff", x: 0.95, y: -0.25, w: 5 + 9 * k, a: 0.8 + 0.2 * k }, { c: "#5fe0ff", x: -0.35, y: 0.9, w: 4.5, a: 0.7 }], ink: "#060820" };
+  for (const d of [-1, 1]) { glow(cx + d * hw * 0.62, cy - hw * 0.05, 10 + hw * 0.42, "#dff8ff", 0.5 - 0.12 * k); } glow(cx, cy, 60 + hw * 2.2, "#4fb8ff", 0.20 + 0.06 * k); O.save(); O.globalCompositeOperation = "lighter"; const L = 500 + 1700 * k; for (const d of [-1, 1]) for (let j = 0; j < 5; j++) { const an = Math.PI * (0.5 - d * (0.10 + 0.13 * j)) + Math.sin(t * 1.3 + j) * 0.02, x = (cx + d * hw * 0.62) * K, y = cy * K, q = O.createLinearGradient(x, y, x + Math.cos(an) * L, y + Math.sin(an) * L); q.addColorStop(0, rgba("#dff8ff", 0.10 + 0.05 * k)); q.addColorStop(1, rgba("#7fc8ff", 0)); O.fillStyle = q; O.beginPath(); O.moveTo(x, y); O.lineTo(x + Math.cos(an - 0.05) * L, y + Math.sin(an - 0.05) * L); O.lineTo(x + Math.cos(an + 0.05) * L, y + Math.sin(an + 0.05) * L); O.fill(); } O.restore();
+  if (a < 0.03) { f.save(); f.globalAlpha = 0.55; f.fillStyle = "#04061a"; f.beginPath(); const sx = P.man.x, sy = P.man.gy - 3, len = mixn(20, 90, k); f.moveTo(sx - 16, sy); f.lineTo(sx + 18, sy); f.lineTo(sx - 4 - len * 0.7, sy + len * 1.3); f.lineTo(sx - 46 - len * 0.9, sy + len * 1.3); f.fill(); f.restore(); flushF(); actor({ id: "master", dir: 1, light: "trainNow", wind: 0.4 + 1.4 * k * k, ...P.man, keys: P.man.keys.map((q) => [q[0] + t - lt, ...q.slice(1)]) }, t, lt); }
+  motes(t, 40, "#dff8ff"); flushF();
+  if (a >= 0) { const u = clamp(a / 0.16); O.fillStyle = rgba("#0a1650", 0.82 * clamp(a / 0.05)); O.fillRect(0, 0, W * K, H * K); FX.lines({ n: 60, r: 40, x: P.man.x + 20, y: P.man.gy - 100, c: "#bff2ff" }, t); FX.burst({ x: P.man.x, y: P.man.gy - 96, t: hit, n: 190, pw: 1.7, s0: 2, s1: 19, dur: 3, seed: 4 }, t); O.fillStyle = rgba("#f2fdff", 1 - u); O.fillRect(0, 0, W * K, H * K); }
+};
+// his right hand in macro: it closes by itself
+SCENES.palm = (t, lt) => {
+  backdrop(t, 0); const T = P.clench ?? 9, k = smooth((t - T) / 0.34), j = t > T - 0.5 && t < T ? Math.sin(t * 46) * 0.05 : 0; FX.glyphs({ x: 138, y: 300, r: 92, t: P.glyphT ?? 0, flat: 0.32 }, t); glow(136, 216, 190, "#3fa8ff", 0.22 + 0.10 * k);
+  const sh = k <= 0 ? mixHand(HSH.open, HSH.claw, clamp((t - T + 0.7) / 0.6) * 0.8) : mixHand(HSH.claw, HSH.fist, k); bigArm({ w: [128, 318], d: [0.10 + j, -0.99, 0.12], m: [-0.30, -0.08, 0.95], fa: [-0.12, 0.99, -0.05], size: 236, shape: sh, sleeve: 34, rc: 41 });
+  // light runs up the wrist into the fingers
+  const g0 = clamp((t - (P.glowT ?? 0)) / 0.9); f.save(); f.globalCompositeOperation = "source-over"; for (let i = 0; i < 5; i++) { const P_ = [[118 + i * 6, 336]], n = 9; for (let q = 1; q <= n * g0; q++) P_.push([118 + i * 6 + (i - 2) * q * 1.5 + noise1(q * 1.7 + i * 5, 3) * 5, 336 - q * (13 - 2.2 * k)]); if (P_.length > 1) for (const [c, w_] of [[rgba("#2f8fff", 0.75), 3.4], [rgba("#d8fcff", 0.95), 1.2]]) { f.strokeStyle = c; f.lineWidth = w_; f.lineJoin = "round"; f.beginPath(); P_.forEach((z, q) => (q ? f.lineTo(z[0], z[1]) : f.moveTo(z[0], z[1]))); f.stroke(); } } f.restore(); flushF(); glow(132, 268, 96, "#58e0ff", 0.30 * g0 + 0.06 * k); if (t > T && t < T + 0.3) glow(132, 230, 170, "#c8f6ff", 0.42 * (1 - (t - T) / 0.3));
+  if (k > 0) FX.arcs({ x: 134, y: 226, r: 66, n: 9 }, t); FX.orbit({ x: 135, y: 210, r: 104, n: 12, s0: 4, s1: 11, seed: 8 }, t); if (P.fx) for (const q of P.fx) FX[q.k](q, t); motes(t, 26); flushF();
+};
+// the reading of his strength: a ring in the air and a number
+FX.gauge = (q, t) => {
+  const a = clamp((t - (q.t || 0)) / 0.25), u = 1 - (1 - clamp((t - (q.t || 0) - 0.15) / 0.7)) ** 3, v = q.v * u, r = (q.r || 46) * K * (0.8 + 0.2 * a), c = q.c || "#ff3b62"; if (a <= 0) return; O.save(); O.globalAlpha = a; O.translate(q.x * K, q.y * K); O.fillStyle = "rgba(14,10,46,.80)"; O.beginPath(); O.arc(0, 0, r * 1.16, 0, TAU); O.fill();
+  const n = 40; for (let i = 0; i < n; i++) { const on = i / n < v, an = -Math.PI / 2 + i * TAU / n; O.save(); O.rotate(an + Math.PI / 2); O.fillStyle = on ? c : "rgba(150,170,230,.28)"; O.fillRect(-r * 0.055, -r, r * 0.11, r * 0.20); O.restore(); } O.strokeStyle = rgba(c, 0.9); O.lineWidth = 6; O.beginPath(); O.arc(0, 0, r * 1.10, 0, TAU); O.stroke(); O.textAlign = "center"; O.textBaseline = "middle";
+  const z = Math.round(v * 100) + "%", s_ = R4(r * 0.62 / 8) * 8; font(s_); O.fillStyle = "#160a2c"; O.fillText(z, 8, 12); O.fillStyle = "#ffd9e1"; O.fillText(z, 0, 4); if (q.label) { const l_ = R4(r * 0.2 / 8) * 8 || 24; font(l_); O.fillStyle = c; O.fillText(q.label, 0, -r * 0.46); } O.restore(); glow(q.x, q.y, r / K * 2.1, c, 0.30 * a);
+};
+Object.assign(CAST, {
+  liyao_p: { ...CAST.liyao, eyes: { iris: "#d8fdff", size: 1.12, glow: "#46d8ff", white: "#c9f6ff" } },
+  liyao_s: { ...CAST.liyao, wear: [], hood: null, backItem: null, watch: null, B: CAST.liyao.B, top: { k: "uniform", r: ramp("#a9b7d6", { sh: "#262a6c", sk: 0.40, dk: 0.62 }), trim: ramp("#4d5f96", { sh: "#1a1c52" }), cuff: ramp("#4d5f96", { sh: "#1a1c52" }), loose: 1.05 }, bottom: { r: ramp("#5a6794") } },
+  pupil_a: { name: "", B: BUILD.lean, skin: SKIN("#eec4a8"), seed: 41, jaw: 0.2, hair: { style: "crop", r: ramp("#5b4668") }, eyes: { iris: "#7f8fd0", shape: "narrow" }, brows: { thick: 1.1 }, top: { ...CAST.helian.top }, bottom: CAST.helian.bottom, shoes: CAST.helian.shoes },
+  pupil_b: { name: "", B: BUILD.stocky, skin: SKIN("#e3b096"), seed: 44, jaw: 1.2, hair: { style: "brush", r: ramp("#2f3a5e") }, eyes: { iris: "#7f8fd0", shape: "narrow" }, brows: { thick: 1.4 }, top: { ...CAST.helian.top }, bottom: CAST.helian.bottom, shoes: CAST.helian.shoes },
+});
+HOLD.ghostsword = (w, an, t) => { g.save(); g.translate(w[0], w[1]); g.rotate(an); const r = ramp("#c9dcf6", { sh: "#2a2f7c" }), d = ramp("#3a2350"); cel(cut([[30, -13], [236, -15], [292, 0, -4], [236, 15, -4], [30, 13]]), r, { sh: 9, hl: 5, line: 2 }); line(seg(40, 0, 262, 0), "#ff4d78", 3.4, 1, 0.9); for (let i = 0; i < 6; i++) line(cut([[62 + i * 32, -7], [72 + i * 32, 0], [62 + i * 32, 7]], false), "#ffd0dc", 2, 0.9, 0.7); cel(cut([[18, -34], [34, -30, 3], [36, 30, 0], [18, 34, 3], [22, 0, -4]]), ramp("#a92a50"), { sh: 5, hl: 3, line: 1.8 }); cel(cut([[-46, -6], [20, -7], [20, 7], [-46, 6]]), d, { sh: 4, line: 1.7 }); cel(circP(-52, 0, 9), ramp("#a92a50"), { sh: 3, hl: 2, line: 1.6 }); g.restore(); };

@@ -1,0 +1,11 @@
+{
+  "sound": "two tiny blinks, one after another, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-two-tiny-blinks-one-after-anothe-e5d8f1.wav: teleport/out (0.49 s, peak at 0.17 s, -14 LUFS, clean) [blinks]",
+    "also: teleport/in, teleport/chip, pro_hover_tick/air",
+    "not understood: another, comic"
+  ]
+}

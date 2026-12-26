@@ -1,0 +1,340 @@
+id: ep02
+title: Голографический проектор
+chapter: 2
+goal: ''
+hook_title: false
+hold_sec: 2.0
+hero_name: Ли Яо
+facts: ['50', '2', '23', '20000', '10000', '39', '425', '9', '11', '8', '100000']
+# Places and framings (look.md «One place, one framing»): the village (wide + the street close to his block), the living room
+# (one framing), the workshop (one framing: the crate at right, the hologram rises from it) + one close view (the chip under the lens),
+# the Graveyard six years ago (one framing). Shots without the hero fly (`move`: drawn parallax, no zoom). Every shot ≤ 4.5 s.
+scenes:
+  # ---------- 1. Night in Morning Sun Village (calm opening, the camera glides in) ----------
+  - kind: screen
+    place: деревня Утреннего Солнца
+    text: "Сорок тысяч лет культивации."
+    sfx: [{sound: "deep calm low swell, held breath", level: 16}]
+    visual:
+      template: village
+      shot: open
+      params:
+        mode: wide
+        move: {from: [-90, -20], to: [-40, 0], dur: 4}
+        plates: [{lines: [СОРОК ТЫСЯЧ, ЛЕТ КУЛЬТИВАЦИИ], x: 108, y: 196, lh: 12, t: 0}]
+  - kind: screen
+    place: деревня Утреннего Солнца
+    text: "Сезон один, эпизод два."
+    visual:
+      template: village
+      shot: open
+      params:
+        mode: wide
+        move: {from: [-40, 0], to: [0, 0], dur: 3}
+        plates: [{lines: [СЕЗОН ОДИН, ЭПИЗОД ДВА], x: 108, y: 196, lh: 12, t: 0}]
+  - kind: screen
+    place: деревня Утреннего Солнца
+    text: "Ночь. Деревня Утреннего Солнца."
+    visual: {template: village, shot: open, params: {mode: wide}}
+  - kind: screen
+    place: деревня Утреннего Солнца
+    text: "Самый дешёвый район Плавучего Копья."
+    visual: {template: village, shot: open, params: {mode: wide}}
+  - kind: screen
+    place: деревня Утреннего Солнца
+    text: "Рядом завод номер двадцать три. Воздух серый даже днём."
+    sfx: [{sound: "distant heavy explosion, dull boom", at: {word: завод}, level: 22}]
+    visual: {template: village, params: {mode: wide, vig: 0.7, move: {from: [-30, 0], to: [-80, -10], dur: 4}}}
+  - kind: screen
+    place: деревня Утреннего Солнца
+    text: "Половина домов пустует. Светится одно окно."
+    visual: {template: village, params: {mode: street, move: {from: [-60, 0], to: [0, 0], dur: 4}}}
+  # ---------- 2. His flat ----------
+  - kind: screen
+    place: комната Ли Яо
+    text: "Здесь тихо и дёшево. Ли Яо живёт тут много лет."
+    voice_text: "Здесь тихо и дёшево. Ли-Я-о живёт тут много лет."
+    visual:
+      template: workshop
+      params: {cam: room, hero: {x: 122, pose: stand, mood: calm}, move: {from: [-10, 0], to: [6, 0]}}
+  - kind: screen
+    place: комната Ли Яо
+    text: "Под потолком сотни старых процессоров, как черепа."
+    sfx: [{sound: "cold metal crystal gripped, small clink", at: {word: черепа}, level: 18}]
+    visual:
+      template: workshop
+      params: {cam: holo, hero: false, crate: false, ropes: {n: 90, y1: 230, big: 1}, lamp: {x: 108, y: 200}, move: {from: [-70, 0], to: [70, 0], dur: 4}}
+  - kind: screen
+    place: комната Ли Яо
+    text: "Книги о ремонте мечей. На стене — мечи и эликсиры."
+    visual:
+      template: workshop
+      params: {cam: room, hero: {x: 122, pose: stand, mood: smug}, move: {from: [8, 0], to: [-8, 0]}}
+  # ---------- 3. The projector (the workshop, one framing) ----------
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Новейший голопроектор гильдии Тысячи Иллюзий!"
+    visual:
+      template: workshop
+      shot: deal
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: grin, talk: true}, cube: {x: 126, y: 222}, move: {from: [-10, 0], to: [12, 0]}}
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Стоит двадцать тысяч. Починю — продам за десять!"
+    visual:
+      template: workshop
+      shot: deal
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: grin, talk: true, lick: true}, cube: {x: 126, y: 222}}
+  - kind: screen
+    place: мастерская
+    text: "Из-за спины выглянул Малыш Чёрный. Такой же жадный, как хозяин."
+    sfx: [{sound: "sword wings fluttering, soft whoosh", at: {word: Малыш}, level: 12}]
+    visual:
+      template: workshop
+      shot: deal
+      params:
+        cam: holo
+        hero: {x: 48, pose: crouch, mood: smug}
+        cube: {x: 126, y: 222}
+        sword: {x: 96, y: 128, ang: -0.3, s: 0.8, fromX: 52, fromY: 186, t0: {word: Малыш}, dur: 0.8}
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Сколько секунд мне нужно, чтобы его разобрать?"
+    visual:
+      template: workshop
+      shot: deal
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: smug, talk: true}, cube: {x: 126, y: 222}, sword: {x: 96, y: 128, ang: -0.3, s: 0.8}}
+  - kind: screen
+    place: мастерская
+    text: "Меч вывел в воздухе: пятьдесят."
+    sfx: [{sound: "crystal chime glissando, magic writing in the air", at: {word: вывел}, level: 12}]
+    visual:
+      template: workshop
+      shot: deal
+      params:
+        cam: holo
+        hero: {x: 48, pose: crouch, mood: surprise}
+        cube: {x: 126, y: 222}
+        sword: {x: 96, y: 128, ang: -0.3, s: 0.8}
+        digits: {text: '50', x: 104, y: 88, t: {word: вывел}}
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Ты меня недооцениваешь!"
+    visual:
+      template: workshop
+      shot: deal
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: shout, talk: true}, cube: {x: 126, y: 222}, sword: {x: 96, y: 128, ang: -0.3, s: 0.8}, digits: {text: '50', x: 104, y: 88, t: 0}}
+  # ---------- 4. The teardown ----------
+  - kind: screen
+    place: мастерская
+    text: "Три секунды тишины. Жадность ушла, взгляд стал холодным."
+    sfx: [{sound: "deep calm low swell, held breath", level: 14}]
+    visual:
+      template: workshop
+      shot: work
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: calm}, cube: {x: 126, y: 222}, vig: 0.75, move: {from: [10, 0], to: [-8, 0]}}
+  - kind: screen
+    place: мастерская
+    text: "Руки засветились."
+    sfx: [{sound: "glowing hands magic shimmer, rising sparkles", at: {word: засветились}, level: 12}]
+    visual:
+      template: workshop
+      shot: work
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: calm, dig: 1}, cube: {x: 126, y: 222}, hands: {x: 82, y: 210, t0: 0}}
+  - kind: screen
+    place: мастерская
+    text: "Тридцать девять секунд — и четыреста двадцать пять деталей."
+    sfx: [{sound: "metal pieces falling and clattering on the ground", at: {word: Тридцать}, level: 12}]
+    visual:
+      template: workshop
+      shot: work
+      params:
+        cam: holo
+        hero: {x: 48, pose: crouch, mood: calm, dig: 1}
+        cube: {x: 126, y: 222}
+        hands: {x: 82, y: 210, t0: 0}
+        parts: {x: 126, y: 218, t0: {word: Тридцать}, dur: 2.6}
+  # ---------- 5. The chip (the one close view of the workshop) ----------
+  - kind: screen
+    place: мастерская, под лупой
+    text: "Чип размером с ноготь, а на нём сотни глифов."
+    sfx: [{sound: "cold metal crystal gripped, small clink", level: 16}]
+    visual: {template: workshop, shot: chip, params: {cam: chip, layers: 1}}
+  - kind: screen
+    place: мастерская, под лупой
+    text: "И это три кристалла, сложенных слоями."
+    visual: {template: workshop, shot: chip, params: {cam: chip, layers: 3}}
+  - kind: screen
+    place: мастерская, под лупой
+    text: "Три часа над лупой — и ни одного понятного массива."
+    visual: {template: workshop, shot: chip, params: {cam: chip, layers: 3, dizzy: true, dizzyT: {word: ни}}}
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Я всего лишь младший техник."
+    visual:
+      template: workshop
+      shot: doubt
+      params: {cam: holo, hero: {x: 48, pose: stand, mood: worry, talk: true}, cube: {x: 126, y: 222}, parts: {x: 126, y: 218, t0: -5, dur: 1}, move: {from: [-12, 0], to: [4, 0]}}
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "До Мастера-Артефактора мне как до неба."
+    visual:
+      template: workshop
+      shot: doubt
+      params: {cam: holo, hero: {x: 48, pose: stand, mood: worry, talk: true}, cube: {x: 126, y: 222}, parts: {x: 126, y: 218, t0: -5, dur: 1}}
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Чип цел. Сгорел проводник — его я заменю."
+    visual:
+      template: workshop
+      shot: fix
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: smug, talk: true, dig: 0.5}, cube: {x: 126, y: 222}, parts: {x: 126, y: 218, t0: -5, dur: 1}, move: {from: [8, 0], to: [-6, 0]}}
+  # ---------- 6. The hologram ----------
+  - kind: screen
+    place: мастерская
+    text: "Он собрал его по памяти. Корпус засиял синим, как сапфир."
+    sfx:
+      - {sound: "metal pieces falling and clattering on the ground", level: 16}
+      - {sound: "hologram power up, rising electronic tone", at: {word: засиял}, level: 12}
+    visual:
+      template: workshop
+      shot: fix
+      params:
+        cam: holo
+        hero: {x: 48, pose: crouch, mood: calm, dig: 1}
+        cube: {x: 126, y: 222, onT: {word: засиял}}
+        parts: {x: 126, y: 218, t0: 0, dur: 1.6, dir: -1}
+  - kind: screen
+    place: мастерская
+    speaker: anchor
+    text: "Фракция Бесследного Меча выпустила массив «Фиолетовая молния»."
+    sfx: [{sound: "hologram electronic hum, soft and steady", loop: true, level: 22}]
+    visual:
+      template: workshop
+      shot: news
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: surprise}, cube: {x: 126, y: 222, lit: 1}, holo: {kind: news, t0: 0}, move: {from: [-12, 0], to: [12, 0]}}
+  - kind: screen
+    place: мастерская
+    speaker: anchor
+    text: "Скорость мечей плюс девять процентов, мощь плюс одиннадцать процентов!"
+    voice_text: "Скорость меч+ей плюс девять процентов, мощь плюс одиннадцать процентов!"
+    sfx: [{sound: "hologram electronic hum, soft and steady", loop: true, level: 22}]
+    visual:
+      template: workshop
+      shot: news
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: surprise}, cube: {x: 126, y: 222, lit: 1}, holo: {kind: news, ticker: ['+9%', '+11%'], step: 2.2, tickT: 0}}
+  - kind: screen
+    place: мастерская
+    speaker: anchor
+    text: "Акции мечей растут. Секта Золотой Брони падает на восемь процентов."
+    sfx: [{sound: "hologram electronic hum, soft and steady", loop: true, level: 22}]
+    visual:
+      template: workshop
+      shot: news
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: smug}, cube: {x: 126, y: 222, lit: 1}, holo: {kind: news, ticker: ['-8%'], tickT: 0}}
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Картинка чистая, ремонт готов. Теперь — развлекательный канал!"
+    visual:
+      template: workshop
+      shot: news
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: grin, talk: true}, cube: {x: 126, y: 222, lit: 1}, holo: {kind: news}}
+  - kind: screen
+    place: мастерская
+    text: "Сто тысяч фанатов скандируют имя Лу Иньси."
+    sfx: [{sound: "idol song on a crystal zither, bright arpeggio", level: 16}]
+    visual:
+      template: workshop
+      params: {cam: holo, hero: {x: 48, pose: stand, mood: surprise}, cube: {x: 126, y: 222, lit: 1}, holo: {kind: stage, t0: 0}, move: {from: [6, 0], to: [-8, 0]}}
+  - kind: screen
+    place: мастерская
+    text: "Она играет на кристальной цитре и поёт о мечтах."
+    sfx: [{sound: "idol song on a crystal zither, bright arpeggio", level: 14}]
+    visual:
+      template: workshop
+      params: {cam: holo, hero: false, cube: {x: 108, y: 226, lit: 1}, holo: {kind: stage, x: 108}, move: {from: [-60, 0], to: [60, 0], dur: 4}}
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Она тоже сирота. Как и я."
+    visual:
+      template: workshop
+      params: {cam: holo, hero: {x: 48, pose: crouch, mood: worry}, cube: {x: 126, y: 222, lit: 1}, holo: {kind: stage, a: 0.8}, vig: 0.8, move: {from: [-8, 0], to: [6, 0]}}
+  # ---------- 7. The Old Man (flashback, one framing of the Graveyard) ----------
+  - kind: screen
+    place: Кладбище, шесть лет назад
+    text: "Шесть лет назад мусорный корабль сбросил на свалку старика."
+    sfx:
+      - {sound: "soft music box melody, old memory", level: 16}
+      - {sound: "metal hatches opening, junk and scrap clattering down", at: {word: сбросил}, level: 14}
+    visual:
+      template: memory
+      params: {beat: drop, t0: {word: сбросил}}
+  - kind: screen
+    place: Кладбище, шесть лет назад
+    text: "Мальчик забрал израненного мастера домой."
+    sfx: [{sound: "footsteps on gravel, walking fast", level: 18}]
+    visual:
+      template: memory
+      shot: carry
+      params: {beat: carry, t0: 0}
+  - kind: screen
+    place: Кладбище, шесть лет назад
+    text: "Пять лет Старик учил его и отдал в школу."
+    visual:
+      template: memory
+      shot: carry
+      params: {beat: carry}
+  - kind: screen
+    place: Кладбище, шесть лет назад
+    text: "А перед смертью оставил ему меч — Чёрное Крыло."
+    sfx: [{sound: "sword hilt caught in a hand, quick whoosh rising", at: {word: оставил}, level: 12}]
+    visual:
+      template: memory
+      params: {beat: gift, t0: {word: оставил}}
+  - kind: screen
+    place: комната Ли Яо, год назад
+    speaker: old_man
+    text: "Стань культиватором. Твой талант выше всех, кого я знал."
+    visual:
+      template: memory
+      params: {beat: last}
+  # ---------- 8. The dream ----------
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Не подведу, Старик."
+    visual:
+      template: workshop
+      shot: vow
+      params: {cam: holo, hero: {x: 48, pose: stand, mood: calm, talk: true}, cube: {x: 126, y: 222, lit: 1}, holo: {kind: stage, a: 0.9}, sword: {x: 96, y: 128, ang: -0.6, s: 0.8}, move: {from: [10, 0], to: [-10, 0]}}
+  - kind: screen
+    place: мастерская
+    speaker: li_yao
+    text: "Если сирота стала звездой, мусорщик станет Мастером-Артефактором!"
+    visual:
+      template: workshop
+      shot: vow
+      params: {cam: holo, hero: {x: 48, pose: point, mood: grin, talk: true}, cube: {x: 126, y: 222, lit: 1}, holo: {kind: stage, a: 0.9}, sword: {x: 96, y: 128, ang: -0.6, s: 0.8}}
+  - kind: screen
+    place: деревня Утреннего Солнца
+    text: "Мечты иногда сбываются."
+    sfx: [{sound: "bright hopeful chord swell", level: 10, music_stop: true}]
+    visual: {template: village, shot: end, params: {mode: street, move: {from: [0, 0], to: [60, -20], dur: 3.5}}}
+  - kind: screen
+    place: деревня Утреннего Солнца
+    text: "Продолжение — в следующей серии."
+    visual:
+      template: village
+      shot: end
+      params:
+        mode: street
+        plates: [{lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ], x: 108, y: 196, lh: 12, t: {word: Продолжение}}]

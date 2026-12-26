@@ -1,0 +1,12 @@
+{
+  "sound": "small stones fall from a great height",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-small-stones-fall-from-a-great-h-5198d6.wav: downlifter/air_fall (2.05 s, peak at 0.14 s, -14 LUFS, clean) [downlifter, fall]",
+    "also: fall/air, downlifter/flange_air, downlifter/shepard_fall",
+    "not followed: \"small\"; this sound has no control of its size and plays as designed",
+    "not understood: stones, height"
+  ]
+}

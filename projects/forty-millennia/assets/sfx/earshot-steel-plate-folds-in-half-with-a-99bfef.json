@@ -1,0 +1,12 @@
+{
+  "sound": "steel plate folds in half with a giant clang, long ringing",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-steel-plate-folds-in-half-with-a-99bfef.wav: hit/metal (2.14 s, peak at 0.01 s, -15 LUFS, clean) [plate, clang]",
+    "not in this sound: folds",
+    "no steel plate folds in half: hit/metal is the nearest surface; also: plate/set (a plate set down on a table), zipper/pull (a zipper being pulled closed), plate/break (a ceramic plate breaking on the floor). Name one with sound=<id>",
+    "not understood: half"
+  ]
+}

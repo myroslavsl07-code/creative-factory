@@ -1,0 +1,11 @@
+{
+  "sound": "wooden chair creaks under a heavy man",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wooden-chair-creaks-under-a-heav-b8e5f9.wav: door/creak (3.81 s, peak at 2.11 s, -15 LUFS, clean) [creaks]",
+    "also: door/open, door/shut, door/close",
+    "not understood: man"
+  ]
+}

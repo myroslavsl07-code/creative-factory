@@ -1,0 +1,11 @@
+{
+  "sound": "paper torn, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-paper-torn-comic-742eb2.wav: paper/rip (1.03 s, peak at 0.26 s, -14 LUFS, clean) [torn, paper]",
+    "also: paper/tear, paper/ball, paper/card",
+    "not understood: comic"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "two slow steps behind the door",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-two-slow-steps-behind-the-door-c6afa1.wav: step/floorboard (1.31 s, peak at 0.09 s, -18 LUFS, clean) [steps]",
+    "played: 2 events as a walk at 1.9 a second; one event: events=1 or \"a single ...\"",
+    "also: step/heels, step/lawn, step/leaves",
+    "not followed: \"behind the door\"; the sound is heard as in the same room, not through anything"
+  ]
+}

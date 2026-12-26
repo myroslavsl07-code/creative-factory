@@ -1,0 +1,12 @@
+{
+  "sound": "a coin rolls down a long corridor and falls",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-coin-rolls-down-a-long-corrido-cf2d8c.wav: recipe/a_coin_rolls_down_a_long_corridor_and_fa (2.39 s, peak at 0.10 s, -14 LUFS, clean) [built]",
+    "built from: coin/cup; coins/floor; fall/air (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 2.39 s, hit at 0.20 s, 1.2 kHz bright, 2.7 onsets/s; the nearest real design coin/drop: 1.04 s, hit at 0.00 s, 8.1 kHz, 6.2 onsets/s"
+  ]
+}

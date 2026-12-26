@@ -1,0 +1,4 @@
+# Чжэн Дунмин, ленивый богач: тягучий, бархатный, сонный, с усмешкой. Голос придуман моделью Qwen3-TTS VoiceDesign по описанию, живого прототипа нет.
+text: "Ой, только не бегай, пожалуйста, у меня от этого голова болит. Садись. Чаю хочешь? Недорого."
+describe: "An 18-year-old rich young man with a soft, velvety, sleepy baritone. He drawls every phrase as if he had just woken up, sighs, saves his strength, ironic and good-natured, a sly businessman under the laziness. Never hurries even in danger. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo."
+pitch: [80, 165]   # Гц, где должен лежать голос

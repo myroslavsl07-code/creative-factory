@@ -1,0 +1,12 @@
+{
+  "sound": "liquid metal boils, steam hisses",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-liquid-metal-boils-steam-hisses-3eb7c5.wav: steam_engine/chuff (6.07 s, peak at 2.58 s, -14 LUFS, clean) [steam hisses]",
+    "not in this sound: liquid",
+    "also: water/sizzle, water/drop, water/pour",
+    "not followed: material metal; this sound has no material to set and plays as designed"
+  ]
+}

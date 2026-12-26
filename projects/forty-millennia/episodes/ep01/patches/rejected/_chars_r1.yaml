@@ -1,0 +1,5 @@
+template: _chars
+scenes:
+  6:  # YAML 4a: the heap hid the crouched face; y0 140 lifts the camera so the face is above the heap
+    params: {y0: 140}
+notes: "debate round 1: lens tint lighter (eyes readable), talk mouth smaller at the closed mouth place."

@@ -1,0 +1,12 @@
+{
+  "sound": "heavy chain and steel plates thrown, rattle",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-chain-and-steel-plates-thr-66f1c6.wav: chain/rattle (2.00 s, peak at 1.35 s, -14 LUFS, clean) [chain, rattle]",
+    "played: one event; the action: events=<n> or say it (\"footsteps\", \"knocking\", \"three knocks\")",
+    "also: plate/set, dice/roll, plate/break",
+    "not understood: plates, thrown"
+  ]
+}

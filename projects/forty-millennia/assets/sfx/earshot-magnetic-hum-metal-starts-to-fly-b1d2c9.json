@@ -1,0 +1,12 @@
+{
+  "sound": "magnetic hum, metal starts to fly together",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-magnetic-hum-metal-starts-to-fly-b1d2c9.wav: recipe/magnetic_hum_metal_starts_to_fly_togethe_c (5.27 s, peak at 0.02 s, -14 LUFS, clean) [built]",
+    "built from: swoosh/out; fly/buzz; city/distant (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 5.27 s, hit at 0.02 s, 3.8 kHz bright, 3.5 onsets/s; the nearest real design sticks/count: 0.16 s, hit at 0.00 s, 5.1 kHz, 0 onsets/s"
+  ]
+}

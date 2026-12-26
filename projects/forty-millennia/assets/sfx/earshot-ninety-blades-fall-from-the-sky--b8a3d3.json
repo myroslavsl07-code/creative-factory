@@ -1,0 +1,12 @@
+{
+  "sound": "ninety blades fall from the sky like rain, a rising metal scream",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-ninety-blades-fall-from-the-sky--b8a3d3.wav: swing/blade (0.38 s, peak at 0.09 s, -14 LUFS, clean) [blades]",
+    "also: swing/creak, swing/heavy, scream/person",
+    "not followed: material metal; this sound has no material to set and plays as designed",
+    "not understood: ninety, sky, scream"
+  ]
+}

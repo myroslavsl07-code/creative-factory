@@ -1,0 +1,12 @@
+{
+  "sound": "big crowd runs and yells, blades ring",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-big-crowd-runs-and-yells-blades--fceef0.wav: recipe/big_crowd_runs_and_yells_blades_ring (4.60 s, peak at 2.99 s, -14 LUFS, clean) [built]",
+    "built from: step/mud (scattered 14 a second over 4 s); crowd/cheer",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.60 s, hit at 3.00 s, 5.7 kHz bright, 7.9 onsets/s; the nearest real design step/metal: 0.47 s, hit at 0.01 s, 1.7 kHz, 3.8 onsets/s"
+  ]
+}

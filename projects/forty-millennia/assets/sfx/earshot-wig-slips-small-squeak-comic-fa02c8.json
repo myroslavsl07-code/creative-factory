@@ -1,0 +1,12 @@
+{
+  "sound": "wig slips, small squeak, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-wig-slips-small-squeak-comic-fa02c8.wav: recipe/wig_slips_small_squeak_comic (0.16 s, peak at 0.02 s, -18 LUFS, clean) [built]",
+    "built from: thump/appear (+5 semitones, bent through +0, -2 semitones); flick/thin (+5 semitones)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.16 s, hit at 0.01 s, 5.2 kHz bright, 0 onsets/s; the nearest real design cork/pop: 0.49 s, hit at 0.20 s, 3.5 kHz, 9.5 onsets/s"
+  ]
+}

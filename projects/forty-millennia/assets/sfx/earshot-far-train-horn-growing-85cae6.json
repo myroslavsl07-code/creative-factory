@@ -1,0 +1,11 @@
+{
+  "sound": "far train horn, growing",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-far-train-horn-growing-85cae6.wav: train/horn (3.45 s, peak at 0.62 s, -14 LUFS, clean) [train horn]",
+    "not in this sound: growing",
+    "also: car_horn/honk, train/pass, power_up/rise"
+  ]
+}

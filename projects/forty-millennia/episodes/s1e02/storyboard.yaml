@@ -1,0 +1,1997 @@
+id: s1e02
+title: Скелет
+goal: ''
+hook_title: false
+hold_sec: 1.6
+hero_name: Ли Яо
+facts: ['99', '31']
+season:
+  day: '99'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 99 ДНЕЙ», чёрный большой палец
+  cover_scene: 4
+  new_art: ['Ли Яо-скелет, потом скелет с лицом', зеркало с трещиной, гора консервных банок, 'меч носит банки, как пёс', уличный пёс, ресторан, осьминог на голове Хэлиана, Вэй Те с тетрадкой]
+  caption: Мертвец спас мне жизнь. И за ночь сжёг всё мясо
+  est_sec: 62
+scenes:
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Где моё мясо?!
+  voice_direct: Wakes up, sees himself and shrieks in comic horror, voice flies up on «мясо».
+  voice_level: 1.0
+  look: 'Средний. Зеркало с трещиной почти во весь кадр. В зеркале мультяшный скелет в школьной рубашке: волосы и живые глаза Ли Яо на месте, щёк нет. На слове «мясо» он хватает себя за голые рёбра.'
+  sfx:
+  - {sound: 'bones rattle like wooden sticks, comic', at: 0.1, level: 10.0}
+  - sound: single deep dramatic hit, low boom
+    at: {word: мясо}
+    level: 11.0
+  visual:
+    template: stage2
+    shot: mirror
+    params:
+      season:
+        lines: [В НЕМ ЖИВЕТ МЕРТВЕЦ, ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА]
+        icon:
+          k: palm
+          dead: [1, 0, 0, 0, 0]
+          text: ОСТАЛОСЬ 99 ДНЕЙ
+      place: room
+      cam:
+      - - 0
+        - mid:ly
+        - 0
+        - io
+        - {dx: 16, dy: 6}
+      cast:
+      - id: liyao_skel
+        as: ly
+        x: 148
+        dir: front
+        pose: spread
+        emo: shock
+        poses:
+        - - {word: мясо, shift: -0.05}
+          - belly
+          - 0.16
+        look: cam
+        shiver:
+        - [0, 0.4]
+        - [0.7, 1]
+      fx:
+      - {k: glass, x: 236, y: 92, r: 0.8}
+- kind: screen
+  place: room
+  speaker: master
+  text: Сгорело. Первый раз всегда так.
+  voice_direct: Indifferent expert, like a plumber looking at a leak; dry, a tiny shrug on «всегда так».
+  look: Двое, отражение в том же зеркале. Слева за плечом скелета призрак деда, с интересом тычет голубым пальцем ему между рёбер, палец проходит насквозь.
+  sfx:
+  - {sound: 'ghost appears, hollow airy whoosh', level: 13.0}
+  - sound: wooden xylophone, two notes on ribs, comic
+    at: {word: Первый}
+    level: 12.0
+  visual:
+    template: stage2
+    shot: mirror
+    params:
+      place: room
+      cam:
+      - - 0
+        - two:ghost,ly
+        - 0.45
+        - io
+        - {dx: 18, dy: 10, k: 1.0}
+      cast:
+      - id: liyao_skel
+        as: ly
+        look:
+        - [0.2, ghost]
+        - - {word: Первый}
+          - down
+        - - {word: всегда}
+          - ghost
+        poses:
+        - [0.5, wide]
+        emos:
+        - [0.1, sad]
+        - - {word: Первый, shift: 0.05}
+          - shock
+        - - {word: всегда}
+          - sad
+        acts:
+        - - {word: Первый, shift: 0.06}
+          - flinch
+        - - {word: раз, shift: 0.12}
+          - flinch
+      - id: master
+        as: ghost
+        ghost: true
+        x: 84
+        dir: 1
+        ord: 420
+        in: [0, 0.3]
+        emo: smirk
+        look:
+        - [0, ly]
+        - - {word: Первый, shift: -0.2}
+          - down
+        - - {word: всегда}
+          - ly
+        armR:
+        - [0, null]
+        - - {word: Первый, shift: -0.35}
+          - rib0N
+          - 0.25
+        - - {word: Первый, shift: -0.02}
+          - ribN
+          - 0.08
+        - - {word: Первый, shift: 0.2}
+          - rib0N
+          - 0.1
+        - - {word: раз, shift: 0.04}
+          - rib2N
+          - 0.08
+        - - {word: всегда, shift: 0.05}
+          - null
+          - 0.35
+        acts:
+        - - {word: так}
+          - shrug
+      fx:
+      - {k: glass, x: 236, y: 92, r: 0.8}
+- kind: screen
+  place: room
+  text: Вчера мертвец его спас. За ночь сжёг всё мясо.
+  voice_direct: Dark fairy tale told with a hidden smile, quick, a dry pause before «За ночь».
+  look: Общий. Та же комната ночью. Ли Яо спит на матрасе и светится изнутри, как уголь, от одеяла идёт пар. На слове «сжёг» он на глазах сдувается, и одеяло опадает на кости.
+  sfx:
+  - sound: coal glows and hisses, steam, comic deflating
+    at: {word: сжёг}
+    level: 15
+  visual:
+    template: stage2
+    shot: night
+    params:
+      place: bridge_hit
+      memory: 1
+      cam:
+      - - 0
+        - {x: 135, y: 226, z: 1.12}
+      - - 0.05
+        - {x: 135, y: 222, z: 1.26}
+        - 1.2
+      flash: {word: спас}
+      cast:
+      - id: liyao
+        as: ly
+        x: 150
+        gy: 330
+        dir: -1
+        dirs:
+        - [0, front]
+        - - {word: спас, shift: -0.1}
+          - -1
+          - 0.1
+        pose: wide
+        emo: shout
+        look: cam
+        armR:
+        - [0, stopF]
+        shiver: 1
+        acts:
+        - - {word: спас}
+          - fly
+          - {dist: 190, h: 60}
+        untilT: {word: спас, shift: 0.42}
+      - id: master
+        as: ghost
+        ghost: true
+        x: 86
+        gy: 326
+        s: 0.29
+        dir: 1
+        pose: wide
+        emo: scorn
+        look: ly
+        armR:
+        - [0, wristN]
+        - - {word: спас, shift: -0.12}
+          - pushN
+          - 0.1
+      props:
+      - k: loco
+        ord: 120
+        way:
+        - [0, 128, 262, 0, 0.12]
+        - - {word: спас, shift: 0.1}
+          - 128
+          - 330
+          - 0
+          - 0.42
+        - - {word: спас, shift: 0.5}
+          - 128
+          - 420
+          - 0
+          - 0.95
+      fx:
+      - {k: railway, x: 128, y: 236, z: back}
+      - k: lines
+        kind: side
+        n: 20
+        fromT: {word: спас}
+      then:
+      - at: {word: За, shift: -0.12}
+        place: room
+        cam:
+        - - 0
+          - {x: 112, y: 262, z: 1.5}
+        - - 0.05
+          - {x: 100, y: 266, z: 1.8}
+          - 1.3
+        - - {word: мясо, shift: -0.25}
+          - {x: 74, y: 268, z: 2.5}
+          - 0.4
+        flash: {word: сжёг}
+        cast:
+        - id: liyao_home
+          as: ly
+          x: 122
+          gy: 300
+          dir: 1
+          pose: bed
+          emo: sleep
+          untilT: {word: сжёг, shift: 0.06}
+          noshadow: 1
+        - id: liyao_skel
+          as: sk
+          x: 122
+          gy: 300
+          dir: 1
+          pose: bed
+          emo: sleep
+          emos:
+          - - {word: мясо, shift: 0.12}
+            - shock
+            - 0.08
+          look:
+          - [0, fwd]
+          - - {word: мясо, shift: 0.12}
+            - cam
+          fromT: {word: сжёг, shift: 0.06}
+          noshadow: 1
+        props:
+        - {k: mattress, x: 126, y: 318, w: 760, ord: 100}
+        - k: blanket
+          x: 150
+          y: 304
+          w: 420
+          h: 150
+          ord: 400
+          flat: {word: сжёг, shift: 0.04}
+        fx:
+        - k: heart
+          x: 136
+          y: 272
+          r: 46
+          v: 5
+          untilT: {word: сжёг, shift: 0.3}
+        - {k: steam, x: 140, y: 262, w: 110, h: 60, n: 16, s: 1}
+        - k: ring
+          x: 136
+          y: 276
+          t: {word: сжёг}
+          r: 90
+          dur: 0.5
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Меч, ко мне! Ещё банку! Ещё!
+  voice_direct: Ravenous, commands happily and greedily, chewing between the words.
+  voice_level: 1.0
+  pause_after: 0.6
+  look: Общий, главный кадр. Крупнее всего скелет в школьной рубашке, он сидит на горе консервных банок и вливает в себя банку целиком. На слове «Меч» снизу справа к нему скачет ржавый меч с крыльями на
+    гарде и тащит новую банку, как пёс тапки.
+  sfx:
+  - {sound: metal pieces falling and clattering on the ground, level: 13.0}
+  - sound: sword wings fluttering, soft whoosh
+    at: {word: мне}
+    level: 12.0
+  visual:
+    template: stage2
+    shot: cans
+    params:
+      place: room
+      cam:
+      - - 0
+        - {x: 142, y: 240, z: 1.18}
+      - - 0.05
+        - {x: 140, y: 232, z: 1.3}
+        - 1.4
+      - - {word: Ещё, nth: 2, shift: -0.05}
+        - {x: 134, y: 226, z: 1.5}
+        - 0.5
+      cast:
+      - id: liyao_skel
+        as: ly
+        x: 122
+        gy: 281
+        dir: 1
+        pose: sitchair+gulpN
+        emo: delight
+        ord: 330
+        noshadow: 1
+        poses:
+        - - {word: Меч, shift: -0.1}
+          - sitchair+waveF
+          - 0.2
+        - [0.98, sitchair+grabN, 0.2]
+        - [1.3, sitchair+carryN+fistF, 0.16]
+        - - {word: банку, shift: 0.1}
+          - sitchair+gulpN+fistF
+          - 0.16
+        - - {word: Ещё, nth: 2, shift: -0.06}
+          - sitchair+flingN+pointF
+          - 0.14
+        - - {word: Ещё, nth: 2, edge: end, shift: 0.05}
+          - sitlean+grabN+grabF
+          - 0.2
+        holds:
+        - [-9, can, R]
+        - [0.08, null]
+        - [1.16, can, R]
+        - - {word: Ещё, nth: 2, shift: 0.02}
+          - null
+        look:
+        - [0, up]
+        - - 0.12
+          - [0.8, 0.2]
+        - - {word: банку, shift: 0.1}
+          - up
+        - - {word: Ещё, nth: 2}
+          - [0.8, 0.1]
+        emos:
+        - [0.1, shout]
+        - - {word: банку, shift: 0.15}
+          - delight
+        - - {word: Ещё, nth: 2}
+          - greedy
+      props:
+      - {k: heapcans, x: 122, y: 326, n: 120, w: 620, h: 330, ord: 325}
+      - k: sword
+        name: sword
+        carry: can
+        ord: 420
+        wag: 1
+        untilT: 1.16
+        way:
+        - [0, 286, 316, 3.5]
+        - [0.3, 244, 286, 2.95]
+        - [0.5, 232, 300, 3.4]
+        - [0.78, 208, 232, 3.0]
+        - [1.0, 196, 206, 3.14]
+      - k: sword
+        name: sword2
+        ord: 420
+        wag: 1
+        fromT: 1.16
+        way:
+        - [1.16, 196, 206, 3.14]
+        - [1.4, 210, 222, 3.0]
+        - [1.75, 204, 206, 3.3]
+        - [2.15, 212, 214, 3.05]
+        - [2.5, 236, 250, 2.7]
+        - [3.0, 330, 300, 2.5]
+      - k: can
+        way:
+        - [0.08, 146, 178, 0]
+        - [0.62, 60, 300, 9]
+        arc: 60
+        untilT: 0.7
+        ord: 500
+      - k: can
+        way:
+        - - {word: Ещё, nth: 2, shift: 0.02}
+          - 96
+          - 186
+          - 0
+        - - {word: Ещё, nth: 2, shift: 0.55}
+          - 30
+          - 312
+          - -9
+        arc: 70
+        fromT: {word: Ещё, nth: 2, shift: 0.02}
+        ord: 500
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Тридцать одна банка… И только щёки?!
+  voice_direct: Out of breath, counts with hope, then cheated and outraged on «щёки».
+  pause_after: 0.9
+  cuts: 1
+  look: 'Средний. Зеркало. У скелета наросло лицо, обычное, со щеками, а шея, рёбра и руки всё ещё кости. Второй кадр, деталь: его правая ладонь вспыхивает голубым и одним хлопком плющит пустую банку в
+    ровную монету.'
+  sfx:
+  - sound: one can crushed flat in one blow, coin rings and rolls
+    at: {word: щёки, edge: end, shift: -0.1}
+    level: 8.0
+  visual:
+    template: stage2
+    shot: cheeks
+    params:
+      place: room
+      cam:
+      - - 0
+        - mid:ly
+        - 0
+        - io
+        - {dx: 18}
+      - - {word: банка, shift: -0.05}
+        - face:ly
+        - 0.5
+        - io
+        - {dx: 44, dy: 12, k: 0.86}
+      - - {word: только, shift: -0.15}
+        - close:ly
+        - 0.3
+        - io
+        - {dx: 14}
+      cast:
+      - id: liyao_skel1
+        as: ly
+        x: 140
+        dir: front
+        pose: stand+gulpN
+        emo: happy
+        hold: can
+        holdHand: R
+        holds:
+        - [-9, can, R]
+        - - {word: одна, shift: -0.16}
+          - null
+        poses:
+        - [0.34, stand+carryN+hipF, 0.16]
+        - - {word: одна, shift: -0.18}
+          - stand+flingN+hipF
+          - 0.12
+        - - {word: одна, shift: 0.2}
+          - stand+hipN+hipF
+          - 0.2
+        - - {word: банка, shift: -0.1}
+          - stand+cr=0.16+hr=0.10+hipN+hipF
+          - 0.4
+        - - {word: только, shift: -0.12}
+          - cheeks
+          - 0.2
+        emos:
+        - - {word: банка}
+          - suspect
+        - - {word: И}
+          - awe
+        - - {word: щёки}
+          - shock
+        look: cam
+      props:
+      - k: can
+        way:
+        - - {word: одна, shift: -0.14}
+          - 122
+          - 150
+          - 0
+        - - {word: одна, shift: 0.34}
+          - 36
+          - 250
+          - -9
+        arc: 40
+        fromT: {word: одна, shift: -0.14}
+        untilT: {word: одна, shift: 0.34}
+        ord: 200
+      fx:
+      - {k: glass, x: 236, y: 92, r: 0.8}
+      then:
+      - at: {word: щёки, edge: end, shift: -0.22}
+        place: room
+        cast:
+        - id: liyao_skel1
+          as: big
+          x: 150
+          dir: -1
+          pose: stand+cr=0.06
+          emo: shock
+          look:
+          - - 0
+            - [-0.7, 0.5]
+          noshadow: 1
+          acts:
+          - - {word: щёки, edge: end, shift: 0.0}
+            - recoil
+            - {by: 10}
+        props:
+        - k: crush
+          bone: 1
+          x: 86
+          y: 388
+          s0: 0.92
+          t: {word: щёки, edge: end, shift: -0.06}
+          hold: 0.1
+          dead: [1, 0, 0, 0, 0]
+          ord: 700
+        cam:
+        - - 0
+          - close:big
+          - 0
+          - io
+          - {dx: 62, k: 0.92, dy: 14}
+        blur: 1
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: Доброе утро, тётя Мэй!
+  voice_direct: Cheerful and polite, a good neighbour, completely forgets how he looks.
+  pause_after: 0.6
+  look: Общий. Порог дома. Ли Яо, лицо живое, остальное кости, машет соседке костлявой рукой. Тётя Мэй с сумками справа стоит с открытым ртом и падает на спину, как доска.
+  sfx:
+  - sound: heavy bag and body fall flat, apples roll, comic
+    at: {word: Мэй, edge: end, shift: 0.1}
+    level: 8.0
+  visual:
+    template: stage2
+    shot: street
+    params:
+      place: street
+      cam:
+      - - 0
+        - {x: 106, y: 224, z: 1.18}
+      - - {word: Мэй, shift: 0.15}
+        - {x: 152, y: 222, z: 1.05}
+        - 0.5
+      cast:
+      - id: liyao_skel1
+        as: ly
+        x: 76
+        dir: 1
+        pose: stand+waveF
+        emo: happy
+        poses:
+        - [0.4, stand+wideUpF, 0.2]
+        - [0.62, stand+waveF, 0.2]
+        - [0.95, stand+wideUpF, 0.2]
+        - [1.2, stand+waveF, 0.2]
+        - - {word: Мэй, shift: 0.3}
+          - gasp
+          - 0.2
+        emos:
+        - - {word: Мэй, shift: 0.3}
+          - shock
+        look: may
+      - id: aunt_mei
+        as: may
+        x: 136
+        dir: -1
+        emo: smile
+        hold: bag
+        holdHand: L
+        emos:
+        - - {word: утро}
+          - suspect
+        - - {word: тётя}
+          - shock
+        acts:
+        - - {word: Мэй}
+          - faint
+          - {back: 1}
+        look: ly
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: Фу! Отдай ногу! Фу!
+  voice_direct: Runs and fights off a dog, comic panic, tries to sound strict.
+  voice_level: 1.0
+  look: Общий. Та же улица. Ли Яо скачет на одной ноге слева направо. Бродячий пёс вцепился в его берцовую кость и счастливо тянет к себе. Прохожий с зонтом сел на землю.
+  sfx:
+  - {sound: 'small dog growls happily and tugs, bones rattle, comic', level: 8.0}
+  visual:
+    template: stage2
+    shot: dog
+    params:
+      place: street
+      cam:
+      - - 0
+        - {x: 118, y: 240, z: 1.28}
+      - - 0.05
+        - {x: 172, y: 240, z: 1.28}
+        - 1.5
+      - - {word: ногу, shift: -0.1}
+        - {x: 186, y: 246, z: 1.45}
+        - 0.5
+      cast:
+      - id: liyao_skel1
+        as: ly
+        way:
+        - [0, 70, 322]
+        - - {word: ногу, shift: -0.1}
+          - 158
+          - 322
+        dir: 1
+        gait: hop
+        pose: grab
+        emo: shout
+        with: {noShin: R}
+        look:
+        - - 0
+          - [0.9, 0.5]
+        poses:
+        - - {word: ногу, shift: -0.1}
+          - tugbone
+          - 0.25
+        - - {word: Фу, nth: 2}
+          - tugbone2
+          - 0.2
+        - - {word: Фу, nth: 2, shift: 0.4}
+          - tugbone
+          - 0.2
+      - id: umbrella
+        as: man
+        x: 226
+        gy: 296
+        s: 0.22
+        dir: -1
+        pose: stand
+        emo: shock
+        hold: umbrella
+        poses:
+        - [0.7, sitback, 0.32]
+        look: ly
+      props:
+      - k: dog
+        act: run
+        mouth: shin
+        way:
+        - [0, 126, 322]
+        - - {word: ногу, shift: -0.1}
+          - 226
+          - 322
+        v: 2.8
+        untilT: {word: ногу, shift: -0.1}
+      - k: dog
+        act: pull
+        mouth: shin
+        flip: 1
+        x: 260
+        y: 322
+        fromT: {word: ногу, shift: -0.1}
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: 'Тут написано: сколько влезет!'
+  voice_direct: Triumphant and shameless, mouth full, waves the complaint away.
+  voice_level: 1.0
+  pause_after: 0.4
+  look: Общий. Белый мрамор и лёд, самый дорогой ресторан города. На стене одна надпись «ЕШЬ СКОЛЬКО ВЛЕЗЕТ». Слева официант вертит в пальцах монету из банки, на ней ещё видна нарисованная рыба. Справа
+    Ли Яо грызёт краба вместе со скорлупой, и рука у него на глазах обрастает мясом.
+  sfx:
+  - {sound: 'dishes clatter, crab shell crunches, comic', level: 10.0}
+  visual:
+    template: stage2
+    shot: feast
+    params:
+      place: restaurant
+      cam:
+      - - 0
+        - {x: 146, y: 222, z: 1.08}
+      - - 0.05
+        - {x: 150, y: 216, z: 1.14}
+        - 0.9
+      - - {word: сколько, shift: -0.25}
+        - {x: 196, y: 190, z: 1.5}
+        - 0.35
+      cast:
+      - {id: waiter, as: wtr, x: 92, dir: 1, emo: suspect, pose: say4, hold: coin, holdHand: R, holdS: 2.4, look: ly}
+      - id: liyao_skel1
+        as: ly
+        x: 206
+        gy: 320
+        dir: -1
+        emo: happy
+        flesh:
+        - [0, 0]
+        - [0.45, 3, 0.7]
+        pose: attable+eatN
+        poses:
+        - - {word: сколько, shift: -0.1}
+          - attable+eatN+oneF
+          - 0.2
+        hold: crableg
+        holdHand: N
+        look:
+        - [0, down]
+        - - {word: сколько, shift: -0.1}
+          - up
+        - - {word: влезет, edge: end}
+          - wtr
+      props:
+      - {k: chair, x: 212, y: 322, ord: 300}
+      - {k: table, x: 184, y: 328, w: 330, cloth: 1, ord: 340}
+      - {k: crab, x: 160, y: 250, s: 0.3, ord: 341}
+      - {k: claw, x: 196, y: 250, s: 0.3, ord: 342}
+      - {k: sign, x: 194, y: 122, text: ЕШЬ СКОЛЬКО|ВЛЕЗЕТ, fs: 9, board: '#16245e', glow: 1}
+      fx:
+      - {k: guests, z: back}
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Пять кусков — и весь ты мой.
+  voice_direct: Counts like a merchant, light and matter-of-fact, the last word is cold.
+  look: Двое. Ли Яо справа ест левой, а его правая рука сама встаёт на локоть перед его носом и по одному загибает пальцы. Большой уже чёрный. Слева призрак деда сидит на соседнем стуле, нога на ногу.
+  sfx:
+  - sound: knuckles crack, electric snap of a fist
+    at: {word: мой}
+    level: 14.0
+  visual:
+    template: stage2
+    shot: deal
+    params:
+      place: restaurant
+      dim: 0.12
+      cam:
+      - - 0
+        - two:ghost,ly
+        - 0
+        - io
+        - {dy: 6}
+      - - 0.22
+        - on:ly.handR
+        - 0.4
+        - io
+        - {z: 2.6, dx: 4, dy: 10}
+      - - {word: весь, shift: -0.1}
+        - two:ghost,ly
+        - 0.4
+        - io
+        - {dy: 4, k: 1.12}
+      cast:
+      - id: master
+        as: ghost
+        ghost: true
+        x: 92
+        gy: 316
+        dir: 1
+        pose: sitchair+chinRestN
+        emo: smirk
+        look: ly
+        poses:
+        - - {word: весь, shift: -0.1}
+          - sitlean+aimN
+          - 0.3
+        acts:
+        - - {word: мой, edge: end, shift: 0.1}
+          - laugh
+      - id: liyao_shirt
+        as: ly
+        x: 196
+        gy: 320
+        dir: -1
+        emo: suspect
+        pose: attable
+        hold: crableg
+        holdHand: L
+        armL: sipN
+        look:
+        - - 0
+          - [-0.6, 0.2]
+        lead: arm
+        leadA: 0.35
+        armR:
+        - [0, elbow5N]
+        - - {word: Пять}
+          - elbow4N
+          - 0.12
+        - - {word: Пять, shift: 0.27}
+          - elbow3N
+          - 0.12
+        - - {word: Пять, shift: 0.54}
+          - elbow2N
+          - 0.12
+        - - {word: Пять, shift: 0.81}
+          - elbow1N
+          - 0.12
+        - - {word: мой}
+          - elbow0N
+          - 0.12
+        emos:
+        - - {word: мой}
+          - worry
+      props:
+      - {k: chair, x: 88, y: 320, ord: 300, a: 0.5}
+      - {k: chair, x: 202, y: 322, ord: 300}
+      - {k: table, x: 170, y: 330, w: 300, cloth: 1, ord: 340}
+      - {k: crab, x: 176, y: 252, s: 0.3, ord: 341}
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: А силой слабо?
+  voice_direct: Cheeky, does not stop chewing, looks at him sideways.
+  talk: true
+  look: Крупно. Ли Яо с клешнёй во рту, как с сигарой.
+  visual:
+    template: stage2
+    shot: cigar
+    params:
+      place: restaurant
+      cam:
+      - - 0
+        - face:ly
+        - 0
+        - io
+        - {k: 0.84, dx: 6}
+      cast:
+      - id: liyao_shirt
+        as: ly
+        x: 170
+        dir: -1
+        pose: pockets
+        gest: 0
+        emo: smirk
+        emos:
+        - - {word: слабо}
+          - evil
+        look:
+        - - 0
+          - [-1, 0.05]
+        - - {word: слабо}
+          - cam
+      props:
+      - {k: claw, at: ly.mouth, dx: -0.6, dy: 0, rot: 3.3, s: 0.2, ord: 500, sway: 0.13, swayV: 15}
+      fx:
+      - {k: steam, at: ly.mouth, follow: 1, dx: -22, y: 0, w: 6, h: 40, n: 8, s: 0.6}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Пробовал. Изнутри кто-то не пускает.
+  voice_direct: Lowers his voice, uneasy, does not like what he says; a pause before «кто-то».
+  look: 'Вставка: чёрный коридор с дверями, в самом конце железная дверь, под ней полоска света. На слове «кто-то» полоску пересекает тень.'
+  sfx:
+  - {sound: 'cold breath behind the ear, ice creaks', level: 11.0}
+  - sound: two slow knocks on an iron door, long echo
+    at: {word: кто-то}
+    level: 12.0
+  visual:
+    template: stage2
+    shot: door
+    params:
+      place: corridor
+      cam:
+      - - 0
+        - {x: 135, y: 214, z: 1.5}
+      - - 0.05
+        - {x: 135, y: 236, z: 2.7}
+        - 1.7
+      cast: []
+      fx:
+      - k: slot
+        x: 135
+        y: 265
+        w: 62
+        h: 4.6
+        cross: [0.15, 1.0]
+        stand: 0
+        standT: {word: кто-то, shift: 0.12}
+        untilT: {word: пускает, shift: 0.1}
+      - k: slotoff
+        t: {word: пускает, shift: 0.06}
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Не успею за сто дней — исчезну.
+  voice_direct: 'The mask slips for a second: quieter, faster, he does not want to say it aloud.'
+  look: Крупно. Ладонь раскрывается перед лицом Ли Яо, на ней горит 99. На слове «исчезну» призрак деда рвётся, как дым на ветру, и снова собирается.
+  sfx:
+  - {sound: 'hologram electronic hum, soft and steady', level: 15.0}
+  - sound: angry gust with a deep thump
+    at: {word: исчезну}
+    level: 11.0
+  visual:
+    template: stage2
+    shot: vow
+    params:
+      place: restaurant
+      cam:
+      - - 0
+        - {x: 135, y: 232, z: 1.22}
+      - - 0.05
+        - {x: 135, y: 230, z: 1.32}
+        - 2.6
+      cast:
+      - id: master
+        as: ghost
+        ghost:
+          tear:
+          - {word: исчезну}
+          - 1.0
+        x: 92
+        gy: 330
+        dir: 1
+        pose: stand
+        emo: sad
+        look: cam
+        poses:
+        - - {word: сто}
+          - stand+chestN
+          - 0.3
+      props:
+      - {k: chair, x: 220, y: 326, ord: 300}
+      - {k: table, x: 204, y: 336, w: 240, cloth: 1, ord: 340}
+      - {k: crab, x: 214, y: 258, s: 0.3, ord: 341}
+      - k: palm
+        who: liyao_shirt
+        x: 160
+        y: 356
+        s0: 0.9
+        rise: [0, 0.35]
+        days: 99
+        dead: [1, 0, 0, 0, 0]
+        ord: 500
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: Значит, можно просто не просить?
+  voice_direct: Slowly realises something wonderful, a sly happy grin grows in his voice.
+  talk: true
+  look: Крупно. Ли Яо расплывается в улыбке, на щеках, на шее, на руках мясо уже на месте.
+  sfx:
+  - sound: bright hopeful chord swell
+    at: {word: просить}
+    level: 15.0
+  visual:
+    template: stage2
+    shot: smile
+    params:
+      place: restaurant
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {dx: 8}
+      - - {word: просто, shift: -0.1}
+        - face:ly
+        - 0.6
+        - io
+        - {k: 0.86, dx: 8, dy: 8}
+      cast:
+      - id: liyao_shirt
+        as: ly
+        x: 96
+        dir: 1
+        pose: pockets
+        gest: 0
+        emo: think
+        emos:
+        - - {word: просто}
+          - grin
+          - 0.4
+        look:
+        - - 0
+          - [0.8, -0.4]
+        - - {word: просто}
+          - cam
+        acts:
+        - - {word: просить}
+          - nod
+        wink: {word: просить, edge: end, shift: -0.05}
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Угу. Все так говорят.
+  voice_stress: Уг+у. Вс+е т+ак говор+ят.
+  voice_direct: Very calm, almost kind, an experienced gambler to a beginner.
+  look: 'Общий. Дед кивает. За его спиной слева распахиваются двери, весь зал замолкает: входит Хэлиан Ли в белом пиджаке, за ним двое.'
+  sfx:
+  - sound: heavy doors open, the hall goes silent
+    at: {word: говорят}
+    level: 11.0
+  visual:
+    template: stage2
+    shot: enter
+    params:
+      place: restaurant
+      cam:
+      - - 0
+        - close:ghost
+        - 0
+        - io
+        - {dx: 30, dy: 8}
+      - - 0.1
+        - close:ghost
+        - 1.5
+        - io
+        - {k: 1.14, dx: 34, dy: 16}
+      cast:
+      - id: master
+        as: ghost
+        ghost: true
+        x: 142
+        gy: 318
+        dir: 1
+        pose: stand
+        emo: calm
+        look:
+        - - 0
+          - [0.8, 0]
+        - [0.9, cam]
+        stare: 0.9
+        acts:
+        - [0.42, nod]
+        - [1.0, nod]
+        emos:
+        - [0.95, smirk, 0.5]
+      then:
+      - at: {word: Все, shift: -0.36}
+        place: restaurant
+        blur: 1
+        cam:
+        - - 0
+          - {x: 135, y: 214, z: 1.1}
+        - - {word: говорят}
+          - {x: 135, y: 218, z: 1.3}
+          - 0.9
+        cast:
+        - id: helian
+          x: 135
+          way:
+          - - {word: говорят, shift: 0.05}
+            - 135
+            - 286
+            - 0.19
+          - - {word: говорят, shift: 1.1}
+            - 135
+            - 318
+            - 0.26
+          dir: front
+          emo: scorn
+          pose: proud
+          look: cam
+          fromT: {word: говорят, shift: -0.05}
+          ord: 320
+        - id: gang_b
+          as: g1
+          x: 100
+          way:
+          - - {word: говорят, shift: 0.12}
+            - 108
+            - 280
+            - 0.18
+          - - {word: говорят, shift: 1.1}
+            - 86
+            - 304
+            - 0.235
+          dir: front
+          emo: smirk
+          fromT: {word: говорят}
+          ord: 310
+        - id: gang_c
+          as: g2
+          x: 170
+          way:
+          - - {word: говорят, shift: 0.12}
+            - 162
+            - 280
+            - 0.18
+          - - {word: говорят, shift: 1.1}
+            - 186
+            - 304
+            - 0.235
+          dir: front
+          emo: smirk
+          fromT: {word: говорят}
+          ord: 309
+        - id: pupil_b
+          as: q1
+          x: 46
+          gy: 470
+          s: 0.36
+          pose: sitchair
+          dir: 1
+          dirs:
+          - - {word: говорят, shift: 0.12}
+            - back
+            - 0.24
+          silh: 1
+          ord: 600
+          noshadow: 1
+        - id: aunt_mei
+          as: q2
+          x: 226
+          gy: 476
+          s: 0.36
+          pose: sitchair
+          dir: -1
+          dirs:
+          - - {word: говорят, shift: 0.2}
+            - back
+            - 0.24
+          silh: 1
+          ord: 600
+          noshadow: 1
+        props:
+        - k: halldoor
+          x: 135
+          y: 296
+          s: 0.33
+          open: {word: говорят, shift: -0.04}
+          ord: 200
+- kind: screen
+  place: restaurant
+  speaker: helian
+  text: Ли Яо? Свалка закрылась?
+  voice_direct: Icy bored contempt, does not raise his voice, stretches «Свалка».
+  look: Двое. Хэлиан слева останавливается над столом и двумя пальцами снимает с Ли Яо крабью ножку. Ли Яо справа снизу вверх, рот набит.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at: {word: Свалка}
+    level: 12.0
+  visual:
+    template: stage2
+    shot: insult
+    params:
+      place: restaurant
+      cam:
+      - - 0
+        - two:helian,ly
+        - 0
+        - io
+        - {dy: 4, k: 0.8, dx: 22}
+      - - {word: Свалка, shift: -0.35}
+        - {x: 142, y: 186, z: 1.7}
+        - 0.4
+      cast:
+      - id: helian
+        x: 108
+        dir: 1
+        pose: proud
+        emo: scorn
+        look: ly
+        poses:
+        - [0.3, stand+cr=0.2, 0.4]
+        armR:
+        - [0, null]
+        - - {word: Свалка, shift: -0.42}
+          - takeN
+          - 0.36
+        - - {word: Свалка, shift: 0.12}
+          - pickN
+          - 0.35
+        - - {word: закрылась, edge: end, shift: -0.05}
+          - flingN
+          - 0.2
+        holds:
+        - [-9, null]
+        - - {word: Свалка, shift: 0.04}
+          - crableg
+          - R
+        - - {word: закрылась, edge: end, shift: 0.05}
+          - null
+        emos:
+        - - {word: закрылась}
+          - smirk
+      - id: liyao_shirt
+        as: ly
+        x: 186
+        gy: 326
+        dir: -1
+        pose: attable
+        emo: awe
+        look:
+        - [0, helian]
+        - - {word: Свалка}
+          - [-0.9, 0]
+        - - {word: закрылась}
+          - helian
+        blush: 1
+        emos:
+        - - {word: закрылась}
+          - angry
+      props:
+      - {k: chair, x: 192, y: 326, ord: 300}
+      - {k: table, x: 182, y: 336, w: 250, cloth: 1, ord: 340}
+      - {k: crab, x: 196, y: 258, s: 0.3, ord: 341}
+      - k: crableg
+        at: ly.mouth
+        dx: -1
+        dy: 2
+        rot: -2.15
+        s: 0.22
+        ord: 500
+        untilT: {word: Свалка, shift: 0.04}
+      fx:
+      - {k: guests, z: back}
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: Рука, сидеть. Сидеть!
+  voice_direct: Urgent whisper through his teeth to his own hand, comic panic, the second word sharper.
+  voice_level: -1.0
+  look: 'Деталь под столом: правая рука Ли Яо сжимается в голубой кулак и лезет вверх, левая прижимает её к колену.'
+  sfx:
+  - {sound: electric arcs crackle around a fist, level: 13.0}
+  visual:
+    template: stage2
+    shot: under
+    params:
+      place: restaurant
+      cam:
+      - - 0
+        - {x: 128, y: 266, z: 2.6}
+      - - 0.05
+        - {x: 126, y: 268, z: 2.75}
+        - 2
+      dim: 0.3
+      cast:
+      - id: liyao_shirt
+        as: ly
+        x: 150
+        gy: 322
+        dir: -1
+        pose: sitchair
+        emo: worry
+        lead: arm
+        leadA: 0.45
+        shiver: 0.5
+        armR:
+        - [0, kneeFist]
+        - - {word: сидеть, shift: 0.02}
+          - kneeFistUp
+          - 0.22
+        - - {word: Сидеть, nth: 2, shift: 0.04}
+          - kneeFist
+          - 0.1
+        - - {word: Сидеть, nth: 2, shift: 0.34}
+          - kneeFistHalf
+          - 0.12
+        - - {word: Сидеть, nth: 2, shift: 0.5}
+          - kneeFist
+          - 0.12
+        armL:
+        - [0, pressUp]
+        - - {word: Сидеть, nth: 2, shift: 0.04}
+          - press
+          - 0.1
+        - - {word: Сидеть, nth: 2, shift: 0.34}
+          - pressHalf
+          - 0.12
+        - - {word: Сидеть, nth: 2, shift: 0.5}
+          - press
+          - 0.12
+      props:
+      - {k: chair, x: 156, y: 322, ord: 300}
+      fx:
+      - {k: arcs, at: ly.handR, follow: 1, r: 9, n: 3}
+      - {k: undercloth, y: 104, z: front}
+- kind: screen
+  place: restaurant
+  speaker: helian
+  text: Встал и вышел! Это мой ресторан!
+  voice_direct: Loses patience, loud, for the whole hall to hear.
+  voice_level: 1.0
+  pause_after: 1.9
+  cuts: 2
+  look: 'Двое. Хэлиан слева хватает правую руку Ли Яо, чтобы вывести его. На слове «мой» рука сама хватает Хэлиана в ответ. Второй кадр: белая вспышка, Хэлиан летит через весь зал. Третий: он торчит из
+    ледяной горы морепродуктов вниз головой, креветки падают дождём.'
+  sfx:
+  - sound: knuckles crack, electric snap of a fist
+    at: {word: мой}
+    level: 9.0
+  - sound: body flies across a hall, long whoosh, comic
+    at: {word: ресторан, shift: 0.34}
+    level: 9.0
+  - sound: huge splash, ice and shrimps fly, dishes crash, comic
+    at: {word: ресторан, shift: 0.86}
+    level: 7.0
+  visual:
+    template: stage2
+    shot: throw
+    params:
+      place: restaurant
+      cam:
+      - - 0
+        - two:helian,ly
+        - 0
+        - io
+        - {dy: 14, k: 1.05}
+      - - {word: мой, shift: -0.12}
+        - two:helian,ly
+        - 0.25
+        - io
+        - {k: 1.3, dy: 20}
+      cast:
+      - id: helian
+        x: 108
+        dir: 1
+        pose: wide+cr=0.12+hipF
+        emo: angry
+        look: ly
+        emos:
+        - - {word: мой, shift: 0.12}
+          - shock
+        armR:
+        - [0, wristN]
+        - - {word: мой, shift: 0.06}
+          - stopN
+          - 0.16
+        poses:
+        - - {word: Встал}
+          - wide+cr=-0.14+px=-14+hipF
+          - 0.35
+        - - {word: вышел}
+          - wide+cr=0.06+hipF
+          - 0.3
+        - - {word: мой, shift: 0.1}
+          - wide+cr=-0.12+stopF
+          - 0.2
+      - id: liyao_shirt
+        as: ly
+        x: 184
+        gy: 326
+        dir: -1
+        pose: attable
+        emo: worry
+        look: helian
+        poses:
+        - - {word: Встал, shift: 0.02}
+          - stand
+          - 0.35
+        emos:
+        - - {word: мой}
+          - shock
+        armR:
+        - [0, tableN]
+        - - {word: Встал, shift: 0.02}
+          - handleN
+          - 0.3
+        - - {word: мой, shift: -0.04}
+          - seizeN
+          - 0.12
+        armL:
+        - [0, null]
+        - - {word: мой}
+          - stopF
+          - 0.15
+        lead:
+        - [0, null]
+        - - {word: мой, shift: -0.1}
+          - arm
+      props:
+      - {k: chair, x: 196, y: 326, ord: 300}
+      - {k: table, x: 206, y: 336, w: 210, cloth: 1, ord: 340}
+      - {k: crab, x: 212, y: 258, s: 0.3, ord: 341}
+      fx:
+      - k: arcs
+        at: ly.handR
+        follow: 1
+        t: {word: мой}
+        r: 16
+        n: 6
+      - k: impact
+        at: ly.handR
+        t: {word: мой, shift: 0.1}
+        r: 20
+      - {k: guests, z: back}
+      then:
+      - at: {word: ресторан, shift: 0.34}
+        place: restaurant
+        flash: {word: ресторан, shift: 0.34}
+        cam: {x: 135, y: 221, z: 1.0}
+        wind: 3
+        cast:
+        - id: liyao_shirt
+          as: ly
+          x: 112
+          dir: 1
+          pose: wide
+          emo: shock
+          armR:
+          - [0, upN2]
+          - - {word: ресторан, shift: 0.56}
+            - aimN
+            - 0.12
+          armL: stopF
+          lead: arm
+          look:
+          - [0, up]
+          - - {word: ресторан, shift: 0.6}
+            - [0.9, -0.2]
+        - id: helian
+          way:
+          - - {word: ресторан, shift: 0.34}
+            - 74
+            - 300
+            - 0.27
+          - - {word: ресторан, shift: 0.56}
+            - 126
+            - 236
+            - 0.25
+          - - {word: ресторан, shift: 0.86}
+            - 214
+            - 280
+            - 0.2
+          dir: 1
+          gait: fly
+          air: 1
+          pose: sky
+          emo: shout
+          noshadow: 1
+          ord: 500
+        fx:
+        - k: guests
+          z: back
+          turn: {word: ресторан, shift: 0.36}
+          to: 200
+        - {k: lines, kind: side, n: 18}
+        - k: spill
+          item: shrimp
+          n: 8
+          x: 120
+          y: 250
+          t: {word: ресторан, shift: 0.34}
+          vx: [40, 160]
+          vy: [-200, -60]
+      - at: {word: ресторан, shift: 0.86}
+        place: restaurant_after
+        flash: {word: ресторан, shift: 0.86}
+        cam:
+        - - 0
+          - {x: 178, y: 200, z: 1.5}
+        - - {word: ресторан, shift: 1.0}
+          - {x: 180, y: 198, z: 1.62}
+          - 1.0
+        cast:
+        - id: helian
+          x: 184
+          gy: 296
+          s: 0.24
+          dir: 1
+          pose: iceA
+          poses:
+          - - {word: ресторан, shift: 1.0}
+            - iceB
+            - 0.16
+          - - {word: ресторан, shift: 1.22}
+            - iceA
+            - 0.16
+          - - {word: ресторан, shift: 1.44}
+            - iceB
+            - 0.16
+          - - {word: ресторан, shift: 1.66}
+            - iceA
+            - 0.16
+          emo: pain
+          noshadow: 1
+          ord: 250
+          shiver: 1
+          clip: [60, 40, 210, 214]
+        props:
+        - {k: icepile, x: 188, y: 262, s: 0.22, w: 470, h: 300, n: 60, ord: 300}
+        fx:
+        - k: spill
+          item: shrimp
+          n: 26
+          x: 188
+          y: 110
+          w: 120
+          t: {word: ресторан, shift: 0.86}
+          vx: [-90, 90]
+          vy: [-160, -20]
+          floor: 262
+          every: 0.7
+        - k: shards
+          x: 188
+          y: 214
+          t: {word: ресторан, shift: 0.86}
+          n: 40
+- kind: screen
+  place: restaurant
+  speaker: li_yao
+  text: Это не я! Это рука!
+  voice_direct: Horrified, pleading with the whole restaurant, high and quick, absolutely sincere.
+  voice_level: 2.0
+  look: Средний. Ли Яо отскакивает от собственной правой руки, как от змеи, и показывает на неё левой. Рука спокойно поправляет ему воротник.
+  visual:
+    template: stage2
+    shot: notme
+    params:
+      place: restaurant_after
+      dim: 0.34
+      cam:
+      - - 0
+        - mid:ly
+        - 0
+        - io
+        - {dx: -66, dy: 10}
+      - - {word: рука, shift: -0.1}
+        - mid:ly
+        - 0.3
+        - io
+        - {dx: -96, k: 1.06, dy: 14}
+      cast:
+      - id: liyao_shirt
+        as: ly
+        x: 128
+        dir: 1
+        pose: wide+cr=-0.12
+        emo: shock
+        acts:
+        - [0.12, recoil]
+        look:
+        - - 0
+          - [0.8, 0.1]
+        - - {word: Это}
+          - cam
+        - - {word: рука, shift: -0.1}
+          - [0.8, 0.1]
+        lead: arm
+        leadA: 0.5
+        armR:
+        - [0, awayN]
+        - [0.34, likeN, 0.16]
+        - - {word: Это, shift: 0.02}
+          - awayN
+          - 0.2
+        - - {word: рука, shift: 0.1}
+          - awayUp
+          - 0.13
+        - - {word: рука, shift: 0.3}
+          - awayDown
+          - 0.15
+        - - {word: рука, shift: 0.5}
+          - awayUp
+          - 0.15
+        - - {word: рука, shift: 0.7}
+          - awayDown
+          - 0.15
+        - - {word: рука, shift: 0.9}
+          - awayN
+          - 0.15
+        armL:
+        - [0, stopF]
+        - - {word: не}
+          - chestF
+          - 0.2
+        - - {word: рука, shift: -0.16}
+          - pointHandF
+          - 0.16
+        emos:
+        - - {word: рука, shift: 0.5}
+          - fear
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Красиво летел твой Хэлиан.
+  voice_direct: A connoisseur at an exhibition, proud of his own work.
+  look: Двое. Призрак деда любуется, склонив голову, рядом Ли Яо держит руку за запястье, рука пытается поклониться залу.
+  visual:
+    template: stage2
+    shot: admire
+    params:
+      place: restaurant_after
+      cam: two:ghost,ly
+      cast:
+      - id: master
+        as: ghost
+        ghost: true
+        x: 90
+        dir: 1
+        pose: proud
+        emo: delight
+        look:
+        - [0, up]
+        - - {word: твой}
+          - ly
+        acts:
+        - [0.35, clap]
+        - [0.8, clap]
+        - - {word: Хэлиан, edge: end}
+          - laugh
+      - id: liyao_shirt
+        as: ly
+        x: 184
+        dir: -1
+        pose: stand
+        emo: worry
+        look:
+        - - 0
+          - [-0.4, 0.5]
+        lead: arm
+        leadA: 0.6
+        armR:
+        - [0, elbow5N]
+        - - {word: летел}
+          - tellN
+          - 0.3
+        - - {word: твой}
+          - elbow5N
+          - 0.3
+        - - {word: Хэлиан}
+          - tellN
+          - 0.3
+        armL: armholdF
+        shiver: 0.5
+        acts:
+        - - {word: Хэлиан, shift: 0.12}
+          - flinch
+      props:
+      - k: shrimp
+        x: 176
+        y: -20
+        s: 0.27
+        ord: 600
+        way:
+        - - {word: твой, shift: -0.2}
+          - 214
+          - 40
+          - 0
+        - - {word: Хэлиан, shift: 0.12}
+          - 186
+          - 136
+          - 7
+        - - {word: Хэлиан, shift: 0.5}
+          - 208
+          - 330
+          - 12
+      fx:
+      - k: spill
+        item: shrimp
+        n: 5
+        x: 120
+        y: 40
+        every: 1.1
+        vx: [-60, 60]
+        vy: [20, 80]
+        floor: 400
+- kind: screen
+  place: restaurant
+  speaker: helian
+  text: Кто сломает ему десять костей?
+  voice_direct: Trembling with rage held inside, perfect politeness, terrifying.
+  voice_level: -2.0
+  look: Крупно. Хэлиан стоит по колено во льду. На голове у него осьминог, щупальце сползает на глаз. Он не моргает и поднимает над головой пачку денег.
+  sfx:
+  - {sound: 'wet tentacle slap, comic', at: 0.15, level: 11.0}
+  visual:
+    template: stage2
+    shot: octopus
+    params:
+      place: restaurant_after
+      cam:
+      - - 0
+        - full:helian
+        - 0
+        - io
+        - {dy: 40, k: 1.06}
+      - - {word: десять, shift: -0.05}
+        - mid:helian
+        - 0.35
+        - io
+        - {k: 0.96, dy: 36, dx: -18}
+      cast:
+      - id: helian_octo
+        as: helian
+        x: 140
+        gy: 330
+        dir: 1
+        pose: wide+fistN+elbowFistF
+        emo: rage
+        look:
+        - - 0
+          - [0.8, -0.1]
+        - - {word: десять}
+          - cam
+        hold: money
+        holdHand: L
+        holdS: 1.3
+        shiver: 0.5
+        poses:
+        - - {word: Кто}
+          - wide+fistN+stopF
+          - 0.2
+        - - {word: десять, shift: -0.05}
+          - wide+fistN+elbowFistF
+          - 0.2
+      props:
+      - {k: icepile, x: 140, y: 334, s: 0.24, w: 620, h: 210, n: 60, ord: 340}
+      fx:
+      - {k: steam, x: 140, y: 300, w: 120, h: 40, n: 10, s: 1}
+- kind: screen
+  place: restaurant
+  speaker: wei_te
+  text: Записал. Беру.
+  voice_direct: Extremely low, polite, unhurried, a clerk who accepts an order.
+  pause_after: 0.3
+  look: Общий. За соседним столом поднимается громила, вдвое шире Ли Яо, и его тень накрывает весь стол. В огромных пальцах крошечная тетрадка. На слове «Беру» он ставит в ней галочку, и музыка обрывается.
+  sfx:
+  - {sound: pencil scratches paper, at: 0.1, level: 11}
+  - sound: single deep dramatic hit, low boom
+    at: {word: Беру}
+    level: 9
+    music_stop: true
+  visual:
+    template: stage2
+    shot: giant
+    params:
+      place: restaurant_after
+      cam:
+      - - 0
+        - {x: 118, y: 226, z: 1.25}
+      - - 0.1
+        - {x: 135, y: 192, z: 1.03}
+        - 0.7
+      cast:
+      - id: wei_te
+        x: 104
+        gy: 318
+        dir: 1
+        pose: sitchair+write
+        poses:
+        - [0.12, write, 0.6]
+        hold: notebook
+        holdHand: F
+        emo: calm
+        look:
+        - [0, down]
+        - [0.7, ly]
+      - id: liyao_shirt
+        as: ly
+        x: 214
+        gy: 328
+        dir: -1
+        pose: attable
+        emo: awe
+        look: wei_te
+        emos:
+        - [0.6, fear]
+      props:
+      - {k: chair, x: 92, y: 318, ord: 300}
+      - {k: chair, x: 220, y: 328, ord: 300}
+      - {k: table, x: 196, y: 336, w: 240, cloth: 1, ord: 340}
+      - {k: crab, x: 196, y: 258, s: 0.3, ord: 341}
+      fx:
+      - {k: guests, z: back, turn: 0, to: 104}
+      - {k: shade, side: 1, t: 0.2, dur: 0.6, x: 132, a: 0.62}
+      then:
+      - at: {word: Беру, shift: -0.24}
+        place: restaurant_after
+        cast: []
+        blur: 1
+        cam: {x: 135, y: 221, z: 1.0}
+        props:
+        - k: page
+          x: 144
+          y: 210
+          grip: 1.5
+          ticks:
+          - {word: Беру, shift: 0.04}
+- kind: screen
+  place: restaurant
+  speaker: master
+  text: Ну что, хозяин? Попросишь?
+  voice_direct: Sweet and wicked, right behind the ear, a smile you can hear.
+  voice_level: -1.0
+  look: Двое. Слева у уха Ли Яо улыбается призрак деда, справа Ли Яо медленно поднимает голову вслед за тенью, изо рта торчит крабья нога.
+  sfx:
+  - {sound: 'ghost appears, hollow airy whoosh', level: 13.0}
+  visual:
+    template: stage2
+    shot: ear
+    params:
+      place: restaurant_after
+      cam:
+      - - 0
+        - {x: 148, y: 234, z: 1.6}
+      - - {word: Ну}
+        - {x: 158, y: 214, z: 1.95}
+        - 0.7
+      - - {word: Попросишь, shift: -0.12}
+        - {x: 160, y: 200, z: 2.75}
+        - 0.3
+      cast:
+      - id: liyao_shirt
+        as: ly
+        x: 134
+        gy: 328
+        dir: -1
+        pose: attable
+        emo: fear
+        look:
+        - - 0
+          - [-0.6, 0.3]
+        - - {word: Ну}
+          - [-0.7, -0.3]
+          - 0.5
+        - - {word: хозяин}
+          - [-0.6, -0.9]
+          - 0.6
+        - - {word: Попросишь, shift: 0.16}
+          - back
+        emos:
+        - - {word: Попросишь, shift: 0.1}
+          - shock
+        acts:
+        - - {word: Попросишь, shift: 0.3}
+          - recoil
+          - {by: 6}
+      - id: master
+        as: ghost
+        ghost: true
+        x: 200
+        gy: 372
+        dir: -1
+        pose: stand+cr=0.36+hr=0.1
+        emo: sly
+        look: ly
+        in: [0, 0.3]
+        poses:
+        - - {word: хозяин, shift: 0.1}
+          - stand+cr=0.42+hr=0.2+earN
+          - 0.3
+      props:
+      - k: crableg
+        at: ly.mouth
+        dx: -1
+        dy: 2
+        rot: -2.15
+        s: 0.22
+        ord: 500
+        untilT: {word: Попросишь, shift: 0.12}
+      - k: crableg
+        way:
+        - - {word: Попросишь, shift: 0.12}
+          - 114
+          - 194
+          - -2.15
+        - - {word: Попросишь, shift: 0.5}
+          - 104
+          - 258
+          - -6.2
+        s: 0.22
+        ord: 500
+        fromT: {word: Попросишь, shift: 0.12}
+      - {k: chair, x: 140, y: 328, ord: 300}
+      - {k: table, x: 116, y: 336, w: 240, cloth: 1, ord: 340}
+      - {k: crab, x: 104, y: 258, s: 0.3, ord: 341}
+      fx:
+      - {k: shade, side: -1, t: 0, dur: 0.01, x: 120, a: 0.6}
+- kind: screen
+  place: restaurant
+  speaker: wei_te
+  text: Доедайте. Кости — в следующей серии.
+  voice_direct: The same low polite clerk, sincerely does not want to rush the client.
+  look: Общий. Вэй Те аккуратно садится напротив Ли Яо, стул под ним складывается, он ставит на стол локти и ждёт. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - {sound: 'wooden chair cracks under a giant, comic', at: 0.6, level: 9.0}
+  - {sound: tension rises and breaks off, at: 0.7, level: 12.0}
+  - sound: dishes clatter, crab shell crunches, comic
+    at: {word: Кости, shift: 0.38}
+    dur: 1.2
+    level: 8.0
+  visual:
+    template: stage2
+    shot: end
+    params:
+      place: restaurant_after
+      cam:
+      - - 0
+        - {x: 135, y: 216, z: 1.06}
+      - - 0.1
+        - {x: 137, y: 214, z: 1.2}
+        - 3.6
+      cast:
+      - id: liyao_shirt
+        as: ly
+        x: 218
+        gy: 326
+        dir: -1
+        pose: attable
+        emo: fear
+        look: wei_te
+        emos:
+        - [0.7, shock]
+        - [2.4, worry]
+        poses:
+        - [3.4, attable+ph=96, 0.8]
+      - id: wei_te
+        x: 78
+        gy: 326
+        dir: 1
+        pose: stand
+        poses:
+        - [0.05, attable, 0.45]
+        - [0.62, attable+ph=40+chinFistN+chinFistF, 0.14]
+        emo: calm
+        look: ly
+        emos:
+        - [1.6, smile]
+      props:
+      - {k: chair, x: 224, y: 326, ord: 300}
+      - {k: chair, x: 70, y: 326, ord: 300, broken: 0.6}
+      - {k: table, x: 146, y: 336, w: 340, cloth: 1, ord: 340}
+      - {k: crab, x: 154, y: 256, s: 0.3, ord: 341}
+      fx:
+      - {k: guests, z: back, turn: 0, to: 104}
+      - {k: dust, x: 74, y: 322, t: 0.62, dur: 0.8, w: 60, h: 20, n: 16}
+      then:
+      - at: {word: Кости, shift: 0.02}
+        place: restaurant_after
+        cam:
+        - - 0
+          - {x: 136, y: 122, z: 1.5}
+        - - {word: следующей}
+          - {x: 134, y: 126, z: 1.6}
+          - 2.2
+        cast:
+        - id: wei_te
+          as: wt
+          x: 112
+          gy: 352
+          dir: 1
+          pose: stand+showCrabN
+          emo: smile
+          look:
+          - - 0
+            - [0.6, 0.2]
+          - - {word: следующей, shift: 0.1}
+            - cam
+          stare: 1
+          poses:
+          - - {word: Кости, shift: 0.3}
+            - stand+crushCrabN
+            - 0.12
+          emos:
+          - - {word: Кости, shift: 0.34}
+            - evil
+          - - {word: следующей, shift: 0.2}
+            - smile
+          hold: crab
+          holdHand: N
+          holdS: 1.3
+          holds:
+          - [-9, crab, N]
+          - - {word: Кости, shift: 0.42}
+            - null
+        - id: liyao_shirt
+          as: ly
+          x: 206
+          gy: 372
+          s: 0.34
+          dir: -1
+          pose: attable
+          emo: fear
+          look: wt
+          emos:
+          - - {word: Кости, shift: 0.4}
+            - shock
+          acts:
+          - - {word: Кости, shift: 0.42}
+            - flinch
+          shiver:
+          - [0, 0.3]
+          ord: 600
+        fx:
+        - k: shards
+          at: wt.fistN
+          t: {word: Кости, shift: 0.4}
+          n: 26
+        - k: impact
+          at: wt.fistN
+          t: {word: Кости, shift: 0.4}
+          r: 20
+        - k: spill
+          item: crableg
+          n: 7
+          at: wt.fistN
+          t: {word: Кости, shift: 0.4}
+          vx: [-70, 90]
+          vy: [-150, -30]
+        plates:
+        - t: {word: следующей}
+          y: 66
+          lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+          size: 48

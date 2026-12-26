@@ -1,0 +1,11 @@
+{
+  "sound": "coins and a heavy bag tumble",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-coins-and-a-heavy-bag-tumble-d4e862.wav: coin/bright (0.70 s, peak at 0.08 s, B5, glockenspiel, -14 LUFS, clean) [coins]",
+    "also: coin/soft, coin/drop, coin/flip",
+    "not understood: bag, tumble"
+  ]
+}

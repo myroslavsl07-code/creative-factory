@@ -1,0 +1,12 @@
+{
+  "sound": "empty steel armour walks, hollow steps",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-empty-steel-armour-walks-hollow--621787.wav: shield/block (0.69 s, peak at 0.00 s, -15 LUFS, clean) [armour]",
+    "not in this sound: walks",
+    "also: hit/metal, hit/wood, step/floorboard",
+    "not understood: empty, hollow"
+  ]
+}

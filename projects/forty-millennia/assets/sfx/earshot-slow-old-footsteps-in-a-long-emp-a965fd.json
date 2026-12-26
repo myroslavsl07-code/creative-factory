@@ -1,0 +1,12 @@
+{
+  "sound": "slow old footsteps in a long empty corridor",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-slow-old-footsteps-in-a-long-emp-a965fd.wav: step/floorboard (4.30 s, peak at 3.25 s, -18 LUFS, clean) [old, footsteps]",
+    "played: a recording of the whole action (6 events); one event: events=1 or \"a single ...\"",
+    "no slow old footsteps in a long empty corridor: step/floorboard is the nearest surface; also: step/heels (a high-heeled shoe stepping on a hard ...), step/lawn (a footstep on a grass lawn), step/leaves (a footstep in dry fallen leaves). Name one with sound=<id>",
+    "not understood: empty, corridor"
+  ]
+}

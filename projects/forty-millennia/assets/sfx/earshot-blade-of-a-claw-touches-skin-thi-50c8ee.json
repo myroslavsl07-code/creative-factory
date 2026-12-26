@@ -1,0 +1,12 @@
+{
+  "sound": "blade of a claw touches skin, thin ring",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-blade-of-a-claw-touches-skin-thi-50c8ee.wav: swing/blade (0.36 s, peak at 0.09 s, -14 LUFS, clean) [blade]",
+    "not in this sound: touches",
+    "also: swing/creak, swing/heavy, tap/soft",
+    "not understood: claw, skin"
+  ]
+}

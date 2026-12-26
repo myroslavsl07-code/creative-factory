@@ -1,0 +1,11 @@
+{
+  "sound": "big button click, power surge",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-big-button-click-power-surge-49d668.wav: keyboard/mechanical (0.36 s, peak at 0.03 s, -18 LUFS, clean) [button, click]",
+    "also: switch/push, click/cursor, pen/click",
+    "not understood: power, surge"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "ground cracks open, trees fall",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-ground-cracks-open-trees-fall-57ead5.wav: tree/fall (8.98 s, peak at 1.85 s, -14 LUFS, clean) [cracks, trees fall]",
+    "also: wind/trees, slapstick/crack, thunder/clap",
+    "not understood: ground"
+  ]
+}

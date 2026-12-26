@@ -1,0 +1,10 @@
+{
+  "sound": "thin glass ring, three soft notes",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-thin-glass-ring-three-soft-notes-b201b6.wav: note/wine_glass (2.96 s, peak at 0.01 s, G5, -14 LUFS, clean) [ring, notes, glass]",
+    "also: note/fm_bell, note/fm_keys, note/glass_pluck"
+  ]
+}

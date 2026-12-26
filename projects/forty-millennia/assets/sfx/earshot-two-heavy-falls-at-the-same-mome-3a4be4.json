@@ -1,0 +1,11 @@
+{
+  "sound": "two heavy falls at the same moment",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-two-heavy-falls-at-the-same-mome-3a4be4.wav: downlifter/air_fall (2.05 s, peak at 0.14 s, -14 LUFS, clean) [downlifter, falls]",
+    "also: fall/air, downlifter/flange_air, downlifter/shepard_fall",
+    "not followed: \"heavy\"; this sound has no control of its hardness or size and plays as designed"
+  ]
+}

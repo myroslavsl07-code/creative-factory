@@ -1,0 +1,12 @@
+{
+  "sound": "body bumps into a glass dome and slides down, squeak, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-body-bumps-into-a-glass-dome-and-8aad00.wav: recipe/body_bumps_into_a_glass_dome_and_slides (0.94 s, peak at 0.61 s, -14 LUFS, clean) [built]",
+    "built from: close/drawer (-3 semitones, bent through +0, -2 semitones); thump/appear (-3 semitones)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.94 s, hit at 0.61 s, 2.0 kHz bright, 4.3 onsets/s; the nearest real design close/drawer: 0.73 s, hit at 0.48 s, 2.7 kHz, 5.5 onsets/s"
+  ]
+}

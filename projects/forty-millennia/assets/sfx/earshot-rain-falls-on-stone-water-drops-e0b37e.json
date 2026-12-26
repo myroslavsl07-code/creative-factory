@@ -1,0 +1,11 @@
+{
+  "sound": "rain falls on stone, water drops",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-rain-falls-on-stone-water-drops-e0b37e.wav: recipe/waterfall (7.73 s, peak at 3.86 s, -22 LUFS, clean) [recipe]",
+    "built from: stream/brook (-4 semitones); faucet/run (-9 semitones, 3 times); pink noise (under 5000 Hz, over 250 Hz); splash/plunge (-5 semitones, 4 times)",
+    "built from parts by the cookbook recipe waterfall: no design of the catalogue is this sound; `earshot recipe waterfall` prints the recipe to change; the nearest designs: rain/water, rain/street, rain/leaves (sound=<id>)"
+  ]
+}

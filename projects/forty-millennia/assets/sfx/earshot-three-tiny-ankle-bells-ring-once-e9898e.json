@@ -1,0 +1,12 @@
+{
+  "sound": "three tiny ankle bells ring once by themselves, thin and cold",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-three-tiny-ankle-bells-ring-once-e9898e.wav: recipe/three_tiny_ankle_bells_ring_once_by_them (0.20 s, peak at 0.01 s, -16 LUFS, clean) [built]",
+    "built from: flick/thin (passing at 25 m/s); thump/appear",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.20 s, hit at 0.02 s, 2.2 kHz bright, 4 onsets/s; the nearest real design bell/desk: 1.95 s, hit at 0.01 s, 4.0 kHz, 1.1 onsets/s"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sound": "crunch, soft bite",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-crunch-soft-bite-a26682.wav: apple/bite (0.56 s, peak at 0.28 s, -15 LUFS, clean) [crunch, bite]",
+    "also: note/reed_piano, step/gravel, step/snow"
+  ]
+}

@@ -1,0 +1,4 @@
+# Пэн Хай, клоун с ринга и герой города: весёлый, лёгкий, а под этим сталь. Голос придуман моделью Qwen3-TTS VoiceDesign по описанию, живого прототипа нет.
+text: "Опять три процента! Ну что мне с вами делать, а? Хотите, я одним пальцем? Нет? А если мизинцем? Ладно, уговорили, мизинцем!"
+describe: "A 25-year-old man with a bright, clear, agile tenor-baritone. In a clown mask: playful, sing-song, teasing, jumps between high and low notes, enjoys himself like a child. Under the play there is calm steel: when he stops joking the voice becomes quiet and very serious. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo."
+pitch: [120, 260]   # Гц, где должен лежать голос

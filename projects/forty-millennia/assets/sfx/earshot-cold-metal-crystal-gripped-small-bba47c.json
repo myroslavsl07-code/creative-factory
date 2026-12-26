@@ -1,0 +1,12 @@
+{
+  "sound": "cold metal crystal gripped, small clink",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-cold-metal-crystal-gripped-small-bba47c.wav: recipe/cold_metal_crystal_gripped_small_clink_plain (0.78 s, peak at 0.00 s, -14 LUFS, clean) [built]",
+    "built from: glass/clink",
+    "heard as: tick/glass, note/glass_clink, glass/clink; words: 'a glass ting' (z +4.8), 'ice cubes in a glass' (z +4.3), 'a wine glass ring' (z +4.1); second ear: Ding 0.60, Clang 0.30, Ping 0.02, Bell 0.01",
+    "fit: z +3.64 for 'cold metal crystal gripped, small clink' (the nearest design glass/clink: z +3.81): a sketch: not clearly it yet; recorded: p_real 0.72"
+  ]
+}

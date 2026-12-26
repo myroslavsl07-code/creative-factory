@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE--></head><body>
+<!--INCLUDE:_font.js--><!--INCLUDE:_px.js--><!--INCLUDE:_chars.js--><!--INCLUDE:_world.js-->
+<script>
+// TEST TEMPLATE (rework): Li Yao's own bust shot, drawn natively at the 5 px grid. NOT a crop and NOT a zoom: the same 216x384 grid as the wide shots.
+// Place: Li Yao on his heap; skyline, ships and golem far behind (their usual wide-shot size: far things stay small), a mid heap in front of his waist, big junk close to the camera at the bottom.
+// PARAMS: pose "talk"|"goggles", talk, mood, lensRed {t}, lensShips, x (head centre 108), top (92)
+const P = PARAMS;
+window.renderAt = (t) => {
+  t = T12(t);
+  g.drawImage(cacheLayer("gv_world", graveyardWorld), 0, 0);
+  [[40, 102, 60, 0.45, 1, 3], [114, 76, 45, 0.6, 2, 2.2], [86, 127, 26, 0.78, 4, 1.6]].forEach(([x, y, w, hz, sd, sp]) => gship(x + t * sp * 0.25 + Math.sin(t * 0.2 + sd) * 1.5, y + Math.round(Math.sin(t * 0.5 + sd) * 1), w, hz, t, sd));
+  golem(176, 116, 0.3, t); swampLive(t, 208, 384);
+  smoke(48, 160, t, { h: 44, a: 0.35 }); smoke(138, 176, t + 3, { h: 52, a: 0.3, sp: 0.045 });
+  tint(0, 0, PW, PH, mix(C.night, HZ, 0.3), 0.25);
+  // his heap: scrap right behind him, level with the horizon of the wide shot, getting denser and darker toward the camera
+  g.drawImage(cacheLayer("bt_back", () => mountain({ x0: -2, x1: PW + 2, top: (x) => 226 + nz(x, 21, 0.12) * 8 + Math.abs(x - 108) * 0.12, bot: () => 392, seed: 31, n: 260, size: [7, 18], haze: 0.1, bias: 1.0, dark: 0.15 })), 0, 0);
+  bustLiYao(P.x == null ? 108 : P.x, P.top == null ? 66 : P.top, { t, ...P });
+  g.drawImage(cacheLayer("bt_mid", () => mountain({ x0: -2, x1: PW + 2, top: (x) => 258 + nz(x, 25, 0.1) * 6 + Math.abs(x - 108) * 0.1, bot: () => 392, seed: 33, n: 240, size: [12, 28], haze: 0, bias: 1.0, dark: 0.28 })), 0, 0);
+  g.drawImage(cacheLayer("bt_fore", () => mountain({ x0: -2, x1: PW + 2, top: (x) => 322 + nz(x, 27, 0.12) * 6, bot: () => 392, seed: 35, n: 150, size: [22, 44], haze: 0, bias: 1.0, dark: 0.42, props: [{ k: "plate", x: 40, y: 350, s: 70, a: 0.2, dk: 0.35 }, { k: "sword", x: 170, y: 362, s: 90, a: -0.5, dk: 0.4 }, { k: "tube", x: 110, y: 372, s: 60, a: 0.15, dk: 0.4 }] })), 0, 0);
+  glints(t); sparks(t, 10);
+  vignette(0.35);
+};
+window.renderAt(0);
+</script></body></html>

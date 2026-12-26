@@ -1,0 +1,11 @@
+{
+  "sound": "balloon squeaks and twists",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-balloon-squeaks-and-twists-58bf11.wav: balloon/burst (0.35 s, peak at 0.03 s, -20 LUFS, clean) [balloon]",
+    "also: cabasa/hit, cork/pop, receive/cork",
+    "not understood: squeaks, twists"
+  ]
+}

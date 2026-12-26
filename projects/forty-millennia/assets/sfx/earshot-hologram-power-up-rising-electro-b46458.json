@@ -1,0 +1,9 @@
+{
+  "sound": "hologram power up, rising electronic tone",
+  "source": "earshot",
+  "made_by": "numpy synth (sandbox, 20.12.2026)",
+  "license": "made by code, no credit needed",
+  "earshot": [
+    "sine sweep 110 → 620 Hz with an octave, 1.4 s"
+  ]
+}

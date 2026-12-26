@@ -1,0 +1,11 @@
+{
+  "sound": "power counter runs up, bright success chime",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-power-counter-runs-up-bright-suc-36e743.wav: success/triad (1.71 s, peak at 0.25 s, C5, marimba, -14 LUFS, clean) [power up, runs, success, chime]",
+    "also: power_up/rise, success/rise, power_up/synth",
+    "not understood: counter"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sound": "boxing gong, once",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-boxing-gong-once-9ff7d8.wav: gong/hit (7.05 s, peak at 0.50 s, -14 LUFS, clean) [gong, boxing]",
+    "also: hit/drop, hit/crit, hit/metal"
+  ]
+}

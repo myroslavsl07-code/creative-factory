@@ -1,0 +1,10 @@
+{
+  "sound": "heavy doors open, the hall goes silent",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-doors-open-the-hall-goes-s-9037df.wav: door/opening (2.77 s, peak at 0.07 s, -21 LUFS, clean) [doors open]",
+    "also: door/open, door/creak, door/shut"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "footsteps on gravel, walking fast",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-footsteps-on-gravel-walking-fast-fed799.wav: step/pebbles (3.54 s, peak at 0.13 s, -15 LUFS, clean) [gravel, footsteps]",
+    "played: a recording of the whole action (4 events); one event: events=1 or \"a single ...\"",
+    "also: step/gravel, step/floorboard, step/heels"
+  ]
+}

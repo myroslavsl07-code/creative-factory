@@ -1,0 +1,12 @@
+{
+  "sound": "thousands of slow steps and crutches on snow, no voices",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-thousands-of-slow-steps-and-crut-fadc63.wav: step/powder (3.92 s, peak at 0.45 s, -14 LUFS, clean) [snow, steps]",
+    "played: 7 events as a walk at 2.0 a second; one event: events=1 or \"a single ...\"",
+    "also: step/snow, step/floorboard, step/heels",
+    "not understood: thousands, crutches, voices"
+  ]
+}

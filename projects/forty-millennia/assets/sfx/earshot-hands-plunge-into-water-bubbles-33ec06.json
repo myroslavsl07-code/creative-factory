@@ -1,0 +1,12 @@
+{
+  "sound": "hands plunge into water, bubbles",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-hands-plunge-into-water-bubbles-33ec06.wav: recipe/hands_plunge_into_water_bubbles (4.70 s, peak at 3.12 s, -14 LUFS, clean) [built]",
+    "built from: splash/plunge (scattered 14 a second over 4 s); underwater/deep",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.70 s, hit at 3.02 s, 7.0 kHz bright, 7.8 onsets/s; the nearest real design underwater/deep: 20.00 s, hit at 3.53 s, 4.0 kHz, 2.4 onsets/s"
+  ]
+}

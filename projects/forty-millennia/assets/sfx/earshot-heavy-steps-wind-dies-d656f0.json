@@ -1,0 +1,11 @@
+{
+  "sound": "heavy steps, wind dies",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-steps-wind-dies-d656f0.wav: step/metal (0.44 s, peak at 0.01 s, -14 LUFS, clean) [steps]",
+    "not in this sound: wind, dies",
+    "also: step/mud, step/floorboard, step/heels"
+  ]
+}

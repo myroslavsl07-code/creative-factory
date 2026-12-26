@@ -1,0 +1,12 @@
+{
+  "sound": "scrap metal and junk raining down, clattering",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-scrap-metal-and-junk-raining-dow-b2c833.wav: delete/snip (0.66 s, peak at 0.39 s, -14 LUFS, clean) [scrap]",
+    "not in this sound: raining",
+    "also: rain/tin_roof, delete/sweep, rain/leaves",
+    "not followed: material metal; this sound has no material to set and plays as designed"
+  ]
+}

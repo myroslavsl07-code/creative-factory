@@ -1,0 +1,11 @@
+{
+  "sound": "steam jet bursts out, roar",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-steam-jet-bursts-out-roar-efe2cb.wav: explosion/far (4.30 s, peak at 0.74 s, -14 LUFS, clean) [bursts]",
+    "also: explosion/near, explosion/huge, explosion/big",
+    "not understood: steam, jet, roar"
+  ]
+}

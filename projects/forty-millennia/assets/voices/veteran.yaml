@@ -1,0 +1,4 @@
+# старик-ветеран в вагоне: хриплый, простой, тёплый. Голос придуман моделью Qwen3-TTS VoiceDesign по описанию, живого прототипа нет.
+text: "Мы под Чёрной горой трое суток без воды стояли. И ничего. Живём вот. Держись, сынок."
+describe: "An old soldier of 80 with a hoarse, simple, warm bass voice, short breath. Speaks little, man to man, with quiet respect. Native Russian speaker, flawless Russian pronunciation without any foreign accent. Clean studio recording, no background noise, no music, no echo."
+pitch: [60, 130]   # Гц, где должен лежать голос

@@ -1,0 +1,12 @@
+{
+  "sound": "door opens, tired steps",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-door-opens-tired-steps-4a4f00.wav: door/opening (2.20 s, peak at 0.13 s, -22 LUFS, clean) [door opens]",
+    "not in this sound: steps",
+    "also: door/open, door/creak, door/shut",
+    "not understood: tired"
+  ]
+}

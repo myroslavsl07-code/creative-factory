@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE-->
+<style>canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Debug / model sheet: heads on a dusk backdrop. PARAMS: heads:[{who, x, y, s, dir, mood, goggles, blink}]
+const P = PARAMS, cv = document.getElementById("c"), cx = cv.getContext("2d");
+</script>
+<!--INCLUDE:_px.js-->
+<!--INCLUDE:_head.js-->
+<script>
+window.renderAt = (t) => {
+  g.fillStyle = K(mix(C.night, C.steel, 0.35)); g.fillRect(0, 0, W, H);
+  (P.heads || [{ who: "liyao", x: 270, y: 250, s: 2.6, mood: "smug" }]).forEach((h) => drawHead(g, { t, ...h }));
+  present(cx);
+};
+</script></body></html>

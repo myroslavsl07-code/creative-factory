@@ -1,0 +1,10 @@
+{
+  "sound": "heavy electronic lock clicks open",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-electronic-lock-clicks-ope-50fa64.wav: lock/key (0.89 s, peak at 0.58 s, -14 LUFS, clean) [lock, clicks]",
+    "also: lock/latch, toggle/micro, door/open"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sound": "two tiny matches fall",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-two-tiny-matches-fall-7b15d6.wav: match/light (1.46 s, peak at 0.06 s, -21 LUFS, audit: 1 click at 0.852 s) [matches]",
+    "also: fall/air, downlifter/air_fall, downlifter/flange_air"
+  ]
+}

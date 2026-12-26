@@ -1,0 +1,11 @@
+{
+  "sound": "falling body, wind whistles louder",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-falling-body-wind-whistles-loude-c5602a.wav: wind/window (12.00 s, peak at 2.96 s, -22 LUFS, seamless loop, clean) [whistles, wind]",
+    "also: whistle/person, wind/gale, wind/open",
+    "not understood: body"
+  ]
+}

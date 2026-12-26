@@ -1,0 +1,12 @@
+{
+  "sound": "engine is switched off, sudden silence, then wind",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-engine-is-switched-off-sudden-si-7ad0ba.wav: room_tone/quiet (20.00 s, peak at 11.06 s, -22 LUFS, seamless loop, clean) [silence]",
+    "not in this sound: engine, wind",
+    "also: switch/electronic, switch/heater, switch/industrial",
+    "not understood: sudden"
+  ]
+}

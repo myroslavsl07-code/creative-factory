@@ -1,0 +1,11 @@
+{
+  "sound": "old television hum, studio applause",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-old-television-hum-studio-applau-57b771.wav: applause/audience (3.50 s, peak at 0.91 s, -14 LUFS, clean) [applause]",
+    "also: clap/hands, clap/group, crackle/vinyl",
+    "not understood: old, television, studio"
+  ]
+}

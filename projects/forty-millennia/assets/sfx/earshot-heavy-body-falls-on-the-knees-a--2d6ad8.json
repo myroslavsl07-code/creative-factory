@@ -1,0 +1,11 @@
+{
+  "sound": "heavy body falls on the knees, a medal rings on stone",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-body-falls-on-the-knees-a--2d6ad8.wav: coin/drop (1.07 s, peak at 0.00 s, -14 LUFS, clean) [rings]",
+    "also: coin/cup, coin/bright, coin/soft",
+    "not understood: body, knees, medal, stone"
+  ]
+}

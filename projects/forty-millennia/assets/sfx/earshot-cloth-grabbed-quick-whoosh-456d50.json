@@ -1,0 +1,12 @@
+{
+  "sound": "cloth grabbed, quick whoosh",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-cloth-grabbed-quick-whoosh-456d50.wav: whoosh/cloth (0.40 s, peak at 0.24 s, -17 LUFS, clean) [cloth, quick whoosh]",
+    "not in this sound: grabbed",
+    "also: cloth/flag, flick/thin, flick/paper",
+    "not followed: \"quick\"; this sound has no control of its speed or ring and plays as designed"
+  ]
+}

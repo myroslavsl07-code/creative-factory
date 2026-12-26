@@ -1,0 +1,11 @@
+{
+  "sound": "huge weight smashes into concrete floor, cracks run",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-huge-weight-smashes-into-concret-2549a2.wav: break/crate (0.68 s, peak at 0.01 s, -14 LUFS, clean) [cracks, smashes]",
+    "also: break/glass, break/rock, hit/crit",
+    "not understood: weight, concrete, floor"
+  ]
+}

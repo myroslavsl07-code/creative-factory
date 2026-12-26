@@ -1,0 +1,12 @@
+{
+  "sound": "two more cans crushed, each one closer",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-two-more-cans-crushed-each-one-c-84b833.wav: recipe/two_more_cans_crushed_each_one_closer (1.67 s, peak at 0.08 s, -14 LUFS, clean) [built]",
+    "built from: fall/sub",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 1.67 s, hit at 0.07 s, 0.1 kHz bright, 13 onsets/s; the nearest real design swish/cane: 0.71 s, hit at 0.09 s, 1.4 kHz, 9.2 onsets/s"
+  ]
+}

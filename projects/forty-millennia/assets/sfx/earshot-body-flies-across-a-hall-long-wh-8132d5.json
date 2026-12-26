@@ -1,0 +1,11 @@
+{
+  "sound": "body flies across a hall, long whoosh, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-body-flies-across-a-hall-long-wh-8132d5.wav: whoosh/long (2.91 s, peak at 1.60 s, -14 LUFS, clean) [long whoosh, flies across]",
+    "also: whoosh/soft, whoosh/fast, whoosh/deep",
+    "not understood: body, comic"
+  ]
+}

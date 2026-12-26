@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE-->
+<style>canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// A debug / model sheet: the rig on a plain dusk backdrop. PARAMS: people: [{...person params}] (see _hero.js), sword: {...sword params} | rider: {...}, bg: "dark" | "haze" (default dark), zoom, focus.
+const P = PARAMS, cv = document.getElementById("c"), cx = cv.getContext("2d");
+</script>
+<!--INCLUDE:_font.js-->
+<!--INCLUDE:_kit.js-->
+<!--INCLUDE:_hero.js-->
+<script>
+window.renderAt = (t) => {
+  t0 = t; begin(cx, P);
+  if (P.bg === "haze") vgrad(cx, 0, 0, W, H, [[0, mix(C.haze, C.rust_d, 0.3)], [1, C.haze_l]]); else vgrad(cx, 0, 0, W, H, [[0, C.night], [1, mix(C.dusk, C.night, 0.4)]]);
+  rect(0, FEET, W, 3, C.steel, cx);
+  if (P.sword) sword(cx, P.sword, t);
+  if (P.rider) rider(cx, P.rider, t);
+  for (const p of P.people || []) actor(cx, { face: 1, ...p }, t);
+};
+window.renderAt(0);
+</script></body></html>

@@ -1,0 +1,12 @@
+{
+  "sound": "chalk squeaks on brick, stops",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-chalk-squeaks-on-brick-stops-d63994.wav: recipe/chalk_squeaks_on_brick_stops (3.30 s, peak at 0.08 s, -14 LUFS, clean) [built]",
+    "built from: stop/tape; hit/drop; rise/air (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 3.30 s, hit at 0.07 s, 2.1 kHz bright, 8.8 onsets/s; the nearest real design stop/tape: 1.35 s, hit at 0.07 s, 0.6 kHz, 8.6 onsets/s"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "sound": "sword wings fluttering, soft whoosh",
+  "source": "earshot",
+  "made_by": "numpy synth (sandbox, 20.12.2026)",
+  "license": "made by code, no credit needed",
+  "earshot": [
+    "filtered noise burst with a 14 Hz wing flutter, 0.9 s"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "ninety blades are raised in the dark, cold metal whisper",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-ninety-blades-are-raised-in-the--fb0a2e.wav: swing/blade (0.38 s, peak at 0.09 s, -14 LUFS, clean) [blades]",
+    "also: swing/creak, swing/heavy, whoosh/blade",
+    "not followed: material metal; this sound has no material to set and plays as designed",
+    "not understood: ninety, raised, cold, whisper"
+  ]
+}

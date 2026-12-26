@@ -1,0 +1,11 @@
+{
+  "sound": "sudden stop, cloth stretched tight",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-sudden-stop-cloth-stretched-tigh-3893ef.wav: cloth/flag (0.98 s, peak at 0.33 s, -15 LUFS, clean) [cloth]",
+    "also: hit/drop, stop/tape, rise/reverse",
+    "not understood: sudden, stop, stretched"
+  ]
+}

@@ -1,0 +1,446 @@
+id: ep01
+title: "Кладбище артефактов"
+goal: ""
+hook_title: false
+hold_sec: 1.5
+hero_name: Ли Яо
+# Plan beats -> scenes. Silent beats of the plan (16, 18, 21, 26) cannot be scenes of their own (a scene needs voice text):
+# they are the opening seconds of the NEXT spoken scene (voice_pause_before) or the tail of the previous one (pause_after).
+# Same pixel everywhere: C = closeup (integer zoom of graveyard), G = graveyard (wide or integer crop), D = duo, S = sky.
+facts: ["23", "1327", "10000", "30", "40", "90", "10", "5000", "3", "2", "5", "4"]
+scenes:
+  # ---------------- 1-3: place (calm open, small blast behind the title) ----------------
+  - kind: screen            # 1a. G wide + the title plate (gone ~3 s total)
+    place: Ржавое озеро
+    text: "Сорок тысяч лет культивации."
+    sfx:
+      - {sound: "distant heavy explosion, dull boom", at: {word: "лет"}, level: 14}
+    visual:
+      template: graveyard
+      params:
+        people: [{who: liyao, x: 104, gy: 246, pose: stand, dir: 1}]
+        fx: {blast: {x: 52, y: 176, t: {word: "тысяч"}, size: 1}}
+        plates:
+          - {lines: ["СОРОК ТЫСЯЧ", "ЛЕТ", "КУЛЬТИВАЦИИ"], x: 108, y: 56, lh: 12, t: {word: "Сорок"}, until: 1.8}
+  - kind: screen            # 1b. G crop x2 on the blast heap: the small blast and smoke continue; the second plate
+    place: Ржавое озеро
+    text: "Сезон один, эпизод один."
+    visual:
+      template: graveyard
+      params:
+        people: []
+        crop: {zoom: 2, cx: 62, y0: 110}
+        fx: {blast: {x: 52, y: 176, t: -2.0, size: 1}}
+        plates:
+          - {lines: ["СЕЗОН ОДИН", "ЭПИЗОД ОДИН"], x: 108, y: 112, lh: 11, t: {word: "Сезон"}, until: 1.6}
+  - kind: screen            # 2a. G integer crop x2 on the golem/spine: the bug in its skull, smoke; no people
+    place: Ржавое озеро
+    text: "Ржавое озеро."
+    visual:
+      template: graveyard
+      params:
+        people: []
+        crop: {zoom: 2, cx: 150, y0: 84}
+  - kind: screen            # 2b. G crop x2 on the swamp and the heaps: poison bubbles, smoke
+    place: Ржавое озеро
+    text: "Завод номер двадцать три, он же Кладбище артефактов."
+    visual:
+      template: graveyard
+      params:
+        people: []
+        crop: {zoom: 2, cx: 70, y0: 170}
+  - kind: screen            # 3a. G wide: a glyph array on a heap cracks (cyan crack runs), first blast
+    place: Ржавое озеро
+    text: "Брошенные артефакты взрываются,"
+    sfx:
+      - {sound: "glass and metal cracking, sharp crack", at: {word: "артефакты"}, level: 14}
+    visual:
+      template: graveyard
+      params:
+        people: []
+        fx: {blast: {x: 48, y: 196, t: {word: "взрываются"}, size: 2, crack: true}}
+  - kind: screen            # 3b. G crop x2 on the left: half a heap blows up, chain blasts, parts fall like petals
+    place: Ржавое озеро
+    text: "поэтому такие заводы стоят в каждом федеральном городе."
+    sfx:
+      - {sound: "chain of heavy explosions rolling, debris falling", at: 0.2, level: 12}
+    visual:
+      template: graveyard
+      params:
+        people: []
+        crop: {zoom: 2, cx: 62, y0: 110}
+        fx: {blast: {x: 48, y: 196, t: 0.1, size: 3, chain: true}}
+  # ---------------- 4-9: hiding, the watch, the ships, the target ----------------
+  - kind: screen            # 4a. C Li Yao crouched behind a heap, calm eyes
+    place: укрытие за кучей
+    speaker: li_yao
+    text: "Слишком близко."
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 3, y0: 140, pose: crouch, mood: calm, dir: 1, look: [1, 0], fx: {blast: {x: 128, y: 176, t: 0.3, size: 2, far: true}}}
+  - kind: screen            # 4b. G: debris lands, he runs deeper (mini run), goggles pulled over the face
+    place: укрытие за кучей
+    speaker: li_yao
+    text: "Тут живут одни тараканы, черви и я. Надо глубже."
+    sfx:
+      - {sound: "footsteps on gravel, walking fast", at: {word: "Надо"}, dur: 2.0, level: 14}
+    visual:
+      template: graveyard
+      params:
+        people: [{who: liyao, x: 104, gy: 246, pose: run, dir: -1, goggles: down, move: {x1: 40, t0: 0.3, t1: 2.2}}]
+        fx: {debrisT: {word: "Надо"}}
+  - kind: screen            # 5. C the watch on the left wrist vibrates, grin
+    place: укрытие за кучей
+    speaker: li_yao
+    text: "Дрожат! Время сброса, начинается праздник!"
+    sfx:
+      - {sound: "small electronic watch buzzing vibration", at: {word: "Дрожат"}, dur: 1.4, level: 14}
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 3, pose: watch, mood: grin, dir: 1, buzz: true}
+  - kind: screen            # 6a. C zoom 3 on the left wrist: the watch glows
+    place: укрытие за кучей
+    speaker: li_yao
+    text: "Часы гильдии Зефира я нашёл в куче,"
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 3, pose: watch, mood: calm, dir: 1, cx: 118, y0: 112, buzz: false, watchGlow: true}
+  - kind: screen            # 6b. C zoom 2 mirrored: he looks at the watch
+    place: укрытие за кучей
+    speaker: li_yao
+    text: "и чинил больше двух месяцев. Им три года."
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 2, pose: watch, mood: smug, dir: -1, cx: 96, y0: 86, watchGlow: true}
+  - kind: screen            # 7. S horizon: a dozen black dots in the smoke on the northern horizon
+    place: небо над Кладбищем
+    speaker: li_yao
+    text: "Раньше они искали чудовищ. Я перенастроил их на мусорные корабли."
+    visual:
+      template: sky
+      params: {mode: horizon, ships: 12}
+  - kind: screen            # 8. C goggles: lenses blood red, ship silhouettes; the watch locks
+    place: укрытие за кучей
+    speaker: li_yao
+    text: "Корабль номер тысяча триста двадцать седьмой, ты мой!"
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 3, pose: goggles, mood: shout, dir: 1, lensRed: {t: 0.5}, lensShips: true}
+  - kind: screen            # 9. C zoom 2, mirrored: grin
+    place: укрытие за кучей
+    speaker: li_yao
+    text: "Богачи выбрасывают всё, что вышло из моды!"
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 2, pose: talk, talk: true, mood: grin, dir: -1, cx: 112, y0: 90}
+  # ---------------- 10-18: the run, the gang, the kick, the flood, Small Black ----------------
+  - kind: screen            # 10. G: mini Li Yao leaps over poison bubbles, tens of metres a push; heaps collapse behind
+    place: Кладбище
+    speaker: li_yao
+    text: "Я тут вырос, каждую кучу знаю! Только бы успеть!"
+    sfx:
+      - {sound: "rocks and rubble avalanche, falling stones", at: {word: "Только"}, level: 12}
+    visual:
+      template: graveyard
+      params:
+        people: [{who: liyao, pose: leap, dir: 1, path: [[20, 244], [104, 238], [190, 244]], arcs: 3, t0: 0.0, t1: 1.8}]
+        fx: {collapseT: {word: "успеть", shift: -0.6}}
+  - kind: screen            # 11. G crop x2: the gang leaps out from behind heaps, blocks the way, Leung in front
+    place: Кладбище
+    speaker: li_yao
+    text: "Опять Толстяк Лян с дюжиной своих!"
+    sheet_t: {word: "своих", edge: end}
+    visual:
+      template: graveyard
+      params:
+        crop: {zoom: 2, cx: 98, y0: 122}
+        people:
+          - {who: liyao, x: 74, gy: 268, pose: stand, dir: 1, full: true}
+          - {who: gang, x: 130, gy: 238, pose: leap, dir: -1, leapT: {word: "дюжиной"}, n: 5, spread: [116, 150]}
+          - {who: gang, x: 140, gy: 246, pose: leap, dir: -1, leapT: {word: "дюжиной", shift: 0.2}, n: 5, spread: [118, 148]}
+          - {who: leung, x: 100, gy: 254, pose: stand, dir: -1}
+  - kind: screen            # 12. C Leung, red angry face
+    place: Кладбище
+    speaker: leung
+    text: "Щенок, ты пришёл отбирать нашу еду?"
+    visual:
+      template: closeup
+      params: {who: leung, zoom: 3, pose: talk, talk: true, mood: shout, dir: -1}
+  - kind: screen            # 13a. D: calm, hands out
+    place: Кладбище
+    speaker: li_yao
+    text: "Мы все хотим ужин на столе."
+    visual:
+      template: duo
+      params:
+        liyao: {pose: talk, talk: true, mood: calm, dir: 1}
+        leung: {pose: stand, mood: shout, dir: -1}
+  - kind: screen            # 13b. C Li Yao zoom 2
+    place: Кладбище
+    speaker: li_yao
+    text: "Кто быстрее, тот и прав."
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 2, pose: talk, talk: true, mood: smug, dir: 1, cx: 96, y0: 90}
+  - kind: screen            # 14. G: he turns 90 degrees, kicks off Leung's face, flies 30-40 m; the line is said in the air
+    place: Кладбище
+    speaker: li_yao
+    text: "А тебе, Лян, надо сбросить вес!"
+    sheet_t: {word: "сбросить", shift: -0.27}
+    sfx:
+      - {sound: "heavy comic slap punch hit", at: {word: "сбросить"}, level: 12}
+    visual:
+      template: graveyard
+      params:
+        people:
+          - {who: liyao, pose: kick, dir: 1, x: 110, gy: 246, kickT: {word: "сбросить", shift: -0.3}, flyTo: [60, 224], flyT: 0.9}
+          - {who: leung, x: 124, gy: 246, pose: stand, dir: -1, hitT: {word: "сбросить", shift: -0.3}}
+          - {who: gang, x: 156, gy: 246, pose: stand, dir: -1, n: 4, spread: [150, 200]}
+  - kind: screen            # 15a. C Leung: the chase stalls
+    place: Кладбище
+    speaker: leung
+    text: "Не догоним, земля шатается!"
+    visual:
+      template: closeup
+      params: {who: leung, zoom: 2, pose: talk, talk: true, mood: worry, dir: -1, cx: 120, y0: 96}
+  - kind: screen            # 15b+16. G: Leung curses, spits; on «молнией» a heap by Li Yao bursts, a flood of parts, the gang freezes (the silent beat 16 is the tail, pause_after)
+    place: Кладбище
+    speaker: leung
+    text: "Чтоб его молнией ударило!"
+    voice_text: "Чтоб его молнией ударило!"
+    pause_after: 0.7
+    sfx:
+      - {sound: "huge explosion of scrap metal, debris rushing", at: {word: "молнией"}, level: 10}
+    visual:
+      template: graveyard
+      params:
+        crop: {zoom: 2, cx: 100, y0: 150}
+        people:
+          - {who: leung, x: 150, gy: 246, pose: spit, dir: -1, spitT: {word: "Чтоб"}}
+          - {who: gang, x: 172, gy: 246, pose: stand, dir: -1, n: 4, spread: [160, 204], freezeT: {word: "молнией"}}
+          - {who: liyao, x: 46, gy: 246, pose: stand, dir: 1}
+        fx: {flood: {x: 52, y: 190, t: {word: "молнией"}, w: 70}}
+  - kind: screen            # 17. C Li Yao, mouth wide, the metal wave behind him
+    place: Кладбище
+    speaker: li_yao
+    text: "Малыш Чёрный, спаси меня!"
+    sheet_t: 1.0
+    pause_after: 0.7            # silent beat 18: the black blade streaks in behind him and cuts a hole in the metal wave
+    sfx:
+      - {sound: "sharp sword blade slicing through metal, whoosh", at: {word: "меня", edge: end, shift: 0.3}, level: 10}
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 3, pose: shout, mood: shout, dir: 1, fx: {flood: {x: 120, y: 160, t: 0.0, w: 120, behind: true, hole: {t: {word: "меня", edge: end, shift: 0.3}}}, sword: {mode: cut, t: {word: "меня", edge: end, shift: 0.3}}}}
+  # ---------------- 19-22: the sword, the ships (silent beats 18 and 21 sit at the start of the next line) ----------------
+  - kind: screen            # 18+19a. G: silent first (a black sword cuts a hole in the flood, he grabs it, rides up), then the line
+    place: Кладбище
+    text: "Над Кладбищем висят корабли:"
+    sfx:
+      - {sound: "sword hilt caught in a hand, quick whoosh rising", at: 0.2, level: 12}
+    visual:
+      template: graveyard
+      params:
+        crop: {zoom: 2, cx: 90, y0: 56}
+        people: [{who: liyao, x: 60, gy: 226, pose: ride, dir: 1, grabT: 0.3, riseFrom: [60, 226], riseTo: [96, 120], riseT: [0.5, 3.0]}]
+        fx: {sword: {mode: cut, t: 0.0, grabT: 0.3, x: 60, y: 226, riseTo: [96, 120], riseT: [0.5, 3.0]}}
+  - kind: screen            # 19b. S: Li Yao on Small Black in the rising shot, hulls overhead
+    place: небо над Кладбищем
+    text: "сотни метров в длину, тяжелее десяти тысяч тонн."
+    visual:
+      template: sky
+      params: {mode: rise, ships: 5}
+  - kind: screen            # 20a. S: the sealed hull, glyph shell in five colours
+    place: небо над Кладбищем
+    text: "Десятки тысяч глифов пяти цветов"
+    visual:
+      template: sky
+      params: {mode: glyphs, ships: 2, view: ring, hatchT: [90, 90, 90], wc: [[108, 160]]}
+  - kind: screen            # 20b. S: the same hull from a lower view; on the tail the belly hatches open one by one
+    place: небо над Кладбищем
+    text: "держат их в воздухе."
+    pause_after: 0.7            # silent beat 21: the belly hatches open one by one, junk starts to fall
+    sfx:
+      - {sound: "metal hatches opening, junk and scrap clattering down", at: {word: "воздухе", edge: end}, level: 12}
+    visual:
+      template: sky
+      params: {mode: glyphs, ships: 3, view: belly, wc: [[106, 150]], hatchT: [{word: "воздухе", edge: end}, {word: "воздухе", edge: end, shift: 0.5}, {word: "воздухе", edge: end, shift: 1.0}]}
+  - kind: screen            # 21+22a. S: silent first (hatches open one by one, rain of junk, ships spread), then the line with the rider weaving
+    place: небо над Кладбищем
+    text: "Ли Яо скользит по волнам эссенции, как рыба,"
+    sfx:
+      - {sound: "metal pieces falling and clattering on the ground", at: 0.2, level: 14}
+    visual:
+      template: sky
+      params: {mode: rain, ships: 3, hatchT: [-1.5, -1.0, -0.5]}
+  - kind: screen            # 22b. S: close to ship 1327's hatch through glow ripples
+    place: небо над Кладбищем
+    text: "и находит места, где они гасят друг друга."
+    visual:
+      template: sky
+      params: {mode: weave, ships: 2}
+  - kind: screen            # 23. G: ships turn away, dust clears, other salvagers cheer on peaks
+    place: куча сброса
+    text: "Почти десять минут корабли сбрасывают груз. Потом уходят."
+    visual:
+      template: graveyard
+      params:
+        ships: false
+        people: [{who: gang, x: 180, gy: 200, pose: cheer, dir: -1, n: 3, spread: [150, 200]}]
+        fx: {dust: {t: 0.0, clear: true}, shipsLeaving: true}
+  # ---------------- 24-33: the talk block, alternates D and C ----------------
+  - kind: screen            # 24. D: Leung climbs up, Li Yao sits on a fresh heap, grin
+    place: куча сброса
+    speaker: leung
+    text: "Опять ты первый, щенок!"
+    visual:
+      template: duo
+      params:
+        liyao: {pose: sit, mood: grin, dir: 1}
+        leung: {pose: talk, talk: true, mood: shout, dir: -1, climbT: 0.0}
+  - kind: screen            # 25a. C Leung to Li Yao, second person
+    place: куча сброса
+    speaker: leung
+    text: "Ты же школьник Багрового Нимба, без мастера."
+    visual:
+      template: closeup
+      params: {who: leung, zoom: 3, pose: talk, talk: true, mood: calm, dir: -1}
+  - kind: screen            # 25b1. C Li Yao reacts, smug (Leung's voice over him)
+    place: куча сброса
+    speaker: leung
+    text: "Больше десяти лет тут выживаешь."
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 2, pose: stand, mood: smug, dir: 1, cx: 100, y0: 90}
+  - kind: screen            # 25b2. D: both in frame, Li Yao grins; then a silent beat
+    place: куча сброса
+    speaker: leung
+    text: "Недаром Стервятник."
+    pause_after: 0.7            # silent beat 26 begins in the next scene on its first word
+    visual:
+      template: duo
+      params:
+        liyao: {pose: sit, mood: grin, dir: 1}
+        leung: {pose: talk, talk: true, mood: calm, dir: -1}
+  - kind: screen            # 26+27a. C Leung: his fist closes on the cold CPU, then Li Yao's line
+    place: куча сброса
+    speaker: li_yao
+    text: "Ты когда-то забрал у меня процессор."
+    sfx:
+      - {sound: "cold metal crystal gripped, small clink", at: 0.2, level: 14}
+    visual:
+      template: closeup
+      params: {who: leung, zoom: 3, pose: grasp, mood: worry, dir: -1, fx: {cpu: {at: leung, glint: true}}}
+  - kind: screen            # 27b. C Li Yao names the CPU
+    place: куча сброса
+    speaker: li_yao
+    text: "Это «Храбрый Дракон-семнадцать», новейший,"
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 3, pose: talk, talk: true, mood: smug, dir: 1}
+  - kind: screen            # 27c. D: the CPU in Leung's hand, glint (moving shot: the figures talk)
+    place: куча сброса
+    speaker: li_yao
+    text: "больше пяти тысяч мыслей в секунду."
+    visual:
+      template: duo
+      params:
+        liyao: {pose: talk, talk: true, mood: smug, dir: 1}
+        leung: {pose: grasp, mood: worry, dir: -1}
+        fx: {cpu: {at: leung, glint: true}}
+  - kind: screen            # 28a. C Li Yao looks west
+    place: куча сброса
+    speaker: li_yao
+    text: "Сгорел, но стоит три-четыре тысячи."
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 3, pose: talk, mood: calm, dir: -1, look: [-1, 0], talk: true}
+  - kind: screen            # 28b+28c. G wide: the two on the heap, the gang watching; then 1.5 s of silence in the same wide
+    place: куча сброса
+    speaker: li_yao
+    text: "Считай, мы квиты."
+    pause_after: 0.7
+    sfx:
+      - {sound: "distant heavy explosion, dull boom", at: {word: "квиты", edge: end}, level: 16}
+    visual:
+      template: graveyard
+      params:
+        people:
+          - {who: liyao, x: 84, gy: 246, pose: sit, dir: 1}
+          - {who: leung, x: 112, gy: 246, pose: stand, dir: -1}
+          - {who: gang, x: 150, gy: 238, pose: stand, dir: -1, n: 1}
+          - {who: gang, x: 172, gy: 244, pose: stand, dir: -1, n: 1}
+          - {who: gang, x: 192, gy: 240, pose: stand, dir: -1, n: 1}
+          - {who: gang, x: 160, gy: 250, pose: stand, dir: -1, n: 1}
+          - {who: gang, x: 184, gy: 251, pose: stand, dir: -1, n: 1}
+  - kind: screen            # 29. C Leung suspicious
+    place: куча сброса
+    speaker: leung
+    text: "Почему ты такой щедрый?"
+    visual:
+      template: closeup
+      params: {who: leung, zoom: 3, pose: talk, talk: true, mood: worry, dir: -1}
+  - kind: screen            # 30a. D: he points west; dust on the west horizon
+    place: куча сброса
+    speaker: li_yao
+    text: "Дикий Волк идёт с запада."
+    visual:
+      template: duo
+      params:
+        liyao: {pose: point, mood: calm, dir: -1}
+        leung: {pose: grasp, mood: worry, dir: -1}
+        fx: {cpu: {at: leung}, westDust: {a: 0.7}}
+  - kind: screen            # 30b. C Li Yao
+    place: куча сброса
+    speaker: li_yao
+    text: "Они обдирают кучи до последнего винтика."
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 2, pose: talk, talk: true, mood: worry, dir: -1, cx: 112, y0: 90, fx: {westDust: {a: 0.7}}}
+  - kind: screen            # 31a. C Leung, thumbs up
+    place: куча сброса
+    speaker: leung
+    text: "Ну, парень, молодец!"
+    visual:
+      template: closeup
+      params: {who: leung, zoom: 3, pose: thumbs, mood: grin, dir: -1}
+  - kind: screen            # 31b. G: the gang scatters
+    place: куча сброса
+    speaker: leung
+    text: "Уходим!"
+    sheet_t: 0.5
+    visual:
+      template: graveyard
+      params:
+        crop: {zoom: 2, cx: 100, y0: 150}
+        people:
+          - {who: liyao, x: 56, gy: 246, pose: sit, dir: 1}
+          - {who: gang, x: 100, gy: 246, pose: run, dir: 1, n: 5, spread: [74, 102], move: {x1: 190, t0: 0.5, t1: 1.9}}
+          - {who: leung, x: 112, gy: 246, pose: run, dir: 1, move: {x1: 220, t0: 0.4, t1: 1.8}}
+        fx: {westDust: {a: 0.7}}
+  - kind: screen            # 32. C Li Yao sits sweating, then jumps and wails
+    place: куча сброса
+    speaker: li_yao
+    text: "Чтоб ты провалился, Толстяк! Мой процессор!"
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 2, pose: wail, mood: shout, dir: 1, cx: 104, y0: 92, gy: 262, seat: false, wailT: {word: "провалился", shift: -0.2}}
+  - kind: screen            # 33. C fist up (half of it is a trim candidate)
+    place: куча сброса
+    speaker: li_yao
+    text: "Верну всё с процентами!"
+    visual:
+      template: closeup
+      params: {who: liyao, zoom: 3, pose: fist, mood: grin, dir: 1}
+  - kind: screen            # 34. G: goggles to the neck, rubs hands, licks lips, runs at a new heap; dust and lights on the west horizon; music stops on «Дикий Волк»
+    place: новая куча
+    speaker: li_yao
+    text: "Скорее! Дикий Волк хуже Толстяка."
+    sheet_t: {word: "Толстяка", edge: end}
+    sfx:
+      - {sound: "single deep dramatic hit, low boom", at: {word: "Дикий"}, level: 10, music_stop: true}
+    visual:
+      template: graveyard
+      params:
+        crop: {zoom: 3, cx: 68, y0: 150}   # closer: Li Yao big, the dust wall and lamps behind him; the last 1.5 s are held (hold_sec)
+        people: [{who: liyao, x: 56, gy: 246, pose: hustle, dir: 1, rubT: {word: "Скорее", edge: end}, runT: {word: "Волк", shift: 0.2}, move: {x1: 76}}]
+        fx: {westDust: {a: 0.9, lights: true}}

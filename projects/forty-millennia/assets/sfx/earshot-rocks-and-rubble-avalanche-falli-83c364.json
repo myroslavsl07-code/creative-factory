@@ -1,0 +1,11 @@
+{
+  "sound": "rocks and rubble avalanche, falling stones",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-rocks-and-rubble-avalanche-falli-83c364.wav: recipe/rocks_tumbling (3.59 s, peak at 0.82 s, -14 LUFS, clean) [recipe]",
+    "built from: break/rock (scattered 14 to 2 a second over 3 s); step/gravel (scattered 40 to 4 a second over 3.2 s); rumble/quake",
+    "built from parts by the cookbook recipe rocks_tumbling: no design of the catalogue is this sound; `earshot recipe rocks_tumbling` prints the recipe to change; the nearest designs: break/rock, waves/rocks, waves/pebbles (sound=<id>)"
+  ]
+}

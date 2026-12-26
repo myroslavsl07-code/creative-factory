@@ -1,0 +1,5 @@
+template: sky
+scenes:
+  25: {params: {mode: glyphs, ships: 2, view: ring, hatchT: [90, 90, 90], wc: [[108, 160]]}}
+  26: {params: {mode: glyphs, ships: 3, view: belly, wc: [[106, 150]], hatchT: [{word: "воздухе", edge: end}, {word: "воздухе", edge: end, shift: 0.5}, {word: "воздухе", edge: end, shift: 1.0}]}}
+notes: "glyphs: view ring (close glyph ring) / belly (low, hatches mid-frame). Scene 11 horizon needs no change: ships now fade/rise in from the smoke over the first ~4 s."

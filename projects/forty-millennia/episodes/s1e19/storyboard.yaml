@@ -1,0 +1,2313 @@
+id: s1e19
+title: Семь процентов
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts: ['57', '31', '71', '44', '19', '7']
+season:
+  day: 57–31
+  top_line: Он думает, что мертвец погиб
+  corner: серая ладонь без числа, четыре пальца серые
+  cover_scene: 20
+  new_art: ['палата, где меняется погода за окном', 'экран силы, который падает', коридор с выбитыми дверями и мёртвыми бабочками, голос за железной дверью]
+  caption: Вчера за него дрались университеты
+  est_sec: 61
+  note: Койка, прибор, Ли Яо и ржавый меч у ног койки, как пёс, во всех сценах палаты стоят на одном месте, меняются только посетители и погода за окном.
+scenes:
+- kind: screen
+  place: airship
+  text: Вчера за него дрались университеты.
+  voice_direct: Quick, dry, with a bitter little smile.
+  look: Общий. Рубка корабля. Профессора в мантиях дерутся по-настоящему, клубком, над клубком летают шапки и очки. Се Тинсянь выползает наверх и прижимает к груди портрет Ли Яо.
+  sfx:
+  - {sound: small crowd of professors shouts and quarrels, level: 9.0}
+  visual:
+    template: stage2
+    shot: fight
+    params:
+      season:
+        lines: ['ОН ДУМАЕТ,', ЧТО МЕРТВЕЦ ПОГИБ]
+        icon:
+          k: palm
+          dead: [1, 1, 1, 1, 0]
+          deadc: grey
+      place: airship_deck
+      cam:
+      - - 0
+        - {x: 132, y: 182, z: 1.2}
+      - - 0.04
+        - {x: 134, y: 178, z: 1.32}
+        - 2.2
+      cast:
+      - {id: liyao, as: pic, portrait: screens.0, emo: grin, pk: 0.9, px: 66}
+      - id: xie_tingxian
+        as: se
+        way:
+        - [0, 122, 306]
+        - [0.42, 122, 278]
+        gait: fly
+        s: 0.3
+        dir: 1
+        pose: kneel+hugp19N+hugp19F
+        hold: portrait19
+        holdHand: F
+        holdS: 0.86
+        emo: rage
+        look: cam
+        ord: 20
+        noshadow: 1
+        emos:
+        - [0.45, delight, 0.12]
+        poses:
+        - - {word: университеты, shift: -0.12}
+          - kneel+hugp19N+upF2
+          - 0.24
+      - id: vetprof_a
+        as: a
+        x: 66
+        gy: 316
+        s: 0.29
+        dir: 1
+        pose: choke
+        emo: rage
+        look: se
+        ord: 26
+        acts:
+        - - 0.62
+          - cross
+          - at: [112, 226]
+            star: 0
+        - - 1.5
+          - hook
+          - at: [112, 226]
+            star: 0
+      - id: prof_c
+        as: c
+        x: 226
+        gy: 316
+        s: 0.29
+        dir: -1
+        pose: pull
+        emo: shout
+        look: se
+        ord: 26
+        acts:
+        - - 1.02
+          - jab
+          - at: [164, 222]
+            star: 0
+        - - 1.9
+          - cross
+          - at: [160, 226]
+            star: 0
+      props:
+      - {k: brawl, x: 134, y: 316, s: 0.36, w: 280, h: 400, puffs: 60, ord: 18}
+      - {k: brawl, x: 134, y: 322, s: 0.36, w: 290, h: 250, puffs: 50, ord: 24}
+      - k: gradcap
+        s: 0.3
+        ord: 30
+        way:
+        - [0, 74, 160, 0.4]
+        - [0.5, 60, 104, -0.7]
+        - [1.15, 34, 250, -2.4]
+        arc: 30
+      - k: gradcap
+        s: 0.3
+        ord: 30
+        c: '#5b3f8e'
+        fromT: 0.7
+        way:
+        - [0.7, 176, 200, 0]
+        - [1.4, 216, 118, 2.2]
+        - [2.2, 250, 260, 4]
+        arc: 26
+      - k: specs
+        s: 0.34
+        ord: 30
+        way:
+        - [0, 190, 190, -0.4]
+        - [0.7, 214, 126, 1.2]
+        - [1.4, 236, 262, 3]
+        arc: 30
+- kind: screen
+  place: ward
+  text: Сегодня у него семь процентов.
+  voice_direct: Quiet, the smile is gone, a full stop.
+  voice_level: -1.0
+  pause_after: 0.4
+  look: 'Общий. Больничная койка по центру, Ли Яо спит. Крупнее всего круглый прибор «СИЛА» над ней: стрелка падает 71, 44, 19, на слове «семь» останавливается на 7. Лампы вокруг гаснут.'
+  sfx:
+  - {sound: heart monitor beeps slow down, level: 9.0}
+  - sound: power counter runs and an error buzz
+    at: {word: семь, shift: -0.02}
+    level: 9.0
+  visual:
+    template: stage2
+    shot: seven
+    params:
+      place: ward_r
+      cam:
+      - - 0
+        - {x: 118, y: 189, z: 1.3}
+      - - 0.04
+        - {x: 117, y: 188, z: 1.33}
+        - 1.2
+      - - {word: семь, shift: -0.14}
+        - {x: 114, y: 176, z: 1.47}
+        - 0.24
+      - - {word: процентов, shift: 0.35}
+        - {x: 116, y: 184, z: 1.36}
+        - 0.6
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 98
+        gy: 256
+        s: 0.2
+        dir: 1
+        pose: bed
+        emo: sleep
+        noshadow: 1
+        ord: 1
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+      props:
+      - {k: pic, img: ward_sick, ord: 2}
+      - {k: shirma19, x: 259, y: 306, s: 0.24, ord: 3}
+      - {k: chair19, x: 207, y: 306, s: 0.24, flip: 1, ord: 4, jacket: 1}
+      - k: sword
+        name: sword
+        s: 0.17
+        glow: 0.2
+        ord: 5
+        way:
+        - [0, 160, 300, 0.04]
+        - [0.9, 160, 300, 0.07]
+        - [1.8, 160, 300, 0.03]
+        - [2.8, 160, 300, 0.07]
+        - [4, 160, 300, 0.04]
+      fx:
+      - k: dark19
+        z: back
+        v:
+        - [0, 0]
+        - [0.26, 0]
+        - [0.36, 0.16]
+        - [0.52, 0.16]
+        - [0.62, 0.32]
+        - - {word: семь, shift: -0.06}
+          - 0.32
+        - - {word: семь, shift: 0.06}
+          - 0.5
+      - k: dev19
+        x: 112
+        y: 119
+        r: 25
+        v:
+        - [0, 0.71]
+        - [0.24, 0.71]
+        - [0.34, 0.44, o]
+        - [0.5, 0.44]
+        - [0.6, 0.19, o]
+        - - {word: семь, shift: -0.06}
+          - 0.19
+        - - {word: семь, shift: 0.05}
+          - 0.07
+          - o
+        z: back
+        to: [61, 238]
+        fall:
+        - 0.26
+        - 0.52
+        - {word: семь, shift: -0.02}
+- kind: screen
+  place: ward
+  speaker: se
+  text: Он мой! Он мой! Ой.
+  voice_direct: Sings with love, still fighting for him, sees the number, and the love switches off in one syllable.
+  pause_after: 0.5
+  look: Общий. Огромный букет уже стоит в вазе у койки. Профессор Се поднимает глаза на прибор и на слове «Ой» тянет букет обратно. За окном дождь.
+  sfx:
+  - sound: flowers pulled out of a vase, water drips, comic
+    at: {word: Ой, shift: 0.02}
+    level: 9.0
+  visual:
+    template: stage2
+    shot: se
+    params:
+      place: ward_r
+      cam:
+      - - 0
+        - {x: 126, y: 204, z: 1.14}
+      - - 1.55
+        - {x: 118, y: 190, z: 1.36}
+        - 0.35
+      - - {word: Ой, shift: 0.02}
+        - {x: 142, y: 200, z: 1.2}
+        - 0.3
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 98
+        gy: 256
+        s: 0.2
+        dir: 1
+        pose: bed
+        emo: sleep
+        noshadow: 1
+        ord: 1
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+      - id: xie_tingxian
+        as: se
+        way:
+        - [0, 132, 318]
+        - - {word: Ой, shift: -0.16}
+          - 132
+          - 318
+        - - {word: Ой, shift: 0.1}
+          - 153
+          - 318
+        - - {word: Ой, shift: 0.52}
+          - 153
+          - 319
+        - - {word: Ой, shift: 1.1}
+          - 218
+          - 320
+        dir: -1
+        dirs:
+        - [0, -1]
+        - - {word: Ой, shift: -0.12}
+          - 1
+          - 0.2
+        pose: kneel+spread
+        emo: delight
+        look:
+        - [0, ly]
+        - - {word: мой, shift: 0.18, nth: 2}
+          - [-0.3, -1]
+        - - {word: Ой, shift: 0.0}
+          - fwd
+        - - {word: Ой, shift: 0.55}
+          - cam
+        poses:
+        - [0.2, kneel+hugN+hugF, 0.22]
+        - [1.12, kneel+spread, 0.2]
+        - - {word: мой, shift: 0.12, nth: 2}
+          - kneel+gasp
+          - 0.22
+        - - {word: Ой, shift: -0.14}
+          - stand+takeN19
+          - 0.24
+        - - {word: Ой, shift: 0.14}
+          - stand+liftN19
+          - 0.16
+        - - {word: Ой, shift: 0.46}
+          - stand+hugp19N+underarm19F
+          - 0.2
+        emos:
+        - - {word: мой, shift: 0.16, nth: 2}
+          - shock
+          - 0.1
+        - - {word: Ой, shift: 0.24}
+          - worry
+          - 0.12
+        holds:
+        - - {word: Ой, shift: 0.12}
+          - bouqup19
+          - N
+        holdS: 0.62
+      props:
+      - {k: pic, img: ward_sick, ord: 2}
+      - {k: shirma19, x: 259, y: 306, s: 0.24, ord: 3}
+      - {k: chair19, x: 207, y: 306, s: 0.24, flip: 1, ord: 4, jacket: 1}
+      - k: sword
+        name: sword
+        s: 0.17
+        glow: 0.2
+        ord: 5
+        way:
+        - [0, 160, 300, 0.04]
+        - [0.9, 160, 300, 0.07]
+        - [1.8, 160, 300, 0.03]
+        - [2.8, 160, 300, 0.07]
+        - [4, 160, 300, 0.04]
+      - k: vase19
+        x: 183
+        y: 243
+        s: 0.27
+        ord: 4.2
+        wob: {word: Ой, shift: 0.1}
+      - k: bouquet19
+        x: 183
+        y: 212
+        s: 0.17
+        ord: 4.1
+        untilT: {word: Ой, shift: 0.12}
+      fx:
+      - {k: win19, m: rain, z: back}
+      - k: dev19
+        x: 112
+        y: 119
+        r: 25
+        v: 0.07
+        z: back
+        to: [61, 238]
+- kind: screen
+  place: ward
+  speaker: se
+  text: Простите. Ошибся палатой.
+  voice_direct: A polite whisper, already behind the door.
+  voice_level: -1.0
+  look: Средний. Дверь закрывается, цветок застрял в щели. Рука просовывается и забирает и его.
+  sfx:
+  - {sound: 'door closes softly, a squeak, comic', at: 0.62, level: 11.0}
+  visual:
+    template: stage2
+    shot: door
+    params:
+      place: ward_r
+      cam:
+      - - 0
+        - {x: 137, y: 221, z: 1.02}
+      - - 1.0
+        - {x: 152, y: 226, z: 1.32}
+        - 0.5
+      blur: 2.5
+      fg: false
+      cast:
+      - id: xie_tingxian
+        as: se
+        way:
+        - [0, 158, 470]
+        - [0.7, 164, 471]
+        - [1.1, 178, 474]
+        s: 0.5
+        dir: -1
+        pose: stand+hugp19N+underarm19F
+        hold: bouquet19
+        holdHand: F
+        holdS: 0.55
+        emo: worry
+        look: cam
+        ord: 10
+        noshadow: 1
+        untilT: 1.3
+        emos:
+        - [0.4, shame, 0.1]
+        acts:
+        - [0.62, bow]
+      props:
+      - {k: door19b, x: 0, y: 0, s: 1, ord: 2}
+      - k: door19f
+        x: 0
+        y: 0
+        s: 1
+        ord: 20
+        open:
+        - [0, 0.86]
+        - [0.42, 0.84]
+        - [1.12, 0.025, i]
+        - [1.52, 0.025]
+        - [1.62, 0.13]
+        - [2.3, 0.13]
+        - [2.4, 0.0, i]
+      - {k: stuck19, x: 176, y: 236, s: 0.5, t: 1.1, w: 1.3, take: 2.32, ord: 30}
+      - k: steal19
+        edge: 188
+        y: 236
+        t: [1.62, 2.18, 2.32]
+        ord: 31
+      fx:
+      - {k: petals19, x: 172, y: 236, t: 2.36, h: 84, n: 6}
+- kind: screen
+  place: ward
+  speaker: anchor
+  text: Очнулся? Нет? Тогда всё, ребята.
+  voice_direct: Bright journalist voice, a second later businesslike and empty.
+  look: 'Общий. Ведущий с мохнатым микрофоном суёт его спящему ко рту, ждёт секунду, машет камере: сворачиваемся. За окном ночь и дождь.'
+  sfx:
+  - sound: camera cables rolled up, footsteps leave
+    at: {word: всё, shift: 0.1}
+    level: 12.0
+  visual:
+    template: stage2
+    shot: news
+    params:
+      place: ward_r
+      cam:
+      - - 0
+        - {x: 106, y: 190, z: 1.36}
+      - - 0.04
+        - {x: 106, y: 191, z: 1.4}
+        - 1.6
+      - - {word: всё, shift: -0.1}
+        - {x: 126, y: 203, z: 1.12}
+        - 0.34
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 98
+        gy: 256
+        s: 0.2
+        dir: 1
+        pose: bed
+        emo: sleep
+        noshadow: 1
+        ord: 1
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+      - id: anchor
+        as: an
+        way:
+        - [0, 106, 318]
+        - [1.0, 106, 318]
+        - [1.36, 124, 318]
+        - - {word: ребята, shift: -0.05}
+          - 124
+          - 318
+        - - {word: ребята, shift: 0.8}
+          - 214
+          - 321
+        dir: -1
+        dirs:
+        - [0, -1]
+        - - {word: ребята, shift: -0.12}
+          - 1
+          - 0.2
+        pose: squat+miclipN
+        emo: grin
+        look:
+        - [0, ly]
+        - - {word: Нет, shift: 0.2}
+          - cam
+        - - {word: Тогда}
+          - cam
+        poses:
+        - - {word: Нет, shift: -0.16}
+          - stand+micN
+          - 0.3
+        - - {word: Тогда, shift: -0.1}
+          - stand+micN+waveF
+          - 0.2
+        - - {word: ребята, shift: 0.0}
+          - stand+micN
+          - 0.25
+        emos:
+        - - {word: Нет, shift: 0.0}
+          - suspect
+          - 0.12
+        - - {word: Тогда, shift: -0.12}
+          - tired
+          - 0.1
+      props:
+      - {k: pic, img: ward_sick, ord: 2}
+      - {k: shirma19, x: 259, y: 306, s: 0.24, ord: 3}
+      - {k: chair19, x: 207, y: 306, s: 0.24, flip: 1, ord: 4, jacket: 1}
+      - k: sword
+        name: sword
+        s: 0.17
+        glow: 0.2
+        ord: 5
+        way:
+        - [0, 160, 300, 0.04]
+        - [0.9, 160, 300, 0.07]
+        - [1.8, 160, 300, 0.03]
+        - [2.8, 160, 300, 0.07]
+        - [4, 160, 300, 0.04]
+      - k: tvcam19
+        x: 212
+        y: 316
+        'off': {word: всё, shift: 0.2}
+        ord: 960
+      fx:
+      - {k: win19, m: night, z: back}
+      - k: dev19
+        x: 112
+        y: 119
+        r: 25
+        v: 0.07
+        z: back
+        to: [61, 238]
+      - k: beam19
+        from: [96, 268]
+        to: [46, 238]
+        r: 20
+        'off': {word: всё, shift: 0.2}
+- kind: screen
+  place: ward
+  text: Военные принесли ему знак. Инвалид войны.
+  voice_direct: Lower, no irony, a cold fact.
+  voice_level: -1.0
+  look: 'Деталь: рука в чёрной перчатке кладёт на подушку круглый стальной знак со сломанным мечом. Он тяжело вдавливается в ткань.'
+  sfx:
+  - {sound: 'heavy slow footsteps, floor trembles', at: 0.0, level: 12.0}
+  - sound: heavy metal badge put down
+    at: {word: знак, shift: 0.0}
+    level: 9.0
+  visual:
+    template: stage2
+    shot: vets
+    params:
+      place: ward_r
+      cam:
+      - - 0
+        - {x: 128, y: 206, z: 1.12}
+      - - 0.04
+        - {x: 124, y: 202, z: 1.2}
+        - 1.2
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 98
+        gy: 256
+        s: 0.2
+        dir: 1
+        pose: bed
+        emo: sleep
+        noshadow: 1
+        ord: 1
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+      - id: vet_b
+        as: o0
+        way:
+        - [0, 270, 312]
+        - [0.98, 148, 312]
+        s: 0.245
+        dir: -1
+        pose: stand
+        emo: sad
+        look: ly
+        seed: 3
+        ord: 20
+        gait: walk
+      - id: vet_b
+        as: o1
+        way:
+        - [0, 314, 318]
+        - [1.1099999999999999, 182, 318]
+        s: 0.26
+        dir: -1
+        pose: stand
+        emo: sad
+        look: ly
+        seed: 14
+        ord: 21
+        gait: walk
+      - id: vet_b
+        as: o2
+        way:
+        - [0, 359, 324]
+        - [1.24, 217, 324]
+        s: 0.275
+        dir: -1
+        pose: stand
+        emo: sad
+        look: ly
+        seed: 29
+        ord: 22
+        gait: walk
+      props:
+      - {k: pic, img: ward_sick, ord: 2}
+      - {k: shirma19, x: 259, y: 306, s: 0.24, ord: 3}
+      - {k: chair19, x: 207, y: 306, s: 0.24, flip: 1, ord: 4, jacket: 1}
+      - k: sword
+        name: sword
+        s: 0.17
+        glow: 0.2
+        ord: 5
+        way:
+        - [0, 160, 300, 0.04]
+        - [0.9, 160, 300, 0.07]
+        - [1.8, 160, 300, 0.03]
+        - [2.8, 160, 300, 0.07]
+        - [4, 160, 300, 0.04]
+      fx:
+      - {k: win19, m: rain, z: back}
+      - k: dev19
+        x: 112
+        y: 119
+        r: 25
+        v: 0.07
+        z: back
+        to: [61, 238]
+      then:
+      - at: {word: знак, shift: -0.5}
+        place: ward_r
+        cam:
+        - - 0
+          - {x: 135, y: 221, z: 1.0}
+        - - {word: знак, shift: 0.05}
+          - {x: 124, y: 236, z: 1.22}
+          - 0.7
+        blur: 2.5
+        fg: false
+        cast:
+        - id: liyao_hosp
+          as: ly
+          x: 356
+          gy: 300
+          s: 1.0
+          dir: 1
+          pose: bed
+          emo: sleep
+          noshadow: 1
+          ord: 5
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+        props:
+        - k: pillow19
+          x: 0
+          y: 0
+          s: 1
+          t: {word: знак}
+          ord: 2
+        - k: badge19
+          t: {word: знак}
+          ord: 30
+      - at: {word: Инвалид, shift: -0.14}
+        place: ward_r
+        cam:
+        - - 0
+          - {x: 133, y: 200, z: 1.16}
+        - - {word: Инвалид, shift: -0.12}
+          - {x: 134, y: 197, z: 1.22}
+          - 1.6
+        cast:
+        - id: liyao_hosp
+          as: ly
+          x: 98
+          gy: 256
+          s: 0.2
+          dir: 1
+          pose: bed
+          emo: sleep
+          noshadow: 1
+          ord: 1
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+        - id: vet_b
+          as: o0
+          x: 148
+          gy: 312
+          s: 0.245
+          dir: -1
+          pose: stand
+          emo: sad
+          look: ly
+          seed: 3
+          ord: 20
+          poses:
+          - - {word: войны, shift: -0.16}
+            - stand+saluteF191+hangN
+            - 0.16
+        - id: vet_b
+          as: o1
+          x: 182
+          gy: 318
+          s: 0.26
+          dir: -1
+          pose: stand
+          emo: sad
+          look: ly
+          seed: 14
+          ord: 21
+          poses:
+          - - {word: войны, shift: -0.13}
+            - stand+saluteF191+hangN
+            - 0.16
+        - id: vet_b
+          as: o2
+          x: 217
+          gy: 324
+          s: 0.275
+          dir: -1
+          pose: stand
+          emo: sad
+          look: ly
+          seed: 29
+          ord: 22
+          poses:
+          - - {word: войны, shift: -0.1}
+            - stand+saluteF191+hangN
+            - 0.16
+        props:
+        - {k: pic, img: ward_sick, ord: 2}
+        - {k: shirma19, x: 259, y: 306, s: 0.24, ord: 3}
+        - {k: chair19, x: 207, y: 306, s: 0.24, flip: 1, ord: 4, jacket: 1}
+        - k: sword
+          name: sword
+          s: 0.17
+          glow: 0.2
+          ord: 5
+          way:
+          - [0, 160, 300, 0.04]
+          - [0.9, 160, 300, 0.07]
+          - [1.8, 160, 300, 0.03]
+          - [2.8, 160, 300, 0.07]
+          - [4, 160, 300, 0.04]
+        - {k: badge, x: 62, y: 248, s: 0.24, ord: 3.5}
+        fx:
+        - {k: win19, m: rain, z: back}
+        - k: dev19
+          x: 112
+          y: 119
+          r: 25
+          v: 0.07
+          z: back
+          to: [61, 238]
+- kind: screen
+  place: ward
+  speaker: wei_te
+  text: Поправляйтесь. Десять костей подождут.
+  voice_direct: Extremely low, polite, sincerely wishes him well.
+  look: Общий. Вэй Те бочком протискивается в дверь, косяк трещит. Он кладёт на тумбочку один апельсин, в его пальцах апельсин как горошина. За окном туман.
+  sfx:
+  - {sound: 'heavy slow footsteps, floor trembles', level: 12.0}
+  - {sound: 'wooden chair cracks under a giant, comic', at: 0.3, level: 11.0}
+  visual:
+    template: stage2
+    shot: giant
+    params:
+      place: ward_r
+      cam:
+      - - 0
+        - {x: 137, y: 221, z: 1.02}
+      - - 0.05
+        - {x: 140, y: 212, z: 1.12}
+        - 1.1
+      blur: 2.5
+      fg: false
+      cast:
+      - id: wei_te
+        as: wt
+        way:
+        - [0, 120, 690]
+        - [0.34, 138, 690]
+        - [0.7, 134, 692]
+        - [1.1, 142, 690]
+        gait: fly
+        s: 0.8
+        dir: 1
+        pose: stand
+        emo: grit
+        look: cam
+        ord: 10
+        noshadow: 1
+        emos:
+        - [0.16, smile, 0.14]
+      props:
+      - {k: door19b, x: 0, y: 0, s: 1, ord: 2}
+      - {k: door19f, x: 0, y: 0, s: 1, ord: 20, open: 1.0, crack: 0.34, bulge: 1}
+      - {k: fingers19, x: 192, y: 214, ord: 30, t: 0.04, crack: 0.34}
+      fx:
+      - {k: dust, x: 196, y: 120, t: 0.36, w: 40}
+      then:
+      - at: {word: Десять, shift: -0.12}
+        place: ward_r
+        bgzoom: 1
+        cam:
+        - - 0
+          - {x: 184, y: 208, z: 1.62}
+        - - {word: Десять, shift: -0.1}
+          - {x: 182, y: 212, z: 1.8}
+          - 1.4
+        cast:
+        - id: liyao_hosp
+          as: ly
+          x: 98
+          gy: 256
+          s: 0.2
+          dir: 1
+          pose: bed
+          emo: sleep
+          noshadow: 1
+          ord: 1
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+        - id: wei_te
+          as: wt
+          x: 238
+          gy: 312
+          s: 0.27
+          dir: -1
+          pose: bow+noteF19
+          emo: smile
+          look:
+          - [0, down]
+          - - {word: подождут, shift: 0.1}
+            - ly
+          ord: 20
+          holds:
+          - [0, apple19, F]
+          - - {word: костей, shift: 0.2}
+            - null
+          poses:
+          - - {word: костей, shift: 0.32}
+            - nodbow
+            - 0.4
+        props:
+        - {k: pic, img: ward_sick, ord: 2}
+        - {k: shirma19, x: 259, y: 306, s: 0.24, ord: 3}
+        - k: sword
+          name: sword
+          s: 0.17
+          glow: 0.2
+          ord: 5
+          way:
+          - [0, 160, 300, 0.04]
+          - [0.9, 160, 300, 0.07]
+          - [1.8, 160, 300, 0.03]
+          - [2.8, 160, 300, 0.07]
+          - [4, 160, 300, 0.04]
+        - k: apple
+          x: 184
+          y: 243
+          s: 0.42
+          ord: 30
+          fromT: {word: костей, shift: 0.2}
+        fx:
+        - {k: win19, m: fog, z: back}
+- kind: screen
+  place: ward
+  speaker: zheng
+  text: Страховка не покрыла. Я покрыл.
+  voice_direct: Sleepy and gruff, hides the feeling, speaks to a man who cannot hear.
+  look: Средний. Чжэн слева кладёт на тумбочку больничный счёт, на нём большая печать «ОПЛАЧЕНО», и поправляет Ли Яо подушку. За окном первый снег.
+  sfx:
+  - sound: a stamp hits paper
+    at: {word: Я, shift: 0.02}
+    level: 11.0
+  visual:
+    template: stage2
+    shot: bill
+    params:
+      place: ward_r
+      cam:
+      - - 0
+        - {x: 124, y: 204, z: 1.2}
+      - - 0.04
+        - {x: 108, y: 200, z: 1.32}
+        - 1.3
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 98
+        gy: 256
+        s: 0.2
+        dir: 1
+        pose: bed
+        emo: sleep
+        noshadow: 1
+        ord: 1
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+      - id: zheng_dongming
+        as: zh
+        way:
+        - [0, 214, 318]
+        - [0.1, 212, 318]
+        - [1.04, 137, 318]
+        dir: -1
+        pose: bow+quiltN+quiltF
+        emo: tired
+        look: ly
+        ord: 20
+      props:
+      - {k: pic, img: ward_sick, ord: 2}
+      - {k: shirma19, x: 259, y: 306, s: 0.24, ord: 3}
+      - {k: chair19, x: 207, y: 306, s: 0.24, flip: 1, ord: 4, jacket: 1}
+      - k: sword
+        name: sword
+        s: 0.17
+        glow: 0.2
+        ord: 5
+        way:
+        - [0, 160, 300, 0.04]
+        - [0.9, 160, 300, 0.07]
+        - [1.8, 160, 300, 0.03]
+        - [2.8, 160, 300, 0.07]
+        - [4, 160, 300, 0.04]
+      - {k: quilt19, x: 166, y: 284, s: 0.2, who: zh, ord: 3}
+      fx:
+      - {k: win19, m: snow, z: back, sill: 1}
+      - k: dev19
+        x: 112
+        y: 119
+        r: 25
+        v: 0.07
+        z: back
+        to: [61, 238]
+      then:
+      - at: {word: Я, shift: -0.52}
+        place: ward_r
+        cam:
+        - - 0
+          - {x: 135, y: 221, z: 1.0}
+        - - {word: Я, shift: 0.02}
+          - {x: 135, y: 214, z: 1.1}
+          - 0.12
+        - - {word: Я, shift: 0.2}
+          - {x: 135, y: 212, z: 1.16}
+          - 1.0
+        blur: 2.5
+        fg: false
+        cast:
+        - id: liyao_hosp
+          as: ly
+          x: 98
+          gy: 256
+          s: 0.2
+          dir: 1
+          pose: bed
+          emo: sleep
+          noshadow: 1
+          ord: 1
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+          soft: 0.7
+        props:
+        - {k: pic, img: ward_sick, ord: 2, soft: 0.7}
+        - k: bill19
+          in0: {word: Я, shift: -0.54}
+          t: {word: Я, shift: 0.02}
+          ord: 950
+- kind: screen
+  place: ward
+  text: Ушли все. Осталась одна.
+  voice_stress: Ушл+и вс+е. Ост+алась одн+а.
+  voice_direct: Warm, quiet, a pause before «Осталась одна».
+  voice_level: -1.0
+  look: Общий. Тот же план ночью, снег за окном. На стуле в углу справа, где весь ролик висела чья-то красная куртка, сидит Дин Линдан, колени к подбородку. Рядом гора пустых коробок от курицы.
+  sfx:
+  - {sound: 'soft music box melody, old memory', level: 12.0}
+  visual:
+    template: stage2
+    shot: night
+    params:
+      place: ward_r
+      cam:
+      - - 0
+        - {x: 127, y: 211, z: 1.06}
+      - - 0.04
+        - {x: 130, y: 211, z: 1.1}
+        - 1.2
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 98
+        gy: 256
+        s: 0.2
+        dir: 1
+        pose: bed
+        emo: sleep
+        noshadow: 1
+        ord: 1
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+      - id: ding_lingdang
+        as: d
+        x: 213
+        gy: 304
+        s: 0.24
+        dir: -1
+        pose: lookup19
+        emo: sad
+        look:
+        - [0, ly]
+        - - {word: одна, shift: 0.0}
+          - down
+        - - {word: одна, shift: 0.62}
+          - ly
+        ord: 6
+        noshadow: 1
+        acts:
+        - - 0
+          - chairknees
+          - {dur: 9}
+        poses:
+        - - {word: одна, shift: -0.05}
+          - hugknee19
+          - 0.3
+      - id: wei_te
+        as: g0
+        way:
+        - [0, 60, 452]
+        - [0.95, 390, 452]
+        s: 0.46
+        dir: 1
+        pose: stand
+        emo: calm
+        silh: '#070a2c'
+        noshadow: 1
+        ord: 960
+        gait: walk
+        untilT: 1.2
+      - id: vet_b
+        as: g1
+        way:
+        - [0, -10, 460]
+        - [1.01, 320, 460]
+        s: 0.5
+        dir: 1
+        pose: stand
+        emo: calm
+        silh: '#070a2c'
+        noshadow: 1
+        ord: 961
+        gait: walk
+        untilT: 1.2
+      - id: xie_tingxian
+        as: g2
+        way:
+        - [0, 142, 468]
+        - [1.0699999999999998, 472, 468]
+        s: 0.5
+        dir: 1
+        pose: stand
+        emo: calm
+        silh: '#070a2c'
+        noshadow: 1
+        ord: 962
+        gait: walk
+        untilT: 1.2
+      props:
+      - {k: pic, img: ward_sick, ord: 2}
+      - {k: shirma19, x: 259, y: 306, s: 0.24, ord: 3}
+      - {k: chair19, x: 207, y: 306, s: 0.24, flip: 1, ord: 4}
+      - k: sword
+        name: sword
+        s: 0.17
+        glow: 0.2
+        ord: 5
+        way:
+        - [0, 160, 300, 0.04]
+        - [0.9, 160, 300, 0.07]
+        - [1.8, 160, 300, 0.03]
+        - [2.8, 160, 300, 0.07]
+        - [4, 160, 300, 0.04]
+      - {k: boxes19, x: 232, y: 316, s: 0.23, ord: 8}
+      - {k: boxes19, x: 172, y: 314, s: 0.2, ord: 9, n: 2}
+      - k: bucket19r
+        s: 0.2
+        ord: 10
+        fromT: 0.8
+        way:
+        - [0.8, 214, 268, 0]
+        - [1.02, 196, 306, -1.7]
+        - [1.14, 189, 300, -2.6]
+        - [1.26, 183, 309, -3.6]
+        - [1.9, 158, 312, -7.4]
+        - [2.2, 155, 312, -7.8]
+      fx:
+      - {k: win19, m: nightsnow, z: back, sill: 1}
+      - k: dev19
+        x: 112
+        y: 119
+        r: 25
+        v: 0.07
+        z: back
+        to: [61, 238]
+      then:
+      - at: {word: Осталась, shift: -0.1}
+        place: ward_r
+        cam:
+        - - 0
+          - {x: 186, y: 214, z: 1.66}
+        - - {word: Осталась, shift: -0.06}
+          - {x: 184, y: 217, z: 1.84}
+          - 1.4
+        cast:
+        - id: liyao_hosp
+          as: ly
+          x: 98
+          gy: 256
+          s: 0.2
+          dir: 1
+          pose: bed
+          emo: sleep
+          noshadow: 1
+          ord: 1
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+        - id: ding_lingdang
+          as: d
+          x: 213
+          gy: 304
+          s: 0.24
+          dir: -1
+          pose: lookup19
+          emo: sad
+          look:
+          - [0, ly]
+          - - {word: одна, shift: 0.0}
+            - down
+          - - {word: одна, shift: 0.62}
+            - ly
+          ord: 6
+          noshadow: 1
+          acts:
+          - - 0
+            - chairknees
+            - {dur: 9}
+          poses:
+          - - {word: одна, shift: -0.05}
+            - hugknee19
+            - 0.3
+        props:
+        - {k: pic, img: ward_sick, ord: 2}
+        - {k: shirma19, x: 259, y: 306, s: 0.24, ord: 3}
+        - {k: chair19, x: 207, y: 306, s: 0.24, flip: 1, ord: 4}
+        - k: sword
+          name: sword
+          s: 0.17
+          glow: 0.2
+          ord: 5
+          way:
+          - [0, 160, 300, 0.04]
+          - [0.9, 160, 300, 0.07]
+          - [1.8, 160, 300, 0.03]
+          - [2.8, 160, 300, 0.07]
+          - [4, 160, 300, 0.04]
+        - {k: boxes19, x: 232, y: 316, s: 0.23, ord: 8}
+        - {k: boxes19, x: 172, y: 314, s: 0.2, ord: 9, n: 2}
+        - k: bucket19r
+          s: 0.2
+          ord: 10
+          fromT: 0.8
+          way:
+          - [0.8, 214, 268, 0]
+          - [1.02, 196, 306, -1.7]
+          - [1.14, 189, 300, -2.6]
+          - [1.26, 183, 309, -3.6]
+          - [1.9, 158, 312, -7.4]
+          - [2.2, 155, 312, -7.8]
+        fx:
+        - {k: win19, m: nightsnow, sill: 1, z: back}
+- kind: screen
+  place: ward
+  speaker: ding
+  text: Двадцать пятая ночь. Просыпайся, Ли Яо.
+  voice_direct: Tired, tender, teases to keep from crying.
+  voice_level: -1.0
+  look: Крупно. Дин Линдан сидит у койки и держит его правую руку, четыре пальца серые. На слове «Яо» белый мизинец вздрагивает.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at: {word: Яо, shift: 0.02}
+    level: 9.0
+  visual:
+    template: stage2
+    shot: hand
+    params:
+      place: ward_r
+      blur: 2
+      fg: false
+      cam:
+      - - 0
+        - {x: 152, y: 232, z: 1.34}
+      - - 0.04
+        - {x: 152, y: 232, z: 1.4}
+        - 1.9
+      - - 1.98
+        - {x: 142, y: 220, z: 1.72}
+        - 0.4
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 168
+        gy: 300
+        s: 0.42
+        dir: 1
+        pose: half19
+        emo: sleep
+        noshadow: 1
+        ord: 10
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+      - id: ding_lingdang
+        as: d
+        x: 236
+        gy: 396
+        s: 0.42
+        dir: -1
+        pose: lean19
+        emo: sad
+        look: ly
+        ord: 30
+        noshadow: 1
+        poses:
+        - [0.9, leandeep19, 0.5]
+        - [1.55, lean19, 0.14]
+        - [1.95, leandeep19+wave19N, 0.3]
+        - [2.85, lean19, 0.3]
+        emos:
+        - [0.8, sleep, 0.2]
+        - [1.5, tired, 0.08]
+        - [2.0, hope, 0.2]
+        - [2.8, sad, 0.2]
+        holds:
+        - [1.9, drum19, L]
+        - [3.0, null]
+        holdS: 0.66
+      props:
+      - {k: bed19b, x: 168, y: 300, s: 0.42, ord: 5}
+      - {k: bed19f, x: 168, y: 300, s: 0.42, ord: 20}
+      fx:
+      - {k: win19, m: nightsnow, sill: 1, z: back}
+      then:
+      - at: 3.14
+        place: ward_r
+        cam:
+        - - 0
+          - {x: 135, y: 221, z: 1.0}
+        - - 3.2
+          - {x: 146, y: 236, z: 1.12}
+          - 1.5
+        - - {word: Яо, shift: -0.04}
+          - {x: 158, y: 250, z: 1.5}
+          - 0.2
+        blur: 2.5
+        fg: false
+        cast: []
+        props:
+        - k: hands19
+          t0: 3.14
+          t: {word: Яо, shift: 0.02}
+          ord: 950
+        fx:
+        - {k: win19, m: nightsnow, sill: 1, z: back}
+- kind: screen
+  place: ward
+  speaker: ding
+  text: Кто из вас проснулся?
+  voice_direct: Barely breathes, afraid of the answer.
+  voice_level: whisper
+  pause_after: 0.4
+  look: Крупно. Она наклоняется вплотную к его лицу. Ли Яо открывает глаза. Оба моргают одновременно.
+  visual:
+    template: stage2
+    shot: wake
+    params:
+      place: ward_r
+      blur: 2
+      fg: false
+      cam:
+      - - 0
+        - {x: 114, y: 206, z: 2.5}
+      - - 0.04
+        - {x: 112, y: 206, z: 2.8}
+        - 1.6
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 168
+        gy: 300
+        s: 0.42
+        dir: 1
+        pose: half19
+        emo: sleep
+        noshadow: 1
+        ord: 10
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        openAt: [0.72, 0.72]
+        look:
+        - [0, fwd]
+        - [0.8, d]
+        emos:
+        - [0.72, calm, 0.1]
+        - [1.36, sleep, 0.06]
+        - [1.48, calm, 0.07]
+      - id: ding_lingdang
+        as: d
+        x: 212
+        gy: 396
+        s: 0.42
+        dir: -1
+        pose: leandeep19
+        emo: fear
+        look: ly
+        ord: 30
+        noshadow: 1
+        emos:
+        - [0.8, hope, 0.12]
+        - [1.36, sleep, 0.06]
+        - [1.48, hope, 0.07]
+      props:
+      - {k: bed19b, x: 168, y: 300, s: 0.42, ord: 5}
+      - {k: bed19f, x: 168, y: 300, s: 0.42, ord: 20}
+      fx:
+      - {k: win19, m: nightsnow, sill: 1, z: back}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Дед?..
+  voice_direct: Hoarse, first word after twenty five days, looks for the voice inside.
+  voice_level: -2.0
+  pause_after: 0.6
+  look: Крупно. Ли Яо смотрит не на неё, а себе за плечо. Там пустая подушка.
+  visual:
+    template: stage2
+    shot: ded
+    params:
+      place: ward_r
+      blur: 2
+      fg: false
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {dx: 10}
+      - - 0.5
+        - close:ly
+        - 0.4
+        - io
+        - {dx: 62, dy: 10}
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 168
+        gy: 300
+        s: 0.42
+        dir: 1
+        pose: half19
+        emo: hope
+        noshadow: 1
+        ord: 10
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        look:
+        - [0, fwd]
+        - [0.16, back]
+        emos:
+        - [0.72, worry, 0.2]
+      - id: master
+        as: gh
+        s: 0.4
+        pose: stand
+        emo: calm
+        look: ly
+        ghost: {a: 0.34}
+        air: 1
+        noshadow: 1
+        ord: 4
+        gest: 0
+        x: 118
+        gy: 455
+        dir: -1
+        out: [0.5, 0.4]
+      props:
+      - {k: bed19b, x: 168, y: 300, s: 0.42, ord: 5}
+      - {k: bed19f, x: 168, y: 300, s: 0.42, ord: 20}
+      fx:
+      - {k: win19, m: nightsnow, sill: 1, z: back}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Дед, подъём! У меня семь процентов!
+  voice_direct: Forces himself to be cheerful, the last word begs.
+  voice_level: 1.0
+  look: Средний. Ли Яо сел на койке и показывает большим пальцем левой руки на экран, где горит 7. Дин Линдан отворачивается.
+  sfx:
+  - sound: broken gadget clicks, no power, comic
+    at: {word: процентов, shift: 0.1}
+    level: 13.0
+  visual:
+    template: stage2
+    shot: up
+    params:
+      place: ward_r
+      blur: 2
+      fg: false
+      cam:
+      - - 0
+        - {x: 150, y: 216, z: 1.3}
+      - - {word: У, shift: -0.1}
+        - {x: 156, y: 204, z: 1.42}
+        - 0.35
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 168
+        gy: 300
+        s: 0.42
+        dir: 1
+        pose: half19
+        emo: brave19
+        noshadow: 1
+        ord: 10
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        look:
+        - [0, cam]
+        - - {word: семь, shift: -0.1}
+          - [0.5, -0.7]
+        poses:
+        - - {word: подъём, shift: -0.2}
+          - up19
+          - 0.26
+        - - {word: У, shift: -0.05}
+          - up19+thumbF191
+          - 0.24
+      - id: ding_lingdang
+        as: d
+        x: 246
+        gy: 396
+        s: 0.42
+        dir: -1
+        pose: lean19
+        emo: hope
+        look: ly
+        ord: 30
+        noshadow: 1
+        emos:
+        - - {word: У}
+          - sad
+          - 0.2
+        poses:
+        - - {word: семь, shift: 0.0}
+          - leandeep19
+          - 0.35
+      props:
+      - {k: bed19b, x: 168, y: 300, s: 0.42, ord: 5}
+      - {k: bed19f, x: 168, y: 300, s: 0.42, ord: 20}
+      fx:
+      - {k: win19, m: nightsnow, sill: 1, z: back}
+      - {k: dev19, x: 214, y: 126, r: 17, v: 0.07, z: back}
+      then:
+      - at: {word: процентов, shift: -0.05}
+        place: ward_r
+        blur: 2
+        fg: false
+        cam:
+        - - 0
+          - {x: 170, y: 201, z: 1.42}
+        - - {word: процентов, shift: 0.0}
+          - {x: 174, y: 204, z: 1.52}
+          - 1.2
+        cast:
+        - id: liyao_hosp
+          as: ly
+          x: 168
+          gy: 300
+          s: 0.42
+          dir: 1
+          pose: up19+thumbF191
+          emo: brave19
+          noshadow: 1
+          ord: 10
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+          look: d
+          poses:
+          - - {word: процентов, shift: 0.45}
+            - up19
+            - 0.5
+        - id: ding_lingdang
+          as: d
+          x: 190
+          gy: 440
+          s: 0.52
+          dir: 1
+          pose: turn19
+          emo: sad
+          look: down
+          ord: 40
+          noshadow: 1
+          emos:
+          - - {word: процентов, shift: 0.3}
+            - sleep
+            - 0.3
+        props:
+        - {k: bed19b, x: 168, y: 300, s: 0.42, ord: 5}
+        - {k: bed19f, x: 168, y: 300, s: 0.42, ord: 20}
+        fx:
+        - {k: win19, m: nightsnow, sill: 1, z: back}
+        - {k: dev19, x: 214, y: 126, r: 17, v: 0.07, z: back}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: У твоей табуретки больше! Ну? Ругайся!
+  voice_direct: Offers him his favourite joke, begs to be scolded, the smile trembles.
+  pause_after: 0.7
+  look: Крупно. Улыбка Ли Яо держится секунду и сползает.
+  sfx:
+  - sound: wooden stool falls far away, empty echo
+    at: {word: больше, shift: 0.1}
+    level: 11.0
+  visual:
+    template: stage2
+    shot: smile
+    params:
+      place: ward_r
+      blur: 2
+      fg: false
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {dx: 40}
+      - - 0.05
+        - close:ly
+        - 1.6
+        - io
+        - {dx: 40, k: 1.05}
+      cast:
+      - id: liyao_hosp
+        as: ly
+        x: 168
+        gy: 300
+        s: 0.42
+        dir: 1
+        pose: up19
+        emo: brave19
+        noshadow: 1
+        ord: 10
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        look: back
+        emos:
+        - - {word: больше, shift: 0.0}
+          - laugh
+          - 0.1
+        - - {word: больше, shift: 0.55}
+          - brave19
+          - 0.12
+      props:
+      - {k: bed19b, x: 168, y: 300, s: 0.42, ord: 5}
+      - {k: bed19f, x: 168, y: 300, s: 0.42, ord: 20}
+      fx:
+      - {k: win19, m: nightsnow, sill: 1, z: back}
+      then:
+      - at: {word: табуретки, shift: -0.06}
+        place: ward_r
+        bgzoom: 1
+        cam:
+        - - 0
+          - {x: 203, y: 250, z: 1.72}
+        - - {word: табуретки, shift: -0.04}
+          - {x: 203, y: 252, z: 2.0}
+          - 0.9
+        cast: []
+        props:
+        - {k: chair19, x: 207, y: 306, s: 0.27, flip: 1, ord: 4}
+        fx:
+        - k: dev19
+          x: 196
+          y: 198
+          r: 15
+          z: back
+          to: [199, 262]
+          v:
+          - [0, 0.03]
+          - - {word: табуретки, shift: 0.02}
+            - 0.03
+          - - {word: табуретки, shift: 0.26}
+            - 0.09
+            - o
+      - at: {word: больше, shift: -0.06}
+        place: ward_r
+        blur: 2
+        fg: false
+        cam:
+        - - 0
+          - close:ly
+          - 0
+          - io
+          - {dx: 40}
+        - - {word: больше, shift: -0.05}
+          - close:ly
+          - 0.9
+          - io
+          - {dx: 40, k: 1.06}
+        cast:
+        - id: liyao_hosp
+          as: ly
+          x: 168
+          gy: 300
+          s: 0.42
+          dir: 1
+          pose: up19
+          emo: laugh
+          noshadow: 1
+          ord: 10
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+          look: back
+          emos:
+          - - {word: больше, shift: 0.62}
+            - brave19
+            - 0.12
+        props:
+        - {k: bed19b, x: 168, y: 300, s: 0.42, ord: 5}
+        - {k: bed19f, x: 168, y: 300, s: 0.42, ord: 20}
+        fx:
+        - {k: win19, m: nightsnow, sill: 1, z: back}
+      - at: {word: Ну, shift: -0.14}
+        place: ward_r
+        blur: 2
+        fg: false
+        cam:
+        - - 0
+          - {x: 112, y: 214, z: 1.35}
+        - - {word: Ну, shift: -0.1}
+          - {x: 108, y: 212, z: 1.42}
+          - 0.6
+        cast:
+        - id: liyao_hosp
+          as: ly
+          x: 168
+          gy: 300
+          s: 0.42
+          dir: 1
+          pose: up19+openN
+          emo: brave19
+          noshadow: 1
+          ord: 10
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+          look: fwd
+        - id: master
+          as: gh
+          s: 0.4
+          pose: stand
+          emo: calm
+          look: ly
+          ghost: {a: 0.34}
+          air: 1
+          noshadow: 1
+          ord: 4
+          gest: 0
+          x: 196
+          gy: 412
+          dir: -1
+          out:
+          - {word: Ну, shift: 0.06}
+          - 0.34
+        props:
+        - {k: bed19b, x: 168, y: 300, s: 0.42, ord: 5}
+        - {k: bed19f, x: 168, y: 300, s: 0.42, ord: 20}
+        fx:
+        - {k: win19, m: nightsnow, sill: 1, z: back}
+      - at: {word: Ругайся, shift: -0.12}
+        place: ward_r
+        blur: 2
+        fg: false
+        cam:
+        - [0, 'face:ly']
+        - - {word: Ругайся}
+          - face:ly
+          - 1.4
+          - io
+          - {k: 1.08}
+        cast:
+        - id: liyao_hosp
+          as: ly
+          x: 168
+          gy: 300
+          s: 0.42
+          dir: 1
+          pose: up19
+          emo: brave19
+          noshadow: 1
+          ord: 10
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+          look:
+          - [0, back]
+          - - {word: Ругайся, shift: 0.9}
+            - down
+          emos:
+          - - {word: Ругайся, shift: 0.72}
+            - worry
+            - 0.45
+          - - {word: Ругайся, shift: 1.12}
+            - sad
+            - 0.3
+        props:
+        - {k: bed19b, x: 168, y: 300, s: 0.42, ord: 5}
+        - {k: bed19f, x: 168, y: 300, s: 0.42, ord: 20}
+        fx:
+        - {k: win19, m: nightsnow, sill: 1, z: back}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Дед! Эй, квартирант!
+  voice_direct: Calls into an empty house, the echo answers.
+  voice_level: 1.0
+  look: Общий. Коридор в голове. Двери сорваны с петель и лежат вповалку. Ли Яо в больничной пижаме бежит вглубь по осколкам.
+  sfx:
+  - {sound: 'bare feet run in a long empty corridor, echo', level: 8.0}
+  visual:
+    template: stage2
+    shot: run
+    params:
+      place: corridor_broken
+      cam:
+      - - 0
+        - {x: 135, y: 216, z: 1.1}
+      - - 0.05
+        - {x: 133, y: 214, z: 1.34}
+        - 2.2
+      cast:
+      - id: liyao_hosp
+        as: ly
+        s: 0.3
+        dir: 1
+        ord: 20
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        way:
+        - [0, -14, 322]
+        - [0.92, 122, 322]
+        gait: run
+        dirs:
+        - [0, 1]
+        - - {word: Эй, shift: 0.22}
+          - -1
+          - 0.22
+        emo: shout
+        look: fwd
+        poses:
+        - [0.98, stand+mouthN, 0.2]
+        - - {word: Эй, shift: 0.2}
+          - stand+wideF
+          - 0.2
+        - - {word: квартирант, shift: 0.1}
+          - stand+mouthN
+          - 0.2
+      fx:
+      - {k: slot, x: 135, y: 265, w: 64, h: 2, z: back}
+      - k: moths19
+        z: back
+        box: [-10, 290, 280, 420]
+        n: 70
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Ты где?..
+  voice_direct: Slows down, quieter, an answer is already at his feet.
+  voice_level: -1.0
+  look: 'Деталь: на полу стоит старая лампа, голубой огонь еле тлеет. Вокруг неё сотни мёртвых серых бабочек.'
+  sfx:
+  - {sound: 'one tiny pair of wings, a single chime', level: 12.0}
+  visual:
+    template: stage2
+    shot: lampfloor
+    params:
+      place: corridor_broken
+      bgzoom: 1
+      cam:
+      - - 0
+        - {x: 132, y: 296, z: 2.3}
+      - - 0.04
+        - {x: 134, y: 299, z: 2.55}
+        - 0.9
+      cast:
+      - id: liyao_hosp
+        as: ly
+        s: 0.27
+        dir: 1
+        ord: 20
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        way:
+        - [0, 62, 316]
+        - [0.3, 86, 318]
+        pose: stand
+        emo: worry
+        look: down
+      props:
+      - {k: lamp19, x: 140, y: 308, s: 0.32, ord: 400}
+      fx:
+      - k: moths19
+        z: back
+        box: [60, 286, 214, 352]
+        n: 90
+        s0: 3
+        s1: 6
+        hole:
+        - [137, 314, 14]
+        - [88, 318, 15]
+        stir: 0.3
+      - {k: bigmoths19, t: 0.34}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Швабра, ты деда не видела?
+  voice_direct: Quiet, tries to joke with the only one who is left, and the joke does not hold.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Общий. Ли Яо с лампой стоит у пустого проёма, под ногами валяется табличка «ДРУЗЬЯ». Внутри голая кладовка и одна швабра в углу.
+  sfx:
+  - {sound: slow old footsteps in a long empty corridor, level: 11.0}
+  - {sound: 'wooden stool bonk, comic', at: 2.12, level: 13.0}
+  visual:
+    template: stage2
+    shot: closet
+    params:
+      place: corridor_broken
+      cam:
+      - - 0
+        - {x: 138, y: 228, z: 1.16}
+      - - 0.04
+        - {x: 128, y: 231, z: 1.32}
+        - 1.9
+      cast:
+      - id: liyao_hosp
+        as: ly
+        s: 0.27
+        dir: -1
+        ord: 20
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        way:
+        - [0, 204, 300]
+        - [0.34, 184, 300]
+        pose: stand+lampupN
+        hold: lamp19
+        holdHand: L
+        emo: worry
+        look:
+        - [0, fwd]
+        - - {word: видела, shift: 0.1}
+          - down
+        poses:
+        - - {word: видела, shift: 0.25}
+          - slump+lampupN
+          - 0.4
+        emos:
+        - [0.15, hope, 0.15]
+        - - {word: видела, shift: 0.35}
+          - sad
+          - 0.25
+      props:
+      - {k: closet19, x: 86, y: 288, s: 0.32, ord: 4, 'no': 1.36, slip: 1.9}
+      - {k: plate19, x: 140, y: 306, s: 0.24, ord: 6}
+      fx:
+      - k: moths19
+        z: back
+        box: [-10, 290, 280, 420]
+        n: 60
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Выходи. Я больше не буду ругаться.
+  voice_direct: Like a child who calls a cat, a lump in the throat.
+  voice_level: -2.0
+  talk: true
+  look: Крупно. Свет лампы на лице. По щеке течёт слеза, он её не замечает.
+  visual:
+    template: stage2
+    shot: tear
+    params:
+      place: corridor_broken
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {dx: 12}
+      - - 0.05
+        - close:ly
+        - 3.0
+        - io
+        - {dx: 12, k: 1.12}
+      cast:
+      - id: liyao_hosp
+        as: ly
+        s: 0.27
+        dir: 1
+        ord: 20
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        x: 120
+        pose: stand+lampupN
+        hold: lamp19
+        holdHand: R
+        emo: worry
+        look:
+        - - 0
+          - [0.7, -0.1]
+        - - 0.75
+          - [0.05, 0.25]
+        - - {word: Я, shift: 0.0}
+          - [0.2, 0.5]
+        - - {word: ругаться, shift: 0.1}
+          - [0.3, 0.2]
+        emos:
+        - - {word: Я, shift: -0.1}
+          - sad
+          - 0.3
+      fx:
+      - k: tear19
+        at: ly.eyes
+        t: {word: больше, shift: -0.1}
+        r: 11.3
+        dur: 1.6
+        follow: 1
+- kind: screen
+  place: corridor
+  text: Уцелела только одна дверь.
+  voice_direct: A breath of cold, the mystery is back.
+  voice_level: -1.0
+  look: Общий, главная точка коридора. Железная дверь стоит целая, на ней ни царапины. Из щели внизу белый свет. Перед ней маленькая фигурка в пижаме.
+  sfx:
+  - {sound: 'deep calm low swell, held breath', level: 10.0}
+  visual:
+    template: stage2
+    shot: onlydoor
+    params:
+      place: corridor_broken
+      bgzoom: 1
+      cam:
+      - - 0
+        - {x: 135, y: 214, z: 1.3}
+      - - 0.05
+        - {x: 137, y: 206, z: 1.86}
+        - 2.3
+      cast:
+      - id: liyao_hosp
+        as: ly
+        s: 0.19
+        dir: back
+        ord: 20
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        x: 101
+        gy: 334
+        pose: stand
+        emo: calm
+        look: fwd
+      props:
+      - {k: lamp19, x: 168, y: 322, s: 0.21, ord: 500}
+      fx:
+      - {k: breath19, x: 135, y: 265, w: 64, z: back}
+      - {k: slot, x: 135, y: 265, w: 64, h: 2, z: back}
+      - k: moths19
+        z: back
+        box: [-10, 276, 280, 420]
+        n: 150
+        stir: 1.2
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Хоть ты что-нибудь скажи.
+  voice_direct: Speaks to the door, no hope, tired to death.
+  voice_level: -2.0
+  pause_after: 0.9
+  look: 'Общий, главный кадр. Ли Яо сел к двери спиной, лампа рядом, вокруг мёртвые бабочки. Затылком легонько стучит в железо: раз, два.'
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    at: {word: скажи, shift: 0.05, edge: end}
+    level: 8.0
+  visual:
+    template: stage2
+    shot: iron
+    params:
+      place: corridor_broken
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 226, z: 1.0}
+      - - 0.05
+        - {x: 131, y: 246, z: 1.5}
+        - 1.9
+      cast:
+      - id: liyao_hosp
+        as: ly
+        s: 0.36
+        dir: front
+        ord: 20
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        x: 118
+        gy: 326
+        pose: sit
+        emo: tired
+        look:
+        - [0, down]
+        - [0.3, up]
+        acts:
+        - - {word: скажи, shift: 0.1, edge: end}
+          - headknock
+        - - {word: скажи, shift: 0.44, edge: end}
+          - headknock
+      props:
+      - {k: lamp19, x: 206, y: 300, s: 0.42, ord: 30}
+      - {k: knees19, x: 121, y: 336, s: 0.36, ord: 26, hands: 1}
+      fx:
+      - {k: iron19, z: back}
+      - {k: slot, x: 135, y: 300, w: 146, h: 8, z: back}
+      - k: ring
+        x: 121
+        y: 196
+        t: {word: скажи, shift: 0.1, edge: end}
+        r: 26
+        dur: 0.4
+        w: 1.2
+        z: back
+      - k: ring
+        x: 121
+        y: 196
+        t: {word: скажи, shift: 0.44, edge: end}
+        r: 26
+        dur: 0.4
+        w: 1.2
+        z: back
+      - k: moths19
+        box: [-10, 308, 280, 430]
+        n: 70
+        s0: 4
+        s1: 8
+        z: back
+- kind: screen
+  place: corridor
+  speaker: double
+  text: Занято.
+  voice_direct: 'The same voice, but behind thick iron: muffled, calm, a bit annoyed, like someone in a bathroom.'
+  pause_after: 0.6
+  look: Крупно. Губы Ли Яо закрыты. Голос его, но идёт из-за двери. Глаза медленно расширяются. Огонёк в лампе вздрагивает, и звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at: {word: Занято, shift: 0.05, edge: end}
+    level: 8.0
+    music_stop: true
+  visual:
+    template: stage2
+    shot: busy
+    params:
+      place: corridor_broken
+      fg: false
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {dx: -2}
+      - - {word: Занято, shift: 0.1}
+        - close:ly
+        - 1.0
+        - io
+        - {dx: -2, k: 1.14}
+      cast:
+      - id: liyao_hosp
+        as: ly
+        s: 0.36
+        dir: 1
+        ord: 20
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        x: 112
+        gy: 322
+        pose: doorsit19
+        emo: tired
+        talk: 0
+        look:
+        - - 0
+          - [0.5, 0.2]
+        - - {word: Занято, shift: 0.12}
+          - cam
+        - - {word: Занято, shift: 0.7}
+          - back
+        emos:
+        - - {word: Занято, shift: 0.14}
+          - hush19
+          - 0.5
+        acts:
+        - - 0
+          - kneesup
+          - {dur: 9}
+      props:
+      - k: lamp19
+        x: 150
+        y: 262
+        s: 0.36
+        ord: 30
+        flinch: {word: Занято, shift: 0.06}
+      fx:
+      - {k: iron19, z: back}
+      - {k: slot, x: 135, y: 300, w: 146, h: 8, z: back}
+      - k: moths19
+        box: [-10, 308, 280, 430]
+        n: 70
+        s0: 4
+        s1: 8
+        z: back
+- kind: screen
+  place: corridor
+  speaker: double
+  text: До следующей серии. Приходите не один.
+  voice_direct: The same voice behind thick iron, muffled, calm, polite, like an office clerk at lunch.
+  look: Общий. Ли Яо отползает от двери. В щели под ней видны две тени от ног, они переступают поудобнее. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - {sound: two slow steps behind the door, at: 0.75, level: 10.0}
+  - sound: two slow steps behind the door
+    at: {word: один, shift: -0.1}
+    level: 9.0
+  visual:
+    template: stage2
+    shot: feet
+    params:
+      place: corridor_broken
+      fg: false
+      cam:
+      - - 0
+        - {x: 118, y: 228, z: 1.12}
+      - - 0.3
+        - {x: 112, y: 234, z: 1.28}
+        - 1.5
+      cast:
+      - id: liyao_hosp
+        as: ly
+        s: 0.36
+        dir: 1
+        ord: 20
+        dead:
+          v: [1, 1, 1, 1, 0, 0]
+          k: grey
+        way:
+        - [0, 96, 322]
+        - [0.12, 96, 322]
+        - [0.34, 82, 322]
+        - [0.52, 82, 322]
+        - [0.74, 66, 322]
+        - [0.92, 66, 322]
+        gait: fly
+        pose: crawl19
+        emo: fear
+        look:
+        - - 0
+          - [0.8, 0.35]
+        acts:
+        - - 0
+          - kneesup
+          - {dur: 9}
+      props:
+      - {k: lamp19, x: 222, y: 296, s: 0.42, ord: 30}
+      fx:
+      - {k: iron19, z: back}
+      - {k: slot, x: 135, y: 300, w: 146, h: 8, z: back}
+      - k: feet19
+        x: 140
+        y: 300
+        w: 146
+        come: 1.05
+        steps: []
+        z: back
+      - k: moths19
+        box: [-10, 308, 280, 430]
+        n: 70
+        s0: 4
+        s1: 8
+        z: back
+      plates:
+      - t: {word: следующей, shift: -0.1}
+        y: 72
+        lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+        size: 48
+      then:
+      - at: {word: Приходите, shift: -0.12}
+        place: corridor_broken
+        fg: false
+        plates:
+        - t: {word: следующей, shift: -0.1}
+          y: 72
+          lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+          size: 48
+        cam:
+        - - 0
+          - {x: 138, y: 304, z: 1.9}
+        - - {word: Приходите, shift: -0.1}
+          - {x: 140, y: 306, z: 2.25}
+          - 2.6
+        cast:
+        - id: liyao_hosp
+          as: ly
+          s: 0.36
+          dir: 1
+          ord: 20
+          dead:
+            v: [1, 1, 1, 1, 0, 0]
+            k: grey
+          way:
+          - [0, 52, 322]
+          - [0.35, 52, 322]
+          - [0.6, 36, 322]
+          gait: fly
+          pose: crawl19
+          emo: fear
+          look:
+          - - 0
+            - [0.8, 0.35]
+          acts:
+          - - 0
+            - kneesup
+            - {dur: 9}
+        props:
+        - k: lamp19
+          x: 206
+          y: 304
+          s: 0.42
+          ord: 30
+          flinch: {word: один, shift: 0.0}
+        fx:
+        - {k: iron19, z: back}
+        - {k: slot, x: 135, y: 300, w: 146, h: 8, z: back}
+        - k: feet19
+          x: 140
+          y: 300
+          w: 146
+          come: -1
+          steps:
+          - {word: Приходите, shift: 0.1}
+          - {word: Приходите, shift: 0.62}
+          - {word: один, shift: 0.0}
+          - {word: один, shift: 0.36}
+          - {word: один, shift: 1.1}
+          dv: [-0.1, -0.1, 0.12, 0.1, 0.06]
+          z: back
+        - k: dark19
+          v:
+          - - {word: один, shift: 0.62, edge: end}
+            - 0
+          - - {word: один, shift: 0.69, edge: end}
+            - 0.9
+          z: back
+        - k: moths19
+          box: [-10, 308, 280, 430]
+          n: 70
+          s0: 4
+          s1: 8
+          z: back

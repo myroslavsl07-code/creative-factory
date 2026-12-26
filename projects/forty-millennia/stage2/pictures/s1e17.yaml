@@ -1,0 +1,597 @@
+id: s1e17
+title: "Бери всё"
+hold_sec: 1.6
+scenes:
+  - text: "Чжэн! Не оборачивайся!"
+    speaker: li_yao
+    pause_after: 0.3
+    visual:
+      template: stage2
+      shot: eye
+      params:
+        season: {lines: ["В НЕМ ЖИВЕТ МЕРТВЕЦ", "ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА"], icon: {k: palm, dead: [1, 1, 1, 1, 0], text: "ОСТАЛОСЬ 57 ДНЕЙ"}}
+        place: glade
+        cam: [[0, {x: 138, y: 212, z: 1.04}], [0.05, {x: 141, y: 210, z: 1.1}, 1.1], [{word: "оборачивайся", shift: 0.2}, {x: 144, y: 206, z: 1.2}, 0.5, io]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 94, gy: 309, s: 0.26, dir: 1, emo: fear, look: zh, pose: stand+coverN, ord: 330}
+          - {id: liyao, as: ly, x: 133, dir: 1, emo: shout, pose: stand+stopF, poses: [[{word: "Не", shift: -0.12}, brace+pushF, 0.2], [{word: "оборачивайся", shift: 0.3}, brace+grabF, 0.2]], ord: 322}
+          - {id: zheng_dongming, as: zh, x: 218, dir: -1, emo: happy, pose: pockets, look: [[0, ly], [{word: "оборачивайся", shift: 0.12}, fwd]], poses: [[{word: "Не", shift: -0.05}, stand+askN, 0.24], [{word: "оборачивайся", shift: 0.3}, stand+hangN+hangF, 0.3]], dirs: [[{word: "оборачивайся", shift: 0.16}, away, 0.34]]}
+        props:
+          - {k: pic, img: beast_eye_open, x: 178, y: 236, s: 1.36, under: mid}
+          - {k: pic, img: beast_pupil, s: 1.36, under: mid, way: [[0, 146, 232, 0, 1.36], [0.18, 146, 232, 0, 1.36], [0.27, 172, 238, 0, 1.36], [1.4, 174, 238, 0, 1.36], [1.5, 182, 236, 0, 1.36]]}
+        fx: [{k: coldmist, at: ghost.chest, r: 78, z: mid, a: 0.8}, {k: rain, splash: 330}, {k: redlook, x: 205, y: 226, t: 0.24, r: 80, dur: 9, a: 0.5}, {k: redlook, x: 200, y: 200, t: {word: "оборачивайся", shift: 0.42}, r: 150, dur: 9}]
+    sfx:
+      - {sound: "low growl of a giant beast, very close", level: 9}
+      - {sound: "tension rises and breaks off", at: {word: "оборачивайся", shift: 0.2}, level: 11, dur: 1.4}
+  - text: "Посмотрел в этот глаз — и уже не проснёшься."
+    visual:
+      template: stage2
+      shot: ray
+      params:
+        place: glade
+        cam: [[0, {x: 140, y: 212, z: 1.04}], [0.05, {x: 134, y: 208, z: 1.12}, 1.9]]
+        cast:
+          - {id: zheng_dongming, as: zh, x: 200, gy: 318, s: 0.25, dir: away, dirs: [[0.24, 1, 0.2]], emo: calm, emos: [[0.44, emptyo], [0.62, shutsmile, 0.16]], pose: stand, acts: [[0.56, faint, {back: 1}]]}
+          - {id: pupil_a, as: p1, way: [[0, 288, 296, 0.2], [0.95, 226, 300, 0.2]], gait: run, dir: -1, emo: shout, emos: [[0.95, sleep]], acts: [[0.98, faint]]}
+          - {id: pupil_l, as: p2, way: [[0, 14, 318, 0.23], [1.32, 84, 322, 0.23]], gait: run, dir: 1, emo: shout, emos: [[1.3, sleep]], acts: [[1.36, faint]]}
+          - {id: gang_c, as: p3, way: [[0, -34, 292, 0.17], [1.66, 56, 294, 0.17]], gait: run, dir: 1, emo: shout, emos: [[1.66, sleep]], acts: [[1.7, faint]]}
+        props: [{k: pic, img: beast_lie_open, under: mid}]
+        fx: [{k: beam, from: [135, 113], to: [[0, 200, 312, 26], [0.5, 200, 312, 28], [0.92, 214, 300, 26], [1.34, 92, 320, 32], [1.68, 58, 294, 24], [2.2, 20, 300, 24]]}, {k: redlook, x: 135, y: 113, t: {word: "глаз", shift: -0.05}, r: 60, dur: 0.8, a: 0.9}, {k: rain, splash: 330}]
+        then:
+          - at: {word: "уже", shift: -0.04}
+            place: glade_n
+            load: {place: glade}
+            cam: [[0, {x: 66, y: 288, z: 2.3}], [2.08, {x: 126, y: 288, z: 2.5}, 0.5, io], [2.52, {x: 196, y: 300, z: 4.2}, 0.34, io], [2.9, {x: 197, y: 300, z: 4.7}, 0.8]]
+            cast:
+              - {id: pupil_l, as: p2, x: 104, gy: 312, s: 0.24, dir: 1, pose: lie, emo: sleep, ord: 312}
+              - {id: gang_c, as: p3, x: 176, gy: 296, s: 0.2, dir: 1, pose: lie, emo: sleep, ord: 296}
+              - {id: zheng_dongming, as: zh, x: 280, gy: 322, dir: 1, pose: lie, emo: shutsmile, ord: 330}
+            fx: [{k: zz, at: p2.head}, {k: zz, at: p3.head}, {k: zz, at: zh.head}, {k: rain, splash: 326}, {k: redsweep, scr: 1, t: 2.5, dur: 1.2, from: 290, to: -20, y: 220, a: 0.55}, {k: rainx, scr: 1, big: 2, n: 50, fromT: 2.6}]
+    sfx:
+      - {sound: "eerie low beam hum, bodies fall softly in mud", at: 0.1, level: 9}
+      - {sound: "deep calm low swell, held breath", at: {word: "не"}, level: 11, dur: 1.4}
+  - text: "Чжэн! Вставай! Ну же!"
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: shake
+      params:
+        place: glade_n
+        load: {place: glade}
+        cam: [[0, {x: 107, y: 242, z: 1.9}], [0.05, {x: 106, y: 244, z: 2.02}, 1.6], [{word: "Ну", shift: -0.16}, {x: 112, y: 226, z: 2.4}, 0.24, io]]
+        cast:
+          - {id: zheng_dongming, as: zh, x: 200, dir: 1, pose: yank0, emo: shutsmile, poses: [[0.16, yank, 0.1], [0.42, yank0, 0.16], [0.84, yank, 0.09], [1.04, yank0, 0.12], [1.18, yank, 0.09], [1.38, yank0, 0.12], [1.5, yank, 0.09], [{word: "Ну", shift: -0.12}, yank2, 0.2], [{word: "же", shift: -0.02}, yank3, 0.1], [{word: "же", shift: 0.2}, yank2, 0.16]], ord: 330}
+          - {id: liyao, as: ly, x: 72, dir: 1, pose: kneel+cr=0.92, emo: fear, look: down, armR: yankN, armL: yankF, poses: [[0.14, kneel+cr=0.50, 0.12], [0.42, kneel+cr=0.92, 0.16], [0.82, kneel+cr=0.46, 0.1], [1.04, kneel+cr=0.90, 0.12], [1.16, kneel+cr=0.46, 0.1], [1.38, kneel+cr=0.90, 0.12], [1.48, kneel+cr=0.46, 0.1], [{word: "Ну", shift: -0.12}, kneel+cr=0.66+hr=0.72, 0.2], [{word: "же", shift: -0.04}, kneel+cr=0.56+hr=0.66, 0.12]], ord: 340}
+        fx: [{k: zz, at: zh.head}, {k: rain, splash: 330}, {k: mudburst, x: 128, y: 324, t: 0.42, w: 26, n: 14, s: 0.5}, {k: mudburst, x: 128, y: 324, t: 1.06, w: 26, n: 14, s: 0.5}, {k: mudburst, x: 128, y: 324, t: 1.4, w: 26, n: 14, s: 0.5}]
+    sfx:
+      - {sound: "heartbeat, twice, very close", at: 0.3, level: 11}
+      - {sound: "heartbeat, twice, very close", at: {word: "же", shift: 0.1}, level: 9}
+  - text: "Ну, тварь. Тогда на слух."
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: tie
+      params:
+        place: glade_b
+        load: {place: glade}
+        cam: [[0, {x: 132, y: 186, z: 2.7}], [0.05, {x: 134, y: 182, z: 2.9}, 0.9]]
+        cast:
+          - {id: liyao_rip, as: ly, x: 128, dir: 1, emo: rage, look: [0.8, 0.1], pose: stand+ripN+fistF, poses: [[0.24, stand+ripoutN+fistF, 0.14]]}
+        props:
+          - {k: rip, t: 0.24, ord: 0}
+          - {k: sleeve, who: ly, from: fistR, to: hang, sag: 12, fromT: 0.24, ord: 425}
+        fx: [{k: shards, at: ly.shoulderL, t: 0.24, n: 16, s: 0.3, v: 60, dur: 0.6, c: "#cdd9f4"}, {k: redsweep, scr: 1, t: 0.1, dur: 1.4, from: 300, to: -30, y: 200, a: 0.55}, {k: rainx, scr: 1, big: 1.8, n: 60}]
+        then:
+          - at: {word: "Тогда", shift: -0.08}
+            place: glade_b
+            load: {place: glade}
+            cam: [[0, "close:ly", 0, io, {k: 0.80, dy: 8, dx: 10}], [1.0, "close:ly", 0.9, io, {k: 0.92, dy: 8, dx: 10}]]
+            cast:
+              - {id: liyao_t, as: ly, x: 128, dir: 1, emo: grit, pose: stand+liftN+liftF, poses: [[1.16, stand+tieN+tieF, 0.14]], look: [0.8, 0], acts: [[{word: "слух", shift: 0.02}, nod]], emos: [[{word: "слух", shift: 0.2}, evil]]}
+            props:
+              - {k: sleeve, who: ly, from: fistR, to: fistL, sag: [[0.9, 34], [1.12, 4]], untilT: 1.18, ord: 425}
+              - {k: blind, who: ly, tail: mouth, pull: {word: "слух"}, ord: 420, fromT: 1.18}
+            fx: [{k: rainx, scr: 1, big: 2, n: 60}, {k: redlook, x: 175, y: 150, t: 1.3, r: 80, dur: 2, a: 0.5}]
+    sfx:
+      - {sound: "cloth torn", at: 0.2, level: 12}
+      - {sound: "sword hilt caught in a hand, quick whoosh rising", at: {word: "слух"}, level: 9}
+  - text: "Левее. Прыгай! Ещё левее!"
+    speaker: master
+    visual:
+      template: stage2
+      shot: climb
+      params:
+        place: glade
+        cam: [[0, {x: 132, y: 222, z: 1.12}], [0.05, {x: 118, y: 224, z: 1.18}, 0.8]]
+        cast:
+          - {id: liyao_t, as: ly, gait: run, dir: -1, emo: grit, way: [[-0.3, 226, 324, 0.25], [0, 184, 324, 0.25], [0.32, 142, 324, 0.25]], ord: 330, untilT: 0.3199}
+          - {id: liyao_t, as: l2, air: 1, dir: -1, emo: grit, pose: leapR, way: [[0.3, 142, 324, 0.25], [0.58, 108, 284, 0.25], [0.86, 78, 324, 0.25], [1.1, 74, 324, 0.25]], poses: [[0.84, squat+tuckN+wideF, 0.12]], ord: 331, fromT: 0.32}
+          - {id: master, as: ghost, ghost: true, air: 1, dir: -1, emo: shout, pose: aim, way: [[0, 92, 318, 0.23], [0.4, 82, 314, 0.23], [1.1, 78, 312, 0.23]], out: [0.40, 0.14], ord: 300}
+        props:
+          - {k: pic, img: beast_up_open, x: 232, y: 262, s: 0.98, under: mid, way: [[0, 230, 256], [0.5, 234, 250], [0.68, 220, 268]], rot: [[0, 0.02], [0.5, -0.06, 0.16]]}
+          - {k: pic, img: beast_hand, s: 1.0, rot: 0.9, ord: 340, way: [[0, 262, 60], [0.44, 270, 40], [0.68, 196, 300], [1.1, 196, 300]]}
+          - {k: blind, who: ly, ord: 332, untilT: 0.3199}
+          - {k: blind, who: l2, ord: 333, fromT: 0.32}
+        fx: [{k: mudburst, x: 160, y: 326, t: 0.68, w: 100, n: 56}, {k: dust, x: 164, y: 326, t: 0.68, w: 100}, {k: mudburst, x: 70, y: 326, t: 0.86, w: 36, n: 18, s: 0.7}, {k: rain, splash: 330}]
+        then:
+          - at: {word: "Прыгай", shift: -0.08}
+            place: jungle_night
+            fg: false
+            cam: [[0, {x: 160, y: 262, z: 1.0}], [1.06, {x: 146, y: 220, z: 1.1}, 0.8, io], [1.62, {x: 104, y: 122, z: 1.1}, 0.5, io]]
+            cast:
+              - {id: liyao_t, as: l1, air: 1, dir: -1, emo: grit, pose: leapR, way: [[1.0, 286, 420, 0.26], [1.2, 250, 316, 0.26], [1.4, 214, 312, 0.26]], untilT: 1.3999, ord: 420}
+              - {id: liyao_t, as: ly, gait: run, dir: -1, emo: grit, way: [[1.3, 230, 322, 0.26], [1.4, 214, 312, 0.26], [2.18, 132, 257, 0.26]], fromT: 1.4, untilT: 2.1599, ord: 420}
+              - {id: liyao_t, as: l2, air: 1, dir: -1, dirs: [[2.86, 1, 0.2]], emo: grit, pose: leapR, way: [[2.1, 140, 262, 0.26], [2.34, 112, 262, 0.26], [2.6, 88, 252, 0.26], [3.3, 86, 250, 0.26]], poses: [[2.56, squat+tuckN+wideF, 0.12], [2.86, brace+cockN+aheadF, 0.24]], fromT: 2.16, ord: 420}
+              - {id: master, as: ghost, ghost: true, air: 1, dir: -1, emo: shout, pose: aim, way: [[1.0, 166, 262, 0.2], [1.9, 128, 236, 0.2]], out: [1.72, 0.14], ord: 390}
+              - {id: master, as: gh2, ghost: true, talk: 1, dir: -1, emo: shout, pose: aim, poses: [[2.5, stand+pointN, 0.2], [2.9, aim, 0.2]], x: 48, gy: 302, s: 0.2, in: [1.8, 0.14], ord: 430}
+            props:
+              - {k: furhill, p: [[-30, 196], [60, 214], [170, 276], [300, 372]], ord: 400}
+              - {k: pic, img: beast_hand, s: 0.9, rot: 0.5, ord: 428, way: [[1.0, 330, -60], [2.02, 320, 20], [2.26, 200, 214], [2.8, 206, 208], [3.3, 330, 120]]}
+              - {k: blind, who: l1, ord: 425, untilT: 1.3999}
+              - {k: blind, who: ly, ord: 425, fromT: 1.4, untilT: 2.1599}
+              - {k: blind, who: l2, ord: 425, fromT: 2.16}
+            fx: [{k: impact, x: 176, y: 290, t: 2.26, r: 24}, {k: shards, x: 186, y: 296, t: 2.26, n: 16, c: "#7f9be0"}, {k: rain}]
+    sfx:
+      - {sound: "giant paw hits the ground, mud flies", at: 0.68, level: 9}
+      - {sound: "giant paw hits the ground, mud flies", at: 2.26, level: 8}
+  - text: "А теперь куда?!"
+    speaker: li_yao
+    pause_after: 0.5
+    visual:
+      template: stage2
+      shot: swat
+      params:
+        place: glade
+        cam: [[0, {x: 135, y: 214, z: 1.02}], [0.05, {x: 137, y: 212, z: 1.1}, 0.86]]
+        cast:
+          - {id: liyao_t, as: ly, air: 1, dir: 1, emo: shout, lead: arm, pose: strike, poses: [[0.62, strike2, 0.3]], way: [[0, 84, 344, 0.25], [0.3, 104, 292, 0.27], [0.62, 118, 284, 0.29], [0.9, 122, 300, 0.3], [0.95, 122, 302, 0.3], [1.2, -170, 200, 0.26]], acts: [[0.95, hurt3]], ord: 420}
+        props:
+          - {k: pic, img: beast_eye_open, x: 160, y: 254, s: 1.2, ord: 1}
+          - {k: pic, img: beast_pupil, ord: 2, way: [[0, 142, 254, 0, 1.2], [0.4, 150, 254, 0, 1.2], [0.9, 156, 252, 0, 1.36]]}
+          - {k: pic, img: beast_hand, s: 1.15, rot: 1.57, ord: 430, way: [[0, 560, 196], [0.66, 560, 196], [0.95, 236, 202], [1.04, 206, 200], [1.42, 600, 214]]}
+          - {k: blind, who: ly, ord: 421, untilT: 0.95}
+          - {k: flutter, fromT: 0.97, way: [[0.97, 132, 142], [1.2, 116, 128], [1.8, 132, 184]], L: 62, ord: 440}
+        fx: [{k: wink2, t: 0.95, dur: 0.07}, {k: lines, x: 160, y: 236, n: 26, r: 150, z: back}, {k: impact, x: 140, y: 196, t: 0.95, r: 40, untilT: 1.12}, {k: arcs, at: ly.handR, r: 14, n: 7, untilT: 0.95}, {k: rain}]
+    sfx:
+      - {sound: "single deep dramatic hit, low boom", at: 0.95, level: 7}
+      - {sound: "body thrown through bushes and trees", at: 1.08, level: 9}
+  - text: "Одному не справиться. Попроси."
+    speaker: master
+    visual:
+      template: stage2
+      shot: mud
+      params:
+        place: glade
+        cam: [[0, {x: 135, y: 212, z: 1.1}], [0.02, {x: 135, y: 214, z: 1.14}, 0.4]]
+        cast: []
+        props:
+          - {k: pic, img: beast_eye_open, x: 160, y: 254, s: 1.2, ord: 1}
+          - {k: pic, img: beast_pupil, ord: 2, way: [[0, 156, 252, 0, 1.36], [0.08, 156, 252, 0, 1.36], [0.18, 132, 256, 0, 1.2]]}
+          - {k: flutter, way: [[-0.4, 124, 150], [0.0, 130, 176], [0.5, 118, 244]], L: 62, ord: 440}
+        fx: [{k: rain}]
+        then:
+          - at: 0.36
+            place: jungle_night
+            cam: [[0, {x: 134, y: 258, z: 1.5}], [0.42, {x: 136, y: 264, z: 1.66}, 0.5, o2], [1.0, {x: 140, y: 262, z: 1.74}, 1.0], [{word: "Попроси", shift: -0.14}, "close:ghost", 0.3, io, {k: 0.66, dx: 22, dy: -14}]]
+            cast:
+              - {id: liyao_t, as: ly, air: 1, x: 82, gy: 326, dir: 1, pose: facedown, emo: pain, way: [[0.3, -70, 200, 0.27], [0.5, 80, 326, 0.27], [0.58, 88, 326, 0.27]], shiver: [[0, 0.4]], poses: [[1.0, riseup, 0.34], [{word: "справиться", shift: 0.52}, facedown, 0.16]], ord: 340}
+              - {id: master, as: ghost, ghost: true, x: 204, gy: 322, dir: -1, pose: squatlook, emo: sad, look: ly, in: [0.7, 0.2], poses: [[{word: "Попроси", shift: -0.14}, squatlook+askN, 0.3]]}
+            fx: [{k: puddle, x: 104, y: 328, w: 84, z: back}, {k: mudburst, x: 110, y: 326, t: 0.52, w: 76, n: 44}, {k: rain, splash: 330}, {k: mudburst, x: 146, y: 326, t: {word: "справиться", shift: 0.64}, w: 40, n: 24, s: 0.8}]
+    sfx:
+      - {sound: "huge splash, ice and shrimps fly, dishes crash, comic", at: 0.52, level: 12, dur: 0.5}
+      - {sound: "ghost appears, hollow airy whoosh", at: 0.8, level: 12, dur: 1.4}
+  - text: "Нет. Я поклялся."
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: oath
+      params:
+        place: jungle_night
+        fg: false
+        blur: 1.6
+        cam: [[0, {x: 135, y: 222, z: 1}], [0.03, {x: 141, y: 218, z: 1.07}, 1.2], [1.26, {x: 146, y: 214, z: 1.24}, 0.26, io]]
+        cast:
+          - {id: liyao_t, as: ly, x: 456, gy: 346, s: 1.12, dir: -1, pose: riseup, emo: pain, look: [-0.8, 0.7], ord: 300, poses: [[0.02, riseup+oathN, 0.24], [0.66, riseup+oathhookN, 0.16], [1.22, riseup+oathfistN, 0.16]], acts: [[0.34, shake]], emos: [[0.14, grit, 0.12], [0.56, sad, 0.2], [1.2, rage, 0.16]]}
+        props: [{k: oathmem, mem: [0.54, 1.16], ord: 900}]
+        fx: [{k: rainx, scr: 1, big: 2, n: 60}, {k: mudburst, x: 60, y: 332, t: 0.04, w: 40, n: 18, s: 0.8}]
+    sfx:
+      - {sound: "a page of memory turns, soft magic whoosh", at: 0.5, level: 12}
+      - {sound: "knuckles crack, electric snap of a fist", at: 1.28, level: 10}
+  - text: "Куда?! Без приказа?!"
+    speaker: se
+    visual:
+      template: stage2
+      shot: hatch
+      params:
+        place: glade
+        cam: {x: 135, y: 221, z: 1}
+        blur: 0
+        fg: false
+        cast: []
+        props:
+          - {k: pic, img: sky_storm, x: 135, y: 240, ord: 0}
+          - {k: skyship, t: 0, x: 135, y: 200, s: 1, ord: 5}
+        fx: [{k: bolt, x0: 40, y0: -10, x1: 66, y1: 230, t: 0.05, g: 0.45, z: back}, {k: rain}]
+        then:
+          - at: 0.42
+            place: airship_hatch
+            sky: sky_storm
+            cam: [[0, {x: 90, y: 216, z: 1.14}], [0.47, {x: 92, y: 212, z: 1.22}, 0.7], [{word: "приказа", shift: -0.1}, {x: 114, y: 208, z: 1.32}, 0.9, io]]
+            gusts: [[0.5, 1], [1.6, 0.6], [2.4, 1]]
+            cast:
+              - {id: ding_lingdang, as: d, dir: 1, emo: grin, pose: brace+wrapN+wrapF, look: [[0, fwd], [{word: "приказа", shift: 0.1}, back], [{word: "приказа", shift: 0.7}, fwd]], way: [[0.4, 96, 314, 0.27], [0.7, 104, 312, 0.27], [2.3, 172, 294, 0.27], [2.93, 178, 292, 0.27]], ord: 310}
+              - {id: xie_tingxian, as: se, air: 1, dir: 1, emo: shock, pose: haul, emos: [[{word: "Без"}, shout]], way: [[0.4, 34, 324, 0.27], [0.7, 42, 323, 0.27], [2.3, 108, 312, 0.27], [2.93, 112, 311, 0.27]], ord: 320}
+            fx: [{k: bolt, x0: 196, y0: 84, x1: 150, y1: 262, t: 1.4, g: 0.3, z: sky}, {k: rain, z: sky, n: 160}, {k: skid, who: se, t: 0.42}]
+    sfx:
+      - {sound: "wind roars in an open hatch", level: 10}
+      - {sound: "close lightning strike, sharp thunder crack", at: 0.05, level: 12, dur: 1.4}
+      - {sound: "shoes drag over wet stones, faster and faster", at: 0.6, level: 13, dur: 2.0}
+  - text: "Потом поругаете!"
+    speaker: ding
+    visual:
+      template: stage2
+      shot: leap
+      params:
+        place: airship_hatch
+        sky: sky_storm
+        cam: [[0, {x: 132, y: 208, z: 1.34}], [0.02, {x: 142, y: 206, z: 1.36}, 0.5]]
+        cast:
+          - {id: ding_top, as: d, air: 1, dir: 1, emo: laugh, pose: brace+slipN+slipF, poses: [[0.24, leapR, 0.2]], way: [[0, 178, 292, 0.27], [0.12, 180, 292, 0.27], [0.36, 200, 276, 0.24], [0.56, 224, 290, 0.2]], ord: 280}
+          - {id: xie_tingxian, as: se, air: 1, dir: 1, emo: shock, pose: haul, way: [[0, 112, 311, 0.27], [0.18, 112, 311, 0.27], [0.5, 82, 314, 0.27]], poses: [[0.2, jackethold, 0.18]], holds: [[0.26, redjacket, N]], ord: 320}
+        props: [{k: redjacket, s: 0.27, untilT: 0.26, ord: 330, way: [[0, 174, 146, 0.1, 0.27], [0.06, 172, 146, 0.2, 0.27], [0.26, 134, 176, 0.9, 0.27]]}]
+        fx: [{k: rain, z: sky, n: 160}]
+        then:
+          - at: 0.5
+            place: glade
+            fg: false
+            cam: {x: 135, y: 221, z: 1}
+            blur: 0
+            cast:
+              - {id: ding_top, as: d, air: 1, noshadow: 1, gait: fly, dir: -1, emo: laugh, wink: {word: "поругаете", shift: 0.4}, pose: fallback+salF, way: [[0.5, 118, 470, 0.5], [1.8, 128, 392, 0.29]], ord: 100}
+            props:
+              - {k: ship, t: 0.5, x: 160, y0: 176, y1: 132, ord: 5}
+              - {k: pic, img: sky_storm, ord: 0, way: [[0.5, 135, 640, 0, 2.6], [1.8, 135, 400, 0, 2.6]]}
+            fx: [{k: rush, dir: [0, -900], clouds: 0}]
+    sfx:
+      - {sound: "cloth slips out, a body falls into wind", at: 0.04, level: 9}
+  - text: "В этот раз её не удержали."
+    pause_after: 1.0
+    visual:
+      template: stage2
+      shot: comet
+      params:
+        place: glade_b
+        load: {place: glade}
+        cam: [[0, {x: 135, y: 214, z: 1.02}], [0.1, {x: 135, y: 212, z: 1.1}, 1.2], [1.34, {x: 139, y: 214, z: 1.03}, 0.6, o2]]
+        cast:
+          - {id: liyao_t, as: ly, x: 34, gy: 306, s: 0.14, dir: 1, pose: crawl, emo: shock, look: up, ord: 306}
+          - {id: zheng_dongming, as: zh, x: 78, gy: 312, s: 0.15, dir: 1, pose: lie, emo: sleep, ord: 312}
+          - {id: ding_top, as: dg, x: 164, gy: 312, s: 0.15, dir: -1, silh: 1, noshadow: 1, pose: kneel1+groundN+hipF, poses: [[1.86, stand+fistN+hipF, 0.4]], in: [1.5, 0.2], ord: 311}
+        props:
+          - {k: beast, img: beast_up_open, x: 214, y: 250, s: 0.92, under: mid, rot: [[0, 0], [0.4, -0.04, 0.6], [1.26, 0.08, 0.2]], way: [[0, 214, 250], [1.26, 214, 250], [1.46, 230, 254]], look: [[0, -0.7, 0.7], [0.34, -0.9, -0.9], [1.3, -0.8, 0.8], [1.9, -0.9, 0.5]]}
+        fx:
+          - {k: comet, t: 0.05, dur: 1.21, from: [86, -6], to: [164, 308], s: 1.25}
+          - {k: wink2, t: 1.26, dur: 0.07}
+          - {k: whitehit, t: 1.27, x: 164, y: 308, r: 84, dur: 1.4, hang: 1}
+          - {k: rainx, splash: 330, n: 260, big: 1.3, sp: [[0, 1], [1.26, 1], [1.31, 0], [1.38, 0], [1.56, -1.3], [2.63, -1.9]]}
+    sfx:
+      - {sound: "red comet falls, roar grows", at: 0.05, level: 8}
+      - {sound: "meteor impact, then all rain rises, eerie silence", at: 1.26, level: 7}
+  - text: "Привет вам обоим!"
+    speaker: ding
+    pause_after: 0.5
+    visual:
+      template: stage2
+      shot: hello
+      params:
+        place: glade_b
+        load: {place: glade}
+        cam: [[0, {x: 146, y: 236, z: 1.5}], [0.05, {x: 146, y: 222, z: 1.86}, 1.0]]
+        cast:
+          - {id: ding_top, as: d, x: 154, gy: 344, dir: -1, emo: grin, pose: guardlow, poses: [[0.3, stand+waveN+hipF, 0.24]], emos: [[{word: "Привет"}, smile]], look: [-0.9, 0.3], wink: {word: "Привет", shift: 0.16}, ord: 330}
+          - {id: zheng_dongming, as: zh, x: 60, gy: 306, s: 0.19, dir: 1, pose: lie, emo: sleep, ord: 306}
+        fx: [{k: rim, x: 154, y: 296, w: 84, back: 1, z: mid}, {k: rim, x: 154, y: 308, w: 92, z: front}, {k: vapor, at: d.handL, untilT: 0.5}, {k: vapor, at: d.handR, sd: 5}, {k: rainx, n: 160, sp: [[0, -1.2], [0.5, -0.3], [0.8, 0.5], [1.1, 1]]}]
+        then:
+          - at: {word: "обоим", shift: -0.1}
+            place: glade
+            cam: [[0, {x: 126, y: 226, z: 1.2}], [1.2, {x: 126, y: 226, z: 1.3}, 1.0]]
+            cast:
+              - {id: liyao_t, as: ly, x: 116, gy: 330, dir: 1, pose: kneelslump, emo: shock, look: [0.9, -0.3], ord: 340}
+              - {id: master, as: ghost, ghost: true, x: 76, gy: 318, dir: 1, pose: stand, emo: shock, look: [0.9, 0], acts: [[{word: "обоим", shift: 0.4}, bow, {dur: 0.8}]], ord: 322}
+              - {id: ding_top, as: d, x: 204, gy: 322, s: 0.2, dir: -1, pose: stand+waveN+hipF, emo: grin, look: [-0.9, 0], wink: 1.62, ord: 300}
+              - {id: zheng_dongming, as: zh, x: 172, gy: 314, s: 0.16, dir: 1, pose: lie, emo: sleep, ord: 314}
+            fx: [{k: rim, x: 204, y: 294, w: 46, h: 26, back: 1, soft: 1, z: mid, s: 0.6}, {k: rain, splash: 334}]
+            props: [{k: rimp, x: 204, y: 302, w: 52, h: 30, soft: 1, s: 0.6, ord: 303}]
+    sfx:
+      - {sound: "bright hopeful chord swell", at: 0.1, level: 12}
+      - {sound: "ghost appears, hollow airy whoosh", at: {word: "обоим", shift: 0.2}, level: 13, dur: 1.0}
+  - text: "Сидеть! Сидеть, я сказала!"
+    speaker: ding
+    visual:
+      template: stage2
+      shot: sit1
+      params:
+        place: glade
+        cam: [[0, {x: 140, y: 214, z: 1.06}], [0.05, {x: 144, y: 210, z: 1.12}, 0.4], [0.52, {x: 150, y: 206, z: 1.2}, 0.2, o2]]
+        cast:
+          - {id: ding_top, as: d, air: 1, dir: 1, emo: rage, pose: strike, poses: [[0.36, strike2, 0.14], [0.78, guard, 0.2]], way: [[0, 46, 356, 0.28], [0.2, 72, 326, 0.28], [0.48, 134, 278, 0.28], [0.62, 134, 280, 0.28], [0.9, 96, 322, 0.28], [1.3, 92, 322, 0.28]], ord: 420}
+        props: [{k: beast, x: 214, y: 256, s: 0.98, under: mid, imgs: [{t: -1, img: beast_up_open}, {t: 0.5, img: beast_up}, {t: 1.02, img: beast_up_open}], way: [[0, 208, 252], [0.5, 206, 252], [0.62, 244, 240], [0.95, 228, 262], [1.3, 224, 258]], rot: [[0, -0.05], [0.5, 0.30, 0.1], [0.72, 0.06, 0.4]], look: [[0, -0.9, 0.6], [1.0, -0.9, 0.8]]}]
+        fx: [{k: redhit, x: 186, y: 190, t: 0.5, r: 80}, {k: shards, x: 180, y: 196, t: 0.5, n: 14, c: "#6f8cd8"}, {k: bigtree, x: 210, y: 290, h: 240, t: 0.56, dur: 0.62, dir: -1, z: back}, {k: rain, splash: 330}]
+        then:
+          - at: 1.3
+            place: glade
+            cam: [[0, {x: 146, y: 200, z: 1.24}], [1.5, {x: 150, y: 192, z: 1.36}, 0.24, o2]]
+            cast:
+              - {id: ding_top, as: d, air: 1, dir: 1, emo: rage, pose: upper1, poses: [[1.5, upper2, 0.12]], way: [[1.3, 108, 400, 0.31], [1.4, 118, 390, 0.31], [1.54, 142, 356, 0.31], [1.76, 140, 330, 0.31], [2.0, 130, 336, 0.31]], ord: 420}
+            props: [{k: beast, x: 206, y: 330, s: 1.5, under: mid, imgs: [{t: -1, img: beast_up_open}, {t: 1.52, img: beast_up}], way: [[1.3, 204, 336], [1.5, 204, 340], [1.66, 250, 286], [2.0, 268, 292]], rot: [[1.3, -0.04], [1.5, 0.34, 0.12], [1.7, 0.2, 0.3]], look: [[0, -0.9, 0.9]]}]
+            fx: [{k: redhit, x: 176, y: 228, t: 1.52, r: 100}, {k: shards, x: 180, y: 226, t: 1.52, n: 18, c: "#6f8cd8"}, {k: rain}]
+          - at: 2.0
+            place: glade
+            cam: [[0, {x: 146, y: 218, z: 1.1}], [2.2, {x: 146, y: 228, z: 1.2}, 0.3, o2]]
+            cast:
+              - {id: ding_top, as: d, air: 1, dir: 1, emo: rage, pose: leapT+swingN+swingF, poses: [[2.06, stand+chopN+chopF, 0.1], [2.42, stand+sitN+hipF, 0.2]], emos: [[2.4, scorn]], way: [[2.0, 112, 278, 0.28], [2.12, 128, 284, 0.28], [2.24, 122, 300, 0.28], [2.36, 102, 326, 0.28], [3.0, 100, 326, 0.28]], ord: 420}
+            props: [{k: beast, x: 200, y: 246, s: 0.98, under: mid, imgs: [{t: -1, img: beast_up_open}, {t: 2.13, img: beast_up}, {t: 2.62, img: beast_up_open}], way: [[2.0, 204, 244], [2.12, 204, 244], [2.28, 200, 334], [2.38, 200, 322], [2.5, 200, 328], [3.0, 200, 328]], rot: [[2.0, 0.08], [2.12, -0.10, 0.14], [2.4, 0.02, 0.3]], look: [[0, -0.6, -0.6], [2.8, -1, -0.5]]}]
+            fx: [{k: redhit, x: 184, y: 130, t: 2.13, r: 90}, {k: dust, x: 196, y: 318, t: 2.26, w: 170, h: 44, n: 40}, {k: mudburst, x: 190, y: 322, t: 2.26, w: 130, n: 70}, {k: vapor, x: 188, y: 300, h: 26, s: 1.6, n: 14, fromT: 2.6}, {k: rain, splash: 330}]
+    sfx:
+      - {sound: "single deep dramatic hit, low boom", at: 0.5, level: 8, dur: 1.0}
+      - {sound: "single deep dramatic hit, low boom", at: 1.52, level: 8, dur: 0.7}
+      - {sound: "fist breaks a stone pillar, heavy blast, rubble", at: 2.24, level: 8}
+  - text: "Ой. Всё плывёт…"
+    speaker: ding
+    visual:
+      template: stage2
+      shot: hitray
+      params:
+        place: glade_b
+        load: {place: glade}
+        cam: [[0, "mid:d", 0, io, {dx: 14}], [{word: "Ой", shift: -0.04}, "close:d", 0.2, o2, {k: 0.86, dx: 16}]]
+        cast:
+          - {id: ding_top, as: d, x: 128, gy: 326, dir: 1, emo: scorn, pose: stand+hipN+fistF, look: [0.9, -0.3], poses: [[0.14, stand+hipN+stopF, 0.16], [0.62, stand+headN, 0.3]], emos: [[0.08, shock], [0.42, pain], [0.8, dizzyshut]], acts: [[0.16, flinch]], shiver: [[0.4, 0.3]]}
+        fx: [{k: beam, at: d.eyes, from: [240, 60], to: [[0, 0, 0, 9]], w0: 5, flat: 1, t: 0.06, n: 14}, {k: redlook, x: 140, y: 172, t: 0.08, r: 60, dur: 9, a: 0.6}, {k: rainx, scr: 1, big: 1.8, n: 60}]
+        then:
+          - at: {word: "Всё", shift: -0.04}
+            place: glade_b
+            load: {place: glade}
+            cam: [[0, {x: 132, y: 226, z: 1.3}], [1.7, {x: 132, y: 246, z: 1.5}, 0.6, io]]
+            cast:
+              - {id: ding_top, as: d, x: 122, gy: 326, dir: 1, emo: dizzyshut, pose: stand+headN+sagF, poses: [[1.3, wide+headN+sagF, 0.3], [1.72, kneel1+groundN+headF, 0.3], [2.2, fallknee, 0.3]], way: [[1.0, 122, 326, 0.27], [1.3, 134, 326, 0.27], [1.6, 118, 326, 0.27], [1.76, 122, 326, 0.27]], shiver: [[1.0, 0.4], [2.0, 1]]}
+            fx: [{k: beam, at: d.eyes, from: [262, 50], to: [[0, 0, 0, 13]], w0: 5, flat: 1, n: 16}, {k: redlook, x: 130, y: 200, t: 0.9, r: 80, dur: 9, a: 0.5}, {k: mudburst, x: 118, y: 328, t: 2.02, w: 40, n: 24, s: 0.8}, {k: rain, splash: 330}, {k: double, t: {word: "плывёт", shift: -0.1}, dur: 1.4, r: 9}]
+    sfx:
+      - {sound: "eerie low beam hum, bodies fall softly in mud", at: 0.05, level: 9}
+      - {sound: "heavy bag and body fall flat, apples roll, comic", at: 2.02, level: 9}
+  - text: "Закрой глаза! Уходи оттуда!"
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: shield
+      params:
+        place: glade
+        cam: [[0, {x: 74, y: 268, z: 2.1}], [0.05, {x: 76, y: 266, z: 2.16}, 0.7], [0.98, {x: 134, y: 222, z: 1.1}, 0.36, io], [1.4, {x: 131, y: 224, z: 1.15}, 1.0]]
+        cast:
+          - {id: liyao_t, as: ly, air: 1, dir: 1, emo: shout, look: d, pose: riseup+pressF+selfeyesN, way: [[0, 30, 318, 0.24], [0.7, 40, 318, 0.24], [1.3, 44, 318, 0.24], [2.0, 54, 318, 0.24]], poses: [[{word: "Уходи", shift: -0.12}, riseup+pressF+pointN, 0.24], [{word: "оттуда", shift: 0.2}, riseup+pressF+selfeyesN, 0.24]], ord: 340}
+          - {id: zheng_dongming, as: zh, x: 142, gy: 312, s: 0.17, dir: 1, pose: lie, emo: sleep, ord: 312}
+          - {id: ding_top, as: d, x: 178, gy: 326, s: 0.26, dir: 1, pose: fallknee, poses: [[0.34, kneel1+wideN+wideF, 0.26], [1.3, kneel1+sagN+wideF, 0.2], [1.6, kneel1+wideN+wideF, 0.2]], emo: dizzy1, emos: [[0.5, shutgrit]], ord: 330, shiver: [[0, 0.3]]}
+        props: [{k: beast, img: beast_up_open, x: 288, y: 242, s: 0.92, under: mid, rot: 0.04, look: [[0, -1, 0.7]]}]
+        fx: [{k: wedge, from: [282, 122], who: d, z: mid, fromT: 0.4}, {k: raywall, from: [282, 122], who: d, t: 0}, {k: rain, splash: 330}]
+    sfx:
+      - {sound: "eerie low beam hum, bodies fall softly in mud", level: 11}
+  - text: "Не могу. Вы сзади."
+    speaker: ding
+    visual:
+      template: stage2
+      shot: behind
+      params:
+        place: glade_b
+        load: {place: glade}
+        cam: [[0, "close:d", 0, io, {k: 0.84, dx: 34}], [0.05, "close:d", 1.1, io, {k: 0.92, dx: 38}]]
+        cast:
+          - {id: ding_top, as: d, x: 158, gy: 326, dir: 1, pose: kneel1+wideN+wideF, emo: shutgrit, emos: [[{word: "могу", shift: 0.2}, dizzyshut, 0.2]], acts: [[{word: "могу"}, shake]], shiver: [[0, 0.4]], ord: 330}
+        fx: [{k: rainx, scr: 1, big: 2, n: 70}, {k: redlook, x: 200, y: 200, t: -1, r: 60, dur: 9, a: 0.5}]
+        then:
+          - at: {word: "Вы", shift: -0.04}
+            place: glade
+            cam: [[0, {x: 122, y: 236, z: 1.42}], [1.0, {x: 118, y: 236, z: 1.5}, 1.1]]
+            cast:
+              - {id: ding_top, as: d, x: 176, gy: 336, s: 0.31, dir: 1, pose: kneel1+wideN+wideF, emo: shutsmile, look: [[1.0, fwd], [1.16, back]], ord: 336}
+              - {id: liyao_t, as: ly, x: 74, gy: 300, s: 0.19, dir: 1, pose: kneel+cr=0.3+reachN+chestF, emo: fear, look: d, ord: 300, soft: 0.5}
+              - {id: zheng_dongming, as: zh, x: 112, gy: 306, s: 0.16, dir: 1, pose: lie, emo: sleep, ord: 306, soft: 0.5}
+            fx: [{k: redlook, x: 214, y: 190, t: -1, r: 70, dur: 9, a: 0.6}, {k: rain, splash: 330}]
+    sfx:
+      - {sound: "heartbeat, twice, very close", at: {word: "сзади"}, level: 10}
+  - text: "Беги, Ли Яо. Беги, дурак."
+    speaker: ding
+    pause_after: 0.5
+    visual:
+      template: stage2
+      shot: paw
+      params:
+        place: glade
+        cam: [[0, {x: 134, y: 236, z: 1.3}], [0.1, {x: 135, y: 212, z: 1.02}, 1.9]]
+        cast:
+          - {id: ding_top, as: d, x: 128, gy: 322, s: 0.22, dir: 1, pose: kneel1+wideN+wideF, poses: [[1.0, kneel1+sagN+sagF, 0.4], [1.8, kneel1+wideN+wideF, 0.24]], emo: shutsmile, emos: [[1.0, dizzyshut], [1.8, shutgrit]], ord: 322}
+          - {id: zheng_dongming, as: zh, x: 92, gy: 314, s: 0.17, dir: 1, pose: lie, emo: sleep, ord: 314}
+          - {id: liyao_t, as: ly, x: 34, gy: 318, s: 0.2, dir: 1, pose: riseup, emo: shock, look: up, ord: 318}
+        props:
+          - {k: beast, img: beast_up_open, x: 196, y: 270, s: 0.9, under: mid, look: [[0, -0.8, 0.8]], way: [[0, 196, 270], [0.6, 196, 262], [2.4, 196, 252]]}
+          - {k: pic, img: beast_hand, ord: 200, way: [[0, 236, 262, 0, 1.06], [0.5, 236, 262, 0, 1.06], [2.3, 138, 78, 0, 1.24], [2.8, 138, 74, 0, 1.26]]}
+        fx: [{k: bolt, x0: 214, y0: -10, x1: 236, y1: 220, t: 0.7, g: 0.45, z: back}, {k: under, x: 130, y: 326, t: 1.0, dur: 1.6, r: 110, z: mid}, {k: rain, splash: 330}]
+        then:
+          - at: {word: "Ли", shift: -0.1}
+            place: glade_b
+            load: {place: glade}
+            cam: [[0, "close:d", 0, io, {k: 0.96, dx: 14}], [2.7, "close:d", 1.1, io, {k: 1.1, dx: 20}]]
+            cast:
+              - {id: ding_top, as: d, x: 140, gy: 326, dir: 1, dirs: [[2.74, -1, 0.3]], pose: kneel1+wideN+wideF, emo: shutsmile, emos: [[2.9, tender, 0.24]], look: [[0, fwd], [2.8, [-0.9, 0.5]]]}
+            fx: [{k: rainx, scr: 1, big: 2, n: 70}, {k: shade, side: 1, t: 2.7, dur: 1.4, x: 120, a: 0.5}]
+          - at: {word: "Беги", nth: 2, shift: -0.12}
+            place: glade
+            cam: [[0, {x: 136, y: 192, z: 1.24}], [3.7, {x: 138, y: 190, z: 1.32}, 1.6]]
+            cast:
+              - {id: ding_top, as: d, x: 176, gy: 312, s: 0.3, dir: -1, pose: kneel1+wideN+wideF, emo: tender, emos: [[4.3, smile, 0.3], [5.0, shutsmile, 0.2]], look: [[0, [-0.9, 0.4]]], ord: 330}
+              - {id: zheng_dongming, as: zh, x: 104, gy: 286, s: 0.13, dir: 1, pose: lie, emo: sleep, ord: 286}
+              - {id: liyao_t, as: ly, x: 62, gy: 288, s: 0.16, dir: 1, pose: riseup, emo: shock, look: d, ord: 288}
+            props: [{k: pic, img: beast_hand, ord: 430, way: [[3.6, 152, -40, 0, 1.6], [4.3, 152, -36, 0, 1.62], [5.0, 154, -24, 0, 1.68], [5.5, 154, -20, 0, 1.7]]}]
+            fx: [{k: under, x: 168, y: 316, t: 3.4, dur: 1.9, r: 130, z: mid}, {k: bolt, x0: 236, y0: 40, x1: 214, y1: 262, t: 4.2, g: 0.45, z: back}, {k: rain, splash: 330}]
+    sfx:
+      - {sound: "giant paw rises, wind pulls up", at: 0.5, level: 9}
+      - {sound: "close lightning strike, sharp thunder crack", at: 0.7, level: 15, dur: 2.0}
+      - {sound: "heartbeat, twice, very close", at: {word: "Беги", nth: 2}, level: 14}
+      - {sound: "close lightning strike, sharp thunder crack", at: 4.2, level: 18, dur: 1.2}
+  - text: "Дед! Чего ты молчишь?!"
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: silent
+      params:
+        place: glade_b
+        load: {place: glade}
+        cam: [[0, {x: 118, y: 212, z: 1.46}], [0.05, {x: 118, y: 207, z: 1.56}, 1.1]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 158, gy: 318, dir: -1, emo: sad, look: ly, pose: stand, ord: 300}
+          - {id: liyao_t, as: ly, x: 86, gy: 328, dir: 1, emo: shout, look: ghost, pose: kneel+robeN+robeF, poses: [[{word: "Чего", shift: -0.1}, kneel+cr=0.5+robeN+robeF, 0.14], [{word: "молчишь", shift: -0.12}, kneel+cr=0.2+robeN+robeF, 0.16]], emos: [[{word: "Чего"}, rage]], ord: 340}
+        fx: [{k: through, at: ly.handR, r: 15, t: 0.86, dur: 0.7, z: front}, {k: through, at: ly.handL, r: 13, t: 0.92, dur: 0.7, z: front}, {k: rain, splash: 330}]
+        then:
+          - at: {word: "молчишь", shift: 0.06}
+            place: glade_b
+            load: {place: glade}
+            cam: [[0, "face:ghost", 0, io, {k: 0.70, dy: 30}], [1.35, "face:ghost", 0.6, io, {k: 0.78, dy: 32}]]
+            cast:
+              - {id: master, as: ghost, ghost: true, x: 140, dir: -1, emo: sad, look: [-0.6, 0.7], pose: stand, stare: 1}
+            fx: [{k: rainx, scr: 1, big: 2.2, n: 80}]
+    sfx:
+      - {sound: "ghost appears, hollow airy whoosh", at: 0.9, level: 10}
+  - text: "Последнее — сердце. Попросишь — тебя не станет."
+    speaker: master
+    pause_after: 0.8
+    visual:
+      template: stage2
+      shot: stop
+      params:
+        place: glade_b
+        load: {place: glade}
+        cam: [[0, {x: 130, y: 214, z: 1.14}], [0.05, {x: 132, y: 212, z: 1.24}, 1.6]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 164, gy: 336, s: 0.29, dir: -1, emo: sad, look: ly, pose: stand, poses: [[{word: "сердце", shift: -0.14}, stand+heartpN, 0.26]], ord: 300}
+          - {id: liyao_t, as: ly, x: 62, gy: 508, s: 0.46, dir: away, pose: stand, emo: shock, soft: 1.2, noshadow: 1, ord: 340}
+        fx: [{k: ring, x: 60, y: 292, t: {word: "сердце"}, r: 44}, {k: heart, x: 60, y: 292, r: 24, v: 1, fromT: {word: "сердце"}}, {k: rainx, scr: 1, big: 2, n: 80, sp: [[0, 1], [{word: "сердце", shift: -0.3}, 1], [{word: "сердце", shift: 0.3}, 0]]}]
+        then:
+          - at: {word: "Попросишь", shift: -0.12}
+            place: glade
+            cam: [[0, {x: 128, y: 232, z: 1.16}], [1.7, {x: 140, y: 226, z: 1.32}, 0.8]]
+            cast:
+              - {id: ding_top, as: d, x: 146, gy: 322, s: 0.2, dir: 1, pose: kneel1+wideN+wideF, emo: shutsmile, idle: 0, ord: 320}
+              - {id: zheng_dongming, as: zh, x: 108, gy: 314, s: 0.16, dir: 1, pose: lie, emo: sleep, idle: 0, ord: 314}
+            props: [{k: pic, img: beast_hand, x: 150, y: 70, s: 1.24, ord: 330}]
+            fx: [{k: under, x: 144, y: 324, t: -2, dur: 0.1, r: 110, z: mid}, {k: rainx, n: 240, sp: [[0, 0]]}]
+          - at: {word: "тебя", shift: -0.1}
+            place: glade_n
+            load: {place: glade}
+            cam: [[0, {x: 132, y: 214, z: 1.14}], [2.3, {x: 126, y: 208, z: 1.34}, 1.5, io]]
+            cast:
+              - {id: master, as: ghost, ghost: true, x: 200, gy: 520, s: 0.47, dir: away, pose: stand, noshadow: 1, ord: 340}
+              - {id: liyao_t, as: ly, x: 104, gy: 326, dir: 1, emo: calm, emos: [[2.7, shock, 0.2]], look: [[0, ghost], [2.6, down]], pose: stand+lookhN+lookhF, a: [[2.2, 1], [2.62, 0.16, 0.6], [3.5, 0.08, 0.5]], noshadow: 1, ord: 330}
+              - {id: liyao_t, as: l2, x: 104, gy: 326, dir: 1, talk: 0, silh: 1, emo: calm, look: down, pose: stand+lookhN+lookhF, a: [[2.2, 0], [2.6, 0.22, 0.5]], noshadow: 1, ord: 329}
+            fx: [{k: rainx, scr: 1, big: 2, n: 80, sp: [[0, 0]]}, {k: rise, x: 106, y: 300, w: 50, h: 170, n: 30, t: 2.62, c: "#9fdcff", s: 0.9}]
+    sfx:
+      - {sound: "time stops, rain freezes in the air, deep hush", at: {word: "сердце", shift: -0.2}, level: 9}
+      - {sound: "heartbeat, twice, very close", at: {word: "станет", edge: end, shift: 0.1}, level: 7}
+  - text: "Я знаю."
+    speaker: li_yao
+    pause_after: 0.5
+    visual:
+      template: stage2
+      shot: know
+      params:
+        place: glade_b
+        load: {place: glade}
+        cam: [[0, "face:ly", 0, io, {k: 0.72, dx: 32, dy: 12}], [0.05, "face:ly", 1.5, io, {k: 0.84, dx: 32, dy: 12}]]
+        cast:
+          - {id: liyao_t, as: ly, x: 132, dir: 1, emo: sad, emos: [[0.3, calm, 0.3], [{word: "знаю", edge: end, shift: 0.05}, smile, 0.4]], look: [[0, [0.2, 0.7]], [0.32, [0.9, 0.05]]], pose: stand}
+        fx: [{k: rainx, scr: 1, big: 2.4, n: 70, sp: [[0, 0]]}]
+    sfx:
+      - {sound: "deep calm low swell, held breath", at: 0.1, level: 10}
+  - text: "Спаси их. Бери всё."
+    speaker: li_yao
+    visual:
+      template: stage2
+      shot: take
+      params:
+        place: glade
+        cam: [[0, {x: 135, y: 184, z: 1.24}], [{word: "Бери", shift: -0.1}, {x: 135, y: 195, z: 1.44}, 1.1, io]]
+        cast:
+          - {id: liyao_t, as: ly, x: 80, gy: 326, dir: 1, emo: calm, look: ghost, pose: stand, poses: [[{word: "Спаси", shift: -0.2}, stand+tellF, 0.3], [{word: "Бери", shift: -0.16}, stand+meetN, 0.4]], emos: [[{word: "всё", shift: 0.1}, smile, 0.3]], ord: 330}
+          - {id: master, as: ghost, ghost: true, x: 194, gy: 326, dir: -1, emo: sad, look: ly, pose: stand, poses: [[{word: "всё", shift: 0.0}, stand+meet2N, 0.44]], ord: 329}
+          - {id: ding_top, as: d, x: 134, gy: 270, s: 0.115, dir: 1, pose: kneel1+wideN+wideF, emo: shutsmile, idle: 0, ord: 100}
+          - {id: zheng_dongming, as: zh, x: 116, gy: 272, s: 0.1, dir: 1, pose: lie, emo: sleep, idle: 0, ord: 99}
+        props: [{k: pic, img: beast_hand, x: 140, y: 126, s: 0.62, ord: 101}]
+        fx: [{k: rainx, scr: 1, big: 1.8, n: 90, sp: [[0, 0]]}, {k: ring, x: 136, y: 196, r: 34, t: {word: "всё", edge: end, shift: 0.1}}, {k: glint, x: 136, y: 196, w: 30, h: 24, fromT: {word: "всё", edge: end, shift: 0.08}}]
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 9}
+  - text: "По рукам, малыш."
+    speaker: master
+    pause_after: 0.5
+    visual:
+      template: stage2
+      shot: deal
+      params:
+        season: {icon: {dead: [[0, [1, 1, 1, 1, 0]], [{word: "рукам"}, [1, 1, 1, 1, 1], 0.5]]}}
+        place: glade
+        cam: {x: 135, y: 221, z: 1}
+        blur: 1.4
+        fg: false
+        cast:
+          - {id: ding_top, as: d, x: 206, gy: 290, s: 0.13, dir: 1, pose: kneel1+wideN+wideF, emo: shutsmile, soft: 1.3, idle: 0, ord: 100}
+          - {id: zheng_dongming, as: zh, x: 176, gy: 292, s: 0.11, dir: 1, pose: lie, emo: sleep, soft: 1.3, idle: 0, ord: 99}
+        props:
+          - {k: pic, img: beast_hand, x: 214, y: 124, s: 0.76, ord: 101, soft: 1.3}
+          - {k: palmdown, days: 57, dead: [[0, [1, 1, 1, 1, 0, 0]], [{word: "рукам"}, [1, 1, 1, 1, 1, 0], 0.45], [{word: "малыш", shift: -0.2}, [1, 1, 1, 1, 1, 0.45], 0.7]], rise: [-0.1, 0.35], clench: {word: "малыш", shift: 0.2}, arcs: [{word: "рукам"}, {word: "рукам", shift: 0.7}], fall: 1.82}
+        fx: [{k: rainx, scr: 1, big: 2.4, n: 70, sp: [[0, 0]]}]
+    sfx:
+      - {sound: "a finger turns to black stone, dull thud and a thin glass ring", at: {word: "рукам"}, level: 7}
+      - {sound: "heartbeat, twice, very close", at: {word: "малыш", shift: 0.1}, level: 9}
+      - {sound: "heavy bag and body fall flat, apples roll, comic", at: 2.02, level: 9}
+  - text: "Наконец-то."
+    speaker: master
+    pause_after: 0.5
+    visual:
+      template: stage2
+      shot: wake
+      params:
+        place: glade
+        fg: false
+        blur: 0
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        fx: [{k: black, z: back}]
+        props: [{k: black, ord: 0}, {k: wakeeyes, t: {word: "Наконец-то", shift: 0.02}, smile: {word: "Наконец-то", shift: 0.62}, ord: 5}]
+    sfx:
+      - {sound: "deep first breath after a very long time", at: 0.02, level: 7}
+      - {sound: "single deep dramatic hit, low boom", at: {word: "Наконец-то", edge: end, shift: 0.05}, level: 8, music_stop: 1}
+  - text: "Следующая серия — моя."
+    speaker: master
+    visual:
+      template: stage2
+      shot: mine
+      params:
+        place: glade
+        cam: [[0, {x: 128, y: 252, z: 1.3}], [0.1, {x: 130, y: 236, z: 1.4}, 1.4]]
+        cast:
+          - {id: liyao_ice, as: ly, x: 134, gy: 326, dir: 1, talk: 1, lead: arm, pose: lie, emo: icy, poses: [[0.1, stand+hangN+hangF, 1.05, io]], emos: [[1.1, icysmile, 0.3]], look: [[0, fwd], [1.2, cam]], ord: 330}
+          - {id: ding_top, as: d, x: 196, gy: 270, s: 0.13, dir: 1, pose: kneel1+wideN+wideF, emo: shutsmile, idle: 0, ord: 262}
+          - {id: zheng_dongming, as: zh, x: 180, gy: 272, s: 0.11, dir: 1, pose: lie, emo: sleep, idle: 0, ord: 261}
+        props: [{k: pic, img: beast_hand, x: 202, y: 116, s: 0.76, ord: 200}]
+        fx: [{k: rainx, n: 220, sp: [[0, 0]]}, {k: iceeyes, who: ly, a: 0.7}]
+        then:
+          - at: {word: "моя", shift: -0.1}
+            place: glade
+            cam: [[0, {x: 119, y: 180, z: 2.7}], [1.6, {x: 118, y: 164, z: 3.1}, 2.2, io]]
+            cast:
+              - {id: liyao_ice, as: ly, x: 112, gy: 326, dir: 1, talk: 1, lead: arm, pose: foreign+hangN+hangF, emo: icysmile, poses: [[2.7, foreign+backHandN+backHandF, 0.6]], emos: [[{word: "моя", shift: 0.12}, icygrin, 0.4]], look: cam, stare: 1, ord: 330}
+              - {id: ding_top, as: d, x: 150, gy: 196, s: 0.058, dir: 1, pose: kneel1+wideN+wideF, emo: shutsmile, idle: 0, soft: 0.6, ord: 262}
+              - {id: zheng_dongming, as: zh, x: 141, gy: 197, s: 0.05, dir: 1, pose: lie, emo: sleep, idle: 0, soft: 0.6, ord: 261}
+            props: [{k: pic, img: beast_hand, s: 0.33, soft: 0.6, ord: 200, way: [[0, 152, 126], [3.5, 152, 126], [4.0, 152, 134]]}]
+            fx: [{k: rainx, scr: 1, big: 2, n: 90, sp: [[0, 0], [3.3, 0], [3.8, 0.9]]}, {k: iceeyes, who: ly, a: 0.7}]
+            plates: [{t: 2.2, y: 72, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48}]
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 11}
+      - {sound: "light is sucked into the chest, one deep heartbeat", at: 0.1, level: 10}

@@ -1,0 +1,12 @@
+{
+  "sound": "glass and metal cracking, sharp crack",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-glass-and-metal-cracking-sharp-c-3f8938.wav: recipe/glass_and_metal_cracking_sharp_crack_c (2.92 s, peak at 0.09 s, -14 LUFS, clean) [built]",
+    "built from: plate/break (2 times); bulb/burst (4 times)",
+    "heard as: plate/break, glass/break, bulb/burst; words: 'ice cubes in a glass' (z +5.5), 'glass clinking' (z +3.9), 'lego bricks clicking' (z +3.8); second ear: Breaking 0.86, Chink, clink 0.32, Glass 0.26, Crack 0.07",
+    "fit: z +5.58 for 'glass and metal cracking, sharp crack' (the nearest design slapstick/crack: z +1.41): sounds like it; recorded: p_real 0.99"
+  ]
+}

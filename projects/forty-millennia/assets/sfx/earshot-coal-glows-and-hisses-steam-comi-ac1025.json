@@ -1,0 +1,12 @@
+{
+  "sound": "coal glows and hisses, steam, comic deflating",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-coal-glows-and-hisses-steam-comi-ac1025.wav: recipe/coal_glows_and_hisses_steam_comic_deflat (6.06 s, peak at 0.35 s, -14 LUFS, clean) [built]",
+    "built from: fall/air; steam_engine/chuff; shine/air (-5 semitones, under 2500 Hz)",
+    "not listened: tuned for a clean sound and the length only",
+    "measured: 6.06 s, hit at 0.42 s, 2.3 kHz bright, 5.7 onsets/s; the nearest real design heal/glow: 1.88 s, hit at 0.28 s, 3.5 kHz, 4.1 onsets/s"
+  ]
+}

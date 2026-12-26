@@ -1,0 +1,11 @@
+{
+  "sound": "small rustle, one pair of wings",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-small-rustle-one-pair-of-wings-d279ff.wav: paper/ball (1.64 s, peak at 0.32 s, -16 LUFS, clean) [rustle]",
+    "also: paper/rip, paper/card, paper/crumple",
+    "not understood: pair, wings"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "papers flutter down, a squeaky hinge, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-papers-flutter-down-a-squeaky-hi-4e64a5.wav: cards/shuffle (1.24 s, peak at 0.49 s, -14 LUFS, clean) [flutter, papers]",
+    "also: paper/ball, paper/rip, flick/paper",
+    "not understood: squeaky, hinge, comic"
+  ]
+}

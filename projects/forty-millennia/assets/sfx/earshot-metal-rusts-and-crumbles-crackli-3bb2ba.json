@@ -1,0 +1,12 @@
+{
+  "sound": "metal rusts and crumbles, crackling",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-metal-rusts-and-crumbles-crackli-3bb2ba.wav: recipe/metal_rusts_and_crumbles_crackling (3.88 s, peak at 1.24 s, -15 LUFS, clean) [built]",
+    "built from: waves/pebbles; fire/camp",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 3.88 s, hit at 1.24 s, 3.7 kHz bright, 2.7 onsets/s; the nearest real design break/rock: 0.99 s, hit at 0.01 s, 2.8 kHz, 8.8 onsets/s"
+  ]
+}

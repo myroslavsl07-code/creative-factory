@@ -1,0 +1,2975 @@
+id: s1e33
+title: Тринадцать тысяч
+goal: ''
+hook_title: false
+hold_sec: 1.6
+hero_name: Ли Яо
+facts: [13 000, '7', '92']
+season:
+  day: после ста дней, утро
+  top_line: Сделка закрыта. Но кто за дверью?
+  corner: вместо ладони маленькая железная дверь, полоска света под ней тонкая
+  cover_scene: 10
+  new_art: ['улица, полная людей в чёрной форме', 'двор школы, забитый ими до забора', 'коридор в толпе, по которому идёт директор', палата Хэлиана с пустым стулом и карточкой «ПОЗОР. ОТЕЦ»]
+  caption: Тринадцать тысяч человек. И ни одного слова
+  est_sec: 72
+scenes:
+- kind: screen
+  place: street
+  text: Тринадцать тысяч ветеранов. Идут молча.
+  voice_direct: Low and hushed, lets the number sound.
+  look: 'Общий. Раннее утро, снег. Улица от стены до стены заполнена людьми в чёрной форме: без рук, на костылях, в колясках. У каждого на груди стальной знак со сломанным мечом. Никто не говорит, слышны
+    только шаги и костыли.'
+  sfx:
+  - {sound: 'thousands of slow steps and crutches on snow, no voices', level: 8.0}
+  visual:
+    template: stage2
+    shot: march
+    params:
+      season:
+        lines: [СДЕЛКА ЗАКРЫТА., 'НО КТО ЗА ДВЕРЬЮ?']
+        icon: {k: door, glow: 0.35}
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 266, z: 1.78}
+      - - 0.08
+        - {x: 135, y: 221, z: 1.0}
+        - 1.2
+        - o
+      - - 1.5
+        - {x: 135, y: 214, z: 1.08}
+        - 0.9
+      cast:
+      - id: veteran
+        as: v1
+        dir: front
+        gait: walk
+        emo: suspect
+        look: cam
+        ord: 520
+        way:
+        - [0, 135, 518, 0.4]
+        - [0.29, 137, 513, 0.4]
+        - [0.58, 135, 518, 0.4]
+        - [0.87, 133, 513, 0.4]
+        - [1.16, 135, 518, 0.4]
+        - [1.45, 137, 513, 0.4]
+        - [1.74, 135, 518, 0.4]
+        - [2.03, 133, 513, 0.4]
+        - [2.32, 135, 518, 0.4]
+      - id: vet_arm33A
+        as: v2
+        dir: front
+        gait: walk
+        emo: cold
+        look: cam
+        ord: 500
+        way:
+        - [0, 34, 497, 0.375]
+        - [0.26, 41, 501, 0.375]
+        - [0.55, 48, 496, 0.375]
+        - [0.84, 48, 501, 0.375]
+        - [1.13, 50, 496, 0.375]
+        - [1.42, 52, 501, 0.375]
+        - [1.71, 50, 496, 0.375]
+        - [2.0, 48, 501, 0.375]
+        - [2.3, 50, 496, 0.375]
+      - id: vet_eye33
+        as: v3
+        dir: front
+        gait: walk
+        emo: grit
+        look: cam
+        ord: 505
+        way:
+        - [0, 237, 501, 0.38]
+        - [0.22, 231, 505, 0.38]
+        - [0.51, 223, 500, 0.38]
+        - [0.8, 219, 505, 0.38]
+        - [1.09, 221, 500, 0.38]
+        - [1.38, 223, 505, 0.38]
+        - [1.67, 221, 500, 0.38]
+        - [1.96, 219, 505, 0.38]
+        - [2.25, 221, 500, 0.38]
+      fx:
+      - {k: a33_march, z: back}
+      - {k: a33_breath, of: v1, r: 1.3}
+      - {k: a33_breath, of: v2, r: 1.2, t0: 0.5}
+      - {k: a33_breath, of: v3, r: 1.2, t0: 0.9}
+      - {k: snow, wind: -8, n: 80}
+      then:
+      - at: {word: Идут, shift: -0.1}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 130, y: 240, z: 1.42}
+        - - 0.05
+          - {x: 135, y: 246, z: 1.3}
+          - 1.2
+        cast:
+        - id: veteran
+          as: a1
+          s: 0.62
+          dir: -1
+          gait: walk
+          way:
+          - [2.1, 188, 320]
+          - [3.7, 34, 320]
+          ord: 320
+        - id: vet_b
+          as: a2
+          s: 0.62
+          dir: -1
+          gait: walk
+          way:
+          - [2.1, 34, 316]
+          - [3.7, -120, 316]
+          ord: 316
+        - id: vet_cap33
+          as: a3
+          s: 0.62
+          dir: -1
+          gait: fly
+          pose: a33_wheel
+          emo: cold
+          look: fwd
+          way:
+          - [2.1, 346, 334]
+          - [3.7, 178, 334]
+          ord: 329
+          noshadow: 1
+        props:
+        - k: a33_wchair
+          s: 0.62
+          way:
+          - [2.1, 344, 330]
+          - [3.7, 176, 330]
+          ord: 330
+        fx:
+        - {k: a33_ground, z: back}
+        - k: dust
+          x: 150
+          y: 322
+          t: {word: Идут, shift: 0.1}
+          w: 40
+        - k: dust
+          x: 92
+          y: 322
+          t: {word: молча, shift: 0.25}
+          w: 40
+        - {k: snow, wind: -8, n: 60}
+- kind: screen
+  place: street
+  speaker: child
+  text: Мама, а куда они все?
+  voice_direct: Whispers, wide eyes.
+  voice_level: -1.0
+  look: Средний. Мальчик на тротуаре держит маму за рукав, мимо него проходят чёрные шинели и костыли.
+  visual:
+    template: stage2
+    shot: child
+    params:
+      place: street_day
+      fg: false
+      cam:
+      - - 0
+        - {x: 10, y: 236, z: 1.8}
+      - - 0.05
+        - {x: 8, y: 234, z: 2.0}
+        - 2.2
+      cast:
+      - id: mama33
+        as: m
+        x: 40
+        gy: 322
+        s: 0.27
+        dir: -1
+        pose: stand+a33_leadN
+        emo: worry
+        look: fwd
+        ord: 320
+        poses:
+        - - {word: они, shift: -0.1}
+          - stand+chestN
+          - 0.35
+        emos:
+        - - {word: они, shift: 0}
+          - sad
+      - id: child
+        as: c
+        x: -12
+        gy: 322
+        s: 0.27
+        dir: 1
+        dirs:
+        - - {word: куда, shift: -0.34}
+          - -1
+        hold: null
+        pose: stand+a33_mumN
+        emo: awe
+        ord: 322
+        look:
+        - [0, fwd]
+        - - {word: куда, shift: 0}
+          - fwd
+        - - {word: все, shift: 0.0}
+          - up
+        poses:
+        - - {word: куда, shift: -0.12}
+          - stand+pointN
+          - 0.18
+        - - {word: все, shift: 0.05}
+          - stand+hr=0.05
+          - 0.14
+        - - {word: все, shift: 0.2}
+          - stand+hr=-0.04
+          - 0.14
+        - - {word: все, shift: 0.36}
+          - stand+hr=0.05
+          - 0.14
+        emos:
+        - - {word: куда, shift: 0}
+          - shock
+        - - {word: все, shift: 0.05}
+          - awe
+      fx:
+      - {k: a33_snowstreet, z: back}
+      - {k: a33_stream, z: back}
+      - {k: a33_breath, of: c, r: 0.7, every: 1.1, d: 1}
+      - {k: snow, wind: -8, n: 70}
+      - k: a33_pass
+        s: 0.42
+        k_: 2.2
+        gy: 590
+        they:
+        - id: veteran
+          way:
+          - [-0.55, 260]
+          - [0.46, -190]
+      - k: a33_pass
+        n: 1
+        s: 0.42
+        k_: 2.1
+        gy: 606
+        blur: 7
+        dark: 0.62
+        they:
+        - id: vet_b
+          dir: front
+          way:
+          - [0.84, -190]
+          - [1.2, -62]
+          - [1.95, -58]
+      - k: a33_pat
+        of: c.crown
+        t: {word: они, shift: 0.08}
+        dy: 3
+  sfx:
+  - {sound: 'thousands of slow steps and crutches on snow, no voices', level: 12.0}
+- kind: screen
+  place: school
+  speaker: director
+  text: Наш ученик! Наша гордость! Наш Ли Яо!
+  voice_direct: Sweet as syrup, shouts into all the microphones at once.
+  voice_level: 1.0
+  look: Общий. Двор старой школы, стена микрофонов. Директор в новом чёрном парике обнимает Ли Яо за плечи и позирует. У Ли Яо на лбу огромная шишка.
+  sfx:
+  - {sound: camera shutters and flashes, level: 10.0}
+  visual:
+    template: stage2
+    shot: photo
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 122, y: 232, z: 1.35}
+      - - 0.05
+        - {x: 121, y: 226, z: 1.5}
+        - 1.2
+      cast:
+      - id: director
+        as: d
+        s: 0.27
+        gy: 322
+        dir: 1
+        way:
+        - [0, 70, 322]
+        - [0.28, 74, 322]
+        - [0.55, 93, 322]
+        pose: a33_spread
+        emo: happy
+        look: cam
+        poses:
+        - - {word: ученик, shift: -0.05}
+          - a33_hug2
+          - 0.22
+        emos:
+        - - {word: ученик, shift: 0.1}
+          - laugh
+        ord: 330
+      - id: liyao_vet
+        as: ly
+        x: 138
+        gy: 322
+        s: 0.27
+        dir: 1
+        pose: stand
+        emo: think
+        look: cam
+        emos:
+        - - {word: ученик, shift: 0.1}
+          - shock
+        acts:
+        - - {word: ученик, shift: 0.1}
+          - flinch
+        ord: 320
+      props:
+      - {k: a33_mics, ord: 950, rise: -0.12, low: 6}
+      fx:
+      - {k: yard33, z: back, fill: 0}
+      - {k: snow, wind: -8, n: 60}
+      - k: a33_flash
+        at: [0.34, 0.72, 0.98]
+        y: 384
+      then:
+      - at: {word: Наша, shift: -0.06}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 122, y: 176, z: 2.35}
+        - - {word: Наша, shift: 0.0}
+          - {x: 124, y: 173, z: 2.6}
+          - 1.2
+        cast:
+        - id: director
+          as: d
+          x: 104
+          gy: 306
+          s: 0.27
+          dir: 1
+          pose: a33_hug2
+          emo: grin
+          look: cam
+          poses:
+          - - {word: гордость, shift: -0.08}
+            - a33_cheek2
+            - 0.16
+          way:
+          - [1.2, 100, 308]
+          - [1.52, 100, 308]
+          - [1.66, 108, 303]
+          ord: 330
+        - id: liyao_vet
+          as: ly
+          x: 137
+          gy: 322
+          s: 0.27
+          dir: 1
+          pose: stand
+          emo: worry
+          look:
+          - - 0
+            - [-0.8, 0.3]
+          - - {word: гордость, shift: 0.1}
+            - cam
+          emos:
+          - - {word: гордость, shift: -0.02}
+            - shock
+          - - {word: гордость, shift: 0.3}
+            - worry
+          way:
+          - [1.2, 137, 322]
+          - [1.64, 137, 322]
+          - [1.76, 152, 322]
+          ord: 320
+        fx:
+        - {k: yard33, z: back, fill: 0}
+        - {k: snow, wind: -8, n: 40}
+        - k: a33_flash
+          at: [1.74, 2.12]
+          xs: [206, 40]
+          y: 306
+      - at: {word: Наш, nth: 2, shift: -0.06}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 126, y: 214, z: 1.3}
+        - - {word: Наш, nth: 2, shift: 0.0}
+          - {x: 126, y: 206, z: 1.62}
+          - 1.9
+        cast:
+        - id: director
+          as: d
+          x: 96
+          gy: 322
+          s: 0.27
+          dir: 1
+          pose: a33_spread
+          emo: happy
+          look: ly
+          poses:
+          - - {word: Наш, nth: 2, shift: 0.22}
+            - a33_champ
+            - 0.22
+          emos:
+          - - {word: Ли, shift: 0}
+            - laugh
+          ord: 330
+        - id: liyao_vet
+          as: ly
+          x: 150
+          gy: 322
+          s: 0.27
+          dir: 1
+          pose: stand
+          emo: think
+          look:
+          - [0, cam]
+          - - {word: Наш, nth: 2, shift: 0.4}
+            - [-0.7, -0.9]
+          - - {word: Яо, shift: 0.35}
+            - cam
+          poses:
+          - - {word: Наш, nth: 2, shift: 0.24}
+            - a33_lift
+            - 0.22
+          emos:
+          - - {word: Наш, nth: 2, shift: 0.3}
+            - shock
+          - - {word: Яо, shift: 0.35}
+            - worry
+          ord: 320
+        props:
+        - {k: a33_mics, ord: 950, low: 16, push: 2}
+        fx:
+        - {k: yard33, z: back, fill: 0}
+        - {k: snow, wind: -8, n: 60}
+        - k: a33_flash
+          at: [2.92, 3.22]
+          y: 384
+      - at: {word: Яо, shift: -0.05}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 122, y: 172, z: 2.35}
+        - - {word: Яо, shift: 0.0}
+          - {x: 123, y: 168, z: 2.6}
+          - 1.1
+        cast:
+        - id: director
+          as: d
+          x: 96
+          gy: 322
+          s: 0.27
+          dir: 1
+          pose: a33_champ
+          emo: laugh
+          look: cam
+          emos:
+          - - {word: Яо, shift: 0.3}
+            - happy
+          - - {word: Яо, shift: 0.6}
+            - laugh
+          way:
+          - [3.5, 96, 322]
+          - [3.62, 96, 316]
+          - [3.74, 96, 322]
+          - [4.0, 96, 322]
+          - [4.12, 96, 315]
+          - [4.26, 96, 322]
+          gait: fly
+          ord: 330
+        - id: liyao_vet
+          as: ly
+          x: 150
+          gy: 322
+          s: 0.27
+          dir: 1
+          pose: a33_lift
+          emo: worry
+          look:
+          - - 0
+            - [-0.7, -0.9]
+          - - {word: Яо, shift: 0.4}
+            - cam
+          way:
+          - [3.5, 150, 322]
+          - [3.64, 150, 319]
+          - [3.76, 150, 322]
+          - [4.02, 150, 322]
+          - [4.14, 150, 318]
+          - [4.28, 150, 322]
+          gait: fly
+          emos:
+          - - {word: Яо, shift: 0.4}
+            - suspect
+          ord: 320
+        fx:
+        - {k: yard33, z: back, fill: 0, blur: 1}
+        - {k: snow, wind: -8, n: 40}
+        - k: a33_flash
+          at: [3.6, 3.86, 4.16, 4.42]
+          xs: [230, 30, 196, 60]
+          y: 308
+- kind: screen
+  place: school
+  speaker: anchor
+  text: Девяносто два процента! В чём ваш секрет?
+  voice_direct: Warm, shoves a furry microphone into his face.
+  look: Крупно. Мохнатый микрофон утыкается Ли Яо в нос.
+  visual:
+    template: stage2
+    shot: tv
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 138, y: 177, z: 1.8}
+      - - 0.05
+        - {x: 137, y: 175, z: 1.95}
+        - 1.6
+      cast:
+      - id: liyao_vet
+        as: ly
+        x: 106
+        gy: 322
+        s: 0.27
+        dir: 1
+        pose: stand
+        emo: think
+        look: an
+        emos:
+        - [0.16, shock]
+        - [0.62, worry]
+        - - {word: два, shift: 0.1}
+          - shock
+        way:
+        - [0, 108, 322]
+        - [0.12, 108, 322]
+        - [0.26, 105, 322]
+        - - {word: два, shift: 0.06}
+          - 106
+          - 322
+        - - {word: два, shift: 0.18}
+          - 101
+          - 322
+        gait: fly
+        lean:
+        - [0, 0]
+        - [0.12, -0.09, 0.14]
+        - [0.55, -0.01, 0.3]
+        - - {word: два, shift: 0.05}
+          - -0.15
+          - 0.13
+        - - {word: процента, shift: 0.3}
+          - -0.1
+          - 0.4
+        ord: 320
+      - id: anchor
+        as: an
+        x: 194
+        gy: 322
+        s: 0.27
+        dir: -1
+        hold: null
+        pose: a33_half
+        poses:
+        - [0.02, a33_poke, 0.2]
+        - - {word: два, shift: -0.26}
+          - a33_pull
+          - 0.2
+        - - {word: два, shift: 0.0}
+          - a33_poke
+          - 0.11
+        way:
+        - [0, 194, 322]
+        - - {word: два, shift: 0.0}
+          - 194
+          - 322
+        - - {word: два, shift: 0.14}
+          - 190
+          - 322
+        gait: fly
+        lean:
+        - [0, 0]
+        - - {word: два, shift: -0.26}
+          - -0.05
+          - 0.2
+        - - {word: два, shift: 0.0}
+          - 0.08
+          - 0.12
+        emo: smile
+        ord: 330
+      props:
+      - k: a33_hostmic
+        s: 0.27
+        ord: 340
+        sq:
+        - [0, 0]
+        - [0.14, 1, 0.1]
+        - [0.4, 0.7, 0.3]
+        - - {word: два, shift: -0.2}
+          - 0
+          - 0.15
+        - - {word: два, shift: 0.08}
+          - 1
+          - 0.08
+        - - {word: два, shift: 0.4}
+          - 0.7
+          - 0.3
+      fx:
+      - {k: yard33, z: back, fill: 0}
+      - {k: snow, wind: -8, n: 50}
+      - {k: a33_hairs, of: ly.face, t: 0.2}
+      - k: a33_hairs
+        of: ly.face
+        t: {word: два, shift: 0.1}
+      - k: a33_ting
+        of: an.face
+        t: {word: процента, shift: 0.22}
+        dx: -1
+        dy: 15
+      - k: a33_tv
+        name: ЛИ ЯО
+        t: 0.1
+        pop: {word: два, shift: 0}
+      then:
+      - at: {word: чём, shift: -0.12}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 122, y: 162, z: 2.9}
+        - - {word: чём, shift: -0.1}
+          - {x: 122, y: 161, z: 3.3}
+          - 1.2
+        cast:
+        - id: liyao_vet
+          as: ly
+          x: 106
+          gy: 322
+          s: 0.27
+          dir: 1
+          pose: stand
+          emo: think
+          look: [0.9, 0.7]
+          emos:
+          - - {word: секрет, shift: -0.12}
+            - pain
+          - - {word: секрет, shift: 0.3}
+            - shock
+          lean:
+          - [0, -0.05]
+          - - {word: секрет, shift: -0.12}
+            - -0.14
+            - 0.35
+          ord: 320
+        - {id: anchor, as: an, x: 194, gy: 322, s: 0.27, dir: -1, hold: null, pose: a33_poke, emo: smile, ord: 330}
+        props:
+        - k: a33_hostmic
+          s: 0.27
+          ord: 340
+          sq:
+          - [0, 0.7]
+          - [2.3, 1, 0.3]
+          - [2.75, 0.6, 0.2]
+        fx:
+        - {k: yard33, z: back, fill: 0}
+        - {k: snow, wind: -8, n: 30}
+        - {k: a33_hairs, of: ly.face, t: 2.2}
+        - {k: a33_hairs, of: ly.face, t: 2.85}
+        - {k: a33_tv, name: ЛИ ЯО, t: -1, pop: -1}
+  sfx:
+  - {sound: 'wet tentacle slap, comic', at: 0.12, level: 9.0}
+  - sound: cold metal crystal gripped, small clink
+    at: {word: процента, shift: 0.24}
+    level: 12.0
+- kind: screen
+  place: school
+  speaker: li_yao
+  text: Меня отсюда выгнали. За семь процентов.
+  voice_direct: Friendly, simple, straight into the microphone.
+  pause_after: 0.4
+  look: Крупно. Ли Яо в микрофон, улыбка директора за его плечом застывает.
+  sfx:
+  - sound: record scratch, a comic stop
+    at: {word: процентов, edge: end, shift: -0.05}
+    level: 10.0
+  visual:
+    template: stage2
+    shot: seven
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 128, y: 190, z: 2.0}
+      - - 0.05
+        - {x: 129, y: 187, z: 2.2}
+        - 2.4
+      cast:
+      - id: director33A
+        as: d
+        x: 94
+        gy: 318
+        s: 0.27
+        dir: 1
+        pose: a33_cheek
+        emo: grin
+        look:
+        - [0, cam]
+        - - {word: выгнали, shift: 0.25}
+          - ly
+        - - {word: За, shift: 0}
+          - cam
+        emos:
+        - - {word: выгнали, shift: 0.22}
+          - shock
+          - 0.06
+        - - {word: семь, shift: 0.15}
+          - grin
+        ord: 310
+      - id: liyao_vet
+        as: ly
+        x: 146
+        gy: 322
+        s: 0.27
+        dir: 1
+        pose: stand+chestN
+        emo: calm
+        look: fwd
+        poses:
+        - - {word: отсюда, shift: -0.02}
+          - a33_here
+          - 0.2
+        - - {word: За, shift: -0.12}
+          - a33_seven
+          - 0.2
+        emos:
+        - - {word: отсюда, shift: 0}
+          - smile
+        - - {word: семь, shift: 0}
+          - calm
+        ord: 320
+      props:
+      - {k: a33_furmic, x: 218, y: 172, s: 0.27, ang: 3.5, ord: 340}
+      fx:
+      - {k: a33_wig, z: back, v: 0}
+      - {k: yard33, z: back, fill: 0}
+      - {k: snow, wind: -8, n: 50}
+      - {k: a33_breath, of: ly, r: 0.8}
+      then:
+      - at: {word: процентов, shift: 0.24}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 128, y: 172, z: 4.9}
+        - - {word: процентов, shift: 0.25}
+          - {x: 128, y: 172, z: 5.5}
+          - 0.8
+        cast:
+        - id: director33A
+          as: d
+          x: 128
+          gy: 318
+          s: 0.27
+          dir: front
+          pose: stand
+          emo: grin
+          look: cam
+          wink: {word: процентов, edge: end, shift: -0.14}
+          ord: 310
+        fx:
+        - {k: a33_wig, z: back, v: 0}
+        - {k: yard33, z: back, fill: 0}
+        - {k: snow, wind: -8, n: 30}
+        - {k: a33_sweat, of: d, t: 2.5, n: 1}
+- kind: screen
+  place: school
+  speaker: director
+  text: Шутит! Чемпион у нас шутник!
+  voice_direct: Laughs too loudly, voice jumps up, sweats.
+  voice_level: 1.0
+  look: Средний. Директор хохочет один. Пот тянет парик на бровь.
+  visual:
+    template: stage2
+    shot: joke
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 106, y: 204, z: 1.3}
+      - - 0.05
+        - {x: 104, y: 202, z: 1.38}
+        - 1.7
+      cast:
+      - id: director33A
+        as: d
+        x: 44
+        gy: 322
+        s: 0.27
+        dir: 1
+        pose: a33_clap0
+        emo: laugh
+        look: cam
+        poses:
+        - [0.34, a33_clap, 0.08]
+        - [0.52, a33_clap0, 0.12]
+        - [0.72, a33_clap, 0.08]
+        - [0.95, a33_clap0, 0.14]
+        - [1.24, a33_clap, 0.08]
+        - [1.5, a33_clap0, 0.14]
+        ord: 330
+      - id: liyao_vet
+        as: ly
+        s: 0.27
+        gy: 322
+        dir: 1
+        way:
+        - [0, 93, 322]
+        - [0.36, 93, 322]
+        - [0.44, 100, 322]
+        - [0.74, 100, 322]
+        - [0.82, 105, 322]
+        - [1.26, 105, 322]
+        - [1.34, 110, 322]
+        gait: fly
+        pose: stand
+        emo: calm
+        look: cam
+        emos:
+        - [0.36, shock, 0.05]
+        - [0.6, suspect]
+        ord: 320
+      fx:
+      - k: a33_wig
+        z: back
+        v:
+        - [0, 0.3]
+        - [0.36, 0.42, 0.06]
+        - [0.74, 0.52, 0.06]
+        - [1.26, 0.66, 0.06]
+      - {k: yard33, z: back, fill: 0.2, blur: 0}
+      - {k: snow, wind: -8, n: 60}
+      - {k: a33_sweat, of: d, t: 0.3, n: 6}
+      - k: a33_flash
+        at: [0.5, 1.5]
+        xs: [30, 226]
+        y: 330
+        a: 0.12
+      - {k: a33_press}
+      then:
+      - at: {word: шутник, shift: -0.08}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 72, y: 172, z: 2.35}
+        - - {word: шутник, shift: 0.0}
+          - {x: 72, y: 171, z: 2.55}
+          - 0.8
+        cast:
+        - id: director33A
+          as: d
+          x: 48
+          gy: 322
+          s: 0.27
+          dir: 1
+          pose: a33_clap
+          emo: laugh
+          look: cam
+          emos:
+          - - {word: шутник, edge: end, shift: -0.05}
+            - worry
+          ord: 330
+        - id: liyao_vet
+          as: ly
+          x: 98
+          gy: 322
+          s: 0.27
+          dir: 1
+          pose: stand
+          emo: suspect
+          look:
+          - [0, cam]
+          - - {word: шутник, shift: 0.18}
+            - [-0.9, 0.1]
+          ord: 320
+        fx:
+        - k: a33_wig
+          z: back
+          v:
+          - [1.8, 0.66]
+          - - {word: шутник, shift: 0.14}
+            - 1.25
+            - 0.16
+        - {k: yard33, z: back, fill: 0.2}
+        - {k: snow, wind: -8, n: 40}
+        - {k: a33_sweat, of: d, t: 1.5, n: 7}
+  sfx:
+  - {sound: heavy comic slap punch hit, at: 0.36, level: 11.0}
+  - {sound: heavy comic slap punch hit, at: 0.74, level: 12.0}
+  - {sound: heavy comic slap punch hit, at: 1.26, level: 11.0}
+- kind: screen
+  place: school
+  speaker: li_yao
+  text: Вот справка. С вашей печатью.
+  voice_direct: Helpful, takes a paper out of his pocket.
+  pause_after: 0.5
+  look: 'Деталь: левая рука Ли Яо разворачивает справку, на ней во весь лист печать «ОТЧИСЛЕН. ПОРТИТ СТАТИСТИКУ». Вспышки.'
+  sfx:
+  - sound: paper unfolds, a stamp hits, comic
+    at: {word: печатью}
+    level: 10.0
+  visual:
+    template: stage2
+    shot: sheet
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 204, z: 1.5}
+      - - 0.05
+        - {x: 135, y: 202, z: 1.62}
+        - 2.4
+      cast: []
+      props:
+      - k: a33_sheet
+        x: 151
+        y: 203
+        s: 0.86
+        slap: 2.04
+        ord: 960
+        open1: {word: справка, shift: -0.04}
+        open2: {word: вашей, shift: 0.0}
+        stamp: {word: печатью, shift: 0.06}
+      fx:
+      - {k: yard33, z: back, fill: 0.25}
+      - {k: snow, wind: -8, n: 60}
+      - k: a33_flash
+        at: [1.66, 1.98, 2.3]
+        a: 0.16
+        xs: [22, 250, 30]
+        y: 372
+      - {k: a33_grab, t: 2.04, x: 158, y: 246}
+- kind: screen
+  place: school
+  speaker: director
+  text: Выключите! Это не для эфира!
+  voice_direct: Panic, throws himself on the microphones.
+  voice_level: 2.0
+  look: Общий. Директор грудью закрывает микрофоны и сползает вместе с ними.
+  sfx:
+  - {sound: 'microphones fall, loud squeal of feedback', at: 0.5, level: 8.0}
+  - {sound: 'wet tentacle slap, comic', at: 0.58, level: 8.0}
+  - sound: shoes drag over wet stones, faster and faster
+    at: {word: эфира, shift: 0.2}
+    dur: 0.8
+    level: 11.0
+  visual:
+    template: stage2
+    shot: lens
+    params:
+      place: gate
+      fg: false
+      cam: wide
+      cast:
+      - {id: liyao_vet, as: ly, x: 62, gy: 324, s: 0.27, dir: 1, pose: stand, emo: calm, look: d, ord: 318}
+      - {id: anchor, as: an, x: 214, gy: 324, s: 0.27, dir: -1, pose: mic, emo: smile, look: d, ord: 319}
+      - id: director33A
+        as: d
+        dir: front
+        gait: run
+        pose: a33_leap
+        emo: rage
+        look: cam
+        way:
+        - [0, 138, 324, 0.27]
+        - [0.28, 138, 352, 0.34]
+        - [0.66, 135, 860, 1.2]
+        hold: null
+        ord: 940
+      props:
+      - {k: a33_mics, ord: 930, low: 14, fly: 0.46}
+      fx:
+      - {k: a33_wig, z: back, v: 0.2}
+      - {k: yard33, z: back, fill: 0.25}
+      - {k: snow, wind: -8, n: 60}
+      - {k: a33_tv}
+      then:
+      - at: 0.56
+        place: gate
+        fg: false
+        cam: wide
+        cast:
+        - id: liyao_vet
+          as: ly
+          x: 62
+          gy: 324
+          s: 0.27
+          dir: 1
+          pose: stand
+          emo: calm
+          look: d
+          dirs:
+          - - {word: эфира, shift: 0.1}
+            - -1
+          ord: 318
+        - id: anchor
+          as: an
+          x: 214
+          gy: 324
+          s: 0.27
+          dir: -1
+          pose: mic
+          emo: smile
+          look:
+          - [0, d]
+          - - {word: эфира, shift: 0.15}
+            - up
+          emos:
+          - - {word: эфира, shift: 0.1}
+            - shock
+          ord: 319
+        - id: director33A
+          as: d
+          dir: front
+          gait: fly
+          soft: 0.05
+          pose: a33_low
+          emo: shock
+          look: cam
+          way:
+          - [0.5, 135, 792, 1.1]
+          - [1.56, 135, 792, 1.1]
+          - [1.68, 135, 806, 1.1]
+          - [1.98, 135, 809, 1.1]
+          - [2.1, 135, 826, 1.1]
+          - [2.4, 135, 830, 1.1]
+          - [2.52, 135, 848, 1.1]
+          - [2.72, 135, 854, 1.1]
+          - [2.94, 135, 1150, 1.1]
+          - [3.1, 135, 1330, 1.1]
+          emos:
+          - - {word: Это, shift: 0}
+            - worry
+          hold: null
+          ord: 940
+        props:
+        - {k: a33_mics, ord: 945, low: 14, fly: 0.46}
+        fx:
+        - k: a33_wig
+          z: back
+          v:
+          - [0.5, 0.3]
+          - [0.62, 0.8, 0.08]
+          - [1.56, 1.0, 0.2]
+        - {k: yard33, z: back, fill: 0.25}
+        - {k: snow, wind: -8, n: 60}
+        - {k: a33_flatnose, t: 0.58, dx: -3, dy: 7, k_: 0.85}
+        - k: a33_glass
+          t: 0.58
+          y: 172
+          down:
+          - [0.7, 0]
+          - [1.56, 14, 0.14]
+          - [1.98, 34, 0.14]
+          - [2.4, 58, 0.14]
+          - [2.74, 280, 0.24]
+          - [2.98, 360, 0.12]
+        - {k: impact, x: 135, y: 116, scr: 1, t: 0.57, r: 52}
+        - {k: a33_tv}
+- kind: screen
+  place: school
+  speaker: anchor
+  text: Поздно. Мы в прямом…
+  voice_direct: A whisper of a man who suddenly sees something behind your back.
+  voice_level: whisper
+  pause_after: 0.4
+  look: Крупно. Ведущий смотрит поверх директора, и мохнатый микрофон медленно опускается.
+  sfx:
+  - {sound: 'deep calm low swell, held breath', level: 11.0}
+  visual:
+    template: stage2
+    shot: live
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 134, y: 172, z: 2.75}
+      - - 0.05
+        - {x: 136, y: 169, z: 3.05}
+        - 1.9
+      cast:
+      - id: anchor
+        as: an
+        x: 152
+        gy: 322
+        s: 0.27
+        dir: front
+        pose: a33_micfr
+        poses:
+        - - {word: Мы, shift: 0.06}
+          - a33_micsink
+          - 0.6
+        emo: smile
+        look:
+        - [0, down]
+        - - {word: Поздно, shift: 0.12}
+          - cam
+        - - {word: Мы, shift: -0.12}
+          - up
+        emos:
+        - - {word: Поздно, shift: 0.2}
+          - calm
+        - - {word: Мы, shift: 0.02}
+          - worry
+        - - {word: прямом, shift: 0.25}
+          - fear
+        ord: 320
+      - {id: director, as: d, x: 166, gy: 388, s: 0.27, dir: away, emo: worry, ord: 500}
+      props:
+      - {k: a33_tvcam, x: 112, y: 188, s: 0.25, ord: 400, t: 0.3}
+      fx:
+      - {k: a33_facade, z: back}
+      - {k: snow, wind: -8, n: 40}
+      - {k: a33_breath, of: an, r: 0.8, t0: 1.0}
+      - k: a33_cool
+        t: {word: Мы, shift: -0.1}
+        a: 0.5
+- kind: screen
+  place: school
+  speaker: director
+  text: А почему так тихо?
+  voice_direct: Slowly, without turning around, the voice dries up.
+  voice_level: -1.0
+  pause_after: 1.0
+  look: Общий, главный кадр. Директор на коленях спиной к воротам. За ним весь двор, стены, крыши, вся улица до горизонта заполнены людьми в чёрной форме. Они стоят и смотрят.
+  sfx:
+  - {sound: 'cold wind over snow, a sniff', level: 14.0}
+  - sound: one crutch knocks on stone, then complete silence
+    at: {word: тихо, edge: end, shift: 0.2}
+    level: 7.0
+  visual:
+    template: stage2
+    shot: silence
+    params:
+      season:
+        lines: [СДЕЛКА ЗАКРЫТА., 'НО КТО ЗА ДВЕРЬЮ?']
+        icon: {k: door, glow: 0.35}
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 135, y: 226, z: 2.7}
+      - - 0.03
+        - {x: 135, y: 222, z: 2.9}
+        - 0.8
+      - - {word: почему, shift: -0.02}
+        - {x: 135, y: 217, z: 1.1}
+        - 0.62
+      - - {word: тихо, edge: end, shift: 0.1}
+        - {x: 135, y: 214, z: 1.02}
+        - 1.2
+      cast:
+      - id: director_ask33
+        as: dr
+        x: 132
+        gy: 315
+        s: 0.25
+        dir: 1
+        pose: kneel+b33_lapN+b33_lapF
+        emo: grit
+        look:
+        - [0, cam]
+        - - {word: почему, shift: 0}
+          - [-0.9, 0]
+        - - {word: так, shift: -0.05}
+          - [0.9, 0]
+        - - {word: тихо, edge: end, shift: 0}
+          - cam
+        - - {word: тихо, edge: end, shift: 0.42}
+          - [-0.9, -0.1]
+        emos:
+        - - {word: почему, shift: 0}
+          - worry
+        - - {word: тихо, shift: 0}
+          - fear
+        - - {word: тихо, edge: end, shift: 0.2}
+          - shock
+          - 0.08
+        acts:
+        - - {word: тихо, edge: end, shift: 0.2}
+          - flinch
+        ord: 322
+      - {id: veteran, as: vt, x: 38, gy: 297, s: 0.172, dir: 1, emo: cold, look: dr, ord: 296}
+      - {id: vet_eye33, as: v2, x: 8, gy: 300, s: 0.178, dir: 1, emo: cold, look: dr, ord: 297}
+      - {id: vet_w33, as: v3, x: 232, gy: 297, s: 0.172, dir: -1, emo: cold, look: dr, ord: 296}
+      - {id: vet_dark33, as: v4, x: 262, gy: 300, s: 0.178, dir: -1, emo: cold, look: dr, ord: 297}
+      props:
+      - k: b33_micfall
+        x: 139
+        y: 276
+        s: 0.24
+        ord: 330
+        t: {word: тихо, edge: end, shift: 0.24}
+      - k: b33_mics
+        x: 58
+        y: 372
+        s: 0.22
+        ord: 329
+        list:
+        - [-40, -10, -1.3, 1, 1]
+        - [34, 8, 1.45, 1, 3]
+      - k: b33_mics
+        x: 212
+        y: 376
+        s: 0.22
+        ord: 329
+        list:
+        - [-36, 6, -1.5, 1, 4]
+        - [34, -10, 1.25, 1, 0]
+      fx:
+      - k: yard33
+        z: back
+        fill: 1
+        hole: [74, 196, 232]
+      - {k: snow, n: 80, v: 24, wind: -8}
+      - k: b33_knock
+        t: {word: тихо, edge: end, shift: 0.2}
+        at:
+        - [49, 297, 2.6]
+- kind: screen
+  place: school
+  speaker: veteran
+  text: Нашего, значит, обидели?
+  voice_direct: 'The old man from the train: quiet, polite, that is why it is frightening.'
+  voice_level: -1.0
+  look: Двое. Старик из утреннего вагона, с железной ногой и костылём, стоит нос к носу с директором и два раза стучит пальцем по своему стальному знаку, как тогда. На куртке Ли Яо сбоку такой же знак.
+  sfx:
+  - {sound: 'cold wind over snow, a sniff', level: 15.0}
+  - sound: metal badge tapped twice
+    at: {word: обидели, shift: 0.18}
+    level: 9.0
+  visual:
+    template: stage2
+    shot: nose
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 126, y: 176, z: 2.0}
+      - - 0.03
+        - {x: 128, y: 170, z: 2.35}
+        - 0.6
+      cast:
+      - id: director_ask33
+        as: dr
+        x: 100
+        gy: 322
+        s: 0.3
+        dir: 1
+        pose: stand+chestN
+        emo: shock
+        look: [0.8, -0.6]
+        lean: -0.05
+      - id: veteran
+        as: vt
+        dir: -1
+        x: 166
+        gy: 322
+        s: 0.31
+        pose: stand
+        emo: cold
+        look: dr
+        poses:
+        - [0.08, b33_down, 0.5]
+      fx:
+      - k: yard33
+        z: back
+        fill: 1
+        hole: [40, 230, 262]
+      - {k: snow, n: 60, v: 24, wind: -8}
+      - k: b33_knock
+        t: 0.12
+        at:
+        - [176, 324, 1.6]
+      then:
+      - at: {word: Нашего, shift: -0.05}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 133, y: 149, z: 2.65}
+        - - {word: Нашего, shift: 0.0}
+          - {x: 137, y: 151, z: 3.15}
+          - 0.6
+        cast:
+        - id: liyao_vet
+          as: ly
+          x: 130
+          gy: 330
+          s: 0.31
+          dir: 1
+          pose: stand
+          emo: think
+          look:
+          - [0, fwd]
+          - - {word: Нашего, shift: 0.12}
+            - [0.3, 1]
+        fx:
+        - {k: yard33, z: back, fill: 1, hole: 0}
+        - k: b33_tink
+          badge: ly
+          r: 7
+          t: {word: Нашего, shift: 0.14}
+        - {k: snow, n: 40, v: 24, wind: -8}
+      - at: {word: значит, shift: -0.06}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 128, y: 154, z: 2.7}
+        - - {word: значит, shift: 0}
+          - {x: 129, y: 153, z: 3.05}
+          - 1.3
+        cast:
+        - id: director_ask33
+          as: dr
+          x: 102
+          gy: 322
+          s: 0.3
+          dir: 1
+          pose: stand+chestN
+          emo: fear
+          look:
+          - - 0
+            - [0.8, -0.5]
+          - - {word: обидели, shift: 0.1}
+            - [0.9, 0.5]
+          lean:
+          - [0, -0.05]
+          - - {word: значит, shift: 0}
+            - -0.16
+            - 0.8
+        - id: veteran
+          as: vt
+          x: 158
+          gy: 322
+          s: 0.31
+          dir: -1
+          pose: b33_down
+          emo: cold
+          look: dr
+          poses:
+          - - {word: обидели, shift: -0.12}
+            - b33_downtapo
+            - 0.2
+          - - {word: обидели, shift: 0.1}
+            - b33_downtap
+            - 0.1
+          - - {word: обидели, shift: 0.28}
+            - b33_downtapo
+            - 0.12
+          - - {word: обидели, shift: 0.42}
+            - b33_downtap
+            - 0.1
+          acts:
+          - - {word: обидели, shift: 0.2}
+            - nod
+        fx:
+        - k: yard33
+          z: back
+          fill: 1
+          hole: [40, 230, 262]
+        - k: b33_tink
+          badge: vt
+          r: 7
+          dur: 0.3
+          t: {word: обидели, shift: 0.2}
+        - k: b33_tink
+          badge: vt
+          r: 8.5
+          dur: 0.42
+          t: {word: обидели, shift: 0.52}
+        - {k: snow, n: 40, v: 24, wind: -8}
+- kind: screen
+  place: school
+  speaker: director
+  text: Я… я ведь только ради статистики…
+  voice_direct: Whispers, small, finished.
+  voice_level: -2.0
+  look: Крупно. Директор сам снимает парик, прижимает к груди и пятится.
+  visual:
+    template: stage2
+    shot: wigoff
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 150, y: 176, z: 2.3}
+      - - 0.03
+        - {x: 150, y: 172, z: 2.6}
+        - 0.9
+      - - {word: ведь, shift: 0}
+        - {x: 151, y: 171, z: 2.75}
+        - 0.7
+      cast:
+      - id: director_ask33
+        as: dr0
+        x: 150
+        gy: 322
+        s: 0.3
+        dir: 1
+        pose: stand+chestN
+        emo: fear
+        look: [0.8, -0.3]
+        poses:
+        - [0.14, stand+headN, 0.2]
+        untilT: 0.52
+        talk: 1
+      - id: director_bald
+        as: dr
+        gy: 322
+        s: 0.3
+        dir: 1
+        fromT: 0.52
+        x: 150
+        pose: stand+headN
+        hold: wig
+        emo: sad
+        look:
+        - - 0
+          - [0.8, -0.3]
+        - - {word: ведь}
+          - [0.4, 0.8]
+        poses:
+        - [0.6, stand+chestN+chestF, 0.28]
+        talk: 1
+      fx:
+      - k: yard33
+        z: back
+        fill: 1
+        hole: [60, 230, 262]
+      - k: steam
+        x: 151
+        y: 140
+        w: 10
+        h: 26
+        s: 0.6
+        n: 9
+        t: 0.6
+        untilT: {word: ради, shift: -0.05}
+      - {k: glint, x: 152, y: 145, w: 9, h: 4, n: 2, fromT: 0.6, untilT: 1.1}
+      - {k: snow, n: 60, v: 24, wind: -8}
+      then:
+      - at: {word: ради, shift: -0.05}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 106, y: 170, z: 1.9}
+        - - {word: ради, shift: -0.03}
+          - {x: 105, y: 168, z: 2.06}
+          - 1.5
+        cast:
+        - id: director_bald
+          as: dr
+          gy: 322
+          s: 0.3
+          dir: 1
+          way:
+          - - {word: ради, shift: -0.05}
+            - 154
+          - - {word: статистики, edge: end, shift: -0.12}
+            - 126
+          gait: walk
+          pose: stand+chestN+chestF
+          hold: wig
+          emo: sad
+          look:
+          - - 0
+            - [0.9, -0.2]
+          - - {word: статистики, edge: end, shift: -0.1}
+            - cam
+          emos:
+          - - {word: статистики, edge: end, shift: -0.12}
+            - shock
+            - 0.08
+          acts:
+          - - {word: статистики, edge: end, shift: -0.12}
+            - flinch
+          talk: 1
+        - {id: vet_cap33, as: vc, x: 82, gy: 326, s: 0.33, dir: 1, pose: fists, emo: cold, look: dr, ord: 318}
+        fx:
+        - k: yard33
+          z: back
+          fill: 1
+          hole: [60, 230, 262]
+        - {k: snow, n: 60, v: 24, wind: -8}
+        - k: dust
+          x: 107
+          y: 210
+          t: {word: статистики, edge: end, shift: -0.12}
+          w: 16
+          s: 0.4
+  sfx:
+  - {sound: 'cold wind over snow, a sniff', level: 15.0}
+  - {sound: 'wet tentacle slap, comic', at: 0.46, level: 9.0}
+- kind: screen
+  place: school
+  text: И он пошёл.
+  voice_direct: Slow, step by step.
+  voice_level: -1.0
+  pause_after: 1.2
+  look: Общий, сверху. Чёрное море расступается узкой щелью. По ней идёт маленький лысый человек. После каждого его шага один раз стучат тринадцать тысяч костылей.
+  sfx:
+  - sound: thirteen thousand crutches hit the ground once, then again
+    at: {word: пошёл, shift: -0.2}
+    level: 7.0
+  visual:
+    template: stage2
+    shot: sea
+    params:
+      place: gate
+      fg: false
+      motes: 0
+      cam:
+      - - 0
+        - {x: 135, y: 250, z: 2.1}
+      - - 0.05
+        - {x: 135, y: 226, z: 1.12}
+        - 1.9
+      cast: []
+      fx:
+      - k: b33_sea
+        z: back
+        steps: [0.2, 0.75, 1.3, 1.85]
+        knock: [0.5, 1.05, 1.6]
+        y0: 268
+        step: 17
+      - {k: snow, n: 60, v: 20, wind: -6}
+- kind: screen
+  place: school
+  speaker: master
+  text: Малыш… Ко мне столько не приходило.
+  voice_direct: Quiet, no envy, for the first time he looks at people and not at swords.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Двое, со спины, на ступенях школы. Слева Ли Яо, справа тёплый прозрачный призрак деда. Перед ними чёрное море людей, и все смотрят на Ли Яо. Дед медленно кланяется им.
+  sfx:
+  - {sound: 'thirteen thousand crutches hit the ground once, then again', at: 0.05, level: 11.0, dur: 1.2}
+  - sound: soft music box melody, old memory
+    at: {word: Ко, shift: -0.1}
+    level: 12.0
+  - sound: metal badge tapped twice
+    at: {word: не, shift: 0.05}
+    level: 10.0
+  visual:
+    template: stage2
+    shot: backs
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 130, y: 208, z: 1.24}
+      - - 0.04
+        - {x: 130, y: 214, z: 1.08}
+        - 1.4
+      cast:
+      - {id: liyao_vet, as: ly, x: 92, gy: 352, s: 0.34, dir: away, pose: stand, emo: awe}
+      - id: master
+        as: dm
+        ghost: true
+        x: 190
+        gy: 352
+        s: 0.34
+        dir: away
+        dirs:
+        - - {word: Малыш, shift: -0.1}
+          - -1
+          - 0.34
+        pose: stand
+        emo: awe
+        look:
+        - [0, fwd]
+        - - {word: Малыш, shift: 0}
+          - ly
+      - id: director_bald
+        as: dr
+        dir: back
+        way:
+        - [0, 135, 176, 0.066]
+        - [1.5, 135, 158, 0.05]
+        gait: walk
+        ord: 180
+        noshadow: 1
+      fx:
+      - {k: yard33, z: back, fill: 1, hole: 0, lane: 15, look: 110}
+      - k: b33_knock
+        z: back
+        t: [0.1, 0.62]
+      - {k: warmth, at: dm.chest, r: 80, z: back}
+      - {k: snow, n: 70, v: 24, wind: -8}
+      then:
+      - at: {word: Ко, shift: -0.1}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 126, y: 158, z: 1.9}
+        - - {word: Ко, shift: -0.05}
+          - {x: 126, y: 154, z: 2.1}
+          - 1.2
+        cast:
+        - id: liyao_vet
+          as: ly
+          x: 104
+          gy: 322
+          s: 0.3
+          dir: 1
+          pose: stand
+          emo: awe
+          look: cam
+          emos:
+          - - {word: столько, shift: 0}
+            - sad
+          tears: 1
+        - id: master
+          as: dm
+          ghost: true
+          x: 164
+          gy: 322
+          s: 0.3
+          dir: -1
+          pose: stand
+          emo: calm
+          look:
+          - [0, ly]
+          - - {word: столько, shift: -0.1}
+            - cam
+          emos:
+          - - {word: столько, shift: 0}
+            - awe
+        fx:
+        - {k: b33_pale, z: back}
+        - {k: warmth, at: dm.chest, r: 80, z: back}
+        - {k: snow, n: 50, v: 24, wind: -8}
+      - at: {word: не, shift: -0.05}
+        place: gate
+        fg: false
+        cam:
+        - - 0
+          - {x: 122, y: 192, z: 1.26}
+        - - {word: не, shift: 0}
+          - {x: 117, y: 197, z: 1.36}
+          - 1.4
+        cast:
+        - id: master
+          as: dm
+          ghost: true
+          x: 187
+          gy: 337
+          s: 0.33
+          dir: -1
+          pose: stand+chestN
+          emo: awe
+          look: vt
+          ord: 400
+          poses:
+          - - {word: не, shift: 0.0}
+            - b33_bow
+            - 0.8
+          emos:
+          - - {word: не, shift: 0.16}
+            - b33_bless
+            - 0.2
+        - id: veteran
+          as: vt
+          x: 66
+          gy: 318
+          s: 0.265
+          dir: 1
+          pose: stand
+          emo: cold
+          look: dm
+          poses:
+          - - {word: не, shift: 0.12}
+            - badge
+            - 0.3
+        - id: vet_w33
+          as: v3
+          x: 38
+          gy: 306
+          s: 0.235
+          dir: 1
+          pose: stand
+          emo: cold
+          look: dm
+          poses:
+          - - {word: не, shift: 0.34}
+            - badge
+            - 0.3
+        fx:
+        - k: yard33
+          z: back
+          fill: 1
+          hole: [40, 236, 262]
+          look: 180
+          badge:
+          - {word: не, shift: 0.02}
+          - 0.75
+          glint: 0.4
+        - k: b33_wave
+          z: back
+          t: {word: не, shift: 0.02}
+          dur: 0.75
+        - k: b33_tink
+          badge: vt
+          r: 8
+          t: {word: не, shift: 0.42}
+        - k: b33_tink
+          badge: v3
+          r: 6
+          t: {word: не, shift: 0.66}
+        - {k: warmth, at: dm.chest, r: 80, z: back}
+        - {k: snow, n: 70, v: 24, wind: -8}
+- kind: screen
+  place: school
+  speaker: headmistress
+  text: Школа сгорела. Зато чемпион наш.
+  voice_direct: Yawns, sips from a new mug, a proud corner of the mouth.
+  look: Средний. Среди шинелей стоит директриса с кружкой, вся в саже. За ней хулиганы машут Ли Яо обгорелой дверью.
+  sfx:
+  - {sound: 'wooden door waved in the air, comic wobble', level: 12.0, dur: 1.9}
+  - sound: wooden stool bonk, comic
+    at: {word: Зато, shift: 0.42}
+    level: 10.0
+    dur: 0.5
+  - sound: metal pieces falling and clattering on the ground
+    at: {word: Зато, shift: 0.98}
+    level: 13.0
+    dur: 0.5
+  - {sound: 'cold wind over snow, a sniff', level: 16.0}
+  visual:
+    template: stage2
+    shot: burntdoor
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 127, y: 166, z: 1.92}
+      - - 0.03
+        - {x: 125, y: 172, z: 1.7}
+        - 0.7
+      - - {word: Зато, shift: -0.1}
+        - {x: 132, y: 168, z: 1.78}
+        - 0.4
+      - - {word: наш, shift: -0.12}
+        - {x: 125, y: 162, z: 1.86}
+        - 0.35
+      cast:
+      - id: headmistress33
+        as: hm
+        x: 100
+        gy: 336
+        s: 0.31
+        dir: 1
+        pose: mug
+        emo: yawn33B
+        look: cam
+        ord: 340
+        poses:
+        - - {word: сгорела, edge: end, shift: -0.1}
+          - sip
+          - 0.18
+        - - {word: Зато, shift: -0.12}
+          - mug
+          - 0.2
+        emos:
+        - [0.42, tired, 0.12]
+        - - {word: чемпион, shift: 0.1}
+          - smirk
+        lean:
+        - [0, -0.05]
+        - [0.42, 0, 0.25]
+        acts:
+        - - {word: наш, shift: 0.05}
+          - nod
+      - id: gang_b33
+        as: gb
+        x: 161
+        gy: 334
+        s: 0.27
+        dir: 1
+        pose: b33_lift
+        poses:
+        - [0.0, b33_lift2, 0.4]
+        - [0.45, b33_lift, 0.4]
+        - [0.9, b33_lift2, 0.4]
+        - [1.35, b33_lift, 0.4]
+        - [1.8, b33_lift2, 0.4]
+        - [2.25, b33_lift, 0.4]
+        - [2.7, b33_lift2, 0.4]
+        emo: laugh
+        emos:
+        - - {word: Зато, shift: 0.42}
+          - shock
+          - 0.06
+        - - {word: наш, shift: -0.15}
+          - laugh
+          - 0.2
+        ord: 312
+        look: cam
+        lean:
+        - [0, 0.11, 0.45]
+        - [0.45, -0.11, 0.45]
+        - [0.9, 0.11, 0.45]
+        - [1.35, -0.11, 0.45]
+        - [1.8, 0.11, 0.45]
+        - [2.25, -0.11, 0.45]
+        - [2.7, 0.11, 0.45]
+        - [3.15, -0.11, 0.45]
+      - id: gang_a33
+        as: ga
+        x: 64
+        gy: 326
+        s: 0.24
+        dir: 1
+        pose: giggle
+        emo: laugh
+        ord: 306
+        poses:
+        - [0.5, cheer, 0.2]
+        - [1.5, giggle, 0.2]
+        - - {word: чемпион, shift: 0}
+          - cheer
+          - 0.2
+        acts:
+        - [0.62, hop]
+        - [1.12, hop]
+        - - {word: чемпион, shift: 0.05}
+          - hop
+        - - {word: наш, shift: 0.05}
+          - hop
+      props:
+      - k: b33_door
+        grip: gb
+        x: 166
+        y: 150
+        s: 0.25
+        ord: 311
+        untilT: {word: Зато, shift: 0.2}
+      - k: b33_door
+        bare: 1
+        grip: gb
+        x: 166
+        y: 150
+        s: 0.25
+        ord: 311
+        fromT: {word: Зато, shift: 0.2}
+      - k: b33_handle
+        s: 0.5
+        ord: 345
+        ease: i
+        fromT: {word: Зато, shift: 0.2}
+        way:
+        - - {word: Зато, shift: 0.2}
+          - 178
+          - 124
+          - 0
+        - - {word: Зато, shift: 0.42}
+          - 175
+          - 152
+          - 1.6
+        - - {word: Зато, shift: 0.6}
+          - 186
+          - 138
+          - 4.2
+        - - {word: Зато, shift: 0.98}
+          - 200
+          - 262
+          - 9.5
+      fx:
+      - k: yard33
+        z: back
+        fill: 1
+        hole: [60, 262, 250]
+      - {k: b33_smoke, z: back, x: 178, y: 150, w: 46, n: 14, h: 70, s: 1.5, pale: 1, a: 0.75}
+      - {k: b33_smoke, x: 180, y: 92, w: 24, n: 10, h: 50}
+      - k: b33_tink
+        x: 173
+        y: 155
+        t: {word: Зато, shift: 0.42}
+        dur: 0.4
+        r: 11
+      - {k: snow, n: 60, v: 24, wind: -8}
+- kind: screen
+  place: school
+  speaker: sun_biao
+  text: Не реви. Рукав примёрзнет.
+  voice_direct: Dry, looks away himself.
+  look: Крупно. У Ли Яо дрожат губы. Сунь Бяо пустым рукавом вытирает ему щёку.
+  sfx:
+  - {sound: 'cold wind over snow, a sniff', level: 12.0}
+  - sound: cold breath behind the ear, ice creaks
+    at: {word: Рукав, shift: 0.2}
+    level: 10.0
+  visual:
+    template: stage2
+    shot: sleeve
+    params:
+      place: gate
+      fg: false
+      cam:
+      - - 0
+        - {x: 155.5, y: 127.5, z: 4.9}
+      - - 0.02
+        - {x: 155.5, y: 128, z: 5.3}
+        - 0.4
+      - - 0.42
+        - {x: 135, y: 137, z: 2.1}
+        - 0.28
+      - - {word: примёрзнет, shift: 0.0}
+        - {x: 136, y: 136, z: 2.28}
+        - 0.5
+      cast:
+      - id: liyao_vet
+        as: ly
+        x: 170
+        gy: 322
+        s: 0.31
+        dir: -1
+        pose: stand
+        emo: b33_cry
+        look:
+        - - 0
+          - [-0.5, 0.7]
+        - [0.5, sb]
+        tears: 1
+        acts:
+        - [0.02, sob]
+        emos:
+        - [0.08, b33_cry2, 0.07]
+        - [0.17, b33_cry, 0.07]
+        - [0.26, b33_cry2, 0.07]
+        - [0.35, b33_cry, 0.07]
+        - [0.46, sad, 0.1]
+        - - {word: примёрзнет, shift: 0.02}
+          - shock
+          - 0.1
+        - - {word: примёрзнет, shift: 0.36}
+          - laugh
+          - 0.15
+        lean:
+        - [0, 0]
+        - - {word: примёрзнет, shift: 0.05}
+          - 0.08
+          - 0.12
+        - - {word: примёрзнет, shift: 0.22}
+          - 0.0
+          - 0.12
+        - - {word: примёрзнет, shift: 0.36}
+          - 0.1
+          - 0.12
+      - id: sun_biao
+        as: sb
+        x: 97
+        gy: 324
+        s: 0.325
+        dir: 1
+        pose: stand+b33_lowF
+        emo: cold
+        look:
+        - [0, ly]
+        - - {word: реви, shift: 0.1}
+          - [-0.8, -0.35]
+        - - {word: примёрзнет, shift: 0.08}
+          - ly
+        emos:
+        - - {word: примёрзнет, shift: 0.08}
+          - suspect
+        lean:
+        - [0, 0]
+        - - {word: примёрзнет, shift: 0.05}
+          - -0.07
+          - 0.1
+        - - {word: примёрзнет, shift: 0.22}
+          - 0
+          - 0.12
+        - - {word: примёрзнет, shift: 0.36}
+          - -0.1
+          - 0.12
+        poses:
+        - [0.4, stand+b33_wipeF, 0.24]
+        - - {word: примёрзнет, shift: 0.05}
+          - stand+b33_tugF
+          - 0.1
+        - - {word: примёрзнет, shift: 0.22}
+          - stand+b33_wipeF
+          - 0.12
+        - - {word: примёрзнет, shift: 0.36}
+          - stand+b33_tugF
+          - 0.1
+        ord: 330
+      props:
+      - k: b33_slv
+        x: 135
+        y: 200
+        s: 0.325
+        from: sb.shoulderN
+        to: sb.handF
+        cheek: ly.face
+        dx: -8
+        dy: 2
+        ord: 336
+        ice:
+        - {word: Рукав, shift: 0.2}
+        - 0.4
+      fx:
+      - k: yard33
+        z: back
+        fill: 1
+        hole: [60, 262, 250]
+      - k: b33_frost
+        r: 6.5
+        at: ly.face
+        dx: -8
+        dy: 2
+        t: {word: Рукав, shift: 0.2}
+        dur: 0.4
+        follow: 1
+      - {k: snow, n: 60, v: 24, wind: -8}
+- kind: screen
+  place: ward
+  text: А к Хэлиану не пришёл никто.
+  voice_direct: Quiet, no gloating.
+  voice_level: -1.0
+  pause_after: 0.9
+  cuts: 1
+  look: 'Общий. Больничная палата, снег за окном. На койке Хэлиан, кожа да кости, рядом пустой стул. Второй кадр, крупно: карточка в букете, на ней «ПОЗОР. ОТЕЦ».'
+  sfx:
+  - {sound: heart monitor beeps steady and calm, level: 13.0}
+  - sound: single deep dramatic hit, low boom
+    at: {word: никто, shift: -0.05}
+    level: 12.0
+    dur: 1.4
+  visual:
+    template: stage2
+    shot: nobody
+    params:
+      season:
+        lines: [СДЕЛКА ЗАКРЫТА., 'НО КТО ЗА ДВЕРЬЮ?']
+        icon: {k: door, glow: 0.35}
+      place: ward
+      light: sick33
+      fg: false
+      cam:
+      - - 0
+        - {x: 60, y: 172, z: 2.45}
+      - - 0.05
+        - {x: 63, y: 173, z: 2.7}
+        - 1.2
+      cast:
+      - id: helian33
+        as: he
+        x: 76
+        gy: 276
+        s: 0.34
+        dir: 1
+        pose: c33_bed+hr=0.06
+        emo: sad
+        look:
+        - [0, cam]
+        - - 0.34
+          - [0.95, 0.1]
+        poses:
+        - [0.3, c33_bed+hr=-0.06, 0.3]
+        ord: 20
+        noshadow: 1
+      props:
+      - {k: bedback33, ord: 1}
+      - {k: bedfront33, ord: 50}
+      fx:
+      - k: wall33
+        z: back
+        pane: [84, 88, 90, 160]
+      then:
+      - at: {word: Хэлиану, shift: 0.42}
+        place: ward
+        cam:
+        - - 0
+          - {x: 96, y: 240, z: 1.52}
+        - - {word: Хэлиану, shift: 0.46}
+          - {x: 100, y: 241, z: 1.6}
+          - 1.0
+        cast:
+        - id: helian33
+          as: he
+          x: 68
+          gy: 262
+          s: 0.2
+          dir: 1
+          pose: c33_bed+hr=0.04
+          poses:
+          - - {word: не, shift: 0}
+            - c33_bed+hr=0.26
+            - 0.5
+          emo: sad
+          look:
+          - [0, fwd]
+          - - {word: не, shift: 0.05}
+            - down
+          noshadow: 1
+          ord: 1
+        props:
+        - {k: pic, img: ward_sick, ord: 2}
+        - {k: chair, x: 142, y: 303, s: 0.25, flip: 1, ord: 300, light: chair33, c: '#a9bbea'}
+        fx:
+        - {k: winday33, z: back}
+        - {k: beam33, z: back}
+      - at: {word: никто, shift: -0.08}
+        place: ward
+        fg: false
+        cam: wide
+        cast: []
+        fx:
+        - {k: card33, scr: 1, petal: 0.35}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Ешь. Первые тридцать банок — самые трудные.
+  voice_direct: Practical, a veteran of the same illness.
+  pause_after: 1.5
+  look: Двое. На тумбочке башня консервов. Ли Яо сидит на стуле у койки, на белой стене за ним две одинаковые тени, обе сидят. После реплики, в тишине, одна тень встаёт.
+  sfx:
+  - {sound: 'metal cans set down one by one, soft clinks', at: 0.22, level: 9.0}
+  - sound: cold metal crystal gripped, small clink
+    at: {word: тридцать, shift: 0.1}
+    level: 11.0
+  - sound: cold breath behind the ear, ice creaks
+    at: {word: трудные, edge: end, shift: 0.15}
+    level: 7.0
+  visual:
+    template: stage2
+    shot: cans
+    params:
+      place: ward
+      fg: false
+      cam:
+      - - 0
+        - {x: 104, y: 208, z: 1.5}
+      - - 0.05
+        - {x: 112, y: 206, z: 1.4}
+        - 2.0
+      - - {word: банок, shift: 0.1}
+        - {x: 164, y: 188, z: 1.46}
+        - 0.9
+      - - {word: трудные, edge: end, shift: 0.1}
+        - {x: 176, y: 178, z: 1.62}
+        - 0.9
+      cast:
+      - id: helian33
+        as: he
+        x: 76
+        gy: 276
+        s: 0.34
+        dir: 1
+        pose: c33_bed+hr=0.14
+        poses:
+        - - {word: Ешь, shift: 0.15}
+          - c33_bed+hr=-0.06
+          - 0.3
+        - - {word: Первые, shift: 0.15}
+          - c33_bed+hr=0.18
+          - 0.4
+        emo: sad
+        look:
+        - [0, down]
+        - - {word: Ешь, shift: 0.1}
+          - ly
+        - - {word: Первые, shift: 0.1}
+          - down
+        ord: 20
+        noshadow: 1
+      - id: liyao_vet
+        as: ly
+        x: 136
+        gy: 336
+        s: 0.34
+        dir: -1
+        pose: c33_put
+        emo: smile
+        look:
+        - [0, fwd]
+        - - {word: Ешь}
+          - he
+        - - {word: Первые, shift: 0}
+          - fwd
+        - - {word: самые, shift: 0}
+          - he
+        hold: can
+        holdHand: L
+        holds:
+        - [0.28, null]
+        - - {word: Ешь, shift: -0.05}
+          - can
+        - - {word: тридцать, shift: 0.1}
+          - null
+        poses:
+        - [0.4, sitchair, 0.2]
+        - - {word: Ешь, shift: -0.1}
+          - c33_give
+          - 0.2
+        - - {word: Первые, shift: 0.05}
+          - c33_put2
+          - 0.25
+        - - {word: тридцать, shift: 0.25}
+          - sitchair
+          - 0.25
+        - - {word: самые, shift: 0}
+          - sitchair+chestF
+          - 0.25
+        ord: 10
+        noshadow: 1
+      - id: liyao_vet
+        as: sh1
+        x: 173
+        gy: 318
+        s: 0.34
+        dir: -1
+        a: 0
+        pose: c33_put
+        poses:
+        - [0.4, sitchair, 0.2]
+        - - {word: Ешь, shift: -0.1}
+          - c33_give
+          - 0.2
+        - - {word: Первые, shift: 0.05}
+          - c33_put2
+          - 0.25
+        - - {word: тридцать, shift: 0.25}
+          - sitchair
+          - 0.25
+        - - {word: самые, shift: 0}
+          - sitchair+chestF
+          - 0.25
+        noshadow: 1
+      - id: liyao_vet
+        as: sh2
+        gy: 318
+        s: 0.34
+        dir: -1
+        a: 0
+        way:
+        - [0, 222, 318]
+        - - {word: трудные, edge: end, shift: 0.15}
+          - 222
+          - 318
+        - - {word: трудные, edge: end, shift: 0.75}
+          - 214
+          - 320
+        gait: fly
+        pose: c33_put
+        poses:
+        - [0.4, sitchair, 0.2]
+        - - {word: Ешь, shift: -0.1}
+          - c33_give
+          - 0.2
+        - - {word: Первые, shift: 0.05}
+          - c33_put2
+          - 0.25
+        - - {word: тридцать, shift: 0.25}
+          - sitchair
+          - 0.25
+        - - {word: самые, shift: 0}
+          - sitchair+chestF
+          - 0.25
+        - - {word: трудные, edge: end, shift: 0.15}
+          - stand
+          - 0.6
+        noshadow: 1
+      props:
+      - {k: bedback33, ord: 1}
+      - k: tower33
+        ord: 2
+        s: 0.27
+        n:
+        - [0, 3]
+        - [0.28, 4]
+        - - {word: тридцать, shift: 0.1}
+          - 5
+      - {k: bedfront33, ord: 50}
+      fx:
+      - {k: wall33, z: back}
+      - {k: wshadow33, of: sh1, z: back}
+      - {k: wshadow33, of: sh2, z: back}
+- kind: screen
+  place: ward
+  speaker: helian
+  text: Зачем вытащил? Теперь мусор — я.
+  voice_direct: Hoarse, looks at the wall, cannot say it to his face.
+  voice_level: -2.0
+  look: Крупно. Хэлиан отвернулся. Скула как у скелета.
+  visual:
+    template: stage2
+    shot: hush
+    params:
+      place: ward
+      fg: false
+      cam:
+      - - 0
+        - {x: 176, y: 178, z: 1.62}
+      - - 0.02
+        - {x: 180, y: 150, z: 2.0}
+        - 0.45
+      cast:
+      - {id: liyao_vet, as: ly, x: 136, gy: 336, s: 0.34, dir: -1, pose: sitchair, emo: calm, look: down, ord: 10, noshadow: 1}
+      - {id: liyao_vet, as: sh1, x: 173, gy: 318, s: 0.34, dir: -1, a: 0, pose: sitchair, noshadow: 1}
+      - id: liyao_vet
+        as: sh2
+        x: 214
+        gy: 320
+        s: 0.34
+        dir: -1
+        a: 0
+        pose: stand
+        poses:
+        - [0.04, c33_hush, 0.26]
+        noshadow: 1
+      props:
+      - {k: bedback33, ord: 1}
+      - k: tower33
+        ord: 2
+        s: 0.27
+        n:
+        - [0, 5]
+      - {k: bedfront33, ord: 50}
+      fx:
+      - {k: wall33, z: back}
+      - {k: wshadow33, of: sh1, z: back}
+      - k: wshadow33
+        of: sh2
+        z: back
+        smile:
+        - [0, 0]
+        - [0.18, 1, 0.16]
+        hush:
+        - [0, 0]
+        - [0.24, 1, 0.12]
+      then:
+      - at: 0.88
+        place: ward
+        fg: false
+        cam:
+        - - 0
+          - close:he
+          - 0
+          - io
+          - {k: 0.7, dx: -20, dy: 14}
+        - - 0.9
+          - close:he
+          - 1.6
+          - io
+          - {k: 0.8, dx: -22, dy: 16}
+        cast:
+        - id: helian33
+          as: he
+          x: 74
+          gy: 396
+          s: 0.34
+          dir: -1
+          pose: slump
+          dirs:
+          - - {word: вытащил, shift: 0.06}
+            - sideL
+            - 0.36
+          poses:
+          - - {word: вытащил, shift: 0.0}
+            - slump+chestN+chestF+hr=0.10
+            - 0.3
+          - - {word: Теперь, shift: -0.05}
+            - slump+chestN+chestF+hr=0.24+cr=0.08
+            - 0.35
+          emo: sad
+          look:
+          - [0, fwd]
+          - - {word: вытащил, shift: 0.1}
+            - down
+          emos:
+          - - {word: вытащил, shift: 0.15}
+            - shame
+          ord: 20
+          noshadow: 1
+        - id: liyao_vet
+          as: sh2
+          gy: 356
+          s: 0.34
+          dir: -1
+          a: 0
+          way:
+          - [0.88, 127, 402]
+          - [2.3, 117, 410]
+          gait: fly
+          pose: c33_ear
+          noshadow: 1
+        props:
+        - {k: bedback33, ord: 1}
+        - k: tuck33
+          of: he
+          ord: 30
+          pull:
+          - [0, 0]
+          - - {word: вытащил, shift: 0.0}
+            - 1
+            - 0.42
+        - {k: bedfront33, ord: 50}
+        fx:
+        - k: wall33
+          z: back
+          pane: [80, 104, 100, 160]
+        - {k: wshadow33, of: sh2, z: back, smile: 1}
+      - at: {word: мусор, shift: -0.12}
+        place: ward
+        fg: false
+        cam: wide
+        cast: []
+        fx:
+        - k: bin33
+          scr: 1
+          t: {word: мусор, shift: 0.18}
+  sfx:
+  - {sound: 'ghost appears, hollow airy whoosh', at: 0.05, level: 7.0, dur: 1.0}
+  - sound: metal pieces falling and clattering on the ground
+    at: {word: мусор, shift: 0.18}
+    level: 11.0
+    dur: 0.7
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Мусора не бывает. Бывают кривые руки.
+  voice_direct: Quiet, smiles, repeats somebody else's words.
+  pause_after: 0.4
+  look: Крупно. Ли Яо вскрывает банку и суёт ему ложку. У окна призрак деда опускает глаза на свои голубые руки, которые сожгли этого парня.
+  sfx:
+  - sound: cold metal crystal gripped, small clink
+    at: {word: Мусора, shift: 0.1}
+    level: 9.0
+  - sound: coal glows and hisses, steam, comic deflating
+    at: {word: Мусора, shift: 0.14}
+    level: 11.0
+    dur: 0.9
+  - sound: soft music box melody, old memory
+    at: {word: кривые, shift: -0.15}
+    level: 11.0
+  visual:
+    template: stage2
+    shot: opener
+    params:
+      place: ward
+      fg: false
+      cam: wide
+      cast: []
+      fx:
+      - k: opener33
+        scr: 1
+        t: {word: Мусора, shift: 0.12}
+      then:
+      - at: {word: бывает, shift: 0.05}
+        place: ward
+        fg: false
+        cam:
+        - - 0
+          - mid:ly
+          - 0
+          - io
+          - {k: 1.06, dx: 2}
+        - - {word: бывает, shift: 0.1}
+          - mid:ly
+          - 1.0
+          - io
+          - {k: 1.16, dx: -2}
+        cast:
+        - id: liyao_vet
+          as: ly
+          x: 150
+          gy: 336
+          s: 0.34
+          dir: -1
+          pose: sitchair+chestN
+          emo: smile
+          look: fwd
+          hold: canspoon33
+          holdHand: L
+          poses:
+          - - {word: бывает, shift: 0.12}
+            - c33_give
+            - 0.25
+          ord: 10
+          noshadow: 1
+        - {id: liyao_vet, as: sh1, x: 192, gy: 318, s: 0.34, dir: -1, a: 0, pose: c33_give, noshadow: 1}
+        props:
+        - {k: bedfront33, ord: 50}
+        fx:
+        - {k: wall33, z: back}
+        - {k: wshadow33, of: sh1, z: back}
+      - at: {word: кривые, shift: -0.15}
+        place: ward
+        fg: false
+        cam:
+        - - 0
+          - mid:dm
+          - 0
+          - io
+          - {k: 0.92, dx: 26, dy: 10}
+        - - {word: кривые, shift: -0.1}
+          - mid:dm
+          - 1.6
+          - io
+          - {k: 1.04, dx: 26, dy: 10}
+        cast:
+        - id: master
+          as: dm
+          ghost: true
+          x: 176
+          gy: 300
+          s: 0.27
+          dir: -1
+          pose: c33_palms
+          emo: sad
+          look: down
+          poses:
+          - - {word: руки, shift: 0.15}
+            - c33_shut
+            - 0.5
+          emos:
+          - - {word: руки, shift: 0.1}
+            - shame
+        fx:
+        - {k: nook33, z: back}
+        - {k: warmth, at: dm.chest, r: 80, z: back, a: 0.3, c: '#8fb6ff'}
+        - {k: palmglow33, of: dm}
+- kind: screen
+  place: ward
+  speaker: helian
+  text: Стой. Когда мертвец уходил, я видел дверь.
+  voice_direct: Grabs his sleeve, urgent whisper, fear comes back.
+  voice_level: -1.0
+  look: 'Деталь: костлявая рука хватает Ли Яо за рукав, ложка падает.'
+  sfx:
+  - sound: sword hilt caught in a hand, quick whoosh rising
+    at: {word: Стой, shift: -0.12}
+    level: 10.0
+  - sound: spoon drops on the floor
+    at: {word: Стой, shift: 0.45}
+    level: 9.0
+  - sound: swarm of paper wings fluttering, tiny chimes
+    at: {word: мертвец, shift: -0.1}
+    level: 12.0
+    dur: 1.4
+  - sound: light is sucked into the chest, one deep heartbeat
+    at: {word: дверь, shift: -0.1}
+    level: 9.0
+  visual:
+    template: stage2
+    shot: grab
+    params:
+      season:
+        icon:
+          k: door
+          glow:
+          - [0, 0.35]
+          - - {word: дверь, shift: 0.02}
+            - 1
+            - 0.15
+          - - {word: дверь, shift: 0.55}
+            - 0.4
+            - 0.4
+      place: ward
+      fg: false
+      cam: wide
+      cast: []
+      fx:
+      - k: sleeve33
+        scr: 1
+        t: {word: Стой, shift: 0}
+      then:
+      - at: {word: Когда, shift: -0.1}
+        place: ward
+        light: sick33
+        fg: false
+        cam:
+        - - 0
+          - {x: 103, y: 178, z: 2.1}
+        - - {word: Когда}
+          - {x: 105, y: 177, z: 2.28}
+          - 1.9
+        cast:
+        - id: helian33
+          as: he
+          x: 90
+          gy: 276
+          s: 0.34
+          dir: 1
+          pose: c33_bed+cr=-0.1
+          poses:
+          - - {word: уходил, shift: 0.1}
+            - c33_bed+cr=0.02+hr=0.16
+            - 0.35
+          - - {word: видел, shift: 0}
+            - c33_bed+cr=-0.16+hr=-0.12
+            - 0.3
+          emo: fear
+          look:
+          - [0, fwd]
+          ord: 20
+          noshadow: 1
+        - {id: master, as: dm2, x: 138, gy: 268, s: 0.205, dir: -1, a: 0, pose: stand, noshadow: 1}
+        props:
+        - {k: bedback33, ord: 1}
+        - {k: bedfront33, ord: 50}
+        fx:
+        - {k: wall33, z: back, a: 0}
+        - {k: warmth, at: he.chest, r: 60, z: back, a: 0.5, c: '#4fb4ff'}
+        - k: deadman33
+          z: back
+          of: dm2
+          from: he.chest
+          x: 138
+          y: 268
+          s: 0.205
+          t: {word: Когда, shift: 0.0}
+          form: 0.55
+          go: {word: уходил, shift: 0.12}
+      - at: {word: видел, shift: 0.04}
+        place: ward
+        fg: false
+        light: door33
+        cam:
+        - - 0
+          - {x: 91, y: 181, z: 2.3}
+        - - {word: видел, shift: 0.06}
+          - {x: 89, y: 180, z: 2.5}
+          - 1.0
+        cast:
+        - id: helian33
+          as: he
+          x: 90
+          gy: 276
+          s: 0.34
+          dir: 1
+          pose: c33_bed+cr=-0.12+hr=-0.06
+          emo: fear
+          look: [1, -0.05]
+          emos:
+          - - {word: дверь, shift: 0.04}
+            - shock
+            - 0.08
+          poses:
+          - - {word: дверь, shift: 0.02}
+            - c33_bed+cr=-0.24+hr=-0.14
+            - 0.18
+          ord: 20
+          noshadow: 1
+        props:
+        - {k: bedback33, ord: 1}
+        - {k: bedfront33, ord: 50}
+        fx:
+        - {k: wall33, z: back, a: 0.0}
+        - k: visdoor33
+          z: back
+          t: {word: дверь, shift: 0.02}
+        - k: doorlay33
+          t: {word: дверь, shift: 0.02}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Железную?
+  voice_direct: The breath stops.
+  voice_level: -1.0
+  look: Двое. Ли Яо медленно поворачивается. За его плечом призрак деда отводит глаза.
+  visual:
+    template: stage2
+    shot: iron
+    params:
+      place: ward
+      fg: false
+      cam:
+      - - 0
+        - {x: 124, y: 160, z: 2.5}
+      - - 0.05
+        - {x: 121, y: 157, z: 2.85}
+        - 1.1
+      cast:
+      - id: liyao_vet
+        as: ly
+        x: 114
+        gy: 372
+        s: 0.36
+        dir: -0.03
+        dirs:
+        - [0.16, -1, 0.5]
+        pose: stand
+        emo: shock
+        look:
+        - [0, cam]
+        - - 0.05
+          - [-0.95, 0.05]
+        - [0.5, fwd]
+        - - {word: Железную, edge: end, shift: 0}
+          - cam
+        ord: 340
+        noshadow: 1
+      - id: master
+        as: dm
+        ghost: true
+        x: 152
+        gy: 368
+        s: 0.36
+        dir: -1
+        dirs:
+        - - {word: Железную, shift: 0.25}
+          - 1
+        pose: stand
+        emo: worry
+        look:
+        - [0, ly]
+        - - {word: Железную, shift: 0.15}
+          - down
+        emos:
+        - - {word: Железную, shift: 0.2}
+          - shame
+        ord: 330
+        noshadow: 1
+      fx:
+      - k: wall33
+        z: back
+        a: 0.7
+        pane: [118, 70, 80, 190]
+      - {k: warmth, at: dm.chest, r: 60, z: back, a: 0.3}
+      - k: breath33
+        of: ly
+        dir: -1
+        t: {word: Железную, shift: 0.1}
+        dur: 0.9
+  sfx:
+  - {sound: 'cold breath behind the ear, ice creaks', at: 0.1, level: 9.0, dur: 1.6}
+- kind: screen
+  place: ward
+  speaker: helian
+  text: Там стоял ты. Спросил, когда ты спишь.
+  voice_direct: Whispers, each word separately, terrified.
+  voice_level: -3.0
+  pause_after: 1.0
+  cuts: 1
+  look: 'Крупно: испуганный глаз Хэлиана. Второй кадр, то, что он видел, во весь экран: приоткрытая железная дверь, в щели лицо Ли Яо, и оно улыбается. Звук обрывается.'
+  sfx:
+  - {sound: 'heartbeat, twice, very close', at: 0.1, level: 10.0}
+  - sound: heavy doors open, the hall goes silent
+    at: {word: Спросил, shift: -0.1}
+    level: 10.0
+  - sound: two slow knocks on an iron door, long echo
+    at: {word: спишь, edge: end, shift: -0.1}
+    level: 6.0
+    music_stop: true
+  visual:
+    template: stage2
+    shot: eye
+    params:
+      place: ward
+      fg: false
+      cam: wide
+      motes: 0
+      cast:
+      - {id: liyao_clean, as: dd, x: 135, gy: 322, s: 0.27, dir: -1, a: 0, pose: stand, noshadow: 1}
+      fx:
+      - k: bigeye33
+        scr: 1
+        of: dd
+        zoom:
+        - [0, 1]
+        - [0.05, 1.16, 1.2]
+        - - {word: Спросил, shift: -0.45}
+          - 5.2
+          - 0.42
+        open:
+        - [0, 0.12]
+        - - {word: ты, shift: 0}
+          - 0.45
+          - 0.6
+      then:
+      - at: {word: Спросил, shift: -0.05}
+        place: ward
+        fg: false
+        light: gap33
+        motes: 0
+        cam:
+        - - 0
+          - {x: 135, y: 158, z: 4.6}
+        - - {word: Спросил, shift: 0}
+          - {x: 135, y: 157, z: 5.0}
+          - 2.4
+        cast:
+        - id: liyao_clean
+          as: dd
+          s: 0.27
+          way:
+          - - {word: Спросил, shift: 0.02}
+            - 119
+            - 322
+          - - {word: Спросил, shift: 0.55}
+            - 133
+            - 322
+          gait: fly
+          dir: front
+          pose: stand
+          emo: c33_dd1
+          stare: 1
+          emos:
+          - - {word: ты, nth: 2, shift: -0.05}
+            - c33_dd2
+          poses:
+          - - {word: когда, shift: 0}
+            - stand+hr=0.28
+            - 0.9
+          clip: [126.6, 40, 20.2, 300]
+        fx:
+        - {k: gaplight33, scr: 1, z: back}
+        - k: leaf33
+          scr: 1
+          fingers: {word: Спросил, shift: 0.12}
+          tap:
+          - {word: спишь, edge: end, shift: -0.1}
+          - {word: спишь, edge: end, shift: 0.28}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: До следующей серии я не сплю.
+  voice_direct: Whispers with wide open eyes, very firmly.
+  voice_level: -1.0
+  look: Крупно. Ли Яо сидит на стуле, глаза во всю ширь, не моргает. В углу кадра под маленькой дверью разгорается полоска света. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - {sound: tension rises and breaks off, at: 0.6, level: 11.0}
+  - {sound: 'wooden xylophone, two notes on ribs, comic', at: 0.62, level: 10.0}
+  - sound: heartbeat, twice, very close
+    at: {word: сплю, edge: end, shift: 0.9}
+    level: 7.0
+  visual:
+    template: stage2
+    shot: nosleep
+    params:
+      season:
+        icon:
+          k: door
+          glow:
+          - [0, 0.35]
+          - - {word: сплю, edge: end, shift: 0}
+            - 1
+            - 0.5
+      place: ward
+      fg: false
+      cam:
+      - - 0
+        - {x: 146, y: 184, z: 2.3}
+      - - 0.5
+        - {x: 151, y: 176, z: 2.75}
+        - 0.5
+      - - {word: я, shift: 0}
+        - {x: 154, y: 176, z: 2.8}
+        - 2.6
+      cast:
+      - id: liyao_awake33
+        as: ly
+        x: 138
+        gy: 336
+        s: 0.34
+        dir: -1
+        pose: sitchair+hr=0.16
+        emo: tired
+        look:
+        - [0, down]
+        - [0.5, cam]
+        stare: 1
+        lean:
+        - [0, 0]
+        - - {word: сплю, edge: end, shift: 0.45}
+          - -0.07
+          - 0.9
+        emos:
+        - [0.2, sleep]
+        - [0.5, c33_awake]
+        - - {word: сплю, edge: end, shift: 0.4}
+          - c33_press
+          - 0.3
+        - - {word: сплю, edge: end, shift: 0.95}
+          - c33_awake
+          - 0.08
+        - - {word: сплю, edge: end, shift: 1.35}
+          - c33_press
+          - 0.4
+        poses:
+        - [0.18, sitchair+hr=0.36+cr=0.10, 0.25]
+        - [0.5, sitchair+hr=-0.06+cr=-0.05, 0.12]
+        - - {word: сплю, edge: end, shift: 0.4}
+          - sitchair+hr=0.03+cr=0.0
+          - 0.4
+        - - {word: сплю, edge: end, shift: 0.93}
+          - sitchair+hr=-0.09+cr=-0.06
+          - 0.12
+        ord: 20
+        noshadow: 1
+      - id: liyao_vet
+        as: sh2
+        s: 0.34
+        dir: -1
+        a: 0
+        way:
+        - [0, 212, 350]
+        - [0.7, 212, 350]
+        - - {word: я, shift: 0.1}
+          - 207
+          - 398
+        - - {word: сплю, edge: end, shift: 1.6}
+          - 199
+          - 406
+        gait: fly
+        pose: c33_ear
+        poses:
+        - - {word: сплю, edge: end, shift: 0.5}
+          - c33_ear+hr=0.30+cr=0.05
+          - 1.0
+        noshadow: 1
+      fx:
+      - {k: wall33, z: back, a: 0.9}
+      - k: wshadow33
+        of: sh2
+        z: back
+        smile:
+        - [0, 0]
+        - - {word: я, shift: 0}
+          - 0.7
+          - 0.4
+        - - {word: сплю, edge: end, shift: 0.45}
+          - 1.5
+          - 0.8
+      plates:
+      - t: {word: я, shift: 0}
+        y: 72
+        lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+        size: 48

@@ -1,0 +1,11 @@
+{
+  "sound": "school loudspeaker crackles, a gong",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-school-loudspeaker-crackles-a-go-4bc9ba.wav: crackle/vinyl (12.00 s, peak at 3.16 s, -24 LUFS, seamless loop, clean) [crackles]",
+    "also: gong/hit, pro_typing_key/crackle, fire/camp",
+    "not understood: school, loudspeaker, gong"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sound": "heavy iron gate creaks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-iron-gate-creaks-e6d7a0.wav: gate/metal (3.49 s, peak at 0.66 s, Ab4 +33c, -14 LUFS, clean) [gate]",
+    "also: door/creak, door/shut, door/opening"
+  ]
+}

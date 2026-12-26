@@ -1,0 +1,12 @@
+{
+  "sound": "cold draught whistles through a small hole",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-cold-draught-whistles-through-a--5e2653.wav: recipe/cold_draught_whistles_through_a_small_ho (3.93 s, peak at 0.56 s, -14 LUFS, clean) [built]",
+    "built from: whistle/person; wind/gale; thump/appear (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 3.93 s, hit at 0.56 s, 2.7 kHz bright, 2.1 onsets/s; the nearest real design wind/mountain: 12.00 s, hit at 8.44 s, 5.2 kHz, 1.4 onsets/s"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sound": "time stops, rain freezes in the air, deep hush",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-time-stops-rain-freezes-in-the-a-a417ea.wav: rain/tin_roof (20.00 s, peak at 1.83 s, -22 LUFS, seamless loop, clean) [rain]",
+    "no rain freezes in the air: rain/tin_roof is the nearest surface; also: rain/roof (rain drumming on a roof), rain/leaves (soft rain falling on leaves), rain/street (summer rain falling on a terrace). Name one with sound=<id>",
+    "not understood: time, stops, freezes, air, hush"
+  ]
+}

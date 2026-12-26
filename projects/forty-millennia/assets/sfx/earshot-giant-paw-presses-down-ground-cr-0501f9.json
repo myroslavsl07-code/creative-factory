@@ -1,0 +1,12 @@
+{
+  "sound": "giant paw presses down, ground cracks",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-giant-paw-presses-down-ground-cr-0501f9.wav: keyboard/mechanical (2.81 s, peak at 1.67 s, -14 LUFS, clean) [presses]",
+    "played: 14 events as a type at 6.1 a second; one event: events=1 or \"a single ...\"",
+    "also: tap/soft, switch/push, slapstick/crack",
+    "not understood: paw, ground, cracks"
+  ]
+}

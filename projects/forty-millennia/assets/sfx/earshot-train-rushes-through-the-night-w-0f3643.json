@@ -1,0 +1,12 @@
+{
+  "sound": "train rushes through the night, wheels sing",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-train-rushes-through-the-night-w-0f3643.wav: train/pass (4.98 s, peak at 2.00 s, -14 LUFS, clean) [train, wheels, rushes]",
+    "not in this sound: night",
+    "also: night/crickets, jungle/night, whoosh/soft",
+    "not understood: sing"
+  ]
+}

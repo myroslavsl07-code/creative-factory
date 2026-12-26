@@ -1,0 +1,12 @@
+{
+  "sound": "heart monitor beeps steady and calm",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heart-monitor-beeps-steady-and-c-9b65c0.wav: recipe/heart_monitor_beeps_steady_and_calm (5.16 s, peak at 2.75 s, -16 LUFS, clean) [built]",
+    "built from: heart/beat; rain/street; waves/sand (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 5.16 s, hit at 0.97 s, 3.9 kHz bright, 7.1 onsets/s; the nearest real design heart/beat: 3.45 s, hit at 0.96 s, 0.7 kHz, 12.6 onsets/s"
+  ]
+}

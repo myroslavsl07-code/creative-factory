@@ -1,0 +1,12 @@
+{
+  "sound": "two hands caught, sudden silence",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-two-hands-caught-sudden-silence-b0d80d.wav: recipe/two_hands_caught_sudden_silence (4.73 s, peak at 2.33 s, -14 LUFS, clean) [built]",
+    "built from: room_tone/quiet (2 times); hands/rub (2 times)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.73 s, hit at 2.33 s, 5.3 kHz bright, 1.5 onsets/s; the nearest real design room_tone/quiet: 20.00 s, hit at 11.05 s, 5.3 kHz, 2.3 onsets/s"
+  ]
+}

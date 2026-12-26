@@ -1,0 +1,585 @@
+id: s1e04
+title: "Клоун"
+template: kino
+hold_sec: 1.6
+scenes:
+  - text: "Ли Яо заснул дома. Проснулся на ринге."
+    sfx:
+      - {sound: "soft snoring, comic", at: 0.1, level: 13, dur: 1.7}
+      - {sound: "huge fist whistles through the air", at: {word: "Проснулся", shift: -0.1}, level: 10}
+      - {sound: "thick wooden post snaps, splinters fly", at: {word: "Проснулся", shift: 0.2}, level: 9}
+    visual:
+      template: stage2
+      shot: wake
+      params:
+        season: {lines: ["В НЕМ ЖИВЕТ МЕРТВЕЦ", "ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА"], icon: {k: palm, dead: [1, 1, 0, 0, 0], text: "ОСТАЛОСЬ 98 ДНЕЙ"}}
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 134, y: 200, z: 1.36}], [0.05, {x: 128, y: 196, z: 1.5}, 1.95, i2], [{word: "Проснулся", shift: -0.02}, {x: 130, y: 199, z: 1.0}, 0.18, o2]]
+        cast:
+          - {id: liyao, as: ly, x: 104, dir: 1, pose: slump, emo: sleep, look: down, emos: [[{word: "Проснулся", shift: -0.14}, shock, 0.06]], poses: [[0.3, slump+bellyN, 0.3], [0.8, slump+pocketN, 0.2], [1.1, slump+bellyN, 0.2], [{word: "Проснулся", shift: -0.02}, squat+headN+headF, 0.14], [{word: "ринге", shift: 0.2}, wide+wideF, 0.2]], dirs: [[{word: "ринге", shift: 0.22}, -1, 0.2]], ord: 330}
+          - {id: clown, as: cl, x: 222, gy: 312, dir: -1, pose: stand+hipN+hipF, emo: laugh, look: ly, ord: 300, way: [[0, 232, 312], [2.0, 216, 312], [2.9, 226, 312], [3.6, 206, 312]], poses: [[{word: "на", shift: 0.1}, swing, 0.3]]}
+        props:
+          - {k: board, from: 60, t: 0, ord: 2, mode: none, untilT: {word: "Проснулся", shift: 0.12}}
+          - {k: board, from: 60, t: 0, ord: 2, mode: low, fromT: {word: "Проснулся", shift: 0.12}}
+          - {k: post, x: 46, y: 318, ord: 200, untilT: {word: "Проснулся", shift: 0.2}}
+          - {k: stump, x: 46, y: 318, ord: 200, fromT: {word: "Проснулся", shift: 0.2}}
+          - {k: posttop, ord: 201, fromT: {word: "Проснулся", shift: 0.2}, arc: 60, way: [[{word: "Проснулся", shift: 0.2}, 44, 226, 0], [{word: "Проснулся", shift: 0.85}, -60, 180, -5]]}
+          - {k: slowfist, who: clown, side: 1, ang: 0.02, ord: 500, t0: 0, t1: 2.08, from: [246, 186, 0.62], to: [188, 176, 1.08], untilT: {word: "Проснулся", shift: -0.04}}
+          - {k: bigfist, who: clown, side: 1, ang: 0.02, ord: 500, fromT: {word: "Проснулся", shift: -0.04}, ease: l, way: [[{word: "Проснулся", shift: -0.04}, 188, 176, 1.08], [{word: "Проснулся", shift: 0.2}, 62, 172, 0.78], [{word: "на", shift: -0.05}, 64, 172, 0.78], [{word: "ринге", shift: 0.1}, 400, 160, 0.72]]}
+        fx:
+          - {k: zz, at: ly.head, untilT: {word: "Проснулся", shift: -1.3}}
+          - {k: wind_lines, kind: side, n: 12, fromT: 0, untilT: {word: "Проснулся", shift: 0.2}}
+          - {k: impact, x: 48, y: 200, t: {word: "Проснулся", shift: 0.2}, r: 44}
+          - {k: spill, item: splinter, n: 16, x: 46, y: 214, t: {word: "Проснулся", shift: 0.2}, vx: [-120, 110], vy: [-240, -60], floor: 318}
+          - {k: dust, x: 46, y: 300, t: {word: "Проснулся", shift: 0.2}, w: 60}
+        gusts: [[1.0, 0.25, 0.5], [1.7, 0.6, 0.4], [{word: "Проснулся", shift: 0.1}, 1.6, 0.25]]
+  - text: "Я ничего не подписывал!"
+    speaker: li_yao
+    sfx:
+      - {sound: "giant clown shoes slap on wooden boards, comic", level: 9}
+    visual:
+      template: stage2
+      shot: chase
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 128, y: 199, z: 1.0}], [0.05, {x: 136, y: 202, z: 1.06}, 1.95]]
+        cast:
+          - {id: clown, as: cl, s: 0.25, way: [[0, -4, 316], [2.0, 92, 316]], gait: run, dir: 1, pose: grab, emo: laugh, look: ly}
+          - {id: liyao, as: ly, way: [[0, 112, 322], [2.0, 224, 322]], gait: run, dir: 1, pose: stand+tuckN+tuckF, armR: [[1.05, upN2, 0.2], [1.5, null]], emo: shout, look: [[0, back], [0.7, fwd], [1.3, back]]}
+        props:
+          - {k: board, from: 57, t: 0, ord: 2, mode: low}
+          - {k: stump, x: 46, y: 318, ord: 200}
+        fx: [{k: dust, x: 80, y: 320, t: 0.1, w: 40}, {k: dust, x: 60, y: 318, t: 0.7, w: 50}, {k: dust, x: 110, y: 318, t: 1.35, w: 50}]
+  - text: "Рука подписала."
+    speaker: master
+    sfx:
+      - {sound: "paper unfolds, a stamp hits, comic", at: {word: "подписала", shift: -0.1}, level: 11}
+    visual:
+      template: stage2
+      shot: paper
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, "two:ghost,ly", 0, io, {k: 1.0, dx: 16, Y: 168}]]
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 84, dir: 1, emo: calm, look: [[0, ly], [0.25, up]], pose: proud, air: 1, gy: 314}
+          - {id: liyao, as: ly, x: 176, dir: -1, pose: stand, emo: shock, look: down, lead: arm, armR: [[0, pocketN], [0.35, lookN, 0.25]], armL: stopF, holds: [[-9, null], [0.4, paper, R]], acts: [[0.62, recoil, {by: 14}]]}
+        then:
+          - at: {word: "подписала", shift: -0.12}
+            place: ring
+            cam: {x: 135, y: 221, z: 1.5}
+            blur: 1
+            cast: []
+            props: [{k: contract, open: {word: "подписала", shift: -0.22}, x: 146, y: 206}]
+            fx: [{k: rush, dir: [-420, 0], clouds: 0, n: 26, a: 0.5, z: back}]
+  - text: "Минута против клоуна! Приз — десять тысяч!"
+    speaker: anchor
+    sfx:
+      - {sound: "arena crowd roars", level: 13}
+      - {sound: "boxing gong, once", at: {word: "Минута"}, level: 10}
+    visual:
+      template: stage2
+      shot: host
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 135, y: 199, z: 1.0}], [{word: "Приз", shift: -0.1}, {x: 135, y: 199, z: 1.05}, 0.5]]
+        cast:
+          - {id: anchor_mask, as: host, x: 142, gy: 348, dir: 1, emo: grin, look: cam, pose: mic, poses: [[0.05, mic_say, 0.25], [{word: "клоуна", shift: -0.1}, mic, 0.25], [{word: "Приз", shift: -0.1}, mic+wideUpF, 0.25], [{word: "тысяч", shift: -0.05}, mic_say, 0.2]], ord: 400}
+          - {id: liyao, as: ly, s: 0.2, way: [[0, 44, 296], [1.5, 300, 296], [2.0, 320, 300], [3.9, 14, 300]], gait: run, pose: stand+tuckN+tuckF, emo: shout, dir: 1}
+          - {id: clown, as: cl, s: 0.2, way: [[0, -30, 292], [1.9, 300, 292], [2.2, 380, 296], [3.9, 84, 296]], gait: run, pose: grab, emo: laugh, dir: 1}
+        props:
+          - {k: scoreboard, from: 55, t: 0, ord: 280, t2: {word: "Приз", shift: -0.05}}
+          - {k: stump, x: 46, y: 318, ord: 200}
+        fx: [{k: spot, x0: 60, y0: 62, x: 120, y: 330, w: 70}, {k: spot, x0: 214, y0: 62, x: 150, y: 330, w: 70}, {k: ring, x: 150, y: 118, t: {word: "тысяч"}, r: 70, dur: 0.5}]
+  - text: "Десять тысяч?! Я остаюсь."
+    speaker: li_yao
+    sfx:
+      - {sound: "cash register rings, comic", at: {word: "тысяч"}, level: 11}
+    visual:
+      template: stage2
+      shot: greed
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, "face:ly"], [{word: "Я", shift: -0.15}, "close:ly", 0.35]]
+        cast:
+          - {id: liyao, as: ly, x: 130, dir: 1, pose: stand, emo: shock, look: [[0, [0.3, -0.4]], [{word: "остаюсь"}, cam]], emos: [[{word: "тысяч", shift: 0.1}, greedy, 0.2], [{word: "Я", shift: -0.05}, smirk, 0.2]], shiver: [[0, 0.7], [0.6, 0]], poses: [[{word: "Я", shift: -0.2}, stand+collarN, 0.25]], acts: [[{word: "остаюсь", shift: 0.25}, nod]]}
+        props: [{k: prize, t: {word: "тысяч", shift: 0.05}, ord: 900}]
+  - text: "Клоун пока на три процента."
+    speaker: sun_biao
+    sfx:
+      - {sound: "angry gust with a deep thump", at: {word: "процента"}, level: 11}
+    visual:
+      template: stage2
+      shot: vet
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 134, y: 246, z: 1.42}], [0.05, {x: 134, y: 246, z: 1.48}, 2.5]]
+        cast:
+          - {id: clown, as: cl, x: 116, gy: 292, s: 0.17, dir: 1, pose: swing, emo: laugh, acts: [[0.75, hook, {star: 0}], [{word: "процента", shift: 0.05}, spin, {star: 0}]], noshadow: 0, ord: 10}
+          - {id: liyao, as: ly, x: 156, gy: 294, s: 0.17, dir: -1, pose: block, emo: fear, acts: [[0.75, duck], [{word: "процента", shift: 0.05}, leanback]], ord: 11}
+          - {id: sun_biao, as: sun, x: 90, gy: 384, s: 0.31, dir: 1, pose: stand, hold: mug, holdHand: L, emo: calm, look: [[0, fwd], [{word: "три"}, nb]], armL: [[0, sipF], [0.35, mugLF, 0.25], [{word: "процента", edge: end, shift: -0.15}, sipF, 0.3]], ord: 500, acts: [[{word: "пока"}, nod]]}
+          - {id: gang_b, as: nb, x: 190, gy: 388, s: 0.29, dir: -1, pose: eat, hold: popcorn, holdHand: L, armL: carryF, armR: [[0, eatN], [0.5, askN, 0.25], [1.0, eatN, 0.25], [{word: "процента", shift: 0.12}, headN, 0.2]], emo: happy, look: [[0, [-0.6, -0.4]], [{word: "пока"}, sun], [{word: "процента", shift: 0.2}, up]], emos: [[{word: "процента", shift: 0.08}, shock, 0.1]], ord: 501}
+        props:
+          - {k: board, from: 50, t: 0, ord: 2, mode: none}
+          - {k: cap, at: nb.crown, dx: 0, dy: 7, s: 0.36, flip: 1, ord: 502, untilT: {word: "процента", shift: 0.08}}
+          - {k: cap, s: 0.36, ord: 502, flip: 1, fromT: {word: "процента", shift: 0.08}, arc: 26, way: [[{word: "процента", shift: 0.08}, 192, 194, 0], [{word: "процента", shift: 0.7}, 300, 150, 6]]}
+        fx:
+          - {k: spill, item: kernel, n: 18, s: 0.22, x: 186, y: 262, t: {word: "процента", shift: 0.08}, vx: [20, 170], vy: [-200, -60], floor: 420}
+          - {k: wind_lines, kind: side, n: 14, t: {word: "процента", shift: 0.05}, fromT: {word: "процента", shift: 0.03}, untilT: {word: "процента", shift: 0.4}}
+        gusts: [[{word: "процента", shift: 0.2}, 1.3, 0.25]]
+  - text: "Это три?!"
+    speaker: li_yao
+    pause_after: 0.3
+    sfx:
+      - {sound: "heavy landing, wooden boards crack", at: {word: "три", shift: -0.3}, level: 9}
+    visual:
+      template: stage2
+      shot: stomp
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: {x: 135, y: 199, z: 1.0}
+        cast:
+          - {id: clown, as: cl, x: 104, dir: 1, pose: stand, emo: laugh, look: ly, acts: [[{word: "три", shift: -0.3}, land, {h: 230}]], poses: [[{word: "три", shift: 0.2}, wide+aimN, 0.3]], ord: 330}
+          - {id: liyao, as: ly, way: [[0, 104, 322], [0.36, 104, 318], [0.6, 140, 288], [0.85, 180, 292], [1.08, 214, 322]], ord: 340, gait: fly, air: 0, dir: 1, pose: block, emo: shock, look: up, poses: [[0.36, roll0, 0.14], [0.5, roll1, 0.1], [0.6, roll2, 0.1], [0.7, roll3, 0.1], [0.8, roll4, 0.1], [0.9, roll5, 0.1], [1.0, roll6, 0.1], [1.12, sitback, 0.2]], dirs: [[1.2, -1, 0.15]], emos: [[1.1, shout]]}
+        props:
+          - {k: board, from: 40, t: 0, ord: 2, mode: low}
+          - {k: stump, x: 46, y: 318, ord: 200}
+        fx:
+          - {k: hole, x: 104, y: 318, w: 84, t: {word: "три", shift: -0.3}, z: mid}
+          - {k: spill, item: plank, n: 12, x: 104, y: 312, w: 60, t: {word: "три", shift: -0.3}, vx: [-130, 130], vy: [-300, -120], floor: 320}
+          - {k: dust, x: 104, y: 318, t: {word: "три", shift: -0.3}, w: 150}
+        gusts: [[{word: "три", shift: -0.25}, 0.8, 0.2]]
+  - text: "Дай левую — и он ляжет."
+    speaker: master
+    sfx:
+      - {sound: "footsteps on gravel, walking fast", level: 12, dur: 2.7}
+      - {sound: "glowing hands magic shimmer, rising sparkles", at: {word: "левую"}, level: 12, dur: 1.0}
+    visual:
+      template: stage2
+      shot: offer
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 122, y: 206, z: 1.14}], [0.02, {x: 148, y: 206, z: 1.14}, 0.6, l]]
+        cast:
+          - {id: liyao, as: ly, way: [[0, 104, 322], [0.8, 226, 322]], gait: run, dir: 1, pose: stand+tuckN+tuckF, emo: grit, look: [[0, back]]}
+          - {id: master, as: ghost, ghost: true, way: [[0, 150, 262], [0.8, 262, 258]], gait: fly, air: 1, s: 0.22, dir: -1, pose: sofa, emo: sly, look: ly, ord: 100}
+          - {id: clown, as: cl, way: [[0, 10, 306], [0.8, 110, 306]], s: 0.24, gait: run, dir: 1, pose: grab, emo: laugh, ord: 200}
+        props: [{k: board, from: 36, t: 0, ord: 2, mode: none}, {k: stump, x: 46, y: 318, ord: 21}]
+        fx: [{k: hole, x: 100, y: 290, w: 62, t: -1, z: mid}, {k: dust, x: 110, y: 320, t: 0.1, w: 40}, {k: wind_lines, kind: side, n: 10}]
+        then:
+          - at: {word: "левую", shift: -0.06}
+            place: ring
+            cam: {x: 135, y: 221, z: 1.5}
+            blur: 1
+            cast: []
+            props:
+              - {k: palm, hand: L, x: 168, y: 326, s0: 0.92, rise: [0.4, 0.12], curl: 0.12}
+              - {k: ghostfinger, t: {word: "левую", shift: 0.0}}
+          - at: {word: "и", shift: -0.05}
+            place: ring
+            crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+            cam: [[1.4, {x: 146, y: 206, z: 1.14}], [1.45, {x: 122, y: 206, z: 1.14}, 1.3, l]]
+            cast:
+              - {id: liyao, as: ly, way: [[1.4, 206, 322], [2.75, 78, 322]], gait: run, dir: -1, pose: stand+tuckN+chestF, emo: suspect, look: [[1.4, back], [2.2, fwd]]}
+              - {id: master, as: ghost, ghost: true, way: [[1.4, 262, 262], [2.75, 136, 254]], gait: fly, air: 1, s: 0.22, dir: -1, pose: sofa, emo: sly, look: ly, armL: [[1.4, tellF]], ord: 100}
+              - {id: clown, as: cl, way: [[1.4, 330, 306], [2.75, 196, 306]], s: 0.24, gait: run, dir: -1, pose: grab, emo: laugh, ord: 200}
+            props: [{k: board, from: 36, t: 0, ord: 2, mode: none}, {k: stump, x: 46, y: 318, ord: 21}]
+            fx: [{k: hole, x: 100, y: 290, w: 62, t: -1, z: mid}, {k: dust, x: 200, y: 320, t: 1.5, w: 40}, {k: dust, x: 140, y: 320, t: 2.1, w: 40}, {k: wind_lines, kind: side, n: 10}]
+  - text: "Обойдусь! Я со свалки!"
+    speaker: li_yao
+    sfx:
+      - {sound: "a page of memory turns, soft magic whoosh", level: 12}
+      - {sound: "metal pieces falling and clattering on the ground", at: {word: "свалки"}, level: 12, dur: 1.2}
+    visual:
+      template: stage2
+      shot: dump
+      params:
+        place: dump
+        memory: 1
+        flash: 0
+        cam: [[0, {x: 128, y: 214, z: 1.12}], [{word: "свалки"}, {x: 150, y: 224, z: 1.3}, 0.4]]
+        cast:
+          - {id: leung, as: guard, x: 186, gy: 316, s: 0.32, dir: back, pose: proud, emo: calm, ord: 200, acts: [[{word: "свалки", shift: 0.32}, hop]], dirs: [[{word: "свалки", shift: 0.34}, -1, 0.16]], emos: [[{word: "свалки", shift: 0.3}, pain]], talk: 0, poses: [[{word: "свалки", shift: 0.32}, bitten, 0.14]]}
+          - {id: liyao_child, as: kid, way: [[0, 24, 322], [1.05, 150, 326], [1.42, 208, 334], [2.0, 214, 334]], dir: 1, pose: up2, emo: shout, talk: 1, look: [[0, back], [0.8, fwd]], poses: [[1.36, squat, 0.2]], ord: 340, emos: [[1.5, sly]]}
+        props:
+          - {k: dog, act: run, v: 2.6, s: 0.25, way: [[0, -50, 320], [1.22, 128, 312]], bark: [0.3, 0.8], ord: 330, untilT: {word: "свалки", shift: 0.3}}
+          - {k: dog, act: pull, s: 0.25, x: 130, y: 312, ord: 330, fromT: {word: "свалки", shift: 0.3}}
+        fx: [{k: impact, x: 166, y: 268, t: {word: "свалки", shift: 0.3}, r: 24}, {k: dust, x: 60, y: 320, t: 0.3, w: 40}, {k: spill, item: can, n: 8, x: 60, y: 300, t: 0.35, vx: [-60, 80], vy: [-180, -80]}]
+  - text: "Только не за мной!"
+    speaker: anchor
+    sfx:
+      - {sound: "comic slide whistle, up and down", level: 12}
+    visual:
+      template: stage2
+      shot: shield
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 136, y: 206, z: 1.14}], [0.05, {x: 142, y: 206, z: 1.16}, 1.6]]
+        cast:
+          - {id: clown, as: cl, dir: 1, s: 0.26, emo: evil, look: host, pose: stand+loadN+guardF, way: [[0, 74, 316], [0.8, 74, 316], [1.05, 84, 316]], ord: 330, acts: [[0.56, cross, {at: [178, 150], star: 0}], [1.24, cross, {at: [186, 150], star: 0}]]}
+          - {id: anchor_scared, as: host, s: 0.26, way: [[0, 160, 322], [0.3, 154, 322], [0.8, 164, 322], [1.05, 160, 322], [1.2, 196, 322], [1.6, 192, 322]], gait: fly, dir: -1, pose: cower, emo: fear, emos: [[0.4, shock, 0.06], [0.85, fear, 0.08], [1.1, shock, 0.06]], look: cl, shiver: [[0, 1]], hold: null, ord: 320, poses: [[0.38, cowlow, 0.13], [0.8, cower, 0.2], [1.06, cowback, 0.13]]}
+          - {id: liyao, as: ly, s: 0.26, way: [[0, 198, 318], [0.3, 192, 318], [0.8, 204, 318], [1.05, 200, 318], [1.2, 232, 318], [1.6, 228, 318]], gait: fly, dir: -1, pose: grab, emo: fear, look: cl, ord: 310, poses: [[0.36, squat+grabN+grabF, 0.13], [0.8, grab, 0.2], [1.04, pull, 0.13]], emos: [[0.8, grit]]}
+        props:
+          - {k: board, from: 26, t: 0, ord: 2, mode: none}
+          - {k: mic_anchor, s: 0.27, ord: 400, x: 150, y: 210, spin: 1.2, drop: [0.05, 318, 0.4], vx: -24, vy: -160}
+        fx: [{k: wind_lines, kind: side, n: 10, fromT: 0.48, untilT: 0.72}, {k: wind_lines, kind: side, n: 10, fromT: 1.16, untilT: 1.4}]
+        gusts: [[0.6, 0.8, 0.12], [1.28, 1.0, 0.12]]
+  - text: "Оп! А пол где?"
+    speaker: clown
+    pause_after: 0.3
+    sfx:
+      - {sound: "big mat pulled away, whoosh, comic", at: 0.34, level: 10}
+      - {sound: "heavy landing, wooden boards crack", at: {word: "где", shift: 0.28}, level: 9}
+    visual:
+      template: stage2
+      shot: mat
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: {x: 135, y: 199, z: 1.0}
+        cast:
+          - {id: clown, as: cl, way: [[0, 96, 316], [0.36, 96, 316], [0.48, 96, 290], [{word: "где", shift: 0.12}, 96, 292], [{word: "где", shift: 0.28}, 96, 318]], gait: fly, air: 1, dir: 1, emo: laugh, pose: proud, look: [[0, ly], [{word: "А", shift: -0.05}, down], [{word: "где", shift: 0.4}, cam]], emos: [[0.4, happy], [{word: "А", shift: 0.05}, shock]], poses: [[0.36, hangair, 0.1], [0.48, hangair2, 0.1], [0.6, hangair, 0.1], [0.72, hangair2, 0.1], [0.84, hangair, 0.12], [{word: "пол"}, hangstill, 0.14], [{word: "где", shift: 0.1}, hangup, 0.12], [{word: "где", shift: 0.22}, split, 0.1]], ord: 320}
+          - {id: liyao, as: ly, way: [[0, 192, 322], [0.3, 188, 322], [0.55, 222, 322]], gait: fly, dir: -1, pose: tuglow, emo: grit, look: cl, ord: 330, poses: [[0.3, pull, 0.14]], emos: [[{word: "пол"}, smirk], [{word: "где", shift: 0.3}, grin]]}
+        props:
+          - {k: board, from: 20, t: 0, ord: 2, mode: low}
+          - {k: stump, x: 46, y: 318, ord: 200}
+        fx:
+          - {k: hole, x: 100, y: 318, w: 84, t: -1, z: mid, untilT: {word: "где", shift: 0.28}}
+          - {k: matpull, t: 0.34, at2: ly.handF, z: mid}
+          - {k: hole, x: 98, y: 319, w: 104, t: {word: "где", shift: 0.28}, z: mid}
+          - {k: dust, x: 92, y: 320, t: {word: "где", shift: 0.28}, w: 150}
+          - {k: spill, item: plank, n: 8, x: 92, y: 314, w: 80, t: {word: "где", shift: 0.28}, vx: [-120, 120], vy: [-240, -90], floor: 320}
+          - {k: dust, x: 130, y: 320, t: 0.36, w: 110}
+  - text: "Стой! Шнурок!"
+    speaker: li_yao
+    sfx:
+      - {sound: "tension rises and breaks off", at: 0, level: 13, dur: 1.0}
+    visual:
+      template: stage2
+      shot: lace
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 138, y: 206, z: 1.06}], [{word: "Шнурок", shift: -0.1}, {x: 136, y: 236, z: 1.2}, 0.3]]
+        cast:
+          - {id: clown, as: cl, x: 104, s: 0.255, dir: 1, emo: evil, look: [[0, ly], [{word: "Шнурок", shift: 0.35}, down]], pose: grab, poses: [[0.12, stand+loadN+guardF, 0.2]], emos: [[{word: "Шнурок", shift: 0.3}, shock]]}
+          - {id: liyao, as: ly, x: 198, dir: -1, emo: fear, look: [[0, cl], [{word: "Шнурок", shift: -0.05}, down]], pose: block, poses: [[{word: "Стой", shift: -0.1}, stop2, 0.18], [{word: "Шнурок", shift: -0.12}, wide+hangN, 0.2]], emos: [[{word: "Шнурок"}, shock]], armL: [[{word: "Шнурок", shift: -0.12}, {p: [150, 130, 40], e: [0.3, 1, -0.3], t: point, d: [0.74, 0.66, 0.1], m: [0, 0.6, 0.78], z: front}, 0.18]]}
+        props: [{k: board, from: 16, t: 0, ord: 2, mode: none}]
+        fx: [{k: glint, x: 112, y: 308, w: 40, h: 14, t: {word: "Шнурок"}}, {k: ring, x: 112, y: 310, t: {word: "Шнурок", shift: 0.05}, r: 34, dur: 0.6}]
+  - text: "У меня же… нет шнурков."
+    speaker: clown
+    sfx:
+      - {sound: "cartoon tiptoe steps, plucked strings", at: 0.4, level: 12}
+    visual:
+      template: stage2
+      shot: shoes
+      params:
+        place: ring
+        cam: [[0, {x: 135, y: 221, z: 1.5}], [0.05, {x: 135, y: 221, z: 1.58}, 2.3]]
+        blur: 1
+        cast:
+          - {id: clown, as: cl, s: 0.33, way: [[0, 134, 60], [0.25, 134, 90], [0.68, 134, 312], [2.6, 134, 316]], gait: fly, air: 1, noshadow: 1, dir: 1, emo: think, pose: upside, look: [[0, fwd], [{word: "нет", shift: 0.2}, cam]], emos: [[{word: "нет", shift: 0.05}, suspect], [{word: "шнурков", shift: 0.3}, shock]], ord: 400}
+          - {id: liyao, as: ly, way: [[0, 128, 276, 0.16], [0.9, 150, 276, 0.16], [2.4, 226, 276, 0.16]], gait: sneak, dir: 1, pose: stand+hushN, emo: sly, look: [[0, back], [1.4, cam]], ord: 100}
+        props: [{k: bigshoes, x: 137, y: 295, s: 0.26, ord: 300}]
+        fx: [{k: spot, x0: 135, y0: 20, x: 135, y: 300, w: 120}, {k: glint, x: 124, y: 274, w: 110, h: 20, fromT: {word: "нет"}}]
+  - text: "Цирк уехал. Клоун остался."
+    speaker: clown
+    pause_after: 0.3
+    sfx:
+      - {sound: "lamps burst one after another", level: 9}
+      - {sound: "dark whoosh and a heavy drop", at: {word: "остался"}, level: 11}
+    visual:
+      template: stage2
+      shot: dark
+      params:
+        place: ring
+        crowd: {k: ring, mode: gasp, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16, dark: 0.7}
+        cam: [[0, {x: 135, y: 199, z: 1.0}], [0.05, {x: 135, y: 187, z: 1.24}, 2.5]]
+        cast:
+          - {id: clown, as: cl, x: 135, dir: 1, pose: slump, emo: cold, look: down, poses: [[0.5, wide+fistDownN+fistF, 0.9]], emos: [[0.8, evil]], eyesGlow: "#7ff0ff", ord: 330, acts: [[{word: "остался", shift: 0.1}, stamp]]}
+        props:
+          - {k: board, from: 10, t: 0, ord: 2, red: 1, mode: low}
+          - {k: stump, x: 46, y: 318, ord: 200}
+        fx:
+          - {k: shards, x: 60, y: 64, t: 0.25, n: 16}
+          - {k: shards, x: 214, y: 64, t: 0.62, n: 16}
+          - {k: shards, x: 53, y: 92, t: 1.0, n: 14}
+          - {k: shards, x: 216, y: 92, t: 1.3, n: 14}
+          - {k: deadlamp, x: 60, y: 63, t: 0.25, w: 9, z: front}
+          - {k: deadlamp, x: 214, y: 63, t: 0.62, w: 9, z: front}
+          - {k: deadlamp, x: 53, y: 96, t: 1.0, w: 3.5, h: 18, z: front}
+          - {k: deadlamp, x: 216, y: 96, t: 1.3, w: 3.5, h: 18, z: front}
+          - {k: lampsout, at: [0.25, 0.62, 1.0, 1.3], z: front}
+          - {k: cracks, x: 135, y: 322, t: {word: "остался", shift: 0.1}, r: 62, n: 15, z: mid}
+          - {k: dust, x: 135, y: 322, t: {word: "остался", shift: 0.1}, w: 160}
+          - {k: ring, at: cl.chest, t: {word: "остался", shift: 0.1}, r: 90, dur: 0.6}
+        gusts: [[{word: "остался", shift: 0.15}, 0.9, 0.3]]
+  - text: "Минута! Время вышло!"
+    speaker: li_yao
+    pause_after: 0.7
+    sfx:
+      - {sound: "huge fist whistles through the air", at: {word: "Время"}, level: 9}
+      - {sound: "sudden stop of a storm wind, ear ringing", at: {word: "вышло", shift: 0.26}, level: 9, music_stop: true}
+    visual:
+      template: stage2
+      shot: stopfist
+      params:
+        place: ring
+        dim: 0.2
+        cam: [[0, {x: 106, y: 166, z: 3.6}], [{word: "Время", shift: -0.05}, {x: 109, y: 166, z: 3.8}, 0.5, io]]
+        cast:
+          - {id: liyao, as: ly, x: 100, dir: 1, pose: stand+fistF, emo: rage, look: [[0, [0.8, 0]]], poses: [[0.1, stand+oneF, 0.2], [0.75, stand+wideUpF, 0.25], [{word: "Время"}, stand, 0.2], [{word: "вышло", shift: 0.26}, blown, 0.09], [{word: "вышло", shift: 0.95}, blown2, 0.5]], emos: [[{word: "Время", shift: 0.1}, fear, 0.12], [{word: "вышло", shift: 0.26}, shock, 0.06], [{word: "вышло", shift: 0.85}, worry, 0.15]], shiver: [[0, 0.2], [{word: "вышло", shift: 0.26}, 0], [{word: "вышло", shift: 0.8}, 0.9]]}
+        props:
+          - {k: bigfist, who: clown, side: 1, ang: 0.04, ord: 500, ease: ram, fromT: {word: "Время", shift: -0.12}, way: [[{word: "Время", shift: -0.12}, 278, 182, 0.34], [{word: "вышло", shift: 0.26}, 224, 194, 1.1], [3.6, 224, 194, 1.1]]}
+          - {k: airstop, ord: 520, t: {word: "вышло", shift: 0.26}}
+        fx: [{k: wind_lines, kind: side, n: 18, fromT: {word: "Время", shift: -0.1}, untilT: {word: "вышло", shift: 0.26}}]
+        wind: -0.9
+        gusts: [[{word: "вышло", shift: 0.42}, -4.5, 0.16], [{word: "вышло", shift: 0.7}, -2.4, 0.2]]
+  - text: "Там ещё секунда…"
+    speaker: master
+    pause_after: 0.6
+    sfx:
+      - {sound: "clock ticking, tense, close", level: 11, dur: 1.8}
+      - {sound: "boxing gong, once", at: {word: "секунда", edge: end, shift: 0.1}, level: 8}
+    visual:
+      template: stage2
+      shot: clock
+      params:
+        season: {icon: {text: [[0, "ОСТАЛОСЬ 98 ДНЕЙ"], [{word: "секунда", edge: end, shift: 0.1}, "ОСТАЛОСЬ 97 ДНЕЙ"]]}}
+        place: ring
+        cam: [[0, {x: 118, y: 116, z: 1.26}], [0.05, {x: 107, y: 112, z: 1.36}, 1.6]]
+        flash: {word: "секунда", edge: end, shift: 0.1}
+        cast:
+          - {id: master, as: ghost, ghost: true, x: 92, gy: 316, s: 0.23, dir: 1, pose: proud, emo: smirk, look: up, poses: [[{word: "ещё", shift: -0.1}, stand+pointF, 0.25], [{word: "секунда", shift: 0.5}, headache, 0.3]], emos: [[{word: "ещё"}, suspect], [{word: "секунда", edge: end}, shock, 0.1]]}
+        props:
+          - {k: board, mode: big, red: 1, ord: 2, clock: [[0, "0:01"], [{word: "секунда", edge: end, shift: 0.1}, "0:00"]]}
+  - text: "Была. А он поверил."
+    speaker: li_yao
+    sfx:
+      - {sound: "wistful tiny violin slide, comic", at: 0.1, level: 13, dur: 1.4}
+    visual:
+      template: stage2
+      shot: slide
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 114, y: 200, z: 1.5}], [0.1, {x: 114, y: 236, z: 1.7}, 0.9]]
+        cast:
+          - {id: liyao, as: ly, x: 92, dir: 1, pose: stand, emo: fear, look: [[0, [0.8, -0.1]], [{word: "А"}, cam], [{word: "поверил"}, up]], poses: [[0.1, squat+limpN+limpF, 0.45], [0.55, sitback, 0.3], [{word: "он", shift: -0.1}, sitback+pointF, 0.25]], emos: [[{word: "Была", shift: 0.1}, grin, 0.25], [{word: "поверил"}, laugh, 0.2]]}
+        props:
+          - {k: bigfist, who: clown, side: 1, ang: 0.04, ord: 500, way: [[0, 152, 176, 0.62], [3, 152, 178, 0.62]]}
+          - {k: stump, x: 46, y: 318, ord: 20}
+        fx: [{k: breath, at: ly.mouth, t: 0.5}]
+  - text: "Ты выжал из меня четыре процента!"
+    speaker: clown
+    sfx:
+      - {sound: "knuckles crack, electric snap of a fist", at: {word: "четыре"}, level: 12}
+    visual:
+      template: stage2
+      shot: four
+      params:
+        place: ring
+        crowd: {k: ring, mode: cheer, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 136, y: 236, z: 1.55}], [{word: "четыре", shift: -0.1}, {x: 140, y: 236, z: 1.76}, 0.4]]
+        cast:
+          - {id: clown_askew, as: cl, x: 176, gy: 322, dir: -1, pose: squatlook, armL: [[0, kneeF]], armR: [[0, lookFist], [0.7, elbowFistN, 0.25], [1.2, lookFist, 0.25], [{word: "процента", shift: 0.0}, elbowFistN, 0.2], [{word: "процента", shift: 0.4}, lookFist, 0.2]], emo: awe, look: [[0, [0.6, 0.1]], [{word: "меня"}, ly], [{word: "четыре"}, [0.6, 0]]], emos: [[{word: "четыре", shift: -0.1}, delight], [{word: "процента", shift: 0.1}, laugh]]}
+          - {id: liyao, as: ly, x: 92, gy: 322, dir: 1, pose: sitback, emo: worry, look: cl, emos: [[{word: "четыре", shift: 0.1}, shock], [{word: "процента", shift: 0.3}, grin]], poses: [[{word: "четыре", shift: 0.05}, sit, 0.25]]}
+        fx: [{k: arcs, at: cl.handR, r: 10, n: 4, fromT: {word: "четыре"}}]
+  - text: "Минус столб. Минус пол. Держи сорок."
+    speaker: anchor
+    sfx:
+      - {sound: "wooden stool bonk, comic", at: {word: "столб"}, level: 11}
+      - {sound: "wooden stool bonk, comic", at: {word: "пол"}, level: 11}
+      - {sound: "cash register rings, comic", at: {word: "сорок"}, level: 11, dur: 0.85}
+    visual:
+      template: stage2
+      shot: pay
+      params:
+        place: ring
+        crowd: {k: ring, mode: stand, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, {x: 116, y: 199, z: 1.16}], [{word: "Минус", nth: 2, shift: -0.1}, {x: 130, y: 204, z: 1.16}, 0.4]]
+        cast:
+          - {id: anchor_mask, as: host, x: 102, dir: -1, emo: calm, look: [[0, [0.9, 0.3]], [{word: "Минус", nth: 2}, down], [{word: "Держи"}, ly]], hold: null, pose: stand+aimN, dirs: [[{word: "Минус", nth: 2, shift: -0.2}, 1, 0.22]], poses: [[{word: "Минус", nth: 2, shift: -0.1}, stand+floorF, 0.25], [{word: "Держи", shift: -0.1}, demand+tellF, 0.25], [{word: "сорок", shift: 0.3}, spread, 0.3]], emos: [[{word: "Держи"}, grin]]}
+          - {id: liyao, as: ly, x: 188, dir: -1, emo: happy, look: host, pose: stand+tellF, poses: [[{word: "Держи", shift: -0.1}, stand+openF, 0.2]], emos: [[{word: "столб"}, worry], [{word: "пол"}, shame], [{word: "сорок", shift: 0.1}, shock]], acts: [[{word: "столб", shift: 0.05}, flinch]]}
+        props:
+          - {k: board, clock: "0:00", mode: low, ord: 2, prize: [[0, "10 000"], [{word: "столб"}, "5 000"], [{word: "пол"}, "1 000"], [{word: "сорок"}, "40"]]}
+          - {k: stump, x: 40, y: 318, ord: 200}
+        fx:
+          - {k: hole, x: 140, y: 320, w: 84, z: mid}
+          - {k: ring, x: 40, y: 270, t: {word: "столб"}, r: 34, dur: 0.5}
+          - {k: ring, x: 140, y: 320, t: {word: "пол"}, r: 40, dur: 0.5}
+        then:
+          - at: {word: "Держи", shift: -0.06}
+            place: ring
+            crowd: {k: ring, mode: stand, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+            cam: [[0, {x: 138, y: 200, z: 1.8}], [2.25, {x: 138, y: 200, z: 1.9}, 0.8]]
+            cast:
+              - {id: anchor_mask, as: host, x: 106, dir: 1, emo: grin, look: ly, hold: null, pose: demand+tellF, acts: [[2.45, nod], [2.8, nod]]}
+              - {id: liyao, as: ly, x: 184, dir: -1, emo: happy, look: down, pose: stand+tellF, emos: [[2.75, worry]]}
+            props:
+              - {k: note, s: 0.3, ord: 500, arc: 20, spin: 1, way: [[2.2, 134, 212], [2.45, 154, 226, 0]], fromT: 2.2}
+              - {k: note, s: 0.3, ord: 501, arc: 22, spin: 1, way: [[2.38, 134, 212], [2.62, 156, 222, 0.3]], fromT: 2.38}
+              - {k: note, s: 0.3, ord: 502, arc: 24, spin: 1, way: [[2.56, 134, 212], [2.8, 152, 218, -0.3]], fromT: 2.56}
+              - {k: note, s: 0.3, ord: 503, arc: 26, spin: 1, way: [[2.74, 134, 212], [2.96, 155, 214, 0.1]], fromT: 2.74}
+          - at: {word: "сорок", shift: 0.24}
+            place: ring
+            crowd: {k: ring, mode: stand, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+            cam: {x: 138, y: 180, z: 1.3}
+            cast:
+              - {id: anchor_mask, as: host, x: 92, dir: 1, emo: grin, look: cam, hold: null, pose: spread}
+              - {id: liyao, as: ly, x: 180, dir: -1, emo: shock, look: up, pose: stand+tellF, hold: notes4, holdHand: F}
+            props: [{k: board, clock: "0:00", mode: low, ord: 2, prize: "40"}]
+            fx: [{k: ring, x: 135, y: 106, t: {word: "сорок", shift: 0.25}, r: 40, dur: 0.5}]
+  - text: "Пей. Тут сила. На пятерых."
+    speaker: clown
+    pause_after: 0.4
+    sfx:
+      - {sound: "five loud gulps, comic", at: {word: "Тут"}, level: 10}
+    visual:
+      template: stage2
+      shot: drink
+      params:
+        place: ring
+        crowd: {k: ring, mode: stand, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+        cam: [[0, "two:cl,ly"], [{word: "На", shift: -0.1}, "close:cl", 0.3]]
+        cast:
+          - {id: clown_askew, as: cl, x: 90, dir: 1, emo: smile, look: ly, pose: stand+grabN, holds: [[-9, flask, R], [{word: "Пей", edge: end, shift: 0.05}, null]], poses: [[{word: "Тут"}, stand+tellN, 0.25], [{word: "На", shift: -0.1}, stand+elbow5N, 0.2]], emos: [[{word: "пятерых", shift: 0.1}, shock, 0.25]]}
+          - {id: liyao, as: ly, x: 182, dir: -1, emo: happy, look: cl, pose: stand+grabF, holds: [[-9, null], [{word: "Пей", edge: end, shift: 0.05}, flask, F]], poses: [[{word: "Пей", edge: end, shift: 0.1}, drink, 0.25]], emos: [[{word: "Тут"}, sleep]]}
+        fx: [{k: rise, x: 176, y: 200, w: 40, h: 70, n: 14, fromT: {word: "сила"}}]
+        then:
+          - at: {word: "пятерых", edge: end, shift: 0.02}
+            place: ring
+            crowd: {k: ring, mode: gasp, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+            cam: "mid:ly"
+            cast:
+              - {id: liyao, as: ly, x: 140, dir: 1, emo: happy, look: cam, pose: stand+tellF, hold: flask, holdHand: L, acts: [[3.0, flinch]], emos: [[3.0, shock]], eyesGlow: "#7ff0ff"}
+            fx: [{k: arcs, at: ly.belly, r: 9, n: 5}, {k: rise, x: 140, y: 250, w: 70, h: 120, n: 24}]
+  - text: "Ой. Горячо…"
+    speaker: li_yao
+    pause_after: 0.7
+    cuts: 1
+    sfx:
+      - {sound: "power counter runs and an error buzz", at: 0, level: 10, dur: 0.9}
+      - {sound: "long fall into a deep well, wind goes up", at: {word: "Горячо", edge: end, shift: 0.05}, level: 9}
+    visual:
+      template: stage2
+      shot: gauge
+      params:
+        place: ring
+        blur: 1
+        cam: {x: 135, y: 221, z: 1.5}
+        cast: []
+        fx: [{k: power, x: 135, y: 214, r: 62, v: [[0, 0.35], [0.16, 0.35], [0.44, 0.58, b]]}]
+        then:
+          - at: 0.55
+            place: ring
+            crowd: {k: ring, mode: gasp, y0: 214, y1: 246, rows: 3, s0: 0.1, s1: 0.16}
+            cam: {x: 135, y: 199, z: 1.0}
+            cast:
+              - {id: liyao, as: ly, x: 150, dir: 1, pose: belly, emo: worry, look: down, eyesGlow: "#7ff0ff", poses: [[1.0, spread, 0.3], [{word: "Горячо", shift: 0.35}, fallback, 0.4]], emos: [[{word: "Горячо"}, hope, 0.3]], shiver: [[0.5, 0.8]]}
+            props: [{k: board, clock: "0:00", prize: "40", mode: low, ord: 2}, {k: stump, x: 46, y: 318, ord: 200}]
+            fx: [{k: hole, x: 92, y: 318, w: 84, t: -1, z: mid}, {k: heart, at: ly.belly, r: 46, v: 6}, {k: rise, x: 146, y: 310, w: 90, h: 190, n: 40}, {k: ring, at: ly.belly, t: 0.7, r: 60, dur: 0.6}, {k: ring, at: ly.belly, t: {word: "Горячо"}, r: 90, dur: 0.6}]
+          - at: {word: "Горячо", edge: end, shift: 0.05}
+            place: ring
+            cam: {x: 135, y: 221, z: 1}
+            flash: {word: "Горячо", edge: end, shift: 0.05}
+            wind: 3
+            fg: false
+            cast:
+              - {id: liyao, as: ly, way: [[1.7, 150, 300, 0.27], [2.5, 132, 350, 0.21]], gait: fly, air: 1, noshadow: 1, dir: 1, pose: fallback, emo: shock, eyesGlow: "#7ff0ff", look: up}
+            fx: [{k: black, z: mid}, {k: ringaway, t: {word: "Горячо", edge: end, shift: 0.0}, dur: 0.8, z: mid}, {k: rush, dir: [0, -800], clouds: 2, n: 40, z: front}]
+  - text: "Ну, хозяин. Показывай квартиру."
+    speaker: master
+    sfx:
+      - {sound: "heavy bag and body fall flat, apples roll, comic", at: 0.22, level: 10}
+      - {sound: "an old lamp is lit, soft flare", at: {word: "хозяин"}, level: 10}
+      - {sound: "a heavy suitcase is put on the floor", at: {word: "квартиру"}, level: 10}
+    visual:
+      template: stage2
+      shot: guest
+      params:
+        season: {icon: {text: "ОСТАЛОСЬ 97 ДНЕЙ"}}
+        place: corridor
+        cam: [[0, {x: 135, y: 212, z: 1.0}], [{word: "Показывай", shift: -0.2}, {x: 140, y: 214, z: 1.0}, 0.4]]
+        cast:
+          - {id: liyao, as: ly, way: [[0, 88, 60], [0.22, 92, 314]], gait: fly, dir: 1, pose: prone, emo: pain, poses: [[0.5, crawl, 0.2], [0.85, sit, 0.3]], emos: [[0.8, shock]], look: [[0, fwd], [0.8, ghost]], ord: 330}
+          - {id: master, as: ghost, ghost: true, x: 196, gy: 318, dir: -1, pose: stand+elbow0N+hangF, emo: smile, look: ly,  acts: [[{word: "Показывай", shift: 0.1}, bow]], ord: 320}
+        props:
+          - {k: rug, x: 92, y: 330, w: 520, s: 0.27, ord: 5}
+          - {k: sign, x: 135, y: 98, text: "ГОЛОВА ЛИ ЯО", fs: 10, board: "#16245e", glow: 1, ord: 3}
+          - {k: suitcase, at: ghost.handF, dy: 1, s: 0.27, ord: 319, untilT: {word: "квартиру"}}
+          - {k: suitcase, s: 0.27, ord: 331, fromT: {word: "квартиру"}, way: [[{word: "квартиру"}, 196, 262], [{word: "квартиру", shift: 0.12}, 192, 283]]}
+          - {k: lamp, at: ghost.handN, dy: 2, s: 0.27, ord: 321}
+        fx: [{k: nosigns, z: back}, {k: lampon, x: 120, y: 300, t: {word: "хозяин"}, z: back}, {k: dust, x: 92, y: 328, t: 0.22, w: 110}, {k: ring, at: ghost.handN, t: {word: "хозяин"}, r: 50, dur: 0.6}]
+  - text: "Там никто не живёт… Правда?"
+    speaker: li_yao
+    pause_after: 0.5
+    sfx:
+      - {sound: "light switch clicks far away, echo", at: {word: "живёт", edge: end, shift: -0.08}, level: 9}
+      - {sound: "single deep dramatic hit, low boom", at: {word: "Правда"}, level: 9, music_stop: true}
+    visual:
+      template: stage2
+      shot: door
+      params:
+        place: corridor
+        cam: [[0, {x: 135, y: 222, z: 1.1}], [0.05, {x: 135, y: 226, z: 1.2}, 0.8]]
+        cast:
+          - {id: liyao, as: ly, x: 74, gy: 326, dir: 1, pose: sit, emo: worry, look: [[0, ghost], [0.25, [0.7, -0.2]]], poses: [[0.05, sit+pointF, 0.22]], ord: 330}
+          - {id: master, as: ghost, ghost: true, x: 200, gy: 322, dir: -1, pose: stand+elbow0N, emo: suspect, look: [[0, ly], [0.3, [0.6, 0.2]]], hold: lamp, holdHand: N, ord: 320}
+        fx: [{k: nosigns, z: back}]
+        then:
+          - at: {word: "не", shift: -0.05}
+            place: corridor
+            cam: [[0, {x: 135, y: 226, z: 2.2}], [0.5, {x: 135, y: 230, z: 2.5}, 1.2]]
+            blur: 0
+            cast: []
+            fx: [{k: slotlit, z: back, untilT: {word: "живёт", edge: end, shift: -0.08}}, {k: slotoff, t: {word: "живёт", edge: end, shift: -0.08}, z: back}]
+          - at: {word: "Правда", shift: 0.12}
+            place: corridor
+            bgzoom: 1
+            blur: 0
+            cam: [[0, {x: 135, y: 236, z: 1.42}], [1.5, {x: 135, y: 236, z: 1.5}, 1.0]]
+            cast:
+              - {id: liyao, as: ly, x: 84, gy: 306, dir: 1, pose: sit, emo: shock, look: [[0, ghost], [1.75, [0.7, 0.5]]], poses: [[1.75, sitback, 0.25]], shiver: [[1.8, 1]], ord: 330}
+              - {id: master, as: ghost, ghost: true, x: 196, gy: 310, dir: -1, pose: squat, emo: awe, look: [[0, ly], [1.85, [0.7, 0.5]]], hold: lampdim, holdHand: R, armR: elbow0N, ord: 320}
+            fx: [{k: nosigns, z: back}, {k: slotoff, t: -1, z: back}]
+  - text: "О. Соседи. Зайду в следующей серии."
+    speaker: master
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 12}
+      - {sound: "two slow knocks on an iron door, long echo", at: {word: "серии", edge: end, shift: 0.75}, level: 6}
+    visual:
+      template: stage2
+      shot: last
+      params:
+        place: corridor
+        cam: [[0, {x: 130, y: 224, z: 1.24}], [0.05, {x: 130, y: 220, z: 1.4}, 1.2]]
+        cast:
+          - {id: master, as: ghost, ghost: true, way: [[0, 168, 314, 0.25], [1.4, 158, 300, 0.225]], dir: back, pose: stand, emo: awe, ord: 320}
+          - {id: liyao, as: ly, way: [[0, 74, 330], [1.4, 58, 334]], gait: fly, dir: 1, pose: crawlback, emo: fear, look: ghost, ord: 330}
+        props: [{k: lampdim, at: ghost.handR, dy: 2, s: 0.25, ord: 325}]
+        fx: [{k: nosigns, z: back}, {k: slotoff, t: -1, z: back}]
+        then:
+          - at: {word: "Соседи", shift: -0.1}
+            place: corridor
+            cam: [[0, "close:ghost", 0, io, {k: 0.72, dy: 30, dx: -30}], [1.1, "close:ghost", 4.6, io, {k: 0.84, dy: 48, dx: -30}]]
+            cast:
+              - {id: master, as: ghost, ghost: true, x: 120, dir: 1, pose: stand, armR: [[0, {p: [128, 10, 80], e: [-0.4, 1, 0], t: grip, d: [0.5, -0.8, 0.2], m: [-0.4, 0, -0.9]}], [{word: "Зайду", shift: -0.1}, {p: [140, -40, 80], e: [-0.4, 1, 0], t: grip, d: [0.5, -0.8, 0.2], m: [-0.4, 0, -0.9]}, 0.6]], armL: [[0, hangF], [{word: "Зайду"}, chestF, 0.4]], hold: lampdim, holdHand: R, emo: awe, look: [[0, [0.9, 0]], [{word: "серии", edge: end, shift: 0.2}, cam]], emos: [[{word: "Соседи", shift: 0.2}, smirk, 0.4], [{word: "следующей", shift: 0.2}, evil, 0.6]], acts: [[{word: "Соседи", shift: 0.3}, nod], [{word: "серии", shift: 0.2}, nod]], ord: 330}
+              - {id: liyao, as: ly, way: [[1, 146, 185, 0.075], [5.7, 160, 189, 0.075]], gait: fly, dir: -1, pose: crawlback, emo: fear, look: [[0, [0.8, 0]]], ord: 100, noshadow: 1}
+            fx: [{k: nosigns, z: back}, {k: slotoff, t: -1, z: back}]
+            plates: [{t: {word: "следующей", shift: 0}, y: 72, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48}]
+          - at: {word: "серии", edge: end, shift: 0.45}
+            place: corridor
+            cam: [[0, {x: 135, y: 214, z: 1.9}], [4.4, {x: 135, y: 216, z: 2.1}, 1.6]]
+            blur: 0
+            cast: []
+            fx: [{k: slotoff, t: -1, z: back, untilT: {word: "серии", edge: end, shift: 0.72}}, {k: slotlit, feet: 1, z: back, t: {word: "серии", edge: end, shift: 0.72}}]
+            plates: [{t: 0, y: 72, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48}]

@@ -1,0 +1,12 @@
+{
+  "sound": "ninety heavy blades hit the ground in one long wave",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-ninety-heavy-blades-hit-the-grou-9f5ffe.wav: swing/heavy (0.54 s, peak at 0.17 s, -14 LUFS, clean) [blades, heavy]",
+    "not in this sound: hit the ground, wave",
+    "also: swing/creak, swing/blade, land/heavy",
+    "not understood: ninety"
+  ]
+}

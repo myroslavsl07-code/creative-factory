@@ -1,0 +1,14 @@
+template: fx_obj
+scenes:
+  6:   # closeup x3 shows source x 68..140: the far blast was off-screen at x 150
+    params:
+      fx: {blast: {x: 128, y: 176, t: 0.3, size: 2, far: true}}
+  23:  # the sword follows the rider's rise (same ease: smoothstep, check against _chars.js ride)
+    params:
+      fx: {flood: {x: 60, y: 200, t: 0.0, w: 110, hole: {t: 0.0}}, sword: {mode: cut, t: 0.0, grabT: 0.3, x: 60, y: 232, riseTo: [96, 120], riseT: [0.5, 3.0]}}
+  28:  # fx draws the three horizon ships itself (turning and drifting away), so the graveyard must not draw them
+    params:
+      ships: false
+      people: [{who: gang, x: 180, gy: 200, pose: cheer, dir: -1, n: 3, spread: [150, 200]}]
+      fx: {dust: {t: 0.0, clear: true}, shipsLeaving: true}
+notes: "closeup 22 (sword cut + flood hole + behind wall) works as in the storyboard; defaults hang the sword at x 84, y 152 there. cpu follows the hand joint of figure() recorded by a wrapper in fx_obj.js (FXH)."

@@ -1,0 +1,11 @@
+{
+  "sound": "chair moved back, crystal chandelier trembles",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-chair-moved-back-crystal-chandel-e0f0eb.wav: back/turn (0.51 s, peak at 0.05 s, -14 LUFS, clean) [back]",
+    "also: back/leaf, back/step, menu/back",
+    "not understood: moved, chandelier, trembles"
+  ]
+}

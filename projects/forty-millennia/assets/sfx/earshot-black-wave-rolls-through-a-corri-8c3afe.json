@@ -1,0 +1,12 @@
+{
+  "sound": "black wave rolls through a corridor, doors torn off one by one",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-black-wave-rolls-through-a-corri-8c3afe.wav: recipe/black_wave_rolls_through_a_corridor_door (5.84 s, peak at 1.16 s, -16 LUFS, clean) [built]",
+    "built from: waves/pebbles (passing at 25 m/s); bear/growl",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 5.84 s, hit at 1.17 s, 2.7 kHz bright, 3.4 onsets/s; the nearest real design waves/pebbles: 20.00 s, hit at 17.14 s, 3.2 kHz, 2.4 onsets/s"
+  ]
+}

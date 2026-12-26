@@ -1,0 +1,12 @@
+{
+  "sound": "meteor impact, then all rain rises, eerie silence",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-meteor-impact-then-all-rain-rise-0987fd.wav: rain/window (12.00 s, peak at 6.03 s, -22 LUFS, seamless loop, clean) [rain, silence]",
+    "not in this sound: impact",
+    "also: room_tone/quiet, hit/drop, rain/roof",
+    "not understood: meteor"
+  ]
+}

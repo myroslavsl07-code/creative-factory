@@ -1,0 +1,672 @@
+# s1e28 «Мы знакомы?». season of the script: {day: '1', top_line: Мертвец забыл его. И хочет его тело, corner: 'ладонь, под ней «ОСТАЛСЯ 1 ДЕНЬ», четыре серых пальца; в конце «ОСТАЛОСЬ 0 ДНЕЙ»', cover_scene: 7, new_art: [чёрная ладонь в кипящей луже, чернота до шеи под шёлковой пижамой, крыша с табло внизу, 'рука, примотанная к ремню'], caption: 'Он жил у меня в голове. И забыл, как меня зовут', est_sec: 61}
+id: s1e28
+title: "Мы знакомы?"
+hold_sec: 1.6
+scenes:
+  # 1. LOOK: Крупно. Фигура в белой пижаме, лицо Хэлиана, голубые глаза, вертит в чёрных пальцах правую руку Ли Яо, как старый молоток. На слове «руку» рука сама сжимается в кулак и вспыхивает голубым.
+  - text: "Лица не помню. А руку помню."
+    speaker: master
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s1
+      params:
+        place: bridge_hit
+        season: {lines: ["МЕРТВЕЦ ЗАБЫЛ ЕГО.", "И ХОЧЕТ ЕГО ТЕЛО"], icon: {k: palm, dead: [1, 1, 1, 1, 0], deadc: grey, text: "ОСТАЛСЯ 1 ДЕНЬ"}}
+        cam: [[0, {x: 148, y: 226, z: 2.55}], [0.02, {x: 149, y: 224, z: 2.8}, 1.4, io]]
+        cast:
+          - {id: helian_silk, as: h, talk: 1, x: 186, gy: 323, dir: -1, ord: 330, pose: "bent28+tapk28N+hamr28F", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: suspect, look: "ly.handN",
+             poses: [[0.02, "bent28+tapk28N+hamr28F+cr=0.40+hr=0.24", 0.2], [0.36, "bent28+backHandN+hamr28F+cr=0.52+hr=0.12", 0.3], [{word: "помню", shift: -0.05}, "bent28+backHandN+hamr28F+cr=0.32+hr=-0.02", 0.25], [{word: "помню", edge: end, shift: -0.12}, "bent28+backHandN+hamr28F+cr=0.50+hr=0.26+hp=0.3", 0.22]],
+             look: [[0, "ly.handN"], [0.34, ly], [{word: "помню", edge: end, shift: -0.14}, "ly.handN"]], emos: [[0.4, think, 0.15], [{word: "помню", shift: 0}, scorn, 0.15], [{word: "помню", edge: end, shift: -0.08}, focus, 0.12]]}
+          - {id: liyao_vet, as: ly, talk: 0, x: 122, gy: 322, dir: 1, ord: 340, pose: "heels28+palmUp28N+hangF+cr=0.02+hr=-0.1", emo: hope, look: h, tears: 1,
+             poses: [[0.02, "heels28+palmDn28N+hangF+cr=0.22+hr=-0.16", 0.2], [0.5, "heels28+palmUp28N+hangF+cr=0.14+hr=-0.2", 0.3], [{word: "помню", shift: 0.1}, "heels28+palmSd28N+hangF+cr=0.06+hr=-0.12", 0.25], [{word: "помню", edge: end, shift: -0.04}, "heels28+palmUp28N+hangF+cr=0.16+hr=0.04", 0.2]], emos: [[0.04, shock, 0.08], [0.45, hope, 0.2], [{word: "помню", shift: 0.12}, sad, 0.2], [{word: "помню", edge: end, shift: 0.02}, hope, 0.15]]}
+        fx:
+          - {k: grab28, a: ly, back: 5, roll: [[0, 0], [0.02, 0.6, 0.12], [0.3, 0, 0.2], [0.5, -0.5, 0.12], [0.75, 0, 0.2], [{word: "помню", shift: 0.1}, 0.6, 0.12], [{word: "помню", shift: 0.35}, 0, 0.2], [{word: "помню", edge: end, shift: -0.04}, -0.6, 0.1], [{word: "помню", edge: end, shift: 0.12}, 0, 0.15]]}
+        then:
+          - at: {word: "А", nth: 1, shift: -0.1}
+            blur: 1
+            cam: [[0, "close:h", 0, io, {dy: -66, dx: 26, k: 0.74}], [{word: "руку", shift: -0.05}, "close:h", 0.16, o2, {dy: -66, dx: 26, k: 0.80}]]
+            cast:
+              - {id: helian_silk, as: h, talk: 1, x: 160, dir: -1, pose: "stand+backHandF+hp=0.45+hr=0.16+cr=0.12", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: focus, look: down,
+                 poses: [[{word: "руку"}, "stand+backHandF+hp=0.1+hr=-0.1+cr=-0.06", 0.1], [{word: "помню", nth: 2}, "stand+backHandF+hp=0.4+hr=0.2+cr=0.16", 0.25]],
+                 emos: [[{word: "руку"}, awe, 0.08], [{word: "помню", nth: 2}, delight, 0.2]]}
+            props: [{k: tool28, t: {word: "руку", shift: 0.02}, dy: -12, z: 0.9, roll: [[0, 168], [1.5, 150, 0.5]]}]
+            flash: {word: "руку", shift: 0.02}
+    sfx:
+      - {sound: "cold breath behind the ear, ice creaks", at: 0, dur: 1.4, level: 11}
+      - {sound: electric arcs crackle around a fist, at: {word: руку}, level: 9.0}
+      - {sound: "knuckles crack, electric snap of a fist", at: {word: руку}, level: 8}
+  # 2. LOOK: Общий. Под мостом. Слева Ли Яо сидит в пыли, справа фигура в белой пижаме обходит его кругом, руки за спиной, как лошадь на рынке. На стене за ними вмятина в форме ладони.
+  - text: "Я тебе что, лошадь?"
+    speaker: li_yao
+    pause_after: 0.6
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s2
+      params:
+        place: bridge_hit
+        cam: [[0, {x: 146, y: 214, z: 1.75}], [0.05, {x: 116, y: 214, z: 1.75}, 0.5, io]]
+        cast:
+          - {id: helian_silk, as: h, way: [[0, 166, 306, 0.262], [{word: "что", edge: end, shift: -0.14}, 92, 322, 0.285]], dir: -1, pose: inspect28, lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: suspect, look: ly, ord: 300}
+          - {id: liyao_vet, as: ly, x: 140, dir: 1, dirs: [[0.3, -1, 0.16]], pose: "kneel+askN+tellF+cr=0.06", emo: suspect, look: h, ord: 330,
+             poses: [[0.22, "kneel+kneeN+hangF+cr=-0.04+hr=-0.12", 0.2]], emos: [[0.24, angry, 0.12]]}
+        fx:
+          - {k: puff28, at: "ly.handF", r: 4, h: 26, n: 8, a: 0.4}
+        then:
+          - at: {word: "лошадь", shift: -0.2}
+            cam: [[0, "two:h,ly", 0, io, {k: 1.4, dy: 24, dx: 4}], [{word: "лошадь", shift: -0.2}, "two:h,ly", 1.0, io, {k: 1.52, dy: 30, dx: 4}]]
+            cast:
+              - {id: helian_silk, as: h, x: 100, dir: 1, ord: 400, pose: "bent28+tooth28N+backHandF+ph=150+cr=0.34+hr=-0.06", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: focus, look: "ly.mouth",
+                 poses: [[{word: "лошадь", edge: end, shift: 0.05}, "bent28+tooth28N+backHandF+ph=164+cr=0.24+hr=-0.2", 0.2]], emos: [[{word: "лошадь", edge: end}, think, 0.15]]}
+              - {id: liyao_vet, as: ly, x: 156, dir: -1, ord: 330, pose: "kneel+kneeN+hangF+cr=-0.02+hr=-0.2+hp=-0.3", emo: grit, look: h,
+                 poses: [[{word: "лошадь", shift: 0.1}, "kneel+kneeN+hangF+cr=-0.10+hr=-0.32+hp=-0.4", 0.14], [{word: "лошадь", edge: end, shift: 0.08}, "kneel+kneeN+hangF+cr=0.06+hr=-0.05+hp=0.0", 0.16]]}
+    sfx:
+      - {sound: "footsteps on gravel, walking fast", at: 0, dur: 0.7, level: 11}
+      - {sound: "deep calm low swell, held breath", level: 12.0}
+      - {sound: "wooden xylophone, two notes on ribs, comic", at: {word: лошадь, shift: 0.06}, level: 6}
+  # 3. LOOK: Крупно. Ли Яо снизу вверх заглядывает ему в глаза.
+  - text: "Дед, я Ли Яо! Табуретка! Консервы! Ну?!"
+    speaker: li_yao
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s3
+      params:
+        place: bridge_hit
+        cam: [[0, {x: 136, y: 214, z: 2.75}], [0.02, {x: 135, y: 213, z: 2.9}, 0.8, io], [{word: "Ли", shift: -0.12}, {x: 142, y: 222, z: 3.9}, 0.22, o2]]
+        cast:
+          - {id: helian_silk, as: h, talk: 0, x: 84, dir: 1, ord: 310, pose: "proud+hp=0.4+hr=0.2", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: cold, look: ly}
+          - {id: liyao_vet, as: ly, talk: 1, x: 154, dir: -1, ord: 330, pose: "kneel+mouthN+tug28F+cr=-0.06+hr=-0.08", emo: scorn, look: [[0, fwd], [{word: "Дед", shift: -0.12}, up]],
+             poses: [[{word: "Дед", shift: -0.16}, "kneel+beg28N+tug28F+cr=0.14", 0.18], [{word: "я", shift: -0.12}, "kneel+chestN+tug28F+cr=0.04+hr=-0.06", 0.16], [{word: "Яо"}, "kneel+chestN+tug28F+cr=0.14+hr=0.02", 0.14]],
+             emos: [[{word: "Дед", shift: -0.12}, hope, 0.12]], acts: [[{word: "Яо"}, nod]]}
+        then:
+          - at: {word: "Табуретка", shift: -0.15}
+            cam: [[0, {x: 125.6, y: 209, z: 2.56}], [{word: "Табуретка", shift: -0.13}, {x: 127.4, y: 207, z: 2.74}, 1.9, io]]
+            cast:
+              - {id: helian_silk, as: h, talk: 0, x: 92, dir: 1, ord: 330, pose: "bent28+kneeN+backHandF+cr=0.16+hr=0.0", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: think, look: ly,
+                 poses: [[{word: "Табуретка", edge: end, shift: -0.1}, "bent28+kneeN+backHandF+cr=0.12+hr=-0.16", 0.3], [{word: "Консервы", shift: 0.3}, "bent28+kneeN+backHandF+cr=0.2+hr=0.16", 0.3]], emos: [[{word: "Консервы", shift: 0.35}, suspect, 0.15]]}
+              - {id: liyao_vet, as: ly, talk: 1, x: 167, dir: -1, ord: 320, pose: "kneel+openN+openF+cr=0.1", emo: delight, look: h,
+                 poses: [[{word: "Табуретка", shift: 0.05}, "kneel+seat28N+seat28F+cr=0.14", 0.14], [{word: "Табуретка", edge: end, shift: -0.05}, "kneel+openN+openF+cr=0.02+hr=-0.08", 0.2], [{word: "Консервы", shift: -0.1}, "kneel+can28N+can28F+cr=0.16", 0.18], [{word: "Консервы", shift: 0.32}, "kneel+can28N+can28F+cr=0.06+hr=-0.1", 0.14]],
+                 emos: [[{word: "Консервы", shift: -0.05}, laugh, 0.12]]}
+            fx:
+              - {k: mem28, kind: stool, x: 130, y: 194, t: {word: "Табуретка", shift: 0.03}, end: {word: "Консервы", shift: -0.14}, s: 0.95}
+              - {k: mem28, kind: can, x: 130, y: 194, t: {word: "Консервы", shift: 0.02}, end: {word: "Ну", shift: -0.45}, s: 0.95}
+          - at: {word: "Ну", shift: -0.12}
+            cam: [[0, "face:ly", 0, io, {dx: -18, k: 0.84}], [{word: "Ну", shift: -0.08}, "face:ly", 0.5, o2, {dx: -20, k: 0.93}]]
+            cast:
+              - {id: liyao_vet, as: ly, talk: 1, x: 164, dir: -1, pose: "kneel+askN+tellF+cr=0.18+hr=-0.1", emo: shout, look: up, tears: 1,
+                 poses: [[{word: "Ну", shift: 0.02}, "kneel+askN+tellF+cr=0.34+hr=-0.12", 0.12], [{word: "Ну", edge: end}, "kneel+askN+tellF+cr=0.26+hr=-0.02", 0.25]], emos: [[{word: "Ну", edge: end, shift: -0.1}, hope, 0.2]]}
+    sfx:
+      - {sound: "wooden stool bonk, comic", at: {word: Табуретка}, level: 10}
+      - {sound: "one can crushed flat in one blow, coin rings and rolls", at: {word: Консервы}, dur: 0.7, level: 11}
+  # 4. LOOK: Крупно. Призрак внутри силуэта Хэлиана хватается за грудь. В ней дыра с рваными краями, из неё вылетает одна серая бабочка.
+  - text: "Табуретка?.."
+    speaker: master
+    pause_after: 0.7
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s4
+      params:
+        place: bridge_hit
+        dim: 0.35
+        cam: [[0, "mid:h", 0, io, {k: 1.02, dx: 10}], [0.08, "mid:g", 0.34, io, {k: 1.12, dx: 10, dy: -17}], [{word: "Табуретка", edge: end, shift: -0.1}, "mid:g", 0.6, io, {k: 1.0, dx: -4, dy: -8}]]
+        cast:
+          - {id: helian_silk, as: h, talk: 0, x: 120, dir: 1, pose: "stand+hp=0.3", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: think, look: down, out: [0.1, 0.18]}
+          - {id: helian_silk, as: ho, x: 118, dir: 1, s: 0.318, gy: 338, pose: stand, silh: "#4fa8ff", soft: 1.4, a: 0.5, in: [0.05, 0.14], noshadow: 1, ord: 0}
+          - {id: helian_silk, as: hs, x: 118, dir: 1, s: 0.31, gy: 336, pose: stand, silh: "#070d3a", a: 0.92, in: [0.05, 0.14], noshadow: 1, ord: 1}
+          - {id: master, as: g, talk: 1, ghost: true, x: 120, dir: 1, s: 0.27, pose: stand, emo: think, look: up, in: [0.1, 0.18], ord: 2,
+             poses: [[{word: "Табуретка", edge: end, shift: -0.28}, "stand+chestN+chestF+cr=0.22+hr=0.24+hp=0.3", 0.12], [{word: "Табуретка", edge: end, shift: 0.1}, "stand+chestN+chestF+cr=0.1+hr=0.06", 0.2], [{word: "Табуретка", edge: end, shift: 0.32}, "stand+chestN+openF+cr=0.02", 0.25]],
+             emos: [[{word: "Табуретка", edge: end, shift: -0.28}, pain, 0.1], [{word: "Табуретка", edge: end, shift: 0.28}, sad, 0.25]]}
+        fx:
+          - {k: hole28, at: "g.chest", dx: 2, dy: 4, r: 10, t: 0.22, stool: 0.27, hold: {word: "Табуретка", edge: end, shift: -0.62}, beats: [{word: "Табуретка", edge: end, shift: -0.22}, {word: "Табуретка", edge: end, shift: 0.2}]}
+          - {k: grey28, way: [[{word: "Табуретка", edge: end, shift: -0.18}, 124, 200], [{word: "Табуретка", edge: end, shift: 0.12}, 142, 190], [{word: "Табуретка", edge: end, shift: 0.42}, 166, 172], [{word: "Табуретка", edge: end, shift: 0.75}, 186, 140]], s: 0.62}
+    sfx:
+      - {sound: "glass and metal cracking, sharp crack", at: {word: Табуретка, edge: end, shift: -0.35}, dur: 0.8, level: 10}
+      - {sound: "heartbeat, twice, very close", at: {word: Табуретка, edge: end, shift: -0.24}, level: 6}
+      - {sound: "swarm of paper wings fluttering, tiny chimes", at: {word: Табуретка, edge: end, shift: -0.15}, dur: 0.9, level: 12}
+  # 5. LOOK: Двое. Ли Яо вскакивает и хватает его за рукав, рукав дымится.
+  - text: "Вот! Вот! Возвращайся ко мне!"
+    speaker: li_yao
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s5
+      params:
+        place: bridge_hit
+        dim: 0.35
+        cam: [[0, "close:g", 0, io, {k: 0.86, dx: -14, dy: -16}], [0.02, "close:g", 0.5, io, {k: 0.92, dx: -18, dy: -14}]]
+        cast:
+          - {id: helian_silk, as: ho, x: 118, dir: 1, s: 0.318, gy: 338, pose: stand, silh: "#4fa8ff", soft: 1.4, a: 0.5, noshadow: 1, ord: 0}
+          - {id: helian_silk, as: hs, x: 118, dir: 1, s: 0.31, gy: 336, pose: stand, silh: "#070d3a", a: 0.92, noshadow: 1, ord: 1}
+          - {id: master, as: g, ghost: true, x: 120, dir: 1, s: 0.27, pose: "stand+chestN+openF+cr=0.02+hr=-0.06", emo: sad, look: up, ord: 2}
+        fx:
+          - {k: hole28, at: "g.chest", dx: 2, dy: 4, r: 10, t: -1}
+          - {k: grey28, way: [[-0.3, 132, 186], [0.08, 143, 172], [0.45, 158, 146]], s: 0.62}
+        then:
+          - at: {word: "Вот", shift: -0.15}
+            dim: 0
+            cam: [[0, {x: 134, y: 181.6, z: 1.76}], [{word: "Вот", nth: 1, shift: -0.1}, {x: 137.6, y: 178, z: 1.86}, 1.15, io]]
+            cast:
+              - {id: helian_silk, as: h, talk: 0, x: 98, way: [[0, 98], [{word: "Возвращайся", shift: -0.12}, 98], [{word: "Возвращайся", shift: 0.26}, 114], [{word: "ко"}, 114], [{word: "мне", shift: 0.04}, 94]], gait: walk, dir: 1, pose: "stand+chestN", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: suspect, look: ly,
+                 poses: [[{word: "Вот"}, "stand+pulled28N", 0.16], [{word: "Вот", nth: 2}, "stand+pulled28N+cr=0.12+hr=0.06", 0.1], [{word: "Вот", nth: 2, shift: 0.2}, "stand+pulled28N", 0.2], [{word: "Возвращайся"}, "stand+pulled28N+cr=0.14+hr=0.04", 0.2], [{word: "мне", shift: -0.05}, "stand+pulled28N+cr=-0.1+hr=-0.06", 0.2]], emos: [[{word: "Вот", nth: 2}, scorn, 0.2], [{word: "мне", shift: 0.12}, smirk, 0.15]]}
+              - {id: liyao_vet, as: ly, talk: 1, x: 180, way: [[0, 180], [{word: "Возвращайся", shift: -0.12}, 180], [{word: "Возвращайся", shift: 0.26}, 200], [{word: "ко"}, 200], [{word: "мне", shift: 0.0}, 173], [{word: "мне", shift: 0.12}, 173], [{word: "мне", shift: 0.36}, 188]], gait: walk, dir: -1, pose: "kneel1+askN", emo: hope, look: h,
+                 poses: [[{word: "Вот", shift: -0.12}, drag28, 0.2], [{word: "Вот", nth: 2, shift: -0.02}, hang28, 0.12], [{word: "Вот", nth: 2, shift: 0.2}, drag28, 0.2], [{word: "Возвращайся", shift: -0.08}, hang28, 0.25], [{word: "ко"}, drag28, 0.18], [{word: "мне", shift: -0.1}, hang28, 0.14], [{word: "мне", shift: 0.1}, hot28, 0.12]],
+                 emos: [[{word: "Вот", shift: -0.12}, delight, 0.1], [{word: "Возвращайся"}, shout, 0.12], [{word: "мне", shift: 0.1}, pain, 0.08]], acts: [[{word: "мне", shift: 0.14}, recoil]]}
+            fx:
+              - {k: trail28, at: "h.handN", dx: -9, dy: -3, t: {word: "Вот", nth: 2}, h: 78, w: 2.4}
+              - {k: ember28, at: "h.handN", dx: -8, t: {word: "Вот", nth: 2}, w: 26}
+          - at: {word: "Возвращайся", shift: -0.1}
+            dim: 0
+            cam: [[0, {x: 156, y: 181, z: 2.8}], [0.02, {x: 156, y: 180, z: 2.95}, 0.9, io], [{word: "мне", shift: 0.08}, {x: 163, y: 184, z: 3.0}, 0.16, o2]]
+            cast:
+              - {id: helian_silk, as: h, talk: 0, x: 98, dir: 1, ord: 330, pose: "stand+pulled28N+cr=0.14+hr=0.04", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: scorn, look: ly,
+                 poses: [[{word: "мне", shift: -0.02}, "stand+pulled28N+cr=-0.1+hr=-0.06", 0.12]]}
+              - {id: liyao_vet, as: ly, talk: 1, x: 184, dir: -1, pose: "hang28+px=26", emo: hope, look: h, tears: 1,
+                 poses: [[{word: "Возвращайся", shift: 0.02}, "drag28+px=20", 0.2], [{word: "Возвращайся", shift: 0.34}, "hang28+px=26", 0.2], [{word: "ко"}, "drag28+px=26", 0.14], [{word: "мне", shift: 0.06}, hot28, 0.1]],
+                 emos: [[{word: "Возвращайся"}, shout, 0.1], [{word: "Возвращайся", edge: end, shift: -0.1}, hope, 0.12], [{word: "мне", shift: 0.05}, pain, 0.06]]}
+            fx:
+              - {k: trail28, at: "h.handN", dx: -4, dy: -3, h: 64, w: 2.0}
+              - {k: ember28, at: "h.handN", dx: -8, w: 26}
+              - {k: sparks, at: "h.handN", t: {word: "мне", shift: 0.08}}
+              - {k: trail28, at: "ly.handN", dy: -8, t: {word: "мне", shift: 0.12}, h: 34, w: 1.2, seed: 2}
+              - {k: trail28, at: "ly.handF", dy: -8, t: {word: "мне", shift: 0.12}, h: 34, w: 1.2, seed: 5}
+    sfx:
+      - {sound: "quick turn on wet ground, three steps", at: {word: Вот, shift: -0.2}, dur: 0.8, level: 10}
+      - {sound: steam hisses on hot skin, at: {word: Вот, nth: 2}, level: 11}
+      - {sound: "coal glows and hisses, steam, comic deflating", at: {word: мне, shift: 0.08}, dur: 0.9, level: 7}
+  # 6. LOOK: Средний. Он расстёгивает ворот пижамы: чернота поднялась уже до самой шеи.
+  - text: "В слабого? Сгоришь, как этот."
+    speaker: master
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s6
+      params:
+        place: bridge_hit
+        cam: [[0, {x: 121, y: 166, z: 2.38}], [0.02, {x: 123, y: 166, z: 2.46}, 0.34, io]]
+        cast:
+          - {id: silk28, as: h, talk: 1, x: 92, dir: 1, ord: 340, pose: "stand+hangN+backHandF", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: scorn, look: ly,
+             poses: [[0.02, "stand+hangN+backHandF+px=-30+cr=-0.08+hr=0.06", 0.22], [{word: "слабого", shift: -0.08}, "stand+hangN+backHandF+px=84+cr=0.24+hr=-0.1", 0.12]], acts: [[{word: "слабого", shift: 0.06}, slap, {"on": ly, react: none}]]}
+          - {id: liyao_vet, as: ly, x: 172, dir: -1, ord: 330, pose: hot28, emo: pain, look: down, emos: [[{word: "слабого", shift: 0.05}, shock, 0.08]], acts: [[{word: "слабого", shift: 0.09}, fly, {dist: 110, h: 24}]]}
+        then:
+          - at: {word: "слабого", shift: 0.26}
+            cam: [[0, {x: 157, y: 216, z: 1.44}], [{word: "слабого", shift: 0.28}, {x: 158, y: 218, z: 1.52}, 0.5, o2]]
+            cast:
+              - {id: silk28, as: h, talk: 1, x: 120, dir: 1, ord: 340, pose: "stand+slapd28N+backHandF+cr=0.10", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: scorn, look: ly,
+                 poses: [[{word: "слабого", shift: 0.42}, "stand+hangN+backHandF+cr=0.0+hr=-0.04", 0.22]]}
+              - {id: liyao_vet, as: ly, way: [[0, 178, 322], [{word: "слабого", shift: 0.24}, 178, 322], [{word: "слабого", shift: 0.46}, 200, 322], [{word: "слабого", shift: 0.66}, 207, 322]], gait: slide, dir: -1, ord: 330, pose: "air28+cr=-0.44+hr=-0.30", emo: pain, look: up,
+                 poses: [[{word: "слабого", shift: 0.30}, "sitback+cr=-0.40+hr=-0.26", 0.16], [{word: "слабого", shift: 0.50}, "sitback+cr=-0.04+hr=0.22+hp=0.4", 0.2]], emos: [[{word: "слабого", shift: 0.52}, shock, 0.1]]}
+            fx:
+              - {k: thud28, x: 203, y: 323, t: {word: "слабого", shift: 0.44}}
+          - at: {word: "слабого", edge: end, shift: 0.09}
+            cam: [[0, "mid:h", 0, io, {k: 1.22}], [{word: "слабого", edge: end, shift: 0.11}, "mid:h", 0.5, io, {k: 1.3}], [{word: "этот", shift: -0.1}, "close:h", 0.35, io, {k: 0.8, dy: -26}]]
+            cast:
+              - {id: silk28, as: h, talk: 1, x: 92, dir: 1, ord: 340, pose: "stand+hangN+backHandF", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: scorn, look: fwd, with: {openT: {word: "Сгоришь", shift: 0.02}, creepT: {word: "этот", shift: -0.05}},
+                 poses: [[{word: "слабого", edge: end, shift: 0.09}, rip0, 0.16], [{word: "Сгоришь", shift: 0.02}, rip1, 0.14], [{word: "этот", edge: end, shift: -0.05}, "rip1+hr=0.12+hp=0.4", 0.25]],
+                 emos: [[{word: "Сгоришь"}, cold, 0.12], [{word: "этот", shift: 0.1}, evil, 0.2]]}
+            fx:
+              - {k: btn28, at: "h.chest", dx: 4, dy: 8, t: {word: "Сгоришь", shift: 0.03}}
+              - {k: puff28, at: "h.chest", t: {word: "Сгоришь", shift: 0.05}, r: 6, h: 60, n: 20, w: 18, a: 0.5}
+    sfx:
+      - {sound: "heavy comic slap punch hit", at: {word: слабого, shift: 0.06}, level: 9}
+      - {sound: "heavy bag and body fall flat, apples roll, comic", at: {word: слабого, shift: 0.42}, dur: 0.6, level: 9}
+      - {sound: "sword wings fluttering, soft whoosh", at: {word: Сгоришь}, level: 9}
+      - {sound: steam hisses on hot skin, at: {word: Сгоришь}, level: 10.0}
+  # 7. LOOK: Деталь, главный кадр. Чёрная ладонь опускается в лужу под мостом. Вода вскипает вся разом, белый пар закрывает кадр, со дна всплывают пузыри.
+  - text: "Смотри."
+    speaker: master
+    pause_after: 0.9
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s7
+      params:
+        place: bridge_hit
+        cast: []
+        blur: 1
+        dim: 0.3
+        cam: {x: 205, y: 262, z: 2.0}
+        props: [{k: boil28, t: {word: "Смотри", shift: 0.12}, white: 1.12, up: 44, z: 1.24}]
+    sfx:
+      - {sound: "puddle boils in one second, loud hiss", at: {word: Смотри, shift: 0.12}, level: 6.0}
+  # 8. LOOK: Двое сквозь пар. На стене за ними афиша «ЭКЗАМЕН».
+  - text: "Завтра экзамен. Наберёшь девяносто — заберу тело."
+    speaker: master
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s8
+      params:
+        place: bridge_hit
+        cam: [[0, "close:h", 0, io, {k: 0.8}], [{word: "Завтра", shift: -0.1}, "two:h,ly", 0.7, io, {k: 1.06}]]
+        cast:
+          - {id: silk28, as: h, talk: 1, x: 84, dir: 1, pose: "stand+hangN+backHandF", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: cold, look: ly, with: {openK: 0.5, neckOn: 2}, poses: [[{word: "экзамен", shift: -0.1}, "stand+pointN+backHandF", 0.25]]}
+          - {id: liyao_vet, as: ly, x: 190, dir: -1, pose: "stand+waveN", emo: pain, look: h, poses: [[{word: "экзамен", shift: 0.1}, "stand+mouthN", 0.2]], acts: [[{word: "Завтра", shift: 0.2}, sob]], emos: [[{word: "экзамен"}, worry, 0.2]]}
+        props: [{k: post28, x: 137, y: 192, ord: 0}]
+        fx: [{k: fog28, t: -0.12, dur: 0.95, a1: 0.14, eyes: h, er: 9}]
+        then:
+          - at: {word: "Наберёшь", shift: -0.06}
+            cast: []
+            blur: 1
+            dim: 0.3
+            cam: {x: 135, y: 221, z: 1.6}
+            props: [{k: poster28, t: {word: "девяносто", shift: -0.3}, dur: 0.86}]
+          - at: {word: "заберу", shift: -0.12}
+            dim: 0
+            cam: [[0, "two:h,ly", 0, io, {k: 1.12, dx: 2, dy: 24}], [{word: "тело", shift: -0.1}, {x: 137, y: 163, z: 2.75}, 0.26, o]]
+            cast:
+              - {id: silk28, as: h, talk: 1, x: 100, ord: 340, dir: 1, pose: fit28, lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: greedy, look: ly, with: {openK: 0.5, neckOn: 2}, poses: [[{word: "тело", shift: -0.05}, fit28b, 0.12], [{word: "тело", shift: 0.26}, "fit28+cr=0.2+hr=0.14", 0.3]], emos: [[{word: "тело"}, grin, 0.12]]}
+              - {id: liyao_vet, as: ly, x: 176, way: [[0, 176], [{word: "тело", shift: -0.06}, 176], [{word: "тело", shift: 0.1}, 160]], gait: shuffle, dir: -1, pose: "stand+cr=-0.06", emo: fear, look: h, poses: [[{word: "тело", shift: -0.05}, "stand+cr=0.2+hr=-0.16", 0.12], [{word: "тело", shift: 0.26}, "stand+cr=-0.1+hr=-0.12", 0.24]], emos: [[{word: "тело", shift: -0.04}, shock, 0.08]]}
+            props: [{k: post28, x: 137, y: 192, burnt: 1, ord: 0}]
+            fx: [{k: puff28, at: "h.handN", r: 5, h: 30, n: 12, a: 0.6, until: {word: "тело", shift: -0.2}}]
+    sfx:
+      - {sound: "deep calm low swell, held breath", at: 0, level: 11}
+      - {sound: steam hisses on hot skin, at: {word: девяносто, shift: -0.3}, level: 9}
+      - {sound: "leather belt pulled tight, buckle clicks", at: {word: тело, shift: -0.05}, dur: 0.6, level: 10}
+  # 9. LOOK: Крупно. Ли Яо, пар оседает на лице.
+  - text: "А не наберу?"
+    speaker: li_yao
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s9
+      params:
+        place: bridge_hit
+        cam: [[0, "close:ly", 0, io, {k: 0.96, dx: 6}], [{word: "наберу", shift: 0.1}, "close:ly", 0.5, io, {k: 1.12, dx: 6}]]
+        cast:
+          - {id: liyao_vet, as: ly, x: 170, dir: -1, pose: "stand+cr=-0.04", emo: fear, look: h, poses: [[{word: "не"}, "stand+collarN+cr=0.06", 0.2], [{word: "наберу", edge: end, shift: 0.05}, "stand+collarN+cr=-0.06+hr=-0.08", 0.2]], emos: [[{word: "не"}, suspect, 0.15], [{word: "наберу", edge: end}, worry, 0.15]]}
+          - {id: silk28, as: h, x: 60, dir: 1, pose: stand, noshadow: 1}
+        fx: [{k: dew28, at: ly, run: 0.10, pts: [[0.02, -0.17, 0.0], [0.16, -0.14, 0.2], [-0.10, -0.20, 0.35], [0.26, -0.02, 0.1], [0.10, -0.24, 0.5], [0.22, -0.10, 0.6]]}, {k: fog28, dur: 1.2, a0: 0.42, a1: 0.14}]
+    sfx:
+      - {sound: "heartbeat, twice, very close", at: {word: наберу, edge: end, shift: -0.1}, dur: 0.5, level: 8}
+  # 10. LOOK: Крупно. На слове «этот» чёрный палец стучит по собственной груди, по вышитому гербу. Из-под ворота вьётся дым.
+  - text: "Завтра ночью сгорим. Я и этот."
+    speaker: master
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s10
+      params:
+        place: bridge_hit
+        cam: [[0, "mid:h", 0, io, {k: 1.05}], [{word: "Я", shift: -0.1}, "mid:h", 0.35, io, {k: 1.46, dx: 18, dy: 4}], [{word: "этот", shift: -0.1}, "mid:h", 0.3, io, {k: 1.24, dx: 14, dy: -38}]]
+        cast:
+          - {id: silk28, as: h, talk: 1, x: 124, dir: 1, pose: "stand+cup28N+backHandF", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: cold, look: up, with: {openK: 0.5, neckOn: 2},
+             poses: [[{word: "сгорим", shift: -0.1}, "stand+snapN+backHandF", 0.2], [{word: "Я", shift: -0.14}, "stand+chestN+backHandF", 0.16], [{word: "и", shift: -0.08}, "stand+knock28N+backHandF+hr=0.06+hp=0.2", 0.14], [{word: "этот", shift: 0.16}, "stand+hangN+backHandF+hp=0.4", 0.16]],
+             emos: [[{word: "сгорим"}, smirk, 0.15], [{word: "и", shift: -0.08}, scorn, 0.12]]}
+          - {id: helian, as: small, inside: "h", dir: front, pose: "block+pound28N+pound28F", emo: shout, in: [{word: "этот", shift: -0.04}, 0.1]}
+        fx:
+          - {k: flame28, at: "h.handN", dx: 2, dy: -7, t: {word: "сгорим", shift: 0.02}, until: {word: "Я", shift: -0.3}, s: 1}
+          - {k: puff28, at: "h.chin", dx: -9, dy: 9, r: 5, h: 56, n: 18, a: 0.55, t: 0}
+    sfx:
+      - {sound: "hologram electronic hum, soft and steady", at: {word: сгорим}, level: 12.0}
+      - {sound: "wooden xylophone, two notes on ribs, comic", at: {word: и, shift: 0.02}, level: 9}
+      - {sound: "light is sucked into the chest, one deep heartbeat", at: {word: этот, shift: -0.05}, dur: 0.8, level: 7}
+  # 11. LOOK: Крупно. Голубой свет гаснет, на нас смотрит настоящий Хэлиан, испуганный, со слезами. Второй кадр: веки падают и поднимаются, глаза снова голубые.
+  - text: "Ли Яо… помоги…"
+    speaker: helian
+    pause_after: 1.0
+    cuts: 1
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s11
+      params:
+        place: bridge_hit
+        cam: [[0, "close:h", 0, io, {k: 1.02}], [0.3, "close:h", 1.2, io, {k: 1.14}], [{word: "помоги", shift: -0.12}, "close:h", 0.3, io, {k: 1.02, dx: -14}]]
+        cast:
+          - {id: silk28, as: h, talk: 1, x: 120, dir: 1, pose: "stand+hp=0.3", lead: [[0, eyes], [0.12, null]], dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: cold, look: down, with: {openK: 0.5, neckOn: 2},
+             poses: [[0.14, "stand+cr=0.1+hr=0.02+hp=-0.1", 0.12], [{word: "помоги", shift: -0.1}, "stand+help28F+cr=0.16+hr=0.04", 0.22], [{word: "помоги", shift: 0.28}, "stand+help28bF+cr=0.22+hr=0.0", 0.3]], look: cam,
+             emos: [[0.12, fear, 0.1], [{word: "помоги"}, sad, 0.2]], tears: 1, tearsFrom: 0.2, shiver: [[0, 0], [0.2, 0.7]]}
+        then:
+          - at: {word: "помоги", edge: end, shift: -0.02}
+            cam: [[0, "face:h", 0, io, {k: 1.28, dy: -26}]]
+            cast:
+              - {id: silk28, as: h, talk: 0, x: 120, dir: 1, pose: "stand+hp=0.1", dead: {v: [1, 1, 1, 1, 1, 1], k: black}, look: cam, lead: [[0, null], [{word: "помоги", edge: end, shift: 0.3}, eyes]], with: {openK: 0.5, neckOn: 2}, tears: 1, emo: fear,
+                 emos: [[{word: "помоги", edge: end, shift: 0.08}, sleep, 0.12], [{word: "помоги", edge: end, shift: 0.3}, cold, 0.08], [{word: "помоги", edge: end, shift: 0.52}, smirk, 0.2]], poses: [[{word: "помоги", edge: end, shift: 0.1}, "stand+hp=0.5+hr=0.12", 0.14], [{word: "помоги", edge: end, shift: 0.3}, "stand+hp=-0.05+hr=-0.04", 0.1]]}
+    sfx:
+      - {sound: "a page of memory turns, soft magic whoosh", at: 0.05, dur: 1.0, level: 10}
+      - {sound: "soft music box melody, old memory", at: 0.3, dur: 1.6, level: 13}
+      - {sound: "ghost appears, hollow airy whoosh", at: {word: помоги, edge: end, shift: 0.25}, level: 6}
+  # 12. LOOK: Двое. Ли Яо трясёт его за плечи, но на него снова смотрит старик.
+  - text: "Хэлиан! Ты там?!"
+    speaker: li_yao
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s12
+      params:
+        place: bridge_hit
+        cam: [[0, "close:ly", 0, io, {k: 1.0, dx: 12}], [0.02, "close:ly", 0.35, o2, {k: 0.9, dx: 22}]]
+        cast:
+          - {id: silk28, as: h, talk: 0, x: 98, dir: 1, pose: stand, lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: smirk, look: ly, with: {openK: 0.5, neckOn: 2}, noshadow: 1}
+          - {id: liyao_vet, as: ly, talk: 1, x: 174, dir: -1, pose: "stand+openN+cr=0.12", emo: hope, look: h, poses: [[0.03, "stand+openN+openF+cr=-0.16+hr=-0.12", 0.14]], emos: [[0.02, shock, 0.06], [0.28, angry, 0.1]]}
+        then:
+          - at: {word: "Хэлиан", shift: -0.3}
+            cam: [[0, {x: 127, y: 174.4, z: 2.0}], [{word: "Хэлиан", shift: -0.25}, {x: 130, y: 172, z: 2.12}, 1.5, io]]
+            cast:
+              - {id: silk28, as: h, talk: 0, x: 98, dir: 1, pose: stand, lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: cold, look: ly, with: {openK: 0.5, neckOn: 2},
+                 poses: [[{word: "Хэлиан", shift: -0.2}, "stand+px=-16+cr=-0.2+hr=0.24", 0.12], [{word: "Хэлиан", shift: -0.04}, "stand+px=14+cr=0.18+hr=-0.2", 0.12], [{word: "Хэлиан", shift: 0.12}, "stand+px=-16+cr=-0.2+hr=0.24", 0.12], [{word: "Хэлиан", shift: 0.28}, "stand+px=14+cr=0.18+hr=-0.2", 0.12], [{word: "Хэлиан", shift: 0.44}, "stand+px=-16+cr=-0.2+hr=0.24", 0.12], [{word: "Ты", shift: -0.2}, "stand+px=14+cr=0.16+hr=-0.18", 0.12], [{word: "Ты", shift: -0.02}, "stand+px=-4+cr=0.02", 0.14], [{word: "там", shift: -0.05}, "stand+scratchF", 0.18]],
+                 emos: [[{word: "Ты"}, tired, 0.2]]}
+              - {id: liyao_vet, as: ly, talk: 1, x: 174, dir: -1, pose: shake28, emo: shout, look: h, poses: [[{word: "Хэлиан", shift: -0.2}, "shake28+px=18+cr=0.24+hr=-0.08", 0.12], [{word: "Хэлиан", shift: -0.04}, "shake28+px=-6+cr=0.0+hr=0.1", 0.12], [{word: "Хэлиан", shift: 0.12}, "shake28+px=18+cr=0.24+hr=-0.08", 0.12], [{word: "Хэлиан", shift: 0.28}, "shake28+px=-6+cr=0.0+hr=0.1", 0.12], [{word: "Хэлиан", shift: 0.44}, "shake28+px=18+cr=0.24+hr=-0.08", 0.12], [{word: "Ты", shift: -0.2}, "shake28+px=-6+cr=0.0+hr=0.1", 0.12], [{word: "Ты", shift: -0.02}, "shake28+cr=0.08", 0.14]],
+                 emos: [[{word: "там", edge: end, shift: -0.06}, sad, 0.15]]}
+    sfx:
+      - {sound: "shoes drag over wet stones, faster and faster", at: {word: Хэлиан, shift: -0.25}, dur: 1.1, level: 11}
+      - {sound: "wooden stool bonk, comic", at: {word: там, shift: 0.1}, level: 9}
+  # 13. LOOK: Общий. Он уходит вдоль опоры, и его ладонь сама ложится в огромную вмятину. Второй кадр, вспышка на полсекунды: серия 1, голубая рука бьёт в эту опору. Он отдёргивает ладонь и смотрит на неё.
+  - text: "Не опаздывай, мальчик."
+    speaker: master
+    pause_after: 1.3
+    cuts: 1
+    kind: screen
+    place: bridge_hit
+    visual:
+      template: stage2
+      shot: s13
+      params:
+        place: bridge_hit
+        cam: [[0, {x: 134, y: 184, z: 1.62}], [0.06, {x: 176, y: 194, z: 1.56}, 0.8, io]]
+        cast:
+          - {id: silk28, as: h, talk: 1, way: [[0, 108, 324], [0.04, 110, 324], [{word: "мальчик", shift: -0.12}, 184, 324]], ord: 340, dir: 1, pose: "stand+shove28N+backHandF+cr=0.10", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: scorn, look: fwd, with: {openK: 0.5, neckOn: 2},
+             poses: [[0.05, "sweep28+cr=0.12", 0.26], [0.42, "stand+backHandN+backHandF", 0.25], [{word: "мальчик", shift: -0.2}, "stand+reach28N+backHandF", 0.2]], emos: [[0.4, calm, 0.2]]}
+          - {id: liyao_vet, as: ly, way: [[0, 146, 324], [0.05, 148, 324], [0.34, 124, 324]], dir: -1, dirs: [[0.12, 1, 0.22]], ord: 320, pose: "stand+openN+openF+cr=-0.12", emo: shock, look: h, poses: [[0.06, "stand+openN+openF+cr=-0.34", 0.16], [0.36, "sitback+cr=-0.1", 0.24]], emos: [[0.62, sad, 0.3]]}
+        then:
+          - at: {word: "мальчик", shift: -0.06}
+            blur: 0
+            cam: [[0, {x: 201, y: 184, z: 2.55}], [{word: "мальчик", shift: -0.04}, {x: 203, y: 180, z: 2.75}, 0.4, io]]
+            bolt: {word: "мальчик", shift: 0.14}
+            cast:
+              - {id: silk28, as: h, talk: 1, x: 184, gy: 324, ord: 340, dir: 1, pose: "stand+reach28N+backHandF", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: calm, look: "h.handN", with: {openK: 0.5, neckOn: 2},
+                 poses: [[{word: "мальчик", shift: 0.02}, dent28, 0.1]], emos: [[{word: "мальчик", shift: 0.14}, shock, 0.08]]}
+            fx:
+              - {k: arcs, at: "h.handN", r: 18, fromT: {word: "мальчик", shift: 0.12}}
+          - at: {word: "мальчик", edge: end, shift: -0.17}
+            place: bridge
+            noSeason: 1
+            flash: {word: "мальчик", edge: end, shift: -0.17}
+            cam: {x: 178, y: 190, z: 1.75}
+            cast:
+              - {id: master, as: g, ghost: true, x: 128, gy: 322, ord: 300, dir: 1, emo: rage, pose: "guard+loadN", poses: [[{word: "мальчик", edge: end, shift: 0.08}, hit28, 0.1]], look: fwd, s: 0.27}
+              - {id: liyao, as: l1, x: 158, ord: 320, dir: 1, lead: arm, emo: rage, pose: "guard+loadN", poses: [[{word: "мальчик", edge: end, shift: 0.08}, hit28, 0.1]], look: fwd}
+            fx: [{k: old28}, {k: lateArm28, a: l1}, {k: arcs, at: "l1.handN", r: 13}]
+          - at: {word: "мальчик", edge: end, shift: 0.18}
+            place: bridge_hit
+            noSeason: 1
+            flash: {word: "мальчик", edge: end, shift: 0.18}
+            cam: [[0, {x: 178, y: 190, z: 1.75}], [{word: "мальчик", edge: end, shift: 0.2}, {x: 184, y: 187, z: 1.95}, 0.5, o2]]
+            cast:
+              - {id: master, as: g, ghost: true, x: 128, gy: 322, ord: 300, dir: 1, emo: shout, pose: hit28, look: fwd, s: 0.27}
+              - {id: liyao, as: l1, x: 158, ord: 320, dir: 1, lead: arm, emo: shout, pose: hit28, look: fwd}
+            fx:
+              - {k: impact, at: "l1.handN", r: 30, t: {word: "мальчик", edge: end, shift: 0.18}}
+              - {k: rubble28, x: 226, y: 190, t: {word: "мальчик", edge: end, shift: 0.18}}
+              - {k: old28}
+              - {k: lateArm28, a: l1}
+              - {k: arcs, at: "l1.elbowN", r: 11}
+              - {k: white28, t: {word: "мальчик", edge: end, shift: 0.72}, dur: 0.16}
+    sfx:
+      - {sound: "slow footsteps on gravel, then a stop", at: 0.25, level: 11.0}
+      - {sound: electric arcs crackle around a fist, at: {word: мальчик, shift: 0.12}, dur: 0.4, level: 7}
+      - {sound: "fist breaks a stone pillar, heavy blast, rubble", at: {word: мальчик, edge: end, shift: 0.18}, dur: 1.2, level: 6}
+  # 14. LOOK: Средний. Ночь, крыша, внизу огни площади. Дин Линдан приматывает правую руку Ли Яо к ремню и тянет узел, упёршись коленом ему в бок.
+  - text: "Провали экзамен. Будешь жить."
+    speaker: ding
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: s14
+      params:
+        place: bridge_hit
+        cam: [[0, "close:h", 0, io, {k: 0.92, dx: -4, dy: -8}], [0.02, "close:h", 0.8, io, {k: 1.02, dx: -6, dy: -10}]]
+        cast:
+          - {id: silk28, as: h, talk: 0, x: 170, dir: 1, pose: "stand+palm28N+cr=0.10+hr=0.18+hp=0.4", lead: eyes, dead: {v: [1, 1, 1, 1, 1, 1], k: black}, emo: shock, look: "h.handN", with: {openK: 0.5, neckOn: 2}, poses: [[0.10, "stand+palm28N+cr=0.16+hr=0.28+hp=0.6", 0.3], [0.46, "stand+palm28N+cr=0.10+hr=0.14+hp=0.5", 0.25]], emos: [[0.34, think, 0.2]]}
+        fx:
+          - {k: arcs, at: "h.handN", r: 9, untilT: 0.3}
+          - {k: puff28, at: "h.handN", r: 5, h: 40, n: 14, a: 0.6}
+        then:
+          - at: {word: "Провали", shift: -0.12}
+            place: roof
+            wind: 1
+            cam: [[0, {x: 128, y: 186, z: 1.5}], [{word: "Провали", shift: -0.1}, {x: 129, y: 187, z: 1.62}, 1.0, io]]
+            cast:
+              - {id: ding_lingdang, as: d, x: 164, dir: -1, ord: 340, pose: wind28, emo: grit, look: ly,
+                 poses: [[{word: "Провали", shift: 0.0}, wind28b, 0.14], [{word: "Провали", shift: 0.40}, "wind28+cr=0.06", 0.2]], emos: [[{word: "Провали", shift: 0.3}, angry, 0.12]]}
+              - {id: liyao_tied, as: ly, x: 100, dir: 1, ord: 330, dead: {v: [1, 1, 1, 1, 0, 0], k: grey}, pose: "stand+cr=0.04", emo: grit, look: d,
+                 poses: [[{word: "Провали", shift: 0.02}, yank28, 0.12], [{word: "Провали", shift: 0.42}, "stand+cr=0.06", 0.24]],
+                 emos: [[{word: "Провали", shift: 0.02}, pain, 0.08], [{word: "Провали", shift: 0.44}, tired, 0.2]]}
+            fx:
+              - {k: belt28, from: "ly.handR", dx: 3, dy: -5, a: "d.handF", b: "d.handN", w: 3.4, pull: [[0, 0.35], [{word: "Провали", shift: 0.0}, 1, 0.12], [{word: "Провали", shift: 0.40}, 0.3, 0.2]]}
+          - at: {word: "экзамен", shift: 0.30}
+            cast: []
+            blur: 1
+            dim: 0.3
+            cam: {x: 135, y: 221, z: 1.9}
+            props: [{k: wrist28, t1: {word: "экзамен", shift: 0.52}, t2: {word: "экзамен", shift: 0.94}}]
+          - at: {word: "Будешь", shift: -0.12}
+            place: roof
+            wind: 1
+            dim: 0
+            blur: 0
+            cam: [[0, {x: 130, y: 191, z: 1.9}], [{word: "Будешь", shift: -0.1}, {x: 131, y: 189, z: 2.05}, 1.4, io]]
+            cast:
+              - {id: ding_lingdang, as: d, x: 160, dir: -1, ord: 340, pose: "knee28+cr=0.10+hr=-0.04", emo: angry, look: ly,
+                 poses: [[{word: "Будешь"}, "knee28+cr=0.18+hr=-0.08", 0.18], [{word: "жить", shift: -0.1}, "knee28b+cr=-0.30", 0.12], [{word: "жить", edge: end, shift: 0.02}, "knee28+cr=0.08", 0.24]], emos: [[{word: "жить", shift: -0.1}, grit, 0.08], [{word: "жить", edge: end, shift: 0.02}, worry, 0.2]]}
+              - {id: liyao_tied, as: ly, x: 100, dir: 1, ord: 330, dead: {v: [1, 1, 1, 1, 0, 0], k: grey}, pose: "stand+cr=0.06", emo: sad, look: d,
+                 poses: [[{word: "Будешь", shift: 0.3}, "stand+cr=0.0+hr=0.1+hp=0.2", 0.3], [{word: "жить", shift: -0.08}, "stand+px=40+cr=0.22+hr=-0.16", 0.12], [{word: "жить", edge: end, shift: 0.02}, "stand+px=20+cr=0.10+hr=-0.04", 0.24]],
+                 emos: [[{word: "жить", shift: -0.08}, shock, 0.08], [{word: "жить", edge: end, shift: 0.1}, sad, 0.2]]}
+            fx:
+              - {k: belt28, from: "ly.handR", dx: 3, dy: -5, a: "d.handF", b: "d.handN", w: 3.4, pull: [[0, 0.35], [{word: "жить", shift: -0.1}, 1, 0.1], [{word: "жить", edge: end}, 0.5, 0.2]]}
+    sfx:
+      - {sound: "leather belt pulled tight, buckle clicks", at: {word: Провали, shift: -0.02}, dur: 0.5, level: 10}
+      - {sound: "leather belt pulled tight, buckle clicks", at: {word: экзамен, shift: 0.50}, dur: 0.7, level: 9.0}
+      - {sound: "leather belt pulled tight, buckle clicks", at: {word: жить, shift: -0.1}, level: 9}
+  # 15. LOOK: Крупно. Ли Яо смотрит вниз, на огни.
+  - text: "А они сгорят."
+    speaker: li_yao
+    pause_after: 0.5
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: s15
+      params:
+        place: roof
+        wind: 1
+        cam: [[0, "close:ly", 0, io, {dx: -16, k: 0.96}], [{word: "сгорят"}, "close:ly", 0.9, io, {dx: -20, k: 1.12}]]
+        cast:
+          - {id: liyao_tied, as: ly, x: 120, dir: 1, pose: "stand+palmup28F", emo: sad, look: down, poses: [[{word: "они"}, "stand+palmup28F+cr=0.08+hr=0.06", 0.3], [{word: "сгорят", edge: end, shift: 0.12}, "stand+palmup28F+cr=0.02+hr=0.16", 0.25]], emos: [[{word: "сгорят"}, worry, 0.2], [{word: "сгорят", edge: end, shift: 0.14}, pain, 0.2]]}
+        fx:
+          - {k: grey28, at: "ly.handL", dx: 1, dy: -5, still: 1, s: 0.7, burn: {word: "сгорят", shift: -0.05}, bdur: 0.8, wind: 20}
+    sfx:
+      - {sound: "coal glows and hisses, steam, comic deflating", at: {word: сгорят}, dur: 1.2, level: 9}
+  # 16. LOOK: Крупно. Дин Линдан разводит руками, волосы треплет ветер.
+  - text: "Твой враг и дед, который тебя забыл!"
+    speaker: ding
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: s16
+      params:
+        place: roof
+        wind: 1
+        gusts: [[{word: "забыл", shift: -0.1}, 1]]
+        cam: [[0, {x: 138.4, y: 176, z: 3.32}], [0.02, {x: 138.6, y: 174.6, z: 3.7}, 1.6, io]]
+        cast:
+          - {id: ding_lingdang, as: d, x: 150, dir: -1, pose: "wide+hipN+hipF", emo: angry, look: cam,
+             poses: [[0.05, "wide+hipN+hipF+cr=0.06+hr=0.1", 0.25], [{word: "враг", shift: -0.12}, "wide+one28N+hipF", 0.16], [{word: "дед", shift: -0.12}, "wide+two28N+hipF+cr=0.06", 0.12]],
+             emos: [[{word: "дед"}, suspect, 0.12]]}
+        then:
+          - at: {word: "который", shift: -0.1}
+            cam: [[0, {x: 126, y: 175, z: 2.2}], [{word: "который", shift: -0.05}, {x: 123.4, y: 173, z: 2.3}, 1.3, io]]
+            cast:
+              - {id: ding_lingdang, as: d, x: 166, dir: -1, ord: 340, pose: "stand+chestN+hipF+cr=0.06", emo: angry, look: ly,
+                 poses: [[{word: "который", shift: 0.1}, "stand+pointN+hipF+cr=0.12", 0.18], [{word: "забыл", shift: -0.14}, "spread+cr=0.10+hr=-0.06", 0.14], [{word: "забыл", edge: end}, "spread+cr=0.0", 0.3]],
+                 emos: [[{word: "забыл", shift: -0.05}, shout, 0.1]], acts: [[{word: "забыл", shift: 0.05}, stamp]]}
+              - {id: liyao_tied, as: ly, x: 98, dir: 1, ord: 330, pose: "stand+cr=0.04", emo: sad,
+                 poses: [[{word: "который", shift: 0.2}, "stand+cr=0.0+hr=-0.04", 0.2], [{word: "забыл", shift: 0.0}, "stand+cr=-0.16+hr=-0.12+px=-12", 0.12], [{word: "забыл", edge: end, shift: 0.05}, "stand+cr=0.10+hr=0.18", 0.35]],
+                 look: [[0, down], [{word: "который", shift: 0.1}, d], [{word: "забыл", edge: end}, down]], emos: [[{word: "забыл", shift: 0.0}, shock, 0.08], [{word: "забыл", edge: end}, sad, 0.2]]}
+    sfx:
+      - {sound: "angry gust with a deep thump", at: {word: забыл, shift: -0.05}, level: 10}
+  # 17. LOOK: Двое на краю крыши, ветер. Дин Линдан вздыхает, садится рядом и суёт ему половину куриной ножки.
+  - text: "Ага. Они."
+    speaker: li_yao
+    pause_after: 0.6
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: s17
+      params:
+        place: roof
+        wind: 1
+        cam: [[0, "two:ly,d", 0, io, {k: 0.80, dx: 0, dy: 14}], [0.05, "two:ly,d", 0.8, io, {k: 0.92, dx: 0, dy: 24}]]
+        cast:
+          - {id: liyao_tied, as: ly, x: 100, gy: 302, dir: 1, ord: 320, pose: sitchair, emo: sad, look: down, acts: [[{word: "Ага"}, nod]]}
+          - {id: ding_lingdang, as: d, x: 158, gy: 302, dir: -1, ord: 330, pose: "stand+whole28N+whole28F", emo: angry, holds: [[0, leg28w, N]],
+             poses: [[0.02, "sitchair+whole28N+whole28F+cr=0.04", 0.28], [0.42, "sitchair+whole28N+whole28F+cr=0.14+hr=0.12", 0.25]], look: [[0, ly], [0.45, "d.handN"]], emos: [[{word: "Ага", shift: 0.1}, tired, 0.2]]}
+        then:
+          - at: {word: "Они", shift: -0.4}
+            cast: []
+            blur: 1
+            dim: 0.35
+            cam: {x: 135, y: 221, z: 1.9}
+            props: [{k: tear28, t: {word: "Они", shift: -0.2}, y: 226}]
+          - at: {word: "Они", shift: 0.02}
+            cam: [[0, {x: 125.2, y: 192.4, z: 3.42}], [{word: "Они", shift: 0.06}, {x: 124.6, y: 190.4, z: 3.6}, 0.95, io]]
+            cast:
+              - {id: liyao_tied, as: ly, x: 100, gy: 302, dir: 1, ord: 320, pose: "sitchair+cr=0.04", emo: sad, look: [[0, down], [{word: "Они", shift: 0.2}, "d.handN"], [{word: "Они", edge: end, shift: 0.24}, d]],
+                 poses: [[{word: "Они", shift: 0.26}, "sitchair+take28F+cr=0.08", 0.18], [{word: "Они", shift: 0.52}, "sitchair+have28F+cr=0.02+hr=0.06", 0.2]], holds: [[{word: "Они", shift: 0.50}, leg28m, F]], emos: [[{word: "Они", shift: 0.24}, shock, 0.1], [{word: "Они", shift: 0.6}, hope, 0.2]]}
+              - {id: ding_lingdang, as: d, x: 158, gy: 302, dir: -1, ord: 330, pose: "sitchair+whole28N+keep28F+cr=0.06", emo: tired, look: ly, holds: [[0, leg28m, N], [{word: "Они", shift: 0.50}, null]],
+                 poses: [[{word: "Они", shift: 0.06}, "sitchair+give28N+keep28F+cr=0.10", 0.16], [{word: "Они", shift: 0.60}, "sitchair+kneeN+keep28F+cr=0.02", 0.18], [{word: "Они", shift: 0.76}, "sitchair+kneeN+bite28F+cr=0.10+hr=0.06", 0.16]], look: [[0, ly], [{word: "Они", shift: 0.7}, fwd]], emos: [[{word: "Они", shift: 0.5}, smirk, 0.15]]}
+            props:
+              - {k: leg28b, at: "d.handF", s: 0.25, rot: 0.2, ord: 400, untilT: {word: "Они", shift: 0.68}}
+              - {k: leg28b, at: "d.handF", s: 0.25, rot: 0.42, ord: 400, fromT: {word: "Они", shift: 0.68}}
+    sfx:
+      - {sound: "wooden chair cracks under a giant, comic", at: {word: Они, shift: -0.2}, dur: 0.4, level: 7}
+  # 18. LOOK: Коридор, железная дверь, щель белого света, в щели две тени от ног. Два белых пальца на ржавом железе, те самые, из серии 5.
+  - text: "У меня в голове есть одна дверь."
+    speaker: li_yao
+    kind: screen
+    place: corridor
+    visual:
+      template: stage2
+      shot: s18
+      params:
+        place: corridor
+        cast: []
+        blur: 0
+        cam: [[0, {x: 135, y: 212, z: 1.02}], [0.04, {x: 135, y: 222, z: 1.62}, 1.5, io]]
+        fx:
+          - {k: slot28, x: 135, y: 265, w: 62, h: 2.4, from: 0.12, stop: {word: "голове", shift: -0.1}}
+          - {k: shade28, x: 40, y: 112, r: 66, a: 0.9}
+        then:
+          - at: {word: "одна", shift: -0.08}
+            place: corridor
+            cast: []
+            cam: [[0, {x: 135, y: 221, z: 1.0}]]
+            props: [{k: irontap28, knocks: [{word: "дверь", shift: -0.1}, {word: "дверь", shift: 0.24}], dead: [1, 1, 0, 0, 0, 0]}]
+    sfx:
+      - {sound: "deep calm low swell, held breath", at: 0.05, level: 11}
+      - {sound: "two slow knocks on an iron door, long echo", at: {word: дверь, shift: -0.12}, level: 8.0}
+  # 19. LOOK: Крупно. Ли Яо, половина лица в тени.
+  - text: "Если завтра скажу, что я — это я, не верь."
+    speaker: li_yao
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: s19
+      params:
+        place: roof
+        cam: [[0, "face:ly", 0, io, {k: 0.92}], [{word: "я", shift: -0.1}, "face:ly", 0.8, io, {k: 1.12}]]
+        cast:
+          - {id: liyao_tied, as: ly, x: 135, dir: 1, pose: "stand+hp=0.15", gest: 0, idle: 0, talk: 1, emo: worry, look: cam, clip: [139.5, 0, 200, 480], emos: [[{word: "не"}, sad, 0.2]]}
+          - {id: liyao_tied, as: l2, x: 135, dir: 1, pose: "stand+hp=0.15", gest: 0, idle: 0, talk: 1, emo: worry, look: cam, clip: [-60.5, 0, 200, 480], noshadow: 1, emos: [[{word: "я", shift: -0.05}, evil, 0.15], [{word: "не", edge: end}, worry, 0.25]]}
+        fx: [{k: half28, x: [[0, 121], [0.04, 135.6, 0.46], [{word: "скажу", shift: -0.1}, 139.5, 0.4]], side: -1, a: [[0, 0.9], [{word: "я", shift: -0.1}, 0.5, 0.3], [{word: "не", edge: end}, 0.88, 0.4]], eye: "l2.eyeN", ex: -2.2, ey: -0.6, burn: [[{word: "завтра", shift: 0.02}, {word: "завтра", shift: 0.10}, 0.05, 0.9], [{word: "завтра", shift: 0.24}, {word: "завтра", shift: 0.34}, 0.05, 1], [{word: "я", shift: -0.05}, {word: "не", edge: end}]]}]
+    sfx:
+      - {sound: "cold breath behind the ear, ice creaks", at: {word: я, shift: -0.05}, dur: 0.9, level: 12}
+  # 20. LOOK: Крупно. Дин Линдан перестаёт жевать.
+  - text: "А как я пойму?"
+    speaker: ding
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: s20
+      params:
+        place: roof
+        wind: 1
+        cam: [[0, "close:d", 0, io, {k: 0.9}], [{word: "пойму", shift: -0.1}, "close:d", 0.6, io, {k: 0.98}]]
+        cast:
+          - {id: ding28, as: d, talk: 1, x: 135, dir: -1, pose: "stand+nib28N+cr=0.08+hr=0.06", hold: leg28b, holdHand: N, emo: happy, look: fwd, with: {chew: [0, 0.2]}, poses: [[0.12, "stand+chew28N+cr=-0.04+hr=-0.06", 0.14], [{word: "пойму", shift: -0.12}, "stand+tellN+cr=0.08", 0.3]], emos: [[0.14, freeze, 0.08], [{word: "как", shift: -0.05}, awe, 0.12], [{word: "пойму"}, worry, 0.2]]}
+    sfx:
+      - {sound: "dishes clatter, crab shell crunches, comic", at: 0, dur: 0.25, level: 10}
+  # 21. LOOK: Общий, с крыши вниз: огромное табло на площади, часы бьют полночь, цифра 1 падает, встаёт 0. На последнем ударе звук обрывается.
+  - text: "Придумай."
+    speaker: li_yao
+    pause_after: 1.4
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: s21
+      params:
+        place: roof
+        season: {icon: {text: [[0, "ОСТАЛСЯ 1 ДЕНЬ"], [{word: "Придумай", edge: end, shift: 0.54}, "ОСТАЛОСЬ 0 ДНЕЙ"]]}}
+        cam: [[0, {x: 153, y: 164, z: 1.66}], [0.12, {x: 159, y: 142, z: 2.0}, 0.6, io]]
+        cast:
+          - {id: liyao_tied, as: ly, x: 126, gy: 338, s: 0.225, dir: back, pose: stand, noshadow: 1}
+          - {id: ding_lingdang, as: d, x: 186, gy: 338, s: 0.225, dir: back, pose: stand, noshadow: 1}
+        props: [{k: board28, strokes: [0.1, 0.48, {word: "Придумай", edge: end, shift: 0.1}], zero: {word: "Придумай", edge: end, shift: 0.54}, ord: 0}]
+    sfx:
+      - {sound: "big clock strikes midnight, three heavy strokes", at: 0.08, dur: 1.0, level: 8.0}
+      - {sound: "single deep dramatic hit, low boom", at: {word: Придумай, edge: end, shift: 0.1}, level: 6.0, music_stop: true}
+      - {sound: "metal pieces falling and clattering on the ground", at: {word: Придумай, edge: end, shift: 0.5}, dur: 0.8, level: 10}
+  # 22. LOOK: Крупно. Дин Линдан смотрит на косточку от курицы в руке. В глазах загорается хитрая искра. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  - text: "Придумаю. Ты только доживи до следующей серии."
+    speaker: ding
+    kind: screen
+    place: roof
+    visual:
+      template: stage2
+      shot: s22
+      params:
+        place: roof
+        cam: [[0, {x: 158, y: 131, z: 2.45}], [0.02, {x: 158, y: 131, z: 2.66}, 0.8, io]]
+        cast: []
+        props: [{k: board28, strokes: [-3, -2, -1.4], zero: -0.9, ord: 0}]
+        then:
+          - at: {word: "Придумаю", shift: -0.44}
+            wind: 1
+            props: []
+            cam: [[0, "close:d", 0, io, {k: 0.8, dy: 30, dx: 12}], [{word: "Придумаю", shift: 0.1}, "close:d", 1.4, io, {k: 0.96, dy: 20, dx: 18}], [{word: "Ты", shift: -0.2}, "face:d", 0, io, {k: 1.1, dy: 6}], [{word: "Ты", shift: -0.18}, "face:d", 0.7, io, {k: 1.2, dy: 6}], [{word: "доживи", shift: -0.12}, "close:d", 0, io, {k: 0.8, dy: 36}], [{word: "доживи", shift: -0.08}, "close:d", 0.5, io, {k: 0.86, dy: 40}]]
+            cast:
+              - {id: ding_lingdang, as: d, x: 135, dir: -1, pose: "stand+pickN", hold: bone, holdHand: N, emo: think, look: [[0, "d.handN"], [{word: "Ты", shift: -0.05}, fwd], [{word: "серии", edge: end, shift: 0.25}, cam]],
+                 poses: [[{word: "Придумаю", shift: -0.24}, "stand+eye28N+cr=0.04+hr=0.0", 0.24], [{word: "Придумаю", shift: 0.7}, "stand+eye28bN+cr=0.10+hr=-0.04", 0.24], [{word: "Придумаю", shift: 1.2}, "stand+eye28N+cr=0.02+hr=0.06", 0.24], [{word: "доживи", shift: -0.12}, "stand+pnt28N+cr=0.1", 0.2], [{word: "серии", shift: -0.05}, "stand+pickN+cr=0.02+hr=-0.05", 0.2], [{word: "серии", edge: end, shift: 0.3}, "stand+hush28N+cr=0.04", 0.25]],
+                 emos: [[{word: "Придумаю", shift: 0.75}, suspect, 0.15], [{word: "Придумаю", edge: end, shift: -0.1}, sly, 0.2], [{word: "доживи"}, grin, 0.15], [{word: "серии", edge: end, shift: 0.3}, sly, 0.2]], wink: {word: "серии", edge: end, shift: 1.16}}
+              - {id: liyao_tied, as: ly, x: 105, gy: 330, s: 0.262, dir: 1, ord: 5, pose: "stand+hp=0.4+hr=0.1", emo: cold, look: cam, soft: 1.2, in: [{word: "серии", edge: end, shift: 0.80}, 0.3], noshadow: 1}
+              - {id: liyao_tied, as: ly2, x: 105, gy: 330, s: 0.262, dir: 1, ord: 6, pose: "stand+hp=0.4+hr=0.1", emo: cold, look: cam, silh: "#070d3a", soft: 1.2, a: 0.66, in: [{word: "серии", edge: end, shift: 0.80}, 0.3], noshadow: 1}
+            fx:
+              - {k: red28, x: 96, y: 186, r: 62, a: 0.42}
+              - {k: eye28, at: "ly.eyeN", t: {word: "серии", edge: end, shift: 1.12}}
+              - {k: spark28, at: "d.eyeF", dx: -1.5, dy: -1.5, r: 7, t: {word: "Ты", shift: -0.1}}
+            plates: [{t: {word: "доживи", shift: -0.05}, y: 72, lines: ["ПРОДОЛЖЕНИЕ", "СЛЕДУЕТ"], size: 48}]
+    sfx:
+      - {sound: "deep calm low swell, held breath", level: 12.0}
+      - {sound: "crystal chime glissando, magic writing in the air", at: {word: Ты, shift: -0.15}, dur: 1.0, level: 12}
+      - {sound: "sword hilt caught in a hand, quick whoosh rising", at: {word: серии, edge: end, shift: 0.35}, level: 8}

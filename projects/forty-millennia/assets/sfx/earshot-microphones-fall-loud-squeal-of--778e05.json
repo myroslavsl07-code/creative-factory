@@ -1,0 +1,12 @@
+{
+  "sound": "microphones fall, loud squeal of feedback",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-microphones-fall-loud-squeal-of--778e05.wav: recipe/microphones_fall_loud_squeal_of_feedback (2.62 s, peak at 0.47 s, -14 LUFS, clean) [built]",
+    "built from: tyres/screech (-3 semitones, bent through +0, -2 semitones); fall/air (-3 semitones)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 2.62 s, hit at 0.47 s, 1.6 kHz bright, 4.2 onsets/s; the nearest real design downlifter/air_fall: 2.05 s, hit at 0.12 s, 2.3 kHz, 0.9 onsets/s"
+  ]
+}

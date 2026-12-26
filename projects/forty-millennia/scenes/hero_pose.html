@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><!--BASE--></head><body>
+<!--INCLUDE:_font.js--><!--INCLUDE:_px.js--><!--INCLUDE:_chars.js--><!--INCLUDE:_world.js-->
+<script>
+// hero_pose.html — DEBUG model sheet of the rig on a flat dusk backdrop (216x384 grid).
+// PARAMS: figs: [{who:"liyao"|"leung", x, gy, pose, dir, mood, talk, walk, dig, t}], busts: [{who, x, top, k, dir, mood, talk, hand}], minis: [{x, gy, pose, dir}]
+const P = PARAMS;
+window.renderAt = (t) => {
+  t = T12(t);
+  rect(0, 0, PW, PH, mix(C.night, C.steel, 0.35)); rect(0, 0, PW, 120, mix(C.night, C.dusk, 0.5));
+  (P.figs || []).forEach((f) => figure(f.who, f.x, f.gy, { t, ...f }));
+  (P.busts || []).forEach((b) => bust(b.who, b.x, b.top, { t, ...b }));
+  (P.fars || []).forEach((f) => farMan(f.x, f.gy, f.h, t, f.dir || 1, f.i || 0, f));
+  (P.minis || []).forEach((m) => mini(m.x, m.gy, { t, ...m }));
+};
+window.renderAt(0);
+</script></body></html>

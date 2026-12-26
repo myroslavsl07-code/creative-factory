@@ -1,0 +1,12 @@
+{
+  "sound": "tiny device clicks into a metal hilt",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-tiny-device-clicks-into-a-metal--a48614.wav: recipe/tiny_device_clicks_into_a_metal_hilt (0.40 s, peak at 0.12 s, -16 LUFS, clean) [built]",
+    "built from: switch/small; click/cursor; tick/soft (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.40 s, hit at 0.12 s, 5.2 kHz bright, 8 onsets/s; the nearest real design switch/small: 0.30 s, hit at 0.09 s, 6.7 kHz, 8 onsets/s"
+  ]
+}

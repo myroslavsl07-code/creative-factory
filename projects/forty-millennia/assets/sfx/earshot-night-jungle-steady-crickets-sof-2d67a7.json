@@ -1,0 +1,12 @@
+{
+  "sound": "night jungle, steady crickets, soft wind",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-night-jungle-steady-crickets-sof-2d67a7.wav: jungle/night (20.00 s, peak at 9.22 s, -22 LUFS, seamless loop, clean) [night, jungle]",
+    "not in this sound: wind",
+    "also: night/crickets, wind/trees, wind/open",
+    "not followed: \"soft\", \"steady\"; this sound has no control of its hardness or speed and plays as designed"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "cave room tone, low rumble",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-cave-room-tone-low-rumble-f3f676.wav: room_tone/quiet (20.00 s, peak at 12.84 s, -22 LUFS, seamless loop, clean) [room tone]",
+    "not in this sound: rumble",
+    "also: rumble/quake, hit/drop, explosion/distant",
+    "not understood: cave"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "five loud gulps, comic",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-five-loud-gulps-comic-79f11b.wav: recipe/five_loud_gulps_comic (7.04 s, peak at 3.21 s, -14 LUFS, clean) [built]",
+    "built from: rise/air (5 times); wind/gale (5 times)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 7.04 s, hit at 3.04 s, 3.0 kHz bright, 2.6 onsets/s; the nearest real design heal/chime: 2.57 s, hit at 0.38 s, 0.9 kHz, 2.3 onsets/s"
+  ]
+}

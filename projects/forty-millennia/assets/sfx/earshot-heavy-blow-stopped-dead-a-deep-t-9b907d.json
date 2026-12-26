@@ -1,0 +1,11 @@
+{
+  "sound": "heavy blow stopped dead, a deep thud, chandelier rings",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-heavy-blow-stopped-dead-a-deep-t-9b907d.wav: lose/descend (3.36 s, peak at 0.65 s, C5, marimba, -14 LUFS, clean) [dead, rings]",
+    "also: hit/drop, coin/bright, shield/block",
+    "not understood: blow, stopped, chandelier"
+  ]
+}

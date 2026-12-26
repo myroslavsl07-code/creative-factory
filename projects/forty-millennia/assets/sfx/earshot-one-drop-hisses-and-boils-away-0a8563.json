@@ -1,0 +1,11 @@
+{
+  "sound": "one drop hisses and boils away",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-one-drop-hisses-and-boils-away-0a8563.wav: pot/boil (3.57 s, peak at 1.76 s, -14 LUFS, clean) [boils]",
+    "also: fall/air, cork/pop, door/slide",
+    "not understood: hisses"
+  ]
+}

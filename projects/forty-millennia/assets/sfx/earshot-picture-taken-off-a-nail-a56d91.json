@@ -1,0 +1,12 @@
+{
+  "sound": "picture taken off a nail",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-picture-taken-off-a-nail-a56d91.wav: recipe/picture_taken_off_a_nail (0.97 s, peak at 0.03 s, -14 LUFS, clean) [built]",
+    "built from: nail/drop",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 0.97 s, hit at 0.01 s, 13.2 kHz bright, 5.9 onsets/s; the nearest real design nail/drop: 0.97 s, hit at 0.01 s, 13.2 kHz, 5.9 onsets/s"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sound": "echo of a deep voice in a long corridor",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-echo-of-a-deep-voice-in-a-long-c-7b3501.wav: recipe/echo_of_a_deep_voice_in_a_long_corridor (4.00 s, peak at 3.34 s, -14 LUFS, clean) [built]",
+    "built from: cafe/busy; explosion/huge; rise/air (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.00 s, hit at 2.60 s, 2.6 kHz bright, 3.4 onsets/s; the nearest real design cafe/busy: 20.00 s, hit at 14.60 s, 1.3 kHz, 4.6 onsets/s"
+  ]
+}

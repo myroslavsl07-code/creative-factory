@@ -1,0 +1,12 @@
+{
+  "sound": "red comet falls, roar grows",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-red-comet-falls-roar-grows-9495d1.wav: recipe/red_comet_falls_roar_grows (4.57 s, peak at 0.41 s, -14 LUFS, clean) [built]",
+    "built from: fall/air (-3 semitones, bent through +0, -2 semitones); fire/camp (-3 semitones)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.57 s, hit at 0.42 s, 2.0 kHz bright, 2.5 onsets/s; the nearest real design power_up/rise: 2.83 s, hit at 0.28 s, 0.8 kHz, 1.1 onsets/s"
+  ]
+}

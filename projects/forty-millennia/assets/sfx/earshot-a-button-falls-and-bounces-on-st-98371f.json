@@ -1,0 +1,11 @@
+{
+  "sound": "a button falls and bounces on stone stairs",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-a-button-falls-and-bounces-on-st-98371f.wav: keyboard/mechanical (0.32 s, peak at 0.02 s, -18 LUFS, clean) [button]",
+    "also: switch/push, step/stone, click/cursor",
+    "not understood: bounces, stone, stairs"
+  ]
+}

@@ -1,0 +1,491 @@
+# Каст «Сорока тысяч лет культивации»: кто есть кто, во что одет с какой главы, где что происходит.
+# Читается кодом (novel episode, cast check, cast sprites) и правится людьми и агентами. Формат: factory/cast.py.
+# Одежда меняется ТОЛЬКО когда её меняет сюжет: новый пункт в outfits с from_chapter и описанием, старый остаётся.
+# sprite: rig — герой нарисован кодом проекта (scenes/_chars.js, стиль утверждён 18.12.2026), generated — `factory cast sprites`.
+defaults:
+  height: 120            # рост в пикселях сетки 216×384 (Ли Яо в _chars.js ~133 с волосами)
+
+characters:
+  liyao:
+    name: Ли Яо
+    source_names: [Li Yao]
+    aliases: [Стервятник, Vulture, Яо, li_yao]
+    role: hero
+    first_chapter: 1
+    about: парень лет 17, мусорщик Кладбища артефактов, школьник Второй школы гильдии Багрового Нимба; ловкий, дерзкий,
+      любит деньги «больше жизни», но добрый; летает на мече «Малыш Чёрный»
+    sprite: rig
+    look: {build: lean, height: 122, hair: {style: spiky, color: night}, eyes: ink, brows: thick, skin: skin}
+    outfits:
+      - from_chapter: 1
+        name: мусорщик
+        about: пыльная бело-стальная ветровка (в ранобэ грязно-жёлтая, жёлтый убран по слову пользователя), тёмные штаны,
+          стоптанные ботинки, очки-гогглы с красными линзами на лбу или на шее, часы-эссенции на левом запястье
+        look: {top: {style: jacket, color: coat}, bottom: {style: pants, color: dusk}, shoes: {style: boots, color: ink},
+               extras: [goggles], extras_color: {goggles: red}}
+      - from_chapter: 3
+        name: школьная форма
+        about: простая форма Обычного класса, свободная и поношенная (гл. 4); спрайт liyao_school
+      - from_chapter: 54
+        name: боевая
+        about: боевой комплект в камуфляже для джунглей, два чёрных Прогрессивных Кинжала (гл. 54, 58); спрайт liyao_camo
+    voice: {speaker: li_yao}
+
+  leung:
+    name: Толстяк Лян
+    source_names: [Fatty Leung, Leung]
+    aliases: [Лян, Толстяк]
+    role: main
+    first_chapter: 1
+    about: главарь банды мусорщиков-соперников; круглый, красное лицо, нос утонул в щеках; шумный, но не злой
+    sprite: rig
+    look: {build: round, height: 112, hair: {style: messy, color: night}, eyes: ink, skin: skin, face: {blush: true}}
+    outfits:
+      - from_chapter: 1
+        name: мусорщик
+        about: грязная стальная куртка с заплатами, тёмные штаны, тускло-красная повязка на голове
+        look: {top: {style: jacket, color: steel}, bottom: {style: pants, color: night}, shoes: {style: boots},
+               extras: [headband], extras_color: {headband: red}}
+    voice: {speaker: leung}
+
+  gang:
+    name: мусорщики банды Ляна
+    source_names: [scavengers, salvagers]
+    aliases: [банда, мусорщики]
+    role: extra
+    first_chapter: 1
+    about: дюжина мусорщиков с лопатами и прутьями; массовка, в кадре мелкие фигуры (mini в _chars.js)
+    sprite: rig
+
+  scavenger_a:
+    name: мусорщик в капюшоне
+    role: extra
+    first_chapter: 1
+    about: массовка Кладбища, сгенерированный спрайт для крупных планов
+    look: {build: stocky, hair: {style: short, color: ink}, brows: thick, face: {beard: stubble}}
+    outfits:
+      - from_chapter: 1
+        name: роба
+        about: рваная сумеречная роба-туника, ремень, шарф
+        look: {top: {style: tunic, color: dusk, trim: steel_l}, bottom: {style: pants, color: night}, belt: ink,
+               extras: [scarf], extras_color: {scarf: smoke}}
+
+  scavenger_b:
+    name: мусорщица
+    role: extra
+    first_chapter: 1
+    about: массовка Кладбища, сгенерированный спрайт
+    look: {build: slim, figure: female, hair: {style: ponytail, color: night}, eyes: steel}
+    outfits:
+      - from_chapter: 1
+        name: рабочая
+        about: стальной жилет поверх светлой рубахи, тёмные штаны, гогглы
+        look: {top: {style: vest, color: steel, under: ice}, bottom: {style: pants, color: dusk}, extras: [goggles],
+               extras_color: {goggles: glow_d}}
+
+  old_man:
+    name: Старик
+    source_names: [Old Man, the old man]
+    aliases: [старик, учитель]
+    role: main
+    first_chapter: 2
+    about: израненный мастер-модификатор артефактов; шесть лет назад мусорный корабль сбросил его у завода, Ли Яо забрал
+      его домой; пять лет учил Ли Яо модификации и наукам, отдал в частную школу; год назад умер от старой раны, оставил меч
+      «Чёрное Крыло» и завет стать культиватором и Мастером-Артефактором. Только во флешбэках
+    look: {build: average, height: 124, hair: {style: topknot, color: frost}, eyes: ink, brows: thick,
+           face: {beard: full, scar: true}, skin: skin_d}
+    outfits:
+      - from_chapter: 2
+        name: старый мастер
+        about: потёртая тёмно-стальная роба с бледной отделкой, пояс, повязки на руках
+        look: {top: {style: robe, color: dusk, trim: steel_l}, belt: ink, shoes: {style: sandals, color: night}, extras: [topknot_pin]}
+    voice: {speaker: old_man}
+
+  liyao_child:
+    name: маленький Ли Яо
+    source_names: []
+    aliases: [Ли Яо в детстве]
+    role: side
+    first_chapter: 2
+    about: Ли Яо лет одиннадцати, когда нашёл Старика — худой мусорщик в рванье. Только во флешбэках
+    look: {build: child, height: 86, hair: {style: spiky, color: night}, eyes: ink, skin: skin}
+    outfits:
+      - from_chapter: 2
+        name: оборвыш
+        about: рваная серая рубаха навыпуск, короткие штаны, босые ноги в обмотках
+        look: {top: {style: tunic, color: smoke, trim: steel}, bottom: {style: shorts, color: dusk}, shoes: {style: sandals, color: dusk}}
+
+  lu_yinxi:
+    name: Лу Иньси
+    source_names: [Lu Yinxi]
+    role: side
+    first_chapter: 2
+    about: молодая идол-певица, поднялась за два года, сирота; написала песню «Сорок тысяч лет культивации»; играет на
+      кристальной цитре. Пока видна только в голограмме
+    look: {build: slim, figure: female, height: 116, hair: {style: long, color: violet}, eyes: glow_d, face: {blush: true}}
+    outfits:
+      - from_chapter: 2
+        name: сцена
+        about: длинное сценическое платье-роба цвета льда с сияющей отделкой
+        look: {top: {style: robe, color: ice, trim: glow}, shoes: {style: shoes, color: frost}, extras: [pendant], extras_color: {pendant: violet}}
+
+  anchor:
+    name: ведущий новостей
+    source_names: [anchor, the host]
+    role: extra
+    first_chapter: 2
+    about: культиватор средних лет в робе, финансовые новости в голограмме
+    look: {build: stocky, height: 122, hair: {style: topknot, color: night}, face: {beard: stubble}, eyes: ink}
+    outfits:
+      - from_chapter: 2
+        name: эфир
+        about: строгая роба с высоким воротом
+        look: {top: {style: robe, color: steel, trim: frost}, belt: dusk, extras: [topknot_pin]}
+    voice: {speaker: anchor}
+
+  meng_jiang:
+    name: Мэн Цзян
+    source_names: [Мэн Цзян, Мэн Цзянь]
+    role: main
+    first_chapter: 4
+    about: "лучший друг Ли Яо, Обычный класс, король школьных сплетен, говорит слащаво и громко"
+    sprite: rig
+    outfits:
+      - {from_chapter: 4, name: основной, about: "простая мешковатая школьная форма (гл. 4) ПРИДУМАНО (в тексте нет): каштановые волосы"}
+
+  peng_hai:
+    name: Пэн Хай
+    source_names: [Пэн Хай, Дьявольский Клинок]
+    role: main
+    first_chapter: 4
+    about: "25 лет, «Дьявольский Клинок», из трущоб, самый молодой на ступени Основания, военный герой, прилетает на шаттле «Мистическая птица»; взгляд давит на тысячу учеников"
+    sprite: rig
+    outfits:
+      - {from_chapter: 4, name: основной, about: "чёрные как смоль глаза с внутренним сиянием (гл. 4), военная куртка (гл. 22) ПРИДУМАНО (в тексте нет): смуглая кожа, чёрный клинок, красный пояс"}
+
+  wang:
+    name: Старый Ван
+    source_names: [Старый Ван, старик Ван]
+    role: side
+    first_chapter: 3
+    about: "лысый старик с бегающими глазами, лавка «Секонд-хенд Старого Вана» у школы; торгуется, но помогает Ли Яо"
+    sprite: rig
+    outfits:
+      - {from_chapter: 3, name: основной, about: "большая лысая голова (гл. 3) ПРИДУМАНО (в тексте нет): лиловая роба, бородка"}
+
+  xi_jiaxue:
+    name: Си Цзясюэ
+    source_names: [Си Цзясюэ, Маленькая Сюэ]
+    role: main
+    first_chapter: 7
+    about: "первая красавица школы, «холодная и чистая, как снег», Важнейший класс, реализация духа 71%"
+    sprite: rig
+    outfits:
+      - {from_chapter: 7, name: основной, about: "форма Важнейшего класса из небесного шёлка (гл. 4) ПРИДУМАНО (в тексте нет): чёрный хвост, бело-синие цвета"}
+
+  helian_li:
+    name: Хэлиан Ли
+    source_names: [Хэлиан Ли, Хелиан Ли, Хэлянь Ли, Хэ Ляньле]
+    role: main
+    first_chapter: 7
+    about: "школьный «Адонис», высокий, взгляд устрашающий, богатая семья, реализация 72%; враг Ли Яо первой арки"
+    sprite: rig
+    outfits:
+      - {from_chapter: 7, name: основной, about: "дорогая одежда ручной работы, кожаные сапоги у отца (гл. 16, 33) ПРИДУМАНО (в тексте нет): красно-белые цвета, рыжеватые волосы"}
+
+  zheng_dongming:
+    name: Чжэн Дунмин
+    source_names: [Чжэн Дунмин, Младший Чжэн]
+    role: main
+    first_chapter: 15
+    about: "богатый наследник семьи Чжэн, лучший ученик Феникс-Ридж, ленивый, язвительный; потом приятель Ли Яо"
+    sprite: rig
+    outfits:
+      - {from_chapter: 15, name: основной, about: "фиолетовая одежда, чуть опухшие глаза, ямочки (гл. 15, 36)"}
+
+  wei_te:
+    name: Вэй Те
+    source_names: [Вэй Те, Железный Зверь]
+    role: side
+    first_chapter: 25
+    about: "«Железный Зверь», выше 210 см, бугры мышц от укрепляющих зелий, тиран Восходящего класса, трус перед сильными"
+    sprite: rig
+    outfits:
+      - {from_chapter: 25, name: основной, about: "гигант, «облачённый в металлическую броню» (гл. 25)"}
+
+  sun_biao:
+    name: Сунь Бяо
+    source_names: [Сунь Бяо]
+    role: main
+    first_chapter: 29
+    about: "больше 150 лет, завскладом, бывший великий учитель боевых искусств, открыл Пэн Хая; месяц тренирует Ли Яо"
+    sprite: rig
+    outfits:
+      - {from_chapter: 29, name: основной, about: "редкие седые волосы, пепельные глаза как с катарактой, сгорбленный (гл. 29) ПРИДУМАНО (в тексте нет): палка, серая роба"}
+
+  ou_yezi:
+    name: Оу Ецзы
+    source_names: [Оу Ецзы, Оу Ези, Оу Йези, Оу Емин]
+    role: main
+    first_chapter: 10
+    about: "безумный древний мастер-кузнец Гильдии Сотни Плавильщиков, душа, вошедшая в Ли Яо; Ли Яо прожил его жизнь во сне"
+    sprite: rig
+    outfits:
+      - {from_chapter: 10, name: основной, about: "простая грубая одежда, совершенно седые волосы и борода (гл. 9, 11)"}
+
+  forge_titan:
+    name: Титан
+    source_names: [Титан, Наставник Рабочих]
+    role: side
+    first_chapter: 10
+    about: "огромный наставник рабочих, учит технике «Молот Хаоса, сто восемь рук» побоями"
+    sprite: rig
+    outfits:
+      - {from_chapter: 10, name: основной, about: "здоровенный, молот размером с дерево (гл. 10) ПРИДУМАНО (в тексте нет): борода, бронзовая кожа"}
+
+  ding_lingdang:
+    name: Дин Линдан
+    source_names: [Дин Линдан, сестра Лин]
+    role: main
+    first_chapter: 47
+    about: "боец Института Великой Пустынной Войны, будущая главная героиня; прямая, напористая, «маленькое солнце»"
+    sprite: rig
+    outfits:
+      - {from_chapter: 47, name: основной, about: "кожа медового янтаря, густые брови, большие глаза, торчащие уши, на лодыжках красная нить с колокольчиками, которые не звенят (гл. 47); короткие волосы жёсткие, как стальные иглы (гл. 77) ПРИДУМАНО (в тексте нет): красная тренировочная форма"}
+
+  xie_tingxian:
+    name: Се Тинсянь
+    source_names: [Се Тинсян, Се Тинсянь]
+    role: side
+    first_chapter: 46
+    about: "профессор Глубоководного университета, кафедра Очистителей, хочет забрать Ли Яо себе"
+    sprite: rig
+    outfits:
+      - {from_chapter: 46, name: основной, about: " ПРИДУМАНО (в тексте нет): очки, седина, морские цвета университета"}
+
+  gao_ye:
+    name: Гао Е
+    source_names: [Гао Е, Гао Йе]
+    role: side
+    first_chapter: 58
+    about: "командир Синей команды, из семьи военных, холодный расчёт"
+    sprite: rig
+    outfits:
+      - {from_chapter: 58, name: основной, about: "невысокий (гл. 62) ПРИДУМАНО (в тексте нет): синий камуфляж команды"}
+
+  ape_three:
+    name: трёхглазая обезьяна
+    source_names: [Трёхглазая обезьяна]
+    role: side
+    first_chapter: 53
+    about: "демонический зверь острова, третий глаз бьёт ментальной атакой и наводит иллюзии"
+    sprite: rig
+    outfits:
+      - {from_chapter: 53, name: основной, about: "третий глаз на лбу с грязно-жёлтой радужкой (гл. 53)"}
+
+  ape_bigeye:
+    name: большеглазая обезьяна
+    source_names: [большеглазая обезьяна]
+    role: side
+    first_chapter: 65
+    about: "мутант, один на тысячу; глаз занимает половину лица, скрещенные клыки"
+    sprite: rig
+    outfits:
+      - {from_chapter: 65, name: основной, about: "гл. 65–68"}
+
+  demon_wolf:
+    name: демонический волк
+    source_names: [Демонический Зверь, Демонические Звери]
+    role: extra
+    first_chapter: 49
+    about: "обычный зверь острова"
+    sprite: rig
+    outfits:
+      - {from_chapter: 49, name: основной, about: " ПРИДУМАНО (в тексте нет): волк выбран мной как массовка"}
+
+locations:
+  graveyard:
+    name: Кладбище артефактов
+    source_names: [Artifact Graveyard, Federal Special Waste Treatment Plant No. 23, treatment plant]
+    aliases: [Кладбище, завод № 23, свалка]
+    first_chapter: 1
+    about: холодные сумерки, горы ржавого металла и сломанных артефактов, дым взрывов глифов, хребет-позвоночник
+      с мёртвым кристальным големом, корабли-черепахи на горизонте
+    scene: graveyard
+  lake_rusty:
+    name: Ржавое озеро
+    source_names: [Lake Rusty]
+    first_chapter: 1
+    about: ядовитое фиолетовое болото у подножия куч
+    scene: graveyard
+    params: {depth: {spot: lakeshore}}
+  sky:
+    name: небо над Кладбищем
+    source_names: [sky]
+    first_chapter: 1
+    about: полёт на мече между кораблями, дождь мусора, волны эссенции
+    scene: sky
+  floating_spear:
+    name: Плавучее Копьё
+    source_names: [Floating Spear]
+    first_chapter: 1
+    about: федеральный город культивации; Кладбище — его южная окраина
+  crimson_school:
+    name: Вторая школа гильдии Багрового Нимба
+    source_names: [Second Affiliated High School, Crimson Nimbus Guild]
+    aliases: [гильдия Багрового Нимба, школа]
+    first_chapter: 1
+    about: школа, где учится Ли Яо
+
+  morning_sun:
+    name: деревня Утреннего Солнца
+    source_names: [Morning Sun Village]
+    aliases: [Утреннее Солнце]
+    first_chapter: 2
+    about: самый дешёвый и запущенный съёмный район Плавучего Копья рядом с заводом № 23; пустые треснувшие дома, паутина,
+      серый воздух; вдали сияет центр города
+    scene: village
+  liyao_home:
+    name: квартира Ли Яо
+    source_names: [Li Yao's home, workshop]
+    aliases: [мастерская, квартира]
+    first_chapter: 2
+    about: около 50 м², комната и мастерская; сотни кристальных процессоров на верёвках, как черепа; стопки бумажных книг
+      о ремонте, мечах и кораблях; соломенный матрас — кровать, стол и стул; мечи, талисманы, эликсиры, горы деталей
+    scene: workshop
+  city_dawn:
+    name: "Город Парящих Копий на рассвете"
+    source_names: [Плавучее Копьё, Город Парящих Копий]
+    first_chapter: 3
+    about: "башни сект пускают радуги света, заклинатели кружат в небе, дирижабль тянет огненный хвост"
+    scene: stage1
+    params: {place: city_dawn}
+  wang_shop:
+    name: "лавка Старого Вана"
+    source_names: [Секонд-хенд Старого Вана]
+    first_chapter: 3
+    about: "тупик у школы, ржавая вывеска, окно-прилавок"
+    scene: stage1
+    params: {place: wang_shop}
+  school_yard:
+    name: "двор Второй школы"
+    source_names: [Багровый Нимб Второй]
+    first_chapter: 4
+    about: "гигантская голограмма отсчёта до экзамена, лозунги, спортивное поле"
+    scene: stage1
+    params: {place: school_yard}
+  forge:
+    name: "гора Гильдии Сотни Плавильщиков"
+    source_names: [Гильдия Сотни Плавильщиков]
+    first_chapter: 10
+    about: "сон: парящие горы, горны, расплавленный металл"
+    scene: stage1
+    params: {place: forge}
+  lotus:
+    name: "обитель Скрытого озера"
+    source_names: [Скрытое озеро]
+    first_chapter: 14
+    about: "пруд с лотосами под луной, павильоны"
+    scene: stage1
+    params: {place: lotus}
+  night_market:
+    name: "рынок призраков"
+    source_names: [рынок призраков]
+    first_chapter: 17
+    about: "подземный ночной рынок, фонари, прилавки"
+    scene: stage1
+    params: {place: night_market}
+  gym:
+    name: "подпольный зал"
+    source_names: [зал]
+    first_chapter: 20
+    about: "соломенные маты, треснувший цемент, восстановительная капсула с зелёной жидкостью"
+    scene: stage1
+    params: {place: gym}
+  warehouse:
+    name: "склад Сунь Бяо"
+    source_names: [школьный склад]
+    first_chapter: 29
+    about: "железо, пыль, место месяца тренировок"
+    scene: stage1
+    params: {place: warehouse}
+  flagship:
+    name: "«Далёкие Просторы»"
+    source_names: [Далёкие Просторы]
+    first_chapter: 41
+    about: "парящий линкор-музей, 500 лет, зияющая рана в борту"
+    scene: stage1
+    params: {place: flagship}
+  hall_ruin:
+    name: "стенд Института Великой Пустынной Войны"
+    source_names: [Великой Пустынной Войны, Великой Опустошённой Войны]
+    first_chapter: 47
+    about: "дикий зал: штанги из позвоночников зверей, пятикратная гравитация"
+    scene: stage1
+    params: {place: hall_ruin}
+  island:
+    name: "остров Дракона Дьявольского Потока"
+    source_names: [Остров Драконов, Остров Дракона]
+    first_chapter: 49
+    about: "джунгли, лианы, демонические звери"
+    scene: stage1
+    params: {place: island}
+  storm_cave:
+    name: "пещера в бурю"
+    source_names: [пещера]
+    first_chapter: 64
+    about: "ливень, молнии, логово обезьяны"
+    scene: stage1
+    params: {place: storm_cave}
+
+props:
+  small_black:
+    name: Малыш Чёрный
+    source_names: [Small Black, Black Wing]
+    aliases: [Чёрное Крыло]
+    first_chapter: 1
+    about: чёрный ржавый зазубренный летающий меч, гарда — два раскрытых чёрных крыла
+  watch:
+    name: часы-эссенции
+    source_names: [Elite Hunter, essence watch]
+    first_chapter: 1
+    about: модель «Элитный охотник» гильдии Зефира, найдены на свалке, два месяца ремонта, настроены на мусорные корабли
+  brave_dragon:
+    name: «Храбрый Дракон-17»
+    source_names: [Brave Dragon-17, Brave Dragon]
+    first_chapter: 1
+    about: кристальный процессор гильдии Лазурного Дракона, больше 5000 мыслей в секунду
+  garbage_ships:
+    name: мусорные корабли
+    source_names: [garbage ship, garbage ships, ship No. 1327]
+    aliases: [корабли-черепахи, корабль № 1327]
+    first_chapter: 1
+    about: сотни метров, больше 10 000 тонн, круглые корпуса как панцири черепах, глифы светятся пятью цветами
+
+  projector:
+    name: голопроектор
+    source_names: [3D Hologram Projector, hologram projector, Thousand Illusion Guild]
+    aliases: [проектор, гильдия Тысячи Иллюзий]
+    first_chapter: 2
+    about: серебристо-белый куб, новейшая модель гильдии Тысячи Иллюзий, стоит больше 20 000; включённый светится синим, как сапфир
+    look: {kind: cube, color: frost, glow: glow, size: 14}
+  chip:
+    name: кристальный чип
+    source_names: [master crystal chip, chip]
+    first_chapter: 2
+    about: с ноготь, сотни глифов, три кристалла слоями (складывание кристаллов), больше сотни объёмных массивов
+    look: {kind: crystal, color: glow, size: 9}
+  rack_sword_a: {name: меч со свалки, first_chapter: 2, about: прямой меч с крестовиной, на стене мастерской,
+                 look: {kind: sword, length: 44, blade: steel_l, guard: cross, guard_color: steel, grip: dusk, tassel: red, rust: 0.2}}
+  rack_sword_b: {name: сабля со свалки, first_chapter: 2, about: кривая сабля с кольцом, в мастерской,
+                 look: {kind: saber, length: 40, blade: ice, guard: ring, guard_color: coat_d, grip: night, glow: violet}}
+  rack_sword_c: {name: копьё со свалки, first_chapter: 2, about: старое летающее копьё, в мастерской,
+                 look: {kind: spear, length: 66, blade: steel_l, grip: dusk, rust: 0.4}}
+  talisman_a: {name: талисман, first_chapter: 2, about: бумажный талисман с красными глифами, look: {kind: talisman, ink: red, glyph: 1}}
+  talisman_b: {name: талисман, first_chapter: 2, about: бумажный талисман с циан-глифами, look: {kind: talisman, ink: glow_d, glyph: 3}}
+  elixir_a: {name: эликсир, first_chapter: 2, about: пахучий эликсир в круглой колбе, look: {kind: bottle, shape: round, liquid: violet, glow: true}}
+  elixir_b: {name: эликсир, first_chapter: 2, about: эликсир в высокой склянке, look: {kind: bottle, shape: tall, liquid: glow, glow: true}}
+  elixir_c: {name: эликсир, first_chapter: 2, about: эликсир в тыкве-горлянке, look: {kind: bottle, shape: gourd, glass: coat_d, liquid: red}}
+  book_a: {name: книга о ремонте, first_chapter: 2, about: старая бумажная книга, look: {kind: book, color: red, size: 14}}
+  book_b: {name: книга о мечах, first_chapter: 2, about: старая бумажная книга, look: {kind: book, color: violet_d, size: 16}}
+  book_c: {name: книга о кораблях, first_chapter: 2, about: старая бумажная книга, look: {kind: book, color: dusk, size: 12}}

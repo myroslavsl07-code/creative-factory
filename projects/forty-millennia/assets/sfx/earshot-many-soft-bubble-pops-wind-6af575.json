@@ -1,0 +1,12 @@
+{
+  "sound": "many soft bubble pops, wind",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-many-soft-bubble-pops-wind-6af575.wav: pop/bubble (0.32 s, peak at 0.01 s, -14 LUFS, clean) [bubble pops]",
+    "not in this sound: wind",
+    "also: pop/soft, pop/pluck, wind/gale",
+    "not understood: many"
+  ]
+}

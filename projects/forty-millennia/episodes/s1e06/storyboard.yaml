@@ -1,0 +1,1788 @@
+id: s1e06
+title: Мертвец гуглит себя
+goal: ''
+hook_title: false
+hold_sec: 1.6
+hero_name: Ли Яо
+facts: ['96', 10 000, '100']
+season:
+  day: '96'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 96 ДНЕЙ», чёрные большой и указательный
+  cover_scene: 18
+  new_art: ['телефон крупно с рекламой игры, отзывом, эфиром и поиском', 'гид, ребёнок, туристы у горы', древняя машина под ливнем и десять тысяч человек на коленях, пустой мокрый плащ]
+  caption: Мертвец впервые вышел в интернет
+  est_sec: 66
+scenes:
+- kind: screen
+  place: room
+  text: Мертвец впервые вышел в интернет.
+  voice_direct: Deadpan news of the century, quick, a smile on «интернет».
+  look: Средний. Крупнее всего треснутый телефон на столе, на нём строка поиска. Рядом красный клоунский нос и четыре мятые бумажки с ринга. Чёрный указательный палец правой руки сам тычет в буквы. Ли Яо
+    слева, с зубной щёткой во рту, смотрит на собственную руку и не вмешивается.
+  sfx:
+  - {sound: 'fingertip taps on glass, quick', at: 0.1, level: 10}
+  - sound: small electronic watch buzzing vibration
+    at: {word: интернет}
+    level: 13
+    dur: 0.7
+  - {sound: 'ghost appears, hollow airy whoosh', at: 0, level: 15}
+  visual:
+    template: stage2
+    shot: table
+    params:
+      season:
+        lines: [В НЕМ ЖИВЕТ МЕРТВЕЦ, ЗА ПОМОЩЬ ЗАБИРАЕТ ПО КУСКУ ТЕЛА]
+        icon:
+          k: palm
+          dead: [1, 1, 0, 0, 0]
+          text: ОСТАЛОСЬ 96 ДНЕЙ
+      place: room
+      cam:
+      - - 0
+        - {x: 142, y: 182, z: 1.78}
+      - - 1.2
+        - {x: 142, y: 182, z: 1.75}
+        - 0.2
+      - - 1.3
+        - {x: 144, y: 183, z: 1.6}
+        - 0.6
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 110
+        dir: 1
+        emo: fear
+        look:
+        - - 0
+          - [0.7, 0.7]
+        - [0.9, cam]
+        - - 1.35
+          - [0.7, 0.7]
+        pose: lean6+tugF+cr=0.42+px=8
+        ord: 400
+        shiver: 0.7
+        armR:
+        - [-1, hВ, 0.1]
+        - [0.0, kВ, 0.07]
+        - [0.22, hЕ, 0.08]
+        - [0.29, kЕ, 0.07]
+        - [0.5, hЛ, 0.08]
+        - [0.57, kЛ, 0.07]
+        - [0.79, hИ, 0.08]
+        - [0.86, kИ, 0.07]
+        - [1.08, hК, 0.08]
+        - [1.15, kК, 0.07]
+        - [1.36, hИ, 0.08]
+        - [1.43, kИ, 0.07]
+        - [1.65, hЙ, 0.08]
+        - [1.72, kЙ, 0.07]
+        - [2.0, hЙ, 0.15]
+        poses:
+        - [0.6, lean6+tugF+cr=0.56+px=16+hr=-0.1, 0.25]
+        - - {word: интернет, shift: -0.1}
+          - lean6+tugF+cr=0.46+px=10
+          - 0.25
+        emos:
+        - - {word: вышел}
+          - shock
+          - 0.15
+      - id: master
+        as: ghost
+        ghost: true
+        x: 182
+        gy: 279
+        s: 0.24
+        dir: -1
+        ord: 320
+        emo: greedy
+        look: [0.5, 0.9]
+        pose: stand+cr=0.2+hr=0.2
+        poses:
+        - [0.8, stand+cr=0.34+hr=0.1, 0.35]
+        - - {word: интернет, shift: -0.1}
+          - proud
+          - 0.3
+        emos:
+        - - {word: интернет}
+          - delight
+      props:
+      - {k: foam6, at: ly.mouth, dx: 2, dy: 1, s: 0.16, ord: 500}
+      - {k: tbrush, at: ly.mouth, dx: 0, dy: 1, s: 0.17, rot: 0.35, ord: 499}
+      - {k: table, x: 178, y: 318, w: 360, ord: 330}
+      - k: tel
+        x: 163
+        y: 188
+        s: 0.44
+        app: search
+        fs: 12.2
+        lines: 3
+        nologo: 1
+        near: 5
+        tx: -34
+        y0: -52
+        type: [0.0, 2.0, ВЕЛИКИЙ]
+        ord: 331
+      - {k: cnose, x: 200, y: 239, s: 0.3, ord: 332}
+      - {k: money, x: 222, y: 240, s: 0.24, rot: 0.2, ord: 332}
+- kind: screen
+  place: room
+  speaker: master
+  text: Ищу себя! Храмы! Статуи!
+  voice_direct: A star who opens his fan mail, proud, rubs his hands, savours «Храмы».
+  talk: true
+  look: Двое. Призрак деда справа расправил плечи и пригладил бороду, как перед портретом. На экране между ними запрос «великий мастер мечей», крутится загрузка.
+  sfx:
+  - {sound: 'fingertip taps on glass, quick', at: 0, level: 11, dur: 1.2}
+  visual:
+    template: stage2
+    shot: two
+    params:
+      place: room
+      cam:
+      - - 0
+        - {x: 130, y: 190, z: 1.28}
+      - - 1.25
+        - close:ghost
+        - 0
+        - io
+        - {k: 0.86}
+      - - 1.98
+        - {x: 130, y: 190, z: 1.3}
+        - 0
+      - - {word: Храмы, shift: -0.1}
+        - {x: 127, y: 192, z: 1.36}
+        - 0.25
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 76
+        dir: 1
+        emo: fear
+        pose: stand+brushF+typeN
+        hold: tbrush
+        holdHand: L
+        lead: arm
+        poses:
+        - [1.3, stand+brushF, 0.3]
+        - [2.35, stand+chestN+brushF+cr=-0.14, 0.25]
+        - - {word: Статуи, shift: 0.1}
+          - facepalm
+          - 0.3
+        look:
+        - - 0
+          - [0.6, 0.4]
+        - [0.9, ghost]
+        - [2.7, cam]
+        emos:
+        - - {word: Храмы}
+          - scorn
+          - 0.2
+      - id: master
+        as: ghost
+        ghost: true
+        x: 204
+        dir: -1
+        emo: greedy
+        look:
+        - - 0
+          - [0.6, 0.4]
+        - - {word: Храмы, shift: -0.2}
+          - up
+        pose: bow
+        poses:
+        - - {word: Ищу, shift: 0.05}
+          - proud
+          - 0.3
+        - [1.25, proud+chinRestN, 0.3]
+        - [2.0, lean6+tellN+tellF, 0.3]
+        - - {word: Храмы, shift: -0.12}
+          - spread
+          - 0.22
+        - - {word: Статуи, shift: 0.02}
+          - proud
+          - 0.2
+        emos:
+        - [1.3, smirk]
+        - - {word: Храмы, shift: -0.1}
+          - delight
+        acts:
+        - [2.3, nod]
+      props:
+      - {k: table, x: 144, y: 330, w: 330, ord: 330}
+      - k: tel
+        x: 142
+        y: 198
+        s: 0.44
+        app: search
+        fs: 12.2
+        lines: 3
+        nologo: 1
+        near: 5
+        tx: -34
+        y0: -52
+        type: [-0.72, 1.15, ВЕЛИКИЙ|МАСТЕР|МЕЧЕЙ]
+        press: 1.3
+        load: 1.35
+        ord: 331
+      - {k: cnose, x: 110, y: 251, s: 0.3, ord: 332}
+      - {k: money, x: 180, y: 252, s: 0.24, rot: 0.2, ord: 332}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Еле удрали… Дед, кто там с моим лицом?
+  voice_direct: Still out of breath from last night, insistent, uneasy.
+  look: Крупно. Ли Яо вынимает щётку. На стене за ним свет экрана рисует силуэт железной двери со щелью внизу.
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    at: {word: лицом}
+    level: 12
+  visual:
+    template: stage2
+    shot: door
+    params:
+      place: room
+      dim: 0.25
+      cam:
+      - - 0
+        - close:ly
+        - 0
+        - io
+        - {k: 0.8}
+      - - {word: кто, shift: -0.15}
+        - {x: 134, y: 204, z: 1.5}
+        - 0.45
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 188
+        dir: 1
+        emo: tired
+        pose: stand+brushF
+        hold: tbrush
+        holdHand: L
+        look:
+        - [0, fwd]
+        - - {word: Дед}
+          - back
+        - - {word: лицом, shift: -0.1}
+          - fwd
+        poses:
+        - - {word: Еле, shift: 0.1}
+          - stand+tellF
+          - 0.25
+        - - {word: Дед, shift: -0.1}
+          - stand+wipeN+hangF
+          - 0.25
+        - - {word: кто, shift: 0}
+          - stand+backN+hangF
+          - 0.25
+        dirs:
+        - - {word: моим, shift: -0.05}
+          - -1
+          - 0.3
+        emos:
+        - - {word: Дед}
+          - suspect
+        - - {word: лицом}
+          - fear
+        acts:
+        - - {word: лицом, shift: 0.35}
+          - recoil
+          - {by: 14}
+      fx:
+      - k: doorshade
+        z: back
+        x: 92
+        y: 150
+        w: 62
+        h: 128
+        t: {word: кто, shift: -0.1}
+        dur: 0.8
+- kind: screen
+  place: room
+  speaker: master
+  text: Потом, Ли Яо, потом. О! Нашёл!
+  voice_direct: Frightened and too quick on the first phrase, then a relieved delighted yelp.
+  look: Крупно. Дед отводит глаза. Палец торопливо жмёт на первую ссылку, экран загорается во весь кадр.
+  sfx:
+  - sound: fingertip taps on glass, quick
+    at: {word: О, shift: -0.1}
+    level: 11
+    dur: 0.6
+  - sound: hologram power up, rising electronic tone
+    at: {word: Нашёл}
+    level: 11
+  visual:
+    template: stage2
+    shot: later
+    params:
+      place: room
+      cam:
+      - - 0
+        - mid:ghost
+        - 0
+        - io
+        - {dy: 14}
+      - - 0.9
+        - close:ghost
+        - 0.5
+        - io
+        - {k: 0.86, dy: 8}
+      cast:
+      - id: master
+        as: ghost
+        ghost: true
+        x: 140
+        dir: -1
+        emo: fear
+        pose: stop
+        look:
+        - [0, fwd]
+        - [0.35, away]
+        - - {word: Ли}
+          - down
+        - - {word: потом, nth: 2, shift: 0}
+          - away
+        poses:
+        - - {word: Ли, shift: -0.1}
+          - stand+chestN
+          - 0.25
+        - - {word: потом, nth: 2, shift: -0.1}
+          - facepalm
+          - 0.3
+        dirs:
+        - - {word: Яо, shift: 0}
+          - 1
+          - 0.35
+        emos:
+        - - {word: Ли}
+          - worry
+        shiver: 0.35
+      then:
+      - at: {word: О, shift: -0.1}
+        place: room
+        blur: 1
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        flash: {word: Нашёл, shift: 0.3}
+        props:
+        - k: tel
+          x: 139
+          y: 232
+          s: 1.72
+          app: links
+          press: {word: Нашёл, shift: 0.05}
+          ord: 5
+        - k: mano
+          ord: 6
+          size: 190
+          ang: -0.35
+          way:
+          - [2.4, 210, 330]
+          - [2.75, 172, 200]
+          - [3.05, 160, 190]
+          taps:
+          - {word: Нашёл, shift: 0.05}
+          lift: 16
+          arcs: 5
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Дед… это реклама игры.
+  voice_direct: Careful, tries to break the news gently.
+  look: 'Деталь, экран телефона. Мобильная игра: лысеющий карапуз с бородой мертвеца пляшет и машет мечом-зубочисткой. Мигает звезда «БЕСПЛАТНО».'
+  sfx:
+  - {sound: cheap cheerful mobile game jingle, at: 0, level: 11, dur: 2.1}
+  visual:
+    template: stage2
+    shot: game
+    params:
+      place: room
+      blur: 1
+      fg: false
+      cam: {x: 135, y: 221, z: 1}
+      cast: []
+      props:
+      - k: tel
+        x: 135
+        y: 236
+        s: 1.8
+        app: game
+        ks: 0.45
+        dx: -16
+        fy: 50
+        cy: -6
+        starT: {word: реклама}
+        sr: 0.9
+        sx: 20
+        sy: 6
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Тебя дают всем. За регистрацию.
+  voice_direct: Reads from the screen, holds back laughter with all his strength.
+  look: Крупно. Лицо Ли Яо снизу подсвечено экраном, губы дрожат.
+  sfx:
+  - {sound: cheap cheerful mobile game jingle, at: 0, level: 15, dur: 2.4}
+  visual:
+    template: stage2
+    shot: laugh
+    params:
+      place: room
+      dim: 0.3
+      cam:
+      - [0, 'close:ly']
+      - - 0.05
+        - face:ly
+        - 1.9
+        - io
+        - {k: 0.92}
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 136
+        dir: 1
+        emo: smirk
+        look:
+        - [0, down]
+        - - {word: всем}
+          - away
+        - - {word: За}
+          - down
+        pose: stand
+        shiver:
+        - [0, 0.2]
+        - - {word: За}
+          - 0.8
+        emos:
+        - - {word: За}
+          - happy
+        - - {word: регистрацию, shift: 0.35}
+          - laugh
+          - 0.12
+        poses:
+        - - {word: За, shift: -0.1}
+          - stand+faceF
+          - 0.25
+        acts:
+        - - {word: всем}
+          - shake
+        - - {word: регистрацию, shift: 0.5}
+          - laugh
+      fx:
+      - {k: uplight, at: ly.chin, dy: 14, r: 30, a: 0.55}
+- kind: screen
+  place: room
+  speaker: master
+  text: Бесплатно?! Меня?!
+  voice_direct: Thunder of an insulted god, first word stunned, second word explodes.
+  voice_level: 2.0
+  look: Крупно. Лицо деда во весь кадр. На слове «Меня» в комнате по очереди лопаются лампочки, тени прыгают.
+  sfx:
+  - {sound: angry gust with a deep thump, at: 0.1, level: 10}
+  - sound: light bulbs pop one after another
+    at: {word: Меня}
+    level: 9
+  visual:
+    template: stage2
+    shot: rage
+    params:
+      place: room
+      cam:
+      - - 0
+        - {x: 132, y: 186, z: 1.55}
+      - - {word: Меня, shift: -0.12}
+        - face:ghost
+        - 0.14
+        - io
+        - {k: 0.68, dy: 22}
+      wind: 0.4
+      gusts:
+      - [0.2, 1]
+      - - {word: Меня, shift: 0.1}
+        - 1.6
+      cast:
+      - id: master
+        as: ghost
+        ghost: true
+        dir: 1
+        emo: shock
+        pose: stand
+        look:
+        - [0, down]
+        - [0.5, cam]
+        way:
+        - [0, 132, 474, 0.5]
+        - [1.1, 132, 490, 0.52]
+        gait: fly
+        poses:
+        - - {word: Меня, shift: -0.12}
+          - spread
+          - 0.18
+        emos:
+        - [0.7, angry]
+        - - {word: Меня, shift: -0.05}
+          - rage
+          - 0.1
+        shiver:
+        - [0.6, 0.3]
+        - - {word: Меня}
+          - 0.9
+      fx:
+      - k: pops
+        z: back
+        t: {word: Меня, shift: 0.02}
+        step: 0.09
+        pts:
+        - [84, 140]
+        - [184, 132]
+        - [78, 190]
+        - [190, 176]
+        - [100, 116]
+        - [170, 200]
+      - k: dark6
+        z: mid
+        keys:
+        - - {word: Меня, shift: 0.02}
+          - 0.15
+        - - {word: Меня, shift: 0.2}
+          - 0.35
+        - - {word: Меня, shift: 0.38}
+          - 0.5
+        - - {word: Меня, shift: 0.56}
+          - 0.66
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: 'Тут отзыв: «Слабый. Удалил».'
+  voice_direct: Reads it word by word, cannot stop himself, shoulders shake.
+  look: 'Деталь: на экране отзыв с одной звездой из пяти.'
+  visual:
+    template: stage2
+    shot: review
+    params:
+      place: room
+      blur: 1
+      fg: false
+      cam: {x: 135, y: 221, z: 1}
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 214
+        gy: 610
+        s: 0.72
+        dir: -1
+        emo: laugh
+        look: [0.6, 0.8]
+        pose: stand
+        shiver: 0.7
+        noshadow: 1
+        ord: 1
+        acts:
+        - [0.5, laugh]
+        - [1.3, shake]
+      props:
+      - k: tel
+        x: 92
+        y: 256
+        s: 1.2
+        rot: 0.1
+        app: review
+        t0: 0
+        stars: 0.55
+        w1: {word: Слабый, shift: 0}
+        ord: 5
+      - {k: mano, hand: L, back: 0, sh: cup, x: 106, y: 346, size: 190, ang: 0.1, ord: 4}
+      then:
+      - at: {word: Слабый, shift: 0.5}
+        place: room
+        dim: 0.35
+        cam:
+        - [0, 'close:ghost']
+        cast:
+        - id: master
+          as: ghost
+          ghost: true
+          x: 140
+          dir: -1
+          emo: shock
+          look: down
+          pose: stand+chestN
+          shiver: 0.6
+          acts:
+          - - {word: Слабый, shift: 0.72}
+            - hurt1
+      - at: {word: Удалил, shift: -0.05}
+        place: room
+        blur: 1
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - k: tel
+          x: 135
+          y: 236
+          s: 1.8
+          app: trash
+          t0: {word: Удалил, shift: 0.02}
+          ord: 5
+  sfx:
+  - sound: wrong answer buzzer, comic
+    at: {word: Слабый, shift: 0.05}
+    level: 13
+    dur: 0.7
+  - sound: wooden stool bonk, comic
+    at: {word: Удалил, shift: 0.45}
+    level: 10
+- kind: screen
+  place: room
+  speaker: master
+  text: Так. Сейчас я ему отвечу.
+  voice_direct: Dangerously calm, rolls up his sleeves.
+  look: 'Деталь. Правая рука Ли Яо в голубых разрядах молотит по экрану всеми пальцами. Растут огромные буквы: «САМ СЛАБЫЙ! САМ! САМ!»'
+  sfx:
+  - sound: furious typing on glass, sparks
+    at: {word: Сейчас}
+    level: 10
+  visual:
+    template: stage2
+    shot: reply
+    params:
+      place: room
+      dim: 0.35
+      cam:
+      - [0, 'mid:ghost']
+      cast:
+      - id: master
+        as: ghost
+        ghost: true
+        x: 140
+        dir: 1
+        emo: cold
+        look: down
+        pose: sleeves
+        poses:
+        - [0.3, fists+wrapN, 0.25]
+        - [0.6, fists+tuckN+tuckF, 0.2]
+        acts:
+        - [0.75, nod]
+      then:
+      - at: {word: Сейчас, shift: -0.12}
+        place: room
+        blur: 1
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast: []
+        props:
+        - k: tel
+          x: 135
+          y: 236
+          s: 1.8
+          app: reply
+          ord: 5
+          words:
+          - - {word: Сейчас, shift: 0.05}
+            - САМ
+            - -56
+            - 14
+          - - {word: Сейчас, shift: 0.3}
+            - СЛАБЫЙ!
+            - -38
+            - 14.5
+          - - {word: ему, shift: 0}
+            - САМ!
+            - -20
+            - 22
+            - '#c2314f'
+          - - {word: отвечу, shift: 0.12}
+            - САМ!
+            - 5
+            - 25
+            - '#c2314f'
+        - {k: mano, x: 180, y: 300, size: 200, ang: -0.3, mad: 1, arcs: 9, ord: 6}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Стой! Ему три года!
+  voice_direct: Wrestles with his own arm, half laughing, half scared.
+  voice_level: 1.0
+  look: 'Средний. Ли Яо обеими ногами упёрся в стол и левой рукой оттаскивает правую от телефона. На экране фото автора отзыва: малыш с соской.'
+  sfx:
+  - {sound: 'a table shakes, clothes tugged, comic struggle', at: 0, level: 11}
+  visual:
+    template: stage2
+    shot: tug
+    params:
+      place: room
+      cam:
+      - - 0
+        - {x: 128, y: 220, z: 1.36}
+      - - {word: Ему, shift: -0.1}
+        - {x: 132, y: 208, z: 1.5}
+        - 0.35
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 104
+        dir: 1
+        emo: shout
+        look:
+        - [0, fwd]
+        - - {word: Ему}
+          - cam
+        pose: tug
+        lead: arm
+        noshadow: 1
+        ord: 340
+        shiver: 1
+        poses:
+        - [0.25, tug2, 0.2]
+        - [0.55, tug, 0.2]
+        - [0.85, tug2, 0.2]
+        - [1.15, tug, 0.2]
+        - [1.45, tug2, 0.2]
+      props:
+      - {k: chair, x: 84, y: 326, s: 0.3, ord: 300}
+      - {k: table, x: 200, y: 330, w: 290, ord: 330}
+      - {k: tel, name: tel, x: 180, y: 196, s: 0.46, app: baby, ord: 331, sway: 0.05, swayV: 19}
+      fx:
+      - {k: arcs, at: ly.handR, follow: 1, r: 12, n: 7}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: О! Стрим с твоей могилы!
+  voice_direct: Changes the subject, sincerely surprised, points at the screen.
+  pause_after: 0.8
+  cuts: 1
+  look: 'Двое. На экране всплывает новое окно: туманная гора и подпись «ГРОБНИЦА ВЕЛИКОГО МАСТЕРА. ПРЯМОЙ ЭФИР». Ли Яо и дед наклоняются к телефону, щека к щеке. Второй кадр: эфир раскрывается на весь экран,
+    туман, гора, туристы в дождевиках.'
+  sfx:
+  - {sound: 'hologram power up, rising electronic tone', at: 0.12, level: 12}
+  visual:
+    template: stage2
+    shot: stream
+    params:
+      place: room
+      cam:
+      - - 0
+        - {x: 135, y: 188, z: 1.4}
+      - - {word: Стрим, shift: 0.1}
+        - {x: 135, y: 192, z: 1.6}
+        - 0.7
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 72
+        dir: 1
+        emo: shock
+        look: [0.6, 0.5]
+        pose: stand
+        poses:
+        - - {word: Стрим, shift: -0.1}
+          - lean6+aimN
+          - 0.25
+        - - {word: могилы, shift: -0.1}
+          - lean6+cr=0.5
+          - 0.25
+        emos:
+        - - {word: Стрим}
+          - awe
+      - id: master
+        as: ghost
+        ghost: true
+        x: 200
+        dir: -1
+        emo: angry
+        look: [0.6, 0.5]
+        pose: stand+tuckN+tuckF
+        poses:
+        - - {word: Стрим, shift: 0.2}
+          - lean6+cr=0.5
+          - 0.35
+        emos:
+        - - {word: Стрим, shift: 0.1}
+          - awe
+        - - {word: могилы}
+          - delight
+      props:
+      - {k: table, x: 135, y: 330, w: 330, ord: 330}
+      - {k: tel, x: 135, y: 200, s: 0.42, app: baby, pop: 0.12, ord: 331}
+      then:
+      - at: {word: могилы, edge: end, shift: -0.12}
+        place: mountain
+        cam:
+        - - 0
+          - {x: 128, y: 214, z: 1.0}
+        - - 1.7
+          - {x: 118, y: 210, z: 1.2}
+          - 1.1
+        flash: {word: могилы, edge: end, shift: -0.12}
+        crowd: {k: people, mode: stand, y0: 284, y1: 300, rows: 2, s0: 0.12, s1: 0.16, x0: 40, x1: 236, gap: 0.9}
+        cast:
+        - id: umbrella
+          as: u1
+          x: 58
+          gy: 316
+          s: 0.21
+          dir: 1
+          dirs:
+          - [2.2, -1, 0.3]
+        - {id: umbrella, as: u2, x: 206, gy: 322, s: 0.23, dir: -1, seed: 5}
+        fx:
+        - {k: live, scr: 1}
+        - {k: snaps, x: 130, y: 270, w: 180, h: 30, n: 5}
+        - {k: rain, n: 60, a: 0.6}
+- kind: screen
+  place: mountain
+  speaker: guide
+  text: Он построил машину, чтобы увидеть будущее!
+  voice_direct: Sugary professional joy, a memorised text, a bounce on «будущее».
+  look: Средний, картинка эфира с рамкой телефона. Гид в голубой форме машет флажком с тем же карапузом, за ней гора.
+  sfx:
+  - {sound: 'small tourist crowd, camera clicks', at: 0, level: 14}
+  visual:
+    template: stage2
+    shot: guide
+    params:
+      place: mountain
+      cam:
+      - - 0
+        - {x: 118, y: 206, z: 1.16}
+      - - {word: чтобы, shift: -0.1}
+        - mid:gd
+        - 0
+        - io
+        - {dy: 18, dx: 8}
+      - - {word: чтобы, shift: 0}
+        - mid:gd
+        - 1.5
+        - io
+        - {k: 1.06, dy: 18, dx: 8}
+      crowd: {k: people, mode: stand, y0: 284, y1: 292, rows: 1, s0: 0.14, s1: 0.15, x0: 150, x1: 250, gap: 0.9}
+      cast:
+      - id: guide
+        as: gd
+        way:
+        - [0, 176, 322]
+        - [0.8, 142, 322]
+        dir: -1
+        dirs:
+        - - {word: чтобы, shift: -0.2}
+          - 1
+          - 0.1
+        emo: smile
+        look:
+        - [0, cam]
+        - - {word: машину, shift: -0.2}
+          - up
+        - - {word: чтобы}
+          - cam
+        pose: flag
+        poses:
+        - - {word: машину, shift: -0.15}
+          - flag_point
+          - 0.25
+        - - {word: чтобы, shift: -0.1}
+          - flag_say
+          - 0.25
+        - - {word: будущее, shift: -0.12}
+          - flag_up
+          - 0.2
+        emos:
+        - - {word: будущее, shift: -0.1}
+          - delight
+        acts:
+        - - {word: будущее, shift: 0.3}
+          - hop
+      props:
+      - k: pic
+        img: machine_2x
+        x: 72
+        y: 190
+        s: 0.14
+        rot: -0.03
+        ord: 200
+        fromT: {word: построил, shift: 0}
+        in:
+        - {word: построил, shift: 0}
+        - 0.2
+      fx:
+      - {k: live, scr: 1}
+      - {k: snaps, x: 180, y: 262, w: 120, h: 24, n: 4}
+      - {k: rain, n: 60, a: 0.6}
+- kind: screen
+  place: mountain
+  speaker: child
+  text: И он увидел?
+  voice_direct: Simple, serious, really wants to know.
+  look: Средний. Мальчик лет семи обнимает плюшевый меч больше себя, смотрит снизу вверх.
+  visual:
+    template: stage2
+    shot: kid
+    params:
+      place: mountain
+      cam:
+      - - 0
+        - knee:kid
+        - 0
+        - io
+        - {dy: 14, k: 0.9}
+      - - 0.05
+        - mid:kid
+        - 1.1
+        - io
+        - {k: 0.86, dy: 14}
+      cast:
+      - id: child
+        as: kid
+        x: 120
+        dir: 1
+        emo: think
+        look: [0.5, -0.9]
+        pose: hug
+        emos:
+        - - {word: увидел}
+          - hope
+        acts:
+        - - {word: увидел, shift: 0.1}
+          - hop
+      fx:
+      - {k: live, scr: 1}
+      - {k: rain, n: 60, a: 0.6}
+- kind: screen
+  place: mountain
+  speaker: guide
+  text: Нет! Включил, и погибли десять тысяч учеников!
+  voice_direct: The same happy smile, louder and even more cheerful, claps her hands on «погибли».
+  voice_level: 1.0
+  look: 'Средний. Гид улыбается ещё шире и на слове «погибли» разводит руками: бум. Мальчик перестаёт улыбаться.'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at: {word: погибли}
+    level: 13
+    dur: 2.5
+  visual:
+    template: stage2
+    shot: boom
+    params:
+      place: mountain
+      cam:
+      - - 0
+        - {x: 134, y: 208, z: 1.24}
+      - - {word: погибли, shift: -0.1}
+        - {x: 124, y: 204, z: 1.38}
+        - 0.2
+      cast:
+      - id: guide
+        as: gd
+        x: 88
+        dir: 1
+        emo: smile
+        look: kid
+        pose: flag
+        poses:
+        - - {word: Нет, shift: -0.05}
+          - flag+oneF
+          - 0.2
+        - - {word: Включил, shift: -0.1}
+          - flag+chopF
+          - 0.2
+        - - {word: погибли, shift: -0.12}
+          - flag_up+wideUpF
+          - 0.15
+        emos:
+        - - {word: погибли, shift: -0.1}
+          - laugh
+        acts:
+        - - {word: Включил, shift: 0.1}
+          - nod
+        - - {word: погибли, shift: 0.12}
+          - hop
+      - id: child
+        as: kid
+        x: 178
+        dir: -1
+        emo: hope
+        look: gd
+        pose: hug
+        emos:
+        - - {word: погибли, shift: 0.1}
+          - shock
+        acts:
+        - - {word: погибли, shift: 0.15}
+          - recoil
+          - {by: 14}
+      fx:
+      - {k: live, scr: 1}
+      - k: ring
+        x: 112
+        y: 150
+        t: {word: погибли, shift: 0.05}
+        r: 90
+        dur: 0.5
+      - k: snaps
+        x: 130
+        y: 250
+        w: 200
+        h: 60
+        n: 4
+        t: {word: погибли}
+      - {k: rain, n: 60, a: 0.6}
+      then:
+      - at: {word: десять, shift: 0}
+        place: mountain
+        cam:
+        - [0, 'close:kid']
+        - - 2.6
+          - face:kid
+          - 1.0
+          - io
+          - {k: 0.9}
+        cast:
+        - id: child
+          as: kid
+          x: 130
+          dir: -1
+          emo: shock
+          look: [0.5, -0.6]
+          pose: hug
+          emos:
+          - - {word: тысяч, shift: 0}
+            - sad
+            - 0.4
+        fx:
+        - {k: live, scr: 1}
+        - {k: rain, n: 60, a: 0.6}
+      - at: {word: учеников, shift: -0.05}
+        place: mountain
+        cam: mid:gd
+        cast:
+        - id: guide
+          as: gd
+          x: 128
+          dir: 1
+          emo: laugh
+          look: cam
+          pose: flag_up
+          poses:
+          - - {word: учеников, shift: 0.2}
+            - flag_say
+            - 0.25
+        fx:
+        - {k: live, scr: 1}
+        - {k: snaps, x: 130, y: 200, w: 120, h: 60, n: 5}
+        - {k: rain, n: 60, a: 0.6}
+- kind: screen
+  place: mountain
+  speaker: guide
+  text: А вон там лежит он сам! Фото по сто монет!
+  voice_direct: Bright and practical, points the way to the cash desk.
+  look: 'Общий. На слове «там» гид показывает флажком направо: под камнями видна каменная плита с выбитым силуэтом старика, к ней тянется очередь с телефонами. Вспышки.'
+  sfx:
+  - sound: camera shutters and flashes
+    at: {word: сам}
+    level: 11
+  visual:
+    template: stage2
+    shot: tomb
+    params:
+      place: mountain
+      cam:
+      - - 0
+        - {x: 122, y: 214, z: 1.05}
+      - - {word: там, shift: -0.1}
+        - {x: 140, y: 202, z: 1.16}
+        - 0.5
+      cast:
+      - id: guide
+        as: gd
+        x: 58
+        gy: 326
+        dir: 1
+        emo: smile
+        look:
+        - [0, cam]
+        - - {word: там, shift: -0.1}
+          - fwd
+        pose: flag
+        poses:
+        - - {word: там, shift: -0.15}
+          - flag_point
+          - 0.2
+        - - {word: Фото, shift: -0.1}
+          - flag_say
+          - 0.25
+        emos:
+        - - {word: монет, shift: -0.2}
+          - greedy
+        ord: 500
+      - id: gang_c
+        as: t1
+        x: 154
+        gy: 326
+        s: 0.22
+        dir: 1
+        pose: phone2
+        hold: phone
+        holdHand: F
+        emo: grin
+        acts:
+        - [1.4, nod]
+        ord: 340
+      - {id: aunt_mei, as: t2, x: 122, gy: 318, s: 0.21, dir: 1, pose: phone2, hold: phone, holdHand: F, emo: happy, ord: 330}
+      - {id: umbrella, as: t3, x: 96, gy: 312, s: 0.2, dir: 1, emo: smile, ord: 320}
+      props:
+      - {k: tomb, x: 208, y: 318, s: 0.34, ord: 300}
+      - {k: rock, x: 164, y: 322, s: 0.3, ord: 301}
+      - {k: rock, x: 252, y: 324, s: 0.34, ord: 301}
+      - {k: rock, x: 208, y: 326, s: 0.22, ord: 302}
+      - k: sign
+        x: 188
+        y: 258
+        text: 100 МОНЕТ
+        fs: 9
+        board: '#1b2a66'
+        ord: 480
+        fromT: {word: Фото, shift: 0}
+      fx:
+      - {k: live, scr: 1}
+      - k: snaps
+        x: 176
+        y: 250
+        w: 90
+        h: 50
+        n: 7
+        t: {word: сам, shift: -0.05}
+        v: 2.4
+      - {k: rain, n: 60, a: 0.6}
+- kind: screen
+  place: room
+  speaker: master
+  text: Врут. Вот же я.
+  voice_direct: Snorts, waves it away, but a bit too quickly.
+  talk: true
+  look: Двое. Дед справа фыркает и отворачивается к окну. Ли Яо слева смотрит на него и не смеётся.
+  visual:
+    template: stage2
+    shot: lie
+    params:
+      place: room
+      cam:
+      - [0, 'two:ly,ghost']
+      - - {word: я, shift: -0.1}
+        - {x: 138, y: 192, z: 1.5}
+        - 0.6
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 84
+        dir: 1
+        emo: suspect
+        look: ghost
+        pose: stand+tellF
+        hold: phone
+        holdHand: L
+        emos:
+        - - {word: я}
+          - worry
+        poses:
+        - - {word: Вот, shift: 0.2}
+          - stand
+          - 0.4
+      - id: master
+        as: ghost
+        ghost: true
+        x: 186
+        dir: -1
+        emo: scorn
+        look:
+        - [0, ly]
+        - - {word: я}
+          - away
+        pose: proud
+        poses:
+        - [0.1, stand+flingN, 0.2]
+        - - {word: Вот, shift: -0.1}
+          - stand+chestN+chestF
+          - 0.2
+        - - {word: я, shift: 0}
+          - sleeves
+          - 0.35
+        dirs:
+        - - {word: я, shift: -0.02}
+          - 1
+          - 0.35
+        emos:
+        - - {word: я, shift: 0.1}
+          - shame
+        acts:
+        - - {word: Врут, shift: 0.1}
+          - shake
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: А про учеников? Тоже врут?
+  voice_direct: Quiet, no jokes, the question he is afraid to ask.
+  voice_level: -2.0
+  talk: true
+  look: Крупно. Лицо Ли Яо, в глазах отражается экран с дождём.
+  visual:
+    template: stage2
+    shot: eyes
+    params:
+      place: room
+      dim: 0.4
+      cam:
+      - [0, 'close:ly']
+      - - 0.05
+        - face:ly
+        - 2.2
+        - io
+        - {k: 1.12}
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 134
+        dir: 1
+        emo: sad
+        look:
+        - [0, down]
+        - - {word: Тоже, shift: -0.15}
+          - fwd
+        pose: stand
+        poses:
+        - - {word: Тоже, shift: -0.1}
+          - stand+cr=0.14+hr=-0.08
+          - 0.35
+        emos:
+        - - {word: Тоже}
+          - worry
+      fx:
+      - {k: uplight, at: ly.chin, dy: 14, r: 30, a: 0.45}
+      - {k: eyerain, at: ly.eyeN, w: 1.5, h: 2.0}
+      - {k: eyerain, at: ly.eyeF, w: 1.2, h: 1.9}
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    at: {word: Тоже, shift: -0.1}
+    level: 14
+    dur: 1.2
+- kind: screen
+  place: machine
+  speaker: master
+  text: Они просили не включать.
+  voice_direct: 'A different voice: old, empty, very quiet, no theatre at all, looks into the past.'
+  voice_level: -3.0
+  look: 'Общий, главный кадр. Ночь, ливень. Крупнее всего круглая машина в центре, высотой с дом, вся в голубых глифах. Перед ней на коленях десять тысяч человек, спинами к нам, до самого горизонта. У рычага
+    один стоит: мертвец, живой, волосы чёрные.'
+  sfx:
+  - {sound: 'heavy rain on stone, thousands of voices whisper far away', at: 0, level: 11}
+  visual:
+    template: stage2
+    shot: machine
+    params:
+      place: machine
+      cam:
+      - - 0
+        - {x: 145, y: 218, z: 1.02}
+      - - 0.05
+        - {x: 146, y: 196, z: 1.22}
+        - 1.85
+      wind: 1
+      cast:
+      - id: master_y
+        as: my
+        x: 138
+        gy: 286
+        s: 0.2
+        dir: back
+        pose: stand
+        emo: cold
+        talk: 0
+        look: up
+        poses:
+        - [0.6, stand+fistN, 0.5]
+      props:
+      - {k: leverpost, x: 172, y: 288, s: 0.22, ord: 280}
+      fx:
+      - {k: rain, splash: 250}
+      - {k: ring, x: 150, y: 84, t: 0.1, r: 110, dur: 0.9, z: back}
+      - {k: ring, x: 150, y: 84, t: 1.0, r: 110, dur: 0.9, z: back}
+- kind: screen
+  place: machine
+  speaker: li_yao
+  text: А ты?
+  voice_direct: A whisper, already knows the answer.
+  voice_level: -3.0
+  pause_after: 0.3
+  look: Крупно. Рука мастера на рычаге, по пальцам течёт вода. За ней размыто лица учеников.
+  sfx:
+  - {sound: 'heartbeat, twice, very close', at: 0.1, level: 10}
+  visual:
+    template: stage2
+    shot: lever
+    params:
+      place: machine
+      blur: 1
+      fg: false
+      dim: 0.35
+      cam:
+      - - 0
+        - {x: 135, y: 221, z: 1}
+      - - 0.05
+        - {x: 140, y: 214, z: 1.14}
+        - 2.4
+      cast:
+      - id: disciple
+        as: d1
+        x: 84
+        gy: 300
+        s: 0.3
+        dir: 1
+        pose: kneel
+        emo: fear
+        look: [0.4, -0.4]
+        soft: 1.2
+        ord: 1
+      - id: kid6
+        as: d2
+        x: 150
+        gy: 262
+        s: 0.3
+        dir: front
+        pose: stand
+        emo: sad
+        look:
+        - [0, down]
+        - [0.45, cam]
+        soft: 1.2
+        ord: 1
+        hold: null
+      - id: disciple
+        as: d3
+        x: 214
+        gy: 300
+        s: 0.3
+        dir: -1
+        pose: kneel
+        emo: sad
+        look: [0.4, -0.4]
+        soft: 1.2
+        ord: 1
+        seed: 8
+      props:
+      - {k: redcap, at: d2.crown, dy: 6, s: 0.34, ord: 2, soft: 1.2}
+      - {k: leverhand, ord: 50, pull: 2.43}
+      fx:
+      - {k: rain}
+- kind: screen
+  place: machine
+  speaker: master
+  text: А я… включил.
+  voice_direct: 'The hardest word he has ever said: a long pause, then flat.'
+  voice_level: -3.0
+  pause_after: 3.2
+  cuts: 2
+  look: 'Тот же рычаг. На слове «включил» рука опускает его, белая вспышка. Второй кадр, тот же общий план: машина погасла, на камнях до горизонта лежат пустые мокрые плащи, ни одного человека. Третий,
+    крупно и дольше всех: один пустой плащ, на нём детская шапка, по ней стучит дождь.'
+  sfx:
+  - sound: heavy switch thrown, a huge machine starts
+    at: {word: включил}
+    level: 10
+  - sound: huge hit turns into ringing glass and light
+    at: {word: включил, edge: end, shift: 0.05}
+    level: 8
+    music_stop: true
+  - sound: single raindrops on wet cloth, empty silence
+    at: {word: включил, edge: end, shift: 1.0}
+    level: 10
+  visual:
+    template: stage2
+    shot: lever
+    params:
+      cast:
+      - id: disciple
+        as: d1
+        emos:
+        - [1.5, shock]
+      - id: kid6
+        as: d2
+        emos:
+        - [1.5, shock]
+      - id: disciple
+        as: d3
+        emos:
+        - [1.5, shock]
+      then:
+      - at: {word: включил, edge: end, shift: 0.05}
+        place: machine_off
+        flash: {word: включил, edge: end, shift: 0.05}
+        dim: 0.3
+        cam:
+        - - 0
+          - {x: 146, y: 208, z: 1.1}
+        - - 2.2
+          - {x: 146, y: 214, z: 1.02}
+          - 1.2
+        cast: []
+        fx:
+        - {k: off6, z: back}
+        - {k: coats, z: mid}
+        - {k: rain, splash: 230}
+      - at: {word: включил, edge: end, shift: 1.1}
+        place: machine_off
+        blur: 1
+        fg: false
+        dim: 0.4
+        cam:
+        - - 0
+          - {x: 135, y: 228, z: 1.0}
+        cast: []
+        props:
+        - {k: coat, x: 60, y: 206, s: 0.3, ord: 1, soft: 0.8}
+        - {k: coat, x: 206, y: 200, s: 0.28, ord: 1, soft: 0.8, flip: 1, dk: 1}
+        - {k: coat, x: 134, y: 318, s: 0.56, ord: 2}
+        - {k: redcap, x: 138, y: 212, s: 0.5, rot: 0.2, ord: 3}
+        fx:
+        - {k: off6, z: back}
+        - {k: rain, n: 90}
+        - {k: drip6, x: 138, y: 200, w: 50, n: 6}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Хотел увидеть будущее? Смотри.
+  voice_direct: Tired and bitter, not cruel, turns the phone to him.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: 'Деталь: левая рука Ли Яо поворачивает телефон к зрителю. Там снова пляшет карапуз под звездой «БЕСПЛАТНО». В чёрном краю экрана отражается дед. Он молчит.'
+  sfx:
+  - sound: cheap cheerful mobile game jingle
+    at: {word: Смотри}
+    level: 13
+  visual:
+    template: stage2
+    shot: cap
+    params:
+      place: machine_off
+      blur: 1
+      fg: false
+      dim: 0.4
+      cam:
+      - - 0
+        - {x: 136, y: 240, z: 1.2}
+      - - 0.05
+        - {x: 137, y: 232, z: 1.5}
+        - 1.7
+      cast: []
+      props:
+      - {k: pic, img: machine, a: 0}
+      - {k: coat, x: 134, y: 318, s: 0.56, ord: 2}
+      - {k: redcap, x: 138, y: 212, s: 0.5, rot: 0.2, ord: 3}
+      fx:
+      - {k: off6, z: back}
+      - {k: rain, n: 60}
+      - {k: drip6, x: 138, y: 200, w: 46, n: 6}
+      then:
+      - at: {word: Хотел, shift: -0.15}
+        place: room
+        cam:
+        - [0, 'two:ly,ghost']
+        cast:
+        - id: liyao_home
+          as: ly
+          x: 84
+          dir: 1
+          emo: tired
+          look:
+          - [0, down]
+          - - {word: увидеть}
+            - ghost
+          pose: slump
+          hold: phone
+          holdHand: L
+          poses:
+          - - {word: увидеть, shift: -0.05}
+            - stand+tellF
+            - 0.3
+          - - {word: Смотри, shift: -0.4}
+            - stand+pushF
+            - 0.2
+        - id: master
+          as: ghost
+          ghost: true
+          x: 186
+          dir: 1
+          emo: shame
+          look: down
+          pose: slump
+          dirs:
+          - - {word: будущее}
+            - -1
+            - 0.35
+          emos:
+          - - {word: будущее}
+            - sad
+      - at: {word: Смотри, shift: -0.12}
+        place: room
+        blur: 1
+        fg: false
+        cam: {x: 135, y: 221, z: 1}
+        cast:
+        - id: master
+          as: ghost
+          ghost: {a: 0.62}
+          fromT: 3.02
+          in: [3.02, 0.12]
+          portrait: [40, 226, 190, 96]
+          under: front
+          ord: 6
+          pk: 1.7
+          py: 0.5
+          dir: front
+          emo: sad
+          look: down
+          noshadow: 1
+        props:
+        - k: tel
+          x: 135
+          y: 226
+          s: 1.8
+          app: ad
+          title: 0
+          cutY: 107
+          ks: 0.34
+          dx: -14
+          fy: -4
+          cy: -38
+          sr: 0.72
+          sx: 25
+          sy: -34
+          turn:
+          - [0, 0.3]
+          - [2.9, 1, 0.14]
+          ord: 5
+        - {k: mano, hand: L, back: 0, sh: cup, x: 130, y: 330, size: 210, ang: 0.05, ord: 4}
+- kind: screen
+  place: room
+  text: А ночью рука проснулась одна.
+  voice_direct: Lowers the voice, a scary story under the blanket.
+  look: Общий. Ночь. Ли Яо спит на матрасе. На подушке сам загорается телефон, голубой свет ложится ему на лицо. Чёрный палец ползёт к экрану, как паук.
+  sfx:
+  - sound: small electronic watch buzzing vibration
+    at: {word: проснулась}
+    level: 11
+    dur: 1.2
+  visual:
+    template: stage2
+    shot: night
+    params:
+      place: room
+      blur: 1
+      fg: false
+      dim: 0.4
+      cam:
+      - - 0
+        - {x: 138, y: 222, z: 1.14}
+      - - 0.05
+        - {x: 130, y: 232, z: 1.35}
+        - 0.95
+      - - {word: проснулась, shift: -0.1}
+        - {x: 124, y: 240, z: 1.56}
+        - 0.45
+      - - {word: одна}
+        - {x: 125, y: 242, z: 1.64}
+        - 0.6
+      cast:
+      - id: liyao_home
+        as: ly
+        x: 150
+        gy: 292
+        s: 0.32
+        dir: 1
+        pose: bed
+        emo: sleep
+        noshadow: 1
+        ord: 400
+        armL: bedF
+        armR:
+        - [-1, bedA, 0.1]
+        - [0.95, cr1, 0.2]
+        - [1.12, cr2, 0.13]
+        - [1.26, cr3, 0.13]
+        - [1.4, cr4, 0.13]
+        - [1.54, cr5, 0.13]
+        - [1.68, cr6, 0.13]
+        - [1.82, cr7, 0.13]
+        - [1.96, cr8, 0.13]
+        - [2.12, cr9, 0.12]
+        - [2.3, cr10, 0.12]
+      props:
+      - {k: bed6, x: 150, y: 296, s: 0.32, ord: 1}
+      - {k: blanket, x: 262, y: 304, s: 0.32, w: 420, h: 130, ord: 401}
+      - k: tel
+        x: 169
+        y: 284
+        s: 0.2
+        rot: 0.14
+        app: search
+        fs: 15
+        lines: 2
+        text: ''
+        ord: 410
+        wake: {word: рука, shift: -0.1}
+      fx:
+      - {k: zz, at: ly.head}
+      - {k: uplight, at: ly.handR, r: 16, a: 0.35, t: 0}
+- kind: screen
+  place: room
+  speaker: master
+  text: Как… забрать тело… быстрее…
+  voice_direct: Whispers what he is typing, letter by letter, careful not to wake the boy, intent and cold.
+  voice_level: whisper
+  pause_after: 0.7
+  look: 'Деталь, экран. Строка поиска. Под чёрным пальцем по буквам появляется: «как забрать тело быстрее». Готовая строка стоит полсекунды, палец нажимает «НАЙТИ», звук обрывается.'
+  sfx:
+  - {sound: 'soft key clicks, one by one', at: 0.1, level: 10, dur: 3.1}
+  - sound: single deep dramatic hit, low boom
+    at: {word: быстрее, edge: end, shift: 0.42}
+    level: 8
+    music_stop: true
+  visual:
+    template: stage2
+    shot: ask
+    params:
+      place: room
+      blur: 1
+      fg: false
+      dim: 0.4
+      cam: {x: 135, y: 221, z: 1}
+      cast: []
+      props:
+      - k: tel
+        x: 135
+        y: 236
+        s: 1.8
+        app: search
+        fs: 12.4
+        lines: 4
+        nologo: 1
+        y0: -49
+        by: 30
+        kb: 67
+        letters: 1
+        type:
+        - - [0.1, 0]
+          - [0.6, 3]
+          - [0.8, 4]
+          - [1.42, 12]
+          - [1.85, 16]
+          - [2.6, 24]
+        - КАК|ЗАБРАТЬ|ТЕЛО|БЫСТРЕЕ
+        press: {word: быстрее, edge: end, shift: 0.42}
+        ord: 5
+      - k: mano
+        size: 170
+        ang: -0.3
+        ord: 6
+        lift: 12
+        glow: 0
+        press: {word: быстрее, edge: end, shift: 0.42}
+        py: 41
+        px: 14
+        keys:
+          x: 135
+          y: 236
+          s: 1.8
+          kb: 67
+          type:
+          - - [0.1, 0]
+            - [0.6, 3]
+            - [0.8, 4]
+            - [1.42, 12]
+            - [1.85, 16]
+            - [2.6, 24]
+          - КАК|ЗАБРАТЬ|ТЕЛО|БЫСТРЕЕ
+- kind: screen
+  place: room
+  speaker: master
+  text: «Продолжение следует»? Тьфу!
+  voice_direct: Reads the words on the screen slowly, disappointed, then spits very quietly.
+  voice_level: whisper
+  look: Крупно. На экране вместо ответа большая надпись «ПРОДОЛЖЕНИЕ СЛЕДУЕТ». Рука с телефоном зависла над спящим Ли Яо и светит ему в закрытые глаза, над ней щурится призрак деда.
+  sfx:
+  - sound: wrong answer buzzer, comic
+    at: {word: Тьфу, edge: end, shift: -0.1}
+    level: 14
+  visual:
+    template: stage2
+    shot: last
+    params:
+      place: room
+      blur: 1
+      fg: false
+      dim: 0.4
+      cam: {x: 135, y: 221, z: 1}
+      cast: []
+      props:
+      - k: tel
+        x: 135
+        y: 236
+        s: 1.8
+        app: next
+        w1: {word: Продолжение, shift: 0}
+        w2: {word: следует, shift: 0}
+        ord: 5
+      - k: mano
+        size: 180
+        ang: -0.35
+        ord: 6
+        sh: soft
+        lift: 0
+        way:
+        - [0, 172, 318]
+        - [0.5, 200, 350]
+      then:
+      - at: {word: следует, edge: end, shift: 0.05}
+        place: room
+        dim: 0.3
+        blur: 1
+        fg: false
+        cam:
+        - - 0
+          - {x: 140, y: 200, z: 1.08}
+        - - 2.0
+          - {x: 140, y: 199, z: 1.14}
+          - 2.4
+        plates:
+        - t: 2.3
+          y: 72
+          lines: [ПРОДОЛЖЕНИЕ, СЛЕДУЕТ]
+          size: 48
+        cast:
+        - {id: liyao_home, as: ly, x: 150, gy: 292, s: 0.32, dir: 1, pose: bed, armR: liftB, hold: phone, holdHand: R, holdS: 1.5, emo: sleep, noshadow: 1, ord: 400}
+        - id: master
+          as: ghost
+          ghost: true
+          x: 216
+          gy: 340
+          s: 0.33
+          dir: -1
+          emo: suspect
+          pose: bow
+          look: down
+          ord: 0
+          emos:
+          - - {word: Тьфу}
+            - scorn
+          acts:
+          - - {word: Тьфу, shift: 0.1}
+            - nod
+          - [3.4, shake]
+          talk: 1
+        props:
+        - {k: bed6, x: 150, y: 296, s: 0.32, ord: 1}
+        - {k: blanket, x: 230, y: 304, s: 0.32, w: 420, h: 130, ord: 401}
+        fx:
+        - {k: zz, at: ly.head}
+        - {k: spot, x0: 112, y0: 200, x: 72, y: 268, w: 20, a: 0.6}

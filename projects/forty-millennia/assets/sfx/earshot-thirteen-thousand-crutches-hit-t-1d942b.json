@@ -1,0 +1,11 @@
+{
+  "sound": "thirteen thousand crutches hit the ground once, then again",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-thirteen-thousand-crutches-hit-t-1d942b.wav: land/heavy (0.83 s, peak at 0.01 s, -14 LUFS, clean) [hit the ground]",
+    "also: land/soft, crutch/tap, land/concrete",
+    "not understood: thirteen, thousand, crutches"
+  ]
+}

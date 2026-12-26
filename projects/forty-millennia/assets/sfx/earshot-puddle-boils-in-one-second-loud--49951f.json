@@ -1,0 +1,11 @@
+{
+  "sound": "puddle boils in one second, loud hiss",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-puddle-boils-in-one-second-loud--49951f.wav: splash/plunge (0.98 s, peak at 0.17 s, -17 LUFS, audit: 140 ms of build before the hit (a lead-in stacked onto it)) [puddle]",
+    "also: splash/big, splash/small, underwater/deep",
+    "not understood: hiss"
+  ]
+}

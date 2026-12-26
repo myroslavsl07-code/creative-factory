@@ -1,0 +1,11 @@
+{
+  "sound": "tiny match snaps",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-tiny-match-snaps-6acb4e.wav: match/light (1.46 s, peak at 0.06 s, -21 LUFS, audit: 1 click at 0.852 s) [match]",
+    "also: match/strike, shine/match, snap/finger",
+    "not understood: snaps"
+  ]
+}

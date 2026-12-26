@@ -1,0 +1,11 @@
+{
+  "sound": "seagulls cry, waves roar closer below",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-seagulls-cry-waves-roar-closer-b-8eba9b.wav: recipe/seagull (3.06 s, peak at 0.38 s, -14 LUFS, clean) [recipe]",
+    "built from: cat/meow (+5 semitones, 3 times); crow/caw (+4 semitones, 3 times); waves/sand",
+    "built from parts by the cookbook recipe seagull: no design of the catalogue is this sound; `earshot recipe seagull` prints the recipe to change; the nearest designs: baby/cry, paper/tear, waves/pebbles (sound=<id>)"
+  ]
+}

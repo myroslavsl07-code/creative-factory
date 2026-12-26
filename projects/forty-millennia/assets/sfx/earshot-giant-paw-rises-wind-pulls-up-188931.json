@@ -1,0 +1,12 @@
+{
+  "sound": "giant paw rises, wind pulls up",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-giant-paw-rises-wind-pulls-up-188931.wav: recipe/giant_paw_rises_wind_pulls_up (4.00 s, peak at 1.85 s, -14 LUFS, clean) [built]",
+    "built from: wind/gale; rise/air; stop/zip (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 4.00 s, hit at 1.85 s, 2.7 kHz bright, 2.4 onsets/s; the nearest real design wind/gale: 20.00 s, hit at 18.02 s, 2.1 kHz, 2.9 onsets/s"
+  ]
+}

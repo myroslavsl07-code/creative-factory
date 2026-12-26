@@ -1,0 +1,12 @@
+{
+  "sound": "short electric spark crackle",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-short-electric-spark-crackle-065b36.wav: crackle/vinyl (12.00 s, peak at 3.16 s, -24 LUFS, seamless loop, clean) [crackle]",
+    "also: shine/match, logo_sting/spark, pro_typing_key/crackle",
+    "not followed: \"short\"; say the length in seconds instead (\"0.3 seconds\")",
+    "not understood: electric, spark"
+  ]
+}

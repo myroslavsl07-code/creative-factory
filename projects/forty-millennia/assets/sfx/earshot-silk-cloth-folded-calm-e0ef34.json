@@ -1,0 +1,12 @@
+{
+  "sound": "silk cloth folded, calm",
+  "source": "earshot",
+  "made_by": "build",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-silk-cloth-folded-calm-e0ef34.wav: recipe/silk_cloth_folded_calm (3.87 s, peak at 0.33 s, -19 LUFS, clean) [built]",
+    "built from: cloth/flag; waves/sand; whoosh/cloth (-5 semitones, under 2500 Hz)",
+    "no ears (RuntimeError: laion/larger_clap_general@16c8cc3 is not in the earshot cache (D:\\creative-factory\\models\\earshot\\hf) and EARSHOT_OFFLIN): measured, not heard",
+    "measured: 3.87 s, hit at 0.38 s, 4.5 kHz bright, 3 onsets/s; the nearest real design cloth/flag: 1.13 s, hit at 0.37 s, 2.1 kHz, 13.5 onsets/s"
+  ]
+}

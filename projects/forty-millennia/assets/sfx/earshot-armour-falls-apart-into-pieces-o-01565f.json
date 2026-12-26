@@ -1,0 +1,12 @@
+{
+  "sound": "armour falls apart into pieces, one ring rolls away, comic",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-armour-falls-apart-into-pieces-o-01565f.wav: shield/block (0.69 s, peak at 0.00 s, -15 LUFS, clean) [armour]",
+    "not in this sound: falls apart",
+    "also: hit/metal, break/glass, break/crate",
+    "not understood: pieces, rolls, comic"
+  ]
+}

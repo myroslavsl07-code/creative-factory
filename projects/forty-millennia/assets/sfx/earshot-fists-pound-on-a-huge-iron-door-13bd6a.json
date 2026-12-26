@@ -1,0 +1,11 @@
+{
+  "sound": "fists pound on a huge iron door",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-fists-pound-on-a-huge-iron-door-13bd6a.wav: door/shut (2.66 s, peak at 1.36 s, -21 LUFS, clean) [fists, door]",
+    "also: hit/metal, door/creak, hit/drop",
+    "not understood: pound"
+  ]
+}

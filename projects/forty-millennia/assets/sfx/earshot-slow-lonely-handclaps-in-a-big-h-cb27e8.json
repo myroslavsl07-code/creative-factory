@@ -1,0 +1,12 @@
+{
+  "sound": "slow lonely handclaps in a big hall",
+  "source": "earshot",
+  "made_by": "make",
+  "license": "made by earshot (MIT tool), no credit needed",
+  "earshot": [
+    "earshot-slow-lonely-handclaps-in-a-big-h-cb27e8.wav: clap/hands (0.34 s, peak at 0.02 s, -20 LUFS, clean) [handclaps]",
+    "also: clap/electro, clap/group, hit/slap",
+    "not followed: \"slow\"; this sound has no control of its speed and plays as designed",
+    "not understood: lonely, hall"
+  ]
+}
