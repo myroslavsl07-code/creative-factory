@@ -1,0 +1,112 @@
+title: Твоё место занято
+day: 31
+facts: 31, 7, 138
+icon: серая ладонь без числа, четыре пальца серые
+new: вагон, где все стоят; куртка со знаком и палка; старик с железной ногой и костылём; директор в парике; съёмка Хэлиана с медалью
+caption: Весь вагон встал из-за него
+# train
+narrator | Весь вагон встал из-за него.
+d Quiet wonder, something unusual is happening.
+l Общий, главный кадр. Утренний вагон, полный людей. Все стоят, сиденья пустые. Один мальчишка с палкой у двери слева, на уличной куртке круглый стальной знак.
+*cover
+s train wheels, then a whole crowd stands up at once | | 9
+narrator | Ему восемнадцать. На куртке — знак инвалида войны.
+d Simple, slow, two facts.
+l Деталь: знак со сломанным мечом, рука с четырьмя серыми пальцами на палке. Палка дрожит от хода вагона.
+s HEART | | 13
+li_yao -1 | Не надо… Я постою.
+d Ashamed, wants to disappear.
+l Крупно. Ли Яо краснеет и прячет серую руку в карман.
+veteran | Садись, брат. Ты своё отстоял.
+d Old soldier, warm and rough, speaks to an equal.
+l Двое. Справа старик в чёрной форме без погон, вместо левой ноги железная, под мышкой костыль, на груди такой же знак. Он сам еле стоит, но усаживает Ли Яо на своё место.
+s MUSICBOX | | 13
+veteran | Обидят — скажи. Нас много.
+d Quiet, plain, not a threat but a promise.
+l Крупно. Старик стучит пальцем по своему знаку. На слове «много» за его спиной ещё трое в чёрной форме молча кивают.
+s metal badge tapped twice | много | 10
+# school
+gang +1 | О, калека! Палочку уронил?
+d Mocking school boy, plays for the public, laughs.
+l Общий. Двор старой школы. Ли Яо идёт слева направо сквозь учеников. Чья-то нога выбивает у него палку, палка летит по камням, все ржут.
+s wooden stick falls on stone | 0.1 | 9
+s LAUGH | уронил | 10
+# office
+director | Твоё место занято.
+d Sugary official, does not look up from the papers.
+l Двое. Справа за огромным столом круглый директор в криво сидящем чёрном парике, слева Ли Яо с палкой. Между ними на столе бумага с красным штампом «ОТЧИСЛЕН». Второй кадр, крупно, в тишине: где-то далеко два раза глухо стучат в железо, Ли Яо вздрагивает и косится себе за плечо.
+p 1.3
+C 1
+s KNOCK | занято>+0.2 | 8
+li_yao +1 | За что?!
+d Shocked, almost laughs, sure it is a mistake.
+l Крупно. Ли Яо держит бумагу, она трясётся.
+director | Семь процентов портят нам статистику.
+d Sighs with real pain, he is sorry for the statistics.
+l Крупно. Директор поправляет парик, парик съезжает на другую сторону.
+s wig slips, small squeak, comic | статистику | 11
+director | Экзамен в университет — через месяц. Без тебя.
+d Smiles with all his teeth, a tiny farewell in the last two words.
+l Средний. Директор вынимает из папки фотографию Ли Яо и роняет её в урну.
+s a photo card falls into a metal bin | Без | 11
+li_yao | А кто, по-вашему, убил зверя?
+d Quiet, stubborn, holds himself in.
+l Средний. Ли Яо поворачивает голову к окну: оттуда бьют вспышки.
+s camera shutters and flashes | | 11
+# school
+anchor +1 | Камеры сгорели, но герой всё рассказал! Хэлиан Ли!
+d The showman is at work, juicy, thrilled.
+l Общий, вид из окна сверху. Двор, красная дорожка. Хэлиан в белом костюме, на груди медаль размером с блюдце, рядом Ведущий с мохнатым микрофоном. Хэлиан не улыбается.
+s camera shutters and flashes | Хэлиан | 9
+# office
+li_yao +1 | Он лежал под корнями! Спросите Дин Линдан!
+d Bursts out, cannot believe the insolence.
+l Крупно. Ли Яо прижался лицом к стеклу, дыхание на стекле.
+director | Спросили. Она избила комиссию.
+d Dry, still offended on behalf of the commission.
+l Деталь: директор бросает на стол газету. Фото во всю полосу: Дин Линдан держит над головой стол, за стол цепляется вся комиссия.
+p 0.4
+s newspaper slaps on a desk | Спросили | 10
+director +1 | И кто же? Ты?
+d Chuckles, enjoys his own wit, a sweet mocking stress on «Ты».
+l Двое. Директор перегибается через стол, суёт лицо вплотную к Ли Яо и улыбается всеми зубами.
+p 0.4
+s wooden chair creaks under a heavy man | | 12
+li_yao -1 | Нет. Не я.
+d Honest, very quiet; he misses the one who did it.
+l Крупно. Ли Яо смотрит себе за плечо. Там никого. Он медленно кивает пустому месту.
+p 1.0
+s MUSICBOX | | 12
+# gate
+helian -1 | Куда пошёл, Ли Яо?
+d Low, tense, checks that nobody hears.
+l Общий. Ворота школы. Ли Яо уходит вправо, дорогу ему загораживает Хэлиан с медалью. Вокруг ученики поднимают телефоны.
+s heavy iron gate creaks | | 11
+helian | Знай своё место, мусор.
+d Loud, for the public, the same words as always.
+l Средний, тот же план, что в первой серии: Хэлиан справа тычет пальцем в грудь Ли Яо, прямо в стальной знак. Знак звякает.
+s HIT | мусор | 10
+s metal badge tapped twice | место | 11
+helian -3 | Мне снится, что вас было двое.
+d Leans in, whispers, jealous and frightened at once, has not slept for days.
+l Крупно. Хэлиан шепчет ему в ухо, губы почти не двигаются, глаза бегают.
+s COLD | | 10
+helian -3 | Без него ты — ничто.
+d A whisper that wants to hurt most of all.
+l Крупно. Палец давит на знак сильнее. Ли Яо опустил голову, лица не видно.
+T
+li_yao -1 | Сто тридцать восьмая.
+d Calm, soft, almost cheerful, like a doctor who finds the diagnosis.
+l Крупно. Ли Яо медленно поднимает голову. Он улыбается. Впервые за всю серию.
+p 0.5
+s knuckles crack one after another, comic | восьмая | 11
+helian | Какая восьмая?
+d Thrown off, a crack in the voice.
+l Крупно. Хэлиан смотрит на свой палец. Левая рука Ли Яо уже держит его. Звук обрывается.
+p 0.4
+s HIT | восьмая | 8 | stop
+li_yao | Следующая серия — про твой палец.
+d Polite, warm, almost tender, a promise that makes the skin crawl; a tiny stress on «палец».
+l Общий, кольцо поднятых телефонов. Двое в середине: белый костюм с медалью и куртка со знаком. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11
+s TENSION | 0.6 | 11

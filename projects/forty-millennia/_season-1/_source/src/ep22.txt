@@ -1,0 +1,115 @@
+title: Сделка за секунду
+day: 31
+facts: 31
+icon: серая ладонь, рядом с ней после сцены 17 появляется вторая, чёрная, под ней «ОСТАЛСЯ 31 ДЕНЬ»
+new: столовая в доме Хэлиана; тень отца; ладонь Хэлиана, где чернеют все пять пальцев сразу; кулак отца, пойманный сыном
+caption: Ли Яо торговался за каждый палец. Этот отдал всё за секунду
+# mansion
+father +1 | Тебя уложил калека. При камерах.
+d Enormous low voice, no shouting; every word falls like a stone.
+l Общий. Белая столовая, бесконечный стол. На дальнем конце маленький Хэлиан с опущенной головой. Крупнее всего тень отца на стене, втрое больше сына. На слове «При» подпрыгивает посуда.
+s heavy fist on a long table, dishes jump | При | 8
+father | Двадцать миллионов просмотров. Мой сын на коленях.
+d Reads out the number slowly, each word is colder.
+l Общий. На белой стене луч проектора: Хэлиан на коленях среди телефонов, снова и снова. Свет ложится сыну на лицо.
+s old film projector clicks | | 11
+helian -2 | Папа, я поскользнулся…
+d A small boy, tries to smile, no king in this voice at all.
+l Крупно. Хэлиан смотрит в тарелку, в ней улитка. Палец забинтован.
+father | Мой сын не скользит.
+d Slow, icy, final.
+l Общий. Тень на стене встаёт из-за стола и растёт до потолка. Люстра звенит.
+s chair moved back, crystal chandelier trembles | | 9
+master -1 | Попроси. Помогу.
+d The old tempting whisper, a habit, right behind the ear.
+l Двое. Слева у уха Хэлиана призрак деда. Он прозрачнее, чем раньше, в нём дыры, сквозь них видно стену.
+s GHOST | | 11
+helian -3 | Это ты… Ты жил у Ли Яо.
+d Whispers with moving eyes only, recognises him, horror and hope.
+l Крупно. Хэлиан не поворачивает головы и хватается за воротник, как тогда, на лестнице, когда его держала чёрная рука.
+s HEART | | 11
+master | У кого?
+d Honestly does not understand, a bit confused.
+l Крупно. Лицо деда, пустой взгляд. На месте памяти дыра с рваными краями, из неё вылетает серая бабочка.
+s one tiny pair of wings, a single chime | кого | 12
+helian -3 | Ни у кого. Забудь.
+d Very quick, covers it up; a thief who has found a treasure.
+l Крупно. Хэлиан закрывает рот. В глазах появляется хитрость, которой там раньше не было.
+T
+master | Уже забыл. Я всё забыл.
+d Simple, lost, for one second a very old man.
+l Двое. Призрак смотрит на свои руки.
+T
+# corridor_h
+master | Странный дом. На всех дверях одно слово.
+d Walks and looks around, uneasy, quieter with every word.
+l Общий. Коридор в голове Хэлиана: белый мрамор, холодный свет, бесконечный ряд закрытых дверей. На каждой одна и та же табличка «ОТЕЦ». Прозрачный дед идёт между ними.
+s slow old footsteps in a long empty corridor | | 11
+# mansion
+father +1 | Что ты там шепчешь? Голову подними.
+d Closer, louder, the dishes tremble.
+l Общий. Тень нависает над Хэлианом, на стене вырастает кулак с перстнем. Свечи гаснут одна за другой.
+s candles go out one by one, heavy steps | | 9
+master -1 | Пять кусков — и весь ты мой.
+d Remembers only the contract, reads it by heart.
+l Двое, призрак считает на пальцах, как в серии 2. Тень кулака уже закрыла им обоим лица.
+helian -1 | Забирай всё! Пусть он замолчит!
+d Desperate whisper that becomes a cry, no bargaining.
+l Крупно. Хэлиан зажмуривается и выставляет вперёд правую ладонь.
+s SWELL | | 11
+master | Всё?.. А тот торговался.
+d Surprised, almost disappointed, something stirs in the memory.
+l Крупно. Дед наклоняет голову. Вокруг него кружатся три бабочки.
+helian | Кто — тот?
+d Holds his breath.
+l Крупно. Один открытый глаз Хэлиана.
+T
+master -2 | Не помню.
+d Quiet, with a pain he does not understand.
+l Крупно. Призрак трёт грудь там, где у людей сердце.
+T
+# palm
+master | По рукам.
+d Old satisfaction comes back, seals the deal.
+l Деталь: ухоженная правая ладонь Хэлиана с кольцом. На слове «рукам» все пять пальцев чернеют разом, как от удара.
+p 0.5
+s FINGER | рукам | 6
+master -1 | Тридцать один день — и тебя нет.
+d Reads the small print of the contract aloud, almost bored, no pity.
+l Деталь: та же ладонь. По ней выжигается число 31, под ним слово «ДЕНЬ».
+p 0.6
+s metal burns into skin, short hiss | 0.1 | 9
+shot palm
+# mansion
+father +2 | Смотри на меня!
+d Roars, strikes.
+l Общий, только тень на белой стене: огромный кулак падает на маленькую фигурку. Белая вспышка. Тишина. Ни крика, ни падения.
+p 1.0
+C 1
+s heavy blow stopped dead, a deep thud, chandelier rings | меня>+0.05 | 6
+master | Больше не бей его.
+d The old man speaks through the boy's mouth: calm, dangerous, bored.
+l Общий, главный кадр. Сын стоит, как стоял, и смотрит в тарелку. Его чёрная рука держит отцовский кулак с перстнем, не глядя. Губы светятся голубым.
+*cover
+s GHOST | | 11
+father -1 | Отпусти… руку.
+d The first crack in the stone: an order that sounds like a request.
+l Общий, у пола. Огромные ботинки отца скользят назад по белому мрамору. Ботинки сына не двигаются.
+s heavy shoes slide on polished marble, squeak | | 9
+father | Что с твоим голосом?..
+d The stone cracks, for the first time a question.
+l Крупно: перстень на кулаке, по красному камню бежит трещина. Стальные пальцы отца дрожат.
+s ring stone cracks slowly | | 9
+master -1 | Он теперь мой.
+d Slowly raises the head, a smile, a proprietor's purr.
+l Крупно. Хэлиан поднимает голову. Глаза ледяные голубые, на лице усмешка старика. Звук обрывается.
+p 0.5
+s HIT | мой | 7 | stop
+helian -4 | Папа! Это не я! Папа!
+d Tiny, muffled, from inside a glass jar, a scared boy who beats on the wall.
+l Средний. Внутри голубого силуэта маленький Хэлиан колотит кулаками в стенку, как в стекло. Отец его не слышит.
+s muffled fists beat on thick glass | | 10
+father -2 | Хм. Продолжение следует.
+d Tries to keep his stone voice, clears his throat, retreats with dignity.
+l Общий. На белой стене две тени: отец, а рядом старик с бородой, вдвое выше отца. Тень отца поправляет воротник и задом пятится к двери. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11

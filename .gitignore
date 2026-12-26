@@ -9,9 +9,13 @@ runs/
 # your projects are yours; the repo is the tool (the demo lives in examples/)
 projects/*
 !projects/README.md
+# this private copy keeps the serial too; what stays out of it is in projects/forty-millennia/.gitignore
+!projects/forty-millennia/
 *.mp4
 *.mp3
 *.wav
+# the voice library is kept (its auditions, _samples, are not)
+!library/voices_local/ru/*.wav
 !products/*/clips/.gitkeep
 .claude/skills/*
 !.claude/skills/codixel/
@@ -32,3 +36,5 @@ library/voices_local/ru/_samples/
 /S/
 /models/
 .ruff_cache/
+
+*.bak

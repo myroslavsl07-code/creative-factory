@@ -1,0 +1,120 @@
+title: Бери всё
+day: 57
+facts: 57
+icon: ладонь, под ней «ОСТАЛОСЬ 57 ДНЕЙ», четыре чёрных пальца, в сцене 22 пятый
+new: глаз, от взгляда которого падают; прыжок Дин Линдан; красная комета и дождь, летящий вверх; лапа над ней; мизинец
+caption: Он поклялся больше не просить. Продержался одну серию
+# glade
+li_yao +2 | Чжэн! Не оборачивайся!
+d Screams a warning with his eyes shut, real fear, too late.
+l Общий. За двумя парнями во весь кадр открытый ледяной глаз. Призрак деда закрывает Ли Яо глаза ладонью. На последнем слове Чжэн оборачивается и смотрит прямо в глаз.
+p 0.3
+s low growl of a giant beast, very close | | 9
+narrator | Посмотрел в этот глаз — и уже не проснёшься.
+d Slow, cold, a law of this place.
+l Общий. По поляне проходит красный луч взгляда. Ученики, которые бежали к ним, на бегу валятся и засыпают с открытыми глазами, один за другим.
+s eerie low beam hum, bodies fall softly in mud | | 9
+li_yao +1 | Чжэн! Вставай! Ну же!
+d Slaps his cheeks, voice shakes.
+l Крупно. Чжэн лежит в грязи, глаза открыты и пустые, на губах ещё улыбка. Ли Яо левой рукой трясёт его за рубашку, правой закрывает себе глаза.
+s HEART | | 11
+li_yao | Ну, тварь. Тогда на слух.
+d Exhales, cold anger, crazy courage of a boy who has nothing else.
+l Средний. Ли Яо зубами затягивает на глазах повязку из оторванного рукава.
+s cloth torn | | 12
+master | Левее. Прыгай! Ещё левее!
+d A trainer at the ropes, quick, excited.
+l Общий. Ли Яо с повязкой на глазах несётся по туше вверх, лапа бьёт туда, где он только что был. Призрак деда летит впереди и показывает рукой.
+s giant paw hits the ground, mud flies | | 9
+li_yao +2 | А теперь куда?!
+d Shouts in a leap, almost believes he can win.
+l Общий. Ли Яо в прыжке, голубой кулак занесён прямо над глазом. Сбоку прилетает вторая лапа. Белая вспышка. Он улетает из кадра, как мяч, в воздухе остаётся только повязка.
+p 0.5
+s HIT | куда | 8
+s body thrown through bushes and trees | куда>+0.15 | 9
+master -1 | Одному не справиться. Попроси.
+d For the first time not greedy, almost a request.
+l Крупно. Ли Яо лежит в грязи лицом вниз. Рядом на корточках призрак деда, дождь идёт сквозь него.
+T
+li_yao -2 | Нет. Я поклялся.
+d Through pain, hoarse.
+l Деталь: левый мизинец Ли Яо, грязный, сжат в кулак.
+T
+# airship
+se +1 | Куда?! Без приказа?!
+d Frightened professor, spreads his arms like a goalkeeper.
+l Общий. Люк корабля открыт, внизу ночь и молнии. Дин Линдан на краю затягивает бинты на кулаках. Се Тинсянь держит её за куртку.
+s wind roars in an open hatch | | 10
+ding | Потом поругаете!
+d Cheerful, over the shoulder, already gone.
+l Общий. Куртка остаётся у профессора в руках. Девушка спиной вперёд падает в темноту и отдаёт честь.
+s cloth slips out, a body falls into wind | поругаете | 9
+# glade
+narrator | В этот раз её не удержали.
+d Slow growing thrill, proud of her.
+l Общий, главный кадр. Чёрное небо раскалывает красная комета. Удар в поляну: белый круг, и на секунду весь дождь летит вверх.
+*cover
+p 1.0
+s red comet falls, roar grows | | 8
+s meteor impact, then all rain rises, eerie silence | удержали>+0.1 | 6
+ding +1 | Привет вам обоим!
+d Bright, out of breath, a wave to an old friend.
+l Средний. Дин Линдан стоит в воронке, от кулаков пар. Подмигивает Ли Яо, потом пустому месту за его плечом. Там призрак деда, он от неожиданности кланяется.
+p 0.5
+s HOPE | | 12
+ding +2 | Сидеть! Сидеть, я сказала!
+d War joy, trains a giant beast like a bad dog.
+l Общий. Дин Линдан бьёт: красная вспышка, зверь отъезжает на задних лапах и валит лес. Ещё одна. Он падает на колено.
+s three gigantic hits one after another | 0.35 | 7
+ding | Ой. Всё плывёт…
+d Playful, and the strength leaves the voice in the middle of the word.
+l Крупно. Красный луч находит её лицо. Она успевает зажмуриться, но колени всё равно подгибаются.
+s eerie low beam hum, bodies fall softly in mud | плывёт | 9
+li_yao +1 | Закрой глаза! Уходи оттуда!
+d Yells, tries to stand up, falls.
+l Общий. Слева далеко Ли Яо ползёт по грязи. В середине лежит спящий Чжэн. Справа Дин Линдан на одном колене, спиной к ним обоим, раскинув руки. Она не уходит.
+ding -1 | Не могу. Вы сзади.
+d Simply explains, tired, a smile.
+l Крупно. Дин Линдан, глаза зажмурены, из уха течёт дождь. За её плечом размыто Ли Яо.
+s HEART | сзади | 10
+ding -1 | Беги, Ли Яо. Беги, дурак.
+d Tender, very quiet.
+l Общий. Над ней поднимается лапа, закрывает небо, молнии, весь кадр.
+p 0.5
+s giant paw rises, wind pulls up | | 9
+li_yao +1 | Дед! Чего ты молчишь?!
+d Screams at him, needs him to offer.
+l Двое. Призрак деда справа стоит, опустив руки. Он не улыбается.
+master -2 | Последнее — сердце. Попросишь — тебя не станет.
+d The first time he tries to stop him: low, honest, without honey.
+l Крупно. Лицо деда. Всё вокруг остановилось: дождь повис в воздухе, лапа застыла над девушкой.
+p 0.8
+s time stops, rain freezes in the air, deep hush | | 9
+T
+li_yao -2 | Я знаю.
+d Calm, already decided, almost light.
+l Крупно. Ли Яо смотрит мимо деда, на них двоих.
+p 0.5
+T
+li_yao | Спаси их. Бери всё.
+d Quiet and firm, no tremble, gives everything away.
+l Двое. Ли Яо сквозь неподвижные капли протягивает деду правую руку. За ним размыто Дин Линдан под лапой и спящий Чжэн.
+s SWELL | | 9
+# palm
+master -2 | По рукам, малыш.
+d No triumph at all, hoarse, regret.
+l Деталь: ладонь, 57. На слове «рукам» чернеет мизинец. Белого больше нет. Капли висят неподвижно.
+p 0.5
+s FINGER | рукам | 7
+s HEART | малыш>+0.05 | 8
+# glade
+master | Наконец-то.
+d A deep first breath after forty thousand years, a slow smile.
+l Чёрный кадр. На слове «Наконец-то» открываются глаза, во весь кадр, ледяные голубые, чужие. Звук обрывается.
+p 0.5
+s deep first breath after a very long time | 0.02 | 7
+s HIT | Наконец-то>+0.05 | 8 | stop
+master | Следующая серия — моя.
+d A slow foreign smile, tastes the new mouth, very quiet triumph.
+l Общий. Тело Ли Яо поднимается из грязи само, без рук, и улыбается чужой улыбкой. За ним лапа всё ещё висит над девушкой. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11

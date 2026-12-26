@@ -1,0 +1,119 @@
+title: Мертвец гуглит себя
+day: 96
+facts: 96, 10 000, 100
+icon: ладонь, под ней «ОСТАЛОСЬ 96 ДНЕЙ», чёрные большой и указательный
+new: телефон крупно с рекламой игры, отзывом, эфиром и поиском; гид, ребёнок, туристы у горы; древняя машина под ливнем и десять тысяч человек на коленях; пустой мокрый плащ
+caption: Мертвец впервые вышел в интернет
+# room
+narrator | Мертвец впервые вышел в интернет.
+d Deadpan news of the century, quick, a smile on «интернет».
+l Средний. Крупнее всего треснутый телефон на столе, на нём строка поиска. Рядом красный клоунский нос и четыре мятые бумажки с ринга. Чёрный указательный палец правой руки сам тычет в буквы. Ли Яо слева, с зубной щёткой во рту, смотрит на собственную руку и не вмешивается.
+s fingertip taps on glass, quick | 0.1 | 10
+s BUZZ | интернет | 13
+master | Ищу себя! Храмы! Статуи!
+d A star who opens his fan mail, proud, rubs his hands, savours «Храмы».
+l Двое. Призрак деда справа расправил плечи и пригладил бороду, как перед портретом. На экране между ними запрос «великий мастер мечей», крутится загрузка.
+s GHOST | | 14
+T
+li_yao | Еле удрали… Дед, кто там с моим лицом?
+d Still out of breath from last night, insistent, uneasy.
+l Крупно. Ли Яо вынимает щётку. На стене за ним свет экрана рисует силуэт железной двери со щелью внизу.
+s KNOCK | лицом | 14
+master | Потом, Ли Яо, потом. О! Нашёл!
+d Frightened and too quick on the first phrase, then a relieved delighted yelp.
+l Крупно. Дед отводит глаза. Палец торопливо жмёт на первую ссылку, экран загорается во весь кадр.
+s HOLO | Нашёл | 11
+li_yao | Дед… это реклама игры.
+d Careful, tries to break the news gently.
+l Деталь, экран телефона. Мобильная игра: лысеющий карапуз с бородой мертвеца пляшет и машет мечом-зубочисткой. Мигает звезда «БЕСПЛАТНО».
+s cheap cheerful mobile game jingle | | 11
+li_yao | Тебя дают всем. За регистрацию.
+d Reads from the screen, holds back laughter with all his strength.
+l Крупно. Лицо Ли Яо снизу подсвечено экраном, губы дрожат.
+s cheap cheerful mobile game jingle | | 15
+master +2 | Бесплатно?! Меня?!
+d Thunder of an insulted god, first word stunned, second word explodes.
+l Крупно. Лицо деда во весь кадр. На слове «Меня» в комнате по очереди лопаются лампочки, тени прыгают.
+s GUST | | 8
+s light bulbs pop one after another | Меня | 9
+li_yao | Тут отзыв: «Слабый. Удалил».
+d Reads it word by word, cannot stop himself, shoulders shake.
+l Деталь: на экране отзыв с одной звездой из пяти.
+master | Так. Сейчас я ему отвечу.
+d Dangerously calm, rolls up his sleeves.
+l Деталь. Правая рука Ли Яо в голубых разрядах молотит по экрану всеми пальцами. Растут огромные буквы: «САМ СЛАБЫЙ! САМ! САМ!»
+s furious typing on glass, sparks | | 8
+li_yao +1 | Стой! Ему три года!
+d Wrestles with his own arm, half laughing, half scared.
+l Средний. Ли Яо обеими ногами упёрся в стол и левой рукой оттаскивает правую от телефона. На экране фото автора отзыва: малыш с соской.
+s a table shakes, clothes tugged, comic struggle | | 11
+li_yao | О! Стрим с твоей могилы!
+d Changes the subject, sincerely surprised, points at the screen.
+l Двое. На экране всплывает новое окно: туманная гора и подпись «ГРОБНИЦА ВЕЛИКОГО МАСТЕРА. ПРЯМОЙ ЭФИР». Ли Яо и дед наклоняются к телефону, щека к щеке. Второй кадр: эфир раскрывается на весь экран, туман, гора, туристы в дождевиках.
+p 0.8
+C 1
+s HOLO | Стрим | 12
+# mountain
+guide | Он построил машину, чтобы увидеть будущее!
+d Sugary professional joy, a memorised text, a bounce on «будущее».
+l Средний, картинка эфира с рамкой телефона. Гид в голубой форме машет флажком с тем же карапузом, за ней гора.
+s small tourist crowd, camera clicks | | 14
+child | И он увидел?
+d Simple, serious, really wants to know.
+l Средний. Мальчик лет семи обнимает плюшевый меч больше себя, смотрит снизу вверх.
+guide +1 | Нет! Включил, и погибли десять тысяч учеников!
+d The same happy smile, louder and even more cheerful, claps her hands on «погибли».
+l Средний. Гид улыбается ещё шире и на слове «погибли» разводит руками: бум. Мальчик перестаёт улыбаться.
+s HIT | погибли | 13
+guide | А вон там лежит он сам! Фото по сто монет!
+d Bright and practical, points the way to the cash desk.
+l Общий. На слове «там» гид показывает флажком направо: под камнями видна каменная плита с выбитым силуэтом старика, к ней тянется очередь с телефонами. Вспышки.
+s camera shutters and flashes | сам | 11
+# room
+master | Врут. Вот же я.
+d Snorts, waves it away, but a bit too quickly.
+l Двое. Дед справа фыркает и отворачивается к окну. Ли Яо слева смотрит на него и не смеётся.
+T
+li_yao -2 | А про учеников? Тоже врут?
+d Quiet, no jokes, the question he is afraid to ask.
+l Крупно. Лицо Ли Яо, в глазах отражается экран с дождём.
+T
+# machine
+master -3 | Они просили не включать.
+d A different voice: old, empty, very quiet, no theatre at all, looks into the past.
+l Общий, главный кадр. Ночь, ливень. Крупнее всего круглая машина в центре, высотой с дом, вся в голубых глифах. Перед ней на коленях десять тысяч человек, спинами к нам, до самого горизонта. У рычага один стоит: мертвец, живой, волосы чёрные.
+*cover
+s heavy rain on stone, thousands of voices whisper far away | | 11
+li_yao -3 | А ты?
+d A whisper, already knows the answer.
+l Крупно. Рука мастера на рычаге, по пальцам течёт вода. За ней размыто лица учеников.
+p 0.3
+s HEART | 0.1 | 10
+master -3 | А я… включил.
+d The hardest word he has ever said: a long pause, then flat.
+l Тот же рычаг. На слове «включил» рука опускает его, белая вспышка. Второй кадр, тот же общий план: машина погасла, на камнях до горизонта лежат пустые мокрые плащи, ни одного человека. Третий, крупно и дольше всех: один пустой плащ, на нём детская шапка, по ней стучит дождь.
+p 3.2
+C 2
+s heavy switch thrown, a huge machine starts | включил | 8
+s GLASS | включил>+0.15 | 8 | stop
+s single raindrops on wet cloth, empty silence | включил>+1.2 | 12
+# room
+li_yao -1 | Хотел увидеть будущее? Смотри.
+d Tired and bitter, not cruel, turns the phone to him.
+l Деталь: левая рука Ли Яо поворачивает телефон к зрителю. Там снова пляшет карапуз под звездой «БЕСПЛАТНО». В чёрном краю экрана отражается дед. Он молчит.
+p 0.5
+s cheap cheerful mobile game jingle | Смотри | 13
+narrator | А ночью рука проснулась одна.
+d Lowers the voice, a scary story under the blanket.
+l Общий. Ночь. Ли Яо спит на матрасе. На подушке сам загорается телефон, голубой свет ложится ему на лицо. Чёрный палец ползёт к экрану, как паук.
+s BUZZ | проснулась | 11
+master whisper | Как… забрать тело… быстрее…
+d Whispers what he is typing, letter by letter, careful not to wake the boy, intent and cold.
+l Деталь, экран. Строка поиска. Под чёрным пальцем по буквам появляется: «как забрать тело быстрее». Готовая строка стоит полсекунды, палец нажимает «НАЙТИ», звук обрывается.
+p 0.7
+s soft key clicks, one by one | | 10
+s HIT | быстрее>+0.55 | 8 | stop
+master whisper | «Продолжение следует»? Тьфу!
+d Reads the words on the screen slowly, disappointed, then spits very quietly.
+l Крупно. На экране вместо ответа большая надпись «ПРОДОЛЖЕНИЕ СЛЕДУЕТ». Рука с телефоном зависла над спящим Ли Яо и светит ему в закрытые глаза, над ней щурится призрак деда.
+s wrong answer buzzer, comic | Тьфу>-0.1 | 14

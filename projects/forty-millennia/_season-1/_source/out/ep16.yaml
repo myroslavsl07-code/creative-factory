@@ -1,0 +1,364 @@
+# Серия 16 «Тридцать секунд». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep16
+title: Тридцать секунд
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '57'
+- 0:30
+- 0:20
+- 0:15
+- 0:10
+- 0:05
+- 0:01
+- 0:00
+season:
+  day: '57'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 57 ДНЕЙ», четыре чёрных пальца; справа от неё, до слова «машем», таймер от 0:30 до 0:00
+  cover_scene: 1
+  new_art:
+  - таймер, который идёт в реальном времени
+  - рот, говорящий чужим голосом
+  - объятия на камеру
+  - глаз на лбу зверя
+  caption: Уговори меня не убивать. У тебя тридцать секунд
+  est_sec: 61
+  note: 'Таймер идёт по реальным секундам ролика: стартует на слове «секунд» в сцене 1 и доходит до нуля на слове «машем» в сцене 15. После записи голоса
+    число в кадре поставить по фактическому времени.'
+scenes:
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Через тридцать секунд вернётся связь.
+  voice_direct: Sleepy and polite, a claw at the boy's throat; stress on «тридцать».
+  look: Крупно, главный кадр. Багровый коготь у горла Ли Яо. Слева лицо Ли Яо, справа Чжэн, один глаз красный. Сверху загорается таймер 0:30 и начинает
+    бежать.
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Уговори меня.
+  voice_direct: Almost asks for it, he does not want to do this.
+  look: Крупно. Чжэн наклоняет голову. Коготь чуть надавливает.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: Деньги! Всю лавку! Всё отдам!
+  voice_direct: Fast, the first thing that comes to mind.
+  voice_level: 1.0
+  look: Средний. Ли Яо левой рукой вытряхивает из карманов гайки, чеки, булочку.
+  sfx:
+  - sound: coins and nuts fall on stone
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: У меня есть.
+  voice_direct: Apologises, bored.
+  talk: true
+  look: Крупно. Чжэн смотрит на булочку. Таймер 0:24.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: Я никому не скажу!
+  voice_direct: Honest eyes, too quick.
+  voice_level: 1.0
+  look: Крупно. Ли Яо прижимает левую руку к сердцу.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Все так говорят.
+  voice_direct: Tired, has heard it many times.
+  voice_level: -1.0
+  talk: true
+  look: Крупно. Красный глаз не моргает. Таймер 0:20.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: Мы же друзья!
+  voice_direct: Bursts out, and only then he hears what he has said.
+  look: Двое. Капля с потолка падает между ними.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: У меня их не бывает.
+  voice_direct: Quieter than before, true.
+  voice_level: -2.0
+  talk: true
+  look: Крупно. Чжэн впервые отводит взгляд. Таймер 0:15.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: У меня тоже.
+  voice_direct: Simple, no trick in it.
+  voice_level: -2.0
+  pause_after: 0.3
+  look: 'Вся сцена в памяти: открытая дверь «ДРУЗЬЯ», за ней пустая кладовка, в углу одна швабра. Лампочка качается.'
+  sfx:
+  - sound: a page of memory turns, soft magic whoosh
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: Тогда меняемся. Тайна на тайну.
+  voice_direct: The market kid wakes up, quick and firm.
+  look: Крупно. Ли Яо сам берётся левой рукой за коготь.
+  sfx:
+  - sound: bright hopeful chord swell
+    at:
+      word: тайну
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: Во мне живёт мертвец.
+  voice_direct: Says it aloud for the first time in his life, almost relieved.
+  voice_level: -1.0
+  look: Крупно, глаза в глаза. Таймер 0:09.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: мертвец
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Смешно. Прощай, Ли Яо.
+  voice_direct: A sad half-smile, then the full stop.
+  look: Двое. Чжэн закрывает красный глаз, коготь уходит назад для удара.
+  sfx:
+  - sound: great sword raised, blade rings
+    at:
+      word: Прощай
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: master
+  text: Здравствуй, внучек.
+  voice_direct: 'The old man speaks out loud through the boy''s mouth: warm, creepy, very pleased.'
+  voice_level: 1.0
+  pause_after: 0.7
+  look: Крупно. Рот Ли Яо светится голубым, говорит стариковский голос. Правая рука с четырьмя чёрными пальцами сама перехватывает коготь в воздухе. Чжэн
+    замирает. Таймер 0:04.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 9.0
+  - sound: electric arcs crackle around a fist
+    at:
+      word: внучек
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Вас… двое?!
+  voice_direct: All sleepiness is gone, breath catches, then childish delight.
+  voice_level: 1.0
+  look: Крупно. Чжэн смотрит то в один глаз Ли Яо, то в другой. Они моргают по очереди.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: Улыбаемся и машем.
+  voice_direct: Through clenched teeth, without moving the lips.
+  voice_level: -1.0
+  look: Общий. Таймер 0:00. Когтя уже нет. Со всех сторон вспыхивают огоньки камер, двое мокрых парней обнимаются и машут.
+  sfx:
+  - sound: camera drones switch on, soft electronic beeps
+    at:
+      word: машем
+    level: 8.0
+  - sound: boxing gong, once
+    at:
+      word: машем
+      edge: end
+      shift: 0.05
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: airship
+  speaker: anchor
+  text: Есть связь! Они живы! Какие милые!
+  voice_direct: The announcer melts, tears in the voice.
+  voice_level: 1.0
+  look: 'Общий. Рубка корабля: рябь на экранах сменяется картинкой, на ней те же двое, улыбки до ушей. Ведущий сморкается в мохнатый микрофон, профессора
+    обнимаются.'
+  sfx:
+  - sound: cheerful broadcast jingle
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Псих.
+  voice_direct: Through a smile, without moving the lips.
+  voice_level: -1.0
+  look: Крупно, улыбка Чжэна на камеру.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: Демон.
+  voice_direct: Through a smile, almost tender.
+  voice_level: -1.0
+  pause_after: 0.8
+  look: Крупно, улыбка Ли Яо на камеру. Оба не выдерживают и прыскают.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: zheng
+  text: Покажи руку.
+  voice_direct: Awake, interested, gentle.
+  look: Общий. Поляна, дождь. Они сидят на поваленном дереве, прислонясь к тёмной туше зверя. Рядом висит камера-дрон, Чжэн накидывает на обоих халат, как
+    палатку, и камера видит только халат.
+  sfx:
+  - sound: rain falls on leaves, soft
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: zheng
+  text: А когда почернеет пятый?
+  voice_direct: Careful, already guesses.
+  look: Двое под халатом. Чжэн касается белого мизинца Ли Яо и отдёргивает руку. Прямо за их затылками, на лбу зверя, вздрагивает огромное закрытое веко.
+    Они не видят.
+  sfx:
+  - sound: huge wet eyelid twitches once
+    at:
+      word: пятый
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Тогда это буду уже не я.
+  voice_direct: Tries to say it lightly, does not succeed.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Крупно. По лицу Ли Яо течёт вода, он улыбается. За его ухом веко зверя вздрагивает ещё раз, и под ним проступает полоска ледяного света.
+  sfx:
+  - sound: huge wet eyelid twitches once
+    at:
+      word: уже
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: zheng
+  text: Так не проси.
+  voice_direct: As simple as closing a window.
+  talk: true
+  look: Двое, со спины, под халатом. Туша за ними медленно вдыхает и приподнимает обоих на ладонь.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Не буду. Клянусь.
+  voice_direct: Firm, light, a promise to his first friend.
+  pause_after: 0.5
+  talk: true
+  look: 'Деталь: левый мизинец Ли Яо цепляется за мизинец Чжэна.'
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: zheng
+  text: Главное, тварь сдохла.
+  voice_direct: Yawns, stretches, pats the giant behind him.
+  pause_after: 0.6
+  look: Общий. Чжэн не глядя похлопывает зверя по лбу. На слове «сдохла» прямо за их затылками на лбу зверя медленно открывается ледяной глаз величиной
+    с дверь, зрачок красный. Звук обрывается.
+  sfx:
+  - sound: huge wet eyelid opens slowly
+    at:
+      word: сдохла
+      edge: end
+      shift: -0.1
+    level: 8.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: сдохла
+      edge: end
+      shift: 0.4
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  text: Только не оборачивайтесь до следующей серии.
+  voice_direct: A whisper, as if the beast could hear, begs them.
+  voice_level: whisper
+  look: Общий. Двое смеются под халатом, спиной к глазу. В зрачке отражаются оба. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: low growl of a giant beast, very close
+    level: 10.0
+  visual:
+    template: kino
+    params: {}

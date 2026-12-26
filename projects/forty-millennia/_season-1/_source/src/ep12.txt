@@ -1,0 +1,111 @@
+title: Последний палец
+day: 59
+facts: 59, 100, 1, 10, 20, 40
+icon: ладонь, под ней «ОСТАЛОСЬ 59 ДНЕЙ», четыре чёрных пальца, белый только мизинец
+new: корабль с люком; небо со ста прозрачными голубыми куполами; торг в падении; чёрная лагуна; лицо, наполовину стариковское; объявление с наградой
+caption: Сто человек сбросили с корабля. У одного не сработала защита
+# airship
+ding +1 | Сейчас узнаем, сколько вас там!
+d Shouts over the wind with delight and pulls the lever.
+l Общий, изнутри корабля. Ли Яо по центру стоит на закрытом люке. Дин Линдан справа обеими руками дёргает рычаг. На слове «там» пол исчезает, и Ли Яо вместе со всеми проваливается вниз.
+s heavy lever, a huge hatch opens, wind roars in | там-0.1 | 8
+# island_sky
+narrator | Сто из всех школ. Пройдут десять.
+d Quick, wind in the voice, thrill of a roller coaster, a tiny stop before «Пройдут десять».
+l Общий. Небо, облака. Далеко внизу остров полумесяцем. Сто фигурок падают сверху вниз, и вокруг каждой, как мыльный пузырь, раскрывается прозрачный голубой купол.
+s many soft bubble pops, wind | | 10
+narrator | У одного не сработала защита.
+d Slows down, dry, a hard stress on «одного».
+l Общий, главный кадр. Сто голубых пузырей плавно висят в небе. Между ними камнем летит вниз один парень без пузыря, волосы и куртка вверх.
+*cover
+s falling body, wind whistles louder | | 9
+li_yao +1 | Кнопка! Где у него кнопка?!
+d Panics, shakes the thing, quick.
+l Средний, в падении. Ли Яо обеими руками трясёт кулон на шее, стучит им о лоб. Кулон мёртвый.
+s broken gadget clicks, no power, comic | | 10
+li_yao +1 | Перерезали?!
+d From panic to understanding to anger inside one word.
+l Деталь: на кулоне перерезан тонкий провод, срез блестит.
+s HIT | Перерезали | 11
+gang +1 | Привет от Хэлиана!
+d Mocking, sing-song, waves goodbye.
+l Общий. Выше, в своём голубом пузыре, парень в красно-белой форме машет ножницами. Он остаётся наверху и становится точкой.
+# airship
+ding +2 | Где его купол?! Пустите! Пустите!
+d The smile is gone at once, roars, fights.
+l Общий. Дин Линдан рвётся в открытый люк, четверо в форме держат её за руки, за ноги и за куртку. Пятый едет следом по полу.
+s DRAG | | 12
+# island_sky
+master | Попроси. Я умею летать.
+d Persuasive, a bit too light, hides that he is worried as well.
+l Двое, в падении. Призрак деда летит рядом с Ли Яо вниз головой, скрестив руки, борода вверх.
+li_yao +1 | Нет! Остался последний палец!
+d Shouts through the wind, stubborn.
+l Крупно. Ли Яо суёт ему под нос ладонь: 59, четыре чёрных пальца, белый только мизинец.
+s HUM | палец | 13
+master +1 | Вот именно! Последний! Чего его жалеть?!
+d Shouts back, honest logic of a gambler.
+l Двое. Они орут друг на друга нос к носу, оба вниз головой, облака летят вверх. Остров вырос вдвое.
+li_yao +1 | Чжэн! Стой! Страховка!
+d Yells to someone below, sees the last chance, swims.
+l Общий. Ли Яо гребёт по воздуху лягушкой вправо, к одному из пузырей. В нём Чжэн Дунмин лежит на спине и пьёт чай.
+s swimming in the air, comic splashes of wind | | 11
+zheng | Ты же в прошлый раз не купил.
+d Sleepy, mild reproach, stirs his tea.
+l Двое. Ли Яо с разгона шлёпается щекой и ладонями о голубой пузырь снаружи, и пузырь под его весом несётся вниз, а чай из чашки летит вверх. Чжэн внутри приподнимает одно веко.
+s body bumps into a glass dome and slides down, squeak, comic | | 11
+li_yao +1 | Покупаю! Сколько?!
+d Voice squashed by the glass, desperate.
+l Крупно. Лицо Ли Яо на стекле, нос пятачком. За ним быстро растёт зелёный остров.
+zheng | Она подорожала.
+d Regretful, professional.
+l Крупно. Чжэн достаёт из рукава бланк и не спеша ищет ручку.
+s paper unfolds, a stamp hits, comic | | 13
+li_yao +2 | Когда?!
+d A cry of the soul.
+l Общий. Внизу уже видны волны и птицы.
+zheng | Только что. Сорок процентов. Со всего.
+d Calm and sleepy, names the price as if it were the weather; a tiny smile on the last words.
+l Двое. Чжэн не спеша вписывает в бланк «40 %» и прижимает его изнутри к стенке пузыря, прямо Ли Яо под нос.
+li_yao +2 | Двадцать!
+d Haggling is stronger than fear, instantly.
+l Общий. До воды рукой подать, на ней растёт тень пузыря.
+zheng | Идёт.
+d Satisfied, one word, clicks his pen.
+l Общий. Чжэн вдвое быстрее, чем обычно, хватает его за шиворот левой рукой. Купол вспыхивает и раздувается на двоих, полсекунды видно, как они вдвоём висят в нём над самой водой. Второй кадр: столб воды до неба.
+p 1.2
+C 1
+s bubble grows with a deep elastic pop | | 9
+s giant splash into the sea, water column | Идёт>+0.7 | 6
+# lagoon
+li_yao -1 | Живой… А это кто?
+d Coughs, laughs with relief, then freezes on the last question.
+l Средний. Чёрная вода лагуны, гладкая, как зеркало. Ли Яо стоит на четвереньках и смотрит вниз. В отражении правая половина лица стариковская: морщины, полбороды, голубой глаз.
+s water drops, silence | | 12
+s COLD | Это | 10
+master -1 | Это я. Почти весь.
+d Quiet, no boasting, as if he himself sees it for the first time.
+l Крупно, само отражение. Говорит только стариковская половина рта. По воде идёт круг, лицо собирается обратно, такое же.
+s GHOST | | 12
+li_yao -1 | Всё. Больше ни одной просьбы.
+d Firm, an oath, through chattering teeth.
+l Деталь: левая рука Ли Яо сжимает правую с белым мизинцем в кулак, под водой.
+s HEART | | 11
+helian +1 | Билет я себе купил. Куплю и Ли Яо.
+d Loudspeaker over the jungle, polite and cold, like a stock exchange.
+l Общий. Над джунглями загорается огромная голубая голограмма: лицо Ли Яо и рядом лицо Хэлиана. Птицы взлетают.
+s HOLO | | 10
+helian +1 | Кто приведёт — получит место в университете.
+d Slow and clear, throws a bone to the dogs.
+l Общий. Берег, сто мокрых учеников вылезают на песок. На слове «университете» все головы разом поворачиваются к Ли Яо.
+s wet clothes rustle, many heads turn at once | университете | 11
+zheng -1 | Ничего личного…
+d Soft, almost apologising, the smile is audible.
+l Крупно. Сзади на плечо Ли Яо ложится мягкая рука. Чжэн улыбается, на щеках ямочки, глаза впервые совсем не сонные. Звук обрывается.
+p 0.4
+s HIT | личного>-0.05 | 8 | stop
+zheng | Цена хорошая. Подумаю до следующей серии.
+d Soft and sleepy again, weighs his friend like goods, not a joke at all.
+l Общий, сверху. Мокрая толпа кольцом сходится вокруг двоих, на воде дрожит лицо, наполовину стариковское. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s slow footsteps on wet sand from all sides | | 11
+s TENSION | 0.6 | 11

@@ -1,0 +1,106 @@
+title: Семь процентов
+day: 57–31
+facts: 57, 31, 71, 44, 19, 7
+icon: серая ладонь без числа, четыре пальца серые
+new: палата, где меняется погода за окном; экран силы, который падает; коридор с выбитыми дверями и мёртвыми бабочками; голос за железной дверью
+caption: Вчера за него дрались университеты
+note: Койка, прибор, Ли Яо и ржавый меч у ног койки, как пёс, во всех сценах палаты стоят на одном месте, меняются только посетители и погода за окном.
+# airship
+narrator | Вчера за него дрались университеты.
+d Quick, dry, with a bitter little smile.
+l Общий. Рубка корабля. Профессора в мантиях дерутся по-настоящему, клубком, над клубком летают шапки и очки. Се Тинсянь выползает наверх и прижимает к груди портрет Ли Яо.
+s small crowd of professors shouts and quarrels | | 9
+# ward
+narrator -1 | Сегодня у него семь процентов.
+d Quiet, the smile is gone, a full stop.
+l Общий. Больничная койка по центру, Ли Яо спит. Крупнее всего круглый прибор «СИЛА» над ней: стрелка падает 71, 44, 19, на слове «семь» останавливается на 7. Лампы вокруг гаснут.
+p 0.4
+s heart monitor beeps slow down | | 9
+s GAUGE | семь | 9
+se | Он мой! Он мой! Ой.
+d Sings with love, still fighting for him, sees the number, and the love switches off in one syllable.
+l Общий. Огромный букет уже стоит в вазе у койки. Профессор Се поднимает глаза на прибор и на слове «Ой» тянет букет обратно. За окном дождь.
+p 0.5
+s flowers pulled out of a vase, water drips, comic | Ой | 9
+se -1 | Простите. Ошибся палатой.
+d A polite whisper, already behind the door.
+l Средний. Дверь закрывается, цветок застрял в щели. Рука просовывается и забирает и его.
+s door closes softly, a squeak, comic | | 11
+anchor | Очнулся? Нет? Тогда всё, ребята.
+d Bright journalist voice, a second later businesslike and empty.
+l Общий. Ведущий с мохнатым микрофоном суёт его спящему ко рту, ждёт секунду, машет камере: сворачиваемся. За окном ночь и дождь.
+s camera cables rolled up, footsteps leave | всё | 12
+narrator -1 | Военные принесли ему знак. Инвалид войны.
+d Lower, no irony, a cold fact.
+l Деталь: рука в чёрной перчатке кладёт на подушку круглый стальной знак со сломанным мечом. Он тяжело вдавливается в ткань.
+s heavy metal badge put down | знак | 9
+wei_te | Поправляйтесь. Десять костей подождут.
+d Extremely low, polite, sincerely wishes him well.
+l Общий. Вэй Те бочком протискивается в дверь, косяк трещит. Он кладёт на тумбочку один апельсин, в его пальцах апельсин как горошина. За окном туман.
+s heavy slow footsteps, floor trembles | | 12
+zheng | Страховка не покрыла. Я покрыл.
+d Sleepy and gruff, hides the feeling, speaks to a man who cannot hear.
+l Средний. Чжэн слева кладёт на тумбочку больничный счёт, на нём большая печать «ОПЛАЧЕНО», и поправляет Ли Яо подушку. За окном первый снег.
+s a stamp hits paper | Я | 11
+narrator -1 | Ушли все. Осталась одна.
+d Warm, quiet, a pause before «Осталась одна».
+l Общий. Тот же план ночью, снег за окном. На стуле в углу справа, где весь ролик висела чья-то красная куртка, сидит Дин Линдан, колени к подбородку. Рядом гора пустых коробок от курицы.
+s MUSICBOX | | 12
+ding -1 | Двадцать пятая ночь. Просыпайся, Ли Яо.
+d Tired, tender, teases to keep from crying.
+l Крупно. Дин Линдан сидит у койки и держит его правую руку, четыре пальца серые. На слове «Яо» белый мизинец вздрагивает.
+s HEART | Яо | 9
+ding whisper | Кто из вас проснулся?
+d Barely breathes, afraid of the answer.
+l Крупно. Она наклоняется вплотную к его лицу. Ли Яо открывает глаза. Оба моргают одновременно.
+p 0.4
+li_yao -2 | Дед?..
+d Hoarse, first word after twenty five days, looks for the voice inside.
+l Крупно. Ли Яо смотрит не на неё, а себе за плечо. Там пустая подушка.
+p 0.6
+li_yao +1 | Дед, подъём! У меня семь процентов!
+d Forces himself to be cheerful, the last word begs.
+l Средний. Ли Яо сел на койке и показывает большим пальцем левой руки на экран, где горит 7. Дин Линдан отворачивается.
+s broken gadget clicks, no power, comic | процентов | 13
+li_yao | У твоей табуретки больше! Ну? Ругайся!
+d Offers him his favourite joke, begs to be scolded, the smile trembles.
+l Крупно. Улыбка Ли Яо держится секунду и сползает.
+p 0.7
+s wooden stool falls far away, empty echo | больше | 11
+# corridor
+li_yao +1 | Дед! Эй, квартирант!
+d Calls into an empty house, the echo answers.
+l Общий. Коридор в голове. Двери сорваны с петель и лежат вповалку. Ли Яо в больничной пижаме бежит вглубь по осколкам.
+s bare feet run in a long empty corridor, echo | | 8
+li_yao -1 | Ты где?..
+d Slows down, quieter, an answer is already at his feet.
+l Деталь: на полу стоит старая лампа, голубой огонь еле тлеет. Вокруг неё сотни мёртвых серых бабочек.
+s one tiny pair of wings, a single chime | | 12
+li_yao -1 | Швабра, ты деда не видела?
+d Quiet, tries to joke with the only one who is left, and the joke does not hold.
+l Общий. Ли Яо с лампой стоит у пустого проёма, под ногами валяется табличка «ДРУЗЬЯ». Внутри голая кладовка и одна швабра в углу.
+p 0.5
+s slow old footsteps in a long empty corridor | | 11
+li_yao -2 | Выходи. Я больше не буду ругаться.
+d Like a child who calls a cat, a lump in the throat.
+l Крупно. Свет лампы на лице. По щеке течёт слеза, он её не замечает.
+T
+narrator -1 | Уцелела только одна дверь.
+d A breath of cold, the mystery is back.
+l Общий, главная точка коридора. Железная дверь стоит целая, на ней ни царапины. Из щели внизу белый свет. Перед ней маленькая фигурка в пижаме.
+s SWELL | | 10
+li_yao -2 | Хоть ты что-нибудь скажи.
+d Speaks to the door, no hope, tired to death.
+l Общий, главный кадр. Ли Яо сел к двери спиной, лампа рядом, вокруг мёртвые бабочки. Затылком легонько стучит в железо: раз, два.
+*cover
+p 0.9
+s KNOCK | скажи>+0.05 | 8
+double | Занято.
+d The same voice, but behind thick iron: muffled, calm, a bit annoyed, like someone in a bathroom.
+l Крупно. Губы Ли Яо закрыты. Голос его, но идёт из-за двери. Глаза медленно расширяются. Огонёк в лампе вздрагивает, и звук обрывается.
+p 0.6
+s HIT | Занято>+0.05 | 8 | stop
+double | До следующей серии. Приходите не один.
+d The same voice behind thick iron, muffled, calm, polite, like an office clerk at lunch.
+l Общий. Ли Яо отползает от двери. В щели под ней видны две тени от ног, они переступают поудобнее. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s two slow steps behind the door | | 10

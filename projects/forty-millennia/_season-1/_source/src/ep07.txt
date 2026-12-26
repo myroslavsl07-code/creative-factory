@@ -1,0 +1,126 @@
+title: Без деда
+day: 95
+facts: 95, 58, 200, 10
+icon: ладонь, под ней «ОСТАЛОСЬ 95 ДНЕЙ», чёрные большой и указательный
+new: правая рука, примотанная к ремню; тупик за школой и меловой рисунок; драка одной левой; костюм «СДАВАЙСЯ»; склад; Ли Яо, вбитый в пол
+caption: Эта рука принадлежит убийце. Поэтому я её связал
+# room
+li_yao | Эта рука принадлежит убийце.
+d Low and deadly serious, a confession to the camera, through clenched teeth.
+l Средний, отражение в треснутом зеркале. Ли Яо зубами затягивает ремень: правая рука примотана к поясу. Чёрные пальцы шевелятся, как паук в банке.
+s leather belt pulled tight, buckle clicks | убийце | 10
+li_yao +1 | «Как забрать тело быстрее»?! Серьёзно?!
+d Reads the evidence out loud, furious and hurt, voice jumps on «Серьёзно».
+l Двое. Ли Яо левой рукой суёт деду под нос телефон с ночным поиском. Призрак деда справа разглядывает потолок.
+s BUZZ | | 13
+master | Я просто спросил.
+d The most innocent voice in the world, examines his nails.
+l Крупно. Дед косится на телефон, потом снова на потолок.
+T
+li_yao | Всё. Сегодня я без тебя.
+d Final, cold, turns away.
+l Общий. Ли Яо выходит и хлопает дверью. Дед остаётся один и довольно потирает руки, и тут его, как собаку на поводке, рывком утаскивает следом сквозь закрытую дверь.
+p 1.0
+s door slams, comic yank | тебя | 9
+# backyard
+wei_te | Живот прошёл. Продолжим?
+d Extremely low, polite, glad to be well again.
+l Общий. Тупик, кирпич, фонарь. Крупнее всего рисунок мелом во всю стену: громила убегает, держась за живот. Слева Ли Яо левой рукой дорисовывает ему слёзы. Только на слове «Продолжим» рисунок накрывает справа огромная настоящая тень, и Ли Яо замирает с мелом в руке.
+s chalk squeaks on brick, stops | | 11
+s heavy slow footsteps, floor trembles | Продолжим | 11
+master +1 | Попроси! Их же трое!
+d Really worried about his property, urgent.
+l Общий. Выход перекрыли Вэй Те и двое его друзей. Призрак деда тянет Ли Яо за рукав, правая рука рвётся из-под ремня.
+s ARCS | | 13
+li_yao | Сидеть! Место!
+d Commands his own hand like a big dog, through his teeth, firm.
+l Крупно. Ли Яо зубами затягивает узел потуже. Чёрные пальцы обиженно сжимаются.
+s leather belt pulled tight, buckle clicks | Место | 11
+thug +1 | Чё, одной левой?!
+d Bursts out laughing, chews the words, sure of himself.
+l Средний. Двое друзей громилы ржут и идут на Ли Яо. Он, не глядя, ногой переворачивает им под ноги коробку гвоздей.
+s nails scatter on stone, a tin box tips over | левой | 11
+li_yao | Ага. Одной левой.
+d Light and cheerful, one breath of a pause before the attack.
+l Общий. Ли Яо левой рукой растирает мел в кулаке и дует. Белое облако накрывает обоих, они крутятся и трут глаза.
+p 0.3
+s chalk bag bursts, soft puff | левой>-0.1 | 8
+thug +2 | Ай! Ай! Гвозди?!
+d The bully is gone, squeals, hops, quick.
+l Общий. Один наступил на гвоздь, скачет на одной ноге и хватается за второго. Второй кадр: оба вниз головой торчат из мусорного бака.
+p 0.9
+C 1
+s a boot steps on a nail, hopping, comic | | 9
+s a garbage can lid slams, comic | Гвозди>+0.2 | 8
+wei_te | Ладно. Тогда я сам.
+d Not offended at all, rolls up a sleeve, concentrates.
+l Двое. Вэй Те справа бьёт Ли Яо кулаком в живот. На слове «сам» раздаётся гонг. Кулак гудит, волна от него идёт по руке громилы до самых щёк.
+p 1.0
+s GUST | | 12
+s huge temple gong hit by a fist, long vibration, comic | сам>+0.05 | 7
+wei_te | Простите… Что там у вас?
+d Voice vibrates like after a gong, polite and shocked.
+l Крупно. Вэй Те смотрит на свой дрожащий кулак.
+li_yao | Блин. От штанги.
+d Innocent, a tiny proud smile, plain fact.
+l Средний. Ли Яо левой рукой расстёгивает куртку. Под ней на верёвке железный блин с вмятиной от кулака.
+s an iron plate is tapped with a knuckle, dull clank | Блин | 12
+wei_te +1 | Кто вас учил так драться?!
+d For the first time loses his politeness, almost cries.
+l Средний. Вэй Те дует на кулак, губы дрожат.
+li_yao | Свалка.
+d One calm word with a smile, a full stop.
+l Крупно. Ли Яо снизу вверх смотрит ему в глаза и разжимает левую руку. Второй кадр, крупно: блин упал громиле на ногу, Вэй Те не издаёт ни звука и медленно краснеет до ушей. Третий: на одной ноге упрыгивает за угол.
+p 2.8
+C 2
+s iron plate lands on a foot, dull clang, comic | Свалка>+0.3 | 7
+s heavy hopping away, tiny whimper, comic | Свалка>+2.1 | 10
+sun_biao | Я бы похлопал. Да нечем.
+d Flat, dry, tired, not a trace of a joke.
+l Общий. В свет фонаря справа выходит однорукий старик с кружкой, Сунь Бяо. Правый рукав пустой, завязан узлом, на груди знак ветерана.
+s one spoon stirs in a tin cup | | 13
+sun_biao | Сильный не просит.
+d Quiet, plain wisdom, looks at the bound hand longer than he should.
+l Крупно. Старик смотрит не на Ли Яо, а на чёрные пальцы под ремнём. Призрак деда прячется Ли Яо за спину.
+s HEART | просит | 13
+li_yao +1 | Где этому учат?!
+d Quick, hungry, looks at the old man as at a miracle.
+l Крупно. Ли Яо тоже смотрит на свои чёрные пальцы, потом на старика. Глаза горят.
+sun_biao | На острове. Десять билетов. Вас тысяча.
+d The same flat voice, but every word matters.
+l Деталь: старик кружкой показывает на плакат: «ОСТРОВ. 10 БИЛЕТОВ». Плакат сверху донизу распорот чьими-то когтями.
+s a huge beast growls far away, torn paper flaps in the wind | | 11
+# warehouse
+sun_biao | Начнём с одежды. Надевай, Ли Яо.
+d Dry order, a doctor who knows it will hurt.
+l Общий. Склад, лампа, стеллажи с железом. Сунь Бяо одной левой бросает справа налево костюм из стальных пластин. На груди выбито «СДАВАЙСЯ».
+s heavy chain and steel plates thrown, rattle | Надевай | 9
+li_yao | Да он же лёгкий…
+d Relaxed, bragging, the last vowel is cut by disaster.
+l Средний: пластины защёлкиваются на Ли Яо одна за другой. Второй кадр, сверху, главный: костюм с грохотом вбил Ли Яо в бетон, во все стороны бегут трещины, он лежит звездой, над полом только голова.
+*cover
+p 1.2
+C 1
+s locks snap shut one after another | 0.3 | 10
+s huge weight smashes into concrete floor, cracks run | лёгкий>+0.05 | 6
+sun_biao | Двести кило. Скажешь «сдаюсь» — снимется.
+d Explains the rules like a bus driver, sips tea.
+l Крупно, снизу. Сунь Бяо наклоняется над ямой с кружкой. На груди костюма светится слово «СДАВАЙСЯ».
+master +2 | Ай! Мне тоже больно!
+d Outraged howl of a very old man who has not felt pain for forty thousand years.
+l Общий, сверху. Рядом с Ли Яо в бетон точно так же вбит призрак деда, борода веером.
+s GHOST | | 13
+li_yao -1 | Тебе… тоже?
+d Slow, quiet, a wonderful idea is born, the smile grows inside the word.
+l Крупно. Ли Яо медленно поворачивает голову. На слове «тоже» улыбается во весь рот. Звук обрывается.
+p 0.4
+s HOPE | | 13
+master -1 | Ли Яо… Нет. Ли Яо, нет!
+d Understands everything at once, first a frightened whisper, then a yelp of horror.
+l Общий, сверху. Ли Яо улыбается, а призрак деда рядом с ним отползает, насколько пускает яма.
+p 0.3
+s HIT | нет>+0.05 | 8 | stop
+sun_biao | Вставай. Всю следующую серию приседаешь.
+d Flat, like a timetable on the wall, sips tea.
+l Крупно, снизу. Сунь Бяо над ямой отхлёбывает чай и рукой в мозолях показывает: вниз, вверх. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s TENSION | 0.6 | 11

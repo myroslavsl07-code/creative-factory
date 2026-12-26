@@ -1,0 +1,117 @@
+title: Вас там двое?
+day: 61
+facts: 61
+icon: ладонь, под ней «ОСТАЛСЯ 61 ДЕНЬ», четыре чёрных пальца
+new: дыра в потолке и корабль над ней; Дин Линдан; плашка с её именем; красная дорожка, выдернутая из-под ног
+caption: Она первая поняла, что их двое
+# stairs
+li_yao +2 | Бей! По руке бей!
+d Screams at his enemy, begs him to hit, panic.
+l Общий. Голубая правая рука Ли Яо держит Хэлиана за воротник у стены, ботинки Хэлиана болтаются в воздухе. Сам Ли Яо слева повис на собственной руке и кричит Хэлиану в лицо.
+s DRAG | | 12
+narrator | Ли Яо спасает врага. От собственной руки.
+d Quick, astonished, a paradox that is really happening.
+l Средний, снизу. За плечом Ли Яо призрак деда, это он держит руку. Его пальцы лежат поверх пальцев Ли Яо, глаза светятся белым.
+s GHOST | | 12
+helian +1 | Она… как железо!
+d Hits with all his strength and hurts himself, hoarse, shocked.
+l Крупно. Хэлиан бьёт кулаком по голубому запястью, от удара летят искры, как от рельса. Рука даже не дрогнула.
+s hammer hits an anvil, sparks | 0.05 | 8
+master -1 | Не мешайте. Я почти закончил.
+d Busy craftsman, calm, does not even turn his head.
+l Крупно. Лицо призрака, спокойное, как у человека за работой.
+li_yao +2 | Дед, он уже проиграл! Хватит!
+d Pleads, voice breaks on «Хватит».
+l Средний. Ли Яо левой рукой по одному отгибает чёрные пальцы. Отогнул два, они загибаются обратно.
+s stone fingers bend with a creak, snap back | | 10
+# airship
+se +1 | А где Дин Линдан?! Только что сидела!
+d A frightened professor who has lost the most dangerous student, looks around.
+l Общий. Рубка корабля над школой, на стекле надпись «ПРИЁМНАЯ КОМИССИЯ». Профессор Се смотрит на пустое кресло, оно ещё крутится. Прямо за креслом, крупнее всего, в стекле дыра в форме девушки во весь рост.
+p 0.5
+s small crowd of professors shouts and quarrels | | 12
+s wind roars in an open hatch | сидела | 11
+# stairs
+master | Ну вот. Ещё чуть-чуть.
+d Satisfied craftsman, a second before the disaster.
+l Общий. Свет меркнет. Ли Яо и Хэлиан поднимают головы: на стеклянном куполе потолка быстро растёт красная точка. Призрак деда занят и не смотрит вверх.
+s something falls from the sky, rising whistle | | 8
+ding +1 | Простите! Не усидела!
+d Cheerful, loud, not a bit sorry.
+l Белая вспышка, стекло дождём. Потом общий: в центре воронки на одном колене девушка в красной куртке, её кулак лежит на запястье Ли Яо. Чёрные пальцы разжались.
+s huge glass roof shatters, a heavy landing | 0.02 | 6
+s glass rain on stone | Простите>+0.2 | 11
+# palm
+master +1 | Ай! Кто это?!
+d Slapped on the fingers like a boy caught stealing, offended yelp.
+l Деталь: чёрные пальцы сами разжимаются один за другим, дрожат и трясутся, как после удара линейкой. На ладони мигает 61.
+s stone fingers bend with a creak, snap back | | 11
+shot palm
+# stairs
+helian -3 | Это был не ты…
+d Whisper of a boy who has just seen a ghost.
+l Крупно. Хэлиан сидит у стены, держится за воротник и не сводит глаз с чёрной руки Ли Яо.
+s COLD | | 11
+li_yao | Спасибо! Вы меня очень вы…
+d Breathless relief, sincere, cut off in the middle of a word.
+l Двое. Ли Яо слева протягивает ей левую руку, за ними Хэлиан на четвереньках удирает вверх по лестнице. Рядом с девушкой плашка «ДИН ЛИНДАН. БОЕВОЙ ИНСТИТУТ». На слове «очень» она с сияющей улыбкой замахивается.
+s SLAP | вы | 8
+ding +1 | Ли Яо! Наконец-то кто-то держит удар!
+d Pure happiness, laughs, as if she was given a puppy.
+l Общий. Белая вспышка. Правая рука Ли Яо сама поймала её кулак. Стена за спиной Ли Яо вылетает наружу целиком. Он стоит с открытым ртом, она прыгает от радости.
+s PILLAR | Яо>+0.05 | 8
+li_yao +1 | Я не хочу держать удар!
+d Yelps while his own arm fights without him, runs backwards.
+l Общий, бег по лестнице вверх. Дин Линдан бьёт, голубая рука отбивает: искры, искры, искры. Ли Яо болтается за рукой, как флаг.
+s fast series of fist blocks, metal sparks | | 8
+master | Она мне нравится.
+d Warm, impressed, an old master in a good shop.
+l Двое. Призрак деда летит рядом, подперев щёку, и любуется её кулаками.
+T
+master +1 | Кто так бьёт?! Такой рукой мечи ковать!
+d Bursts out through the boy's own mouth, a scolding teacher, loud and bossy.
+l Крупно. Губы Ли Яо сами загораются голубым, говорит стариковский голос. Глаза у Ли Яо в ужасе скошены на собственный рот. Дин Линдан замирает с занесённым кулаком.
+s GHOST | | 11
+li_yao | Это… радио.
+d Guilty, thin, lies very badly.
+l Средний. Ли Яо зажимает рот левой ладонью и показывает глазами в потолок.
+p 0.4
+s cricket chirps once, comic | радио>+0.1 | 12
+ding +1 | Смешной! Профессор, этого беру!
+d Shouts up through the roof like in a shop, delighted.
+l Общий, снизу вверх. Она показывает на него большим пальцем и кричит в дыру. Над проломом висит огромный корабль, из него торчат десять голов в мантиях.
+s huge airship engines hum above | | 11
+li_yao | Да отстань ты уже…
+d Mutters through his teeth while he prepares a trick.
+l Общий. Ли Яо на верхней ступеньке левой рукой выдёргивает красную дорожку, и Дин Линдан едет по лестнице вниз и хохочет. Второй кадр: она уже летит обратно, прямо на нас.
+p 0.8
+C 1
+s long carpet pulled away, whoosh, comic | | 9
+ding | Поймала.
+d The laughter is over, one breath, close.
+l Двое, главный кадр. Девушка в красном справа держит обе его руки: правую, чёрную, в голубых разрядах, и левую, обычную, в пластыре. Смотрит то на одну, то на другую.
+*cover
+s two hands caught, sudden silence | | 10
+ding -1 | Правой бьёшь, как старый мастер.
+d Slow, thinks aloud, very attentive.
+l Деталь: чёрная ладонь в её бинтах, горит число 61.
+T
+ding -1 | А левой — как вор со свалки.
+d A tiny smile, she has almost got it.
+l Деталь: левая рука Ли Яо, обычная, в пластыре и старых шрамах от железа.
+T
+li_yao | Я… разносторонний.
+d Swallows, tries a charming smile, it does not work.
+l Крупно. Ли Яо улыбается. Моргает сначала правый глаз, потом левый.
+p 0.5
+s two tiny blinks, one after another, comic | разносторонний | 12
+ding whisper | Вас там двое?
+d Whispers right into his ear, not joking at all, curious and warm.
+l Крупно. Дин Линдан наклоняется к его уху и смотрит ему за плечо, туда, где висит призрак. Звук обрывается.
+p 1.0
+s HEART | 0.1 | 10
+s HIT | двое | 8 | stop
+master whisper | Тс-с… Молчи до следующей серии.
+d Whispers a warning right into the boy's ear, for the first time he is on the same side.
+l Двое. Ли Яо не дышит. За его плечом призрак деда очень медленно подносит палец к губам. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11

@@ -1,0 +1,121 @@
+title: Какой красивый дракон
+day: 1
+facts: 1
+icon: серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛСЯ 1 ДЕНЬ»
+new: дорожка из открытых банок через ночную улицу; Хэлиан в шёлковой пижаме на рельсах с раскинутыми руками; ворота особняка
+caption: Он ловит мертвеца. На консервы
+note: Рельсы и фары (сцены от слов «Какой красивый дракон» до «Теперь успел») повторяют кадр в кадр сцены 1–2 серии 1: те же рельсы, те же фары, та же поза.
+# street
+narrator | Ли Яо ловит мертвеца. На консервы.
+d Deadpan, a comic stop before «На консервы».
+l Общий, главный кадр. Ночь. Через всю пустую улицу, от окна Ли Яо до далёкого моста, тянется ровная дорожка из открытых консервных банок, над каждой вьётся пар. Ли Яо на корточках ставит последнюю.
+*cover
+s metal cans set down one by one, soft clinks | | 11
+li_yao | В Хэлиане мой дед. Так банки плющит только он.
+d Whispers to the viewer, a detective with proof in his hands.
+l Средний. Ли Яо из-за угла показывает на ладони консервную банку, расплющенную в ровную монету, сбоку ещё торчит этикетка. У ноги сидит ржавый меч и облизывается на дорожку.
+# mansion_gate
+li_yao +1 | Хэлиан! Верни деда!
+d Shouts at the top of his lungs under rich windows, desperate.
+l Вспышка памяти, день: ворота богатого особняка, снег. Ли Яо висит на решётке и орёт. На воротах плакат с улыбающимся Хэлианом.
+p 0.3
+gang +1 | К надежде города без записи нельзя!
+d Rude guard, slams the gate.
+l Двое охранников выкидывают Ли Яо головой в сугроб, наружу торчат ботинки.
+s heavy iron gate slams, a body lands in snow, comic | нельзя>-0.1 | 9
+# street
+narrator | Завтра экзамен. И последний день из ста.
+d Quick, the pressure rises.
+l Деталь: афиша во весь кадр, «ЗАВТРА ЭКЗАМЕН». Хэлиан на ней поднял руку в белой перчатке, и сквозь перчатку прожигается «1 ДЕНЬ».
+s TICK | | 12
+li_yao +1 | Фу! Это не тебе! Фу!
+d Whispers and shouts at once, fights off a dog.
+l Общий. Тот самый бродячий пёс из серии 2 счастливо вылизывает третью банку. Ли Яо оттаскивает его за хвост, меч рычит на пса.
+s small dog growls happily and tugs, bones rattle, comic | | 11
+# bridge_hit
+li_yao -1 | Тут мы познакомились. Тут и вспомнит.
+d Quiet, warm, looks at the wall, talks himself into believing it.
+l Общий. Под мостом. Крупнее всего опора с вмятиной в форме ладони, выше человека. Ли Яо садится под ней, меч ложится рядом. Последняя банка стоит у самых рельсов.
+s MUSICBOX | | 13
+# street
+master | О! Тушёнка! И тут тушёнка!
+d Muffled, from far away, mouth full, the happiest thief in the world.
+l Общий. Дальний конец улицы. Из темноты высовывается чёрная рука, хватает банку, хлопает по ней ладонью, и по асфальту катится ровная монета. Рука уже тянется к следующей банке, ближе к нам.
+p 0.8
+s one can crushed flat in one blow, coin rings and rolls | 0.6 | 9
+s two more cans crushed, each one closer | тут>+0.3 | 8
+# bridge_hit
+li_yao -2 | Только не спать… Только не…
+d Fights with sleep, the last word drowns in a yawn.
+l Крупно. Глаза Ли Яо закрываются. Голова падает на грудь.
+s soft snoring, comic | | 13
+li_yao -3 | Идёт…
+d Wakes up, does not breathe.
+l Крупно. Совсем рядом звякает монета. Ли Яо открыл один глаз.
+p 0.4
+s a flattened can rings very close, then silence | 0.05 | 9
+li_yao -2 | Дед, банка тут. Ты куда?..
+d Whispers, confused, then worried.
+l Общий. Белая фигура в шёлковой пижаме проходит мимо последней банки, босиком, как во сне. Рельсы у неё под ногами начинают дрожать.
+s rails hum softly, a train is far away | куда | 9
+# rails
+master | Какой красивый дракон…
+d Exactly as in the first episode: hushed, enchanted, a childlike delight, the last word trails off dreamily.
+l Общий, кадр в кадр первая сцена сериала: ночь, рельсы, далёкие фары. Слева на путях стоит Хэлиан в белой пижаме, говорит голосом деда. На слове «красивый» он раскидывает руки.
+p 0.4
+s TRAIN | | 14
+s HORN | дракон>+0.02 | 9
+shot rail
+li_yao -1 | Нет. Нет-нет-нет…
+d The breath stops, the nightmare is happening again.
+l Крупно. Глаза Ли Яо, в них растут две фары.
+s HEART | | 9
+li_yao +3 | Дед, это поезд!!
+d Screams with his whole life, much stronger than the first time, voice breaks.
+l Общий, кадр в кадр первая серия: Ли Яо бежит справа, машет обеими руками. На слове «это» фигура в пижаме спокойно оборачивается. Фары заливают кадр.
+s HORN | поезд | 7
+shot rail
+narrator -1 | В прошлый раз он не успел.
+d Quiet, everything has stopped, one second lasts forever.
+l Общий. Всё замерло. Между двумя огромными фарами в воздухе висит Ли Яо в прыжке, рука вытянута к белой пижаме. Летят капли.
+p 0.5
+s SWELL | | 10
+shot rail
+narrator -1 | Теперь успел.
+d Two words, a breath out, happiness held inside.
+l Белая вспышка. Второй кадр: поезд гремит мимо, на путях пусто.
+p 1.2
+C 1
+s HIT | успел>+0.05 | 7
+s train thunders past very close, wheels and wind | успел>+0.2 | 8
+# bridge_hit
+li_yao +1 | Дед! Цел?!
+d Out of breath, frightened and happy at once, shakes him.
+p 0.5
+l Общий. Двое лежат в пыли под мостом. Слева Ли Яо держит за воротник фигуру в пижаме и трясёт. За ними мелькают вагоны.
+master | Ты мне дракона спугнул.
+d Grumpy, sincerely upset, dusts off his pyjamas.
+l Крупно. Лицо Хэлиана с надутыми губами старика, волосы в пыли.
+s STOOL | спугнул | 13
+li_yao +1 | Точно ты! Дед!
+d Bursts into happy laughter, hugs him.
+l Двое. Ли Яо сгребает его в охапку. Старик застывает, руки торчат в стороны, он не знает, куда их деть.
+s HOPE | | 11
+master | Пусти. Пижаму помнёшь.
+d Grumbles, does not know how to be hugged.
+l Крупно. Голова Ли Яо у него на плече, он смотрит на неё скошенными глазами.
+li_yao -1 | Я каждую ночь банку ставил.
+d Muffled in his shoulder, everything he has carried for a month.
+l Крупно. Лицо Ли Яо на чужом шёлковом плече, глаза закрыты. На спину ему медленно, неуверенно опускается чёрная ладонь.
+p 0.9
+s MUSICBOX | | 13
+master | Мальчик… Мы знакомы?
+d Polite, honestly curious, no malice at all; that is what hurts.
+l Крупно. Он отодвигает Ли Яо от себя и разглядывает, как прохожего. Глаза голубые, чужие. Звук обрывается.
+p 0.5
+s HIT | знакомы | 8 | stop
+narrator -2 | Продолжение следует.
+d Almost a whisper, warm and sad, no joke at all.
+l Общий. Двое в пыли под огромной вмятиной в форме ладони. Ли Яо глотает слёзы и молча протягивает ему правую руку: знакомиться. Последний вагон уходит, становится темно. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+p 0.8
+s MUSICBOX | | 12

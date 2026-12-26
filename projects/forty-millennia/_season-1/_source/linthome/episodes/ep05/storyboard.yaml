@@ -1,0 +1,385 @@
+# Серия 5 «Квартира». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep05
+title: Квартира
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '97'
+- '58'
+season:
+  day: '97'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 97 ДНЕЙ», чёрные большой и указательный; пальцы в значке белеют и чернеют вместе с настоящими
+  cover_scene: 1
+  new_art:
+  - коридор в голове с дверями и табличками
+  - старый мастер и маленький Ли Яо на закате
+  - лавина из двери «СТЫД»
+  - кладовка со шваброй
+  - железная дверь
+  - вид через скважину
+  caption: По моей голове ходит мертвец и открывает двери
+  est_sec: 63
+scenes:
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: По моей голове ходит мертвец.
+  voice_direct: Whispering to the viewer, uneasy, cannot believe he says such a thing.
+  look: Общий, главный кадр. Чёрный коридор, по обе стороны двери с табличками. Спиной к нам уходит старик с голубой лампой, тень от него ползёт по дверям.
+    В самом конце железная дверь с полоской света внизу.
+  sfx:
+  - sound: slow old footsteps in a long empty corridor
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: И открывает двери! Стой!
+  voice_direct: From a whisper to a shout, runs after him, outraged owner.
+  voice_level: 1.0
+  look: Общий. Дед дёргает ручки справа и слева и заглядывает внутрь. Ли Яо несётся следом и захлопывает одну дверь за другой спиной, ногой, лбом.
+  sfx:
+  - sound: doors slam one after another, running
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: «Детство». Ну-ка, ну-ка.
+  voice_direct: A curious guest in someone else's house, tasty anticipation.
+  look: 'Деталь: табличка «ДЕТСТВО», под ней детские наклейки с кораблями. На слове «Ну-ка» голубая рука деда толкает дверь, из щели падает красноватый
+    свет заката.'
+  sfx:
+  - sound: old wooden door creaks open slowly
+    at:
+      word: Ну-ка
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: dump
+  speaker: old_man
+  text: Мусора не бывает. Бывают кривые руки.
+  voice_direct: Warm, patient, a smile in the moustache, teaching a child, a little pause before the second phrase.
+  pause_after: 0.8
+  look: 'Общий. Багровый закат над свалкой. Слева на ящике сидит старый мастер в фартуке, на лбу красные гогглы, справа маленький Ли Яо. Они вдвоём чинят
+    ржавый меч. На слове «руки» меч оживает: раскрывает крылья на гарде и лижет мальчика рукоятью в щёку, как щенок.'
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 13.0
+  - sound: sword wings fluttering, soft whoosh
+    at:
+      word: руки
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: А это ещё кто?
+  voice_direct: Jealous and stiff, tries to sound careless.
+  talk: true
+  look: Двое в дверном проёме, красный свет на лицах. Слева дед-мертвец поджал губы, справа Ли Яо смотрит внутрь и не дышит.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Дед. Настоящий.
+  voice_direct: Quiet and warm, a lump in the throat, the second word is very simple.
+  voice_level: -2.0
+  pause_after: 0.3
+  look: Крупно. Ли Яо сам медленно закрывает дверь, полоса красного света сужается у него на лице и гаснет.
+  sfx:
+  - sound: old wooden door closes softly
+    at:
+      word: Настоящий
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: А я тогда кто? А ты квартирант.
+  says:
+  - speaker: li_yao
+    text: А ты квартирант.
+  voice_direct: The old man is offended, almost childish; the boy answers dryly, without anger, already walking away.
+  look: Общий, проход. Дед загородил коридор, руки в боки. На словах «А ты» Ли Яо проходит мимо него вглубь, отбирает лампу и идёт дальше. Дед обиженно
+    семенит следом.
+  sfx:
+  - sound: slow old footsteps in a long empty corridor
+    at:
+      word: квартирант
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Так. «Стыд». Ого, тугая!
+  voice_direct: A burglar's enthusiasm, grunts with effort on «тугая».
+  voice_level: 1.0
+  look: Средний. Дверь «СТЫД» выгнулась, как живот, и скрипит. Дед справа упирается ногой в косяк и тянет за ручку.
+  sfx:
+  - sound: wooden door bends and creaks under pressure
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Нет! Только не эту!
+  voice_direct: Real panic, runs from far away, shouts.
+  voice_level: 2.0
+  pause_after: 0.5
+  look: 'Общий. На слове «эту» дверь лопается, и на обоих обрушивается гора: дневники, розовый плюшевый заяц, фотография со школьной ёлки, исписанные листки.
+    Коридор засыпан по потолок.'
+  sfx:
+  - sound: closet avalanche, toys and papers fall, squeaky toy, comic
+    at:
+      word: эту
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Ли Яо! «Твои глаза — как гайки»?!
+  voice_direct: Muffled from under the heap, reads aloud, then pure delight, a grin from ear to ear on «гайки».
+  look: Средний. Из кучи торчит голова деда, на ней плюшевый заяц, в руке листок со стихами и сердечком. Рядом выныривает красный как рак Ли Яо и выгрызает
+    листок у него из пальцев.
+  sfx:
+  - sound: paper torn, comic
+    at:
+      word: гайки
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: «Друзья». О, хоть тут порядок.
+  voice_direct: Brushes himself off, relieved, light, then slows down on the last word.
+  look: Общий, со спины. Дверь «ДРУЗЬЯ» открывается легко, без скрипа. Внутри пустая кладовка. В углу одна швабра. Дед перестаёт улыбаться.
+  sfx:
+  - sound: door opens, empty room echo
+    at:
+      word: Друзья
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Закрой. Пожалуйста.
+  voice_direct: Very quiet, looks away, no jokes left.
+  voice_level: -3.0
+  pause_after: 0.6
+  look: Крупно. Ли Яо смотрит в пол. На слове «Пожалуйста» дед в первый раз ничего не отвечает и двумя руками, тихо-тихо, прикрывает дверь.
+  sfx:
+  - sound: door closes very gently, small click
+    at:
+      word: Пожалуйста
+      edge: end
+      shift: 0.1
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: А эта чья? Ручки нет.
+  voice_direct: Low, curious, the lamp hums; suspicion on «Ручки нет».
+  look: Общий. Конец коридора. Крупнее всего железная дверь во весь рост кадра, снизу щель белого света. Перед ней два маленьких силуэта, дед слева, Ли
+    Яо с лампой справа.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Не моя. Я её не помню.
+  voice_direct: Slow, uneasy, honest, a cold thought arrives.
+  look: Крупно. Ли Яо присаживается, белый свет из щели освещает его лицо снизу. Он прикладывает глаз к замочной скважине.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Там парень… с моим лицом!
+  voice_direct: Whispering while looking, then the breath stops on «моим лицом».
+  voice_level: -2.0
+  look: 'Вид через скважину. Обычная комната, белый свет. На кровати сидит парень с лицом Ли Яо, в чужой одежде: худи, кроссовки. Он опустил голову и смотрит
+    в телефон.'
+  sfx:
+  - sound: hologram electronic hum, soft and steady
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Он смотрит… на нас.
+  voice_direct: Barely breathes, the last words freeze.
+  voice_level: -3.0
+  pause_after: 1.6
+  cuts: 1
+  look: 'Экран телефона во весь кадр: на нём этот самый коридор, железная дверь и двое перед ней, дед и Ли Яо. Полторы секунды тишины. Второй кадр: парень
+    поднимает глаза прямо на нас.'
+  sfx:
+  - sound: small electronic screen hum, dead silence around
+    level: 13.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: нас
+      edge: end
+      shift: 0.9
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: li_yao
+  text: Пальцы! Они опять мои!
+  voice_direct: Gasps, joy and disbelief at once, quick.
+  voice_level: 1.0
+  pause_after: 0.3
+  look: Деталь. Ли Яо отшатнулся и опёрся правой ладонью о железную дверь. Два чёрных пальца белеют от кончиков и шевелятся сами по себе.
+  sfx:
+  - sound: black stone turns back to skin, reversed glass ring
+    at:
+      word: Пальцы
+    level: 8.0
+  visual:
+    template: kino
+    shot: palm
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: Руку убрал! Быстро!
+  voice_direct: 'First time we hear him frightened: a sharp bark, no play at all.'
+  voice_level: 2.0
+  look: Та же деталь. На слове «убрал» голубая рука деда отдёргивает ладонь от железа, и оба пальца снова чернеют.
+  sfx:
+  - sound: a finger turns to black stone, dull thud and a thin glass ring
+    at:
+      word: убрал
+    level: 9.0
+  visual:
+    template: kino
+    shot: palm
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: За этой дверью сделка не работает?!
+  voice_direct: Works it out on the spot, joy and disbelief, faster with every word.
+  voice_level: 1.0
+  talk: true
+  look: Двое. Справа Ли Яо смотрит то на свою ладонь, то на железо. Слева дед молча прячет руки за спину и впервые смотрит на дверь со страхом.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: А кто её запер?
+  voice_direct: Quick, presses, a plan is already born in his head.
+  talk: true
+  look: Крупно. Ли Яо поднимает лампу к двери, голубой свет ложится на железо без ручки.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Она заперта изнутри.
+  voice_direct: Very quiet and serious, a pause before «изнутри», the last word gives goosebumps.
+  voice_level: -1.0
+  pause_after: 0.4
+  look: Общий. Лампа в руке Ли Яо гаснет, остаётся только щель света. В неё с той стороны медленно вступают две тени от ног и останавливаются.
+  sfx:
+  - sound: two slow steps behind the door
+    at:
+      word: изнутри
+      edge: end
+      shift: -0.1
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Эй… Ты кто такой?
+  voice_direct: Careful half-whisper, tries to be brave.
+  voice_level: -1.0
+  pause_after: 3.0
+  cuts: 1
+  look: 'Крупно. Ли Яо у самой двери, лицо в белой полоске света. Тишина. И с той стороны, прямо у его уха, два медленных удара в железо. С петель сыплется
+    пыль. Второй кадр, замочная скважина во весь экран: с той стороны к ней прижимается глаз и моргает.'
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: такой
+      edge: end
+      shift: 0.2
+    level: 11.0
+  - sound: two slow knocks on an iron door, long echo
+    at:
+      word: такой
+      edge: end
+      shift: 0.8
+    level: 6.0
+    music_stop: true
+  - sound: one wet blink, tiny
+    at:
+      word: такой
+      edge: end
+      shift: 2.4
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Дед… давай не пойдём в следующую серию.
+  voice_direct: A tiny scared whisper, very sincere, does not move.
+  voice_level: -3.0
+  look: Средний. Ли Яо и дед стоят, вцепившись друг в друга, и не дышат. На лицах полоска белого света. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: tension rises and breaks off
+    at: 0.8
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

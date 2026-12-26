@@ -1,0 +1,127 @@
+title: Худшая школа
+day: 29–2
+facts: 29, 20, 15, 2, 10, 7
+icon: серая ладонь, рядом чёрная ладонь, надпись под ней бежит от «ОСТАЛОСЬ 29 ДНЕЙ» до «ОСТАЛОСЬ 2 ДНЯ»
+new: развалившийся силомер; зал, где всё весит в десять раз больше; ванна с жидким серебром; экран пополам с одинаковыми движениями; телевизор
+caption: Он поставил мертвецу вторую банку
+note: Там, где в look написано «экран пополам»: верхняя половина кадра Ли Яо, нижняя Хэлиан, движения совпадают кадр в кадр. Число в значке: 29 в сценах 1–8, 20 в сценах 9–14, 15 в сценах 15–19, 2 в последних четырёх сценах.
+# worst_yard
+narrator | Он ударил одним пальцем.
+d Hushed, a second before the disaster.
+l Крупно. Палец левой руки Ли Яо касается ржавой плиты. По ней бежит белая трещина, слышен скрип.
+s one light touch, a tiny glass click, then silence | 0.1 | 8
+thug +1 | И всё?! Ой, не могу!
+d Laughs so hard that he can hardly speak, very sure of himself.
+l Общий. Хулиганы ржут. За спиной у них столетний силомер медленно наклоняется, у него отваливается верх, потом бок, потом он весь складывается в кучу железа.
+p 1.7
+s huge old machine falls apart piece by piece | могу>+0.1 | 6
+headmistress | Вы точно уверены, что он калека?
+d Tired, sips from the mug, asks as if about the weather.
+l Общий. На кривом крыльце справа директриса с карандашом в волосах и огромной кружкой, рядом Сунь Бяо. Пыль садится. Хулиганы стоят с открытыми ртами.
+s DUST | | 12
+li_yao | Извините. Он у вас сто лет болел.
+d Sincerely guilty, a doctor at a grave.
+l Крупно. Ли Яо держит в руке отвалившуюся ручку и пытается приставить обратно.
+s metal handle breaks off, comic | | 11
+headmistress | Котёл починишь — не вылетишь.
+d Tired, thinks for one second, strikes a bargain.
+l Средний. Директриса показывает кружкой на кривую трубу котельной: из неё бьёт пар в три стороны.
+s boiler hisses and whistles in three voices, comic | | 11
+# heavy_hall
+clown | Здесь всё тяжелее в десять раз. Ползи.
+d Low officer's voice, no pity and no malice.
+l Общий. Зал, лампы на цепях висят у самого пола. Ли Яо лежит на животе, пол под ним прогнулся, над ним прибор «СИЛА 7 %». Пэн Хай без маски стоит рядом, руки за спиной.
+s heavy slow drag, floor beams creak | | 9
+narrator | До экзамена месяц. Один ползёт сам.
+d Starts a race, energetic.
+l Экран пополам, нижняя половина пока тёмная. В верхней Ли Яо ползёт на животе, пальцы цепляются за доски.
+s slow war drum starts a race | | 10
+# silver_lab
+narrator | Второго тащит мертвец.
+d Colder, lower.
+l Экран пополам, загорается нижняя половина: белая лаборатория, ванна с ледяным серебром. Из неё ползёт Хэлиан, движение то же самое. Глаза голубые, рука чёрная до локтя, от неё валит пар.
+*cover
+s liquid metal boils, steam hisses | | 9
+# heavy_hall
+clown | Встань.
+d Low, one word, an order that is also a belief.
+l Экран пополам. Сверху Ли Яо поднимается на колено, снизу Хэлиан поднимается на колено. Прибор «СИЛА 19 %».
+p 0.5
+s heavy steel footsteps, floor cracks | Встань | 10
+li_yao | Стою… стою… Лежу.
+d Squeezes the words out with growing pride; the last word comes flat from the floor.
+l Экран пополам. Оба встают в полный рост и шатаются. Перед словом «Лежу» оба падают лицом вниз.
+p 0.6
+s two heavy falls at the same moment | Лежу-0.25 | 7
+# room
+li_yao -1 | Чёрный, он опять приходил?
+d Whispers, hopeful, exhausted.
+l Общий. Ночь. На столе вместо консервов лежит ровная монета. Меч смотрит в потолок. Ли Яо в обнимку с табуреткой клюёт носом.
+s soft snoring, comic | | 13
+narrator | Однажды он поставил две банки.
+d Warm, a small smile.
+l Деталь: подоконник, снег за стеклом. Две банки рядом, на второй крупно нацарапано гвоздём: «ДЕД».
+s MUSICBOX | | 12
+master -2 | «Дед»… Это я, что ли?
+d Reads by syllables, puzzled, very quiet; something warm and painful.
+l Крупно, та же ночь. На подоконнике сидит белая фигура в шёлковой пижаме и вертит банку в чёрных пальцах. Надпись «ДЕД» повёрнута к нам. За его спиной спит Ли Яо с табуреткой в обнимку.
+p 0.7
+s one tiny pair of wings, a single chime | ли | 11
+# silver_lab
+father | До экзамена дотянет? Дальше неважно.
+d Low, asks about a machine, not about a son.
+l Общий. Белая лаборатория. На стене огромная тень отца. В серебряной ванне Хэлиан, чернота дошла до плеча. Второй кадр, крупно: по щеке Хэлиана катится слеза и вскипает.
+p 0.8
+C 1
+s one drop hisses and boils away | неважно>+0.2 | 9
+# heavy_hall
+li_yao -2 | Не могу. Я сломан.
+d No joke left, face on the floor.
+l Общий. Ли Яо лежит ничком, не шевелится. Прибор «СИЛА 31 %» над ним мигает.
+s DROP | | 11
+clown -1 | Меня тоже ломали. Срослось. Вставай, Ли Яо.
+d Speaks about himself, no pity, squats next to him.
+l Двое. Пэн Хай сидит рядом на полу, рукав закатан: вся рука в старых шрамах, как в молниях. На слове «Вставай» он протягивает эту руку Ли Яо.
+li_yao +1 | Я… сам!
+d Through his teeth, rises with the word, effort, then a roar of pride.
+l Три кадра, на каждом прибор «СИЛА». Колено, 31. Второе колено, 58. Ли Яо встаёт в полный рост, 74, и все лампы на цепях разом взлетают к потолку.
+p 2.0
+C 2
+s power counter runs up, bright success chime | 0.3 | 9
+s heavy steel footsteps, floor cracks | сам | 8
+s HOPE | сам>+0.6 | 9
+li_yao -3 | Дед… видел?..
+d Lies on his back, happy and empty, calls by habit, almost without voice.
+l Крупно. Ли Яо рухнул на спину и улыбается лампам. Он косится за плечо, там никого.
+s HEART | | 9
+# silver_lab
+master | Кто звал?
+d Wakes up abruptly, loud in an empty room.
+l Крупно. Другой конец города, белая лаборатория, тишина. В серебряной ванне рывком открываются голубые глаза и косятся за плечо.
+p 0.7
+s GHOST | | 8
+# worst_yard
+headmistress | Он нам ещё и котёл починил.
+d Tired, for the first time almost proud.
+l Общий. Двор худшей школы в снегу. Хулиганы гуськом несут за Ли Яо сумку с инструментами. На куче железа, бывшем силомере, из-под снега пробился один цветок.
+s busy forge, hammer rings, a queue murmurs | | 14
+# room
+anchor +1 | Надежда города, Хэлиан Ли! Ваш девиз?
+d The showman, juicy, from an old TV set.
+l Общий. Вечер, ужин. Ли Яо с ложкой перед маленьким телевизором. На экране Ведущий с мохнатым микрофоном и Хэлиан, рука в белой перчатке до локтя.
+s old television hum, studio applause | | 11
+master | Сорок тысяч лет назад мои мечи убивали богов.
+d The old man's voice comes from the TV out of another man's mouth: slow, majestic, with the very same pride.
+l Крупно, экран телевизора. Хэлиан улыбается прямо в камеру, усмешка стариковская, губы светятся голубым.
+p 0.4
+s BLADE | мечи | 11
+li_yao -2 | …Дед?
+d The spoon falls, all the air is gone, joy and fear.
+l Общий. Ложка со звоном падает, Ли Яо застыл за столом. Крупнее всего меч Малыш Чёрный: он подбегает к телевизору и виляет экрану. Звук обрывается.
+p 1.3
+s a spoon falls on the floor and rings | 0.02 | 9
+s HIT | Дед>+0.15 | 8 | stop
+anchor +1 | Оставайтесь с нами! До следующей серии!
+d The TV showman, juicy, cheerful, the sound of an old TV set.
+l Крупно. Лицо Ли Яо в свете экрана, в зрачках маленький Хэлиан машет рукой в белой перчатке. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11

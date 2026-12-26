@@ -1,0 +1,515 @@
+# Серия 1 «Дед, это поезд!». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep01
+title: Дед, это поезд!
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '35'
+- '100'
+season:
+  day: '100'
+  top_line: ''
+  corner: до последней сцены нет, в последней сцене в углу появляется ладонь с одним чёрным пальцем, под ней надпись «ОСТАЛОСЬ 100 ДНЕЙ»
+  cover_scene: 10
+  new_art:
+  - Ли Яо на рельсах вместо деда
+  - ноги, которые шагают сами
+  - живой меч на свалке
+  - ладонь с чернеющим пальцем и числом 100
+  - вмятина в форме ладони
+  caption: Дед решил, что это дракон
+  est_sec: 72
+  note: Много кадров берётся из готовой серии 1 (runs/2026-12-25_033014_ep01), номера готовых кадров в скобках.
+scenes:
+- kind: screen
+  place: rails
+  speaker: master
+  text: Какой красивый дракон…
+  voice_direct: 'An ancient old man sees something wonderful for the first time in his life: hushed, enchanted, a childlike delight, a soft amused smile,
+    the last word trails off dreamily.'
+  look: (Готовый кадр 1, меняется поза.) Общий. Ночь, рельсы уходят в глубину. Крупнее всего дед слева, в лохмотьях, лицом к далёким фарам. На слове «красивый»
+    он раскидывает руки, как для объятий, и улыбается. Фары растут.
+  sfx:
+  - sound: dragon train rushes closer, rails hum, the roar grows
+    level: 15.5
+  - sound: train horn blast close, a dragon roar
+    at:
+      word: дракон
+      edge: end
+      shift: 0.02
+    level: 9.0
+  visual:
+    template: kino
+    shot: rail
+    params: {}
+- kind: screen
+  place: rails
+  speaker: li_yao
+  text: Дед, это поезд!
+  voice_direct: Screams at the top of his lungs in horror to warn an old man, very fast, voice cracks on «поезд».
+  voice_level: 2.0
+  pause_after: 0.55
+  look: (Готовый кадр 2.) Тот же план. Из темноты справа к деду бежит Ли Яо и машет обеими руками. На слове «это» дед спокойно оборачивается. На конце слова
+    «поезд» фары заливают кадр белым, звук пропадает.
+  sfx:
+  - sound: huge hit turns into ringing glass and light
+    at:
+      word: поезд
+      edge: end
+      shift: 0.05
+    level: 10.5
+  visual:
+    template: kino
+    shot: rail
+    params: {}
+- kind: screen
+  place: bridge
+  speaker: li_yao
+  text: Он… рассыпался на бабочек?!
+  voice_direct: Whispers, cannot believe his eyes, awe first, then the voice jumps up on «бабочек».
+  voice_level: -1.0
+  look: (Готовый кадр 3.) Общий. Белый свет гаснет, поезд проносится сзади. На месте деда рой голубых бабочек, он вытягивается рекой и летит к Ли Яо. Ли
+    Яо слева, пятится.
+  sfx:
+  - sound: swarm of paper wings fluttering, tiny chimes
+    level: 13.0
+  - sound: crystal chime glissando, magic writing in the air
+    at:
+      word: бабочек
+    level: 15.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge
+  speaker: li_yao
+  text: Кыш! Кыш отсюда!
+  voice_direct: Waves off a swarm in comic panic, quick, disgusted and frightened, voice jumps up.
+  voice_level: 1.0
+  pause_after: 0.4
+  look: (Готовый кадр 4, правка.) Средний. Крупнее всего Ли Яо в облаке бабочек, отмахивается правой рукой. На слове «отсюда» рой закручивается и втягивается
+    ему в правую ладонь, а не в грудь.
+  sfx:
+  - sound: wings flutter very close, angry swarm
+    level: 9.0
+  - sound: light is sucked into the chest, one deep heartbeat
+    at:
+      word: отсюда
+      edge: end
+      shift: -0.35
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge
+  speaker: master
+  text: Хорошее тело. Беру.
+  voice_direct: 'Right behind the ear: a satisfied dark purr, like a buyer at a market who likes the goods. A pause, then a short, final, chilling «Беру»
+    with a smirk.'
+  pause_after: 0.25
+  look: (Готовый кадр 5.) Крупно. За плечом Ли Яо проступает огромное голубое лицо деда, шепчет ему в ухо. На слове «Беру» зрачки Ли Яо сжимаются.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 13.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Беру
+      shift: -0.02
+    level: 9.5
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge
+  speaker: li_yao
+  text: Кто здесь?!
+  voice_direct: Startled, frightened, spins around, breathless, sharp rising question.
+  voice_level: 0.5
+  look: (Готовый кадр 6.) Общий. Ли Яо крутится на месте. Вокруг пусто, только несколько бабочек.
+  sfx:
+  - sound: quick turn on wet ground, three steps
+    at: 0.05
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge
+  speaker: master
+  text: Не вертись. Я внутри.
+  voice_direct: Amused and lazy, mocks the frightened boy; «внутри» is said slowly and with relish.
+  pause_after: 0.5
+  look: (Готовый кадр 7.) Двое. Слева призрак деда, вдвое крупнее Ли Яо, справа Ли Яо с поднятыми ладонями. На слове «внутри» внизу кадра титул «МЕРТВЕЦ
+    В ГОЛОВЕ».
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 9.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: внутри
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge
+  speaker: master
+  text: Пойдём. Там был дракон.
+  voice_direct: Cheerful and eager, like a child who drags an adult to a toy shop window, light and quick, a smile on «дракон».
+  look: Средний. Ли Яо один. На слове «Пойдём» его ноги вспыхивают голубым, сами разворачиваются и шагают вправо, к рельсам. Верх тела остаётся сзади, он
+    хватается за воздух.
+  sfx:
+  - sound: electric arcs crackle around a fist
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: li_yao
+  text: Куда?! Ноги! Стоять!
+  voice_direct: Shouts at his own legs in rising panic, comic and desperate, commands them like naughty dogs.
+  voice_level: 2.0
+  look: Общий, план тот же, что в сценах 1–2, только вместо деда Ли Яо. Слева у самых путей толстая каменная опора моста, она видна во всех следующих кадрах
+    на рельсах. Голубые ноги шагают через рельс, сам он откидывается назад и упирается. На слове «Стоять» ноги встают посреди путей как вкопанные.
+  sfx:
+  - sound: footsteps on gravel, walking fast
+    level: 10.0
+  visual:
+    template: kino
+    shot: rail2
+    params: {}
+- kind: screen
+  place: rails
+  speaker: master
+  text: Странно… Тут есть кто-то ещё.
+  voice_direct: Stops being playful, sniffs the air like in a dark room, quiet suspicion; «кто-то ещё» is really uneasy.
+  pause_after: 0.3
+  look: Крупно. Призрак деда наклоняется к груди Ли Яо и заглядывает в неё, как в тёмную комнату. Там, далеко в глубине, у самого пола горит тонкая полоска
+    света. На словах «кто-то ещё» её пересекает тень.
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    at:
+      word: кто-то
+      shift: 0.05
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: master
+  text: Свалка. Сирота. Сила — тридцать пять процентов?!
+  voice_direct: Leafs through someone's memories like a boring file, two bored words, then reads the number and is shocked and offended.
+  cuts: 1
+  look: '(Готовые кадры 8 и 9, в одном плане, смена на слове «Сила».) Сначала страница памяти: маленький Ли Яо на горах железа вытаскивает за рукоять ржавый
+    меч с крыльями, меч виляет рукоятью, как щенок. Потом Ли Яо в школьной форме у силомера, круглый прибор с подписью «СИЛА» показывает 35 %.'
+  sfx:
+  - sound: a page of memory turns, soft magic whoosh
+    level: 10.0
+  - sound: far train horn, growing
+    at:
+      word: Сирота
+    level: 14.0
+  - sound: a page of memory turns, soft magic whoosh
+    at:
+      word: Сила
+      shift: -0.2
+    level: 11.0
+  - sound: power counter runs and an error buzz
+    at:
+      word: пять
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: master
+  text: У моей табуретки больше!
+  voice_direct: Grumpy comic outrage, an old master who is insulted by such poor goods, loud and juicy, stress on «табуретки».
+  voice_level: 1.0
+  look: (Готовый кадр 10.) Крупно, лицо деда во весь кадр, рядом прибор «СИЛА 35 %».
+  sfx:
+  - sound: wooden stool bonk, comic
+    at:
+      word: табуретки
+      shift: 0.12
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: helian
+  text: Ли Яо! Мусоровоз без тебя уехал!
+  voice_direct: 'A school king who jokes for his court: calls him like a dog, then a lazy cruel punchline, stress on «Мусоровоз».'
+  voice_level: 0.5
+  look: (Готовый кадр 11.) Средний. Хэлиан справа тычет пальцем в грудь Ли Яо, двое сзади ржут. На слове «уехал» под картинкой памяти слышен настоящий гудок,
+    края кадра белеют.
+  sfx:
+  - sound: boys laugh mockingly, far echo of memory
+    at:
+      word: уехал
+    level: 11.0
+  - sound: far train horn, growing
+    at:
+      word: уехал
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: master
+  text: И ты стерпел?! Тьфу. Слабак.
+  voice_direct: Outraged disbelief, thunders like an offended king on «стерпел», then spits with disgust and gives a short low verdict.
+  voice_level: 1.5
+  look: Двое. Ли Яо стоит на путях лицом к нам, ноги светятся голубым. Справа за его плечом призрак деда, возмущённо машет рукой. На слове «Слабак» далеко
+    за ними, в глубине путей, загораются две фары.
+  sfx:
+  - sound: angry gust with a deep thump
+    level: 8.0
+  - sound: dragon train rushes closer, rails hum, the roar grows
+    at:
+      word: Слабак
+    level: 16.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: li_yao
+  text: Поезд! Отпусти ноги!
+  voice_direct: Sees the lights behind his back, high panic, tugs at his own leg, voice breaks on «ноги».
+  voice_level: 2.0
+  look: Общий. Ли Яо двумя руками дёргает собственную ногу. Ботинки будто приварены к шпалам, от них летят голубые искры. Фары за ним вдвое больше.
+  sfx:
+  - sound: far train horn, growing
+    at: 0.2
+    level: 10.0
+  - sound: electric arcs crackle around a fist
+    at:
+      word: Отпусти
+    level: 13.0
+  visual:
+    template: kino
+    shot: rail2
+    params: {}
+- kind: screen
+  place: rails
+  speaker: master
+  text: Попроси. Одна просьба — один кусок тебя.
+  voice_direct: 'A devil naming his price: very close to the ear, soft, slow, almost tender, relishes «один кусок тебя».'
+  talk: true
+  look: Крупно. Лицо деда у самого уха Ли Яо, улыбка. На словах «кусок тебя» он голубым пальцем касается его правой руки, и рука на миг становится прозрачной.
+    Свет фар ложится на обоих.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 13.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: кусок
+      shift: -0.05
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: li_yao
+  text: Да ты кто такой?!
+  voice_direct: Shouts over the roar, panic and fury at once.
+  voice_level: 2.0
+  look: Средний. Ли Яо кричит деду через плечо, ветер от поезда рвёт куртку и волосы вперёд.
+  sfx:
+  - sound: dragon train rushes closer, rails hum, the roar grows
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: godfall
+  speaker: master
+  text: Сорок тысяч лет назад мои мечи убивали богов.
+  voice_direct: 'Majestic and terrible, an ancient legend answers the question: starts low and slow, grows like thunder, «убивали богов» rings with pride.'
+  voice_level: 1.0
+  look: (Готовый кадр 16.) Общий. Багровое небо, лес мечей. Дед в центре поднимает меч на слове «убивали», на слове «богов» бьёт молния.
+  sfx:
+  - sound: epic war drum, gong and a low choir
+    level: 8.0
+  - sound: great sword raised, blade rings
+    at:
+      word: убивали
+      shift: -0.36
+    level: 8.0
+  - sound: close lightning strike, sharp thunder crack
+    at:
+      word: богов
+    level: 11.5
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: li_yao
+  text: Ты же тоже умрёшь!
+  voice_direct: Last argument, shouted at the top of his voice, bargaining with panic.
+  voice_level: 2.0
+  look: Общий. Фары занимают почти весь кадр, перед ними маленький чёрный силуэт Ли Яо, ноги приклеены к шпалам, руки в стороны.
+  sfx:
+  - sound: dragon train rushes closer, rails hum, the roar grows
+    level: 10.0
+  - sound: train horn blast close, a dragon roar
+    at:
+      word: умрёшь
+    level: 10.0
+  visual:
+    template: kino
+    shot: rail2
+    params: {}
+- kind: screen
+  place: rails
+  speaker: master
+  text: Я сегодня уже умирал.
+  voice_direct: Bored, almost a yawn, a tiny amused shrug in the voice; terrifying because he does not care.
+  look: Крупно. Лицо деда, свет фар просвечивает его насквозь. Он зевает и прикрывает рот ладонью.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: li_yao
+  text: Спаси! Спаси меня!
+  voice_direct: Breaks. The first «Спаси» bursts out before he can stop it, the second one is a desperate full scream.
+  voice_level: 2.0
+  pause_after: 0.3
+  look: Крупно, лицо Ли Яо во весь кадр, белый свет съедает края. На конце слова «меня» звук обрывается.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at: 0.1
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: master
+  text: По рукам.
+  voice_direct: Quiet, warm, very satisfied, seals the deal; half a second of silence around the words.
+  pause_after: 2.4
+  cuts: 2
+  look: 'Деталь: правая ладонь Ли Яо сама раскрывается и вспыхивает голубым. После слов общий: ладонь бьёт в опору слева, белая вспышка, камни. Третий кадр:
+    удар отшвыривает Ли Яо вправо, с путей, и поезд проносится там, где он стоял.'
+  sfx:
+  - sound: energy charges in the wrist, rising hum
+    level: 9.0
+  - sound: fist breaks a stone pillar, heavy blast, rubble
+    at:
+      word: рукам
+      edge: end
+      shift: 0.2
+    level: 7.0
+  - sound: train horn blast close, a dragon roar
+    at:
+      word: рукам
+      edge: end
+      shift: 0.9
+    level: 9.0
+  - sound: rocks and rubble avalanche, falling stones
+    at:
+      word: рукам
+      edge: end
+      shift: 1.3
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Это… я сделал?
+  voice_direct: Stunned whisper, breathless, cannot believe his eyes, awe and fear.
+  voice_level: -2.0
+  look: '(Готовый кадр 26, правка.) Средний. Ли Яо сидит в пыли справа, смотрит вверх. Крупнее всего опора моста: в ней вмятина в форме ладони, выше его
+    роста, от неё идут трещины.'
+  sfx:
+  - sound: last small stones fall, dust settles
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Нет. Это сделал я.
+  voice_direct: Very close, very quiet, a cold smile, slow; heavy final stress on «я».
+  voice_level: -1.0
+  pause_after: 0.35
+  look: (Готовый кадр 27.) Крупно. Дед склоняется из-за плеча. На слове «я» у Ли Яо на миг голубые глаза и чужая усмешка.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 12.0
+  - sound: heartbeat, twice, very close
+    at:
+      word: я
+      shift: -0.12
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: Рука моя. Ещё четыре куска — и весь мой.
+  voice_direct: A craftsman marks his property, pleased and slow; quiet appetite on «весь мой».
+  look: Деталь, готовая ладонь (кадр 23). На слове «моя» большой палец чернеет от кончика вниз. На словах «Ещё четыре» остальные четыре пальца по очереди
+    вздрагивают.
+  sfx:
+  - sound: a finger turns to black stone, dull thud and a thin glass ring
+    at:
+      word: моя
+    level: 8.0
+  visual:
+    template: kino
+    shot: palm
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: Через сто дней здесь останется кто-то один.
+  voice_direct: 'A sentence read aloud: calm, low, slow, no anger; a pause before «кто-то один».'
+  look: Та же ладонь. На слове «сто» на ней выжигается число 100, края светятся голубым. На слове «один» всё, кроме числа, гаснет, звук обрывается.
+  sfx:
+  - sound: metal burns into skin, short hiss
+    at:
+      word: сто
+    level: 10.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: один
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    shot: palm
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Остальное заберу в следующей серии.
+  voice_direct: Friendly and businesslike, a smile you can hear, like a courier who will drop by tomorrow.
+  look: (Готовый кадр 28, правка.) Общий. Ли Яо с ужасом смотрит на свою правую руку, а она сама поворачивается к зрителю и машет. За ним тает призрак деда.
+    Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ». Число и чёрный палец уезжают в левый верхний угол и становятся значком.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  - sound: tension rises and breaks off
+    at: 0.6
+    level: 9.0
+  visual:
+    template: kino
+    params: {}

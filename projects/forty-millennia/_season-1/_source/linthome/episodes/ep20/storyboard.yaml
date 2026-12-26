@@ -1,0 +1,343 @@
+# Серия 20 «Твоё место занято». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep20
+title: Твоё место занято
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '31'
+- '7'
+- '138'
+season:
+  day: '31'
+  top_line: Он думает, что мертвец погиб
+  corner: серая ладонь без числа, четыре пальца серые
+  cover_scene: 1
+  new_art:
+  - вагон, где все стоят
+  - куртка со знаком и палка
+  - старик с железной ногой и костылём
+  - директор в парике
+  - съёмка Хэлиана с медалью
+  caption: Весь вагон встал из-за него
+  est_sec: 63
+scenes:
+- kind: screen
+  place: train
+  text: Весь вагон встал из-за него.
+  voice_direct: Quiet wonder, something unusual is happening.
+  look: Общий, главный кадр. Утренний вагон, полный людей. Все стоят, сиденья пустые. Один мальчишка с палкой у двери слева, на уличной куртке круглый стальной
+    знак.
+  sfx:
+  - sound: train wheels, then a whole crowd stands up at once
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  text: Ему восемнадцать. На куртке — знак инвалида войны.
+  voice_direct: Simple, slow, two facts.
+  look: 'Деталь: знак со сломанным мечом, рука с четырьмя серыми пальцами на палке. Палка дрожит от хода вагона.'
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: li_yao
+  text: Не надо… Я постою.
+  voice_direct: Ashamed, wants to disappear.
+  voice_level: -1.0
+  look: Крупно. Ли Яо краснеет и прячет серую руку в карман.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: veteran
+  text: Садись, брат. Ты своё отстоял.
+  voice_direct: Old soldier, warm and rough, speaks to an equal.
+  look: Двое. Справа старик в чёрной форме без погон, вместо левой ноги железная, под мышкой костыль, на груди такой же знак. Он сам еле стоит, но усаживает
+    Ли Яо на своё место.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: veteran
+  text: Обидят — скажи. Нас много.
+  voice_direct: Quiet, plain, not a threat but a promise.
+  look: Крупно. Старик стучит пальцем по своему знаку. На слове «много» за его спиной ещё трое в чёрной форме молча кивают.
+  sfx:
+  - sound: metal badge tapped twice
+    at:
+      word: много
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: gang
+  text: О, калека! Палочку уронил?
+  voice_direct: Mocking school boy, plays for the public, laughs.
+  voice_level: 1.0
+  look: Общий. Двор старой школы. Ли Яо идёт слева направо сквозь учеников. Чья-то нога выбивает у него палку, палка летит по камням, все ржут.
+  sfx:
+  - sound: wooden stick falls on stone
+    at: 0.1
+    level: 9.0
+  - sound: boys laugh mockingly, far echo of memory
+    at:
+      word: уронил
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: Твоё место занято.
+  voice_direct: Sugary official, does not look up from the papers.
+  pause_after: 1.3
+  cuts: 1
+  look: 'Двое. Справа за огромным столом круглый директор в криво сидящем чёрном парике, слева Ли Яо с палкой. Между ними на столе бумага с красным штампом
+    «ОТЧИСЛЕН». Второй кадр, крупно, в тишине: где-то далеко два раза глухо стучат в железо, Ли Яо вздрагивает и косится себе за плечо.'
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    at:
+      word: занято
+      edge: end
+      shift: 0.2
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: li_yao
+  text: За что?!
+  voice_direct: Shocked, almost laughs, sure it is a mistake.
+  voice_level: 1.0
+  look: Крупно. Ли Яо держит бумагу, она трясётся.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: Семь процентов портят нам статистику.
+  voice_direct: Sighs with real pain, he is sorry for the statistics.
+  look: Крупно. Директор поправляет парик, парик съезжает на другую сторону.
+  sfx:
+  - sound: wig slips, small squeak, comic
+    at:
+      word: статистику
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: Экзамен в университет — через месяц. Без тебя.
+  voice_direct: Smiles with all his teeth, a tiny farewell in the last two words.
+  look: Средний. Директор вынимает из папки фотографию Ли Яо и роняет её в урну.
+  sfx:
+  - sound: a photo card falls into a metal bin
+    at:
+      word: Без
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: li_yao
+  text: А кто, по-вашему, убил зверя?
+  voice_direct: Quiet, stubborn, holds himself in.
+  look: 'Средний. Ли Яо поворачивает голову к окну: оттуда бьют вспышки.'
+  sfx:
+  - sound: camera shutters and flashes
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: anchor
+  text: Камеры сгорели, но герой всё рассказал! Хэлиан Ли!
+  voice_direct: The showman is at work, juicy, thrilled.
+  voice_level: 1.0
+  look: Общий, вид из окна сверху. Двор, красная дорожка. Хэлиан в белом костюме, на груди медаль размером с блюдце, рядом Ведущий с мохнатым микрофоном.
+    Хэлиан не улыбается.
+  sfx:
+  - sound: camera shutters and flashes
+    at:
+      word: Хэлиан
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: li_yao
+  text: Он лежал под корнями! Спросите Дин Линдан!
+  voice_direct: Bursts out, cannot believe the insolence.
+  voice_level: 1.0
+  look: Крупно. Ли Яо прижался лицом к стеклу, дыхание на стекле.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: Спросили. Она избила комиссию.
+  voice_direct: Dry, still offended on behalf of the commission.
+  pause_after: 0.4
+  look: 'Деталь: директор бросает на стол газету. Фото во всю полосу: Дин Линдан держит над головой стол, за стол цепляется вся комиссия.'
+  sfx:
+  - sound: newspaper slaps on a desk
+    at:
+      word: Спросили
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: director
+  text: И кто же? Ты?
+  voice_direct: Chuckles, enjoys his own wit, a sweet mocking stress on «Ты».
+  voice_level: 1.0
+  pause_after: 0.4
+  look: Двое. Директор перегибается через стол, суёт лицо вплотную к Ли Яо и улыбается всеми зубами.
+  sfx:
+  - sound: wooden chair creaks under a heavy man
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: office
+  speaker: li_yao
+  text: Нет. Не я.
+  voice_direct: Honest, very quiet; he misses the one who did it.
+  voice_level: -1.0
+  pause_after: 1.0
+  look: Крупно. Ли Яо смотрит себе за плечо. Там никого. Он медленно кивает пустому месту.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: Куда пошёл, Ли Яо?
+  voice_direct: Low, tense, checks that nobody hears.
+  voice_level: -1.0
+  look: Общий. Ворота школы. Ли Яо уходит вправо, дорогу ему загораживает Хэлиан с медалью. Вокруг ученики поднимают телефоны.
+  sfx:
+  - sound: heavy iron gate creaks
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: Знай своё место, мусор.
+  voice_direct: Loud, for the public, the same words as always.
+  look: 'Средний, тот же план, что в первой серии: Хэлиан справа тычет пальцем в грудь Ли Яо, прямо в стальной знак. Знак звякает.'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: мусор
+    level: 10.0
+  - sound: metal badge tapped twice
+    at:
+      word: место
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: Мне снится, что вас было двое.
+  voice_direct: Leans in, whispers, jealous and frightened at once, has not slept for days.
+  voice_level: -3.0
+  look: Крупно. Хэлиан шепчет ему в ухо, губы почти не двигаются, глаза бегают.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: Без него ты — ничто.
+  voice_direct: A whisper that wants to hurt most of all.
+  voice_level: -3.0
+  talk: true
+  look: Крупно. Палец давит на знак сильнее. Ли Яо опустил голову, лица не видно.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: Сто тридцать восьмая.
+  voice_direct: Calm, soft, almost cheerful, like a doctor who finds the diagnosis.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Крупно. Ли Яо медленно поднимает голову. Он улыбается. Впервые за всю серию.
+  sfx:
+  - sound: knuckles crack one after another, comic
+    at:
+      word: восьмая
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: Какая восьмая?
+  voice_direct: Thrown off, a crack in the voice.
+  pause_after: 0.4
+  look: Крупно. Хэлиан смотрит на свой палец. Левая рука Ли Яо уже держит его. Звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: восьмая
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: Следующая серия — про твой палец.
+  voice_direct: Polite, warm, almost tender, a promise that makes the skin crawl; a tiny stress on «палец».
+  look: 'Общий, кольцо поднятых телефонов. Двое в середине: белый костюм с медалью и куртка со знаком. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  - sound: tension rises and breaks off
+    at: 0.6
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

@@ -1,0 +1,112 @@
+title: Сто тридцать восьмая
+day: 31
+facts: 31, 7, 324, 138, 275
+icon: серая ладонь без числа, четыре пальца серые
+new: бой у ворот среди телефонов; чемпион на коленях; раздевалка; бабочка из-под воротника
+caption: Я ненавижу триста двадцать четыре вещи
+# gate
+li_yao | Я ненавижу триста двадцать четыре вещи.
+d Calm, friendly, almost a lecture, holds the man's finger.
+l Крупно. Палец Хэлиана в белой перчатке упирается в стальной знак. Левая рука Ли Яо держит этот палец. Лица Ли Яо не видно, только улыбка.
+s SWELL | | 10
+helian -1 | Пусти, Ли Яо. На нас же смотрят.
+d Hisses through a smile, does not move his lips, tries to pull the hand back.
+l Средний. Двое: слева Ли Яо с палкой, справа Хэлиан с медалью, он дёргает руку и улыбается телефонам. Кольцо телефонов ближе.
+s camera shutters and flashes | | 12
+li_yao | Сто тридцать восьмая: когда меня зовут мусором.
+d Reads out an item from the list, polite.
+l Крупно. Ли Яо смотрит на Хэлиана снизу вверх, ласково, как врач.
+li_yao | Двести семьдесят пятая: когда тычут пальцем.
+d Same politeness, a tiny stress on «пальцем», then the crunch.
+l Деталь: левая рука Ли Яо легонько поворачивает палец. Хэлиан привстаёт на цыпочки. Медаль звякает.
+s one finger joint clicks, comic | пальцем | 9
+helian +1 | У тебя семь процентов! Семь!
+d Yanks the hand back, humiliated, shouts it like a spell.
+l Общий. Хэлиан отскакивает вправо. На круглом приборе у ворот загорается: «ХЭЛИАН 78», ниже «ЛИ ЯО 7».
+s GAUGE | | 9
+gang +1 | Снимай, снимай! Сейчас убьёт!
+d Excited crowd, one voice for all.
+l Средний. Лес рук с телефонами, на каждом экране маленький Ли Яо с палкой.
+s CROWD | | 12
+helian +1 | На, мусор!
+d Rage, attack, a shout with the blow.
+l Общий. Хэлиан бьёт. Белая вспышка: от каменного столба ворот отлетает угол. Ли Яо стоит в полуметре левее, опираясь на палку.
+s PILLAR | мусор | 9
+li_yao | Раз.
+d Counts under his breath, watches, no hurry.
+l Крупно. Глаза Ли Яо, обычные, карие, следят за противником.
+s wind of a fist passing very close | | 9
+helian +1 | Стой на месте!
+d Out of breath already, furious.
+l Общий. Ещё удар: разлетается каменная тумба с гербом школы. Ли Яо прошёл под рукой.
+s PILLAR | месте | 10
+li_yao | Дед, я помню, где трещина.
+d Quiet joy, speaks to someone who is not there.
+l Вся сцена в памяти: чёрный мир глазами мертвеца, силуэт Хэлиана, под рёбрами горит белая трещина. Рядом призрак деда тычет в неё пальцем: сюда.
+p 0.6
+s glass ice slowly cracks, thin ringing | трещина | 9
+li_yao | Два.
+d Counts, calm, ready.
+l Средний. Снова двор. Ли Яо подмигивает пустому месту за своим плечом.
+helian +2 | Сдохни уже!
+d Hysterical scream.
+l Общий, медленно. Хэлиан летит на Ли Яо с двух рук. Ли Яо делает полшага и одним пальцем левой руки касается его под рёбрами. Всё замирает.
+p 0.9
+C 1
+s one light touch, a tiny glass click, then silence | уже>+0.05 | 7
+li_yao | Три.
+d Quiet and polite, closes the count, like a doctor who has finished.
+l Общий, главный кадр. Чемпион школы на коленях посреди двора, рот открыт, медаль лежит на земле. Вокруг лес поднятых телефонов. Ли Яо справа опирается на палку.
+*cover
+p 1.2
+s heavy body falls on the knees, a medal rings on stone | | 8
+gang -1 | Он его… пальцем?..
+d Whispers, forgets to hold the phone.
+l Средний. Лес рук с телефонами медленно опускается, над ними открытые рты.
+s cricket chirps once, comic | | 12
+anchor +2 | Стойте! А кто тогда убил зверя?!
+d The showman has just put two and two together, hoarse with excitement.
+l Крупно. Ведущий с мохнатым микрофоном влезает между телефонами, волосы дыбом. Он смотрит то на Ли Яо, то на медаль на земле.
+p 0.3
+s CROWD | | 11
+li_yao | Вот твоё место, герой.
+d No anger, a bit bored, returns an old debt.
+l Крупно. Ли Яо вешает медаль Хэлиану на ухо. Хэлиан так и стоит на коленях с открытым ртом.
+s HIT | место | 12
+director +2 | Не снимать! Выключите телефоны!
+d Runs, wheezes, panics about the statistics.
+l Общий. Директор скатывается по ступеням, держит парик двумя руками. Телефонов становится вдвое больше.
+s camera shutters and flashes | | 11
+# street
+li_yao -2 | Видел, дед? Это я сам.
+d Very quiet, to the empty place behind his shoulder, proud and lonely.
+l Общий, со спины. Ли Яо один уходит по улице вправо, палка стучит по камню. Рядом с ним только его тень.
+p 1.2
+s wooden stick taps on stone, slow | | 11
+# locker
+helian -3 | Мусор… Он же мусор…
+d Alone, sobs through clenched teeth.
+l Общий. Вечер. Пустая раздевалка, одна лампа. Хэлиан сидит на лавке, дует на палец и плачет. На экране телефона рядом он стоит на коленях, снова и снова.
+s water drops in an empty locker room | | 11
+narrator -1 | Помните, одна бабочка улетела?
+d A storyteller's whisper, a chill.
+l Деталь: из-под белого воротника Хэлиана медленно выползает голубая бабочка, складывает крылья и уходит под кожу на шее.
+s one tiny pair of wings, a single chime | бабочка | 8
+master -1 | Тьфу. Слабак.
+d Right behind the ear, disgusted, tired, the very same voice.
+l Крупно. Хэлиан застывает с пальцем у рта. По шкафчикам за ним проходит голубая тень.
+s COLD | | 9
+helian +1 | Кто здесь?!
+d Jumps up, the same fear as another boy had once.
+l Общий. Хэлиан крутится на месте, шкафчики хлопают. Вокруг никого.
+s TURN | 0.05 | 10
+master | Не вертись. Я внутри.
+d Amused and lazy, slowly, with relish; exactly as in the first episode.
+l Двое, композиция первой серии: слева огромный голубой призрак деда, справа Хэлиан с поднятыми ладонями. Звук обрывается.
+p 0.5
+s GHOST | | 9
+s HIT | внутри | 8 | stop
+master | Поторгуемся в следующей серии.
+d Purrs, rubs his hands, an old merchant who has found a rich fool.
+l Крупно. Лицо Хэлиана в зеркале раздевалки. Правый глаз у него загорается голубым. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11

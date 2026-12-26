@@ -1,0 +1,120 @@
+title: Скелет
+day: 99
+facts: 99, 31
+icon: ладонь, под ней «ОСТАЛОСЬ 99 ДНЕЙ», чёрный большой палец
+new: Ли Яо-скелет, потом скелет с лицом; зеркало с трещиной; гора консервных банок; меч носит банки, как пёс; уличный пёс; ресторан; осьминог на голове Хэлиана; Вэй Те с тетрадкой
+caption: Мертвец спас мне жизнь. И за ночь сжёг всё мясо
+# room
+li_yao +1 | Где моё мясо?!
+d Wakes up, sees himself and shrieks in comic horror, voice flies up on «мясо».
+l Средний. Зеркало с трещиной почти во весь кадр. В зеркале мультяшный скелет в школьной рубашке: волосы и живые глаза Ли Яо на месте, щёк нет. На слове «мясо» он хватает себя за голые рёбра.
+s bones rattle like wooden sticks, comic | 0.1 | 10
+s HIT | мясо | 11
+master | Сгорело. Первый раз всегда так.
+d Indifferent expert, like a plumber looking at a leak; dry, a tiny shrug on «всегда так».
+l Двое, отражение в том же зеркале. Слева за плечом скелета призрак деда, с интересом тычет голубым пальцем ему между рёбер, палец проходит насквозь.
+s GHOST | | 13
+s wooden xylophone, two notes on ribs, comic | Первый | 12
+narrator | Вчера мертвец его спас. За ночь сжёг всё мясо.
+d Dark fairy tale told with a hidden smile, quick, a dry pause before «За ночь».
+l Общий. Та же комната ночью. Ли Яо спит на матрасе и светится изнутри, как уголь, от одеяла идёт пар. На слове «сжёг» он на глазах сдувается, и одеяло опадает на кости.
+s coal glows and hisses, steam, comic deflating | сжёг | 9
+li_yao +1 | Меч, ко мне! Ещё банку! Ещё!
+d Ravenous, commands happily and greedily, chewing between the words.
+l Общий, главный кадр. Крупнее всего скелет в школьной рубашке, он сидит на горе консервных банок и вливает в себя банку целиком. На слове «Меч» снизу справа к нему скачет ржавый меч с крыльями на гарде и тащит новую банку, как пёс тапки.
+*cover
+p 0.6
+s METAL | | 13
+s SWORDFLY | мне | 12
+li_yao | Тридцать одна банка… И только щёки?!
+d Out of breath, counts with hope, then cheated and outraged on «щёки».
+l Средний. Зеркало. У скелета наросло лицо, обычное, со щеками, а шея, рёбра и руки всё ещё кости. Второй кадр, деталь: его правая ладонь вспыхивает голубым и одним хлопком плющит пустую банку в ровную монету.
+p 0.9
+C 1
+s one can crushed flat in one blow, coin rings and rolls | щёки>-0.1 | 8
+# street
+li_yao | Доброе утро, тётя Мэй!
+d Cheerful and polite, a good neighbour, completely forgets how he looks.
+l Общий. Порог дома. Ли Яо, лицо живое, остальное кости, машет соседке костлявой рукой. Тётя Мэй с сумками справа стоит с открытым ртом и падает на спину, как доска.
+p 0.6
+s heavy bag and body fall flat, apples roll, comic | Мэй>+0.1 | 8
+li_yao +1 | Фу! Отдай ногу! Фу!
+d Runs and fights off a dog, comic panic, tries to sound strict.
+l Общий. Та же улица. Ли Яо скачет на одной ноге слева направо. Бродячий пёс вцепился в его берцовую кость и счастливо тянет к себе. Прохожий с зонтом сел на землю.
+s small dog growls happily and tugs, bones rattle, comic | | 8
+# restaurant
+li_yao +1 | Тут написано: сколько влезет!
+d Triumphant and shameless, mouth full, waves the complaint away.
+l Общий. Белый мрамор и лёд, самый дорогой ресторан города. На стене одна надпись «ЕШЬ СКОЛЬКО ВЛЕЗЕТ». Слева официант вертит в пальцах монету из банки, на ней ещё видна нарисованная рыба. Справа Ли Яо грызёт краба вместе со скорлупой, и рука у него на глазах обрастает мясом.
+p 0.4
+s dishes clatter, crab shell crunches, comic | | 10
+master | Пять кусков — и весь ты мой.
+d Counts like a merchant, light and matter-of-fact, the last word is cold.
+l Двое. Ли Яо справа ест левой, а его правая рука сама встаёт на локоть перед его носом и по одному загибает пальцы. Большой уже чёрный. Слева призрак деда сидит на соседнем стуле, нога на ногу.
+s FIST | мой | 14
+li_yao | А силой слабо?
+d Cheeky, does not stop chewing, looks at him sideways.
+l Крупно. Ли Яо с клешнёй во рту, как с сигарой.
+T
+# corridor
+master | Пробовал. Изнутри кто-то не пускает.
+d Lowers his voice, uneasy, does not like what he says; a pause before «кто-то».
+l Вставка: чёрный коридор с дверями, в самом конце железная дверь, под ней полоска света. На слове «кто-то» полоску пересекает тень.
+s COLD | | 11
+s KNOCK | кто-то | 12
+# restaurant
+master | Не успею за сто дней — исчезну.
+d The mask slips for a second: quieter, faster, he does not want to say it aloud.
+l Крупно. Ладонь раскрывается перед лицом Ли Яо, на ней горит 99. На слове «исчезну» призрак деда рвётся, как дым на ветру, и снова собирается.
+s HUM | | 15
+s GUST | исчезну | 11
+li_yao | Значит, можно просто не просить?
+d Slowly realises something wonderful, a sly happy grin grows in his voice.
+l Крупно. Ли Яо расплывается в улыбке, на щеках, на шее, на руках мясо уже на месте.
+s HOPE | просить | 15
+T
+master | Угу. Все так говорят.
+d Very calm, almost kind, an experienced gambler to a beginner.
+l Общий. Дед кивает. За его спиной слева распахиваются двери, весь зал замолкает: входит Хэлиан Ли в белом пиджаке, за ним двое.
+s heavy doors open, the hall goes silent | говорят | 11
+helian | Ли Яо? Свалка закрылась?
+d Icy bored contempt, does not raise his voice, stretches «Свалка».
+l Двое. Хэлиан слева останавливается над столом и двумя пальцами снимает с Ли Яо крабью ножку. Ли Яо справа снизу вверх, рот набит.
+s HIT | Свалка | 12
+li_yao -1 | Рука, сидеть. Сидеть!
+d Urgent whisper through his teeth to his own hand, comic panic, the second word sharper.
+l Деталь под столом: правая рука Ли Яо сжимается в голубой кулак и лезет вверх, левая прижимает её к колену.
+s ARCS | | 13
+helian +1 | Встал и вышел! Это мой ресторан!
+d Loses patience, loud, for the whole hall to hear.
+l Двое. Хэлиан слева хватает правую руку Ли Яо, чтобы вывести его. На слове «мой» рука сама хватает Хэлиана в ответ. Второй кадр: белая вспышка, Хэлиан летит через весь зал. Третий: он торчит из ледяной горы морепродуктов вниз головой, креветки падают дождём.
+p 1.9
+C 2
+s FIST | мой | 9
+s body flies across a hall, long whoosh, comic | ресторан>+0.1 | 9
+s huge splash, ice and shrimps fly, dishes crash, comic | ресторан>+0.6 | 7
+li_yao +2 | Это не я! Это рука!
+d Horrified, pleading with the whole restaurant, high and quick, absolutely sincere.
+l Средний. Ли Яо отскакивает от собственной правой руки, как от змеи, и показывает на неё левой. Рука спокойно поправляет ему воротник.
+master | Красиво летел твой Хэлиан.
+d A connoisseur at an exhibition, proud of his own work.
+l Двое. Призрак деда любуется, склонив голову, рядом Ли Яо держит руку за запястье, рука пытается поклониться залу.
+helian -2 | Кто сломает ему десять костей?
+d Trembling with rage held inside, perfect politeness, terrifying.
+l Крупно. Хэлиан стоит по колено во льду. На голове у него осьминог, щупальце сползает на глаз. Он не моргает и поднимает над головой пачку денег.
+s wet tentacle slap, comic | 0.15 | 11
+wei_te | Записал. Беру.
+d Extremely low, polite, unhurried, a clerk who accepts an order.
+l Общий. За соседним столом поднимается громила, вдвое шире Ли Яо, и его тень накрывает весь стол. В огромных пальцах крошечная тетрадка. На слове «Беру» он ставит в ней галочку, и музыка обрывается.
+p 0.3
+s pencil scratches paper | 0.1 | 11
+s HIT | Беру | 7 | stop
+master -1 | Ну что, хозяин? Попросишь?
+d Sweet and wicked, right behind the ear, a smile you can hear.
+l Двое. Слева у уха Ли Яо улыбается призрак деда, справа Ли Яо медленно поднимает голову вслед за тенью, изо рта торчит крабья нога.
+s GHOST | | 13
+wei_te | Доедайте. Кости — в следующей серии.
+d The same low polite clerk, sincerely does not want to rush the client.
+l Общий. Вэй Те аккуратно садится напротив Ли Яо, стул под ним складывается, он ставит на стол локти и ждёт. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s wooden chair cracks under a giant, comic | | 9
+s TENSION | 0.6 | 12

@@ -1,0 +1,25 @@
+# renders, caches and logs: made again by the factory
+/runs/
+.cache/
+.worktrees/
+__pycache__/
+*.log
+*.bak
+*.mp4
+*.mp3
+/episodes/*/voice/
+/episodes/*/viewer/
+/episodes/*/*.jpg
+/episodes/*/storyboard_sheet*.png
+/episodes/*/qa_frames*.png
+
+# the book's text stays on the owner's machine (its rights are its author's); the map of the story is ours
+/novel/*
+!/novel/story_map.md
+
+# sound: the samples of the heroes' voices and the music are kept, the rest is in the release s1-2026-12-26
+*.wav
+!/assets/voices/*.wav
+!/assets/voice_ref.wav
+!/assets/music/*.wav
+!/_season-1/**/*.wav

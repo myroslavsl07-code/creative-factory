@@ -1,0 +1,121 @@
+title: Пустой доспех
+day: после ста дней, третьи сутки без сна
+facts: 3, 2
+icon: маленькая железная дверь, полоска света под ней шире, чем в прошлой серии
+new: спички в веках; недорисованный круг на стене; дерущиеся профессора; пустой доспех, который ходит сам; человек в прожжённом комбинезоне
+caption: Кто-то ждёт, когда он уснёт
+names: veteran=Профессор; gang=Парень в комбинезоне
+note: Профессор на крыльце говорит голосом veteran, человек в комбинезоне голосом gang.
+# room
+narrator | Кто-то ждёт, когда он уснёт.
+d Whispers right into the ear, no hurry.
+l Крупно. Глаз Ли Яо во весь кадр, между веками вставлена спичка, она дрожит и гнётся. В зрачке отражается маленькая железная дверь.
+s TICK | | 9
+li_yao -1 | Я не сплю. Я не сплю. Я не…
+d Mumbles, each phrase slower than the previous, falls asleep in the middle.
+l Средний. Ночь. Ли Яо сидит на матрасе, качается. На слове «не» спичка ломается, голова падает.
+p 0.3
+s tiny match snaps | не>+0.1 | 9
+master +2 | Малыш! Рука!
+d Screams an alarm.
+l Общий, без смены плана. Ли Яо спит сидя, голова на груди. Его правая рука, все пальцы белые, сама ведёт мелом по кирпичу ровную медленную дугу. Призрак деда орёт рядом, рука его не слушает.
+p 1.5
+s chalk squeaks on brick, slowly, stops | 0.05 | 8
+li_yao +1 | А?! Что? Кто рисовал?
+d Jumps up, hoarse, does not understand where he is.
+l Средний. Ли Яо вскакивает с мелом в руке. На стене белеет половина большого круга.
+master -1 | Не я. Рука больше не моя.
+d Uneasy, very quiet, the joke does not come.
+l Двое. Призрак деда, теперь тёплый, белёсый, стоит у стены и не подходит к рисунку. На слове «моя» Ли Яо роняет мел.
+s COLD | | 11
+# worst_yard
+veteran +1 | Миллион! И квартира у моря!
+d An elderly professor in the middle of a real fight, out of breath, tries to buy the boy.
+l Общий. Снег, обгорелая школа без крыши. Профессора в мантиях дерутся за Ли Яо клубком, летят шапки и очки. Один высовывается из клубка с договором в руке.
+s small crowd of professors shouts and quarrels | | 9
+li_yao | Угу… Угу…
+v Угу. Угу.
+d Asleep on his feet, polite.
+l Общий. Ли Яо бредёт сквозь драку с открытыми глазами и новыми спичками в веках. Над ним пролетают кулаки, он ни одного не замечает.
+s SLAP | 0.5 | 13
+se +1 | Ли Яо! Лучший факультет! Место твоё!
+d Solemn, trembling, waited for this all season.
+l Двое. Профессор Се встаёт перед ним на одно колено и протягивает на ладонях сияющий меч.
+s EPIC | | 13
+double | Занято.
+d The same voice as behind the iron door: muffled, calm, polite, wide awake.
+l Крупно. Ли Яо спит стоя, губы не двигаются. В углу кадра под маленькой железной дверью ярко вспыхивает полоска света.
+s KNOCK | | 14
+se | Кем занято?!
+d Offended to the bottom of his soul.
+l Крупно. Профессор Се оглядывается по сторонам. За забором вспышка.
+p 0.4
+s BOOM | занято | 8
+thug +1 | Там… там внутри никого нет!
+d The biggest bully in the yard squeals like a girl, backs away.
+l Общий, главный кадр. В пролом забора входит пустой доспех: шлем, под ним темнота, внутри никого. Он идёт через двор сам, бодро машет рукой. Драка на крыльце замирает.
+*cover
+p 0.8
+s empty steel armour walks, hollow steps | | 7
+gang +1 | Извините! Они у нас взрываются!
+d Runs, out of breath, very used to apologising.
+l Общий. Доспех на ходу рассыпается в кучу железа. Из дыма за ним выбегает парень в прожжённом комбинезоне, в руках огнетушитель.
+p 0.5
+s armour falls apart into pieces, one ring rolls away, comic | Извините>+0.1 | 8
+li_yao | Подожди. Он ходит сам? Без человека?
+d Wakes up completely, for the first time in three days there is life in the voice.
+l Крупно. У Ли Яо сами открываются глаза, спички выпадают.
+s two tiny matches fall | | 13
+gang | Ходит. Минуту. Потом бабах.
+d Honest and sad.
+l Средний. Парень в комбинезоне поднимает шлем, из него идёт дымок.
+se +1 | Это худший факультет страны!
+d Horror, clutches his heart.
+l Крупно. Профессор Се закрывает Ли Яо собой от парня в комбинезоне.
+li_yao | Худший? Беру.
+d Warm, a smile, one word like a hammer on the anvil.
+l Двое. Ли Яо отодвигает профессора и поднимает из снега стальную руку доспеха. Стальные пальцы пожимают ему ладонь.
+p 0.4
+s METAL | Беру | 11
+headmistress | Наш человек.
+d Yawns, secretly proud.
+l Средний. Директриса с кружкой, рядом клубок ошарашенных профессоров, у одного во рту чужая борода.
+# room
+master +1 | Ты рехнулся?! Зачем тебе пустой доспех?!
+d Rages, walks from wall to wall, waves his hands.
+l Общий. Ночь, комната. На полу сидит собранный пустой доспех, голова набок. Призрак деда бегает вокруг и проходит сквозь мебель.
+s GHOST | | 13
+li_yao | Не мне. Тебе.
+d Simple, does not look up, tightens a screw.
+l Крупно. Ли Яо закручивает гайку на стальном плече.
+p 0.5
+li_yao -1 | Кто-то должен стоять снаружи, когда я усну.
+d Quiet, serious, trusts him with everything.
+l Двое. Ли Яо справа протирает шлем и ставит на место. В тёмном шлеме на миг отражается лицо деда.
+p 0.5
+s MUSICBOX | | 11
+master -2 | …Тьфу. Слабак.
+v Тьфу. Слабак.
+d The voice breaks, he is touched to tears and hides it badly.
+l Крупно. Дед отворачивается к стене и долго поправляет бороду. Плечи вздрагивают.
+p 0.5
+# corridor
+master -2 | Он меня сам выпустил…
+d Without turning around, no jokes left, thinks aloud and does not like the thought.
+l Общий. Коридор, все двери починены. В конце железная, щель под ней стала шире. Дед стоит перед ней с лампой, один.
+s HUM | | 12
+master -3 | Зачем?
+d A whisper. One word, he is afraid of the answer.
+l Крупно, скважина. С той стороны глаз Ли Яо. Он подмигивает. Лампа в руке деда гаснет, звук обрывается.
+p 1.2
+s HIT | Зачем>+0.5 | 8 | stop
+# room
+li_yao -2 | Две спички. До утра дотяну.
+d So tired that he counts in matches, stubborn, not sure at all.
+l Крупно. Комната, ночь. Ли Яо сидит, прислонившись к доспеху, и вставляет в веки две последние спички, коробок пустой.
+s TICK | | 9
+double | Спокойной ночи. До следующей серии.
+d The same voice behind thick iron: calm, polite, almost caring, like a hotel clerk who switches off the light.
+l Общий, та же комната. Лампа гаснет сама. В темноте видно глаза Ли Яо, он не моргает, за ним на стене белеет половина круга, а в углу кадра горит полоска под маленькой дверью. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+p 0.5
+s SWELL | | 11

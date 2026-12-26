@@ -1,0 +1,106 @@
+title: Допрос в падении
+day: 30
+facts: 30, 5000, 4000, 3000, 2000, 1000, 300, 100, 40, 85, 11, 7
+icon: серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛОСЬ 30 ДНЕЙ»; справа в сценах 1–18 бежит высота от 5000 до 40 м
+new: кабина алого шаттла; высота в углу; крыши, несущиеся навстречу; коробка с курицей; окно и сплющенная банка
+caption: Она выключила двигатель и спросила, кто я такой
+note: Высота в углу идёт в реальном времени: 5000 в сцене 1, 2000 на слове «закрыл» в сцене 11, 300 на слове «скучаю» в сцене 16, 40 на слове «сорок» в сцене 18.
+# shuttle
+ding | До земли минута. Кто ты такой?
+d Friendly and very calm, clicks the switch off, crosses her arms.
+l Общий, главный кадр. Кабина алого шаттла носом вниз, в стекле во весь кадр несутся навстречу облака и далёкий город. Слева Ли Яо вжался в кресло, на коленях у него коробка с курицей, на ней ценник «40». Справа Дин Линдан вынимает ключ и вешает себе на палец. В углу высота 5000 м.
+*cover
+s engine is switched off, sudden silence, then wind | 0.05 | 7
+li_yao +2 | Включи мотор! Включи мотор!
+d Pure scream of a person whose stomach stayed above.
+l Крупно. Лицо Ли Яо, щёки уехали к ушам, волосы вверх, палка плавает по кабине.
+s falling body, wind whistles louder | | 9
+ding | Ответ неверный. Дальше.
+d A quiz show host, cheerful.
+l Средний. Дин Линдан закидывает ноги на приборную доску. Бубенцы на щиколотке висят в воздухе. Высота 4200.
+s wrong answer buzzer, comic | неверный | 10
+li_yao +1 | Ли Яо! Со свалки! Восемнадцать лет!
+d Shouts out his passport data, very fast.
+l Крупно. Ли Яо зажмурился и держится за ремень двумя руками.
+ding | Это я знаю. А кто был второй?
+d Softer, leans closer, that is what she really came for.
+l Крупно. Дин Линдан смотрит ему за плечо, туда, где когда-то висел призрак. Там пусто.
+s HEART | второй | 11
+# sky_city
+li_yao +2 | Мертвец! Во мне жил мертвец!
+d The secret bursts out with the scream.
+l Общий, снаружи. Красная капля шаттла вонзается в облака носом вниз.
+s sonic wind, a cloud bursts | | 9
+# shuttle
+ding | Так. Дальше!
+d Not surprised at all, almost happy that she was right.
+l Крупно. Она загибает палец. Высота 3300.
+li_yao +2 | Он хотел забрать моё тело!
+d Out of breath, angry, hurt.
+l Крупно. Ли Яо кричит и тычет ей серую ладонь с белым мизинцем.
+ding | Все хотят. Дальше!
+d Waves it away, laughs.
+l Средний. Облака кончились, в стекле город, видны улицы.
+s falling body, wind whistles louder | | 11
+li_yao +1 | Зверя убил он! Не я!
+d Breaks through, it is important to him.
+l Крупно. Ли Яо открыл глаза.
+li_yao | Он меня закрыл. И умер.
+d Suddenly not a scream, simply the truth.
+l Крупно. Ли Яо отпустил ремень. Высота 2000.
+T
+ding -1 | Вот. А про него все молчат.
+d Quiet, serious, respectful.
+l Крупно. Дин Линдан спускает ноги с приборов и садится прямо.
+p 0.4
+T
+li_yao | А ты зачем у койки сидела?!
+d His turn to ask, attacks to hide the lump in the throat.
+l Средний. Двое, крыши за стеклом растут, по кабине летает курица из открытой коробки.
+s cardboard box opens in the air, comic | | 13
+ding -1 | Я тоже лежала. Ко мне никто не пришёл.
+d Plain, no complaint, looks forward.
+l Крупно. Профиль Дин Линдан, огни города бегут по лицу. Высота 900.
+p 0.6
+s MUSICBOX | | 12
+li_yao -2 | …Я по деду скучаю.
+d Very quiet, does not believe he said it aloud.
+l Крупно. Ли Яо смотрит на серые пальцы. Высота 300, цифры красные. Он этого не видит.
+p 0.4
+s HEART | скучаю | 10
+ding | Курицу будешь? С тебя сто монет.
+d Lightly, as if they were sitting in a kitchen, watches him from the corner of the eye.
+l Двое. Дин Линдан ловит в воздухе куриную ножку и протягивает ему, рядом кувыркается пустая коробка с ценником «40». За стеклом уже видны антенны и бельё на верёвках.
+li_yao +3 | Там было на сорок!!
+d The most sincere scream of his life, robbery is worse than death.
+l Крупно. Ли Яо орёт прямо в стекло, навстречу крышам. Глаза горят, он живой. Высота 40.
+s HIT | сорок | 10
+# sky_city
+ding +1 | Вот теперь верю! Это ты!
+d Bursts out laughing, turns the key.
+l Общий, снаружи. Белая вспышка из дюз, шаттл выворачивает у самых крыш и срывает чью-то простыню. Простыня машет, как флаг.
+p 1.2
+C 1
+s engine roars to life, sharp pull up over the roofs | теперь | 6
+# room
+li_yao | Сто монет за ножку… Грабёж.
+d Grumbles to himself, warm, almost happy again.
+l Общий. Ночь. Ли Яо вваливается домой с коробкой курицы под мышкой, левой рукой нашаривает свет. Меч сидит у стола, как пёс у двери, и виляет рукоятью.
+s door opens, tired steps | | 13
+li_yao -1 | Чёрный, а кто открыл окно?
+d Stops in the middle of a step, quieter.
+l Средний. Занавеска шевелится. На подоконнике босой мокрый след.
+s cold night wind moves a curtain | | 11
+li_yao -2 | Банка… ещё качается…
+d Slows down with every word, afraid to breathe.
+l Деталь: на столе в лунном свете консервная банка, сплющенная в идеально ровную монету. Она ещё чуть-чуть качается.
+s one can crushed flat in one blow, coin rings and rolls | | 12
+li_yao -3 | Так их плющил только дед.
+d A whisper, hope hits like a blow.
+l Крупно. Ли Яо медленно поднимает глаза к открытому окну. На слове «дед» звук обрывается.
+p 0.9
+s HIT | дед | 8 | stop
+master | За третьей банкой — в следующей серии.
+d From far away, a happy thief with his mouth full.
+l Общий, из комнаты в окно. Ночные крыши, по дальнему коньку уходит фигура в белой шёлковой пижаме с банкой в зубах. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11

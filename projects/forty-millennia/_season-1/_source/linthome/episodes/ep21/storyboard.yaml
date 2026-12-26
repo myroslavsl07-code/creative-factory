@@ -1,0 +1,352 @@
+# Серия 21 «Сто тридцать восьмая». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep21
+title: Сто тридцать восьмая
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '31'
+- '7'
+- '324'
+- '138'
+- '275'
+season:
+  day: '31'
+  top_line: Он думает, что мертвец погиб
+  corner: серая ладонь без числа, четыре пальца серые
+  cover_scene: 13
+  new_art:
+  - бой у ворот среди телефонов
+  - чемпион на коленях
+  - раздевалка
+  - бабочка из-под воротника
+  caption: Я ненавижу триста двадцать четыре вещи
+  est_sec: 61
+scenes:
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: Я ненавижу триста двадцать четыре вещи.
+  voice_direct: Calm, friendly, almost a lecture, holds the man's finger.
+  look: Крупно. Палец Хэлиана в белой перчатке упирается в стальной знак. Левая рука Ли Яо держит этот палец. Лица Ли Яо не видно, только улыбка.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: Пусти, Ли Яо. На нас же смотрят.
+  voice_direct: Hisses through a smile, does not move his lips, tries to pull the hand back.
+  voice_level: -1.0
+  look: 'Средний. Двое: слева Ли Яо с палкой, справа Хэлиан с медалью, он дёргает руку и улыбается телефонам. Кольцо телефонов ближе.'
+  sfx:
+  - sound: camera shutters and flashes
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: 'Сто тридцать восьмая: когда меня зовут мусором.'
+  voice_direct: Reads out an item from the list, polite.
+  look: Крупно. Ли Яо смотрит на Хэлиана снизу вверх, ласково, как врач.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: 'Двести семьдесят пятая: когда тычут пальцем.'
+  voice_direct: Same politeness, a tiny stress on «пальцем», then the crunch.
+  look: 'Деталь: левая рука Ли Яо легонько поворачивает палец. Хэлиан привстаёт на цыпочки. Медаль звякает.'
+  sfx:
+  - sound: one finger joint clicks, comic
+    at:
+      word: пальцем
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: У тебя семь процентов! Семь!
+  voice_direct: Yanks the hand back, humiliated, shouts it like a spell.
+  voice_level: 1.0
+  look: 'Общий. Хэлиан отскакивает вправо. На круглом приборе у ворот загорается: «ХЭЛИАН 78», ниже «ЛИ ЯО 7».'
+  sfx:
+  - sound: power counter runs and an error buzz
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: gang
+  text: Снимай, снимай! Сейчас убьёт!
+  voice_direct: Excited crowd, one voice for all.
+  voice_level: 1.0
+  look: Средний. Лес рук с телефонами, на каждом экране маленький Ли Яо с палкой.
+  sfx:
+  - sound: arena crowd roars
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: На, мусор!
+  voice_direct: Rage, attack, a shout with the blow.
+  voice_level: 1.0
+  look: 'Общий. Хэлиан бьёт. Белая вспышка: от каменного столба ворот отлетает угол. Ли Яо стоит в полуметре левее, опираясь на палку.'
+  sfx:
+  - sound: fist breaks a stone pillar, heavy blast, rubble
+    at:
+      word: мусор
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: Раз.
+  voice_direct: Counts under his breath, watches, no hurry.
+  look: Крупно. Глаза Ли Яо, обычные, карие, следят за противником.
+  sfx:
+  - sound: wind of a fist passing very close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: Стой на месте!
+  voice_direct: Out of breath already, furious.
+  voice_level: 1.0
+  look: 'Общий. Ещё удар: разлетается каменная тумба с гербом школы. Ли Яо прошёл под рукой.'
+  sfx:
+  - sound: fist breaks a stone pillar, heavy blast, rubble
+    at:
+      word: месте
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: Дед, я помню, где трещина.
+  voice_direct: Quiet joy, speaks to someone who is not there.
+  pause_after: 0.6
+  look: 'Вся сцена в памяти: чёрный мир глазами мертвеца, силуэт Хэлиана, под рёбрами горит белая трещина. Рядом призрак деда тычет в неё пальцем: сюда.'
+  sfx:
+  - sound: glass ice slowly cracks, thin ringing
+    at:
+      word: трещина
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: Два.
+  voice_direct: Counts, calm, ready.
+  look: Средний. Снова двор. Ли Яо подмигивает пустому месту за своим плечом.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: helian
+  text: Сдохни уже!
+  voice_direct: Hysterical scream.
+  voice_level: 2.0
+  pause_after: 0.9
+  cuts: 1
+  look: Общий, медленно. Хэлиан летит на Ли Яо с двух рук. Ли Яо делает полшага и одним пальцем левой руки касается его под рёбрами. Всё замирает.
+  sfx:
+  - sound: one light touch, a tiny glass click, then silence
+    at:
+      word: уже
+      edge: end
+      shift: 0.05
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: Три.
+  voice_direct: Quiet and polite, closes the count, like a doctor who has finished.
+  pause_after: 1.2
+  look: Общий, главный кадр. Чемпион школы на коленях посреди двора, рот открыт, медаль лежит на земле. Вокруг лес поднятых телефонов. Ли Яо справа опирается
+    на палку.
+  sfx:
+  - sound: heavy body falls on the knees, a medal rings on stone
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: gang
+  text: Он его… пальцем?..
+  voice_direct: Whispers, forgets to hold the phone.
+  voice_level: -1.0
+  look: Средний. Лес рук с телефонами медленно опускается, над ними открытые рты.
+  sfx:
+  - sound: cricket chirps once, comic
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: anchor
+  text: Стойте! А кто тогда убил зверя?!
+  voice_direct: The showman has just put two and two together, hoarse with excitement.
+  voice_level: 2.0
+  pause_after: 0.3
+  look: Крупно. Ведущий с мохнатым микрофоном влезает между телефонами, волосы дыбом. Он смотрит то на Ли Яо, то на медаль на земле.
+  sfx:
+  - sound: arena crowd roars
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: li_yao
+  text: Вот твоё место, герой.
+  voice_direct: No anger, a bit bored, returns an old debt.
+  look: Крупно. Ли Яо вешает медаль Хэлиану на ухо. Хэлиан так и стоит на коленях с открытым ртом.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: место
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: gate
+  speaker: director
+  text: Не снимать! Выключите телефоны!
+  voice_direct: Runs, wheezes, panics about the statistics.
+  voice_level: 2.0
+  look: Общий. Директор скатывается по ступеням, держит парик двумя руками. Телефонов становится вдвое больше.
+  sfx:
+  - sound: camera shutters and flashes
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: Видел, дед? Это я сам.
+  voice_direct: Very quiet, to the empty place behind his shoulder, proud and lonely.
+  voice_level: -2.0
+  pause_after: 1.2
+  look: Общий, со спины. Ли Яо один уходит по улице вправо, палка стучит по камню. Рядом с ним только его тень.
+  sfx:
+  - sound: wooden stick taps on stone, slow
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: locker
+  speaker: helian
+  text: Мусор… Он же мусор…
+  voice_direct: Alone, sobs through clenched teeth.
+  voice_level: -3.0
+  look: Общий. Вечер. Пустая раздевалка, одна лампа. Хэлиан сидит на лавке, дует на палец и плачет. На экране телефона рядом он стоит на коленях, снова
+    и снова.
+  sfx:
+  - sound: water drops in an empty locker room
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: locker
+  text: Помните, одна бабочка улетела?
+  voice_direct: A storyteller's whisper, a chill.
+  voice_level: -1.0
+  look: 'Деталь: из-под белого воротника Хэлиана медленно выползает голубая бабочка, складывает крылья и уходит под кожу на шее.'
+  sfx:
+  - sound: one tiny pair of wings, a single chime
+    at:
+      word: бабочка
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: locker
+  speaker: master
+  text: Тьфу. Слабак.
+  voice_direct: Right behind the ear, disgusted, tired, the very same voice.
+  voice_level: -1.0
+  look: Крупно. Хэлиан застывает с пальцем у рта. По шкафчикам за ним проходит голубая тень.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: locker
+  speaker: helian
+  text: Кто здесь?!
+  voice_direct: Jumps up, the same fear as another boy had once.
+  voice_level: 1.0
+  look: Общий. Хэлиан крутится на месте, шкафчики хлопают. Вокруг никого.
+  sfx:
+  - sound: quick turn on wet ground, three steps
+    at: 0.05
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: locker
+  speaker: master
+  text: Не вертись. Я внутри.
+  voice_direct: Amused and lazy, slowly, with relish; exactly as in the first episode.
+  pause_after: 0.5
+  look: 'Двое, композиция первой серии: слева огромный голубой призрак деда, справа Хэлиан с поднятыми ладонями. Звук обрывается.'
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 9.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: внутри
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: locker
+  speaker: master
+  text: Поторгуемся в следующей серии.
+  voice_direct: Purrs, rubs his hands, an old merchant who has found a rich fool.
+  look: Крупно. Лицо Хэлиана в зеркале раздевалки. Правый глаз у него загорается голубым. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

@@ -1,0 +1,313 @@
+# Серия 28 «Мы знакомы?». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep28
+title: Мы знакомы?
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '1'
+- '0'
+- '90'
+season:
+  day: '1'
+  top_line: Мертвец забыл его. И хочет его тело
+  corner: ладонь, под ней «ОСТАЛСЯ 1 ДЕНЬ», четыре серых пальца; в конце «ОСТАЛОСЬ 0 ДНЕЙ»
+  cover_scene: 7
+  new_art:
+  - чёрная ладонь в кипящей луже
+  - чернота до шеи под шёлковой пижамой
+  - крыша с табло внизу
+  - рука, примотанная к ремню
+  caption: Он жил у меня в голове. И забыл, как меня зовут
+  est_sec: 61
+scenes:
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Лица не помню. А руку помню.
+  voice_direct: Lights up, a craftsman who has found his old tool.
+  look: Крупно. Фигура в белой пижаме, лицо Хэлиана, голубые глаза, вертит в чёрных пальцах правую руку Ли Яо, как старый молоток. На слове «руку» рука
+    сама сжимается в кулак и вспыхивает голубым.
+  sfx:
+  - sound: electric arcs crackle around a fist
+    at:
+      word: руку
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Я тебе что, лошадь?
+  voice_direct: Lost, almost laughs, hurt under it.
+  pause_after: 0.6
+  look: Общий. Под мостом. Слева Ли Яо сидит в пыли, справа фигура в белой пижаме обходит его кругом, руки за спиной, как лошадь на рынке. На стене за ними
+    вмятина в форме ладони.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Дед, я Ли Яо! Табуретка! Консервы! Ну?!
+  voice_direct: Throws words at him one by one like ropes.
+  voice_level: 1.0
+  look: Крупно. Ли Яо снизу вверх заглядывает ему в глаза.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Табуретка?..
+  voice_direct: Something moves deep inside, a crack in the voice, then pain.
+  voice_level: -1.0
+  pause_after: 0.7
+  look: Крупно. Призрак внутри силуэта Хэлиана хватается за грудь. В ней дыра с рваными краями, из неё вылетает одна серая бабочка.
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Вот! Вот! Возвращайся ко мне!
+  voice_direct: Sees it, jumps up, hope.
+  look: Двое. Ли Яо вскакивает и хватает его за рукав, рукав дымится.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: В слабого? Сгоришь, как этот.
+  voice_direct: Cold again, the crack is closed; states a fact.
+  look: 'Средний. Он расстёгивает ворот пижамы: чернота поднялась уже до самой шеи.'
+  sfx:
+  - sound: steam hisses on hot skin
+    at:
+      word: Сгоришь
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Смотри.
+  voice_direct: Simple, tired.
+  pause_after: 0.9
+  look: Деталь, главный кадр. Чёрная ладонь опускается в лужу под мостом. Вода вскипает вся разом, белый пар закрывает кадр, со дна всплывают пузыри.
+  sfx:
+  - sound: puddle boils in one second, loud hiss
+    at:
+      word: Смотри
+      edge: end
+      shift: -0.05
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Завтра экзамен. Наберёшь девяносто — заберу тело.
+  voice_direct: Business again, a contract, no feeling.
+  talk: true
+  look: Двое сквозь пар. На стене за ними афиша «ЭКЗАМЕН».
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: А не наберу?
+  voice_direct: Quiet, already knows.
+  voice_level: -1.0
+  talk: true
+  look: Крупно. Ли Яо, пар оседает на лице.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Завтра ночью сгорим. Я и этот.
+  voice_direct: No fear, only tiredness, taps on the borrowed chest.
+  voice_level: -1.0
+  look: Крупно. На слове «этот» чёрный палец стучит по собственной груди, по вышитому гербу. Из-под ворота вьётся дым.
+  sfx:
+  - sound: hologram electronic hum, soft and steady
+    at:
+      word: сгорим
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: helian
+  text: Ли Яо… помоги…
+  voice_direct: 'The boy breaks through for one second with his own voice: hoarse, no pride left.'
+  voice_level: -1.0
+  pause_after: 1.0
+  cuts: 1
+  look: 'Крупно. Голубой свет гаснет, на нас смотрит настоящий Хэлиан, испуганный, со слезами. Второй кадр: веки падают и поднимаются, глаза снова голубые.'
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    at:
+      word: помоги
+      edge: end
+      shift: 0.4
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Хэлиан! Ты там?!
+  voice_direct: Shouts into the empty blue eyes, shakes him.
+  voice_level: 1.0
+  look: Двое. Ли Яо трясёт его за плечи, но на него снова смотрит старик.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Не опаздывай, мальчик.
+  voice_direct: Indifferent, over the shoulder.
+  pause_after: 1.3
+  cuts: 1
+  look: 'Общий. Он уходит вдоль опоры, и его ладонь сама ложится в огромную вмятину. Второй кадр, вспышка на полсекунды: серия 1, голубая рука бьёт в эту
+    опору. Он отдёргивает ладонь и смотрит на неё.'
+  sfx:
+  - sound: slow footsteps on gravel, then a stop
+    at:
+      word: мальчик
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: Провали экзамен. Будешь жить.
+  voice_direct: Firm, angry because she is afraid for him.
+  look: Средний. Ночь, крыша, внизу огни площади. Дин Линдан приматывает правую руку Ли Яо к ремню и тянет узел, упёршись коленом ему в бок.
+  sfx:
+  - sound: leather belt pulled tight, buckle clicks
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: А они сгорят.
+  voice_direct: Simple, almost guilty.
+  pause_after: 0.5
+  talk: true
+  look: Крупно. Ли Яо смотрит вниз, на огни.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: Твой враг и дед, который тебя забыл!
+  voice_direct: Cannot believe it, throws her hands up.
+  voice_level: 1.0
+  talk: true
+  look: Крупно. Дин Линдан разводит руками, волосы треплет ветер.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: Ага. Они.
+  voice_direct: Shrugs, a crooked smile, decided long ago.
+  pause_after: 0.6
+  look: Двое на краю крыши, ветер. Дин Линдан вздыхает, садится рядом и суёт ему половину куриной ножки.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: У меня в голове есть одна дверь.
+  voice_direct: Lowers the voice, goosebumps.
+  voice_level: -1.0
+  look: Коридор, железная дверь, щель белого света, в щели две тени от ног. Два белых пальца на ржавом железе, те самые, из серии 5.
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    at:
+      word: дверь
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: Если завтра скажу, что я — это я, не верь.
+  voice_direct: Serious, looks her in the eyes, asks for the most important thing.
+  look: Крупно. Ли Яо, половина лица в тени.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: А как я пойму?
+  voice_direct: Quiet, frightened for the first time.
+  voice_level: -1.0
+  talk: true
+  look: Крупно. Дин Линдан перестаёт жевать.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: Придумай.
+  voice_direct: One warm word, trusts her completely.
+  voice_level: -1.0
+  pause_after: 1.4
+  look: 'Общий, с крыши вниз: огромное табло на площади, часы бьют полночь, цифра 1 падает, встаёт 0. На последнем ударе звук обрывается.'
+  sfx:
+  - sound: big clock strikes midnight, three heavy strokes
+    at:
+      word: Придумай
+    level: 8.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Придумай
+      edge: end
+      shift: 0.6
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: Придумаю. Ты только доживи до следующей серии.
+  voice_direct: Warm and firm, a small brave smile, the voice trembles on «доживи».
+  look: Крупно. Дин Линдан смотрит на косточку от курицы в руке. В глазах загорается хитрая искра. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 12.0
+  visual:
+    template: kino
+    params: {}

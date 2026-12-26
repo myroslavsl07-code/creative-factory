@@ -1,0 +1,425 @@
+# Серия 10 «Глаз». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep10
+title: Глаз
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '61'
+- '3'
+- '4'
+season:
+  day: '61'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛСЯ 61 ДЕНЬ», три чёрных пальца, после сцены 12 четыре
+  cover_scene: 15
+  new_art:
+  - мир глазом мертвеца, чёрный, с ледяными белыми трещинами в людях
+  - глаза, моргающие по очереди
+  - рука, которая держит Хэлиана за воротник
+  caption: Глаз видит, куда бить. А лиц больше не видит
+  est_sec: 66
+scenes:
+- kind: screen
+  place: stairs
+  text: На нём было полтонны. Было.
+  voice_direct: Low, quick, with a smile of someone who knows what comes next.
+  look: 'Общий. Трое громил у дыры в полу разом бьют Ли Яо. Кулаки проходят сквозь пыль: он уже стоит по другую сторону дыры, руки в карманах, от него до
+    них висит дорожка пыли.'
+  sfx:
+  - sound: angry gust with a deep thump
+    at:
+      word: полтонны
+      edge: end
+      shift: 0.15
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: thug
+  text: Где он?!
+  voice_direct: Spins around, scared, short.
+  voice_level: 1.0
+  pause_after: 0.6
+  look: 'Средний. Трое стоят спина к спине и озираются. Крупнее всего по центру, между их плеч, голова Ли Яо: он тоже озирается вместе с ними.'
+  sfx:
+  - sound: quick turn on wet ground, three steps
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Я тут.
+  voice_direct: Helpful, friendly, right between them.
+  pause_after: 0.7
+  cuts: 1
+  look: 'Крупно. Улыбка Ли Яо. На слове «тут» белая вспышка. Потом общий: трое лежат на трёх разных ступеньках одинаково, звездой.'
+  sfx:
+  - sound: heavy comic slap punch hit
+    at:
+      word: тут
+      edge: end
+      shift: 0.05
+    level: 8.0
+  - sound: three heavy bodies fall one after another, comic
+    at:
+      word: тут
+      edge: end
+      shift: 0.3
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Неплохо, Ли Яо. Для мусора.
+  voice_direct: Lazy applause in the voice, a pause, then icy.
+  look: Общий, снизу вверх. Хэлиан справа спускается по лестнице и медленно хлопает в ладоши. Билет торчит у него между пальцев.
+  sfx:
+  - sound: slow lonely handclaps in a big hall
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Билет. Или добавлю.
+  voice_direct: Calm, almost friendly, shakes out his fist.
+  pause_after: 0.7
+  cuts: 1
+  look: 'Общий. Ли Яо слева бьёт первым: голубой кулак, белая вспышка, Хэлиан справа отъезжает на метр. Второй кадр, крупно: Хэлиан стряхивает пылинку с
+    плеча и улыбается.'
+  sfx:
+  - sound: huge hit turns into ringing glass and light
+    at:
+      word: добавлю
+      edge: end
+      shift: -0.05
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Щекотно.
+  voice_direct: Quiet, sincerely bored, one word.
+  voice_level: -1.0
+  look: Двое. Хэлиан справа перехватывает руку Ли Яо и отшвыривает его через всю лестницу, как пальто.
+  sfx:
+  - sound: dark whoosh and a heavy drop
+    at:
+      word: Щекотно
+      edge: end
+      shift: -0.05
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Твой старик со свалки сдох. Как крыса.
+  voice_direct: Soft, precise, looks for the place that hurts and finds it.
+  look: Крупно. Ли Яо стоит на четвереньках у подножия лестницы. Хэлиан наклоняется к самому его лицу и говорит почти ласково.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: крыса
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: dump
+  speaker: old_man
+  text: Держи, сынок. Теперь они твои.
+  voice_direct: Old, warm, short of breath; gives away a thing he will not need any more.
+  voice_level: -2.0
+  pause_after: 1.3
+  cuts: 1
+  look: 'Вся сцена в памяти, общий. Багровый закат над свалкой, тот же ящик, что в серии 5. Старый мастер в фартуке, с усами и без бороды, снимает со своего
+    лба красные гогглы и надевает их маленькому Ли Яо. Второй кадр: ящик пустой, рядом стоит один мальчик в этих гогглах.'
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Повтори.
+  voice_direct: Almost no voice, the smile is gone.
+  voice_level: -3.0
+  look: Крупно. Лицо Ли Яо сегодня, на лбу те же красные гогглы. Он не моргает.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at: 0.2
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Как. Крыса.
+  voice_direct: Says each word separately, enjoys them.
+  look: Крупно. Улыбка Хэлиана во весь кадр.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Дед. Покажи, куда бить. Забирай глаз.
+  voice_direct: Flat, cold, no bargaining at all; scary because he is so calm.
+  voice_level: -1.0
+  look: Крупно. Ли Яо медленно встаёт, волосы закрывают лицо, видно только рот.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Я же ещё не предлагал…
+  voice_direct: Taken aback, almost uneasy, the shopkeeper whose goods were bought before he opened.
+  talk: true
+  look: 'Двое. Призрак деда за плечом с поднятым пальцем: он как раз собирался начать речь.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: Глаз мой. Остался один палец.
+  voice_direct: Slow and quiet, today without joy.
+  voice_level: -1.0
+  look: 'Деталь: ладонь с числом 61. На слове «мой» чернеет безымянный. Белым остаётся только мизинец, он дрожит.'
+  sfx:
+  - sound: a finger turns to black stone, dull thud and a thin glass ring
+    at:
+      word: мой
+    level: 8.0
+  visual:
+    template: kino
+    shot: palm
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Ай! Холодно!
+  voice_direct: Hisses, covers the eye, like ice pressed to the face.
+  voice_level: 1.0
+  look: Крупно. Ли Яо зажимает правый глаз ладонью. Между пальцами пробивается ледяной белый свет, на ресницах иней.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Лиц больше нет. Одни трещины.
+  voice_direct: Whispers, half in awe, half in horror.
+  look: Глазом мертвеца, главный кадр. Всё чёрное. На месте Хэлиана силуэт без лица, внутри него ветвятся ледяные белые трещины, самые яркие в плече, в
+    колене и под рёбрами.
+  sfx:
+  - sound: glass ice slowly cracks, thin ringing
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Справа. Слева. Теперь ногой.
+  voice_direct: Names every blow a moment before it comes, bored, like reading a menu.
+  pause_after: 0.5
+  look: 'Общий, тот же чёрный мир. Крупнее всего светящийся силуэт, он бьёт три раза, по удару на каждое слово: справа, слева, ногой. Каждый раз Ли Яо отклоняется
+    на волосок раньше.'
+  sfx:
+  - sound: three fast punches cut the air, one after another
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Да стой ты на месте!
+  voice_direct: Out of breath, loses the royal manner, swings wildly.
+  voice_level: 1.0
+  look: Обычный мир, общий. Хэлиан бьёт изо всех сил и пробивает кулаком стену. Ли Яо стоит у него за спиной и ждёт, когда он вытащит руку.
+  sfx:
+  - sound: fist breaks a stone pillar, heavy blast, rubble
+    at:
+      word: месте
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Плечо.
+  voice_direct: One calm word, a doctor points at the X-ray.
+  pause_after: 0.4
+  look: Крупно, снова чёрный мир. Левый палец Ли Яо легонько тычет в самую яркую трещину на плече силуэта. Белая вспышка.
+  sfx:
+  - sound: one light touch, a tiny glass click, then silence
+    at:
+      word: Плечо
+      edge: end
+      shift: -0.05
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: А это моё.
+  voice_direct: Light, passing by, a pickpocket's politeness.
+  look: Обычный мир, средний. Рука Хэлиана повисла, как верёвка. Белый билет сам выпадает из пальцев в левую ладонь Ли Яо.
+  sfx:
+  - sound: paper pulled from fingers, light whoosh, comic
+    at:
+      word: моё
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Что у тебя с глазами?!
+  voice_direct: For the first time afraid, the king's voice cracks like a boy's.
+  voice_level: 1.0
+  pause_after: 0.4
+  look: Крупно, лицо Ли Яо во весь кадр, прямо на нас. Моргает сначала правый глаз, ледяной, потом левый, карий. Голос Хэлиана из-за кадра.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Всё! Дед, домой!
+  voice_direct: Out of breath, happy, turns to leave, the kid is back.
+  voice_level: 1.0
+  look: Общий. Ли Яо с билетом в левой руке радостно шагает влево, к выходу. На третьем шаге его дёргает назад, как собаку на поводке.
+  sfx:
+  - sound: bright hopeful chord swell
+    level: 11.0
+  - sound: sudden stop, cloth stretched tight
+    at:
+      word: домой
+      edge: end
+      shift: 0.05
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Дед?.. Я не просил!
+  voice_direct: Still smiling, does not understand yet, the smile breaks on «не просил».
+  look: Общий. Ли Яо слева тянется к выходу, а его правая рука осталась позади, вытянута до предела и держит Хэлиана справа за воротник.
+  sfx:
+  - sound: electric arcs crackle around a fist
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Он бы тебя добил.
+  voice_direct: Dead calm, no games, a sentence that was signed long ago.
+  voice_level: -1.0
+  look: Крупно. Призрак деда смотрит не на Ли Яо, а на Хэлиана. Глаза у деда светятся белым.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Хватит! Отпусти его!
+  voice_direct: Shouts, tugs at his own arm, real fear.
+  voice_level: 2.0
+  look: Общий. Голубая рука поднимает Хэлиана по стене вверх. Его ботинки отрываются от пола. Ли Яо левой рукой висит на собственной правой.
+  sfx:
+  - sound: shoes drag over wet stones, faster and faster
+    level: 11.0
+  - sound: stone wall cracks slowly
+    at:
+      word: его
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Четыре куска из пяти. Я уже не спрашиваю.
+  voice_direct: Quiet, no threat, just informs him of the new rules.
+  voice_level: -1.0
+  look: 'Деталь: чёрные пальцы сжимают воротник, пуговица отлетает и скачет по ступеням.'
+  sfx:
+  - sound: a button falls and bounces on stone stairs
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Она меня не слышит…
+  voice_direct: Whispers to himself, understands it only now.
+  voice_level: -3.0
+  pause_after: 0.4
+  look: Крупно. Ли Яо смотрит на свою руку, как на чужую. Один глаз испуганный, другой, правый, спокойный и ледяной. На слове «слышит» звук обрывается.
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 10.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: слышит
+      edge: end
+      shift: -0.1
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Отвернись. До следующей серии.
+  voice_direct: Dead calm, cold, over the shoulder, almost caring; terrifying.
+  voice_level: -1.0
+  look: 'Общий, снизу. На всю стену тень: старик держит на вытянутой руке человека. Под тенью маленький Ли Яо. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

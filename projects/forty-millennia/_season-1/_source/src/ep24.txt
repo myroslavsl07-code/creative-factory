@@ -1,0 +1,110 @@
+title: Вор
+day: ночь на 29
+facts: 30, 29, 5
+icon: серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛОСЬ 30 ДНЕЙ», в полночь «ОСТАЛОСЬ 29 ДНЕЙ»
+new: Хэлиан в шёлковой пижаме с голубым глазом; маленький Хэлиан внутри силуэта; пять прожжённых следов на одеяле
+caption: Самый богатый парень города лезет к бедняку за консервами
+# room
+narrator | Богач лезет в окно к бедняку. Воровать.
+d Delighted gossip, a comic stop before «Воровать».
+l Общий, главный кадр. Ночь, окно трущобы. Через подоконник с улицы, пыхтя, перелезает Хэлиан в белой шёлковой пижаме с вышитым гербом, босой, руки пустые. Справа на матрасе спит Ли Яо, рядом на столе банка консервов.
+*cover
+s window frame squeaks, silk rustles, comic | | 9
+helian -4 | Опять сюда?! Зачем?! Там грязно!
+d Tiny, muffled, hysterical aristocrat, from inside a glass jar.
+l Средний. Внутри голубого силуэта Хэлиана маленький Хэлиан в такой же пижаме колотит кулаками в стенку. Глаза у большого светятся голубым.
+s muffled fists beat on thick glass | | 11
+master | Не знаю. Ноги сами ведут.
+d Honest, puzzled, whispers with a full mouth.
+l Крупно. Лицо Хэлиана с усмешкой старика. Он сам удивлённо смотрит на свои босые ноги.
+narrator | Он обошёл все ловушки. Не глядя.
+d Low, intrigued, something does not add up.
+l Общий. По всей комнате натянуты нитки с пустыми банками. Мертвец в теле Хэлиана ныряет под одну, перешагивает другую и сам себе удивляется.
+s HUM | | 14
+master | О-о! Вот это еда!
+d Bliss, groans with pleasure.
+l Средний. Чёрный палец легко, как масло, вскрывает банку. Он ест руками, жмурится, капает на шёлк.
+s can opened with one finger, happy eating, comic | | 9
+helian -4 | Это же собачья тушёнка!
+d Small voice, close to tears.
+l Крупно. Маленький Хэлиан сползает по стенке силуэта.
+T
+master | У тебя дома одни улитки.
+d Reproach of a hungry pensioner.
+l Крупно. Он облизывает палец и плющит пустую банку ладонью в ровную монету.
+s one can crushed flat in one blow, coin rings and rolls | улитки | 10
+# rails
+narrator | Он забыл почти всё. Кроме тушёнки.
+d Quiet and sad, then a dry little smile on the last words.
+l Вспышка памяти с дырами: рельсы из первой серии, дед раскинул руки. Картинка рвётся, как старая бумага, из дыр вылетают серые бабочки.
+s PAGE | | 11
+# room
+master -1 | Тихо. Кто рычит?
+d Alert at once, a hunter's whisper.
+l Общий. В темноте у стола загораются два красных камня на рукояти. Меч Малыш Чёрный поднимается.
+s small metal dog growls, blade vibrates | | 9
+narrator | На Хэлиана меч всегда рычал.
+d Low, keeps the tension.
+l Крупно. Меч скользит по полу к босым ногам, нюхает их. Пауза. И вдруг виляет рукоятью так, что стучит по полу.
+p 0.4
+s metal tail wags and knocks on the floor, comic | рычал>+0.2 | 9
+master | А ты чего? Мы знакомы?
+d Taken aback, softens, scratches it behind the guard.
+l Средний. Хэлиан сидит на корточках и чешет меч за гардой. Меч валится на спину.
+p 0.4
+s HOPE | | 14
+helian -4 | Уходим! Он сейчас проснётся!
+d Panicked squeak from inside.
+l Общий. На матрасе Ли Яо ворочается, правая рука падает на пол, ладонью вверх, прямо к ногам гостя.
+s mattress springs creak | | 10
+master -1 | Рука… моя.
+d Slow, recognises a thing, not a person.
+l Деталь: на полу серая ладонь Ли Яо. Рядом с ней медленно опускается чёрная ладонь Хэлиана. Они одинаковые, как две половины одной вещи.
+p 1.2
+s HEART | моя | 9
+master -1 | А мальчишка чей?
+d Quiet, sincerely tries to remember, frowns.
+l Крупно. Лицо старика в чужом лице наклоняется над спящим. Голубой свет глаз ложится Ли Яо на щёку.
+T
+helian -3 | Это Ли Яо. Мусор! Просто мусор!
+d Too quick, jealous, frightened that he will remember.
+l Крупно. Маленький Хэлиан упёрся ладонями изнутри, закрывая ему обзор.
+p 0.3
+T
+master | Мёрзнет.
+d Notes it, puzzled by his own voice.
+l Общий. Из открытого окна летит снег. Ли Яо во сне сворачивается в клубок. Одеяло сползло.
+p 0.5
+s cold night wind moves a curtain | | 11
+helian -3 | Ты что… укрываешь его?!
+d Shocked to the bottom of the soul, forgets to whisper.
+l Общий. Большие чёрные руки очень осторожно, двумя пальцами, поправляют на Ли Яо одеяло. Ткань под пальцами дымится.
+s blanket cloth moved gently, soft hiss of burning | | 10
+master | Дует же.
+d Grumpy, defends himself, as simple as that.
+l Крупно. Он закрывает спящего от снега плечом. Чернота у него выползла из-под шёлкового рукава выше запястья, от неё идёт пар.
+p 0.4
+T
+narrator -1 | Это тело сгорит через месяц.
+d Quiet, the bill is coming.
+l Деталь: чёрная ладонь дымится. На ней число 30 и слово «ДНЕЙ». Число меняется на 29.
+s water drop hisses on hot metal | | 9
+master -1 | Пойду я. Что-то жжёт.
+d Tired, an old man rubs his chest.
+l Общий. Он уже на подоконнике, одна нога на улице, в зубах новая банка. Меч тянет его за штанину.
+s silk tears a little, comic | | 12
+li_yao -5 | Дед… закрой окно…
+d Mumbles in his sleep, grumpy, homely.
+l Средний. Ли Яо спит, отворачивается к стене и натягивает одеяло на голову.
+p 0.7
+master -2 | Как он меня назвал?
+d Freezes, very quiet, something hurts and he does not know what.
+l Крупно. Старик в окне медленно оборачивается, банка выпадает изо рта. Звук обрывается.
+p 1.0
+s metal can falls and rolls | 0.05 | 11
+s HIT | назвал | 8 | stop
+# street
+li_yao -5 | Отстань… В следующей серии…
+d Sleep-talking, grumpy, homely, waves away a grandfather who wakes him too early.
+l Общий, с улицы. Освещённое окно, в нём неподвижная белая фигура смотрит на спящего. Идёт снег. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s MUSICBOX | | 11

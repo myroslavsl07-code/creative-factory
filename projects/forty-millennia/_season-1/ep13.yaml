@@ -1,0 +1,324 @@
+# Серия 13 «Лавка». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep13
+title: Лавка
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '58'
+- '40'
+- '20'
+- '90'
+- '10'
+season:
+  day: '58'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 58 ДНЕЙ», четыре чёрных пальца
+  cover_scene: 3
+  new_art:
+  - кузница под деревом с объявлением и вывеской
+  - ржавый туман
+  - очередь охотников
+  - Чжэн на кассе
+  - мертвец у наковальни
+  - пульт с одной кнопкой
+  caption: За его голову дают университет. А он открыл лавку
+  est_sec: 60
+scenes:
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Ремонт — сорок баллов.
+  voice_direct: Bored shopkeeper, does not look up from his work.
+  look: Общий. Слева из кустов на Ли Яо в прыжке летит охотник с занесённым мечом. Ли Яо справа, спиной к нему, стучит по наковальне. На слове «сорок» меч
+    рассыпается в воздухе ржавой пылью, охотник приземляется с одной рукояткой.
+  sfx:
+  - sound: attack scream breaks off, metal turns to sand
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: gang
+  text: А… можно в долг?
+  voice_direct: The attack is over, ashamed, small voice.
+  look: Средний. Охотник разглядывает голую рукоятку, потом Ли Яо.
+  sfx:
+  - sound: cricket chirps once, comic
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  text: За его голову дают университет. А он открыл лавку.
+  voice_direct: Amused, quick, a dry stop before the second phrase.
+  look: Общий, главный кадр. Гигантское дерево, под ним наковальня и горн с голубым огнём. Над лавкой прозрачный голубой купол Чжэна, рыжий туман упирается
+    в него снаружи. На стволе объявление с портретом Ли Яо и словом «НАГРАДА», под ним его же вывеска «РЕМОНТ». К лавке хвостом тянется очередь охотников.
+  sfx:
+  - sound: busy forge, hammer rings, a queue murmurs
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: lagoon
+  speaker: gang
+  text: Держи его! Ой… Мой меч!
+  voice_direct: A chase that ends in a pitiful squeak.
+  voice_level: 1.0
+  pause_after: 0.9
+  look: Общий, плашка «ВЧЕРА». Берег из прошлой серии. Мокрая толпа с мечами бросается на Ли Яо и Чжэна. Её накрывает рыжий туман, и мечи у всех на бегу
+    рассыпаются.
+  sfx:
+  - sound: metal rusts and crumbles, crackling
+    at:
+      word: Ой
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: lagoon
+  text: Туман тут ест железо. А чинить больше не у кого.
+  voice_direct: Explains the trick, conspiratorial.
+  pause_after: 0.5
+  look: 'Средний. Все стоят с обломками. Ли Яо, пойманный за шиворот тремя руками, медленно поднимает палец: у него идея.'
+  sfx:
+  - sound: bright hopeful chord swell
+    at:
+      word: чинить
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: thug
+  text: Сначала меч. Потом я тебя сдам, Ли Яо.
+  voice_direct: Honest and gloomy, a man with a plan.
+  talk: true
+  look: Двое. Громила слева кладёт на наковальню ржавый двуручник, Ли Яо справа надевает фартук.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Договорились. Следующий!
+  voice_direct: Cheerful, brisk, already looks behind him.
+  look: Общий. Из очереди выскакивает парень с верёвкой и бросается на Ли Яо.
+  sfx:
+  - sound: hurried running steps, rope swishes
+    at:
+      word: Следующий
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: gang
+  text: Куда без очереди?!
+  voice_direct: The fury of a queue, many-voiced anger in one voice.
+  voice_level: 1.0
+  pause_after: 0.4
+  look: Общий. Белая вспышка. Орёт первый в очереди, здоровяк с номерком на лбу, вся очередь стоит ровно, как стояла. Нахал молча висит на ветке, связанный
+    собственной верёвкой.
+  sfx:
+  - sound: heavy comic slap punch hit
+    at:
+      word: очереди
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: hill
+  speaker: helian
+  text: Почему они стоят в очереди?!
+  voice_direct: The king loses his mind, screams at the binoculars.
+  voice_level: 2.0
+  look: Общий. Далёкий зелёный холм со штабом. Хэлиан с биноклем у глаз, вокруг вытянулась свита. В круглых стёклах видно лавку и аккуратную очередь.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: очереди
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Чжэн, а ты почему меня не сдал?
+  voice_direct: Quiet, curious, hammering.
+  voice_level: -1.0
+  talk: true
+  look: Двое. Ли Яо стучит, за соседним пнём Чжэн в фиолетовом халате пересчитывает светящиеся баллы на счётах.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: zheng
+  text: Сдать тебя можно один раз.
+  voice_direct: Sleepy patience, explains the times table.
+  look: Крупно. Чжэн щёлкает костяшкой, не поднимая глаз.
+  sfx:
+  - sound: abacus bead clicks
+    at:
+      word: раз
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: zheng
+  text: А двадцать процентов — с каждого.
+  voice_direct: Tender, in love with the number.
+  look: Общий, сверху. Очередь уходит в джунгли и не кончается. Над каждым охотником всплывает голубая цифра 40.
+  sfx:
+  - sound: cash register rings, comic
+    at:
+      word: каждого
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: master
+  text: Халтура! Дай сюда!
+  voice_direct: Cannot stand it any more, an outraged master, bossy and alive.
+  voice_level: 1.0
+  look: Средний. Правая рука вспыхивает голубым и отбирает молот у левой. Призрак деда закатывает рукава.
+  sfx:
+  - sound: knuckles crack, electric snap of a fist
+    level: 11.0
+  - sound: hologram power up, rising electronic tone
+    at:
+      word: Дай
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: master
+  text: Сорок тысяч лет не ковал…
+  voice_direct: Quiet, happy, afraid to frighten it away.
+  look: Общий. Под деревом полумрак, светит только горн, голубые искры фонтаном. Крупнее всего призрак деда у наковальни, руки по локоть в огне, он молодеет
+    от каждого удара. Очередь смотрит, открыв рты.
+  sfx:
+  - sound: master's hammer rings like a slow melody, sparks
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Дед. Ты улыбаешься.
+  voice_direct: Soft surprise, does not tease.
+  talk: true
+  look: Крупно. Лицо Ли Яо в голубых отсветах, смотрит на деда сбоку.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: master
+  text: Тебе показалось.
+  voice_direct: Instantly gruff, caught.
+  talk: true
+  look: Крупно. Дед торопливо делает строгое лицо. Борода всё равно улыбается.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  text: Правая чинила. А левая что-то прятала.
+  voice_direct: A secret shared in a whisper, slow.
+  voice_level: -1.0
+  look: 'Деталь: правая голубая рука кладёт готовый меч, а левая, обычная, под прилавком быстро засовывает в рукоять что-то маленькое и мигающее. Щелчок,
+    рукоять закрыта.'
+  sfx:
+  - sound: tiny device clicks into a metal hilt
+    at:
+      word: прятала
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: zheng
+  text: Девяносто мечей. Мы в первой десятке.
+  voice_direct: Counts and is surprised himself, stretches with pleasure.
+  look: 'Общий. Закат, багровый. В небе голограмма рейтинга, во всю ширину одна строка: «10. ЛИ ЯО». Чжэн лежит на мешке, из которого светятся баллы. Последний
+    охотник уходит вправо и машет починенным мечом.'
+  sfx:
+  - sound: bright hopeful chord swell
+    at:
+      word: десятке
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: master
+  text: Погоди. Ты вооружил всех, кто тебя ловит.
+  voice_direct: Slowly, a horrible thought arrives in the middle of the sentence.
+  look: Двое. Дед с молотом в руке застывает. За его спиной в джунглях один за другим поднимаются девяносто клинков.
+  sfx:
+  - sound: ninety blades are raised in the dark, cold metal whisper
+    at:
+      word: вооружил
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: master
+  text: Ты идиот?
+  voice_direct: Sincerely wants to know, very quiet.
+  voice_level: -1.0
+  look: Крупно. Лицо деда вплотную к лицу Ли Яо.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Дед. Я же со свалки.
+  voice_direct: Smiles, slow, proud, the trick is finished.
+  pause_after: 0.4
+  look: Крупно. Ли Яо ухмыляется и левой рукой поднимает к лицу самодельный пульт. На нём одна кнопка. На слове «свалки» она загорается голубым, и звук
+    обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: свалки
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: forge
+  speaker: li_yao
+  text: Кнопку нажму в следующей серии.
+  voice_direct: Light, wicked, enjoys the wait.
+  look: Общий. Тёмные джунгли. В девяноста рукоятях разом зажигаются девяносто крошечных голубых огоньков. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: ninety tiny electronic beeps answer one by one
+    level: 10.0
+  visual:
+    template: kino
+    params: {}

@@ -1,0 +1,377 @@
+# Серия 6 «Мертвец гуглит себя». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep06
+title: Мертвец гуглит себя
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '96'
+- 10 000
+- '100'
+season:
+  day: '96'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 96 ДНЕЙ», чёрные большой и указательный
+  cover_scene: 18
+  new_art:
+  - телефон крупно с рекламой игры, отзывом, эфиром и поиском
+  - гид, ребёнок, туристы у горы
+  - древняя машина под ливнем и десять тысяч человек на коленях
+  - пустой мокрый плащ
+  caption: Мертвец впервые вышел в интернет
+  est_sec: 66
+scenes:
+- kind: screen
+  place: room
+  text: Мертвец впервые вышел в интернет.
+  voice_direct: Deadpan news of the century, quick, a smile on «интернет».
+  look: Средний. Крупнее всего треснутый телефон на столе, на нём строка поиска. Рядом красный клоунский нос и четыре мятые бумажки с ринга. Чёрный указательный
+    палец правой руки сам тычет в буквы. Ли Яо слева, с зубной щёткой во рту, смотрит на собственную руку и не вмешивается.
+  sfx:
+  - sound: fingertip taps on glass, quick
+    at: 0.1
+    level: 10.0
+  - sound: small electronic watch buzzing vibration
+    at:
+      word: интернет
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Ищу себя! Храмы! Статуи!
+  voice_direct: A star who opens his fan mail, proud, rubs his hands, savours «Храмы».
+  talk: true
+  look: Двое. Призрак деда справа расправил плечи и пригладил бороду, как перед портретом. На экране между ними запрос «великий мастер мечей», крутится
+    загрузка.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Еле удрали… Дед, кто там с моим лицом?
+  voice_direct: Still out of breath from last night, insistent, uneasy.
+  look: Крупно. Ли Яо вынимает щётку. На стене за ним свет экрана рисует силуэт железной двери со щелью внизу.
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    at:
+      word: лицом
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Потом, Ли Яо, потом. О! Нашёл!
+  voice_direct: Frightened and too quick on the first phrase, then a relieved delighted yelp.
+  look: Крупно. Дед отводит глаза. Палец торопливо жмёт на первую ссылку, экран загорается во весь кадр.
+  sfx:
+  - sound: hologram power up, rising electronic tone
+    at:
+      word: Нашёл
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Дед… это реклама игры.
+  voice_direct: Careful, tries to break the news gently.
+  look: 'Деталь, экран телефона. Мобильная игра: лысеющий карапуз с бородой мертвеца пляшет и машет мечом-зубочисткой. Мигает звезда «БЕСПЛАТНО».'
+  sfx:
+  - sound: cheap cheerful mobile game jingle
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Тебя дают всем. За регистрацию.
+  voice_direct: Reads from the screen, holds back laughter with all his strength.
+  look: Крупно. Лицо Ли Яо снизу подсвечено экраном, губы дрожат.
+  sfx:
+  - sound: cheap cheerful mobile game jingle
+    level: 15.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Бесплатно?! Меня?!
+  voice_direct: Thunder of an insulted god, first word stunned, second word explodes.
+  voice_level: 2.0
+  look: Крупно. Лицо деда во весь кадр. На слове «Меня» в комнате по очереди лопаются лампочки, тени прыгают.
+  sfx:
+  - sound: angry gust with a deep thump
+    level: 8.0
+  - sound: light bulbs pop one after another
+    at:
+      word: Меня
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: 'Тут отзыв: «Слабый. Удалил».'
+  voice_direct: Reads it word by word, cannot stop himself, shoulders shake.
+  look: 'Деталь: на экране отзыв с одной звездой из пяти.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Так. Сейчас я ему отвечу.
+  voice_direct: Dangerously calm, rolls up his sleeves.
+  look: 'Деталь. Правая рука Ли Яо в голубых разрядах молотит по экрану всеми пальцами. Растут огромные буквы: «САМ СЛАБЫЙ! САМ! САМ!»'
+  sfx:
+  - sound: furious typing on glass, sparks
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Стой! Ему три года!
+  voice_direct: Wrestles with his own arm, half laughing, half scared.
+  voice_level: 1.0
+  look: 'Средний. Ли Яо обеими ногами упёрся в стол и левой рукой оттаскивает правую от телефона. На экране фото автора отзыва: малыш с соской.'
+  sfx:
+  - sound: a table shakes, clothes tugged, comic struggle
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: О! Стрим с твоей могилы!
+  voice_direct: Changes the subject, sincerely surprised, points at the screen.
+  pause_after: 0.8
+  cuts: 1
+  look: 'Двое. На экране всплывает новое окно: туманная гора и подпись «ГРОБНИЦА ВЕЛИКОГО МАСТЕРА. ПРЯМОЙ ЭФИР». Ли Яо и дед наклоняются к телефону, щека
+    к щеке. Второй кадр: эфир раскрывается на весь экран, туман, гора, туристы в дождевиках.'
+  sfx:
+  - sound: hologram power up, rising electronic tone
+    at:
+      word: Стрим
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mountain
+  speaker: guide
+  text: Он построил машину, чтобы увидеть будущее!
+  voice_direct: Sugary professional joy, a memorised text, a bounce on «будущее».
+  look: Средний, картинка эфира с рамкой телефона. Гид в голубой форме машет флажком с тем же карапузом, за ней гора.
+  sfx:
+  - sound: small tourist crowd, camera clicks
+    level: 14.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mountain
+  speaker: child
+  text: И он увидел?
+  voice_direct: Simple, serious, really wants to know.
+  look: Средний. Мальчик лет семи обнимает плюшевый меч больше себя, смотрит снизу вверх.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mountain
+  speaker: guide
+  text: Нет! Включил, и погибли десять тысяч учеников!
+  voice_direct: The same happy smile, louder and even more cheerful, claps her hands on «погибли».
+  voice_level: 1.0
+  look: 'Средний. Гид улыбается ещё шире и на слове «погибли» разводит руками: бум. Мальчик перестаёт улыбаться.'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: погибли
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mountain
+  speaker: guide
+  text: А вон там лежит он сам! Фото по сто монет!
+  voice_direct: Bright and practical, points the way to the cash desk.
+  look: 'Общий. На слове «там» гид показывает флажком направо: под камнями видна каменная плита с выбитым силуэтом старика, к ней тянется очередь с телефонами.
+    Вспышки.'
+  sfx:
+  - sound: camera shutters and flashes
+    at:
+      word: сам
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Врут. Вот же я.
+  voice_direct: Snorts, waves it away, but a bit too quickly.
+  talk: true
+  look: Двое. Дед справа фыркает и отворачивается к окну. Ли Яо слева смотрит на него и не смеётся.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: А про учеников? Тоже врут?
+  voice_direct: Quiet, no jokes, the question he is afraid to ask.
+  voice_level: -2.0
+  talk: true
+  look: Крупно. Лицо Ли Яо, в глазах отражается экран с дождём.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: machine
+  speaker: master
+  text: Они просили не включать.
+  voice_direct: 'A different voice: old, empty, very quiet, no theatre at all, looks into the past.'
+  voice_level: -3.0
+  look: 'Общий, главный кадр. Ночь, ливень. Крупнее всего круглая машина в центре, высотой с дом, вся в голубых глифах. Перед ней на коленях десять тысяч
+    человек, спинами к нам, до самого горизонта. У рычага один стоит: мертвец, живой, волосы чёрные.'
+  sfx:
+  - sound: heavy rain on stone, thousands of voices whisper far away
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: machine
+  speaker: li_yao
+  text: А ты?
+  voice_direct: A whisper, already knows the answer.
+  voice_level: -3.0
+  pause_after: 0.3
+  look: Крупно. Рука мастера на рычаге, по пальцам течёт вода. За ней размыто лица учеников.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at: 0.1
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: machine
+  speaker: master
+  text: А я… включил.
+  voice_direct: 'The hardest word he has ever said: a long pause, then flat.'
+  voice_level: -3.0
+  pause_after: 3.2
+  cuts: 2
+  look: 'Тот же рычаг. На слове «включил» рука опускает его, белая вспышка. Второй кадр, тот же общий план: машина погасла, на камнях до горизонта лежат
+    пустые мокрые плащи, ни одного человека. Третий, крупно и дольше всех: один пустой плащ, на нём детская шапка, по ней стучит дождь.'
+  sfx:
+  - sound: heavy switch thrown, a huge machine starts
+    at:
+      word: включил
+    level: 8.0
+  - sound: huge hit turns into ringing glass and light
+    at:
+      word: включил
+      edge: end
+      shift: 0.15
+    level: 8.0
+    music_stop: true
+  - sound: single raindrops on wet cloth, empty silence
+    at:
+      word: включил
+      edge: end
+      shift: 1.2
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Хотел увидеть будущее? Смотри.
+  voice_direct: Tired and bitter, not cruel, turns the phone to him.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: 'Деталь: левая рука Ли Яо поворачивает телефон к зрителю. Там снова пляшет карапуз под звездой «БЕСПЛАТНО». В чёрном краю экрана отражается дед.
+    Он молчит.'
+  sfx:
+  - sound: cheap cheerful mobile game jingle
+    at:
+      word: Смотри
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  text: А ночью рука проснулась одна.
+  voice_direct: Lowers the voice, a scary story under the blanket.
+  look: Общий. Ночь. Ли Яо спит на матрасе. На подушке сам загорается телефон, голубой свет ложится ему на лицо. Чёрный палец ползёт к экрану, как паук.
+  sfx:
+  - sound: small electronic watch buzzing vibration
+    at:
+      word: проснулась
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Как… забрать тело… быстрее…
+  voice_direct: Whispers what he is typing, letter by letter, careful not to wake the boy, intent and cold.
+  voice_level: whisper
+  pause_after: 0.7
+  look: 'Деталь, экран. Строка поиска. Под чёрным пальцем по буквам появляется: «как забрать тело быстрее». Готовая строка стоит полсекунды, палец нажимает
+    «НАЙТИ», звук обрывается.'
+  sfx:
+  - sound: soft key clicks, one by one
+    level: 10.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: быстрее
+      edge: end
+      shift: 0.55
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: «Продолжение следует»? Тьфу!
+  voice_direct: Reads the words on the screen slowly, disappointed, then spits very quietly.
+  voice_level: whisper
+  look: Крупно. На экране вместо ответа большая надпись «ПРОДОЛЖЕНИЕ СЛЕДУЕТ». Рука с телефоном зависла над спящим Ли Яо и светит ему в закрытые глаза,
+    над ней щурится призрак деда.
+  sfx:
+  - sound: wrong answer buzzer, comic
+    at:
+      word: Тьфу
+      edge: end
+      shift: -0.1
+    level: 14.0
+  visual:
+    template: kino
+    params: {}

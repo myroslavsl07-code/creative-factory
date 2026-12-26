@@ -1,0 +1,350 @@
+# Серия 29 «Провали экзамен». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep29
+title: Провали экзамен
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '0'
+- '88'
+- '90'
+- '92'
+- '7'
+season:
+  day: '0'
+  top_line: Мертвец забыл его. И хочет его тело
+  corner: ладонь, под ней «ОСТАЛОСЬ 0 ДНЕЙ», четыре серых пальца
+  cover_scene: 14
+  new_art:
+  - экзаменационный зал
+  - дыра с кулак сквозь три стены
+  - сухая экзаменаторша в очках на цепочке
+  - зал с вылетевшей стеной
+  - площадь с табло во весь дом
+  - имена, съезжающие вниз
+  - директор в новом парике
+  - Хэлиан с улыбкой старика
+  caption: Сдаст — умрёт он. Провалит — умрут двое
+  est_sec: 61
+  note: Экзаменаторша говорит голосом guide, это не директриса с кружкой.
+scenes:
+- kind: screen
+  place: exam
+  text: Сдаст — умрёт он. Провалит — умрут двое.
+  voice_direct: Low, two blows of a hammer, no hurry.
+  look: Общий. Огромный пустой зал, ряды стульев. Крупнее всего новенький силомер, табличка «ЭКЗАМЕН». Перед ним Ли Яо, правая рука примотана к ремню, левый
+    кулак занесён.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: exam
+  speaker: li_yao
+  text: Дин Линдан меня убьёт.
+  voice_direct: Under his breath, a guilty little smile, he has already decided.
+  voice_level: -1.0
+  talk: true
+  look: Крупно. Ли Яо косится на узел, которым она привязала ему правую руку, и сжимает левый кулак.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: exam
+  text: И он ударил.
+  voice_direct: Lets the line fall and waits.
+  pause_after: 0.9
+  look: 'Общий. Белая вспышка. Потом тот же зал: силомер стоит целый, прибор молчит. Ли Яо дует на кулак. Тишина.'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: ударил
+      edge: end
+      shift: 0.05
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: exam
+  speaker: guide
+  text: Сломал. Итоги вечером, на площади.
+  voice_direct: Tired clerk, scribbles, does not look up.
+  look: Средний. Сухая экзаменаторша в очках на цепочке стучит по прибору карандашом. Стрелка отваливается и со звоном катится по полу.
+  sfx:
+  - sound: small metal part falls on the floor and rings, comic
+    at:
+      word: Сломал
+      edge: end
+      shift: 0.1
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: exam
+  speaker: li_yao
+  text: Понятно. У нас котёл потёк, я пошёл.
+  voice_direct: Suddenly practical, picks up his tools.
+  look: Общий. Ли Яо закидывает на левое плечо сумку с ключами и уходит вправо. Правая рука под ремнём сама показывает зрителю кулак.
+  sfx:
+  - sound: metal tools clink in a bag, steps
+    at:
+      word: котёл
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: exam
+  speaker: master
+  text: Набрал девяносто?
+  voice_direct: The old man's voice out of a polite rich boy, low, a creditor in the doorway.
+  look: Двое, в дверях зала. Слева уходит Ли Яо с сумкой, справа входит Хэлиан в белых перчатках, глаза голубые, от плеч пар. Остановились плечом к плечу
+    и не смотрят друг на друга.
+  sfx:
+  - sound: hologram electronic hum, soft and steady
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: exam
+  speaker: li_yao
+  text: Вечером узнаем.
+  voice_direct: Calm, does not turn his head, walks on.
+  pause_after: 1.3
+  look: 'Общий. Крупнее всего Ли Яо, идёт на нас с сумкой. За его спиной Хэлиан щёлкает одним пальцем по соседнему силомеру: белая вспышка, и вся стена
+    зала вылетает наружу, в дыру летит снег. Ли Яо только поправляет шапку.'
+  sfx:
+  - sound: fist breaks a stone pillar, heavy blast, rubble
+    at:
+      word: узнаем
+      edge: end
+      shift: 0.05
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: anchor
+  text: Восемьдесят восемь! Хэлиан Ли! Рекорд города!
+  voice_direct: The showman at the peak of his life, thunder.
+  voice_level: 1.0
+  look: 'Общий. Ночь, площадь, море людей. Табло во весь дом: «1. ХЭЛИАН ЛИ 88». На сцене Ведущий с мохнатым микрофоном поднимает руку Хэлиана, рука в белой
+    перчатке по локоть.'
+  sfx:
+  - sound: arena crowd roars
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: director
+  text: Ваш сын — наш ученик! Наш!
+  voice_direct: Drunk with joy, squeaks, bows to a very big man.
+  voice_level: 1.0
+  pause_after: 0.3
+  look: Средний. Директор в новом рыжем парике кланяется до земли огромной чёрной спине с высоким воротником.
+  sfx:
+  - sound: wooden stool bonk, comic
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: father
+  text: Приемлемо.
+  voice_direct: One cold word, the highest praise he knows.
+  look: Крупно. Та же чёрная спина закрывает весь экран, видно только кулак с треснувшим перстнем. Отец не обернулся.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: anchor
+  text: Осталась одна школа! Самая худшая!
+  voice_direct: Winks at the public, throws it away as a joke.
+  look: Общий. Толпа смеётся. В углу площади стоят пятеро хулиганов, директриса с кружкой и Сунь Бяо. Они не смеются.
+  sfx:
+  - sound: crowd laughs loudly
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: exam
+  speaker: guide
+  text: Сквозняк?.. Откуда здесь сквозняк?
+  voice_direct: A sleepy clerk who shivers, and then stops breathing.
+  voice_level: -1.0
+  pause_after: 0.8
+  look: Общий, пустой зал. Экзаменаторша отодвигает сломанный силомер с бумажкой «ЛИ ЯО». За ним в стене дыра размером с кулак, в ней вторая стена с такой
+    же дырой, третья, и далеко видна улица со снегом.
+  sfx:
+  - sound: cold draught whistles through a small hole
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: anchor
+  text: Секундочку… Что с табло?
+  voice_direct: The voice loses its shine, puts a hand to his ear.
+  voice_level: -1.0
+  look: Общий. Табло мигает и гаснет. Площадь в темноте, только снег.
+  sfx:
+  - sound: big electronic board buzzes and dies
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  text: Наверху освободилось место.
+  voice_direct: Slow, hushed, a wonder of the world.
+  pause_after: 1.0
+  look: Общий, главный кадр. Табло во всю высоту кадра загорается снова. Все имена одно за другим, снизу доверху, со стуком опускаются на строчку. Верхняя
+    строка пустая.
+  sfx:
+  - sound: a hundred heavy plates click down one after another
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: anchor
+  text: Ли… Яо. Девяносто два?!
+  voice_direct: Reads by syllables, does not believe, then explodes.
+  voice_level: 1.0
+  pause_after: 0.5
+  look: 'Крупно, верхняя строка: «ЛИ ЯО 92».'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Девяносто
+    level: 7.0
+  - sound: arena crowd roars
+    at:
+      word: два
+      edge: end
+      shift: 0.3
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: thug
+  text: Это наш! Это наш котельщик!
+  voice_direct: A bully crying with happiness, the loudest voice in the square.
+  voice_level: 2.0
+  look: Общий. Пятеро хулиганов прыгают, обнявшись, один рыдает у Сунь Бяо на плече. Директриса роняет кружку.
+  sfx:
+  - sound: a mug breaks
+    at:
+      word: котельщик
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: director
+  text: У него же было семь! Семь!
+  voice_direct: Tears his hair, but it is a wig.
+  voice_level: 2.0
+  look: Средний. Директор хватается за голову и срывает с себя рыжий парик.
+  sfx:
+  - sound: wig slips, small squeak, comic
+    at:
+      word: Семь
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: father
+  text: Ты — второй.
+  voice_direct: Turns around slowly, quiet, a sentence.
+  voice_level: -1.0
+  look: Общий. Огромная чёрная спина начинает поворачиваться, тень накрывает Хэлиана целиком.
+  sfx:
+  - sound: heavy steps, wind dies
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: master
+  text: Этот выдержит.
+  voice_direct: The old man's voice, tasty and calm, does not even notice the father.
+  voice_level: -1.0
+  pause_after: 0.8
+  cuts: 1
+  look: 'Крупно. Хэлиан не смотрит на отца. Он смотрит на верхнюю строку и улыбается улыбкой старика. Второй кадр, деталь: белая перчатка сгорает у него
+    на руке, под ней чёрная ладонь с нулём.'
+  sfx:
+  - sound: paper burns up in one breath
+    at:
+      word: выдержит
+      edge: end
+      shift: 0.1
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: anchor
+  text: Ли Яо! Где же наш чемпион?!
+  voice_direct: Searches the crowd, cheerful.
+  look: Общий. Луч прожектора мечется по толпе. Навстречу лучу, против людей, вправо уходит Хэлиан, снег вокруг него превращается в пар.
+  sfx:
+  - sound: footsteps on gravel, walking fast
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: sun_biao
+  text: Кажется… чинит котёл.
+  voice_direct: Flat as always, and suddenly he understands.
+  pause_after: 0.4
+  look: Крупно. Сунь Бяо в круге света, показывает большим пальцем через плечо. Смотрит вслед Хэлиану, и лицо у него меняется. Звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: котёл
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: master
+  text: За телом зайду в следующей серии.
+  voice_direct: A polite customer, over the shoulder, without stopping.
+  look: Общий, со спины. Хэлиан уходит по пустой заснеженной улице, за ним чёрные босые следы, от каждого идёт пар. Впереди торчит труба котельной. Плашка
+    «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

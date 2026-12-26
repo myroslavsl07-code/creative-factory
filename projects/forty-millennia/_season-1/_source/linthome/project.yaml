@@ -1,0 +1,163 @@
+name: Сорок тысяч лет культивации
+slug: forty-millennia
+created: '2026-12-18'
+format: пиксель-арт 9:16, анимированная экранизация одной главы ранобэ; без ведущего,
+  герои действуют и говорят в кадре, рассказчик связывает
+genre: фэнтези-культивация (боевые искусства) + научная фантастика, экшен, приключения,
+  комедия
+tone: динамично и с юмором героя; бои и полёты эпично, быт и перепалки весело; места
+  и сцены берутся из главы
+goal: ''
+audience: 18–24, зрители TikTok и YouTube Shorts
+platforms:
+- tiktok
+- youtube
+language: ru
+cta: ''
+hook: false
+intro:
+  voice: Сорок тысяч лет культивации. Сезон {season}, эпизод {episode}.
+  sec: 3
+series:
+  topic: экранизация ранобэ «Сорок тысяч лет культивации», по главе на серию; сезон
+    = том
+  file: series.md
+  source: https://novelrare.com/novel/forty-millenniums-of-cultivation/
+  fact_sources:
+  - novelrare.com (английский перевод ранобэ)
+  fact_check: true
+  next_hook: false
+  story_parts_min: 1
+  adaptation: drama
+  episode_sec:
+  - 60
+  - 180
+  names: keep
+  season: 1
+  episodes: []
+rules:
+  max_duration_sec: 180
+  min_duration_sec: 12
+  hook_max_sec: 4.0
+  forbidden_phrases: []
+look:
+  style: pixel
+  palette: assets/ref_palette.png
+  host_share: 0
+  locations: []
+  numbers_on_plates: words
+hero:
+  kind: pixel_character
+  name: Ли Яо
+  description: Ли Яо, парень лет 17, школьник-мусорщик по прозвищу «Стервятник». Тёмные
+    растрёпанные волосы, ясные глаза, обветренные губы; пыльная бело-стальная ветровка
+    (в ранобэ грязно-жёлтая; жёлтый убран из палитры по слову пользователя), очки-гогглы
+    на пол-лица (на лбу или на шее), на левом запястье потёртые часы-эссенции. Ловкий,
+    прыгает как обезьяна; на мече «Малыш Чёрный» (чёрный, ржавый, зазубренный, гарда
+    — два раскрытых чёрных крыла).
+  side: left
+style_refs:
+- assets/ref_concept_world.webp
+- assets/ref_concept_props.webp
+- assets/ref_palette.png
+music:
+  file: assets/music/calm_pad.wav
+  under_voice_db: 18
+voice:
+  engine: elevenlabs
+  voice_id: 8jZuc16g7EAxSX50j836
+  model_id: eleven_v4
+  language_code: ru
+  settings:
+    stability: 0.6
+    similarity_boost: 0.8
+    speed: 1.0
+  role: рассказчик экранизации, живо и с лёгкой иронией, в экшене быстрее
+  draft:
+    engine: qwen
+    home: F:/qwen-tts
+    narrator: narrator
+    gap_sec: 0.32
+    level_db: -17
+    ref: assets/voice_ref.wav
+    speaker: mykyta
+  speakers:
+    li_yao:
+      ref: ../../library/voices_local/ru/m142_lv9682.wav
+      speed: 1.13
+      voice_id: kwajW3Xh5svCeKU5ky2S
+    leung:
+      ref: ../../library/voices_local/ru/m137_2826.wav
+      speed: 1.15
+      voice_id: drOVtcvHhJKNEXv5h1l5
+    old_man:
+      ref: ../../library/voices_local/ru/m109_13587.wav
+      speed: 1.15
+    anchor:
+      ref: ../../library/voices_local/ru/m135_295.wav
+      speed: 1.3
+    gang: {}
+    master: {}
+    helian: {}
+    lu_yinxi:
+      ref: ../../library/voices_local/ru/f262_5397.wav
+      speed: 1.4
+    wei_te: {}
+    sun_biao: {}
+    clown: {}
+    ding: {}
+    zheng: {}
+    se: {}
+    director: {}
+    father: {}
+    headmistress: {}
+    guide: {}
+    child: {}
+    veteran: {}
+    thug: {}
+    double:
+      voice: li_yao
+      lowpass: 1500
+budget_usd: 0
+automation:
+  ask_user:
+  - plot
+  - sheet
+  - draft
+  - final
+  debate_rounds: 2
+  debate_rounds_max: 5
+  review_returns: 1
+  qa_tries: 2
+  on_limit: decide
+  paid_final: false
+  max_paid_chars: 3500
+  promo: true
+promo:
+  series_tag: '#сороктысячлеткультивации'
+  topic_tags:
+  - '#ранобэ'
+  - '#культивация'
+  cover_pattern: 'Сорок тысяч лет культивации · сезон {season} серия {episode}: {title}'
+publish:
+  manual: true
+  youtube:
+    visibility: public
+    made_for_kids: false
+    altered_content: false
+  tiktok:
+    visibility: public
+    ai_label: false
+  schedule: ''
+novel:
+  source: D:/creative-factory/novel_ru.zip
+  episode_sec:
+  - 60
+  - 180
+  compression: 9
+  mode: auto
+  seasons:
+  - season: 1
+    chapters:
+    - 1
+    - 438

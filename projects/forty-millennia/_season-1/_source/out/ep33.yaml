@@ -1,0 +1,355 @@
+# Серия 33 «Тринадцать тысяч». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep33
+title: Тринадцать тысяч
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- 13 000
+- '7'
+- '92'
+season:
+  day: после ста дней, утро
+  top_line: Сделка закрыта. Но кто за дверью?
+  corner: вместо ладони маленькая железная дверь, полоска света под ней тонкая
+  cover_scene: 10
+  new_art:
+  - улица, полная людей в чёрной форме
+  - двор школы, забитый ими до забора
+  - коридор в толпе, по которому идёт директор
+  - палата Хэлиана с пустым стулом и карточкой «ПОЗОР. ОТЕЦ»
+  caption: Тринадцать тысяч человек. И ни одного слова
+  est_sec: 72
+scenes:
+- kind: screen
+  place: street
+  text: Тринадцать тысяч ветеранов. Идут молча.
+  voice_direct: Low and hushed, lets the number sound.
+  look: 'Общий. Раннее утро, снег. Улица от стены до стены заполнена людьми в чёрной форме: без рук, на костылях, в колясках. У каждого на груди стальной
+    знак со сломанным мечом. Никто не говорит, слышны только шаги и костыли.'
+  sfx:
+  - sound: thousands of slow steps and crutches on snow, no voices
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: child
+  text: Мама, а куда они все?
+  voice_direct: Whispers, wide eyes.
+  voice_level: -1.0
+  look: Средний. Мальчик на тротуаре держит маму за рукав, мимо него проходят чёрные шинели и костыли.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: director
+  text: Наш ученик! Наша гордость! Наш Ли Яо!
+  voice_direct: Sweet as syrup, shouts into all the microphones at once.
+  voice_level: 1.0
+  look: Общий. Двор старой школы, стена микрофонов. Директор в новом чёрном парике обнимает Ли Яо за плечи и позирует. У Ли Яо на лбу огромная шишка.
+  sfx:
+  - sound: camera shutters and flashes
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: anchor
+  text: Девяносто два процента! В чём ваш секрет?
+  voice_direct: Warm, shoves a furry microphone into his face.
+  look: Крупно. Мохнатый микрофон утыкается Ли Яо в нос.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: li_yao
+  text: Меня отсюда выгнали. За семь процентов.
+  voice_direct: Friendly, simple, straight into the microphone.
+  pause_after: 0.4
+  look: Крупно. Ли Яо в микрофон, улыбка директора за его плечом застывает.
+  sfx:
+  - sound: record scratch, a comic stop
+    at:
+      word: процентов
+      edge: end
+      shift: -0.05
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: director
+  text: Шутит! Чемпион у нас шутник!
+  voice_direct: Laughs too loudly, voice jumps up, sweats.
+  voice_level: 1.0
+  look: Средний. Директор хохочет один. Пот тянет парик на бровь.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: li_yao
+  text: Вот справка. С вашей печатью.
+  voice_direct: Helpful, takes a paper out of his pocket.
+  pause_after: 0.5
+  look: 'Деталь: левая рука Ли Яо разворачивает справку, на ней во весь лист печать «ОТЧИСЛЕН. ПОРТИТ СТАТИСТИКУ». Вспышки.'
+  sfx:
+  - sound: paper unfolds, a stamp hits, comic
+    at:
+      word: печатью
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: director
+  text: Выключите! Это не для эфира!
+  voice_direct: Panic, throws himself on the microphones.
+  voice_level: 2.0
+  look: Общий. Директор грудью закрывает микрофоны и сползает вместе с ними.
+  sfx:
+  - sound: microphones fall, loud squeal of feedback
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: anchor
+  text: Поздно. Мы в прямом…
+  voice_direct: A whisper of a man who suddenly sees something behind your back.
+  voice_level: whisper
+  pause_after: 0.4
+  look: Крупно. Ведущий смотрит поверх директора, и мохнатый микрофон медленно опускается.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: director
+  text: А почему так тихо?
+  voice_direct: Slowly, without turning around, the voice dries up.
+  voice_level: -1.0
+  pause_after: 1.0
+  look: Общий, главный кадр. Директор на коленях спиной к воротам. За ним весь двор, стены, крыши, вся улица до горизонта заполнены людьми в чёрной форме.
+    Они стоят и смотрят.
+  sfx:
+  - sound: one crutch knocks on stone, then complete silence
+    at:
+      word: тихо
+      edge: end
+      shift: 0.2
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: veteran
+  text: Нашего, значит, обидели?
+  voice_direct: 'The old man from the train: quiet, polite, that is why it is frightening.'
+  voice_level: -1.0
+  look: Двое. Старик из утреннего вагона, с железной ногой и костылём, стоит нос к носу с директором и два раза стучит пальцем по своему стальному знаку,
+    как тогда. На куртке Ли Яо сбоку такой же знак.
+  sfx:
+  - sound: metal badge tapped twice
+    at:
+      word: обидели
+      edge: end
+      shift: 0.05
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: director
+  text: Я… я ведь только ради статистики…
+  voice_direct: Whispers, small, finished.
+  voice_level: -2.0
+  look: Крупно. Директор сам снимает парик, прижимает к груди и пятится.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  text: И он пошёл.
+  voice_direct: Slow, step by step.
+  voice_level: -1.0
+  pause_after: 1.2
+  look: Общий, сверху. Чёрное море расступается узкой щелью. По ней идёт маленький лысый человек. После каждого его шага один раз стучат тринадцать тысяч
+    костылей.
+  sfx:
+  - sound: thirteen thousand crutches hit the ground once, then again
+    at:
+      word: пошёл
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: master
+  text: Малыш… Ко мне столько не приходило.
+  voice_direct: Quiet, no envy, for the first time he looks at people and not at swords.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Двое, со спины, на ступенях школы. Слева Ли Яо, справа тёплый прозрачный призрак деда. Перед ними чёрное море людей, и все смотрят на Ли Яо. Дед
+    медленно кланяется им.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: headmistress
+  text: Школа сгорела. Зато чемпион наш.
+  voice_direct: Yawns, sips from a new mug, a proud corner of the mouth.
+  look: Средний. Среди шинелей стоит директриса с кружкой, вся в саже. За ней хулиганы машут Ли Яо обгорелой дверью.
+  sfx:
+  - sound: wooden door waved in the air, comic wobble
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school
+  speaker: sun_biao
+  text: Не реви. Рукав примёрзнет.
+  voice_direct: Dry, looks away himself.
+  look: Крупно. У Ли Яо дрожат губы. Сунь Бяо пустым рукавом вытирает ему щёку.
+  sfx:
+  - sound: cold wind over snow, a sniff
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  text: А к Хэлиану не пришёл никто.
+  voice_direct: Quiet, no gloating.
+  voice_level: -1.0
+  pause_after: 0.9
+  cuts: 1
+  look: 'Общий. Больничная палата, снег за окном. На койке Хэлиан, кожа да кости, рядом пустой стул. Второй кадр, крупно: карточка в букете, на ней «ПОЗОР.
+    ОТЕЦ».'
+  sfx:
+  - sound: heart monitor beeps steady and calm
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Ешь. Первые тридцать банок — самые трудные.
+  voice_direct: Practical, a veteran of the same illness.
+  pause_after: 1.5
+  look: Двое. На тумбочке башня консервов. Ли Яо сидит на стуле у койки, на белой стене за ним две одинаковые тени, обе сидят. После реплики, в тишине,
+    одна тень встаёт.
+  sfx:
+  - sound: metal cans set down one by one, soft clinks
+    level: 10.0
+  - sound: cold breath behind the ear, ice creaks
+    at:
+      word: трудные
+      edge: end
+      shift: 0.3
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: helian
+  text: Зачем вытащил? Теперь мусор — я.
+  voice_direct: Hoarse, looks at the wall, cannot say it to his face.
+  voice_level: -2.0
+  look: Крупно. Хэлиан отвернулся. Скула как у скелета.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Мусора не бывает. Бывают кривые руки.
+  voice_direct: Quiet, smiles, repeats somebody else's words.
+  pause_after: 0.4
+  look: Крупно. Ли Яо вскрывает банку и суёт ему ложку. У окна призрак деда опускает глаза на свои голубые руки, которые сожгли этого парня.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: helian
+  text: Стой. Когда мертвец уходил, я видел дверь.
+  voice_direct: Grabs his sleeve, urgent whisper, fear comes back.
+  voice_level: -1.0
+  look: 'Деталь: костлявая рука хватает Ли Яо за рукав, ложка падает.'
+  sfx:
+  - sound: spoon drops on the floor
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: Железную?
+  voice_direct: The breath stops.
+  voice_level: -1.0
+  look: Двое. Ли Яо медленно поворачивается. За его плечом призрак деда отводит глаза.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: helian
+  text: Там стоял ты. Спросил, когда ты спишь.
+  voice_direct: Whispers, each word separately, terrified.
+  voice_level: -3.0
+  pause_after: 1.0
+  cuts: 1
+  look: 'Крупно: испуганный глаз Хэлиана. Второй кадр, то, что он видел, во весь экран: приоткрытая железная дверь, в щели лицо Ли Яо, и оно улыбается.
+    Звук обрывается.'
+  sfx:
+  - sound: two slow knocks on an iron door, long echo
+    at:
+      word: спишь
+      edge: end
+      shift: -0.1
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ward
+  speaker: li_yao
+  text: До следующей серии я не сплю.
+  voice_direct: Whispers with wide open eyes, very firmly.
+  voice_level: -1.0
+  look: Крупно. Ли Яо сидит на стуле, глаза во всю ширь, не моргает. В углу кадра под маленькой дверью разгорается полоска света. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: tension rises and breaks off
+    at: 0.6
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

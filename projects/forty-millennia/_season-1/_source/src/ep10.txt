@@ -1,0 +1,135 @@
+title: Глаз
+day: 61
+facts: 61, 3, 4
+icon: ладонь, под ней «ОСТАЛСЯ 61 ДЕНЬ», три чёрных пальца, после сцены 12 четыре
+new: мир глазом мертвеца, чёрный, с ледяными белыми трещинами в людях; глаза, моргающие по очереди; рука, которая держит Хэлиана за воротник
+caption: Глаз видит, куда бить. А лиц больше не видит
+# stairs
+narrator | На нём было полтонны. Было.
+d Low, quick, with a smile of someone who knows what comes next.
+l Общий. Трое громил у дыры в полу разом бьют Ли Яо. Кулаки проходят сквозь пыль: он уже стоит по другую сторону дыры, руки в карманах, от него до них висит дорожка пыли.
+s GUST | полтонны>+0.15 | 9
+thug +1 | Где он?!
+d Spins around, scared, short.
+l Средний. Трое стоят спина к спине и озираются. Крупнее всего по центру, между их плеч, голова Ли Яо: он тоже озирается вместе с ними.
+p 0.6
+s TURN | | 11
+li_yao | Я тут.
+d Helpful, friendly, right between them.
+l Крупно. Улыбка Ли Яо. На слове «тут» белая вспышка. Потом общий: трое лежат на трёх разных ступеньках одинаково, звездой.
+p 0.7
+C 1
+s SLAP | тут>+0.05 | 8
+s three heavy bodies fall one after another, comic | тут>+0.3 | 10
+helian | Неплохо, Ли Яо. Для мусора.
+d Lazy applause in the voice, a pause, then icy.
+l Общий, снизу вверх. Хэлиан справа спускается по лестнице и медленно хлопает в ладоши. Билет торчит у него между пальцев.
+s slow lonely handclaps in a big hall | | 11
+li_yao | Билет. Или добавлю.
+d Calm, almost friendly, shakes out his fist.
+l Общий. Ли Яо слева бьёт первым: голубой кулак, белая вспышка, Хэлиан справа отъезжает на метр. Второй кадр, крупно: Хэлиан стряхивает пылинку с плеча и улыбается.
+p 0.7
+C 1
+s GLASS | добавлю>-0.05 | 9
+helian -1 | Щекотно.
+d Quiet, sincerely bored, one word.
+l Двое. Хэлиан справа перехватывает руку Ли Яо и отшвыривает его через всю лестницу, как пальто.
+s DROP | Щекотно>-0.05 | 9
+helian | Твой старик со свалки сдох. Как крыса.
+d Soft, precise, looks for the place that hurts and finds it.
+l Крупно. Ли Яо стоит на четвереньках у подножия лестницы. Хэлиан наклоняется к самому его лицу и говорит почти ласково.
+s HIT | крыса | 12
+# dump
+old_man -2 | Держи, сынок. Теперь они твои.
+d Old, warm, short of breath; gives away a thing he will not need any more.
+l Вся сцена в памяти, общий. Багровый закат над свалкой, тот же ящик, что в серии 5. Старый мастер в фартуке, с усами и без бороды, снимает со своего лба красные гогглы и надевает их маленькому Ли Яо. Второй кадр: ящик пустой, рядом стоит один мальчик в этих гогглах.
+p 1.3
+C 1
+s MUSICBOX | | 12
+# stairs
+li_yao -3 | Повтори.
+d Almost no voice, the smile is gone.
+l Крупно. Лицо Ли Яо сегодня, на лбу те же красные гогглы. Он не моргает.
+s HEART | 0.2 | 10
+helian | Как. Крыса.
+d Says each word separately, enjoys them.
+l Крупно. Улыбка Хэлиана во весь кадр.
+li_yao -1 | Дед. Покажи, куда бить. Забирай глаз.
+d Flat, cold, no bargaining at all; scary because he is so calm.
+l Крупно. Ли Яо медленно встаёт, волосы закрывают лицо, видно только рот.
+s SWELL | | 11
+master | Я же ещё не предлагал…
+d Taken aback, almost uneasy, the shopkeeper whose goods were bought before he opened.
+l Двое. Призрак деда за плечом с поднятым пальцем: он как раз собирался начать речь.
+T
+# palm
+master -1 | Глаз мой. Остался один палец.
+d Slow and quiet, today without joy.
+l Деталь: ладонь с числом 61. На слове «мой» чернеет безымянный. Белым остаётся только мизинец, он дрожит.
+s FINGER | мой | 8
+shot palm
+# stairs
+li_yao +1 | Ай! Холодно!
+d Hisses, covers the eye, like ice pressed to the face.
+l Крупно. Ли Яо зажимает правый глаз ладонью. Между пальцами пробивается ледяной белый свет, на ресницах иней.
+s COLD | | 8
+li_yao | Лиц больше нет. Одни трещины.
+d Whispers, half in awe, half in horror.
+l Глазом мертвеца, главный кадр. Всё чёрное. На месте Хэлиана силуэт без лица, внутри него ветвятся ледяные белые трещины, самые яркие в плече, в колене и под рёбрами.
+*cover
+s glass ice slowly cracks, thin ringing | | 9
+li_yao | Справа. Слева. Теперь ногой.
+d Names every blow a moment before it comes, bored, like reading a menu.
+l Общий, тот же чёрный мир. Крупнее всего светящийся силуэт, он бьёт три раза, по удару на каждое слово: справа, слева, ногой. Каждый раз Ли Яо отклоняется на волосок раньше.
+p 0.5
+s three fast punches cut the air, one after another | | 9
+helian +1 | Да стой ты на месте!
+d Out of breath, loses the royal manner, swings wildly.
+l Обычный мир, общий. Хэлиан бьёт изо всех сил и пробивает кулаком стену. Ли Яо стоит у него за спиной и ждёт, когда он вытащит руку.
+s PILLAR | месте | 10
+li_yao | Плечо.
+d One calm word, a doctor points at the X-ray.
+l Крупно, снова чёрный мир. Левый палец Ли Яо легонько тычет в самую яркую трещину на плече силуэта. Белая вспышка.
+p 0.4
+s one light touch, a tiny glass click, then silence | Плечо>-0.05 | 7
+li_yao | А это моё.
+d Light, passing by, a pickpocket's politeness.
+l Обычный мир, средний. Рука Хэлиана повисла, как верёвка. Белый билет сам выпадает из пальцев в левую ладонь Ли Яо.
+s paper pulled from fingers, light whoosh, comic | моё | 10
+helian +1 | Что у тебя с глазами?!
+d For the first time afraid, the king's voice cracks like a boy's.
+l Крупно, лицо Ли Яо во весь кадр, прямо на нас. Моргает сначала правый глаз, ледяной, потом левый, карий. Голос Хэлиана из-за кадра.
+p 0.4
+s COLD | | 10
+li_yao +1 | Всё! Дед, домой!
+d Out of breath, happy, turns to leave, the kid is back.
+l Общий. Ли Яо с билетом в левой руке радостно шагает влево, к выходу. На третьем шаге его дёргает назад, как собаку на поводке.
+s HOPE | | 11
+s sudden stop, cloth stretched tight | домой>+0.05 | 9
+li_yao | Дед?.. Я не просил!
+d Still smiling, does not understand yet, the smile breaks on «не просил».
+l Общий. Ли Яо слева тянется к выходу, а его правая рука осталась позади, вытянута до предела и держит Хэлиана справа за воротник.
+s ARCS | | 13
+master -1 | Он бы тебя добил.
+d Dead calm, no games, a sentence that was signed long ago.
+l Крупно. Призрак деда смотрит не на Ли Яо, а на Хэлиана. Глаза у деда светятся белым.
+s SWELL | | 11
+li_yao +2 | Хватит! Отпусти его!
+d Shouts, tugs at his own arm, real fear.
+l Общий. Голубая рука поднимает Хэлиана по стене вверх. Его ботинки отрываются от пола. Ли Яо левой рукой висит на собственной правой.
+s DRAG | | 11
+s stone wall cracks slowly | его | 10
+master -1 | Четыре куска из пяти. Я уже не спрашиваю.
+d Quiet, no threat, just informs him of the new rules.
+l Деталь: чёрные пальцы сжимают воротник, пуговица отлетает и скачет по ступеням.
+s a button falls and bounces on stone stairs | | 9
+li_yao -3 | Она меня не слышит…
+d Whispers to himself, understands it only now.
+l Крупно. Ли Яо смотрит на свою руку, как на чужую. Один глаз испуганный, другой, правый, спокойный и ледяной. На слове «слышит» звук обрывается.
+p 0.4
+s HEART | | 10
+s HIT | слышит>-0.1 | 8 | stop
+master -1 | Отвернись. До следующей серии.
+d Dead calm, cold, over the shoulder, almost caring; terrifying.
+l Общий, снизу. На всю стену тень: старик держит на вытянутой руке человека. Под тенью маленький Ли Яо. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11

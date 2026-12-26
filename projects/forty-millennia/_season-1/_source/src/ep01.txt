@@ -1,0 +1,164 @@
+title: Дед, это поезд!
+day: 100
+facts: 35, 100
+icon: до последней сцены нет, в последней сцене в углу появляется ладонь с одним чёрным пальцем, под ней надпись «ОСТАЛОСЬ 100 ДНЕЙ»
+new: Ли Яо на рельсах вместо деда; ноги, которые шагают сами; живой меч на свалке; ладонь с чернеющим пальцем и числом 100; вмятина в форме ладони
+caption: Дед решил, что это дракон
+note: Много кадров берётся из готовой серии 1 (runs/2026-12-25_033014_ep01), номера готовых кадров в скобках.
+# rails
+master | Какой красивый дракон…
+d An ancient old man sees something wonderful for the first time in his life: hushed, enchanted, a childlike delight, a soft amused smile, the last word trails off dreamily.
+l (Готовый кадр 1, меняется поза.) Общий. Ночь, рельсы уходят в глубину. Крупнее всего дед слева, в лохмотьях, лицом к далёким фарам. На слове «красивый» он раскидывает руки, как для объятий, и улыбается. Фары растут.
+s TRAIN | | 15.5
+s HORN | дракон>+0.02 | 9
+shot rail
+li_yao +2 | Дед, это поезд!
+d Screams at the top of his lungs in horror to warn an old man, very fast, voice cracks on «поезд».
+l (Готовый кадр 2.) Тот же план. Из темноты справа к деду бежит Ли Яо и машет обеими руками. На слове «это» дед спокойно оборачивается. На конце слова «поезд» фары заливают кадр белым, звук пропадает.
+p 0.55
+s GLASS | поезд>+0.05 | 10.5
+shot rail
+# bridge
+li_yao -1 | Он… рассыпался на бабочек?!
+d Whispers, cannot believe his eyes, awe first, then the voice jumps up on «бабочек».
+l (Готовый кадр 3.) Общий. Белый свет гаснет, поезд проносится сзади. На месте деда рой голубых бабочек, он вытягивается рекой и летит к Ли Яо. Ли Яо слева, пятится.
+s SWARM | | 13
+s CHIME | бабочек | 15
+li_yao +1 | Кыш! Кыш отсюда!
+d Waves off a swarm in comic panic, quick, disgusted and frightened, voice jumps up.
+l (Готовый кадр 4, правка.) Средний. Крупнее всего Ли Яо в облаке бабочек, отмахивается правой рукой. На слове «отсюда» рой закручивается и втягивается ему в правую ладонь, а не в грудь.
+p 0.4
+s SWARM_NEAR | | 9
+s SUCK | отсюда>-0.35 | 8
+master | Хорошее тело. Беру.
+d Right behind the ear: a satisfied dark purr, like a buyer at a market who likes the goods. A pause, then a short, final, chilling «Беру» with a smirk.
+l (Готовый кадр 5.) Крупно. За плечом Ли Яо проступает огромное голубое лицо деда, шепчет ему в ухо. На слове «Беру» зрачки Ли Яо сжимаются.
+p 0.25
+s COLD | | 13
+s HIT | Беру-0.02 | 9.5
+li_yao +0.5 | Кто здесь?!
+d Startled, frightened, spins around, breathless, sharp rising question.
+l (Готовый кадр 6.) Общий. Ли Яо крутится на месте. Вокруг пусто, только несколько бабочек.
+s TURN | 0.05 | 11
+master | Не вертись. Я внутри.
+d Amused and lazy, mocks the frightened boy; «внутри» is said slowly and with relish.
+l (Готовый кадр 7.) Двое. Слева призрак деда, вдвое крупнее Ли Яо, справа Ли Яо с поднятыми ладонями. На слове «внутри» внизу кадра титул «МЕРТВЕЦ В ГОЛОВЕ».
+p 0.5
+s GHOST | | 9
+s HIT | внутри | 10
+master | Пойдём. Там был дракон.
+d Cheerful and eager, like a child who drags an adult to a toy shop window, light and quick, a smile on «дракон».
+l Средний. Ли Яо один. На слове «Пойдём» его ноги вспыхивают голубым, сами разворачиваются и шагают вправо, к рельсам. Верх тела остаётся сзади, он хватается за воздух.
+s ARCS | | 14
+# rails
+li_yao +2 | Куда?! Ноги! Стоять!
+d Shouts at his own legs in rising panic, comic and desperate, commands them like naughty dogs.
+l Общий, план тот же, что в сценах 1–2, только вместо деда Ли Яо. Слева у самых путей толстая каменная опора моста, она видна во всех следующих кадрах на рельсах. Голубые ноги шагают через рельс, сам он откидывается назад и упирается. На слове «Стоять» ноги встают посреди путей как вкопанные.
+s STEPS | | 10
+shot rail2
+master | Странно… Тут есть кто-то ещё.
+d Stops being playful, sniffs the air like in a dark room, quiet suspicion; «кто-то ещё» is really uneasy.
+l Крупно. Призрак деда наклоняется к груди Ли Яо и заглядывает в неё, как в тёмную комнату. Там, далеко в глубине, у самого пола горит тонкая полоска света. На словах «кто-то ещё» её пересекает тень.
+p 0.3
+*cover
+s KNOCK | кто-то+0.05 | 12
+# school
+master | Свалка. Сирота. Сила — тридцать пять процентов?!
+d Leafs through someone's memories like a boring file, two bored words, then reads the number and is shocked and offended.
+l (Готовые кадры 8 и 9, в одном плане, смена на слове «Сила».) Сначала страница памяти: маленький Ли Яо на горах железа вытаскивает за рукоять ржавый меч с крыльями, меч виляет рукоятью, как щенок. Потом Ли Яо в школьной форме у силомера, круглый прибор с подписью «СИЛА» показывает 35 %.
+C 1
+s PAGE | | 10
+s far train horn, growing | Сирота | 14
+s PAGE | Сила-0.2 | 11
+s GAUGE | пять | 8
+master +1 | У моей табуретки больше!
+d Grumpy comic outrage, an old master who is insulted by such poor goods, loud and juicy, stress on «табуретки».
+l (Готовый кадр 10.) Крупно, лицо деда во весь кадр, рядом прибор «СИЛА 35 %».
+s STOOL | табуретки+0.12 | 10
+helian +0.5 | Ли Яо! Мусоровоз без тебя уехал!
+d A school king who jokes for his court: calls him like a dog, then a lazy cruel punchline, stress on «Мусоровоз».
+l (Готовый кадр 11.) Средний. Хэлиан справа тычет пальцем в грудь Ли Яо, двое сзади ржут. На слове «уехал» под картинкой памяти слышен настоящий гудок, края кадра белеют.
+s LAUGH | уехал | 11
+s far train horn, growing | уехал | 10
+# rails
+master +1.5 | И ты стерпел?! Тьфу. Слабак.
+d Outraged disbelief, thunders like an offended king on «стерпел», then spits with disgust and gives a short low verdict.
+l Двое. Ли Яо стоит на путях лицом к нам, ноги светятся голубым. Справа за его плечом призрак деда, возмущённо машет рукой. На слове «Слабак» далеко за ними, в глубине путей, загораются две фары.
+s GUST | | 8
+s TRAIN | Слабак | 16
+li_yao +2 | Поезд! Отпусти ноги!
+d Sees the lights behind his back, high panic, tugs at his own leg, voice breaks on «ноги».
+l Общий. Ли Яо двумя руками дёргает собственную ногу. Ботинки будто приварены к шпалам, от них летят голубые искры. Фары за ним вдвое больше.
+s far train horn, growing | 0.2 | 10
+s ARCS | Отпусти | 13
+shot rail2
+master | Попроси. Одна просьба — один кусок тебя.
+d A devil naming his price: very close to the ear, soft, slow, almost tender, relishes «один кусок тебя».
+l Крупно. Лицо деда у самого уха Ли Яо, улыбка. На словах «кусок тебя» он голубым пальцем касается его правой руки, и рука на миг становится прозрачной. Свет фар ложится на обоих.
+s COLD | | 13
+s HIT | кусок-0.05 | 12
+T
+li_yao +2 | Да ты кто такой?!
+d Shouts over the roar, panic and fury at once.
+l Средний. Ли Яо кричит деду через плечо, ветер от поезда рвёт куртку и волосы вперёд.
+s TRAIN | | 11
+# godfall
+master +1 | Сорок тысяч лет назад мои мечи убивали богов.
+d Majestic and terrible, an ancient legend answers the question: starts low and slow, grows like thunder, «убивали богов» rings with pride.
+l (Готовый кадр 16.) Общий. Багровое небо, лес мечей. Дед в центре поднимает меч на слове «убивали», на слове «богов» бьёт молния.
+s EPIC | | 8
+s BLADE | убивали-0.36 | 8
+s THUNDER | богов | 11.5
+# rails
+li_yao +2 | Ты же тоже умрёшь!
+d Last argument, shouted at the top of his voice, bargaining with panic.
+l Общий. Фары занимают почти весь кадр, перед ними маленький чёрный силуэт Ли Яо, ноги приклеены к шпалам, руки в стороны.
+s TRAIN | | 10
+s HORN | умрёшь | 10
+shot rail2
+master | Я сегодня уже умирал.
+d Bored, almost a yawn, a tiny amused shrug in the voice; terrifying because he does not care.
+l Крупно. Лицо деда, свет фар просвечивает его насквозь. Он зевает и прикрывает рот ладонью.
+li_yao +2 | Спаси! Спаси меня!
+d Breaks. The first «Спаси» bursts out before he can stop it, the second one is a desperate full scream.
+l Крупно, лицо Ли Яо во весь кадр, белый свет съедает края. На конце слова «меня» звук обрывается.
+p 0.3
+s HEART | 0.1 | 9
+master | По рукам.
+d Quiet, warm, very satisfied, seals the deal; half a second of silence around the words.
+l Деталь: правая ладонь Ли Яо сама раскрывается и вспыхивает голубым. После слов общий: ладонь бьёт в опору слева, белая вспышка, камни. Третий кадр: удар отшвыривает Ли Яо вправо, с путей, и поезд проносится там, где он стоял.
+p 2.4
+C 2
+s CHARGE | | 9
+s PILLAR | рукам>+0.2 | 7
+s HORN | рукам>+0.9 | 9
+s RUBBLE | рукам>+1.3 | 14
+# bridge_hit
+li_yao -2 | Это… я сделал?
+d Stunned whisper, breathless, cannot believe his eyes, awe and fear.
+l (Готовый кадр 26, правка.) Средний. Ли Яо сидит в пыли справа, смотрит вверх. Крупнее всего опора моста: в ней вмятина в форме ладони, выше его роста, от неё идут трещины.
+s DUST | | 12
+master -1 | Нет. Это сделал я.
+d Very close, very quiet, a cold smile, slow; heavy final stress on «я».
+l (Готовый кадр 27.) Крупно. Дед склоняется из-за плеча. На слове «я» у Ли Яо на миг голубые глаза и чужая усмешка.
+p 0.35
+s GHOST | | 12
+s HEART | я-0.12 | 8
+# palm
+master | Рука моя. Ещё четыре куска — и весь мой.
+d A craftsman marks his property, pleased and slow; quiet appetite on «весь мой».
+l Деталь, готовая ладонь (кадр 23). На слове «моя» большой палец чернеет от кончика вниз. На словах «Ещё четыре» остальные четыре пальца по очереди вздрагивают.
+s FINGER | моя | 8
+shot palm
+master | Через сто дней здесь останется кто-то один.
+d A sentence read aloud: calm, low, slow, no anger; a pause before «кто-то один».
+l Та же ладонь. На слове «сто» на ней выжигается число 100, края светятся голубым. На слове «один» всё, кроме числа, гаснет, звук обрывается.
+s metal burns into skin, short hiss | сто | 10
+s HIT | один | 8 | stop
+shot palm
+# bridge_hit
+master | Остальное заберу в следующей серии.
+d Friendly and businesslike, a smile you can hear, like a courier who will drop by tomorrow.
+l (Готовый кадр 28, правка.) Общий. Ли Яо с ужасом смотрит на свою правую руку, а она сама поворачивается к зрителю и машет. За ним тает призрак деда. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ». Число и чёрный палец уезжают в левый верхний угол и становятся значком.
+s SWELL | | 11
+s TENSION | 0.6 | 9

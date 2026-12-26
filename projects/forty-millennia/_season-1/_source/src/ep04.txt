@@ -1,0 +1,124 @@
+title: Клоун
+day: ночь на 97
+facts: 97, 98, 10 000, 40, 35, 58
+icon: ладонь, под ней «ОСТАЛОСЬ 98 ДНЕЙ», чёрные большой и указательный; в полночь надпись меняется на «ОСТАЛОСЬ 97 ДНЕЙ»
+new: подпольный ринг целиком; клоун; Ведущий в полумаске; Сунь Бяо с кружкой; табло с таймером; коридор в голове с лампой
+caption: Он бьёт в три процента силы
+note: Табло над рингом видно во всех общих планах. 0:55 в сцене 4, 0:40 в сцене 7, 0:20 в сцене 11, 0:10 в сцене 14, 0:01 и 0:00 в сцене 16.
+# ring
+narrator | Ли Яо заснул дома. Проснулся на ринге.
+d Quick, ironic, a bedtime story that went wrong, stress on «ринге».
+l Общий. Огромный кулак в белой перчатке летит справа в лицо Ли Яо. На слове «Проснулся» он приседает, кулак проходит над ним и ломает угловой столб ринга, щепки летят в толпу.
+s huge fist whistles through the air | | 9
+s thick wooden post snaps, splinters fly | Проснулся>-0.1 | 7
+li_yao +2 | Я ничего не подписывал!
+d Yells while running, outraged and terrified at once, very fast.
+l Общий. Ли Яо улепётывает вдоль канатов слева направо. За ним вприпрыжку, хлопая огромными красными башмаками, скачет двухметровый клоун в белой маске.
+s giant clown shoes slap on wooden boards, comic | | 9
+master | Рука подписала.
+d Innocent, light, looks away, enjoys himself.
+l Деталь, на бегу. Правая рука Ли Яо сама достаёт у него из кармана мятый договор и разворачивает. Внизу вместо подписи отпечаток большого чёрного пальца.
+s paper unfolds, a stamp hits, comic | | 11
+anchor +1 | Минута против клоуна! Приз — десять тысяч!
+d A boxing announcer at full power, juicy, the last words are the loudest.
+l Общий. Ведущий в полумаске по центру с мохнатым микрофоном. Над ним табло: «ПРОДЕРЖИСЬ МИНУТУ», таймер бежит, 0:55, и приз 10 000.
+s CROWD | | 11
+s boxing gong, once | Минута | 9
+li_yao | Десять тысяч?! Я остаюсь.
+d Terror switches to greed in the middle of the line; calm and businesslike on «Я остаюсь».
+l Крупно. Лицо Ли Яо: ужас на глазах сменяется расчётом, в зрачках приз с табло. Он поправляет воротник.
+s cash register rings, comic | тысяч | 11
+sun_biao | Клоун пока на три процента.
+d Flat dry statement of an old man who has seen everything, sips tea.
+l Средний, у канатов снизу. Слева однорукий старик Сунь Бяо с кружкой, пустой рукав завязан узлом, на груди стальной знак ветерана. Он говорит соседу с попкорном. От взмаха клоуна за спиной у соседа слетает шапка.
+s GUST | процента | 11
+li_yao +1 | Это три?!
+d Squeaks, voice breaks up into falsetto.
+l Общий. Клоун одним прыжком перелетает ринг и приземляется там, где Ли Яо только что стоял. Доски проваливаются. Ли Яо катится кубарем вправо. Табло 0:40.
+p 0.3
+s heavy landing, wooden boards crack | | 8
+master -1 | Дай левую — и он ляжет.
+d Tempting whisper in the middle of chaos, unhurried, a salesman.
+l Двое, на бегу. Ли Яо несётся по кругу, призрак деда летит рядом, лёжа на боку, как на диване, и показывает на его левую руку.
+s STEPS | | 12
+# dump
+li_yao +1 | Обойдусь! Я со свалки!
+d Defiant, out of breath, a street kid who has a plan.
+l Вспышка памяти, общий. Крупнее всего толстый сторож спиной к нам. Слева к нему по кучам железа несётся маленький Ли Яо, за ним ржавый пёс. На слове «свалки» мальчик ныряет сторожу за спину, и пёс вцепляется в сторожа.
+s PAGE | | 12
+s METAL | свалки | 12
+# ring
+anchor +2 | Только не за мной!
+d The show voice collapses into a squeal.
+l Средний. Ли Яо точно так же нырнул за спину Ведущего, держит его левой рукой за пиджак и крутит перед собой, как щит. Клоун слева аккуратно целится то с одной стороны, то с другой.
+s comic slide whistle, up and down | | 12
+clown | Оп! А пол где?
+d Playful sing-song surprise, delighted by the trick.
+l Общий. Ли Яо левой рукой и зубами выдёргивает мат из-под клоуна. На слове «пол» клоун повисает в воздухе и смотрит вниз, а на слове «где» с грохотом садится на шпагат. Табло 0:20.
+p 0.3
+s big mat pulled away, whoosh, comic | | 9
+s heavy landing, wooden boards crack | где>+0.05 | 9
+li_yao +2 | Стой! Шнурок!
+d Points down with sincere horror, the oldest trick in the world.
+l Двое. Ли Яо справа, прижат к канатам, над ним уже занесён белый кулак. Он показывает левой рукой вниз.
+clown | У меня же… нет шнурков.
+d Stops to think honestly, puzzled like a child, then slowly understands.
+l Деталь: огромные красные башмаки, ни одного шнурка. В кадр сверху опускается лицо клоуна в маске. За его спиной Ли Яо на цыпочках уходит из кадра.
+s cartoon tiptoe steps, plucked strings | | 12
+clown -2 | Цирк уехал. Клоун остался.
+d The play is over: quiet, low, very serious, almost respectful.
+l Общий. Лампы над рингом лопаются одна за другой. Клоун в центре выпрямляется, улыбка осталась только на маске, доски вокруг его башмаков трескаются. Толпа замолкает. Табло 0:10.
+p 0.3
+s lamps burst one after another | | 8
+s DROP | остался | 10
+li_yao loud | Минута! Время вышло!
+d Screams with everything he has like a referee, absolutely sure of himself.
+l Крупно, главный кадр. Белый кулак летит справа прямо в лицо. На слове «вышло» он замирает в сантиметре от носа Ли Яо, волосы сдувает назад. Тишина.
+*cover
+p 0.7
+s huge fist whistles through the air | Время | 8
+s sudden stop of a storm wind, ear ringing | вышло>+0.05 | 10
+master | Там ещё секунда…
+d Slowly, surprised, the old trickster has been outtricked in front of his eyes.
+l Крупно, табло во весь кадр: 0:01. На слове «секунда» цифра меняется на 0:00, и только теперь звенит настоящий гонг.
+p 0.6
+s TICK | | 11
+s boxing gong, once | секунда>+0.1 | 7
+li_yao | Была. А он поверил.
+d Breathless grin, a kid who has just sold air.
+l Крупно. Ли Яо сползает по канатам и улыбается во весь рот. Белый кулак всё ещё торчит в воздухе над ним.
+clown +1 | Ты выжал из меня четыре процента!
+d Looks at his own fist with wonder, then bright happy laughter.
+l Средний. Клоун сидит на корточках рядом с Ли Яо и крутит свой кулак перед глазами. Маска съехала набок, из-под неё виден один очень живой чёрный глаз.
+anchor | Минус столб. Минус пол. Держи сорок.
+d A bookkeeper's fast mumble, the showman has turned into an accountant.
+l Двое. Ведущий загибает пальцы и кладёт в левую ладонь Ли Яо четыре мятые бумажки. На табло приз 10 000 меняется на 40.
+s cash register rings, comic | сорок | 10
+clown | Пей. Тут сила. На пятерых.
+d Friendly and careless, too late with the warning.
+l Двое. Клоун суёт Ли Яо светящуюся голубым флягу. Ли Яо, не дослушав, пьёт её до дна. На слове «пятерых» обе брови клоуна ползут вверх.
+p 0.4
+s five loud gulps, comic | Пей | 9
+li_yao -1 | Ой. Горячо…
+d Tiny, surprised, then the voice melts and floats away.
+l Крупно, на полсекунды: прибор «СИЛА», стрелка прыгает с 35 на 58. Второй кадр, общий: Ли Яо светится изнутри, падает на спину, а пола под ним нет. Он летит вниз, огни ринга улетают вверх и становятся точками.
+p 0.7
+C 1
+s GAUGE | | 9
+s long fall into a deep well, wind goes up | Горячо>+0.2 | 8
+# corridor
+master | Ну, хозяин. Показывай квартиру.
+d A guest who has come to stay: low, polite, delighted, a chill on «квартиру».
+l Общий. Ли Яо шлёпается на коврик в начале длинного коридора с дверями по обе стороны, над входом вывеска «ГОЛОВА ЛИ ЯО». Над ним стоит мертвец: в одной руке голубая лампа, в другой старый чемодан. Он вежливо кланяется.
+s an old lamp is lit, soft flare | хозяин | 9
+s a heavy suitcase is put on the floor | квартиру | 10
+li_yao -1 | Там никто не живёт… Правда?
+d Sits up, whispers, stops being sure in the middle.
+l Общий. Мертвец поднимает лампу. В самом конце коридора железная дверь, под ней горит полоска света. Вдруг свет под дверью гаснет: кто-то внутри его выключил. Звук обрывается.
+p 0.5
+s light switch clicks far away, echo | живёт>+0.15 | 7
+s HIT | Правда | 8 | stop
+master -1 | О. Соседи. Зайду в следующей серии.
+d Intrigued, a very polite and very bad smile, almost a whisper.
+l Крупно. Лицо мертвеца снизу подсвечено лампой, он не отрывает глаз от тёмной двери. За его спиной Ли Яо медленно отползает на коврике. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11

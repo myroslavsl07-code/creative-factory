@@ -1,0 +1,123 @@
+title: Успел
+day: 57
+facts: 57, 90, 10 000
+icon: ладонь, под ней «ОСТАЛОСЬ 57 ДНЕЙ», все пять пальцев чёрные; на словах «Сердце забери» мизинец белеет, надпись гаснет, ладонь становится серой
+new: тело, которое ведёт мертвец; маленький Ли Яо внутри силуэта; девяносто мечей в небе; чёрная волна в коридоре; старик в дверях с раскинутыми руками; одна бабочка
+caption: Мертвец получил тело. И просто ушёл гулять
+# glade
+narrator | Мертвец получил тело. И просто ушёл гулять.
+d Disbelief, dry and quick.
+l Общий. Справа зверь занёс лапу над Дин Линдан. Слева тело Ли Яо спиной к ним спокойно уходит из кадра босиком по лужам, руки за спиной, походка стариковская. Глаза светятся голубым.
+s bare feet splash in puddles, slow and happy | | 9
+master +1 | Дождь! Мокрый! Настоящий!
+d Laughs like a child, tastes every word.
+l Средний. Мертвец в теле Ли Яо ловит капли языком. Босые пальцы ног шевелятся в грязи.
+s rain falls on leaves, soft | | 10
+master | Сорок тысяч лет ждал…
+d Blissful sigh, eyes closed.
+l Крупно. Лицо Ли Яо с улыбкой старика, по щекам дождь. Тень за ним на стволе дерева стариковская, с бородой.
+ding +2 | Ли Яо! Ты куда?!
+d Strains with all her might, does not understand, calls him back.
+l Общий. Дин Линдан держит лапу на поднятых руках, ноги по щиколотку ушли в землю. За её спиной в грязи спит Чжэн.
+s giant paw presses down, ground cracks | | 8
+master | Просили спасти. Когда — не сказали.
+d Light, a lawyer's smile, does not turn around.
+l Средний. Мертвец нюхает мокрый цветок. За его спиной, далеко и размыто, девушка под лапой.
+li_yao -5 | Дед! Дед, обернись!
+d Muffled and tiny, from very far inside, hits the wall with his fists.
+l Крупно. Силуэт тела. Внутри, в груди, маленький Ли Яо колотит кулаками в стенку, как в стекло.
+s muffled fists beat on thick glass | | 9
+ding +1 | Пожалуйста! Не уходи!
+d The last strength, voice breaks.
+l Крупно. Дин Линдан опускается на второе колено. На слове «уходи» молния, и картинка сменяется.
+s THUNDER | уходи | 9
+# machine
+child | Учитель, не надо!
+d A young pupil begs in the rain, thin and clear, an echo of many voices behind.
+l Вспышка памяти, общий. Та же ночь, что в серии 6: ливень, круглая машина, десять тысяч учеников на коленях. Крупнее всего ближний, мальчишка в красной шапке, он тянет к нам руки.
+s heavy rain on stone, thousands of voices whisper far away | | 9
+narrator -1 | В тот раз он обернулся поздно.
+d Quiet, slow, heavy.
+l Крупно. Рука опускает рычаг, белая вспышка. Второй кадр, тоже крупно: та же красная шапка лежит в луже, за ней до горизонта мокрые пустые плащи.
+C 1
+p 0.9
+s heavy switch thrown, a huge machine starts | раз | 9
+# glade
+master -2 | Тьфу… Слабак я.
+d Says it about himself, a tired crack in the voice, gives in.
+l Крупно. Мертвец стоит под дождём, цветок в пальцах, улыбки больше нет. Тишина. Он медленно оборачивается, пока ещё не поздно.
+p 1.0
+s HEART | | 10
+master | Эй, обезьяна. Отойди от девочки.
+d Not loud, terrible, a legend has woken up.
+l Общий, снизу. Он идёт обратно, лужи вокруг его ног разбегаются. Глаза горят голубым. Зверь поворачивает голову.
+s EPIC | | 8
+# forge
+narrator +1 | Помните девяносто мечей из лавки?
+d A storyteller's sparkle, the trap closes.
+l Общий. Ночная поляна у лавки. Стальной шар дрожит, раскрывается, как цветок, и девяносто мечей один за другим взлетают в небо.
+s ninety blades slide out and rise into the sky, singing metal | | 7
+# glade
+master +2 | Вместе чинили. Вместе и бьём!
+d Starts low and warm, then thunder, joy and pride in full voice on «бьём».
+l Общий, снизу. Чёрное небо, в нём кругом стоят девяносто мечей, все остриём вниз. Крупнее всего мертвец в теле Ли Яо, правая рука поднята. Второй кадр: он опускает руку, и девяносто мечей стеной летят вниз, прямо на нас.
+p 1.2
+C 1
+s BLADE | чинили | 9
+s THUNDER | бьём | 9
+s ninety blades fall from the sky like rain, a rising metal scream | бьём>+0.15 | 7
+ding | Ничего себе дедушка…
+d Whispers, forgets to be afraid.
+l Общий. Белая вспышка, земля подпрыгивает. Потом зверь лежит, пришпиленный к земле за шкуру: девяносто рукояток торчат по всему его контуру, ни одна не задела спящих. Дин Линдан сидит в грязи с открытым ртом, целая.
+p 0.4
+s ninety heavy blades hit the ground in one long wave | 0.02 | 6
+s the giant falls, long rumble, mud splash | Ничего+0.5 | 10
+master | Ну вот. Спас. Доволен?
+d Grumbles, embarrassed, pleased with himself.
+l Крупно. Мертвец отряхивает ладони. За его плечом в темноте ледяной глаз ещё не погас. Второй кадр: зрачок выпускает последний красный луч, и луч бьёт его в лоб.
+p 0.9
+C 1
+s eerie low beam hum, sharp stab | Доволен>+0.1 | 7
+# corridor
+narrator | Но глаз успел ударить. Внутрь.
+d Fast and tense, short sentences like steps.
+l Общий. Коридор в голове. Крупнее всего открытая дверь «ЛИ ЯО», на пороге без сил лежит маленький Ли Яо. Издалека на него катится чёрная волна и срывает двери с петель.
+p 1.2
+s black wave rolls through a corridor, doors torn off one by one | 0.4 | 6
+narrator -1 | Мертвец мог просто отойти.
+d Quiet, gives him time to choose.
+l Средний. Мертвец с лампой стоит сбоку у стены, волна идёт мимо него, прямо на мальчишку. Он смотрит на лампу и ставит её на пол.
+s old lamp is put on the floor, soft click | отойти | 10
+master +1 | Занято!
+d Short, proud, almost cheerful, shouted into the face of the darkness.
+l Общий, главный кадр. Старик встаёт в дверях «ЛИ ЯО» спиной к мальчишке и раскидывает руки, как в первой серии на рельсах. Чёрная волна во весь кадр.
+*cover
+p 0.9
+C 1
+s SWELL | | 8
+s dark wave crashes, then absolute silence | Занято>+0.2 | 6
+master -3 | Первый раз… успел.
+d Surprised, light, happy; breath runs out.
+l Крупно. Старик ещё стоит, руки раскинуты. От пальцев к плечам он рассыпается голубыми бабочками. Он улыбается.
+s SWARM | | 9
+# palm
+master -4 | Сердце забери, малыш. Жмёт.
+d Tender, a last joke, almost no voice.
+l Деталь: ладонь. На слове «забери» мизинец белеет, остальные четыре пальца из чёрных становятся серыми. Число 57 мигает и гаснет.
+p 0.5
+s WHITEN | забери | 8
+s HEART | Жмёт | 9
+# glade
+li_yao -1 | Дед?..
+d Just woke up, soft, looks for him.
+l Крупно. Ли Яо открывает глаза, обычные, карие. За плечом у него никого, позади начинают шевелиться спящие. Звук обрывается.
+p 1.0
+s SWARM | 0.1 | 13
+s HIT | Дед>+0.3 | 11 | stop
+narrator -1 | Продолжение следует. Обещаю.
+d Very quiet, sad and warm, a spark of hope on «Обещаю».
+l Общий. Ли Яо сидит под дождём среди девяноста мечей, рой тает в каплях. Второй кадр, крупно: одна бабочка отрывается от остальных и улетает вправо, в темноту. Из темноты слышен чей-то глубокий первый вдох. Плашки нет: слова рассказчика и есть плашка, субтитр стоит по центру.
+p 1.3
+C 1
+s one tiny pair of wings, a single chime | 0.9 | 11
+s deep first breath after a very long time | Обещаю>+0.7 | 8

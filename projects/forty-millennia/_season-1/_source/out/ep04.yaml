@@ -1,0 +1,411 @@
+# Серия 4 «Клоун». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep04
+title: Клоун
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '97'
+- '98'
+- 10 000
+- '40'
+- '35'
+- '58'
+season:
+  day: ночь на 97
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 98 ДНЕЙ», чёрные большой и указательный; в полночь надпись меняется на «ОСТАЛОСЬ 97 ДНЕЙ»
+  cover_scene: 15
+  new_art:
+  - подпольный ринг целиком
+  - клоун
+  - Ведущий в полумаске
+  - Сунь Бяо с кружкой
+  - табло с таймером
+  - коридор в голове с лампой
+  caption: Он бьёт в три процента силы
+  est_sec: 62
+  note: Табло над рингом видно во всех общих планах. 0:55 в сцене 4, 0:40 в сцене 7, 0:20 в сцене 11, 0:10 в сцене 14, 0:01 и 0:00 в сцене 16.
+scenes:
+- kind: screen
+  place: ring
+  text: Ли Яо заснул дома. Проснулся на ринге.
+  voice_direct: Quick, ironic, a bedtime story that went wrong, stress on «ринге».
+  look: Общий. Огромный кулак в белой перчатке летит справа в лицо Ли Яо. На слове «Проснулся» он приседает, кулак проходит над ним и ломает угловой столб
+    ринга, щепки летят в толпу.
+  sfx:
+  - sound: huge fist whistles through the air
+    level: 9.0
+  - sound: thick wooden post snaps, splinters fly
+    at:
+      word: Проснулся
+      edge: end
+      shift: -0.1
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: li_yao
+  text: Я ничего не подписывал!
+  voice_direct: Yells while running, outraged and terrified at once, very fast.
+  voice_level: 2.0
+  look: Общий. Ли Яо улепётывает вдоль канатов слева направо. За ним вприпрыжку, хлопая огромными красными башмаками, скачет двухметровый клоун в белой
+    маске.
+  sfx:
+  - sound: giant clown shoes slap on wooden boards, comic
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: master
+  text: Рука подписала.
+  voice_direct: Innocent, light, looks away, enjoys himself.
+  look: Деталь, на бегу. Правая рука Ли Яо сама достаёт у него из кармана мятый договор и разворачивает. Внизу вместо подписи отпечаток большого чёрного
+    пальца.
+  sfx:
+  - sound: paper unfolds, a stamp hits, comic
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: anchor
+  text: Минута против клоуна! Приз — десять тысяч!
+  voice_direct: A boxing announcer at full power, juicy, the last words are the loudest.
+  voice_level: 1.0
+  look: 'Общий. Ведущий в полумаске по центру с мохнатым микрофоном. Над ним табло: «ПРОДЕРЖИСЬ МИНУТУ», таймер бежит, 0:55, и приз 10 000.'
+  sfx:
+  - sound: arena crowd roars
+    level: 11.0
+  - sound: boxing gong, once
+    at:
+      word: Минута
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: li_yao
+  text: Десять тысяч?! Я остаюсь.
+  voice_direct: Terror switches to greed in the middle of the line; calm and businesslike on «Я остаюсь».
+  look: 'Крупно. Лицо Ли Яо: ужас на глазах сменяется расчётом, в зрачках приз с табло. Он поправляет воротник.'
+  sfx:
+  - sound: cash register rings, comic
+    at:
+      word: тысяч
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: sun_biao
+  text: Клоун пока на три процента.
+  voice_direct: Flat dry statement of an old man who has seen everything, sips tea.
+  look: Средний, у канатов снизу. Слева однорукий старик Сунь Бяо с кружкой, пустой рукав завязан узлом, на груди стальной знак ветерана. Он говорит соседу
+    с попкорном. От взмаха клоуна за спиной у соседа слетает шапка.
+  sfx:
+  - sound: angry gust with a deep thump
+    at:
+      word: процента
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: li_yao
+  text: Это три?!
+  voice_direct: Squeaks, voice breaks up into falsetto.
+  voice_level: 1.0
+  pause_after: 0.3
+  look: Общий. Клоун одним прыжком перелетает ринг и приземляется там, где Ли Яо только что стоял. Доски проваливаются. Ли Яо катится кубарем вправо. Табло
+    0:40.
+  sfx:
+  - sound: heavy landing, wooden boards crack
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: master
+  text: Дай левую — и он ляжет.
+  voice_direct: Tempting whisper in the middle of chaos, unhurried, a salesman.
+  voice_level: -1.0
+  look: Двое, на бегу. Ли Яо несётся по кругу, призрак деда летит рядом, лёжа на боку, как на диване, и показывает на его левую руку.
+  sfx:
+  - sound: footsteps on gravel, walking fast
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: dump
+  speaker: li_yao
+  text: Обойдусь! Я со свалки!
+  voice_direct: Defiant, out of breath, a street kid who has a plan.
+  voice_level: 1.0
+  look: Вспышка памяти, общий. Крупнее всего толстый сторож спиной к нам. Слева к нему по кучам железа несётся маленький Ли Яо, за ним ржавый пёс. На слове
+    «свалки» мальчик ныряет сторожу за спину, и пёс вцепляется в сторожа.
+  sfx:
+  - sound: a page of memory turns, soft magic whoosh
+    level: 12.0
+  - sound: metal pieces falling and clattering on the ground
+    at:
+      word: свалки
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: anchor
+  text: Только не за мной!
+  voice_direct: The show voice collapses into a squeal.
+  voice_level: 2.0
+  look: Средний. Ли Яо точно так же нырнул за спину Ведущего, держит его левой рукой за пиджак и крутит перед собой, как щит. Клоун слева аккуратно целится
+    то с одной стороны, то с другой.
+  sfx:
+  - sound: comic slide whistle, up and down
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: clown
+  text: Оп! А пол где?
+  voice_direct: Playful sing-song surprise, delighted by the trick.
+  pause_after: 0.3
+  look: Общий. Ли Яо левой рукой и зубами выдёргивает мат из-под клоуна. На слове «пол» клоун повисает в воздухе и смотрит вниз, а на слове «где» с грохотом
+    садится на шпагат. Табло 0:20.
+  sfx:
+  - sound: big mat pulled away, whoosh, comic
+    level: 9.0
+  - sound: heavy landing, wooden boards crack
+    at:
+      word: где
+      edge: end
+      shift: 0.05
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: li_yao
+  text: Стой! Шнурок!
+  voice_direct: Points down with sincere horror, the oldest trick in the world.
+  voice_level: 2.0
+  look: Двое. Ли Яо справа, прижат к канатам, над ним уже занесён белый кулак. Он показывает левой рукой вниз.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: clown
+  text: У меня же… нет шнурков.
+  voice_direct: Stops to think honestly, puzzled like a child, then slowly understands.
+  look: 'Деталь: огромные красные башмаки, ни одного шнурка. В кадр сверху опускается лицо клоуна в маске. За его спиной Ли Яо на цыпочках уходит из кадра.'
+  sfx:
+  - sound: cartoon tiptoe steps, plucked strings
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: clown
+  text: Цирк уехал. Клоун остался.
+  voice_direct: 'The play is over: quiet, low, very serious, almost respectful.'
+  voice_level: -2.0
+  pause_after: 0.3
+  look: Общий. Лампы над рингом лопаются одна за другой. Клоун в центре выпрямляется, улыбка осталась только на маске, доски вокруг его башмаков трескаются.
+    Толпа замолкает. Табло 0:10.
+  sfx:
+  - sound: lamps burst one after another
+    level: 8.0
+  - sound: dark whoosh and a heavy drop
+    at:
+      word: остался
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: li_yao
+  text: Минута! Время вышло!
+  voice_direct: Screams with everything he has like a referee, absolutely sure of himself.
+  voice_level: loud
+  pause_after: 0.7
+  look: Крупно, главный кадр. Белый кулак летит справа прямо в лицо. На слове «вышло» он замирает в сантиметре от носа Ли Яо, волосы сдувает назад. Тишина.
+  sfx:
+  - sound: huge fist whistles through the air
+    at:
+      word: Время
+    level: 8.0
+  - sound: sudden stop of a storm wind, ear ringing
+    at:
+      word: вышло
+      edge: end
+      shift: 0.05
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: master
+  text: Там ещё секунда…
+  voice_direct: Slowly, surprised, the old trickster has been outtricked in front of his eyes.
+  pause_after: 0.6
+  look: 'Крупно, табло во весь кадр: 0:01. На слове «секунда» цифра меняется на 0:00, и только теперь звенит настоящий гонг.'
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 11.0
+  - sound: boxing gong, once
+    at:
+      word: секунда
+      edge: end
+      shift: 0.1
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: li_yao
+  text: Была. А он поверил.
+  voice_direct: Breathless grin, a kid who has just sold air.
+  look: Крупно. Ли Яо сползает по канатам и улыбается во весь рот. Белый кулак всё ещё торчит в воздухе над ним.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: clown
+  text: Ты выжал из меня четыре процента!
+  voice_direct: Looks at his own fist with wonder, then bright happy laughter.
+  voice_level: 1.0
+  look: Средний. Клоун сидит на корточках рядом с Ли Яо и крутит свой кулак перед глазами. Маска съехала набок, из-под неё виден один очень живой чёрный
+    глаз.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: anchor
+  text: Минус столб. Минус пол. Держи сорок.
+  voice_direct: A bookkeeper's fast mumble, the showman has turned into an accountant.
+  look: Двое. Ведущий загибает пальцы и кладёт в левую ладонь Ли Яо четыре мятые бумажки. На табло приз 10 000 меняется на 40.
+  sfx:
+  - sound: cash register rings, comic
+    at:
+      word: сорок
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: clown
+  text: Пей. Тут сила. На пятерых.
+  voice_direct: Friendly and careless, too late with the warning.
+  pause_after: 0.4
+  look: Двое. Клоун суёт Ли Яо светящуюся голубым флягу. Ли Яо, не дослушав, пьёт её до дна. На слове «пятерых» обе брови клоуна ползут вверх.
+  sfx:
+  - sound: five loud gulps, comic
+    at:
+      word: Пей
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: ring
+  speaker: li_yao
+  text: Ой. Горячо…
+  voice_direct: Tiny, surprised, then the voice melts and floats away.
+  voice_level: -1.0
+  pause_after: 0.7
+  cuts: 1
+  look: 'Крупно, на полсекунды: прибор «СИЛА», стрелка прыгает с 35 на 58. Второй кадр, общий: Ли Яо светится изнутри, падает на спину, а пола под ним нет.
+    Он летит вниз, огни ринга улетают вверх и становятся точками.'
+  sfx:
+  - sound: power counter runs and an error buzz
+    level: 9.0
+  - sound: long fall into a deep well, wind goes up
+    at:
+      word: Горячо
+      edge: end
+      shift: 0.2
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Ну, хозяин. Показывай квартиру.
+  voice_direct: 'A guest who has come to stay: low, polite, delighted, a chill on «квартиру».'
+  look: 'Общий. Ли Яо шлёпается на коврик в начале длинного коридора с дверями по обе стороны, над входом вывеска «ГОЛОВА ЛИ ЯО». Над ним стоит мертвец:
+    в одной руке голубая лампа, в другой старый чемодан. Он вежливо кланяется.'
+  sfx:
+  - sound: an old lamp is lit, soft flare
+    at:
+      word: хозяин
+    level: 9.0
+  - sound: a heavy suitcase is put on the floor
+    at:
+      word: квартиру
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Там никто не живёт… Правда?
+  voice_direct: Sits up, whispers, stops being sure in the middle.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: 'Общий. Мертвец поднимает лампу. В самом конце коридора железная дверь, под ней горит полоска света. Вдруг свет под дверью гаснет: кто-то внутри
+    его выключил. Звук обрывается.'
+  sfx:
+  - sound: light switch clicks far away, echo
+    at:
+      word: живёт
+      edge: end
+      shift: 0.15
+    level: 7.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Правда
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: О. Соседи. Зайду в следующей серии.
+  voice_direct: Intrigued, a very polite and very bad smile, almost a whisper.
+  voice_level: -1.0
+  look: Крупно. Лицо мертвеца снизу подсвечено лампой, он не отрывает глаз от тёмной двери. За его спиной Ли Яо медленно отползает на коврике. Плашка «ПРОДОЛЖЕНИЕ
+    СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

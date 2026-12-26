@@ -1,0 +1,406 @@
+# Серия 7 «Без деда». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep07
+title: Без деда
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '95'
+- '58'
+- '200'
+- '10'
+season:
+  day: '95'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 95 ДНЕЙ», чёрные большой и указательный
+  cover_scene: 21
+  new_art:
+  - правая рука, примотанная к ремню
+  - тупик за школой и меловой рисунок
+  - драка одной левой
+  - костюм «СДАВАЙСЯ»
+  - склад
+  - Ли Яо, вбитый в пол
+  caption: Эта рука принадлежит убийце. Поэтому я её связал
+  est_sec: 68
+scenes:
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Эта рука принадлежит убийце.
+  voice_direct: Low and deadly serious, a confession to the camera, through clenched teeth.
+  look: 'Средний, отражение в треснутом зеркале. Ли Яо зубами затягивает ремень: правая рука примотана к поясу. Чёрные пальцы шевелятся, как паук в банке.'
+  sfx:
+  - sound: leather belt pulled tight, buckle clicks
+    at:
+      word: убийце
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: «Как забрать тело быстрее»?! Серьёзно?!
+  voice_direct: Reads the evidence out loud, furious and hurt, voice jumps on «Серьёзно».
+  voice_level: 1.0
+  look: Двое. Ли Яо левой рукой суёт деду под нос телефон с ночным поиском. Призрак деда справа разглядывает потолок.
+  sfx:
+  - sound: small electronic watch buzzing vibration
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: master
+  text: Я просто спросил.
+  voice_direct: The most innocent voice in the world, examines his nails.
+  talk: true
+  look: Крупно. Дед косится на телефон, потом снова на потолок.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: room
+  speaker: li_yao
+  text: Всё. Сегодня я без тебя.
+  voice_direct: Final, cold, turns away.
+  pause_after: 1.0
+  look: Общий. Ли Яо выходит и хлопает дверью. Дед остаётся один и довольно потирает руки, и тут его, как собаку на поводке, рывком утаскивает следом сквозь
+    закрытую дверь.
+  sfx:
+  - sound: door slams, comic yank
+    at:
+      word: тебя
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: wei_te
+  text: Живот прошёл. Продолжим?
+  voice_direct: Extremely low, polite, glad to be well again.
+  look: 'Общий. Тупик, кирпич, фонарь. Крупнее всего рисунок мелом во всю стену: громила убегает, держась за живот. Слева Ли Яо левой рукой дорисовывает
+    ему слёзы. Только на слове «Продолжим» рисунок накрывает справа огромная настоящая тень, и Ли Яо замирает с мелом в руке.'
+  sfx:
+  - sound: chalk squeaks on brick, stops
+    level: 11.0
+  - sound: heavy slow footsteps, floor trembles
+    at:
+      word: Продолжим
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: master
+  text: Попроси! Их же трое!
+  voice_direct: Really worried about his property, urgent.
+  voice_level: 1.0
+  look: Общий. Выход перекрыли Вэй Те и двое его друзей. Призрак деда тянет Ли Яо за рукав, правая рука рвётся из-под ремня.
+  sfx:
+  - sound: electric arcs crackle around a fist
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Сидеть! Место!
+  voice_direct: Commands his own hand like a big dog, through his teeth, firm.
+  look: Крупно. Ли Яо зубами затягивает узел потуже. Чёрные пальцы обиженно сжимаются.
+  sfx:
+  - sound: leather belt pulled tight, buckle clicks
+    at:
+      word: Место
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: thug
+  text: Чё, одной левой?!
+  voice_direct: Bursts out laughing, chews the words, sure of himself.
+  voice_level: 1.0
+  look: Средний. Двое друзей громилы ржут и идут на Ли Яо. Он, не глядя, ногой переворачивает им под ноги коробку гвоздей.
+  sfx:
+  - sound: nails scatter on stone, a tin box tips over
+    at:
+      word: левой
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Ага. Одной левой.
+  voice_direct: Light and cheerful, one breath of a pause before the attack.
+  pause_after: 0.3
+  look: Общий. Ли Яо левой рукой растирает мел в кулаке и дует. Белое облако накрывает обоих, они крутятся и трут глаза.
+  sfx:
+  - sound: chalk bag bursts, soft puff
+    at:
+      word: левой
+      edge: end
+      shift: -0.1
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: thug
+  text: Ай! Ай! Гвозди?!
+  voice_direct: The bully is gone, squeals, hops, quick.
+  voice_level: 2.0
+  pause_after: 0.9
+  cuts: 1
+  look: 'Общий. Один наступил на гвоздь, скачет на одной ноге и хватается за второго. Второй кадр: оба вниз головой торчат из мусорного бака.'
+  sfx:
+  - sound: a boot steps on a nail, hopping, comic
+    level: 9.0
+  - sound: a garbage can lid slams, comic
+    at:
+      word: Гвозди
+      edge: end
+      shift: 0.2
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: wei_te
+  text: Ладно. Тогда я сам.
+  voice_direct: Not offended at all, rolls up a sleeve, concentrates.
+  pause_after: 1.0
+  look: Двое. Вэй Те справа бьёт Ли Яо кулаком в живот. На слове «сам» раздаётся гонг. Кулак гудит, волна от него идёт по руке громилы до самых щёк.
+  sfx:
+  - sound: angry gust with a deep thump
+    level: 12.0
+  - sound: huge temple gong hit by a fist, long vibration, comic
+    at:
+      word: сам
+      edge: end
+      shift: 0.05
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: wei_te
+  text: Простите… Что там у вас?
+  voice_direct: Voice vibrates like after a gong, polite and shocked.
+  look: Крупно. Вэй Те смотрит на свой дрожащий кулак.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Блин. От штанги.
+  voice_direct: Innocent, a tiny proud smile, plain fact.
+  look: Средний. Ли Яо левой рукой расстёгивает куртку. Под ней на верёвке железный блин с вмятиной от кулака.
+  sfx:
+  - sound: an iron plate is tapped with a knuckle, dull clank
+    at:
+      word: Блин
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: wei_te
+  text: Кто вас учил так драться?!
+  voice_direct: For the first time loses his politeness, almost cries.
+  voice_level: 1.0
+  look: Средний. Вэй Те дует на кулак, губы дрожат.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Свалка.
+  voice_direct: One calm word with a smile, a full stop.
+  pause_after: 2.8
+  cuts: 2
+  look: 'Крупно. Ли Яо снизу вверх смотрит ему в глаза и разжимает левую руку. Второй кадр, крупно: блин упал громиле на ногу, Вэй Те не издаёт ни звука
+    и медленно краснеет до ушей. Третий: на одной ноге упрыгивает за угол.'
+  sfx:
+  - sound: iron plate lands on a foot, dull clang, comic
+    at:
+      word: Свалка
+      edge: end
+      shift: 0.3
+    level: 7.0
+  - sound: heavy hopping away, tiny whimper, comic
+    at:
+      word: Свалка
+      edge: end
+      shift: 2.1
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: sun_biao
+  text: Я бы похлопал. Да нечем.
+  voice_direct: Flat, dry, tired, not a trace of a joke.
+  look: Общий. В свет фонаря справа выходит однорукий старик с кружкой, Сунь Бяо. Правый рукав пустой, завязан узлом, на груди знак ветерана.
+  sfx:
+  - sound: one spoon stirs in a tin cup
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: sun_biao
+  text: Сильный не просит.
+  voice_direct: Quiet, plain wisdom, looks at the bound hand longer than he should.
+  look: Крупно. Старик смотрит не на Ли Яо, а на чёрные пальцы под ремнём. Призрак деда прячется Ли Яо за спину.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: просит
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: li_yao
+  text: Где этому учат?!
+  voice_direct: Quick, hungry, looks at the old man as at a miracle.
+  voice_level: 1.0
+  look: Крупно. Ли Яо тоже смотрит на свои чёрные пальцы, потом на старика. Глаза горят.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: backyard
+  speaker: sun_biao
+  text: На острове. Десять билетов. Вас тысяча.
+  voice_direct: The same flat voice, but every word matters.
+  look: 'Деталь: старик кружкой показывает на плакат: «ОСТРОВ. 10 БИЛЕТОВ». Плакат сверху донизу распорот чьими-то когтями.'
+  sfx:
+  - sound: a huge beast growls far away, torn paper flaps in the wind
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Начнём с одежды. Надевай, Ли Яо.
+  voice_direct: Dry order, a doctor who knows it will hurt.
+  look: Общий. Склад, лампа, стеллажи с железом. Сунь Бяо одной левой бросает справа налево костюм из стальных пластин. На груди выбито «СДАВАЙСЯ».
+  sfx:
+  - sound: heavy chain and steel plates thrown, rattle
+    at:
+      word: Надевай
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: Да он же лёгкий…
+  voice_direct: Relaxed, bragging, the last vowel is cut by disaster.
+  pause_after: 1.2
+  cuts: 1
+  look: 'Средний: пластины защёлкиваются на Ли Яо одна за другой. Второй кадр, сверху, главный: костюм с грохотом вбил Ли Яо в бетон, во все стороны бегут
+    трещины, он лежит звездой, над полом только голова.'
+  sfx:
+  - sound: locks snap shut one after another
+    at: 0.3
+    level: 10.0
+  - sound: huge weight smashes into concrete floor, cracks run
+    at:
+      word: лёгкий
+      edge: end
+      shift: 0.05
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Двести кило. Скажешь «сдаюсь» — снимется.
+  voice_direct: Explains the rules like a bus driver, sips tea.
+  look: Крупно, снизу. Сунь Бяо наклоняется над ямой с кружкой. На груди костюма светится слово «СДАВАЙСЯ».
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Ай! Мне тоже больно!
+  voice_direct: Outraged howl of a very old man who has not felt pain for forty thousand years.
+  voice_level: 2.0
+  look: Общий, сверху. Рядом с Ли Яо в бетон точно так же вбит призрак деда, борода веером.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: li_yao
+  text: Тебе… тоже?
+  voice_direct: Slow, quiet, a wonderful idea is born, the smile grows inside the word.
+  voice_level: -1.0
+  pause_after: 0.4
+  look: Крупно. Ли Яо медленно поворачивает голову. На слове «тоже» улыбается во весь рот. Звук обрывается.
+  sfx:
+  - sound: bright hopeful chord swell
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: master
+  text: Ли Яо… Нет. Ли Яо, нет!
+  voice_direct: Understands everything at once, first a frightened whisper, then a yelp of horror.
+  voice_level: -1.0
+  pause_after: 0.3
+  look: Общий, сверху. Ли Яо улыбается, а призрак деда рядом с ним отползает, насколько пускает яма.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: нет
+      edge: end
+      shift: 0.05
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: warehouse
+  speaker: sun_biao
+  text: Вставай. Всю следующую серию приседаешь.
+  voice_direct: Flat, like a timetable on the wall, sips tea.
+  look: 'Крупно, снизу. Сунь Бяо над ямой отхлёбывает чай и рукой в мозолях показывает: вниз, вверх. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  sfx:
+  - sound: tension rises and breaks off
+    at: 0.6
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

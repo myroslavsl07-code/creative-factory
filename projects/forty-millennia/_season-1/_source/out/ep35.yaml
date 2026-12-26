@@ -1,0 +1,352 @@
+# Серия 35 «Это не я». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep35
+title: Это не я
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+last_episode: true
+facts:
+- 40 000
+- '40'
+season:
+  day: после ста дней, ночь
+  top_line: Сделка закрыта. Но кто за дверью?
+  corner: маленькая железная дверь, под ней яркий свет; в последней сцене дверь открыта
+  cover_scene: 13
+  new_art:
+  - вагон ночного поезда
+  - отражение деда в окне
+  - рисунок планеты на запотевшем стекле
+  - дед спиной держит железную дверь
+  - отражение, которое улыбается отдельно
+  caption: Он уснул на минуту. И рука начала рисовать
+  est_sec: 66
+  note: Планета на стекле должна узнаваться с первого взгляда, это Земля, Африка и обе Америки крупно. Никто в кадре её не называет. Перед словом «Дед,
+    это поезд» пауза не нужна, фразу зритель знает.
+scenes:
+- kind: screen
+  place: train
+  speaker: master
+  text: Сорок тысяч лет мечтал прокатиться на драконе!
+  voice_direct: Bursts with childlike happiness, breathes in the wind, laughs on the last word.
+  look: 'Общий. Ночной поезд несётся через снег, вид из вагона в окно. В стекле отражение: старик раскинул руки, как парус, борода летит. За окном мелькают
+    огни.'
+  sfx:
+  - sound: train rushes through the night, wheels sing
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: li_yao
+  text: Дед, это поезд.
+  voice_direct: Quiet, tired, smiles; the famous words, said with love this time.
+  look: Средний. Ли Яо у окна, под глазами чёрные круги, в веках спички. Рядом на сиденье пустой доспех, пристёгнутый ремнём.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: master
+  text: Не порть.
+  voice_direct: Dreamy, waves him away, eyes closed.
+  talk: true
+  look: Крупно. Отражение деда жмурится от счастья.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: guide
+  text: В университет? За железо — ещё сорок монет!
+  voice_direct: A strict train conductor, loud, taps with a pencil.
+  voice_level: 1.0
+  look: Средний. Проводница нависает над доспехом. На слове «сорок» Ли Яо хватается за сердце.
+  sfx:
+  - sound: ticket punch clicks twice
+    at:
+      word: монет
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: li_yao
+  text: Сорок?! Он же сломан! Там никого!
+  voice_direct: The pain of a robbed man, lifts the helmet to prove it.
+  voice_level: 1.0
+  pause_after: 0.9
+  cuts: 1
+  look: 'Двое. Ли Яо снимает с доспеха шлем и показывает темноту внутри. Второй кадр, деталь: обе стальные руки доспеха отваливаются и падают в раскрытую
+    сумку проводницы.'
+  sfx:
+  - sound: metal pieces falling and clattering on the ground
+    at:
+      word: никого
+      edge: end
+      shift: 0.2
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: ding
+  text: Так и не спал, Ли Яо? Спи. Посторожу.
+  voice_direct: 'Warm and strict, a big sister: a soft worried question, then a short order.'
+  look: Двое. Дин Линдан в красном сидит рядом и вытаскивает у него из век обе спички.
+  sfx:
+  - sound: two tiny matches fall
+    at:
+      word: спи
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: li_yao
+  text: Только минутку… одну…
+  voice_direct: Melts, falls asleep in the middle of the word.
+  voice_level: -2.0
+  look: Крупно. Глаза Ли Яо закрываются. Голова ложится на стальное плечо доспеха.
+  sfx:
+  - sound: soft snoring, comic
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: ding
+  text: Я не сплю… я сторожу…
+  voice_direct: Mumbles and starts snoring immediately.
+  voice_level: -2.0
+  pause_after: 1.1
+  cuts: 1
+  look: 'Двое. Дин Линдан падает щекой ему на плечо и храпит. Второй кадр, деталь: проводница на цыпочках уносит сумку, из неё торчат две стальные руки
+    и покачиваются в такт шагам.'
+  sfx:
+  - sound: soft snoring, comic
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: master
+  text: Эй! Вы что, оба спите?!
+  voice_direct: The laughter disappears, pure alarm.
+  voice_level: 1.0
+  look: Крупно. Отражение деда в окне оборачивается. Улыбка сползает.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: спите
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: master
+  text: Вставай! А руки где?!
+  voice_direct: Dives in, very fast, sure of himself; then a howl of a man who reaches out with nothing.
+  voice_level: 2.0
+  pause_after: 1.3
+  cuts: 1
+  look: 'Общий. Призрак деда ныряет в пустой доспех, доспех встаёт над Ли Яо и наклоняется его растолкать, но рук у него нет, на плечах две пустые дыры.
+    Второй кадр: он рассыпается по полу, из кучи торчит голова деда, а двое спят.'
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 10.0
+  - sound: empty steel armour collapses into pieces on a train floor
+    at:
+      word: где
+      edge: end
+      shift: 0.15
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  text: Правая рука проснулась первой.
+  voice_direct: Whispers, very slowly.
+  voice_level: -1.0
+  look: Деталь. Рука Ли Яо лежит на колене, все пальцы белые. Указательный приподнимается, как голова змеи.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: master
+  text: Малыш! Рука! Опять рука!
+  voice_direct: Frightened, shouts to wake him up, nobody hears.
+  voice_level: 1.0
+  look: Общий. Двое спят. Рука сама поднимается с колена и тянется к запотевшему стеклу. Меч у ног Дин Линдан рычит на неё.
+  sfx:
+  - sound: small metal dog growls, blade vibrates
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Назад! Не пущу!
+  voice_direct: Strains with his whole body, through his teeth.
+  voice_level: 2.0
+  look: Общий, главный кадр. Железная дверь ползёт внутрь коридора, из щели бьёт белый свет. Старик упёрся в неё спиной, раскинул руки, ноги скользят по
+    полу.
+  sfx:
+  - sound: huge iron door grinds open, an old man strains
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: double
+  text: Вот так… и вот так…
+  voice_direct: The same voice, muffled, calm, gentle, like a child who draws a picture.
+  pause_after: 1.0
+  look: 'Деталь во весь кадр: палец ведёт по запотевшему стеклу. Круг. В круге Африка. Слева обе Америки. Сквозь линии видна ночь.'
+  sfx:
+  - sound: finger squeaks on wet glass, slowly
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: master
+  text: Малыш, подъём! Держу еле-еле!
+  voice_direct: Shouts from far away, through the roar of the train.
+  voice_level: 2.0
+  pause_after: 0.4
+  look: Общий, снаружи. Вагон гремит вплотную к нам, горит одно окно во весь кадр. На стекле недорисованная планета, за ней два спящих силуэта. Окно уносится
+    в темноту.
+  sfx:
+  - sound: train thunders past very close, wheels and wind
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Он сильнее меня…
+  voice_direct: Through clenched teeth, the last of his strength, horrified.
+  voice_level: -1.0
+  pause_after: 0.6
+  look: Крупно. Лицо деда. Из щели за его спиной медленно выходит белая рука и ложится ему на плечо.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: double
+  text: А теперь — вот так.
+  voice_direct: The same muffled voice, satisfied, finishes the drawing.
+  pause_after: 4.6
+  cuts: 2
+  look: 'Три кадра, все во весь экран. Планета готова, чистая и целая: Земля, Африка и обе Америки. Палец перечёркивает её крест-накрест, по линиям, как
+    слёзы, текут капли. Под планетой в полной тишине буква за буквой появляется слово «УНИЧТОЖИТЬ». Готовое слово стоит секунду.'
+  sfx:
+  - sound: nail screeches on glass, two long strokes
+    at:
+      word: так
+      edge: end
+      shift: 0.1
+    level: 7.0
+  - sound: finger squeaks on wet glass, slowly
+    at:
+      word: так
+      edge: end
+      shift: 1.4
+    level: 8.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: так
+      edge: end
+      shift: 3.6
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: li_yao
+  text: М-м… Сторож, это ты рисовала?
+  voice_direct: Yawns, half asleep, teases her, not frightened at all.
+  look: Средний. Ли Яо открывает один глаз и смотрит на стекло. Дин Линдан храпит у него на плече.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: li_yao
+  text: Уничтожить что? Нет такой планеты.
+  voice_direct: Sincerely puzzled, scratches his head.
+  pause_after: 0.6
+  look: 'Из-за его плеча. Стекло во весь кадр: Земля, крест и слово под ней.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: li_yao
+  text: Дед?..
+  voice_direct: 'Relieved for a second, almost glad: he has found the joker.'
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Крупно. За окном пропали огни. Из тёмного стекла Ли Яо кто-то машет рукой.
+  sfx:
+  - sound: wheels fade, the sound goes away
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: master
+  text: Малыш… Это не я.
+  voice_direct: Breathless, broken, very quiet, the worst words in the world.
+  voice_level: -3.0
+  pause_after: 0.8
+  look: Крупно. Призрак деда стоит не в стекле, а за спиной у Ли Яо, и держится за сердце. В углу кадра маленькая железная дверь открыта настежь. Звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: я
+      edge: end
+      shift: 0.02
+    level: 7.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: train
+  speaker: double
+  text: Спи до второго сезона.
+  voice_direct: The same voice, calm and friendly, almost caring, like a nurse who switches off the light; that is why it is a threat.
+  pause_after: 1.8
+  look: Двое. Слева Ли Яо, он не улыбается и не дышит. Справа в стекле его отражение, оно улыбается и машет ему мокрым пальцем. После реплики плашка «КОНЕЦ
+    ПЕРВОГО СЕЗОНА».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 10.0
+  visual:
+    template: kino
+    params: {}

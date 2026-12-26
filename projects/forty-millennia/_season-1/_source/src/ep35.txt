@@ -1,0 +1,118 @@
+title: Это не я
+day: после ста дней, ночь
+facts: 40 000, 40
+names: guide=Проводница
+icon: маленькая железная дверь, под ней яркий свет; в последней сцене дверь открыта
+new: вагон ночного поезда; отражение деда в окне; рисунок планеты на запотевшем стекле; дед спиной держит железную дверь; отражение, которое улыбается отдельно
+caption: Он уснул на минуту. И рука начала рисовать
+note: Планета на стекле должна узнаваться с первого взгляда, это Земля, Африка и обе Америки крупно. Никто в кадре её не называет. Перед словом «Дед, это поезд» пауза не нужна, фразу зритель знает.
+# train
+master | Сорок тысяч лет мечтал прокатиться на драконе!
+d Bursts with childlike happiness, breathes in the wind, laughs on the last word.
+l Общий. Ночной поезд несётся через снег, вид из вагона в окно. В стекле отражение: старик раскинул руки, как парус, борода летит. За окном мелькают огни.
+s train rushes through the night, wheels sing | | 9
+li_yao | Дед, это поезд.
+d Quiet, tired, smiles; the famous words, said with love this time.
+l Средний. Ли Яо у окна, под глазами чёрные круги, в веках спички. Рядом на сиденье пустой доспех, пристёгнутый ремнём.
+master | Не порть.
+d Dreamy, waves him away, eyes closed.
+l Крупно. Отражение деда жмурится от счастья.
+T
+guide +1 | В университет? За железо — ещё сорок монет!
+d A strict train conductor, loud, taps with a pencil.
+l Средний. Проводница нависает над доспехом. На слове «сорок» Ли Яо хватается за сердце.
+s ticket punch clicks twice | монет | 11
+li_yao +1 | Сорок?! Он же сломан! Там никого!
+d The pain of a robbed man, lifts the helmet to prove it.
+l Двое. Ли Яо снимает с доспеха шлем и показывает темноту внутри. Второй кадр, деталь: обе стальные руки доспеха отваливаются и падают в раскрытую сумку проводницы.
+p 0.9
+C 1
+s METAL | никого>+0.2 | 9
+ding | Так и не спал, Ли Яо? Спи. Посторожу.
+d Warm and strict, a big sister: a soft worried question, then a short order.
+l Двое. Дин Линдан в красном сидит рядом и вытаскивает у него из век обе спички.
+s two tiny matches fall | спи | 12
+li_yao -2 | Только минутку… одну…
+d Melts, falls asleep in the middle of the word.
+l Крупно. Глаза Ли Яо закрываются. Голова ложится на стальное плечо доспеха.
+s soft snoring, comic | | 13
+ding -2 | Я не сплю… я сторожу…
+d Mumbles and starts snoring immediately.
+l Двое. Дин Линдан падает щекой ему на плечо и храпит. Второй кадр, деталь: проводница на цыпочках уносит сумку, из неё торчат две стальные руки и покачиваются в такт шагам.
+p 1.1
+C 1
+s soft snoring, comic | | 10
+master +1 | Эй! Вы что, оба спите?!
+d The laughter disappears, pure alarm.
+l Крупно. Отражение деда в окне оборачивается. Улыбка сползает.
+s HEART | спите | 10
+master +2 | Вставай! А руки где?!
+d Dives in, very fast, sure of himself; then a howl of a man who reaches out with nothing.
+l Общий. Призрак деда ныряет в пустой доспех, доспех встаёт над Ли Яо и наклоняется его растолкать, но рук у него нет, на плечах две пустые дыры. Второй кадр: он рассыпается по полу, из кучи торчит голова деда, а двое спят.
+p 1.3
+C 1
+s GHOST | | 10
+s empty steel armour collapses into pieces on a train floor | где>+0.15 | 7
+narrator -1 | Правая рука проснулась первой.
+d Whispers, very slowly.
+l Деталь. Рука Ли Яо лежит на колене, все пальцы белые. Указательный приподнимается, как голова змеи.
+s COLD | | 9
+master +1 | Малыш! Рука! Опять рука!
+d Frightened, shouts to wake him up, nobody hears.
+l Общий. Двое спят. Рука сама поднимается с колена и тянется к запотевшему стеклу. Меч у ног Дин Линдан рычит на неё.
+s small metal dog growls, blade vibrates | | 8
+# corridor
+master +2 | Назад! Не пущу!
+d Strains with his whole body, through his teeth.
+l Общий, главный кадр. Железная дверь ползёт внутрь коридора, из щели бьёт белый свет. Старик упёрся в неё спиной, раскинул руки, ноги скользят по полу.
+*cover
+s huge iron door grinds open, an old man strains | | 7
+# train
+double | Вот так… и вот так…
+d The same voice, muffled, calm, gentle, like a child who draws a picture.
+l Деталь во весь кадр: палец ведёт по запотевшему стеклу. Круг. В круге Африка. Слева обе Америки. Сквозь линии видна ночь.
+p 1.0
+s finger squeaks on wet glass, slowly | | 8
+# rails
+master +2 | Малыш, подъём! Держу еле-еле!
+d Shouts from far away, through the roar of the train.
+l Общий, снаружи. Вагон гремит вплотную к нам, горит одно окно во весь кадр. На стекле недорисованная планета, за ней два спящих силуэта. Окно уносится в темноту.
+p 0.4
+s train thunders past very close, wheels and wind | | 7
+# corridor
+master -1 | Он сильнее меня…
+d Through clenched teeth, the last of his strength, horrified.
+l Крупно. Лицо деда. Из щели за его спиной медленно выходит белая рука и ложится ему на плечо.
+p 0.6
+s COLD | | 8
+# train
+double | А теперь — вот так.
+d The same muffled voice, satisfied, finishes the drawing.
+l Три кадра, все во весь экран. Планета готова, чистая и целая: Земля, Африка и обе Америки. Палец перечёркивает её крест-накрест, по линиям, как слёзы, текут капли. Под планетой в полной тишине буква за буквой появляется слово «УНИЧТОЖИТЬ». Готовое слово стоит секунду.
+p 4.6
+C 2
+s nail screeches on glass, two long strokes | так>+0.1 | 7
+s finger squeaks on wet glass, slowly | так>+1.4 | 8
+s HIT | так>+3.6 | 8
+li_yao | М-м… Сторож, это ты рисовала?
+d Yawns, half asleep, teases her, not frightened at all.
+l Средний. Ли Яо открывает один глаз и смотрит на стекло. Дин Линдан храпит у него на плече.
+li_yao | Уничтожить что? Нет такой планеты.
+d Sincerely puzzled, scratches his head.
+l Из-за его плеча. Стекло во весь кадр: Земля, крест и слово под ней.
+p 0.6
+li_yao -1 | Дед?..
+d Relieved for a second, almost glad: he has found the joker.
+l Крупно. За окном пропали огни. Из тёмного стекла Ли Яо кто-то машет рукой.
+p 0.5
+s wheels fade, the sound goes away | | 11
+master -3 | Малыш… Это не я.
+d Breathless, broken, very quiet, the worst words in the world.
+l Крупно. Призрак деда стоит не в стекле, а за спиной у Ли Яо, и держится за сердце. В углу кадра маленькая железная дверь открыта настежь. Звук обрывается.
+p 0.8
+s HIT | я>+0.02 | 7 | stop
+double | Спи до второго сезона.
+d The same voice, calm and friendly, almost caring, like a nurse who switches off the light; that is why it is a threat.
+l Двое. Слева Ли Яо, он не улыбается и не дышит. Справа в стекле его отражение, оно улыбается и машет ему мокрым пальцем. После реплики плашка «КОНЕЦ ПЕРВОГО СЕЗОНА».
+p 1.8
+s SWELL | | 10

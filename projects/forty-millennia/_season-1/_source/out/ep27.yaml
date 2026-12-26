@@ -1,0 +1,355 @@
+# Серия 27 «Какой красивый дракон». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep27
+title: Какой красивый дракон
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '1'
+season:
+  day: '1'
+  top_line: Мертвец переселился к его врагу
+  corner: серая ладонь, рядом чёрная ладонь, под ней «ОСТАЛСЯ 1 ДЕНЬ»
+  cover_scene: 1
+  new_art:
+  - дорожка из открытых банок через ночную улицу
+  - Хэлиан в шёлковой пижаме на рельсах с раскинутыми руками
+  - ворота особняка
+  caption: Он ловит мертвеца. На консервы
+  est_sec: 61
+  note: 'Рельсы и фары (сцены от слов «Какой красивый дракон» до «Теперь успел») повторяют кадр в кадр сцены 1–2 серии 1: те же рельсы, те же фары, та же
+    поза.'
+scenes:
+- kind: screen
+  place: street
+  text: Ли Яо ловит мертвеца. На консервы.
+  voice_direct: Deadpan, a comic stop before «На консервы».
+  look: Общий, главный кадр. Ночь. Через всю пустую улицу, от окна Ли Яо до далёкого моста, тянется ровная дорожка из открытых консервных банок, над каждой
+    вьётся пар. Ли Яо на корточках ставит последнюю.
+  sfx:
+  - sound: metal cans set down one by one, soft clinks
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: В Хэлиане мой дед. Так банки плющит только он.
+  voice_direct: Whispers to the viewer, a detective with proof in his hands.
+  look: Средний. Ли Яо из-за угла показывает на ладони консервную банку, расплющенную в ровную монету, сбоку ещё торчит этикетка. У ноги сидит ржавый меч
+    и облизывается на дорожку.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion_gate
+  speaker: li_yao
+  text: Хэлиан! Верни деда!
+  voice_direct: Shouts at the top of his lungs under rich windows, desperate.
+  voice_level: 1.0
+  pause_after: 0.3
+  look: 'Вспышка памяти, день: ворота богатого особняка, снег. Ли Яо висит на решётке и орёт. На воротах плакат с улыбающимся Хэлианом.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: mansion_gate
+  speaker: gang
+  text: К надежде города без записи нельзя!
+  voice_direct: Rude guard, slams the gate.
+  voice_level: 1.0
+  look: Двое охранников выкидывают Ли Яо головой в сугроб, наружу торчат ботинки.
+  sfx:
+  - sound: heavy iron gate slams, a body lands in snow, comic
+    at:
+      word: нельзя
+      edge: end
+      shift: -0.1
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  text: Завтра экзамен. И последний день из ста.
+  voice_direct: Quick, the pressure rises.
+  look: 'Деталь: афиша во весь кадр, «ЗАВТРА ЭКЗАМЕН». Хэлиан на ней поднял руку в белой перчатке, и сквозь перчатку прожигается «1 ДЕНЬ».'
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: li_yao
+  text: Фу! Это не тебе! Фу!
+  voice_direct: Whispers and shouts at once, fights off a dog.
+  voice_level: 1.0
+  look: Общий. Тот самый бродячий пёс из серии 2 счастливо вылизывает третью банку. Ли Яо оттаскивает его за хвост, меч рычит на пса.
+  sfx:
+  - sound: small dog growls happily and tugs, bones rattle, comic
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Тут мы познакомились. Тут и вспомнит.
+  voice_direct: Quiet, warm, looks at the wall, talks himself into believing it.
+  voice_level: -1.0
+  look: Общий. Под мостом. Крупнее всего опора с вмятиной в форме ладони, выше человека. Ли Яо садится под ней, меч ложится рядом. Последняя банка стоит
+    у самых рельсов.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: street
+  speaker: master
+  text: О! Тушёнка! И тут тушёнка!
+  voice_direct: Muffled, from far away, mouth full, the happiest thief in the world.
+  pause_after: 0.8
+  look: Общий. Дальний конец улицы. Из темноты высовывается чёрная рука, хватает банку, хлопает по ней ладонью, и по асфальту катится ровная монета. Рука
+    уже тянется к следующей банке, ближе к нам.
+  sfx:
+  - sound: one can crushed flat in one blow, coin rings and rolls
+    at: 0.6
+    level: 9.0
+  - sound: two more cans crushed, each one closer
+    at:
+      word: тут
+      edge: end
+      shift: 0.3
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Только не спать… Только не…
+  voice_direct: Fights with sleep, the last word drowns in a yawn.
+  voice_level: -2.0
+  look: Крупно. Глаза Ли Яо закрываются. Голова падает на грудь.
+  sfx:
+  - sound: soft snoring, comic
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Идёт…
+  voice_direct: Wakes up, does not breathe.
+  voice_level: -3.0
+  pause_after: 0.4
+  look: Крупно. Совсем рядом звякает монета. Ли Яо открыл один глаз.
+  sfx:
+  - sound: a flattened can rings very close, then silence
+    at: 0.05
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Дед, банка тут. Ты куда?..
+  voice_direct: Whispers, confused, then worried.
+  voice_level: -2.0
+  look: Общий. Белая фигура в шёлковой пижаме проходит мимо последней банки, босиком, как во сне. Рельсы у неё под ногами начинают дрожать.
+  sfx:
+  - sound: rails hum softly, a train is far away
+    at:
+      word: куда
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: master
+  text: Какой красивый дракон…
+  voice_direct: 'Exactly as in the first episode: hushed, enchanted, a childlike delight, the last word trails off dreamily.'
+  pause_after: 0.4
+  look: 'Общий, кадр в кадр первая сцена сериала: ночь, рельсы, далёкие фары. Слева на путях стоит Хэлиан в белой пижаме, говорит голосом деда. На слове
+    «красивый» он раскидывает руки.'
+  sfx:
+  - sound: dragon train rushes closer, rails hum, the roar grows
+    level: 14.0
+  - sound: train horn blast close, a dragon roar
+    at:
+      word: дракон
+      edge: end
+      shift: 0.02
+    level: 9.0
+  visual:
+    template: kino
+    shot: rail
+    params: {}
+- kind: screen
+  place: rails
+  speaker: li_yao
+  text: Нет. Нет-нет-нет…
+  voice_direct: The breath stops, the nightmare is happening again.
+  voice_level: -1.0
+  look: Крупно. Глаза Ли Яо, в них растут две фары.
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: rails
+  speaker: li_yao
+  text: Дед, это поезд!!
+  voice_direct: Screams with his whole life, much stronger than the first time, voice breaks.
+  voice_level: 3.0
+  look: 'Общий, кадр в кадр первая серия: Ли Яо бежит справа, машет обеими руками. На слове «это» фигура в пижаме спокойно оборачивается. Фары заливают
+    кадр.'
+  sfx:
+  - sound: train horn blast close, a dragon roar
+    at:
+      word: поезд
+    level: 7.0
+  visual:
+    template: kino
+    shot: rail
+    params: {}
+- kind: screen
+  place: rails
+  text: В прошлый раз он не успел.
+  voice_direct: Quiet, everything has stopped, one second lasts forever.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Общий. Всё замерло. Между двумя огромными фарами в воздухе висит Ли Яо в прыжке, рука вытянута к белой пижаме. Летят капли.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 10.0
+  visual:
+    template: kino
+    shot: rail
+    params: {}
+- kind: screen
+  place: rails
+  text: Теперь успел.
+  voice_direct: Two words, a breath out, happiness held inside.
+  voice_level: -1.0
+  pause_after: 1.2
+  cuts: 1
+  look: 'Белая вспышка. Второй кадр: поезд гремит мимо, на путях пусто.'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: успел
+      edge: end
+      shift: 0.05
+    level: 7.0
+  - sound: train thunders past very close, wheels and wind
+    at:
+      word: успел
+      edge: end
+      shift: 0.2
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Дед! Цел?!
+  voice_direct: Out of breath, frightened and happy at once, shakes him.
+  voice_level: 1.0
+  pause_after: 0.5
+  look: Общий. Двое лежат в пыли под мостом. Слева Ли Яо держит за воротник фигуру в пижаме и трясёт. За ними мелькают вагоны.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Ты мне дракона спугнул.
+  voice_direct: Grumpy, sincerely upset, dusts off his pyjamas.
+  look: Крупно. Лицо Хэлиана с надутыми губами старика, волосы в пыли.
+  sfx:
+  - sound: wooden stool bonk, comic
+    at:
+      word: спугнул
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Точно ты! Дед!
+  voice_direct: Bursts into happy laughter, hugs him.
+  voice_level: 1.0
+  look: Двое. Ли Яо сгребает его в охапку. Старик застывает, руки торчат в стороны, он не знает, куда их деть.
+  sfx:
+  - sound: bright hopeful chord swell
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Пусти. Пижаму помнёшь.
+  voice_direct: Grumbles, does not know how to be hugged.
+  look: Крупно. Голова Ли Яо у него на плече, он смотрит на неё скошенными глазами.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: li_yao
+  text: Я каждую ночь банку ставил.
+  voice_direct: Muffled in his shoulder, everything he has carried for a month.
+  voice_level: -1.0
+  pause_after: 0.9
+  look: Крупно. Лицо Ли Яо на чужом шёлковом плече, глаза закрыты. На спину ему медленно, неуверенно опускается чёрная ладонь.
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  speaker: master
+  text: Мальчик… Мы знакомы?
+  voice_direct: Polite, honestly curious, no malice at all; that is what hurts.
+  pause_after: 0.5
+  look: Крупно. Он отодвигает Ли Яо от себя и разглядывает, как прохожего. Глаза голубые, чужие. Звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: знакомы
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: bridge_hit
+  text: Продолжение следует.
+  voice_direct: Almost a whisper, warm and sad, no joke at all.
+  voice_level: -2.0
+  pause_after: 0.8
+  look: 'Общий. Двое в пыли под огромной вмятиной в форме ладони. Ли Яо глотает слёзы и молча протягивает ему правую руку: знакомиться. Последний вагон
+    уходит, становится темно. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  sfx:
+  - sound: soft music box melody, old memory
+    level: 12.0
+  visual:
+    template: kino
+    params: {}

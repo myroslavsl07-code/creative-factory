@@ -1,0 +1,363 @@
+# Серия 17 «Бери всё». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep17
+title: Бери всё
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '57'
+season:
+  day: '57'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 57 ДНЕЙ», четыре чёрных пальца, в сцене 22 пятый
+  cover_scene: 11
+  new_art:
+  - глаз, от взгляда которого падают
+  - прыжок Дин Линдан
+  - красная комета и дождь, летящий вверх
+  - лапа над ней
+  - мизинец
+  caption: Он поклялся больше не просить. Продержался одну серию
+  est_sec: 61
+scenes:
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Чжэн! Не оборачивайся!
+  voice_direct: Screams a warning with his eyes shut, real fear, too late.
+  voice_level: 2.0
+  pause_after: 0.3
+  look: Общий. За двумя парнями во весь кадр открытый ледяной глаз. Призрак деда закрывает Ли Яо глаза ладонью. На последнем слове Чжэн оборачивается и
+    смотрит прямо в глаз.
+  sfx:
+  - sound: low growl of a giant beast, very close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  text: Посмотрел в этот глаз — и уже не проснёшься.
+  voice_direct: Slow, cold, a law of this place.
+  look: Общий. По поляне проходит красный луч взгляда. Ученики, которые бежали к ним, на бегу валятся и засыпают с открытыми глазами, один за другим.
+  sfx:
+  - sound: eerie low beam hum, bodies fall softly in mud
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Чжэн! Вставай! Ну же!
+  voice_direct: Slaps his cheeks, voice shakes.
+  voice_level: 1.0
+  look: Крупно. Чжэн лежит в грязи, глаза открыты и пустые, на губах ещё улыбка. Ли Яо левой рукой трясёт его за рубашку, правой закрывает себе глаза.
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Ну, тварь. Тогда на слух.
+  voice_direct: Exhales, cold anger, crazy courage of a boy who has nothing else.
+  look: Средний. Ли Яо зубами затягивает на глазах повязку из оторванного рукава.
+  sfx:
+  - sound: cloth torn
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Левее. Прыгай! Ещё левее!
+  voice_direct: A trainer at the ropes, quick, excited.
+  look: Общий. Ли Яо с повязкой на глазах несётся по туше вверх, лапа бьёт туда, где он только что был. Призрак деда летит впереди и показывает рукой.
+  sfx:
+  - sound: giant paw hits the ground, mud flies
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: А теперь куда?!
+  voice_direct: Shouts in a leap, almost believes he can win.
+  voice_level: 2.0
+  pause_after: 0.5
+  look: Общий. Ли Яо в прыжке, голубой кулак занесён прямо над глазом. Сбоку прилетает вторая лапа. Белая вспышка. Он улетает из кадра, как мяч, в воздухе
+    остаётся только повязка.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: куда
+    level: 8.0
+  - sound: body thrown through bushes and trees
+    at:
+      word: куда
+      edge: end
+      shift: 0.15
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Одному не справиться. Попроси.
+  voice_direct: For the first time not greedy, almost a request.
+  voice_level: -1.0
+  talk: true
+  look: Крупно. Ли Яо лежит в грязи лицом вниз. Рядом на корточках призрак деда, дождь идёт сквозь него.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Нет. Я поклялся.
+  voice_direct: Through pain, hoarse.
+  voice_level: -2.0
+  talk: true
+  look: 'Деталь: левый мизинец Ли Яо, грязный, сжат в кулак.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: airship
+  speaker: se
+  text: Куда?! Без приказа?!
+  voice_direct: Frightened professor, spreads his arms like a goalkeeper.
+  voice_level: 1.0
+  look: Общий. Люк корабля открыт, внизу ночь и молнии. Дин Линдан на краю затягивает бинты на кулаках. Се Тинсянь держит её за куртку.
+  sfx:
+  - sound: wind roars in an open hatch
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: airship
+  speaker: ding
+  text: Потом поругаете!
+  voice_direct: Cheerful, over the shoulder, already gone.
+  look: Общий. Куртка остаётся у профессора в руках. Девушка спиной вперёд падает в темноту и отдаёт честь.
+  sfx:
+  - sound: cloth slips out, a body falls into wind
+    at:
+      word: поругаете
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  text: В этот раз её не удержали.
+  voice_direct: Slow growing thrill, proud of her.
+  pause_after: 1.0
+  look: 'Общий, главный кадр. Чёрное небо раскалывает красная комета. Удар в поляну: белый круг, и на секунду весь дождь летит вверх.'
+  sfx:
+  - sound: red comet falls, roar grows
+    level: 8.0
+  - sound: meteor impact, then all rain rises, eerie silence
+    at:
+      word: удержали
+      edge: end
+      shift: 0.1
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: ding
+  text: Привет вам обоим!
+  voice_direct: Bright, out of breath, a wave to an old friend.
+  voice_level: 1.0
+  pause_after: 0.5
+  look: Средний. Дин Линдан стоит в воронке, от кулаков пар. Подмигивает Ли Яо, потом пустому месту за его плечом. Там призрак деда, он от неожиданности
+    кланяется.
+  sfx:
+  - sound: bright hopeful chord swell
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: ding
+  text: Сидеть! Сидеть, я сказала!
+  voice_direct: War joy, trains a giant beast like a bad dog.
+  voice_level: 2.0
+  look: 'Общий. Дин Линдан бьёт: красная вспышка, зверь отъезжает на задних лапах и валит лес. Ещё одна. Он падает на колено.'
+  sfx:
+  - sound: three gigantic hits one after another
+    at: 0.35
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: ding
+  text: Ой. Всё плывёт…
+  voice_direct: Playful, and the strength leaves the voice in the middle of the word.
+  look: Крупно. Красный луч находит её лицо. Она успевает зажмуриться, но колени всё равно подгибаются.
+  sfx:
+  - sound: eerie low beam hum, bodies fall softly in mud
+    at:
+      word: плывёт
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Закрой глаза! Уходи оттуда!
+  voice_direct: Yells, tries to stand up, falls.
+  voice_level: 1.0
+  look: Общий. Слева далеко Ли Яо ползёт по грязи. В середине лежит спящий Чжэн. Справа Дин Линдан на одном колене, спиной к ним обоим, раскинув руки. Она
+    не уходит.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: ding
+  text: Не могу. Вы сзади.
+  voice_direct: Simply explains, tired, a smile.
+  voice_level: -1.0
+  look: Крупно. Дин Линдан, глаза зажмурены, из уха течёт дождь. За её плечом размыто Ли Яо.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: сзади
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: ding
+  text: Беги, Ли Яо. Беги, дурак.
+  voice_direct: Tender, very quiet.
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Общий. Над ней поднимается лапа, закрывает небо, молнии, весь кадр.
+  sfx:
+  - sound: giant paw rises, wind pulls up
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Дед! Чего ты молчишь?!
+  voice_direct: Screams at him, needs him to offer.
+  voice_level: 1.0
+  look: Двое. Призрак деда справа стоит, опустив руки. Он не улыбается.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Последнее — сердце. Попросишь — тебя не станет.
+  voice_direct: 'The first time he tries to stop him: low, honest, without honey.'
+  voice_level: -2.0
+  pause_after: 0.8
+  talk: true
+  look: 'Крупно. Лицо деда. Всё вокруг остановилось: дождь повис в воздухе, лапа застыла над девушкой.'
+  sfx:
+  - sound: time stops, rain freezes in the air, deep hush
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Я знаю.
+  voice_direct: Calm, already decided, almost light.
+  voice_level: -2.0
+  pause_after: 0.5
+  talk: true
+  look: Крупно. Ли Яо смотрит мимо деда, на них двоих.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: li_yao
+  text: Спаси их. Бери всё.
+  voice_direct: Quiet and firm, no tremble, gives everything away.
+  look: Двое. Ли Яо сквозь неподвижные капли протягивает деду правую руку. За ним размыто Дин Линдан под лапой и спящий Чжэн.
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: palm
+  speaker: master
+  text: По рукам, малыш.
+  voice_direct: No triumph at all, hoarse, regret.
+  voice_level: -2.0
+  pause_after: 0.5
+  look: 'Деталь: ладонь, 57. На слове «рукам» чернеет мизинец. Белого больше нет. Капли висят неподвижно.'
+  sfx:
+  - sound: a finger turns to black stone, dull thud and a thin glass ring
+    at:
+      word: рукам
+    level: 7.0
+  - sound: heartbeat, twice, very close
+    at:
+      word: малыш
+      edge: end
+      shift: 0.05
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Наконец-то.
+  voice_direct: A deep first breath after forty thousand years, a slow smile.
+  pause_after: 0.5
+  look: Чёрный кадр. На слове «Наконец-то» открываются глаза, во весь кадр, ледяные голубые, чужие. Звук обрывается.
+  sfx:
+  - sound: deep first breath after a very long time
+    at: 0.02
+    level: 7.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Наконец-то
+      edge: end
+      shift: 0.05
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: glade
+  speaker: master
+  text: Следующая серия — моя.
+  voice_direct: A slow foreign smile, tastes the new mouth, very quiet triumph.
+  look: Общий. Тело Ли Яо поднимается из грязи само, без рук, и улыбается чужой улыбкой. За ним лапа всё ещё висит над девушкой. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: deep calm low swell, held breath
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

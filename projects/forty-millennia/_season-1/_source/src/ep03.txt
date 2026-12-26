@@ -1,0 +1,120 @@
+title: Десять костей
+day: 98
+facts: 98, 10, 60
+icon: ладонь, под ней «ОСТАЛОСЬ 98 ДНЕЙ», чёрный большой палец; после сцены 14 чёрных пальцев два
+new: спортзал и силомер со стальной плитой; дверь, которую Вэй Те уносит на себе; рука, требующая оплату; ноги, гуляющие со спящим телом; подпольный ринг; кулак клоуна
+caption: Забирай мои ноги. Но только когда я сплю
+# gym
+wei_te | Вчера доели? Теперь десять костей, пожалуйста.
+d A giant accountant: very low, slow and polite, sincerely sorry for the trouble.
+l Общий. Спортзал. Крупнее всего Вэй Те справа, он вдвое шире Ли Яо и заслоняет окно. Ли Яо слева, по грудь ему, в зубах ещё торчит крабья нога. На слове «десять» громила открывает крошечную тетрадку.
+s heavy slow footsteps, floor trembles | | 11
+s HIT | десять | 11
+wei_te | Какие выбираете?
+d Helpful and patient, like a waiter with a menu.
+l Деталь: страница тетрадки в пальцах, похожих на сосиски. Нарисован человечек со всеми косточками, рядом клеточки для галочек. Карандаш ждёт.
+s pencil scratches paper | 0.3 | 11
+li_yao +2 | Эй! А меня?!
+d Runs after the others, voice cracks, tries to sound funny and fails.
+l Общий. Ученики толпой вылетают в дверь слева. Дверь захлопывается у Ли Яо перед самым носом.
+p 0.3
+s crowd runs out, door slams, lock clicks | | 8
+wei_te | На рёбра сегодня скидка.
+d Kind and businesslike, sincerely wants to help the customer.
+l Средний. Вэй Те разминается: легонько бьёт в стальную плиту силомера у правой стены. На плите остаётся вмятина от кулака, на приборе «СИЛА 60 %». Он дует на костяшки.
+s PILLAR | 0.1 | 11
+s GAUGE | скидка | 12
+li_yao +1 | Рука, фас! Фас!
+d Orders his own hand like a dog that ignores him, urgent whisper that grows into a shout.
+l Средний. Ли Яо вжался спиной в дверь и выставляет вперёд правую руку. Рука отворачивается от громилы и трёт большим пальцем об указательный: плати.
+p 0.4
+s cash register rings, comic | 1.0 | 11
+master -1 | Рука бьёт, когда хочу я. Попроси.
+d Tempting and lazy, the owner explains the terms, honey on «Попроси».
+l Двое. Слева у уха Ли Яо призрак деда, на обоих наползает тень громилы.
+s GHOST | | 13
+T
+li_yao -1 | И какой кусок на этот раз?
+d Quick suspicious whisper of a market kid who smells a trick.
+l Крупно. Ли Яо косится на деда. Тень громилы уже закрыла ему подбородок, на грудь ложится портновский метр: громила вежливо измеряет рёбра.
+T
+master | Ноги. Насовсем. Гулять хочу.
+d Dreamy, looks down at the boots like at a new car, a wistful sigh on «Гулять».
+l Деталь: стоптанные ботинки Ли Яо. Рядом с ними опускается на корточки призрак деда и нежно сдувает с них пыль.
+s wistful tiny violin slide, comic | Гулять | 14
+li_yao | Забирай. Но только когда я сплю.
+d Pretends to give up, then slips the condition in fast and lightly, very pleased with himself.
+l Крупно. Хитрая ухмылка Ли Яо. За его головой медленно поднимается огромный кулак.
+s HOPE | сплю | 15
+master | По рукам. Сейчас примерю.
+d Quiet, warm, very satisfied, seals the deal at once, then rubs his hands on «примерю».
+l Деталь: правая рука Ли Яо сама хватает его левую и крепко её пожимает.
+s FIST | рукам | 11
+wei_te | Начнём с ключицы…
+d Polite and careful, concentrates like a doctor before an injection.
+l Двое. Вэй Те справа замахивается. На слове «ключицы» правая нога Ли Яо вспыхивает голубым. Второй кадр: нога сама взлетает мимо уха громилы. Третий: белая вспышка, звон, ветер от удара сдувает громиле гребень набок.
+p 1.7
+C 2
+s CHARGE | | 11
+s a kick cuts the air next to an ear, whoosh | ключицы>+0.1 | 9
+s steel plate folds in half with a giant clang, long ringing | ключицы>+0.6 | 6
+li_yao | Это я… размялся.
+d Terrified of his own leg but bluffs on the spot, fake lazy cool, voice shakes on the first word.
+l Общий, главный кадр. Стальная плита силомера сложена пополам, как открытка, на ней нога Ли Яо. На приборе «СИЛА ???». Ли Яо стоит на одной ноге и делает вид, что так и надо. Вэй Те медленно поворачивает голову.
+*cover
+s dust falls, a screw rolls on the floor | | 12
+wei_te | У меня… аппендицит.
+d A long polite pause to find an excuse, then very dignified.
+l Крупно. Вэй Те смотрит на плиту, в тетрадку, снова на плиту и аккуратно вычёркивает страницу. Второй кадр, общий: он уходит сквозь запертую дверь, и дверь вместе с косяком уезжает у него на спине, как рюкзак.
+p 1.6
+C 1
+s pencil scratches paper | 0.1 | 12
+s wooden door torn out with its frame, comic | аппендицит>+0.4 | 8
+# palm
+master | Ноги мои. Ещё три куска.
+d A craftsman marks his property, pleased and slow, quiet appetite on «три».
+l Деталь: правая ладонь Ли Яо, большой палец уже чёрный. На слове «мои» от кончика вниз чернеет указательный.
+s FINGER | мои | 8
+shot palm
+# room
+li_yao +1 | Я сплю — и ноги спят! Надул, дед!
+d Brags, laughing, rolls on the mattress, proud of the best deal of his life.
+l Общий. Ночь. Ли Яо на матрасе болтает в воздухе босыми ногами и хохочет. Над ним призрак деда, руки за спиной, смотрит на эти ноги.
+master | Надул, надул. Спи давай.
+d Grandfatherly and far too kind, hides a grin.
+l Двое. Дед заботливо поправляет ему одеяло, рука проходит насквозь. На слове «Спи» Ли Яо уже сопит с открытым ртом.
+s soft snoring, comic | Спи | 11
+narrator | Он уснул. А ноги встали.
+d Bedtime story voice, soft on the first phrase, a sly pause, then mischievous.
+l Общий. На слове «ноги» ноги под одеялом загораются голубым, садятся, спускаются на пол и встают. Верх тела висит на них, как пальто, и храпит.
+p 0.4
+s SHIMMER | ноги | 12
+li_yao -3 | М-м… ещё краба…
+d Sleep-talking, mumbles into the pillow, blissful.
+l Средний. Голубые ноги шагают к двери, голова спящего болтается. Меч лежит поперёк порога и рычит на них, как пёс на чужого. Нога вежливо перешагивает через меч.
+p 0.7
+s small metal dog growls, blade vibrates | | 9
+# street
+master +1 | Сорок тысяч лет не гулял!
+d Pure joy, laughs like a boy let out of school, breathes in the night air.
+l Общий. Ночь, лужи, вывески. Голубые ноги скачут по лужам и пританцовывают, спящее тело мотается сверху. За его плечами призрак деда раскинул руки и смеётся. Прохожий с зонтом снова садится на землю.
+s splashes, happy running steps in puddles | | 9
+# ring
+anchor +1 | А в этом углу новичок — Ли Яо!
+d A boxing announcer, huge ringing rise on «Ли Яо», the crowd is behind him.
+l Общий. Подвал, канаты, прожектор. Ведущий в полумаске слева, с мохнатым микрофоном, показывает рукой направо. В правом углу стоит спящий Ли Яо, голубые ноги под ним приплясывают. Толпа ревёт.
+s CROWD | | 11
+li_yao +1 | Дед?! Дед, где мы?!
+d Wakes up in the middle of a nightmare, blinks, hoarse, panic grows with every word.
+l Крупно. Ли Яо открывает один глаз, потом второй. В глазах прожекторы и канаты.
+s CROWD | | 13
+master | Ты спал. Я гулял.
+d Innocent and cheerful, like a cat next to a broken vase.
+l Двое. Слева дед пожимает плечами, справа Ли Яо. На слове «гулял» из-за края кадра прямо в лицо Ли Яо летит огромный кулак в белой перчатке, и картинка замирает.
+p 0.3
+s huge fist whistles through the air | гулял-0.1 | 8
+s HIT | гулял>+0.05 | 7 | stop
+anchor | Удар — в следующей серии! Не переключайтесь!
+d The same announcer, speaks fast and juicy, teases the crowd, enjoys the suspense.
+l Крупно. Кулак висит в воздухе у самого носа Ли Яо, шевелятся только волосы и пыль в луче. Слева в кадр вползает мохнатый микрофон. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 12

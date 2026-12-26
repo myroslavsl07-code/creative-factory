@@ -1,0 +1,120 @@
+title: Ага
+day: 57
+facts: 57
+icon: ладонь, под ней «ОСТАЛОСЬ 57 ДНЕЙ», четыре чёрных пальца
+new: зверь-холм с палаткой на спине под молниями; лапа в пещере; тень с рогами на стене; отражение в луже; три вспышки
+caption: Он показал мне, кто он. И теперь должен меня убить
+# jungle_night
+narrator | Штаб поставили на холме. Холм проснулся.
+d Deadpan, a dry pause between the sentences, thunder in the last word.
+l Общий, главный кадр. Ночь, ливень. Молния на миг высвечивает зверя ростом с трёхэтажный дом, руки до земли, как у обезьяны. На спине у него болтается палатка, внутри горит лампа и мечутся тени.
+*cover
+s THUNDER | Холм+0.1 | 8
+s giant footstep, the ground shakes | проснулся | 8
+# tent
+gang +2 | Остановите! Мне выходить!
+d A passenger of a crazy bus who has missed his stop, shrill panic.
+l Средний, внутри палатки. Стол, карта и люди скатываются то влево, то вправо. Один обнимает шест.
+s furniture slides and crashes from side to side, comic | | 9
+# jungle_night
+anchor +1 | Держитесь! Помощь не…
+d Through heavy static, shouts to cheer them up, cut off by noise in the middle of the phrase.
+l Крупно. Ухо Хэлиана с наушником, по щеке течёт дождь и сажа. На слове «не» из наушника сыплются голубые искры, и он гаснет. Второй кадр, рубка корабля: все экраны в серой ряби, Дин Линдан прижалась лбом к иллюминатору.
+p 1.3
+C 1
+s radio static, electronic spark, dead silence | | 9
+helian -2 | Ноги… не идут…
+d The king is a frightened boy, barely moves his lips.
+l Общий. Хэлиан один, по колено в грязи. Над ним, во всю высоту кадра, из дождя наклоняется морда. Второй кадр, во весь экран: на лбу зверя огромное закрытое веко с ресницами длиной в руку, под ним медленно ворочается глаз.
+p 1.3
+C 1
+s low growl of a giant beast, very close | | 9
+li_yao +1 | Ложись, придурок!
+d Yells while running, angry at himself for helping.
+l Общий. Ли Яо слева влетает в кадр и левой рукой сбивает Хэлиана с ног. Лапа проходит над ними и сносит три дерева.
+s giant paw sweeps, trees snap | придурок | 7
+master | Ты же его ненавидишь.
+d Honestly curious, notes something down.
+l Двое. Хэлиан без сознания, но дышит, на губах надувается пузырь грязи. Ли Яо, ругаясь, запихивает его под корни и закрывает листом. Призрак деда наблюдает, склонив голову.
+li_yao | Ненавижу. Пусть живёт и завидует.
+d Grumbles, out of breath, proud and a bit ashamed.
+l Крупно. Ли Яо вытирает лицо, на нём грязь и упрямая улыбка.
+T
+zheng +1 | Ли Яо! Сюда! Быстрее!
+d Not sleepy at all for the first time, sharp.
+l Общий. Чжэн справа машет из чёрной щели в скале. Ли Яо несётся к нему, за спиной одно за другим падают деревья.
+s giant footstep, the ground shakes | | 9
+s running through mud and branches | 0.2 | 12
+# cave
+li_yao | А дальше куда?
+d Panting, looks around, the voice echoes.
+l Общий. Пещера. Оба с разбега останавливаются перед глухой стеной.
+s dripping water, cave echo | | 11
+zheng | Дальше — никуда.
+d Flat, back to sleepy, sums up.
+l Крупно. Чжэн вытирает лоб рукавом. За его спиной вход, а в нём полоска дождя, и её закрывает тень.
+T
+li_yao +1 | К стене! К стене!
+d Shouts, squeezes himself flat.
+l Общий. Во вход, кроша камень, втискивается лапа с когтями размером с человека и шарит по полу. Коготь останавливается у ботинка Ли Яо.
+s claws scrape on stone, rubble | | 7
+master | Попроси. Один палец, и он труп.
+d Businesslike, but quieter than usual.
+l Двое. Ли Яо вжался в стену, рядом так же, зачем-то втянув живот, вжался призрак деда.
+li_yao -1 | Я сказал: больше не прошу.
+d Whispers through his teeth, stubborn, scared.
+l Деталь: белый мизинец Ли Яо, прижатый к мокрому камню. Коготь царапает стену в ладони от него.
+zheng -1 | Эх. Отвернись, пожалуйста.
+d A deep sigh of a lazy person who has to get up after all.
+l Средний. Чжэн снимает фиолетовый халат, аккуратно складывает его на сухой камень и кладёт сверху свой погасший наушник.
+s silk cloth folded, calm | | 13
+li_yao | Зачем?
+d Does not understand, quick.
+l Крупно. Ли Яо смотрит на него, потом на лапу, потом снова на него.
+T
+zheng -2 | Просто отвернись.
+d A plea and an order, very soft, sadness behind it.
+l Крупно. Лицо Чжэна наполовину в тени. На слове «отвернись» один глаз в темноте загорается красным.
+s HEART | отвернись | 9
+master -2 | Не смотри… Нет. Смотри. Такое раз в жизни.
+d Whispers with an old scholar's delight and fear.
+l Общий. Стена пещеры. На ней тень Чжэна растёт: из головы лезут рога, из пальцев когти, плечи упираются в потолок. Ли Яо стоит перед тенью и не отворачивается.
+s bones and armour grow, deep demonic breath | | 8
+li_yao +2 | На счёт три! Раз! Два!..
+d Shouts over the roar, overcomes the fear, joins in.
+l Общий, со спины. Слева голубой кулак Ли Яо, справа багровые когти на краю кадра. Оба летят навстречу лапе. На слове «Два» белая вспышка, вторая, третья. Второй кадр, снаружи: зверь валится набок, палатка слетает с него, как шляпа, из неё на четвереньках расползаются люди.
+p 1.4
+C 1
+s three gigantic hits one after another | Два>+0.05 | 6
+s the giant falls, long rumble, mud splash | Два>+0.8 | 9
+# cave
+narrator -2 | Зверь упал. И вот тут стало страшно.
+d Almost a whisper, slower on the second phrase: the real danger is inside the cave.
+l Общий. Вход пещеры снова открыт, за ним дождь. Крупнее всего лужа на полу, в ней отражается рогатый силуэт. Он уменьшается и становится человеком в рваной рубашке.
+s rain falls on stone, water drops | | 11
+zheng -2 | Ты не отвернулся.
+d Quiet, back turned, no sleep and no smile in the voice.
+l Общий. Чжэн справа стоит к нам спиной. На мокрых пальцах ещё не погасли красные когти. Ли Яо слева, руки опущены.
+li_yao -2 | Не отвернулся.
+d Honest, a little guilty.
+l Крупно. Ли Яо сглатывает.
+T
+zheng -2 | Узнают — мою семью казнят.
+d States a fact he has known since childhood.
+l Крупно. Чжэн медленно поворачивает голову. Один глаз обычный, второй красный.
+T
+li_yao -1 | И теперь ты меня убьёшь?
+d Asks almost lightly, hopes for a joke.
+l Двое. Ли Яо слева делает шаг назад и упирается в тупик. Чжэн справа делает шаг к нему.
+s HEART | | 9
+zheng -1 | Ага.
+d Sleepy, soft, ordinary, like «pass me the salt».
+l Крупно. Чжэн улыбается, на щеках ямочки. Коготь ложится на горло Ли Яо. Звук обрывается.
+p 0.5
+s blade of a claw touches skin, thin ring | Ага>-0.05 | 8 | stop
+narrator -2 | Продолжение следует.
+d Almost a whisper, no joke at all, leaves the fear hanging in the air.
+l Крупно: на сложенном фиолетовом халате загорается погасший наушник, на нём надпись «СВЯЗЬ ЧЕРЕЗ 0:30». Второй кадр, двое, силуэты на фоне дождя: рука с когтями у горла, никто не двигается. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+C 1
+p 1.6
+s HOLO | 0.2 | 11

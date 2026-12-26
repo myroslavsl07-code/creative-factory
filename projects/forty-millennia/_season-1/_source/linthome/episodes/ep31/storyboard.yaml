@@ -1,0 +1,350 @@
+# Серия 31 «Там было на сорок!». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep31
+title: Там было на сорок!
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '0'
+- 100 000
+- '100'
+- '1000'
+- '40'
+- '92'
+- '23:50'
+- '23:59'
+season:
+  day: '0'
+  top_line: Телом Ли Яо управляет мертвец
+  corner: ладонь, под ней «ОСТАЛОСЬ 0 ДНЕЙ», четыре чёрных пальца, белый только мизинец
+  cover_scene: 1
+  new_art:
+  - Ли Яо, которого ведёт мертвец, на сцене
+  - Хэлиан на носилках с кислородной маской
+  - стариковская тень на стене
+  - крыша, салют
+  - Ли Яо под обломками двери «ДРУЗЬЯ»
+  caption: Город встречает Ли Яо. Это не он
+  est_sec: 61
+  note: Вслух мертвец притворяется и говорит голосом Ли Яо. Только слова внутрь себя идут его собственным голосом.
+scenes:
+- kind: screen
+  place: square
+  text: Город встречает Ли Яо. Это не он.
+  voice_direct: Festive first phrase, then the smile is switched off.
+  look: 'Общий, главный кадр. Ночная площадь, салют. На сцене Ли Яо в прожжённой куртке машет толпе. На стене дома за ним огромная тень: старик с бородой
+    машет той же рукой.'
+  sfx:
+  - sound: arena crowd roars
+    level: 9.0
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: Это
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: anchor
+  text: Меч в восторге! Смотрите, как радуется!
+  voice_direct: The showman explains everything in the nicest way.
+  voice_level: 1.0
+  look: Средний. Ржавый меч прижался к доскам сцены, скулит и пятится от Ли Яо. Ведущий показывает на него микрофоном.
+  sfx:
+  - sound: small metal dog whines and backs away, claws on wood
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: li_yao
+  text: Благодарю вас, юноша.
+  voice_direct: 'The dead man imitates the boy: his voice, but the manner of a very old gentleman.'
+  look: Общий. Громила из худшей школы лезет обниматься. Ли Яо церемонно жмёт ему два пальца и кланяется.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: thug
+  text: Юноша?..
+  voice_direct: Completely lost.
+  look: Крупно. Громила смотрит на свои два пальца, потом на зрителя.
+  sfx:
+  - sound: wooden stool bonk, comic
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: anchor
+  text: Спас Хэлиана Ли! Приз — сто тысяч монет!
+  voice_direct: Drum roll in the voice.
+  voice_level: 1.0
+  cuts: 1
+  look: 'Общий. За сценой врачи увозят Хэлиана на носилках, он дышит через маску. Второй кадр: на сцену выкатывают сундук монет.'
+  sfx:
+  - sound: heavy chest of coins opens, coins ring
+    at:
+      word: Приз
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: li_yao
+  text: Раздайте людям. Мне не нужно.
+  voice_direct: 'The dead man in the boy''s body: his voice, but too smooth, too noble, a hero from a poster.'
+  look: Крупно. Ли Яо улыбается, глаза обычные, но блестят, как стекло. Правый моргает чуть раньше левого.
+  sfx:
+  - sound: two tiny blinks, one after another, comic
+    at:
+      word: нужно
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: ding
+  text: Ли Яо… отдал деньги?..
+  voice_direct: Mutters to herself, the first worm of doubt.
+  voice_level: -1.0
+  look: Крупно, в толпе. Дин Линдан перестаёт хлопать и прищуривается.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: деньги
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: master
+  text: Ещё палец — и навсегда.
+  voice_direct: Inside the head, his own voice, calm and businesslike.
+  voice_level: -1.0
+  look: 'Деталь: рука за спиной у Ли Яо. Четыре чёрных пальца, белый мизинец, число 0. На часах за сценой 23:50.'
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: square
+  speaker: li_yao
+  text: Пойдём на крышу. Салют посмотрим.
+  voice_direct: The imitation again, sweet, a hand on her shoulder.
+  look: Двое. Ли Яо церемонно, по-стариковски подставляет Дин Линдан локоть. Она медленно берёт его под руку и не улыбается.
+  sfx:
+  - sound: cold breath behind the ear, ice creaks
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: master
+  text: Просыпайся, мальчик. Сейчас будешь просить.
+  voice_direct: Inside, almost tender, the voice of an executioner who wakes you up on time.
+  voice_level: -2.0
+  pause_after: 0.8
+  look: Общий. Крыша, далеко внизу огни. Дин Линдан стоит у самого края, лицом к салюту. За её спиной Ли Яо, губы не двигаются. Тень на трубе стариковская,
+    с поднятой рукой.
+  sfx:
+  - sound: wind of a great height, fireworks far away
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Попроси — и она не упадёт.
+  voice_direct: The same voice, but far away, as if through water.
+  voice_level: -3.0
+  look: Общий. Коридор в голове, двери вповалку. Под сорванной дверью «ДРУЗЬЯ» лежит настоящий Ли Яо, видно только руку. Рука не шевелится.
+  sfx:
+  - sound: echo of a deep voice in a long corridor
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: Ты чего такой тихий?
+  voice_direct: Light, does not turn around, listens with her whole back.
+  talk: true
+  look: Крупно. Дин Линдан смотрит на салют, в руке у неё куриная косточка.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: Всё хорошо. Это же я.
+  voice_direct: Smooth, false, like a greeting card.
+  look: Двое. Чёрная ладонь ложится ей на спину. Под ногой у неё осыпается край.
+  sfx:
+  - sound: small stones fall from a great height
+    at:
+      word: я
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: С тебя сто монет. За курицу.
+  voice_direct: Casually, but it is a test; she does not breathe.
+  look: Крупно. Её глаза косятся назад.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: li_yao
+  text: Держи тысячу.
+  voice_direct: Generous, bored, does not even think.
+  pause_after: 0.6
+  look: Крупно. Стеклянная улыбка Ли Яо.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: Настоящий бы удавился.
+  voice_direct: Quiet, sure, and turns around.
+  voice_level: -1.0
+  look: Крупно. Дин Линдан оборачивается, она улыбается, и это страшно. Лоб у неё идёт назад для замаха.
+  sfx:
+  - sound: knuckles crack, electric snap of a fist
+    at:
+      word: удавился
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: Отдай его!
+  voice_direct: Screams and strikes, forehead into forehead.
+  voice_level: 2.0
+  pause_after: 0.9
+  cuts: 1
+  look: 'Двое. Белая вспышка на стыке двух лбов. Второй кадр: Ли Яо отлетает от края на середину крыши, Дин Линдан трёт лоб.'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: его
+      edge: end
+      shift: 0.02
+    level: 6.0
+  - sound: ringing in the ears, a bell far away
+    at:
+      word: его
+      edge: end
+      shift: 0.3
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: …Тысячу… тысячу… тысячу…
+  voice_direct: An echo that rolls along the corridor and becomes louder.
+  voice_level: -4.0
+  look: Общий. Слово катится по коридору, как монета, и упирается в дверь «ДРУЗЬЯ». Из-под двери торчит рука. Мизинец вздрагивает.
+  sfx:
+  - sound: a coin rolls down a long corridor and falls
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Сколько?!
+  voice_direct: Wakes up from the dead, outraged.
+  voice_level: 1.0
+  look: Крупно. В щели под дверью открывается один карий глаз.
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: li_yao
+  text: Там было на сорок!!
+  voice_direct: The scream of a robbed man, stronger than death.
+  voice_level: 3.0
+  pause_after: 0.4
+  look: Общий. Дверь «ДРУЗЬЯ» взлетает к потолку. Под ней во весь рост настоящий Ли Яо, волосы дыбом.
+  sfx:
+  - sound: heavy door thrown up, splinters fly
+    at:
+      word: было
+    level: 6.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: roof
+  speaker: ding
+  text: Вылезай! Я тебя держу!
+  voice_direct: Shouts into his face, holds him by the collar, laughs and cries.
+  voice_level: 1.0
+  pause_after: 0.8
+  cuts: 1
+  look: 'Крупно. Дин Линдан держит обмякшее тело за воротник. Один глаз у него голубой, другой карий. Второй кадр, во весь экран: башенные часы, 23:59.'
+  sfx:
+  - sound: big clock mechanism clicks
+    at:
+      word: держу
+      edge: end
+      shift: 0.3
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  speaker: master
+  text: Минута, мальчик.
+  voice_direct: Not angry any more, very calm, at the other end of the corridor.
+  pause_after: 0.4
+  look: Общий. На одном конце коридора Ли Яо, на другом мертвец с лампой. Лампы между ними гаснут одна за другой. Звук обрывается.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: мальчик
+    level: 7.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: corridor
+  text: Следующая серия идёт ровно минуту.
+  voice_direct: Low, tense, a dare.
+  look: Общий, тот же коридор. Над железной дверью в самом конце загорается таймер 1:00. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: clock ticking, tense, close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}

@@ -1,0 +1,363 @@
+# Серия 15 «Ага». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep15
+title: Ага
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '57'
+season:
+  day: '57'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛОСЬ 57 ДНЕЙ», четыре чёрных пальца
+  cover_scene: 1
+  new_art:
+  - зверь-холм с палаткой на спине под молниями
+  - лапа в пещере
+  - тень с рогами на стене
+  - отражение в луже
+  - три вспышки
+  caption: Он показал мне, кто он. И теперь должен меня убить
+  est_sec: 64
+scenes:
+- kind: screen
+  place: jungle_night
+  text: Штаб поставили на холме. Холм проснулся.
+  voice_direct: Deadpan, a dry pause between the sentences, thunder in the last word.
+  look: Общий, главный кадр. Ночь, ливень. Молния на миг высвечивает зверя ростом с трёхэтажный дом, руки до земли, как у обезьяны. На спине у него болтается
+    палатка, внутри горит лампа и мечутся тени.
+  sfx:
+  - sound: close lightning strike, sharp thunder crack
+    at:
+      word: Холм
+      shift: 0.1
+    level: 8.0
+  - sound: giant footstep, the ground shakes
+    at:
+      word: проснулся
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: tent
+  speaker: gang
+  text: Остановите! Мне выходить!
+  voice_direct: A passenger of a crazy bus who has missed his stop, shrill panic.
+  voice_level: 2.0
+  look: Средний, внутри палатки. Стол, карта и люди скатываются то влево, то вправо. Один обнимает шест.
+  sfx:
+  - sound: furniture slides and crashes from side to side, comic
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: jungle_night
+  speaker: anchor
+  text: Держитесь! Помощь не…
+  voice_direct: Through heavy static, shouts to cheer them up, cut off by noise in the middle of the phrase.
+  voice_level: 1.0
+  pause_after: 1.3
+  cuts: 1
+  look: 'Крупно. Ухо Хэлиана с наушником, по щеке течёт дождь и сажа. На слове «не» из наушника сыплются голубые искры, и он гаснет. Второй кадр, рубка
+    корабля: все экраны в серой ряби, Дин Линдан прижалась лбом к иллюминатору.'
+  sfx:
+  - sound: radio static, electronic spark, dead silence
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: jungle_night
+  speaker: helian
+  text: Ноги… не идут…
+  voice_direct: The king is a frightened boy, barely moves his lips.
+  voice_level: -2.0
+  pause_after: 1.3
+  cuts: 1
+  look: 'Общий. Хэлиан один, по колено в грязи. Над ним, во всю высоту кадра, из дождя наклоняется морда. Второй кадр, во весь экран: на лбу зверя огромное
+    закрытое веко с ресницами длиной в руку, под ним медленно ворочается глаз.'
+  sfx:
+  - sound: low growl of a giant beast, very close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: jungle_night
+  speaker: li_yao
+  text: Ложись, придурок!
+  voice_direct: Yells while running, angry at himself for helping.
+  voice_level: 1.0
+  look: Общий. Ли Яо слева влетает в кадр и левой рукой сбивает Хэлиана с ног. Лапа проходит над ними и сносит три дерева.
+  sfx:
+  - sound: giant paw sweeps, trees snap
+    at:
+      word: придурок
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: jungle_night
+  speaker: master
+  text: Ты же его ненавидишь.
+  voice_direct: Honestly curious, notes something down.
+  look: Двое. Хэлиан без сознания, но дышит, на губах надувается пузырь грязи. Ли Яо, ругаясь, запихивает его под корни и закрывает листом. Призрак деда
+    наблюдает, склонив голову.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: jungle_night
+  speaker: li_yao
+  text: Ненавижу. Пусть живёт и завидует.
+  voice_direct: Grumbles, out of breath, proud and a bit ashamed.
+  talk: true
+  look: Крупно. Ли Яо вытирает лицо, на нём грязь и упрямая улыбка.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: jungle_night
+  speaker: zheng
+  text: Ли Яо! Сюда! Быстрее!
+  voice_direct: Not sleepy at all for the first time, sharp.
+  voice_level: 1.0
+  look: Общий. Чжэн справа машет из чёрной щели в скале. Ли Яо несётся к нему, за спиной одно за другим падают деревья.
+  sfx:
+  - sound: giant footstep, the ground shakes
+    level: 9.0
+  - sound: running through mud and branches
+    at: 0.2
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: А дальше куда?
+  voice_direct: Panting, looks around, the voice echoes.
+  look: Общий. Пещера. Оба с разбега останавливаются перед глухой стеной.
+  sfx:
+  - sound: dripping water, cave echo
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Дальше — никуда.
+  voice_direct: Flat, back to sleepy, sums up.
+  talk: true
+  look: Крупно. Чжэн вытирает лоб рукавом. За его спиной вход, а в нём полоска дождя, и её закрывает тень.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: К стене! К стене!
+  voice_direct: Shouts, squeezes himself flat.
+  voice_level: 1.0
+  look: Общий. Во вход, кроша камень, втискивается лапа с когтями размером с человека и шарит по полу. Коготь останавливается у ботинка Ли Яо.
+  sfx:
+  - sound: claws scrape on stone, rubble
+    level: 7.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: master
+  text: Попроси. Один палец, и он труп.
+  voice_direct: Businesslike, but quieter than usual.
+  look: Двое. Ли Яо вжался в стену, рядом так же, зачем-то втянув живот, вжался призрак деда.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: 'Я сказал: больше не прошу.'
+  voice_direct: Whispers through his teeth, stubborn, scared.
+  voice_level: -1.0
+  look: 'Деталь: белый мизинец Ли Яо, прижатый к мокрому камню. Коготь царапает стену в ладони от него.'
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Эх. Отвернись, пожалуйста.
+  voice_direct: A deep sigh of a lazy person who has to get up after all.
+  voice_level: -1.0
+  look: Средний. Чжэн снимает фиолетовый халат, аккуратно складывает его на сухой камень и кладёт сверху свой погасший наушник.
+  sfx:
+  - sound: silk cloth folded, calm
+    level: 13.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: Зачем?
+  voice_direct: Does not understand, quick.
+  talk: true
+  look: Крупно. Ли Яо смотрит на него, потом на лапу, потом снова на него.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Просто отвернись.
+  voice_direct: A plea and an order, very soft, sadness behind it.
+  voice_level: -2.0
+  look: Крупно. Лицо Чжэна наполовину в тени. На слове «отвернись» один глаз в темноте загорается красным.
+  sfx:
+  - sound: heartbeat, twice, very close
+    at:
+      word: отвернись
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: master
+  text: Не смотри… Нет. Смотри. Такое раз в жизни.
+  voice_direct: Whispers with an old scholar's delight and fear.
+  voice_level: -2.0
+  look: 'Общий. Стена пещеры. На ней тень Чжэна растёт: из головы лезут рога, из пальцев когти, плечи упираются в потолок. Ли Яо стоит перед тенью и не
+    отворачивается.'
+  sfx:
+  - sound: bones and armour grow, deep demonic breath
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: На счёт три! Раз! Два!..
+  voice_direct: Shouts over the roar, overcomes the fear, joins in.
+  voice_level: 2.0
+  pause_after: 1.4
+  cuts: 1
+  look: 'Общий, со спины. Слева голубой кулак Ли Яо, справа багровые когти на краю кадра. Оба летят навстречу лапе. На слове «Два» белая вспышка, вторая,
+    третья. Второй кадр, снаружи: зверь валится набок, палатка слетает с него, как шляпа, из неё на четвереньках расползаются люди.'
+  sfx:
+  - sound: three gigantic hits one after another
+    at:
+      word: Два
+      edge: end
+      shift: 0.05
+    level: 6.0
+  - sound: the giant falls, long rumble, mud splash
+    at:
+      word: Два
+      edge: end
+      shift: 0.8
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  text: Зверь упал. И вот тут стало страшно.
+  voice_direct: 'Almost a whisper, slower on the second phrase: the real danger is inside the cave.'
+  voice_level: -2.0
+  look: Общий. Вход пещеры снова открыт, за ним дождь. Крупнее всего лужа на полу, в ней отражается рогатый силуэт. Он уменьшается и становится человеком
+    в рваной рубашке.
+  sfx:
+  - sound: rain falls on stone, water drops
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Ты не отвернулся.
+  voice_direct: Quiet, back turned, no sleep and no smile in the voice.
+  voice_level: -2.0
+  look: Общий. Чжэн справа стоит к нам спиной. На мокрых пальцах ещё не погасли красные когти. Ли Яо слева, руки опущены.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: Не отвернулся.
+  voice_direct: Honest, a little guilty.
+  voice_level: -2.0
+  talk: true
+  look: Крупно. Ли Яо сглатывает.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Узнают — мою семью казнят.
+  voice_direct: States a fact he has known since childhood.
+  voice_level: -2.0
+  talk: true
+  look: Крупно. Чжэн медленно поворачивает голову. Один глаз обычный, второй красный.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: li_yao
+  text: И теперь ты меня убьёшь?
+  voice_direct: Asks almost lightly, hopes for a joke.
+  voice_level: -1.0
+  look: Двое. Ли Яо слева делает шаг назад и упирается в тупик. Чжэн справа делает шаг к нему.
+  sfx:
+  - sound: heartbeat, twice, very close
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  speaker: zheng
+  text: Ага.
+  voice_direct: Sleepy, soft, ordinary, like «pass me the salt».
+  voice_level: -1.0
+  pause_after: 0.5
+  look: Крупно. Чжэн улыбается, на щеках ямочки. Коготь ложится на горло Ли Яо. Звук обрывается.
+  sfx:
+  - sound: blade of a claw touches skin, thin ring
+    at:
+      word: Ага
+      edge: end
+      shift: -0.05
+    level: 8.0
+    music_stop: true
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: cave
+  text: Продолжение следует.
+  voice_direct: Almost a whisper, no joke at all, leaves the fear hanging in the air.
+  voice_level: -2.0
+  pause_after: 1.6
+  cuts: 1
+  look: 'Крупно: на сложенном фиолетовом халате загорается погасший наушник, на нём надпись «СВЯЗЬ ЧЕРЕЗ 0:30». Второй кадр, двое, силуэты на фоне дождя:
+    рука с когтями у горла, никто не двигается. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».'
+  sfx:
+  - sound: hologram power up, rising electronic tone
+    at: 0.2
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

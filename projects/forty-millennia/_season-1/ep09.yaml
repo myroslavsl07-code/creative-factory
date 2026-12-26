@@ -1,0 +1,374 @@
+# Серия 9 «А он спит». Сценарий из треда «Написать сценарии первого сезона». Картинку (visual.params) заполняет сборка, что в кадре: look.
+id: ep09
+title: А он спит
+goal: ''
+hook_title: false
+hold_sec: 1.2
+hero_name: Ли Яо
+facts:
+- '61'
+- '1000'
+- '4'
+- '1'
+- '500'
+season:
+  day: '61'
+  top_line: В нём живёт мертвец. За помощь забирает по куску тела
+  corner: ладонь, под ней «ОСТАЛСЯ 61 ДЕНЬ», чёрные большой, указательный и средний
+  cover_scene: 2
+  new_art:
+  - Ли Яо спит вниз головой на двух пальцах, рот заклеен
+  - коридор школы в драке
+  - столовая и Чжэн под прозрачным голубым куполом
+  - лестница с табло
+  - дыра до подвала
+  caption: Он носил на себе полтонны и никому не сказал
+  est_sec: 61
+scenes:
+- kind: screen
+  place: school_hall
+  text: Тысяча человек дерётся за четыре билета.
+  voice_direct: Sports commentator at the start of a battle, quick and excited.
+  look: Общий. Коридор школы, драка от стены до стены, парты летят слева направо, за окнами вспышки. По центру кадра, спиной к нам, что-то неподвижно торчит
+    вверх ногами.
+  sfx:
+  - sound: chain of heavy explosions rolling, debris falling
+    level: 11.0
+  - sound: school desks crash, crowd yells and fights
+    at: 0.3
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school_hall
+  text: А он спит.
+  voice_direct: Falls to a loving whisper, a pause before «спит».
+  pause_after: 0.6
+  look: Средний, главный кадр. Ли Яо в стальном костюме стоит вниз головой на двух пальцах правой руки, пальцы светятся голубым. Глаза закрыты, рот заклеен
+    крест-накрест. Мимо него пролетает стул.
+  sfx:
+  - sound: soft snoring, comic
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school_hall
+  speaker: thug
+  text: Бей, пока спит.
+  voice_direct: Hoarse whisper of a bully who is very proud of his plan.
+  voice_level: -2.0
+  look: Общий. Слева на цыпочках крадутся двое с железными трубами. Ли Яо справа посапывает, пластырь на рту надувается и сдувается.
+  sfx:
+  - sound: cartoon tiptoe steps, plucked strings
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school_hall
+  speaker: master
+  text: Тише. Ребёнка разбудите.
+  voice_direct: A nanny's gentle whisper with an executioner's smile.
+  voice_level: -2.0
+  look: Средний. Из-за перевёрнутого Ли Яо выплывает призрак деда, палец у губ. На слове «разбудите» голубые ноги над ним медленно разминаются, хрустят
+    колени.
+  sfx:
+  - sound: ghost appears, hollow airy whoosh
+    level: 12.0
+  - sound: knuckles crack, electric snap of a fist
+    at:
+      word: разбудите
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school_hall
+  speaker: thug
+  text: Он точно спит?!
+  voice_direct: Screams while flying, voice moves away.
+  voice_level: 2.0
+  pause_after: 0.4
+  look: Общий. Белая вспышка. Оба летят головой вперёд в железные шкафчики справа, дверцы захлопываются за ними. Ли Яо не проснулся, только почесал одной
+    ногой другую.
+  sfx:
+  - sound: heavy comic slap punch hit
+    at: 0.02
+    level: 8.0
+  - sound: metal locker doors slam, comic
+    at:
+      word: спит
+      edge: end
+      shift: -0.05
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school_hall
+  text: На нём костюм в полтонны. Скажет «сдаюсь» — снимется.
+  voice_direct: Quick clear explanation, amused.
+  look: 'Деталь, камера перевёрнута вместе с ним: стальная грудь костюма, крупно и ровно читается слово «СДАВАЙСЯ». На слове «снимется» замок под словом
+    мигает голубым.'
+  sfx:
+  - sound: steel suit creaks, floor tile cracks
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school_hall
+  text: Рот он заклеил, чтобы мертвец не сдался за него.
+  voice_direct: Conspiratorial, a grin on «мертвец».
+  look: Крупно, перевёрнутое лицо Ли Яо. Губы под пластырем светятся голубым и пытаются открыться, пластырь ходит ходуном. Призрак деда рядом разводит руками.
+  sfx:
+  - sound: muffled angry mumbling through tape, comic
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: school_hall
+  speaker: li_yao
+  text: М-м… Обед уже?
+  voice_direct: Just woke up, yawns, stretches, sweetly unaware of the war around him.
+  pause_after: 0.5
+  look: Средний. Звенит школьный звонок. Ли Яо встаёт на ноги и отдирает пластырь. Вокруг него лежат человек двадцать.
+  sfx:
+  - sound: school bell rings
+    level: 10.0
+  - sound: tape ripped off, comic
+    at:
+      word: Обед
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: canteen
+  speaker: li_yao
+  text: Извините. Извините. Компот свободен?
+  voice_direct: Polite boy in a queue, squeezes through, keeps his voice down.
+  look: 'Общий. Столовая, бой в разгаре. Ли Яо с подносом идёт слева направо и аккуратно обходит дерущихся. Не глядя наклоняет голову: над ней пролетает
+    парень. На слове «Компот» ловит левой рукой стакан из воздуха.'
+  sfx:
+  - sound: school desks crash, crowd yells and fights
+    level: 13.0
+  - sound: a glass caught in the air, liquid splash
+    at:
+      word: Компот
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: canteen
+  speaker: zheng
+  text: Страховка от переломов, недорого?
+  voice_direct: Sleepy, soft, a salesman who has nowhere to hurry.
+  look: Общий. Посреди побоища один целый стол под прозрачным голубым куполом. За ним справа обедает парень в фиолетовом халате, перед ним табличка «ЧЖЭН.
+    СТРАХОВКИ». Парень с разбега врезается в купол и сползает по нему.
+  sfx:
+  - sound: hologram electronic hum, soft and steady
+    level: 14.0
+  - sound: body bumps into a glass dome and slides down, squeak, comic
+    at:
+      word: недорого
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: canteen
+  speaker: li_yao
+  text: Дорого, Чжэн. Хэлиана не видел?
+  voice_direct: Chewing, businesslike, does not even look at the paper.
+  talk: true
+  look: Двое. Слева Ли Яо с подносом, рот набит, справа Чжэн. Из нагрудного кармана Чжэна торчит светящийся белый билет с драконом. Ли Яо смотрит мимо.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: canteen
+  speaker: zheng
+  text: Ли Яо, а мой не нужен?
+  voice_direct: Finally a bit surprised, one eye opens wider.
+  talk: true
+  look: Крупно. Чжэн двумя пальцами покачивает билетом. У дерущихся сзади разом поворачиваются головы.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: canteen
+  speaker: li_yao
+  text: Мне нужен его.
+  voice_direct: Quiet, smiling with the mouth only.
+  look: Средний. Ли Яо ставит пустой стакан на голову лежащему и уходит вправо, в свет дверей. На полу за ним остаются вдавленные следы.
+  sfx:
+  - sound: heavy steel footsteps, floor cracks
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: anchor
+  text: Внимание! Остался один билет!
+  voice_direct: Loudspeaker announcement, thrilled, stress on «один».
+  voice_level: 1.0
+  look: 'Общий. Парадная лестница, красная дорожка, под потолком табло: цифра 2 падает, встаёт 1. По ступеням скатываются последние проигравшие.'
+  sfx:
+  - sound: school loudspeaker crackles, a gong
+    level: 11.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Последний — мой. Сдавайся, мусор.
+  voice_direct: Lazy, icy, fans himself, does not look at him.
+  look: Общий, снизу вверх. Крупнее всего лестница. На верхней ступеньке Хэлиан обмахивается последним билетом. Внизу слева маленький Ли Яо с подносом.
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: мусор
+    level: 12.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Привет! Осьминога будешь?
+  voice_direct: Friendly and innocent, offers food, remembers everything.
+  pause_after: 0.9
+  cuts: 2
+  look: 'Крупно. Ли Яо протягивает тарелку, на ней жареный осьминог. Второй кадр, память из серии 2: Хэлиан по колено во льду, на голове осьминог. Третий:
+    у Хэлиана дёргается глаз.'
+  sfx:
+  - sound: wet tentacle slap, comic
+    at:
+      word: будешь
+      edge: end
+      shift: -0.05
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: thug
+  text: Слышал? Сдавайся, пока целый!
+  voice_direct: Chews the words, cracks his knuckles, laughs through the nose.
+  look: Средний. Трое лучших бойцов школы, все на две головы выше Ли Яо, встают вокруг него. Он в середине дожёвывает булочку.
+  sfx:
+  - sound: knuckles crack one after another, comic
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: master
+  text: Слушай их! Это умные люди!
+  voice_direct: Desperate hope, clutches at the chance, begs.
+  voice_level: 1.0
+  talk: true
+  look: Двое. Призрак деда складывает руки и трясёт Ли Яо за плечо, рука проходит насквозь.
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Ладно, дед. Я сдаюсь.
+  voice_direct: Sighs, kind and tired; «Я сдаюсь» is light, almost tender.
+  pause_after: 0.6
+  cuts: 1
+  look: 'Крупно. Ли Яо улыбается, за ним ржут трое. На слове «сдаюсь» щелчок, и во весь кадр грудь костюма: слово «СДАВАЙСЯ» гаснет, загорается «СДАЛСЯ».'
+  sfx:
+  - sound: boys laugh mockingly, far echo of memory
+    at:
+      word: сдаюсь
+      edge: end
+      shift: -0.1
+    level: 10.0
+  - sound: heavy electronic lock clicks open
+    at:
+      word: сдаюсь
+      edge: end
+      shift: 0.1
+    level: 8.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: helian
+  text: Вот и умница.
+  voice_direct: Smug, pats a dog, does not notice anything.
+  pause_after: 1.7
+  cuts: 1
+  look: 'Крупно. Хэлиан на верхней ступеньке улыбается и закрывает глаза. Второй кадр, общий: пластины раскрылись, костюм падает с плеч Ли Яо и пробивает
+    лестницу, пол, следующий пол. Трое подпрыгивают. Из дыры доносятся всё более далёкие удары.'
+  sfx:
+  - sound: huge weight smashes into concrete floor, cracks run
+    at:
+      word: умница
+      edge: end
+      shift: 0.1
+    level: 6.0
+  - sound: far crash one floor below, then another one even farther
+    at:
+      word: умница
+      edge: end
+      shift: 0.8
+    level: 9.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: thug
+  text: Он… ходил… в этом?!
+  voice_direct: 'The laughter died: thin frightened voice, a gap before each word.'
+  voice_level: -1.0
+  pause_after: 1.0
+  cuts: 1
+  look: 'Сверху. Трое на коленях у дыры смотрят вниз, на дне светится костюм в воронке. Второй кадр, крупно: ступенька, где только что стоял Ли Яо. Два
+    вдавленных следа от ботинок, и никого.'
+  sfx:
+  - sound: single deep dramatic hit, low boom
+    at:
+      word: этом
+      edge: end
+      shift: 0.1
+    level: 7.0
+    music_stop: true
+  - sound: quick light whoosh of someone gone
+    at:
+      word: этом
+      edge: end
+      shift: 0.5
+    level: 10.0
+  visual:
+    template: kino
+    params: {}
+- kind: screen
+  place: stairs
+  speaker: li_yao
+  text: Бить буду в следующей серии.
+  voice_direct: Polite and warm, warns them honestly, smiles.
+  look: Общий. Трое медленно оборачиваются. За ними уже стоит улыбающийся Ли Яо, правый кулак в голубых разрядах. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+  sfx:
+  - sound: electric arcs crackle around a fist
+    level: 11.0
+  - sound: tension rises and breaks off
+    at: 0.6
+    level: 11.0
+  visual:
+    template: kino
+    params: {}

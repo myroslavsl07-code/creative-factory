@@ -1,0 +1,128 @@
+title: Котельная
+day: 0
+facts: 0, 92
+icon: ладонь, под ней «ОСТАЛОСЬ 0 ДНЕЙ», четыре серых пальца
+new: котельная с раскалённым котлом; Ли Яо на цепи, глаз заклеен, рука примотана; кукиш; Хэлиан, под костюмом одни кости; рой, который влетает из призрака в правую руку Ли Яо
+caption: Он сам приковал себя к котлу
+# boiler
+narrator | Он сам приковал себя к котлу.
+d Low, intrigued, something is wrong here.
+l Общий. Подвал, раскалённый докрасна котёл во весь кадр. Перед ним Ли Яо левой рукой защёлкивает цепь у себя на ноге. Правый глаз заклеен пластырем, правая рука примотана к ремню.
+s heavy chain locked, boiler hums | | 8
+li_yao | Сейчас за мной придёт мертвец.
+d Quiet, calm, checks the lock.
+l Крупно. Ли Яо держит перед лицом ключ от цепи. После реплики он кладёт ключ на язык и глотает.
+p 1.1
+s gulp, comic | мертвец>+0.6 | 10
+master | Здравствуй, тело.
+d Tender, delighted, from the top of the stairs.
+l Общий. Справа сверху на лестнице стоит Хэлиан, глаза голубые, от плеч идёт дым. На каждой ступеньке, где он прошёл, остаётся чёрный след.
+s slow footsteps, each step hisses | | 8
+li_yao | Здравствуй, дед. Чаю?
+d Friendly host, not a muscle moves.
+l Средний. На котле у Ли Яо стоит чайник, рядом две кружки, на одной нацарапано «ДЕД».
+s kettle starts to boil and whistles | Чаю | 13
+master | Попросишь сам. Половина тебя уже моя.
+d Goes down slowly, enjoys it.
+l Двое. Он останавливается в двух шагах, протягивает чёрную ладонь.
+T
+master +1 | Рука!
+v Ру-ка!
+d A sharp order to a dog.
+l Крупно. Правая рука Ли Яо вспыхивает голубым и рвётся на волю, но ремень держит.
+s ARCS | | 9
+li_yao | Она связана.
+d Calm, ticks the list.
+l Деталь: узел на ремне, три мёртвых петли, на них бирка «ДИН ЛИНДАН».
+s leather belt pulled tight, buckle clicks | | 11
+master +1 | Глаз! Ноги!
+d Louder, the first crack of irritation.
+l Крупно: под пластырем загорается и гаснет голубой свет. Второй кадр, крупно: ноги рвутся вперёд, цепь натягивается и держит.
+p 0.5
+C 1
+s heavy chain snaps tight | Ноги | 8
+li_yao | Глаз заклеен. Ноги на цепи.
+d Patient, a shop assistant explains to a customer.
+l Средний. Ли Яо отхлёбывает чай из кружки левой рукой.
+master +2 | Рот! «Прошу, дед!»
+d «Рот» is a sharp order to a dog; then he begs himself out of the boy's own mouth, sweet and shameless.
+l Крупно, губы Ли Яо: на слове «Рот» они загораются голубым и сами говорят остальное. Второй кадр, молча: перед носом Хэлиана торчит левая рука Ли Яо с кукишем.
+p 1.3
+C 1
+s SLAP | дед>+0.4 | 9
+narrator | Ему не нужна победа. Ему нужен дед.
+d Quiet pride, the second phrase is warmer.
+l Общий, главный кадр. Парень с заклеенным глазом, на цепи у раскалённого котла, с примотанной правой, встаёт в стойку. Дерётся он одной левой. Напротив чёрный дымящийся Хэлиан.
+*cover
+s EPIC | | 9
+master | Тьфу! Сажа?!
+d Coughs, offended, an old master fooled by a street trick.
+l Общий. Ли Яо левой швыряет ему в лицо совок сажи. Чёрное облако, в нём два голубых глаза.
+s shovel of soot, soft puff, cough | | 9
+master +1 | Это что?!
+d Strikes with full strength and gets a surprise.
+l Двое. Чёрный кулак бьёт Ли Яо в живот. Раздаётся гонг, рука у старика дрожит до плеча.
+p 0.7
+s huge temple gong hit by a fist, long vibration, comic | что>+0.02 | 7
+li_yao | Блин. От штанги.
+d Modest, the same words as once in the alley.
+l Крупно. Ли Яо приподнимает рубашку: под ней знакомый железный блин с двумя вмятинами.
+master +1 | Кто тебя так учил?!
+d Roars, and there is almost delight in it.
+l Общий. Ли Яо левым кулаком выбивает вентиль, струя пара сносит старика к стене.
+s steam jet bursts out, roar | Кто | 9
+# dump
+li_yao -1 | Свалка. И ты.
+d Quiet, no smile, straight into his eyes.
+l Два кадра памяти по очереди. Первый: свалка, маленький Ли Яо бьёт левой по ржавой бочке. Второй, на слове «ты»: ночь, склад, призрак деда поправляет ему левый локоть и кивает.
+p 1.0
+C 1
+s HEART | ты | 9
+# boiler
+master -2 | …Я?
+v Я?
+d Stops, lost, something hurts in the chest.
+l Крупно. Голубой свет в глазах Хэлиана дрожит и гаснет. Второй кадр: призрак деда пятится и выходит из него спиной, как из пальто. В дыре у него на груди шевелится бабочка.
+p 1.4
+C 1
+s one tiny pair of wings, a single chime | | 11
+helian -3 | Холодно…
+d The real boy, almost no voice, and falls.
+l Общий. Хэлиан валится на пол, рукава и штанины плоские: под одеждой одни кости. Лицо серое.
+s bones rattle like wooden sticks, falls on stone | Холодно>-0.05 | 9
+master | Он сам мне всё отдал. За секунду.
+d Defends himself, but not very sure any more.
+l Крупно. Над лежащим Хэлианом стоит голубой призрак деда, полупрозрачный, края рвутся, как дым.
+li_yao | Дед, там же одни кости!
+d Quiet horror, for the first time he is ashamed for the old man.
+l Крупно. Ли Яо смотрит то на призрака, то на кости под чёрным рукавом.
+li_yao +1 | Котёл рванёт! Хэлиан! Вставай!
+d Screams over the roar, seconds left.
+l Общий. Стрелка на котле ушла в красное, котёл ревёт, летят заклёпки. Ли Яо тянет врага за воротник одной левой, цепь не пускает, не сдвинуть.
+s boiler roars, rivets shoot out | | 8
+li_yao | Одной левой не вытащу…
+d Out of breath, understands what he will have to do.
+l Крупно. Ли Яо смотрит на свою правую руку под ремнём. Серые пальцы шевелятся и ждут.
+s TICK | | 10
+li_yao -1 | Ладно, рука. Работай.
+d Gives in, eyes closed, pulls the knot with his teeth.
+l Деталь: ремень падает на пол. Правая рука медленно расправляет пальцы.
+s belt slides off and falls | Работай | 10
+master | Спасибо, что развязал.
+d Warm and terrible, he waited exactly for this.
+l Средний. Правая рука Ли Яо держит Хэлиана за запястье и тащит. Рядом призрак деда. На слове «развязал» призрак рассыпается роем голубых бабочек, и рой влетает в эту руку, на ладони загорается 0. Звук обрывается.
+p 0.5
+s SWARM_NEAR | | 8
+s HIT | развязал>+0.05 | 7 | stop
+# worst_yard
+ding +2 | Ли Яо! Живой!
+d Runs, screams with relief.
+l Три кадра. Взрыв, труба котельной улетает в ночное небо. Из дыма прямо на нас выходит Ли Яо и несёт Хэлиана на плече, как мешок, на ноге обрывок цепи. Крупно: Ли Яо улыбается, моргает сначала правый глаз, потом левый.
+p 2.8
+C 2
+s BLAST | 0.02 | 6
+s two tiny blinks, one after another, comic | Живой>+2.1 | 9
+master -1 | Следующую серию веду я.
+d Inside the head, very quiet, pleased, the host of the show.
+l Крупно. Дин Линдан обнимает Ли Яо. Через её плечо он смотрит прямо на зрителя, глаза ледяные голубые. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s SWELL | | 11

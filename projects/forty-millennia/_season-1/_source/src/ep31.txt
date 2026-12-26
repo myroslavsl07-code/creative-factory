@@ -1,0 +1,116 @@
+title: Там было на сорок!
+day: 0
+facts: 0, 100 000, 100, 1000, 40, 92, 23:50, 23:59
+top: Телом Ли Яо управляет мертвец
+icon: ладонь, под ней «ОСТАЛОСЬ 0 ДНЕЙ», четыре чёрных пальца, белый только мизинец
+new: Ли Яо, которого ведёт мертвец, на сцене; Хэлиан на носилках с кислородной маской; стариковская тень на стене; крыша, салют; Ли Яо под обломками двери «ДРУЗЬЯ»
+caption: Город встречает Ли Яо. Это не он
+note: Вслух мертвец притворяется и говорит голосом Ли Яо. Только слова внутрь себя идут его собственным голосом.
+# square
+narrator | Город встречает Ли Яо. Это не он.
+d Festive first phrase, then the smile is switched off.
+l Общий, главный кадр. Ночная площадь, салют. На сцене Ли Яо в прожжённой куртке машет толпе. На стене дома за ним огромная тень: старик с бородой машет той же рукой.
+*cover
+s CROWD | | 9
+s HIT | Это | 11
+anchor +1 | Меч в восторге! Смотрите, как радуется!
+d The showman explains everything in the nicest way.
+l Средний. Ржавый меч прижался к доскам сцены, скулит и пятится от Ли Яо. Ведущий показывает на него микрофоном.
+s small metal dog whines and backs away, claws on wood | | 8
+li_yao | Благодарю вас, юноша.
+d The dead man imitates the boy: his voice, but the manner of a very old gentleman.
+l Общий. Громила из худшей школы лезет обниматься. Ли Яо церемонно жмёт ему два пальца и кланяется.
+thug | Юноша?..
+d Completely lost.
+l Крупно. Громила смотрит на свои два пальца, потом на зрителя.
+s STOOL | | 13
+anchor +1 | Спас Хэлиана Ли! Приз — сто тысяч монет!
+d Drum roll in the voice.
+l Общий. За сценой врачи увозят Хэлиана на носилках, он дышит через маску. Второй кадр: на сцену выкатывают сундук монет.
+C 1
+s heavy chest of coins opens, coins ring | Приз | 9
+li_yao | Раздайте людям. Мне не нужно.
+d The dead man in the boy's body: his voice, but too smooth, too noble, a hero from a poster.
+l Крупно. Ли Яо улыбается, глаза обычные, но блестят, как стекло. Правый моргает чуть раньше левого.
+s two tiny blinks, one after another, comic | нужно | 12
+ding -1 | Ли Яо… отдал деньги?..
+d Mutters to herself, the first worm of doubt.
+l Крупно, в толпе. Дин Линдан перестаёт хлопать и прищуривается.
+s HEART | деньги | 12
+master -1 | Ещё палец — и навсегда.
+d Inside the head, his own voice, calm and businesslike.
+l Деталь: рука за спиной у Ли Яо. Четыре чёрных пальца, белый мизинец, число 0. На часах за сценой 23:50.
+s TICK | | 9
+li_yao | Пойдём на крышу. Салют посмотрим.
+d The imitation again, sweet, a hand on her shoulder.
+l Двое. Ли Яо церемонно, по-стариковски подставляет Дин Линдан локоть. Она медленно берёт его под руку и не улыбается.
+s COLD | | 11
+# roof
+master -2 | Просыпайся, мальчик. Сейчас будешь просить.
+d Inside, almost tender, the voice of an executioner who wakes you up on time.
+l Общий. Крыша, далеко внизу огни. Дин Линдан стоит у самого края, лицом к салюту. За её спиной Ли Яо, губы не двигаются. Тень на трубе стариковская, с поднятой рукой.
+p 0.8
+s wind of a great height, fireworks far away | | 9
+# corridor
+master -3 | Попроси — и она не упадёт.
+d The same voice, but far away, as if through water.
+l Общий. Коридор в голове, двери вповалку. Под сорванной дверью «ДРУЗЬЯ» лежит настоящий Ли Яо, видно только руку. Рука не шевелится.
+s echo of a deep voice in a long corridor | | 11
+# roof
+ding | Ты чего такой тихий?
+d Light, does not turn around, listens with her whole back.
+l Крупно. Дин Линдан смотрит на салют, в руке у неё куриная косточка.
+T
+li_yao | Всё хорошо. Это же я.
+d Smooth, false, like a greeting card.
+l Двое. Чёрная ладонь ложится ей на спину. Под ногой у неё осыпается край.
+s small stones fall from a great height | я | 9
+ding | С тебя сто монет. За курицу.
+d Casually, but it is a test; she does not breathe.
+l Крупно. Её глаза косятся назад.
+li_yao | Держи тысячу.
+d Generous, bored, does not even think.
+l Крупно. Стеклянная улыбка Ли Яо.
+p 0.6
+ding -1 | Настоящий бы удавился.
+d Quiet, sure, and turns around.
+l Крупно. Дин Линдан оборачивается, она улыбается, и это страшно. Лоб у неё идёт назад для замаха.
+s FIST | удавился | 10
+ding +2 | Отдай его!
+d Screams and strikes, forehead into forehead.
+l Двое. Белая вспышка на стыке двух лбов. Второй кадр: Ли Яо отлетает от края на середину крыши, Дин Линдан трёт лоб.
+p 0.9
+C 1
+s HIT | его>+0.02 | 6
+s ringing in the ears, a bell far away | его>+0.3 | 11
+# corridor
+master -4 | …Тысячу… тысячу… тысячу…
+d An echo that rolls along the corridor and becomes louder.
+l Общий. Слово катится по коридору, как монета, и упирается в дверь «ДРУЗЬЯ». Из-под двери торчит рука. Мизинец вздрагивает.
+s a coin rolls down a long corridor and falls | | 8
+li_yao +1 | Сколько?!
+d Wakes up from the dead, outraged.
+l Крупно. В щели под дверью открывается один карий глаз.
+s HEART | | 10
+li_yao +3 | Там было на сорок!!
+d The scream of a robbed man, stronger than death.
+l Общий. Дверь «ДРУЗЬЯ» взлетает к потолку. Под ней во весь рост настоящий Ли Яо, волосы дыбом.
+p 0.4
+s heavy door thrown up, splinters fly | было | 6
+# roof
+ding +1 | Вылезай! Я тебя держу!
+d Shouts into his face, holds him by the collar, laughs and cries.
+l Крупно. Дин Линдан держит обмякшее тело за воротник. Один глаз у него голубой, другой карий. Второй кадр, во весь экран: башенные часы, 23:59.
+p 0.8
+C 1
+s big clock mechanism clicks | держу>+0.3 | 8
+# corridor
+master | Минута, мальчик.
+d Not angry any more, very calm, at the other end of the corridor.
+l Общий. На одном конце коридора Ли Яо, на другом мертвец с лампой. Лампы между ними гаснут одна за другой. Звук обрывается.
+p 0.4
+s HIT | мальчик | 7 | stop
+narrator | Следующая серия идёт ровно минуту.
+d Low, tense, a dare.
+l Общий, тот же коридор. Над железной дверью в самом конце загорается таймер 1:00. Плашка «ПРОДОЛЖЕНИЕ СЛЕДУЕТ».
+s TICK | | 9

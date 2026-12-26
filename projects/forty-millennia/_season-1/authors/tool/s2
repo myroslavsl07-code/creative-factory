@@ -1,0 +1,13 @@
+#!/bin/bash
+# s2: the tool of an author. Works from any folder, relative paths are fine.
+S=/home/user/season; F=/home/user/fac; K=/mnt/project-files/season-1/authors; PY=/home/user/venv/bin/python
+export PYTHONPATH=$F STAGE2_SCENES=$S/scenes PYTHONUTF8=1
+export VC_CHROMIUM=${VC_CHROMIUM:-$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | sort -V | tail -1)}
+# real times of the words, as soon as the voice of an episode is recorded
+for f in $K/timelines/s1e*.json; do [ -f "$f" ] || continue; d=$S/ep/$(basename "$f" .json).timeline.json; if ! cmp -s "$f" "$d"; then cp "$f" "$d" && echo "note: real times of the words for $(basename "$f" .json) have come" >&2; fi; done
+if [ "$1" != update ] && [ -f $K/engine/VERSION ] && [ "$(cat $K/engine/VERSION)" != "$(cat $S/VERSION 2>/dev/null)" ]; then echo "note: a newer engine is there ($(tail -1 $K/engine/CHANGES.txt 2>/dev/null)): run  s2 update" >&2; fi
+case "$1" in
+  new|same|give) $PY $S/tool/author.py "$@" ;;
+  update) cp -r $K/engine/scenes/. $S/scenes/ && cp $K/engine/stage2.py $F/factory/stage2.py && cp $K/engine/guide/* $S/guide/ && cp $K/engine/author.py $S/tool/author.py && cp $K/engine/VERSION $S/VERSION && cat $K/engine/CHANGES.txt ;;
+  *) $PY -m factory.stage2 "$@" ;;
+esac
